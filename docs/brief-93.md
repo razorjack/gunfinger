@@ -126,3 +126,151 @@ conservative option, write it down here and continue.
   first protocol runs allows it: it changes the event points, the record
   format's use and the posting, and needs a store, a review of its own
   and the NAS store rebuilt for any adoption. It is listed as next.
+- **D3. Start checks (16:20).** `regress --strict session-78-linux` and
+  `session-78-linux-nas` with `s93-start`, each under the lock: every
+  report equal to its baseline's apart from timing
+  (`work/s93/logs/start-regress-*.log`). Version 0's sweep 2026 and the
+  Stakka and Nocny scans in `work/s93/start`: the Nocny scan is
+  identical to session 91's (`work/s91/w`) apart from timings; the sweep
+  and the Stakka scan differ from `work/s91/cal`'s only in the rule's
+  text and the confident flags it sets, because session 91's calibration
+  reports were made under the provisional rule (12 hits) before the
+  registered one (40) existed; hits and windows are identical
+  (`work/s93/same_reports.py`). `scripts/check.sh` compiled master at
+  16:01, before this session's first edit (16:10).
+- **D4. How a variant is chosen and measured.** The hash's design is a
+  value of `Profile` (`hash::Design`), outside `Profile::id()`, so
+  version 0's store serves every variant of steps 3a, 3b, 3c (first
+  half) and 3d. The harness's global `--invariant-variant NAMES`
+  (names joined by `+`; `invariant/variant.rs`) chooses one for the
+  process; reports go to `reports/engine-invariant/variant-NAMES/`, so
+  version 0's paths and reports do not change. The scale path
+  (`invariant-nas`) refuses it. `invariant.rs` and `lines.rs` are not
+  changed: the query's fingerprints and the lookup reach the design
+  through the profile and `Index::near`. In `index.rs` the builder calls
+  `reference_triplets` (the query side may differ under `query-dense`),
+  and `near` returns the runs of up to 8 buckets (`Near`), because a
+  neighbour lookup reads several; with version 0 it reads one, as
+  before.
+- **D5. A variant's rule.** Hit counts move with the hash, so each
+  variant's rule is derived again from the calibration set by 0304's
+  procedure (D8 of brief 91), applied by `scripts/invariant-protocol.sh`
+  without judgment, and the panels run under it through the harness's
+  `--invariant-rule HITS,POSSIBLE` (`confidence::choose_invariant_rule`,
+  a process-wide choice that nothing in the product makes;
+  `INVARIANT_RULE` itself is unchanged). The possible tier is set 5
+  hits below the confident rule (version 0's width), since 0304 set it
+  by judging which false candidates are documented relations, which a
+  script cannot; the headline numbers use the confident rule only.
+- **D6. The screening's damages** (step 2) are made as `robust` makes
+  them: high-pass at 1 kHz and the broadcast processing as filters in
+  the render, then `limited`; the blend mixes the next excerpt drawn at
+  the same playback at the same RMS level (`robust`'s `mixed` at 0 dB),
+  then `limited`; each at `robust`'s turntable speeds 0.95 and 1.03.
+  Undamaged renders are made as before. `robust`'s high-pass and
+  broadcast strings, `mixed` and its two speeds became `pub(crate)`
+  without change.
+- **D7. The review of the code of steps 1-3** (Codex `gpt-6.2-sol`,
+  high; commit `d6db928`). Seven findings, all taken: (1) a calibration
+  query with no right detection made the derived rule 0 hits; it is now
+  reported, and the rule stays twice the strongest false candidate;
+  (2) a resumed protocol could mix profiles, builds and rules; the
+  directory now records each and refuses another, and the calibration
+  runs in a report directory of its own (`WORK/cal`) so that `calibrate`
+  reads only its four reports; (3) the table counted a held-out wrong
+  answer twice; wrong detections and held-out queries are now apart, and
+  the headline sums the reports' own wrong counts; (4) the script's
+  scratch-path check let `work` itself through, and a failed copy did
+  not stop the setup; both fixed, and the script is executable; (5) the
+  screening's stage counts compare fields, so a twin a neighbour lookup
+  recovers counted as lost: a count of kept twins whose lookup finds
+  their reference posting (`kept_and_met`) is beside them, and the blend
+  needs 2 files or more; (6) plain `event-survival` and `invariant-stats`
+  changed version 0's reports: damages now render only with `--variants`
+  and the query-side lookup cost is reported only with a variant chosen
+  (`--invariant-variant v0` names version 0's design for it); (7) the
+  set-aside limit reads only a lookup's own bucket: documented, and no
+  variant is measured with a bucket limit. Two style points (a doc
+  comment's place in `robust.rs`, unused names in the table script)
+  fixed. Build `work/bin/s93-a/` (`gunfinger-eval` `fa68e330dea8...`).
+
+## Registrations (step 3), before any screening result
+
+- **R0. The screening** (`gunfinger-eval --work work/s93/screen
+  event-survival --seed 2026 --files 24 --variants v0,<each variant>`,
+  every variant beside version 0 on the same renders: 24 recordings,
+  30 s lossless excerpts, the 15 turntable speeds, the 9 key-locked
+  tempos and the three damages at 0.95 and 1.03). The measure is true
+  hits per second of query (query hashes meeting their reference at the
+  true alignment), averaged within six groups of conditions: whole-bin
+  turntable speeds (the sweep's 9), half-bin speeds (6), key lock (9),
+  high-pass at 1 kHz, broadcast, the equal-level blend (2 each). Beside
+  it: postings per second of reference, and from `invariant-stats` on
+  the library the postings a lookup reads when the library's own
+  fingerprints are formed and kept as a query's (version 0: about 56).
+- **R1. A variant passes the screening** when all four hold: (1) its
+  hits per second rise by at least 5% over version 0's in the group or
+  groups it targets (below); (2) they fall by no more than 5% in the
+  whole-bin turntable group; (3) its postings per second of reference
+  stay within 5% of version 0's; (4) a lookup reads at most 3 times
+  version 0's postings. A variant that fails is reported as failed and
+  goes no further; its code leaves the tree at the end.
+- **3a. The magnitude bits.** `magnitude-none`: the three comparisons
+  removed. Target: every group (the mean of the six). Expected: more
+  hashes meet everywhere (0299: the magnitude order differs in 10.6% of
+  turntable twins, 13.4% under key lock), a lookup reads more postings
+  (up to the 8 times of a field that never varies; likely 2-4 times,
+  since two of the eight order values cannot occur). Failing: R1.
+  `magnitude-only-XY`: the single comparison that the screening's own
+  version 0 rows show differing least often over all undamaged
+  conditions pooled (turntable and key lock), chosen from the v0 run's
+  per-bit counts before any variant's numbers are read, and screened in
+  a second run with the same seed and files. Same target and bar.
+- **3b. The low octaves.** `quota-octave`: 4 of the 20 fingerprints per
+  second per octave of the anchor. `rank-octave`: partners and the
+  quota's energy by level against the mean of the octave's event points
+  within 1 s. Target: high-pass and broadcast (the mean of the two).
+  Expected: both keep more where the low octaves are cut; clean audio
+  loses little. Failing: R1.
+- **3c. Finer frequency, first half.** `neighbours-intervals`: an
+  interval at a class edge also reads the next class.
+  `neighbours-band`: those, and an anchor within 9 bins of a band edge
+  also reads the next band. Target: the half-bin group for the first;
+  the half-bin and whole-bin turntable groups (mean) for the second, as
+  the band moves under a speed of several bins. Expected: half-bin
+  speeds rise towards whole-bin ones, at the price of 1.5-3 times the
+  postings read. Failing: R1. The second half (event points refined
+  below a bin, a store of its own) is not attempted (D2).
+- **3d. Partners and density.** `partners-3`: three partners, every
+  pair a triplet, the same quota. Target: the three damage groups
+  (mean). `query-dense`: no quota on the query side. Target: every group
+  (mean); its lookups per second of query rise with its fingerprints
+  (reported beside it), and R1 (4) reads postings per lookup. Expected:
+  more true hits per second, most under damage. Failing: R1.
+- **The combination.** Every variant that passes, together (where two
+  set one value, the one with the larger gain in its target), screened
+  once more against version 0 in the same way, then run through the
+  protocol (step 4) whatever its screening shows. If none passes, the
+  combination is empty and step 4 reports version 0's reproduction
+  alone, with the variant of largest mean gain run as a check if time
+  allows.
+- **R2. The criterion for version 1 (step 5), before step 4's runs.** A
+  profile is recommended as version 1 when, under its own rule derived
+  by the protocol (D5), all three hold against version 0's protocol run
+  of this session (`work/s93/p-v0`, expected to reproduce session 91's
+  4,950, none and 149): (1) more confident right answers on the panels
+  with exact truth (the sweeps of seeds 2026-2029, the half-bin speeds,
+  key lock, `robust`, the generated mixes' plays and the three scans);
+  (2) no confident wrong answer on an unrelated recording on those
+  panels; (3) no more shared-panel queries naming a related version
+  confidently with the played file left out (both panels' development
+  halves). Of several that meet it, the one with the most confident
+  right answers; at equal counts, the fewer related versions. If none
+  meets it, version 0 stays the recommendation, and that is the result.
+
+## Running now
+
+- 16:35: `work/s93/p-v0` (`scripts/invariant-protocol.sh v0 work/s93/p-v0
+  work/bin/s93-a 12`, tmux `s93-pv0`, logs `work/s93/p-v0/logs/`) and the
+  screening (`work/s93/screen.sh`, tmux `s93-screen`, log
+  `work/s93/logs/screen.log`).
