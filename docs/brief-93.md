@@ -322,8 +322,12 @@ conservative option, write it down here and continue.
 
 ## Running now
 
-- 18:25: `work/s93/p-check-band-dense` (D11; `scripts/invariant-protocol.sh
+- 18:20: `work/s93/p-check-band-dense` (D11; `scripts/invariant-protocol.sh
   neighbours-band+query-dense work/s93/p-check-band-dense work/bin/s93-a 12`,
   tmux `s93-p-check`, log `work/s93/logs/p-check-band-dense.log`), at the
   shared panels; and the review of D12's code and the protocol script's
   setup rewrite (Codex).
+- 18:26: the final checks (`work/s93/final.sh`, tmux `s93-final`, logs
+  `work/s93/logs/final-*.log`): both regressions with `work/bin/s93-final`
+  (code of `7993740`, toolchain 1.98.0) under the shared lock, version 0's
+  sweep 2026 and two scans in `work/s93/final`, then `scripts/check.sh`.

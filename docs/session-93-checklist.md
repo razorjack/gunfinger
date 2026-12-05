@@ -7,23 +7,27 @@ for scope and rules.
 ## First
 
 - [x] Reading (CLAUDE.md's list, item 16; the harness's invariant commands)
-- [~] Brief, checklist and `CLAUDE.md` committed
-- [~] Start checks: `work/bin/s93-start` built; `scripts/check.sh`; both
+- [x] Brief, checklist and `CLAUDE.md` committed
+- [x] Start checks: `work/bin/s93-start` built; `scripts/check.sh`; both
   regressions under the lock; version 0's sweep 2026 and two scans
-  identical to session 91's
+  identical to session 91's (D3; the reports differ only in the rule's
+  text)
 
 ## Steps
 
-- [ ] 1. The protocol script, checked by reproducing session 91's numbers
-  for version 0
-- [ ] 2. `event-survival` under damage (high-pass 1 kHz, broadcast, an
+- [x] 1. The protocol script, checked by reproducing session 91's numbers
+  for version 0 (0341: 4,950 right, 0 wrong, 149 related)
+- [x] 2. `event-survival` under damage (high-pass 1 kHz, broadcast, an
   equal-level blend), true hits per second beside postings per second
-- [ ] 3. The variants (a magnitude bits; b low octaves; c finer frequency;
+- [x] 3. The variants (a magnitude bits; b low octaves; c finer frequency;
   d partners and density), each registered and committed before its
-  screening run; the combination of those that pass
-- [ ] 4. The protocol for the passing variants and the combination, the
-  rule derived again for each
-- [ ] 5. The recommendation, by a criterion registered before step 4's runs
-- [ ] 6. The count under a condition on supported time (no change)
-- [ ] 7. Experiments (0340 and up); roadmap, design note, `AGENTS.md`
-- [ ] 8. Wrap-up: notes and handoff, status, final checks, commit
+  screening run; the combination of those that pass (R0, R1; 0340).
+  Frequency read finer than a bin (c2, refined event points) was not
+  attempted: it changes the event points and needs a store of its own (D2)
+- [x] 4. The protocol for the passing variants and the combination, the
+  rule derived again for each (0343)
+- [x] 5. The recommendation, by a criterion registered before step 4's runs
+  (R2; 0344: `query-dense`)
+- [x] 6. The count under a condition on supported time (no change; 0342)
+- [~] 7. Experiments (0340 and up); roadmap, design note, `AGENTS.md`
+- [~] 8. Wrap-up: notes and handoff, status, final checks, commit
