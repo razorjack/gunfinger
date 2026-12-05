@@ -1,0 +1,48 @@
+{
+ "command": "gunfinger-eval --work work/s89/w --engine ENGINE query-cost --seed 2026 --queries 10",
+ "build": "work/bin/s89-c (1ab9596)",
+ "runs": [
+  {
+   "engine": "invariant",
+   "run": 1,
+   "line": "invariant: 90 queries of 30 s, one at a time on one thread: analysis 0.1186 s, search 0.0126 s (decode 0.123 s apart); total median 0.1279 s, slowest 0.1611 s"
+  },
+  {
+   "engine": "invariant",
+   "run": 2,
+   "line": "invariant: 90 queries of 30 s, one at a time on one thread: analysis 0.1183 s, search 0.0125 s (decode 0.124 s apart); total median 0.1273 s, slowest 0.1656 s"
+  },
+  {
+   "engine": "ladder",
+   "run": 1,
+   "line": "ladder: 90 queries of 30 s, one at a time on one thread: search 0.4799 s (decode 0.120 s apart); total median 0.4773 s, slowest 0.5134 s"
+  },
+  {
+   "engine": "ladder",
+   "run": 2,
+   "line": "ladder: 90 queries of 30 s, one at a time on one thread: search 0.5185 s (decode 0.133 s apart); total median 0.5275 s, slowest 0.5797 s"
+  }
+ ],
+ "last_reports": {
+  "invariant": {
+   "engine": "invariant",
+   "queries": 90,
+   "excerpt_seconds": 30.0,
+   "mean_decode_seconds": 0.12365885627777777,
+   "mean_analysis_seconds": 0.11833975442222218,
+   "mean_search_seconds": 0.012508692688888885,
+   "median_total_seconds": 0.12729823299999998,
+   "slowest_total_seconds": 0.165568643
+  },
+  "ladder": {
+   "engine": "ladder",
+   "queries": 90,
+   "excerpt_seconds": 30.0,
+   "mean_decode_seconds": 0.13305394124444453,
+   "mean_analysis_seconds": null,
+   "mean_search_seconds": 0.5185435858222222,
+   "median_total_seconds": 0.527535821,
+   "slowest_total_seconds": 0.579694489
+  }
+ }
+}
