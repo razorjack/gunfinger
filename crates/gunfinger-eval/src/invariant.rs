@@ -6,6 +6,7 @@ pub mod in_place;
 pub mod margin;
 pub mod scale;
 pub mod survival;
+pub mod variant;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -245,7 +246,7 @@ pub fn records(library: &Library, store: &PeakStore) -> Result<Vec<PeakRecord>, 
 /// The index of `records` and the seconds it took to build.
 fn build_index(records: &[PeakRecord]) -> Result<(Index, f64), String> {
     let started = Instant::now();
-    let index = Index::build(records, &PROFILE).map_err(|error| error.to_string())?;
+    let index = Index::build(records, &variant::profile()).map_err(|error| error.to_string())?;
     Ok((index, started.elapsed().as_secs_f64()))
 }
 
@@ -275,6 +276,13 @@ pub struct IndexStats {
     /// The postings a lookup reads, averaged over lookups of the index's
     /// own hashes: the bucket's postings within the ratio's window.
     pub mean_postings_per_lookup: f64,
+    /// The postings a lookup reads when each record's triplets are formed,
+    /// kept and looked up as a query's (`index_stats` with a variant
+    /// chosen, `v0` among them; brief 93):
+    /// what a variant's lookup costs, neighbours and the query's quota
+    /// included.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mean_postings_per_query_lookup: Option<f64>,
     pub octaves: Vec<Octave>,
 }
 
@@ -323,7 +331,22 @@ pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
     for record in records {
         sums.add(record);
     }
-    Ok(stats_of(&index, build_seconds, &sums))
+    let stats = stats_of(&index, build_seconds, &sums);
+    if !variant::chosen() {
+        return Ok(stats);
+    }
+    let profile = variant::profile();
+    let (mut lookups, mut read) = (0_u64, 0_u64);
+    for record in records {
+        for fingerprint in invariant::fingerprints(&record.peaks, &profile) {
+            lookups += 1;
+            read += index.near(fingerprint.hash).len() as u64;
+        }
+    }
+    Ok(IndexStats {
+        mean_postings_per_query_lookup: Some(read as f64 / lookups.max(1) as f64),
+        ..stats
+    })
 }
 
 /// The statistics of `index`, built in `build_seconds` from records
@@ -376,8 +399,8 @@ pub fn stats_of(index: &Index, build_seconds: f64, sums: &RecordSums) -> IndexSt
     };
     let fullest: usize = sizes.iter().rev().take(buckets / 100).sum();
     IndexStats {
-        profile: PROFILE.id(),
-        design: invariant::design(),
+        profile: variant::profile_label(),
+        design: variant::design_label(),
         files,
         audio_seconds,
         event_points,
@@ -395,6 +418,7 @@ pub fn stats_of(index: &Index, build_seconds: f64, sums: &RecordSums) -> IndexSt
         largest_bucket: sizes.last().copied().unwrap_or(0),
         share_in_fullest_percent: 100.0 * fullest as f64 / postings.max(1) as f64,
         mean_postings_per_lookup: lookups as f64 / postings.max(1) as f64,
+        mean_postings_per_query_lookup: None,
         octaves,
     }
 }
@@ -416,6 +440,12 @@ pub fn print_index_stats(stats: &IndexStats) {
         stats.bytes_per_posting,
         stats.build_seconds
     );
+    if let Some(read) = stats.mean_postings_per_query_lookup {
+        println!(
+            "a lookup of the library's own fingerprints, formed and kept as a query's, reads {read:.1} postings ({})",
+            stats.design
+        );
+    }
     println!(
         "buckets: {} of {} in use; postings per bucket in use: mean {:.2}, median {}, 99th percentile {}, largest {}; the fullest 1% of buckets hold {:.1}% of the postings",
         stats.buckets_in_use,
@@ -641,7 +671,7 @@ pub fn sweep_on(
         ..
     } = *options;
     let Plan { held_out, draws } = plan;
-    let front_end = FrontEnd::new(PROFILE);
+    let front_end = FrontEnd::new(variant::profile());
     let renders = sweep_renders(library, draws, speeds, work, seed, jobs)?;
 
     // One excerpt per thread, each analysed and searched on one thread.
@@ -683,8 +713,8 @@ pub fn sweep_on(
         answers.iter().map(of).sum::<f64>() / answers.len().max(1) as f64
     };
     Ok(InvariantSweep {
-        design: invariant::design(),
-        profile: PROFILE.id(),
+        design: variant::design_label(),
+        profile: variant::profile_label(),
         rule: gunfinger_core::confidence::Pass::Invariant
             .rule()
             .to_string(),
@@ -981,7 +1011,7 @@ pub fn scan_on(
         tracks: left_out_tracks,
         assets: left_out_assets,
     } = left_out;
-    let front_end = FrontEnd::new(PROFILE);
+    let front_end = FrontEnd::new(variant::profile());
     let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
         .map_err(|error| error.to_string())?;
     let answer = answer(&front_end, index, search, &audio.samples, jobs);
@@ -1013,8 +1043,8 @@ pub fn scan_on(
     let detected = |found: &[Found]| found.iter().map(Detected::from).collect();
     Ok(InvariantScan {
         set: set_name.to_owned(),
-        design: invariant::design(),
-        profile: PROFILE.id(),
+        design: variant::design_label(),
+        profile: variant::profile_label(),
         rule: gunfinger_core::confidence::Pass::Invariant
             .rule()
             .to_string(),
@@ -1190,7 +1220,7 @@ pub fn cost_of_invariant(
     held_out: &BTreeSet<String>,
     renders: &[(&Draw, f64, PathBuf)],
 ) -> Result<Cost, String> {
-    let front_end = FrontEnd::new(PROFILE);
+    let front_end = FrontEnd::new(variant::profile());
     let indexed: Vec<PeakRecord> = records(library, store)?
         .into_iter()
         .filter(|record| !held_out.contains(&record.header.source.path))

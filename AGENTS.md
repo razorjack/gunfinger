@@ -128,7 +128,9 @@ while it is measured; the product CLI does not use it.
 constant-Q transform (Brown & Puckette's kernels on the core's FFT),
 `events` picks event points (the maxima of tiles, refined once), `hash`
 makes triplets of an anchor and its partners and packs each into a hash
-that a change of speed leaves alone, `index` files the hashes in
+that a change of speed leaves alone (its `Design`, a value of the
+profile outside the records' identifier, holds version 0's choices and
+the opt-in variants of brief 93), `index` files the hashes in
 buckets with the time ratio in the posting, for near-exact lookups, and
 `lines` aligns one asset's hits in one window by trying the ladder's
 speeds as slopes. Its lines go through `search`'s `chains`, and its
@@ -250,7 +252,16 @@ reads the invariant mixes reports); `invariant-other-store` gives a few
 files of the other library invariant records for `shared`.
 `invariant::margin` is `calibrate --engine invariant`. `sweep --speeds
 half-bin|key-lock` plays the panel at the half-bin speeds or key-locked,
-for either engine (brief 91).
+for either engine (brief 91). `invariant::variant` names the hash's
+variants: the global `--invariant-variant NAMES` measures one (reports
+under `reports/engine-invariant/variant-NAMES/`), `--invariant-rule`
+sets the rule it is measured under, and `event-survival --variants`
+screens several beside version 0, under speed and under three damages
+(brief 93). `scripts/invariant-protocol.sh PROFILE WORK BUILD` runs the
+engine's whole 262-track protocol for one profile in a scratch
+directory, derives its rule from the calibration set, and writes the
+table of `scripts/analysis/invariant_protocol.py` beside version 0's and
+the ladder's.
 `audition` is the listening tool (below). `platform` names the
 system, for the few programs that only macOS or only Linux has (ADR
 0020).

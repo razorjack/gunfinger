@@ -17,8 +17,8 @@ use super::events::LEVEL_ORIGIN_DB;
 use super::profile::Profile;
 use crate::peaks::Peak;
 
-/// Partners per anchor. With more than two, an anchor gives a fingerprint
-/// for every pair of them.
+/// Partners per anchor in version 0. With more than two, an anchor gives
+/// a fingerprint for every pair of them.
 pub const PARTNERS: usize = 2;
 /// The box an anchor's partners lie in: this many steps after it at most
 /// (1.02 s), and this many bins above or below it at most.
@@ -46,6 +46,27 @@ pub const HASH_BITS: u32 =
 pub const RATIO_LEVELS: u32 = (1 << RATIO_BITS) - 1;
 /// Frequency differences are kept in classes of this many bins.
 const INTERVAL_CLASS_BINS: u16 = 4;
+/// The bits above the ratio that name a bucket.
+const BUCKET_BITS: u32 = HASH_BITS - RATIO_BITS;
+/// Flags above the hash's fields, set only under `Neighbours` other than
+/// `None`: which neighbouring classes of the frequency fields a lookup
+/// reads as well. They are the query's knowledge of where its exact bins
+/// lie in their classes, and no part of a bucket.
+const LOWER_DOWN: u32 = 1 << HASH_BITS;
+const LOWER_UP: u32 = 1 << (HASH_BITS + 1);
+const UPPER_DOWN: u32 = 1 << (HASH_BITS + 2);
+const UPPER_UP: u32 = 1 << (HASH_BITS + 3);
+const BAND_DOWN: u32 = 1 << (HASH_BITS + 4);
+const BAND_UP: u32 = 1 << (HASH_BITS + 5);
+const _: () = assert!(HASH_BITS + 6 <= 32);
+/// Under `Neighbours::IntervalsAndBand`, an anchor this close to its
+/// band's edge, in bins, is looked up in the neighbouring band too: the
+/// most a turntable within 8% moves a frequency (8.66 bins), rounded up.
+const BAND_EDGE_BINS: usize = 9;
+/// Under `Ranking::BandRelative`, a point's level is taken against the
+/// mean level of its octave's event points within this many steps (1 s)
+/// either side, itself included.
+const RELATIVE_STEPS: u32 = 125;
 
 // Both partners lie within `BOX_BINS` of the anchor, so they are at most
 // twice that apart.
@@ -53,12 +74,133 @@ const _: () = assert!(BOX_BINS / INTERVAL_CLASS_BINS < 1 << LOWER_INTERVAL_BITS)
 const _: () = assert!(2 * BOX_BINS / INTERVAL_CLASS_BINS < 1 << UPPER_INTERVAL_BITS);
 const _: () = assert!(BANDS <= 1 << BAND_BITS);
 
-/// The hash design as reports record it: results made under another design
-/// are not comparable.
+/// Version 0's hash design as reports record it: results made under
+/// another design are not comparable.
 pub fn design() -> String {
-    format!(
-        "triplets-v0 partners={PARTNERS}/loudest box={BOX_STEPS}x{BOX_BINS} span>={MIN_SPAN_STEPS} quota={FINGERPRINTS_PER_SECOND}/s intervals=/{INTERVAL_CLASS_BINS} bands={BANDS} ratio={RATIO_BITS}bit"
-    )
+    Design::VERSION_0.id()
+}
+
+/// How triplets are formed, kept, hashed and looked up. Version 0 is the
+/// design note's (O11-O18); every other value is an opt-in variant (brief
+/// 93), which changes no event point, so a store of version 0's serves
+/// it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Design {
+    /// Partners per anchor: every pair of them makes a triplet.
+    pub partners: usize,
+    pub magnitude: Magnitude,
+    pub quota: Quota,
+    pub ranking: Ranking,
+    /// Whether a query keeps only its quota's triplets, as the reference
+    /// does; without it a query hashes every triplet it forms.
+    pub query_quota: bool,
+    pub neighbours: Neighbours,
+}
+
+/// Which of the three magnitude comparisons a hash keeps; those it drops
+/// read as "not greater".
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Magnitude {
+    All,
+    One(MagnitudeBit),
+    None,
+}
+
+/// One magnitude comparison, by its place in the field.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MagnitudeBit {
+    /// `m3 > m2`, the field's highest bit.
+    ThirdOverSecond,
+    /// `m3 > m1`.
+    ThirdOverFirst,
+    /// `m1 > m2`, the lowest bit.
+    FirstOverSecond,
+}
+
+impl MagnitudeBit {
+    fn mask(self) -> u32 {
+        match self {
+            MagnitudeBit::ThirdOverSecond => 0b100,
+            MagnitudeBit::ThirdOverFirst => 0b010,
+            MagnitudeBit::FirstOverSecond => 0b001,
+        }
+    }
+}
+
+/// How the fingerprints of a second are kept.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Quota {
+    /// `FINGERPRINTS_PER_SECOND` in all.
+    PerSecond,
+    /// An equal share of `FINGERPRINTS_PER_SECOND` per octave of the
+    /// anchor, so that an octave a filter weakens keeps its share.
+    PerOctave,
+}
+
+/// The level partners are chosen by and the quota's energy is summed
+/// from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Ranking {
+    /// The stored level.
+    Level,
+    /// The level against the mean of its octave's event points within
+    /// `RELATIVE_STEPS`: a filter that lowers an octave as a whole leaves
+    /// the ranking within it unchanged.
+    BandRelative,
+}
+
+/// Which neighbouring values of the frequency fields a lookup reads too.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Neighbours {
+    None,
+    /// The next class of an interval whose exact bins lie at a class's
+    /// edge, where one bin of error crosses it.
+    Intervals,
+    /// Those, and the next band of an anchor within `BAND_EDGE_BINS` of
+    /// its band's edge.
+    IntervalsAndBand,
+}
+
+impl Design {
+    pub const VERSION_0: Design = Design {
+        partners: PARTNERS,
+        magnitude: Magnitude::All,
+        quota: Quota::PerSecond,
+        ranking: Ranking::Level,
+        query_quota: true,
+        neighbours: Neighbours::None,
+    };
+
+    /// The design as reports record it: version 0's text, then each value
+    /// that differs from version 0's.
+    pub fn id(&self) -> String {
+        let mut id = format!(
+            "triplets-v0 partners={}/loudest box={BOX_STEPS}x{BOX_BINS} span>={MIN_SPAN_STEPS} quota={FINGERPRINTS_PER_SECOND}/s intervals=/{INTERVAL_CLASS_BINS} bands={BANDS} ratio={RATIO_BITS}bit",
+            self.partners
+        );
+        match self.magnitude {
+            Magnitude::All => {}
+            Magnitude::One(bit) => id.push_str(&format!(" magnitude=only-{:03b}", bit.mask())),
+            Magnitude::None => id.push_str(" magnitude=none"),
+        }
+        if self.quota == Quota::PerOctave {
+            id.push_str(" quota-per=octave");
+        }
+        if self.ranking == Ranking::BandRelative {
+            id.push_str(&format!(" ranking=octave-relative+-{RELATIVE_STEPS}"));
+        }
+        if !self.query_quota {
+            id.push_str(" query-quota=none");
+        }
+        match self.neighbours {
+            Neighbours::None => {}
+            Neighbours::Intervals => id.push_str(" neighbours=intervals"),
+            Neighbours::IntervalsAndBand => {
+                id.push_str(&format!(" neighbours=intervals,band+-{BAND_EDGE_BINS}"));
+            }
+        }
+        id
+    }
 }
 
 /// An event point as hashing reads it.
@@ -124,28 +266,92 @@ impl Triplet {
         let (m1, m2, m3) = (first.level, second.level, third.level);
         let order =
             |a: bool, b: bool, c: bool| u32::from(a) << 2 | u32::from(b) << 1 | u32::from(c);
+        let magnitude_order = order(m3 > m2, m3 > m1, m1 > m2);
         Fields {
             upper_interval: u32::from(f3.abs_diff(f2) / INTERVAL_CLASS_BINS),
             lower_interval: u32::from(f2.abs_diff(f1) / INTERVAL_CLASS_BINS),
-            band: (usize::from(f1) * BANDS / profile.bins) as u32,
+            band: band_of(f1, profile),
             later_gap_longer: t3 - t2 > t2 - t1,
-            magnitude_order: order(m3 > m2, m3 > m1, m1 > m2),
+            magnitude_order: match profile.hash.magnitude {
+                Magnitude::All => magnitude_order,
+                Magnitude::One(bit) => magnitude_order & bit.mask(),
+                Magnitude::None => 0,
+            },
             frequency_order: order(f3 > f1, f3 > f2, f1 > f2),
             ratio: ratio_level(t2 - t1, t3 - t1),
         }
     }
 
+    /// The packed fields, with the flags of `Neighbours` above them when
+    /// the design looks neighbours up.
     pub fn hash(&self, profile: &Profile) -> TripletHash {
-        self.fields(profile).pack()
+        let TripletHash(packed) = self.fields(profile).pack();
+        TripletHash(packed | self.neighbour_flags(profile))
     }
 
-    /// The sum of the three points' energies, 1 for a full-scale sinusoid.
-    fn energy(&self) -> f64 {
-        self.0
-            .iter()
-            .map(|point| 10.0_f64.powf(f64::from(point.level) / 10.0))
-            .sum()
+    /// Which neighbouring classes a lookup of this triplet reads too. An
+    /// interval of exact bins `4c` may read `4c - 1` (class `c - 1`) after
+    /// one bin of error, and `4c + 3` may read `4c + 4` (class `c + 1`); a
+    /// class beyond its field's range is never flagged.
+    fn neighbour_flags(&self, profile: &Profile) -> u32 {
+        if profile.hash.neighbours == Neighbours::None {
+            return 0;
+        }
+        let [first, second, third] = self.0;
+        let interval = |difference: u16, bits: u32, down: u32, up: u32| {
+            let class = difference / INTERVAL_CLASS_BINS;
+            let mut flags = 0;
+            if difference.is_multiple_of(INTERVAL_CLASS_BINS) && class > 0 {
+                flags |= down;
+            }
+            if difference % INTERVAL_CLASS_BINS == INTERVAL_CLASS_BINS - 1
+                && u32::from(class) + 1 < 1 << bits
+            {
+                flags |= up;
+            }
+            flags
+        };
+        let mut flags = interval(
+            second.bin.abs_diff(first.bin),
+            LOWER_INTERVAL_BITS,
+            LOWER_DOWN,
+            LOWER_UP,
+        ) | interval(
+            third.bin.abs_diff(second.bin),
+            UPPER_INTERVAL_BITS,
+            UPPER_DOWN,
+            UPPER_UP,
+        );
+        if profile.hash.neighbours == Neighbours::IntervalsAndBand {
+            let band = band_of(first.bin, profile) as usize;
+            let bin = usize::from(first.bin);
+            if band > 0 && bin - band_start(band, profile) < BAND_EDGE_BINS {
+                flags |= BAND_DOWN;
+            }
+            if band + 1 < BANDS && band_start(band + 1, profile) - bin <= BAND_EDGE_BINS {
+                flags |= BAND_UP;
+            }
+        }
+        flags
     }
+}
+
+/// The band of bin `bin`: the bins cut into `BANDS` equal parts.
+fn band_of(bin: u16, profile: &Profile) -> u32 {
+    (usize::from(bin) * BANDS / profile.bins) as u32
+}
+
+/// The first bin of band `band`.
+fn band_start(band: usize, profile: &Profile) -> usize {
+    (band * profile.bins).div_ceil(BANDS)
+}
+
+/// The sum of three levels' energies, 1 for a full-scale sinusoid.
+fn energy(levels: [f32; 3]) -> f64 {
+    levels
+        .iter()
+        .map(|level| 10.0_f64.powf(f64::from(*level) / 10.0))
+        .sum()
 }
 
 /// `part / whole` in the ratio's levels, rounded to the nearest (halves
@@ -167,10 +373,35 @@ impl Fields {
 }
 
 impl TripletHash {
-    /// Everything above the ratio: what a near-exact lookup matches
+    /// The fields above the ratio: what a near-exact lookup matches
     /// exactly.
     pub fn bucket(self) -> u32 {
-        self.0 >> RATIO_BITS
+        (self.0 >> RATIO_BITS) & ((1 << BUCKET_BITS) - 1)
+    }
+
+    /// The buckets a lookup reads: its own, then those its flags name, each
+    /// combination of the flagged fields' values once (at most 8).
+    pub fn buckets(self) -> impl Iterator<Item = u32> {
+        let (fields, flags) = (self.fields(), self.0);
+        let values = move |field: u32, down: u32, up: u32| {
+            let below = (flags & down != 0).then(|| field - 1);
+            let above = (flags & up != 0).then(|| field + 1);
+            [Some(field), below, above].into_iter().flatten()
+        };
+        values(fields.upper_interval, UPPER_DOWN, UPPER_UP).flat_map(move |upper_interval| {
+            values(fields.lower_interval, LOWER_DOWN, LOWER_UP).flat_map(move |lower_interval| {
+                values(fields.band, BAND_DOWN, BAND_UP).map(move |band| {
+                    Fields {
+                        upper_interval,
+                        lower_interval,
+                        band,
+                        ..fields
+                    }
+                    .pack()
+                    .bucket()
+                })
+            })
+        })
     }
 
     pub fn ratio(self) -> u32 {
@@ -203,24 +434,46 @@ impl TripletHash {
     }
 }
 
-/// The triplets of `points` (ordered by step, then bin) that are hashed,
+/// The triplets a query hashes from `points` (ordered by step, then bin),
+/// in the order of their anchors: the reference's (`reference_triplets`),
+/// or every candidate when the design keeps no quota on the query side.
+pub fn triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
+    let candidates = scored_candidates(points, profile);
+    if profile.hash.query_quota {
+        within_quota(&candidates, profile)
+    } else {
+        candidates.into_iter().map(|(triplet, _)| triplet).collect()
+    }
+}
+
+/// The triplets the index holds of `points` (ordered by step, then bin),
 /// in the order of their anchors: every anchor's, less those a second's
 /// quota leaves out.
-pub fn triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
-    within_quota(&candidates(points), profile)
+pub fn reference_triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
+    within_quota(&scored_candidates(points, profile), profile)
 }
 
 /// Every anchor with each pair of its partners, when the three span
 /// enough steps.
-pub fn candidates(points: &[EventPoint]) -> Vec<Triplet> {
+pub fn candidates(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
+    scored_candidates(points, profile)
+        .into_iter()
+        .map(|(triplet, _)| triplet)
+        .collect()
+}
+
+/// `candidates`, each with the energy the quota ranks it by.
+fn scored_candidates(points: &[EventPoint], profile: &Profile) -> Vec<(Triplet, f64)> {
+    let levels = ranking_levels(points, profile);
     let mut triplets = Vec::new();
     for anchor in 0..points.len() {
-        let partners = partners(points, anchor);
+        let partners = partners(points, &levels, anchor, profile.hash.partners);
         for (position, &second) in partners.iter().enumerate() {
             for &third in &partners[position + 1..] {
-                let triplet = Triplet([points[anchor], second, third]);
+                let triplet = Triplet([points[anchor], points[second], points[third]]);
                 if triplet.span() >= MIN_SPAN_STEPS {
-                    triplets.push(triplet);
+                    let energy = energy([levels[anchor], levels[second], levels[third]]);
+                    triplets.push((triplet, energy));
                 }
             }
         }
@@ -228,47 +481,102 @@ pub fn candidates(points: &[EventPoint]) -> Vec<Triplet> {
     triplets
 }
 
-/// The loudest `PARTNERS` points in the box after `points[anchor]`, in
-/// order of time (then bin). Of equally loud points the earlier, then the
-/// lower, is taken. A change of speed alters the choice only where a
-/// partner crosses the box's far end.
-fn partners(points: &[EventPoint], anchor: usize) -> Vec<EventPoint> {
+/// The level each point is ranked by under the design's `Ranking`.
+fn ranking_levels(points: &[EventPoint], profile: &Profile) -> Vec<f32> {
+    match profile.hash.ranking {
+        Ranking::Level => points.iter().map(|point| point.level).collect(),
+        Ranking::BandRelative => octave_relative_levels(points, profile),
+    }
+}
+
+/// Each point's level less the mean level of its octave's points within
+/// `RELATIVE_STEPS` either side (itself included), in dB.
+fn octave_relative_levels(points: &[EventPoint], profile: &Profile) -> Vec<f32> {
+    let octave = |point: &EventPoint| usize::from(point.bin) / profile.bins_per_octave as usize;
+    let octaves = profile.bins.div_ceil(profile.bins_per_octave as usize);
+    let mut relative = vec![0.0; points.len()];
+    for of in 0..octaves {
+        let members: Vec<usize> = (0..points.len())
+            .filter(|&position| octave(&points[position]) == of)
+            .collect();
+        // Running sums over the members, which are in step order.
+        let mut sums = vec![0.0_f64; members.len() + 1];
+        for (number, &position) in members.iter().enumerate() {
+            sums[number + 1] = sums[number] + f64::from(points[position].level);
+        }
+        let (mut from, mut to) = (0, 0);
+        for (number, &position) in members.iter().enumerate() {
+            let step = points[position].step;
+            while points[members[from]].step + RELATIVE_STEPS < step {
+                from += 1;
+            }
+            to = to.max(number + 1);
+            while to < members.len() && points[members[to]].step <= step + RELATIVE_STEPS {
+                to += 1;
+            }
+            let mean = (sums[to] - sums[from]) / (to - from) as f64;
+            relative[position] = (f64::from(points[position].level) - mean) as f32;
+        }
+    }
+    relative
+}
+
+/// The `count` points of the box after `points[anchor]` that rank highest
+/// by `levels`, as positions in `points` in order of time (then bin). Of
+/// equal levels the earlier, then the lower, is taken. A change of speed
+/// alters the choice only where a partner crosses the box's far end.
+fn partners(points: &[EventPoint], levels: &[f32], anchor: usize, count: usize) -> Vec<usize> {
     let from = points[anchor];
-    let mut inside: Vec<EventPoint> = points[anchor + 1..]
-        .iter()
-        .take_while(|point| point.step - from.step <= BOX_STEPS)
-        .filter(|point| point.step > from.step && point.bin.abs_diff(from.bin) <= BOX_BINS)
-        .copied()
+    let mut inside: Vec<usize> = (anchor + 1..points.len())
+        .take_while(|&position| points[position].step - from.step <= BOX_STEPS)
+        .filter(|&position| {
+            let point = points[position];
+            point.step > from.step && point.bin.abs_diff(from.bin) <= BOX_BINS
+        })
         .collect();
-    inside.sort_by(|a, b| {
-        b.level
-            .total_cmp(&a.level)
-            .then(a.step.cmp(&b.step))
-            .then(a.bin.cmp(&b.bin))
+    inside.sort_by(|&a, &b| {
+        levels[b]
+            .total_cmp(&levels[a])
+            .then(points[a].step.cmp(&points[b].step))
+            .then(points[a].bin.cmp(&points[b].bin))
     });
-    inside.truncate(PARTNERS);
-    inside.sort_by_key(|point| (point.step, point.bin));
+    inside.truncate(count);
+    inside.sort_by_key(|&position| (points[position].step, points[position].bin));
     inside
 }
 
 /// `candidates` (in anchor order) less those their second's quota leaves
 /// out: of the triplets whose anchors lie in one whole second, the
-/// `FINGERPRINTS_PER_SECOND` with the most energy stay, the earlier of
-/// equals (Six & Leman 2014, §2.1).
-fn within_quota(candidates: &[Triplet], profile: &Profile) -> Vec<Triplet> {
+/// `FINGERPRINTS_PER_SECOND` with the most energy stay (under
+/// `Quota::PerOctave`, an equal share per octave of the anchor), the
+/// earlier of equals (Six & Leman 2014, §2.1).
+fn within_quota(candidates: &[(Triplet, f64)], profile: &Profile) -> Vec<Triplet> {
     let second = |triplet: &Triplet| profile.seconds(f64::from(triplet.0[0].step)) as u64;
+    let group = |triplet: &Triplet| match profile.hash.quota {
+        Quota::PerSecond => 0,
+        Quota::PerOctave => usize::from(triplet.0[0].bin) / profile.bins_per_octave as usize,
+    };
+    let share = match profile.hash.quota {
+        Quota::PerSecond => FINGERPRINTS_PER_SECOND,
+        Quota::PerOctave => {
+            FINGERPRINTS_PER_SECOND / profile.bins.div_ceil(profile.bins_per_octave as usize)
+        }
+    };
     let mut kept = Vec::new();
-    for same_second in candidates.chunk_by(|a, b| second(a) == second(b)) {
+    for same_second in candidates.chunk_by(|(a, _), (b, _)| second(a) == second(b)) {
         let mut ranked: Vec<usize> = (0..same_second.len()).collect();
         ranked.sort_by(|&a, &b| {
-            same_second[b]
-                .energy()
-                .total_cmp(&same_second[a].energy())
+            group(&same_second[a].0)
+                .cmp(&group(&same_second[b].0))
+                .then(same_second[b].1.total_cmp(&same_second[a].1))
                 .then(a.cmp(&b))
         });
-        ranked.truncate(FINGERPRINTS_PER_SECOND);
-        ranked.sort_unstable();
-        kept.extend(ranked.into_iter().map(|position| same_second[position]));
+        let mut chosen: Vec<usize> = ranked
+            .chunk_by(|&a, &b| group(&same_second[a].0) == group(&same_second[b].0))
+            .flat_map(|same_group| same_group.iter().take(share).copied())
+            .collect();
+        chosen.sort_unstable();
+        kept.extend(chosen.into_iter().map(|position| same_second[position].0));
     }
     kept
 }
@@ -435,7 +743,7 @@ mod tests {
         let mut sorted = points;
         sorted.sort_by_key(|point| (point.step, point.bin));
 
-        let of_first: Vec<Triplet> = candidates(&sorted)
+        let of_first: Vec<Triplet> = candidates(&sorted, &PROFILE)
             .into_iter()
             .filter(|triplet| triplet.0[0] == points[0])
             .collect();
@@ -453,7 +761,7 @@ mod tests {
         ];
         // Each of the first two takes the two later points.
         assert_eq!(
-            candidates(&same_step),
+            candidates(&same_step, &PROFILE),
             [
                 Triplet([same_step[0], same_step[2], same_step[3]]),
                 Triplet([same_step[1], same_step[2], same_step[3]]),
@@ -465,13 +773,13 @@ mod tests {
             point(15, 110, -9.0),
             point(25, 120, -9.0),
         ];
-        assert_eq!(candidates(&short), []);
+        assert_eq!(candidates(&short, &PROFILE), []);
         let long_enough = [
             point(10, 100, -20.0),
             point(15, 110, -9.0),
             point(26, 120, -9.0),
         ];
-        assert_eq!(candidates(&long_enough).len(), 1);
+        assert_eq!(candidates(&long_enough, &PROFILE).len(), 1);
     }
 
     #[test]
@@ -488,7 +796,7 @@ mod tests {
 
         // The partners' own triplets do not exist (one point follows the
         // first, none the second), so the anchors' are all there is.
-        assert_eq!(candidates(&points).len(), 30);
+        assert_eq!(candidates(&points, &PROFILE).len(), 30);
         assert_eq!(kept.len(), FINGERPRINTS_PER_SECOND);
         let anchors: Vec<u32> = kept.iter().map(|triplet| triplet.0[0].step).collect();
         let loudest_twenty: Vec<u32> = (10..30).map(|anchor| anchor * 2).collect();
@@ -521,6 +829,268 @@ mod tests {
 
         assert_eq!(hashes(&original).len(), 3);
         assert_eq!(hashes(&slower), hashes(&original));
+    }
+
+    fn with(design: Design) -> Profile {
+        Profile {
+            hash: design,
+            ..PROFILE
+        }
+    }
+
+    #[test]
+    fn version_0s_design_keeps_its_text() {
+        assert_eq!(
+            design(),
+            "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit"
+        );
+        let mut variant = Design::VERSION_0;
+        variant.magnitude = Magnitude::One(MagnitudeBit::ThirdOverFirst);
+        variant.query_quota = false;
+        assert_eq!(
+            variant.id(),
+            format!("{} magnitude=only-010 query-quota=none", design())
+        );
+    }
+
+    #[test]
+    fn a_design_keeps_one_magnitude_comparison_or_none() {
+        // m3 > m2, m3 > m1, m1 > m2: all three.
+        let loud_last = triplet([(0, 100, -30.0), (20, 90, -40.0), (60, 130, -10.0)]);
+        let only = |bit| {
+            loud_last
+                .fields(&with(Design {
+                    magnitude: Magnitude::One(bit),
+                    ..Design::VERSION_0
+                }))
+                .magnitude_order
+        };
+
+        assert_eq!(only(MagnitudeBit::ThirdOverSecond), 0b100);
+        assert_eq!(only(MagnitudeBit::ThirdOverFirst), 0b010);
+        assert_eq!(only(MagnitudeBit::FirstOverSecond), 0b001);
+        let none = with(Design {
+            magnitude: Magnitude::None,
+            ..Design::VERSION_0
+        });
+        assert_eq!(loud_last.fields(&none).magnitude_order, 0);
+        // The other fields stay.
+        assert_eq!(
+            loud_last.fields(&none),
+            Fields {
+                magnitude_order: 0,
+                ..loud_last.fields(&PROFILE)
+            }
+        );
+    }
+
+    #[test]
+    fn version_0_flags_no_neighbours_and_reads_its_own_bucket() {
+        let hash = triplet(EXAMPLE).hash(&PROFILE);
+
+        assert_eq!(hash.0 >> HASH_BITS, 0);
+        assert_eq!(hash.buckets().collect::<Vec<_>>(), [hash.bucket()]);
+    }
+
+    #[test]
+    fn an_interval_at_a_class_edge_reads_the_next_class_too() {
+        let intervals = with(Design {
+            neighbours: Neighbours::Intervals,
+            ..Design::VERSION_0
+        });
+        // |f2 - f1| = 40, class 10 at its lower edge; |f3 - f2| = 43,
+        // class 10 at its upper edge.
+        let edges = triplet([(100, 100, -20.0), (150, 140, -12.0), (175, 183, -30.0)]);
+        let hash = edges.hash(&intervals);
+
+        assert_eq!(hash.bucket(), edges.hash(&PROFILE).bucket());
+        assert_eq!(hash.fields(), edges.fields(&PROFILE));
+        let read: Vec<u32> = hash.buckets().collect();
+        assert_eq!(read.len(), 4);
+        assert_eq!(read[0], hash.bucket());
+        // One bin of error on either partner moves an interval across the
+        // edge; every such twin's bucket is read.
+        for (second, third) in [(139, 183), (140, 184), (139, 184)] {
+            let twin = triplet([(100, 100, -20.0), (150, second, -12.0), (175, third, -30.0)]);
+            assert!(read.contains(&twin.hash(&PROFILE).bucket()));
+        }
+        // Inside a class, nothing more is read.
+        let inside = triplet([(100, 100, -20.0), (150, 141, -12.0), (175, 183, -30.0)]);
+        assert_eq!(inside.hash(&intervals).buckets().count(), 1);
+    }
+
+    #[test]
+    fn a_class_beyond_its_field_is_never_read() {
+        let intervals = with(Design {
+            neighbours: Neighbours::Intervals,
+            ..Design::VERSION_0
+        });
+        // |f2 - f1| = 63, the lower field's last class at its upper edge;
+        // |f3 - f2| = 0, the upper field's first class at its lower edge.
+        let widest = triplet([(100, 100, -20.0), (150, 163, -12.0), (175, 163, -30.0)]);
+
+        assert_eq!(widest.hash(&intervals).buckets().count(), 1);
+    }
+
+    #[test]
+    fn an_anchor_near_a_band_edge_reads_the_next_band_too() {
+        let band = with(Design {
+            neighbours: Neighbours::IntervalsAndBand,
+            ..Design::VERSION_0
+        });
+        // Bands of 45 bins: bin 37 is 8 bins below band 1, bin 53 is 8 bins
+        // above band 1's first, bin 22 is 22 bins from either edge, and
+        // bin 12 lies in the first band.
+        let anchored = |bin: u16| {
+            triplet([
+                (100, bin, -20.0),
+                (150, bin - 5, -12.0),
+                (175, bin - 10, -30.0),
+            ])
+            .hash(&band)
+        };
+        let bands = |hash: TripletHash| -> Vec<u32> {
+            hash.buckets()
+                .map(|bucket| TripletHash(bucket << RATIO_BITS).fields().band)
+                .collect()
+        };
+
+        assert_eq!(bands(anchored(37)), [0, 1]);
+        assert_eq!(bands(anchored(53)), [1, 0]);
+        assert_eq!(bands(anchored(22)), [0]);
+        assert_eq!(bands(anchored(12)), [0]);
+        assert_eq!(bands(anchored(355)), [7]);
+        assert_eq!(bands(anchored(318)), [7, 6]);
+    }
+
+    #[test]
+    fn three_partners_make_three_triplets_of_an_anchor() {
+        let points = [
+            point(10, 100, -20.0),
+            point(30, 110, -10.0),
+            point(50, 90, -11.0),
+            point(70, 120, -12.0),
+            point(80, 125, -40.0),
+        ];
+        let three = with(Design {
+            partners: 3,
+            ..Design::VERSION_0
+        });
+
+        let of_first: Vec<Triplet> = candidates(&points, &three)
+            .into_iter()
+            .filter(|triplet| triplet.0[0] == points[0])
+            .collect();
+
+        assert_eq!(
+            of_first,
+            [
+                Triplet([points[0], points[1], points[2]]),
+                Triplet([points[0], points[1], points[3]]),
+                Triplet([points[0], points[2], points[3]]),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_query_without_its_quota_hashes_every_candidate() {
+        let mut points: Vec<EventPoint> = (0..30)
+            .map(|anchor| point(anchor * 2, 100, -50.0 + anchor as f32))
+            .collect();
+        points.push(point(100, 110, -5.0));
+        points.push(point(120, 120, -5.0));
+        let dense = with(Design {
+            query_quota: false,
+            ..Design::VERSION_0
+        });
+
+        assert_eq!(triplets(&points, &dense).len(), 30);
+        assert_eq!(
+            reference_triplets(&points, &dense).len(),
+            FINGERPRINTS_PER_SECOND
+        );
+        assert_eq!(
+            triplets(&points, &PROFILE),
+            reference_triplets(&points, &PROFILE)
+        );
+    }
+
+    #[test]
+    fn a_quota_per_octave_keeps_each_octaves_share() {
+        // 20 loud anchors in the second octave (bins 72-143) and 10 quiet
+        // ones in the first, all in the first second.
+        let mut points: Vec<EventPoint> = (0..20)
+            .map(|anchor| point(anchor * 2, 100, -10.0))
+            .chain((0..10).map(|anchor| point(anchor * 2 + 1, 30, -50.0)))
+            .collect();
+        points.push(point(100, 60, -5.0));
+        points.push(point(110, 70, -5.0));
+        points.sort_by_key(|point| (point.step, point.bin));
+        let per_octave = with(Design {
+            quota: Quota::PerOctave,
+            ..Design::VERSION_0
+        });
+
+        let octave_of = |triplet: &Triplet| triplet.0[0].bin / 72;
+        let kept = reference_triplets(&points, &per_octave);
+        let in_octave = |octave: u16| kept.iter().filter(|t| octave_of(t) == octave).count();
+
+        // 20 per second over five octaves: four each.
+        assert_eq!(in_octave(0), 4);
+        assert_eq!(in_octave(1), 4);
+        assert!(kept.is_sorted_by_key(|triplet| triplet.0[0].step));
+        // Version 0 keeps the 20 loudest, none of the quiet octave's.
+        let everywhere = reference_triplets(&points, &PROFILE);
+        assert_eq!(everywhere.iter().filter(|t| octave_of(t) == 0).count(), 0);
+    }
+
+    #[test]
+    fn ranking_against_the_octave_ignores_a_filter_on_a_whole_octave() {
+        // An anchor whose box holds two loud low points and two quieter
+        // high ones, each the louder of its octave by 6 dB.
+        let points = [
+            point(10, 200, -30.0),
+            point(30, 150, -10.0),
+            point(40, 160, -16.0),
+            point(50, 250, -20.0),
+            point(60, 240, -26.0),
+        ];
+        // Bins 144-215 lose 30 dB, as below a high-pass.
+        let filtered: Vec<EventPoint> = points
+            .iter()
+            .map(|p| EventPoint {
+                level: if (144..216).contains(&p.bin) {
+                    p.level - 30.0
+                } else {
+                    p.level
+                },
+                ..*p
+            })
+            .collect();
+        let relative = with(Design {
+            ranking: Ranking::BandRelative,
+            ..Design::VERSION_0
+        });
+        let first = |points: &[EventPoint], profile: &Profile| {
+            candidates(points, profile)
+                .into_iter()
+                .find(|triplet| triplet.0[0].step == 10)
+        };
+
+        // By level the filter swaps a partner; against the octave it does
+        // not.
+        assert_ne!(
+            first(&points, &PROFILE).map(|t| t.0.map(|p| p.bin)),
+            first(&filtered, &PROFILE).map(|t| t.0.map(|p| p.bin))
+        );
+        assert_eq!(
+            first(&points, &relative).map(|t| t.0.map(|p| p.bin)),
+            first(&filtered, &relative).map(|t| t.0.map(|p| p.bin))
+        );
+        let levels = octave_relative_levels(&points, &PROFILE);
+        // The anchor is alone in its octave (bins 144-215 hold bin 200 and
+        // 150, 160): bin 200 at -30 against a mean of -18.67.
+        assert!((levels[0] - (-30.0 + 56.0 / 3.0)).abs() < 1e-4);
     }
 
     #[test]

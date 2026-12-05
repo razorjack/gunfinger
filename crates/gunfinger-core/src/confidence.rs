@@ -11,6 +11,8 @@
 //! 2003 (§2.3.1) likewise scores a match by its aligned hits and sets the
 //! threshold from the strongest wrong track, given the number of tracks.
 
+use std::sync::OnceLock;
+
 /// How much aligned evidence supports a detection.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Evidence {
@@ -98,6 +100,18 @@ pub const INVARIANT_RULE: Rule = Rule {
     min_possible_hits: 35,
 };
 
+/// A rule the harness measures the invariant engine under in place of
+/// `INVARIANT_RULE`: a variant's rule, derived again from the calibration
+/// set (brief 93). Nothing in the product sets it.
+static CHOSEN_INVARIANT_RULE: OnceLock<Rule> = OnceLock::new();
+
+/// Makes `rule` the invariant engine's for the rest of the process. Fails,
+/// returning the rule already chosen, when one was.
+pub fn choose_invariant_rule(rule: Rule) -> Result<(), Rule> {
+    CHOSEN_INVARIANT_RULE.set(rule)?;
+    Ok(())
+}
+
 impl Pass {
     pub fn rule(self) -> Rule {
         match self {
@@ -107,7 +121,7 @@ impl Pass {
                 min_possible_hits: MIN_POSSIBLE_HITS,
             },
             Pass::Fitted => FITTED_RULE,
-            Pass::Invariant => INVARIANT_RULE,
+            Pass::Invariant => *CHOSEN_INVARIANT_RULE.get().unwrap_or(&INVARIANT_RULE),
         }
     }
 }

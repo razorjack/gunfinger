@@ -4,6 +4,10 @@
 //! The papers leave each of them open (design note, O1-O9); the note gives
 //! the reason for each value. Event points extracted under different
 //! profiles are not comparable, so each record carries the identifier.
+//! The profile also carries the hash's design, which the records do not
+//! depend on (`hash::Design`).
+
+use super::hash::Design;
 
 /// Parameters of the constant-Q transform and the event-point picker.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -29,6 +33,9 @@ pub struct Profile {
     /// Event points quieter than this, in dB against a full-scale
     /// sinusoid, are silence.
     pub floor_db: f32,
+    /// How triplets are formed, kept, hashed and looked up. It changes no
+    /// event point, so the identifier leaves it out.
+    pub hash: Design,
 }
 
 impl Profile {
@@ -51,6 +58,7 @@ impl Profile {
         tile_steps: 11,
         tile_bins: 12,
         floor_db: -60.0,
+        hash: Design::VERSION_0,
     };
 
     /// How the identifier of every record of event points starts, and no

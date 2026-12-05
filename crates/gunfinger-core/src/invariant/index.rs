@@ -8,7 +8,8 @@
 //! lies within `RATIO_WINDOW` of the query's.
 
 use super::hash::{
-    BOX_STEPS, EventPoint, HASH_BITS, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash, triplets,
+    BOX_STEPS, EventPoint, HASH_BITS, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash,
+    reference_triplets,
 };
 use super::profile::Profile;
 use crate::index::{AssetId, IndexError, IndexedAsset, MAX_ASSETS};
@@ -87,6 +88,37 @@ impl Posting {
     }
 }
 
+/// The most buckets one lookup reads (`TripletHash::buckets`).
+const NEAR_BUCKETS: usize = 8;
+
+/// The postings a lookup found, a run of each bucket it read.
+pub struct Near<'a> {
+    runs: [&'a [Posting]; NEAR_BUCKETS],
+}
+
+impl<'a> Near<'a> {
+    pub fn iter(&self) -> impl Iterator<Item = &'a Posting> + use<'a> {
+        self.runs.into_iter().flatten()
+    }
+
+    pub fn len(&self) -> usize {
+        self.runs.iter().map(|run| run.len()).sum()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+}
+
+impl<'a> IntoIterator for Near<'a> {
+    type Item = &'a Posting;
+    type IntoIter = std::iter::Flatten<std::array::IntoIter<&'a [Posting], NEAR_BUCKETS>>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.runs.into_iter().flatten()
+    }
+}
+
 pub struct Index {
     assets: Vec<IndexedAsset>,
     /// The postings of bucket `b` are
@@ -104,20 +136,27 @@ impl Index {
         Ok(builder.finish())
     }
 
-    /// The postings a near-exact lookup of `hash` finds: those of its
-    /// bucket whose ratio is within `RATIO_WINDOW` of its own, in order of
-    /// ratio, then asset, then step. The window ends with the ratio's
-    /// field: it never reaches into another bucket.
-    pub fn near(&self, hash: TripletHash) -> &[Posting] {
-        let bucket = self.bucket(hash.bucket() as usize);
+    /// The postings a near-exact lookup of `hash` finds: in each bucket
+    /// it reads (its own, then the neighbours its flags name;
+    /// `TripletHash::buckets`), those whose ratio is within `RATIO_WINDOW`
+    /// of its own, in order of ratio, then asset, then step. The window
+    /// ends with the ratio's field: it never reaches into another bucket.
+    pub fn near(&self, hash: TripletHash) -> Near<'_> {
         let lowest = hash.ratio().saturating_sub(RATIO_WINDOW);
         let highest = (hash.ratio() + RATIO_WINDOW).min(RATIO_LEVELS);
-        let first = bucket.partition_point(|posting| posting.ratio() < lowest);
-        let end = bucket.partition_point(|posting| posting.ratio() <= highest);
-        &bucket[first..end]
+        let mut runs: [&[Posting]; NEAR_BUCKETS] = [&[]; NEAR_BUCKETS];
+        for (run, bucket) in runs.iter_mut().zip(hash.buckets()) {
+            let bucket = self.bucket(bucket as usize);
+            let first = bucket.partition_point(|posting| posting.ratio() < lowest);
+            let end = bucket.partition_point(|posting| posting.ratio() <= highest);
+            *run = &bucket[first..end];
+        }
+        Near { runs }
     }
 
-    /// The postings of the bucket `hash` names, whatever their ratio.
+    /// The postings of the bucket `hash` names, whatever their ratio: its
+    /// own bucket, not the neighbours a design's lookup may read too
+    /// (brief 93 measures no such design with a bucket limit).
     pub fn bucket_size(&self, hash: TripletHash) -> usize {
         self.bucket(hash.bucket() as usize).len()
     }
@@ -208,7 +247,7 @@ impl Builder {
         let profile = &self.profile;
         let hashed = map_in_order(&numbered, jobs, |&(asset, record)| {
             let points = points_of(record, profile)?;
-            Ok(triplets(&points, profile)
+            Ok(reference_triplets(&points, profile)
                 .iter()
                 .map(|triplet| file(triplet, AssetId(asset as u32), profile))
                 .collect::<Vec<_>>())
@@ -359,7 +398,7 @@ mod tests {
         )
         .unwrap();
 
-        let found = index.near(hash_of(points));
+        let found: Vec<&Posting> = index.near(hash_of(points)).iter().collect();
 
         assert_eq!(index.posting_count(), 1);
         assert_eq!(found.len(), 1);
@@ -558,5 +597,37 @@ mod tests {
         ));
         let last_bin = record("own.mp3", &[(10, PROFILE.bins as u16 - 1, -9.0)]);
         assert!(Index::build(&[last_bin], &PROFILE).is_ok());
+    }
+
+    #[test]
+    fn a_lookup_reads_the_neighbouring_class_its_flags_name() {
+        use crate::invariant::hash::{Design, Neighbours};
+        let neighbours = Profile {
+            hash: Design {
+                neighbours: Neighbours::Intervals,
+                ..Design::VERSION_0
+            },
+            ..PROFILE
+        };
+        // Indexed: |f2 - f1| = 39 (class 9). The query reads 40 (class 10
+        // at its lower edge), one bin off.
+        let index = Index::build(
+            &[record(
+                "a.mp3",
+                &[(100, 100, -20.0), (150, 139, -12.0), (175, 150, -30.0)],
+            )],
+            &neighbours,
+        )
+        .unwrap();
+        let query = Triplet(
+            [(100, 100, -20.0), (150, 140, -12.0), (175, 151, -30.0)]
+                .map(|(step, bin, level)| EventPoint { step, bin, level }),
+        );
+
+        assert_eq!(index.near(query.hash(&PROFILE)).len(), 0);
+        let found = index.near(query.hash(&neighbours));
+        assert_eq!(found.len(), 1);
+        assert!(!found.is_empty());
+        assert_eq!(found.iter().next().unwrap().step(), 100);
     }
 }
