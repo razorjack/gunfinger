@@ -626,3 +626,18 @@ keepalive server, both on build `s92-h`:
   it (memory 47 GB free). The one-thread scan's time therefore shares
   the machine with them as well as with session 93; it was rough anyway.
   The old queue `s92-changesb` (still waiting) was stopped.
+
+## The changes' results (17:50)
+
+- (c) `--pitch tied` (0332, `3aacbb6`) fails its registered criterion
+  on the strongest other detection (84 against version 0's 85; 43
+  against 43 with the remix aside), which is shared material; it meets
+  the other three.
+- (d) `--set-aside-fullest 1` (0333, `283e1c2`) fails two criteria (2
+  indexed queries and 1 referenced track lost; one right answer keeps
+  37% of its hits); it meets the time criterion.
+- Decision: no third arm. The registration allowed the two changes
+  together only if one passed.
+- Still running: the one-thread scan (`s92-v0b`), for 0334. Then 0334
+  (the windows on threads), 0335 (the closing table), the review of the
+  numbers, the shared entries, the merge of master, the final checks.
