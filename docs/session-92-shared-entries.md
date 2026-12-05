@@ -54,9 +54,10 @@ roadmap lines into `docs/roadmap.md`, and the module-map lines into
   and the ladder engine are unchanged.
 - Experiments 0330-0335; brief `docs/brief-92.md`, checklist
   `docs/session-92-checklist.md`. Reviews: Codex `gpt-6.2-sol` (high)
-  before each code commit; the merge of master at 15:50 and REVIEWS-TODO
-  ran on Claude Opus 5.5 (high) because Codex reported a usage limit
-  (brief 92).
+  before each code commit, of the second merge of master, and of the
+  experiments' numbers before the final commit; the review of the first
+  merge (15:50) ran on Claude Opus 5.5 (high) because Codex reported a
+  usage limit (brief 92).
 
 ### What the session found
 
@@ -175,7 +176,29 @@ has 80 draws of 79 distinct recordings (60 indexed, 20 held out).
 
 ### Final checks
 
-FINAL-TODO
+With build `work/bin/s92-final` (commit `18875cb`, the branch after
+the second merge of master, `e15c043`, and the two fixes its review
+asked for), 18:05-18:30, load 35-45 (session 93 running):
+
+- The 262-track identity check: version 0's sweep of seed 2026 and
+  three scans equal session 91's final build's reports (timing left
+  out), and their detections equal session 89's.
+- `regress session-78-linux --strict` (1:25) and `regress
+  session-78-linux-nas --strict` (5:53), each under the lock: every
+  report equal to its baseline's apart from timing.
+- `scripts/check.sh` stops at one CLI test,
+  `catalog::fallback_tests::a_partial_library_scan_never_falls_back_to_all_records`,
+  which fails in this worktree because the error wraps at 80 columns
+  and the worktree's path is longer than the main checkout's (brief 92,
+  "Early final checks"). Its steps run again without failing fast: fmt,
+  clippy and clippy for the other platform clean; tests: the CLI 102 of
+  103 (that one), its end-to-end tests 18, the core 280, its codec and
+  stall tests 15 and 2, the harness 515; the page's and the scripts'
+  tests pass.
+- Digests at the end equal those at the start: `docs/pair-verdicts.txt`,
+  the NAS clusters, the ladder NAS store's listing and `work/peaks`'s
+  listing (`work/s92/digests-start.txt`, `digests-end.txt`).
+- `git status` clean after the final commit.
 
 ## For `docs/status.md`
 
