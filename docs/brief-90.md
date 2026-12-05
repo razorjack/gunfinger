@@ -978,3 +978,10 @@ print(len(data["sweeps"]), len(data["scans"]), len(data["mixes"]))
   mixes, the generated mixes) and the formats. The confirmation of T
   (range 4) already run stays as evidence for that configuration, named
   as such; T' is the session's registered result.
+- **13:08, A2 on the registered path.** A2.2' (A2.1 + `PANAKO_QUERY_RANGE=6`):
+  371 printed, 53 wrong (strongest 10), S* = 11, **368**: not kept. A2.3'
+  (A2.1 + `PANAKO_MIN_MATCH_DURATION=1`) has the same settings as the
+  earlier A2.2, whose run stands (runs are deterministic for a given index
+  and batch): 371, equal, not kept. **Group A's corrected choice: A2.1**,
+  `PANAKO_HIT_PART_DIVIDER=3` with `PANAKO_MIN_SEC_WITH_MATCH=0`, 371 at
+  S* = 13. Group B runs again on it (`qB1r.sh`, the same four settings).
