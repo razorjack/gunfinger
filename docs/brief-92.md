@@ -641,3 +641,27 @@ keepalive server, both on build `s92-h`:
 - Still running: the one-thread scan (`s92-v0b`), for 0334. Then 0334
   (the windows on threads), 0335 (the closing table), the review of the
   numbers, the shared entries, the merge of master, the final checks.
+
+## The experiments, the second merge and the final checks (17:55)
+
+- 0334 (the windows on threads) and 0335 (the closing table) are
+  committed. Corrections to 0331 before its review: the analysis time
+  per hour of mix is 2.3-2.8 s (2.1-2.6 s were the scans' raw seconds),
+  and the ladder's other detections are 31,459 (not 31,451).
+- Decision: the duplicate (master's `invariant-other-store` and
+  `invariant-store --sources-from`) is not joined. The two differ in
+  their checks (a cap of a panel's files and a check before decoding
+  against a re-check after decoding and the path's components); joining
+  them means choosing between them in session 91's code while session
+  93 changes the files beside it. It is listed in the handoff.
+- The review of the experiments' numbers runs (Codex `gpt-6.2-sol`,
+  high).
+- 17:53. Master (`0dfa1de`, session 93's work to 0342) merged into the
+  branch: `e15c043`, no textual conflict. Session 93's `Index::near`
+  now reads the buckets a hash design names (version 0: its own only);
+  session 92's options and census compile against it unchanged. Build
+  `work/bin/s92-final` (from `e15c043`). tmux `s92-verify`
+  (`work/s92/verify-final.sh`, log `work/s92/logs/verify-final.log`):
+  the 262-track identity check, then both `regress --strict` under the
+  lock, then `scripts/check.sh`. A second Codex review reads the merge
+  for semantic conflicts.
