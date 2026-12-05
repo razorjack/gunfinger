@@ -142,9 +142,20 @@ pub fn existing_store(dir: &Path) -> Result<PeakStore, String> {
 
 /// Fails when `store` is `protected` or lies inside it: the invariant
 /// engine's store must not write into the ladder's store or the library.
+/// The check runs before the store is opened, which creates it, so a store
+/// that does not exist yet is resolved through its nearest existing
+/// ancestor; a `..` in the part that does not exist is refused, since
+/// creating it could pass through a protected directory. `protected` must
+/// be an existing directory: a dangling link could name it once the store
+/// is created.
 pub fn refuse_inside(store: &Path, protected: &Path) -> Result<(), String> {
-    let resolved = |path: &Path| path.canonicalize().unwrap_or_else(|_| path.to_owned());
-    if resolved(store).starts_with(resolved(protected)) {
+    let protected_dir = protected
+        .canonicalize()
+        .map_err(|error| format!("{}: {error}", protected.display()))?;
+    if !protected_dir.is_dir() {
+        return Err(format!("{} is not a directory", protected.display()));
+    }
+    if resolved(store)?.starts_with(protected_dir) {
         return Err(format!(
             "{} lies in {}, which the invariant engine's store must not write into",
             store.display(),
@@ -152,6 +163,32 @@ pub fn refuse_inside(store: &Path, protected: &Path) -> Result<(), String> {
         ));
     }
     Ok(())
+}
+
+/// `path` with symbolic links and `..` resolved as far as it exists, the
+/// rest appended; relative paths are taken from the working directory.
+/// Fails when the part that does not exist holds a `..`.
+fn resolved(path: &Path) -> Result<PathBuf, String> {
+    let absolute = std::path::absolute(path).map_err(|error| error.to_string())?;
+    let mut existing = absolute.as_path();
+    let mut rest = Vec::new();
+    loop {
+        if let Ok(found) = existing.canonicalize() {
+            return Ok(rest.iter().rev().fold(found, |path, part| path.join(part)));
+        }
+        match (existing.parent(), existing.file_name()) {
+            (Some(parent), Some(name)) => {
+                rest.push(name.to_owned());
+                existing = parent;
+            }
+            _ => {
+                return Err(format!(
+                    "{}: a `..` after a directory that does not exist",
+                    path.display()
+                ));
+            }
+        }
+    }
 }
 
 /// The files a ladder store holds a current record of, as a library under
@@ -1361,11 +1398,77 @@ mod tests {
 
     #[test]
     fn the_invariant_store_may_not_lie_in_a_protected_directory() {
-        let protected = Path::new("/nowhere/peaks");
+        let protected =
+            std::env::temp_dir().join(format!("gunfinger-peaks-{}", std::process::id()));
+        std::fs::create_dir_all(&protected).unwrap();
 
-        assert!(refuse_inside(Path::new("/nowhere/peaks"), protected).is_err());
-        assert!(refuse_inside(Path::new("/nowhere/peaks/events"), protected).is_err());
-        assert!(refuse_inside(Path::new("/nowhere/peaks-events"), protected).is_ok());
+        let itself = refuse_inside(&protected, &protected);
+        let inside = refuse_inside(&protected.join("events"), &protected);
+        let beside = refuse_inside(&protected.with_extension("events"), &protected);
+        let missing = refuse_inside(&protected.join("events"), &protected.join("absent"));
+        std::fs::write(protected.join("file"), b"").unwrap();
+        let file = refuse_inside(&protected.with_extension("events"), &protected.join("file"));
+        std::fs::remove_dir_all(&protected).unwrap();
+
+        assert!(itself.is_err());
+        assert!(inside.is_err());
+        assert!(beside.is_ok());
+        assert!(missing.is_err());
+        assert!(file.is_err());
+    }
+
+    #[test]
+    fn a_dotted_path_through_a_missing_directory_is_refused_and_nothing_is_created() {
+        let base = std::env::temp_dir().join(format!("gunfinger-dotted-{}", std::process::id()));
+        let protected = base.join("protected");
+        let sibling = base.join("sibling");
+        std::fs::create_dir_all(&protected).unwrap();
+        std::fs::create_dir_all(&sibling).unwrap();
+
+        let into = refuse_inside(&sibling.join("missing/../../protected/events"), &protected);
+        let out_of = refuse_inside(&protected.join("missing/../../sibling/events"), &protected);
+        let created = protected.join("events").exists() || protected.join("missing").exists();
+        std::fs::remove_dir_all(&base).unwrap();
+
+        assert!(into.is_err());
+        assert!(out_of.is_err());
+        assert!(!created);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_dangling_link_as_the_protected_directory_is_refused() {
+        let base = std::env::temp_dir().join(format!("gunfinger-dangling-{}", std::process::id()));
+        std::fs::create_dir_all(&base).unwrap();
+        let link = base.join("collection");
+        std::os::unix::fs::symlink(base.join("absent"), &link).unwrap();
+
+        let refused = refuse_inside(&link.join("events"), &link);
+        let created = base.join("absent").exists();
+        std::fs::remove_dir_all(&base).unwrap();
+
+        assert!(refused.is_err());
+        assert!(!created);
+    }
+
+    #[test]
+    fn a_missing_store_inside_a_protected_directory_is_refused_by_any_name() {
+        let protected =
+            std::env::temp_dir().join(format!("gunfinger-protected-{}", std::process::id()));
+        let sibling =
+            std::env::temp_dir().join(format!("gunfinger-sibling-{}", std::process::id()));
+        std::fs::create_dir_all(&protected).unwrap();
+        std::fs::create_dir_all(&sibling).unwrap();
+        // Through an existing sibling and `..`: not a prefix by its letters.
+        let through_dots = sibling.join("..").join(protected.file_name().unwrap());
+
+        let inside = refuse_inside(&through_dots.join("events"), &protected);
+        let beside = refuse_inside(&sibling.join("events"), &protected);
+        std::fs::remove_dir_all(&protected).unwrap();
+        std::fs::remove_dir_all(&sibling).unwrap();
+
+        assert!(inside.is_err());
+        assert!(beside.is_ok());
     }
 
     #[test]

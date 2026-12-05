@@ -86,9 +86,10 @@ pub fn invariant_store(
             if args.list {
                 return list(&sources);
             }
+            let destination = &harness.paths.invariant_peaks_dir;
+            invariant::refuse_inside(destination, ladder.dir())?;
+            invariant::refuse_inside(destination, &sources.library.root)?;
             let store = harness.invariant_store()?;
-            invariant::refuse_inside(store.dir(), ladder.dir())?;
-            invariant::refuse_inside(store.dir(), &sources.library.root)?;
             let mut built =
                 invariant::build_store(&sources.library, &store, Recheck::SourceUnchanged, jobs)?;
             built.files += sources.left_out.len();

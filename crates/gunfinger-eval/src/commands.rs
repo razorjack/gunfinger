@@ -646,7 +646,8 @@ mod tests {
         ];
         assert_eq!(checked(&nas), Ok(()));
         for option in [
-            &["--invariant-variant", "partners-3"][..],
+            &["--invariant-variant", "query-dense"][..],
+            &["--invariant-variant", "neighbours-band"],
             &["--invariant-rule", "45"],
         ] {
             assert!(
