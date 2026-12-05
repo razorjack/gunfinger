@@ -159,3 +159,183 @@ Rules for this session:
 | 7 | experiment files 0311 (tuning and confirmation), 0312 (formats), 0313 (cost) | 18:30 |
 | 8 | review (Codex `gpt-6.2-sol`, high), fixes, commit of the script | 19:30 |
 | 9 | shared entries, checklist, appendix, home-directory check, last review, final commit | 21:00 |
+
+## Decisions taken while setting up (10:46-11:05)
+
+- **D3, the launcher.** `work/panako/run/panako` runs Temurin 11 with the
+  startup script's options (the two `--add-opens`, `-server -Xms256m
+  -Xmx256m`) plus four that change nothing that is matched:
+  `-Djava.util.prefs.userRoot` and `-Djava.util.prefs.systemRoot` under
+  `work/panako/prefs/`, `-Djava.io.tmpdir=work/panako/tmp` (JGaborator
+  copies its library to the temporary folder and deletes it after use),
+  and `-XX:+ExitOnOutOfMemoryError` (0150's A11: a heap failure ends the
+  JVM instead of hanging it). The configuration file beside the jar is
+  the documented one (`resources/defaults/config.properties`) with
+  `STRATEGY=PANAKO` and the folders under `work/panako/db/`; each run
+  names its own LMDB folder and cache folder as `KEY=VALUE` arguments.
+- **D4, Gunfinger's sweeps 2027 and 2028.** No saved report at the
+  current build exists, so `work/bin/s88-final/gunfinger-eval` runs them
+  in the scratch work directory `work/s90/gf/` (a copy of the peak store,
+  the clusters file and the renders). The renders' receipts there hold
+  only a byte count (written before receipts held recipes), and the
+  harness would render the excerpts again with today's FFmpeg 9.0.2,
+  which would give Gunfinger other files than Panako's. So the copies'
+  receipts are rewritten with today's recipe (the same source, start,
+  speed and encoding, today's renderer string;
+  `work/s90/scripts/receipts.py`, which checks each old byte count), and
+  the run is checked not to render anything again (the copies' bytes and
+  times unchanged).
+- **D5, Gunfinger's generated mixes.** Seed 2026 now has 16 generated
+  mixes (0150 used 12; the harness draws 16 since a later session). The
+  saved report is used as the prompt says, in its rescored form
+  (`work/reports/mixes-seed-2026-rescored.json`, 2026-11-07, today's
+  scorer). It is not run again: the mixes' receipts are of the old kind
+  too, and a rerun would render new mixes. Panako runs on all 16; the
+  first 12 are reported apart beside 0150.
+- **D6, queries read the cache, never write it.** The smoke test showed
+  that `query` looks up a query's prints in the cache folder and does not
+  write there. Queries name an empty cache folder of their own
+  (`db/cache-queries`), so no query can read prints made under other
+  extraction settings.
+
+## The pre-registration (written 11:05, committed before any tuned count)
+
+Fixed now. Nothing may be added after a tuned count is seen; anything
+computed later and not named here is exploratory and decides nothing.
+Settings are named as in Panako's configuration file and `panako config`.
+Scoring follows 0130's step 3 with amendments A1-A11 unchanged
+(`panako_compare.py sweep`, `summary`, `scan`, `mixes`), on the 265-file
+library (D1).
+
+### What is tuned, on what, and the choice
+
+- **On**: sweep seed 2026 only, its index (the library minus the seed's
+  held-out clusters: 212 files) and its 720 renders. Nothing is chosen on
+  seeds 2027 and 2028, the development mixes, the generated mixes or the
+  formats.
+- **The rule**, applied to each setting tried: S* = 1 + the highest score
+  of a wrong answer among all 720 queries (indexed and held-out), or 1
+  when no answer is wrong (0130's rule, here per setting). Its recall is
+  the number of the 540 indexed queries with a right answer scoring at
+  least S*, so at S* no answer is wrong. The setting chosen in a group is
+  the one with the highest recall at its own S*; the group's starting
+  point is a candidate too. Ties go to the setting nearer the defaults:
+  fewer keys changed, then the smaller relative change of the value.
+- **Processors.** Tuning runs set `AVAILABLE_PROCESSORS=8`, after one
+  check: the defaults' sweep of seed 2026 on 8 processors must print the
+  same answers as on 1 (sorted lines identical apart from the query
+  index). If not, every tuning run uses 1 processor and each group's
+  list is cut from its end to fit the time. Fingerprinting the library
+  again (group B) also uses 8 processors where Panako offers it
+  (`AVAILABLE_PROCESSORS`); its time is reported as rough.
+
+### Group A, acceptance and matching (the default index; no new prints)
+
+Stage A1, one key at a time from the defaults (9 runs):
+
+| Run | Setting (default) |
+|---|---|
+| A1.1-A1.4 | `PANAKO_QUERY_RANGE` = 1, 3, 4, 6 (2) |
+| A1.5, A1.6 | `PANAKO_HIT_PART_DIVIDER` = 3, 10 (5) |
+| A1.7 | `PANAKO_MIN_SEC_WITH_MATCH` = 0 (0.2) |
+| A1.8 | `PANAKO_MIN_MATCH_DURATION` = 1 (3) |
+| A1.9 | `PANAKO_MIN_HITS_UNFILTERED` = 5 with `PANAKO_MIN_HITS_FILTERED` = 2 (10, 5) |
+
+Stage A2, combinations (at most 3 runs): from A1's choice, add the best
+value of each other key whose A1 recall beat the defaults', in the order
+of their A1 recall, one per run, keeping an addition only when it raises
+the recall at its own S*. Group A's choice is the best run of A1 and A2
+by the rule. At most 12 runs.
+
+Not tuned, so that the search stays bounded: the time and frequency
+factor bounds (0.8-1.2 already hold the sweep's speeds),
+`NUMBER_OF_QUERY_RESULTS` (1000), `PANAKO_HIT_PART_MAX_SIZE` (250), and
+the monitor's `MONITOR_STEP_SIZE` and `MONITOR_OVERLAP` (10 and 5; the
+sweep cannot choose them).
+
+### Group B, extraction (the library fingerprinted again per setting)
+
+Group A's choice frozen for the matching keys. Each run fingerprints the
+265 files into its own cache and LMDB folder, builds seed 2026's index
+from that cache, and runs the sweep. Its prints per second of audio
+(`panako stats`) and its size on disk are reported beside its recall.
+
+Stage B1, one key at a time from the default extraction (4 runs):
+
+| Run | Setting (default) |
+|---|---|
+| B1.1 | `PANAKO_TIME_MAX_FILTER_SIZE` = 15 (25) |
+| B1.2 | `PANAKO_TIME_MAX_FILTER_SIZE` = 10 (25) |
+| B1.3 | `PANAKO_FREQ_MAX_FILTER_SIZE` = 51 (103) |
+| B1.4 | `PANAKO_TRANSF_TIME_RESOLUTION` = 64 (128) |
+
+Stage B2, combinations (at most 2 runs), as stage A2. Group B's choice is
+the best run of B1 and B2, or none, by the rule. At most 6 runs. The
+fingerprint construction's distance limits (`PANAKO_FP_*`), the
+transform's frequency range and bands per octave, and the sample rate
+are not tuned.
+
+### The confirmation, with the settings frozen
+
+The tuned configuration T is group A's choice with group B's, at S*_T,
+the S* of T's run on seed 2026. It is frozen in a commit before any of
+the following runs:
+
+- sweep seeds 2027 and 2028 (their renders in `work/sweep/`; indexes of
+  212 and 210 files); seed 2029 is out (not on this machine);
+- the three development mixes, each whole with `monitor`, against the
+  whole library: `stakka-skynet-knowledge`, `razorjack-2003-03-29`,
+  `nocny-trans-vertical-2002-08-23`;
+- seed 2026's 16 generated mixes with `monitor` against seed 2026's
+  index (the first 12 also apart, beside 0150).
+
+Each panel side by side: the defaults with every printed answer; the
+defaults at 0150's S* = 13; T at S*_T (and T with every printed answer,
+beside it); Gunfinger. Seed 2026 is reported too, marked as the tuning
+seed. Bars: none; this measures how much of 0150's gap the settings
+explain. The answer is the change in recall on seeds 2027 and 2028 with
+no wrong answer at S*_T, and the counts on the mixes; a wrong answer at
+S*_T on a confirmation panel is reported as such.
+
+### Gunfinger's side
+
+The ladder's answers, read only: seed 2026's sweep and the three scans
+from `work/baselines/session-78-linux/` (store revision
+`526a3b978eb3e411`, 265 records); seeds 2027 and 2028 from
+`work/s90/gf/reports/` (D4); the generated mixes from
+`work/reports/mixes-seed-2026-rescored.json` (D5). Confident answers only,
+as in 0131 (`panako_compare.py gunfinger`).
+
+### The formats (step 5)
+
+- **Queries**: seed 2026's 540 indexed queries (60 draws at 9 speeds),
+  rendered again under `work/s90/formats/<form>/` with FFmpeg 9.0.2 as
+  `render::render_excerpt` makes them: `-ss <start, 3 decimals> -i
+  <panel file> -map 0:a:0 -ac 2 -af
+  aresample=44100,asetrate=<44100 x speed, rounded>,aresample=44100 -t
+  30.000` and the codec. Forms: **W**, lossless WAV (`pcm_s16le`);
+  **M192**, MP3 at 192 kbit/s (`libmp3lame`); **M128**, MP3 at 128
+  kbit/s, as the sweep; **WD**, W with 4 ms of silence put before it
+  (`adelay=4:all=1` after the speed filter, then `-t 30.000`), so its
+  audio comes 4 ms later; and **S**, the sweep's own renders (FFmpeg
+  8.1.3), already scored.
+- **Run**: each form against seed 2026's index at the defaults and at T.
+- **Reported** per form: recalled per speed and in all, with every
+  printed answer and at the configuration's frozen S* (13 for the
+  defaults, as 0150; S*_T for T), wrong answers, and the distinct
+  recordings recalled. The start error of WD is scored against the
+  undelayed truth (4 ms is far inside the 3 s limit).
+- **Reading**, fixed now: the encoding's cost is W against M128 (and
+  M192), speed by speed; the speed's cost is W's recall at +-8% against
+  W's at 0%; the delay's cost is WD against W. M128 against S shows
+  what FFmpeg's version changes. These decide nothing; they explain.
+
+### Cost (step 6)
+
+From the runs above, each with the load beside it: the default
+fingerprinting on one processor (seconds of audio per second of
+per-file fingerprinting, from `store`'s per-file lines, against 0150's
+58), the LMDB folder's and the cache's size (`du`), the default sweep of
+seed 2026 on one processor (wall, user and system CPU, maximum resident
+memory from `/usr/bin/time -v`), and the same for T. Times measured
+while session 89 builds or tests are rough.
