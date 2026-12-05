@@ -402,6 +402,7 @@ scaling, effect and variant) and `refsongs/` (per track excerpt an
 plus a `__MACOSX/` folder of resource forks. The README: each mix plays 3
 track excerpts (about 20 s of each track's start and end) beat-synchronously,
 each playlist mixed 12 times (4 effect variants by 3 time-scaling variants,
-with sox); labels are tab-separated start, end, label. A few mixes have a
-labels file without an `.mp3` (set 222: 157 entries in `mixes/` for 48
-MP3s), to be looked into when the dataset is evaluated.
+with sox); labels are tab-separated start, end, label. Three archives hold
+labels files without an `.mp3` (set 222: 108 labels for 48 MP3s; set 275:
+336 for 312; set 281: 804 for 636), to be looked into when the dataset is
+evaluated.
