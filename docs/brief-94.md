@@ -339,8 +339,26 @@ Build `work/bin/s94-a` (commit `83645db`), store
   complete; the code is removed by reverting `83645db`'s code, and stays
   in that commit.
 
+- D10 (20:25). Cost measured alone with `s94-a` after the final checks
+  (0365). Builds `s94-start` (identical to `s94-final`) and `s94-a` are
+  deleted; the experiments name `83645db`. Renders under `work/s94` are
+  deleted; reports and logs stay.
+- D11 (20:40). The final check of the experiments' numbers (Codex
+  `gpt-6.2-sol`, high) found every registered outcome reproduced and
+  asked for corrections, all taken: 0360 names R1's literal possible tier
+  (100) beside D8's 580 and calls the remaining candidates undocumented,
+  not unrelated; 0361's weakest confident answers by panel (674-881,
+  1.15-1.51 times the rule; the weakest single one 589); 0362's 59
+  indexed recordings in 60 draws, the remix's shares 0.54-0.62, the 557
+  other detections described correctly, the Cool Rock pair's listening
+  verdict; 0363's ranges (389-817 for the 13, 587-817 for the 12),
+  high-pass 21 to 23, 29 needle skips among the 140 recovered queries,
+  and that version 0's wrong detections there lie below its rule too;
+  0364's shares rounded from the raw values (0.32, 0.52), the duplicate
+  log key, and that the higher rule (191 queries at 40 points) explains
+  the fall in related versions; 0365's Nocny figures (2%, per hour of
+  mix), the analysis's share at NAS scale and the slower B run (5.5%).
+
 ## Running now
 
-- `s94-startcheck`: `scripts/check.sh` (log `work/s94/logs/start-check.log`).
-- `s94-startregress`: both regressions, then version 0's sweep 2026 and
-  two scans (logs `work/s94/logs/start-*.log`).
+Nothing: every run of the session has ended (logs in `work/s94/logs/`).

@@ -210,7 +210,7 @@ experiments after it run the ones that passed).
    *Measured (session 94, 0360-0365): the confirmation pass counts the
    reference's event points confirmed at each line's alignment (±2 steps,
    ±1 bin) less the median of four decoys moved ±5.0 and ±6.2 s. It
-   separates right answers from unrelated recordings by about 15 times
+   separates right answers from recordings without a known relation by about 15 times
    at 262 tracks (hits: 1.5-4), but a remix, VIP or the same producer's
    track confirms its shared passages' points too, and its NAS-scale
    sweep margin was 2.68 against a bar of 3 (hits 1.09, ladder 7.0);

@@ -32,4 +32,5 @@ for scope and rules.
   reviewed)
 - [x] 6. Documents: roadmap, design note (`AGENTS.md` and
   `docs/calibration.md` unchanged: the code and its rule left the tree)
-- [ ] 7. Wrap-up: notes, status, final checks, commit
+- [x] 7. Wrap-up: notes, status, final checks (all pass), the numbers'
+  review (D11), commit

@@ -19,7 +19,7 @@ Margin per panel (weakest strongest-right detection of an indexed query over the
 | Half-bin | 34 / 20 = 1.7 | 685 / 163 = 4.2 | held-out Cool Rock Stuff naming Aphrodite - Bomber Style |
 
 - **R3 holds on these panels** and **R5 holds**: no answer lost, two gained (Bad Company - The Fear at -8%, 34 hits under version 0; Cause 4 Concern - Abduction at +7.49%, 34 hits), no confident detection of another recording, no held-out query confident.
-- Where no related recording is in play the margin is about 15 (seeds 2027 and 2028), against 2.3-4.1 for hits. Where one is, it falls to 3.4-4.2: Fanfare's Dubstyle version confirms 198 points, and Bomber Style, by the same producer, 163.
-- Right answers are not tight against the rule: the weakest at 674-783 points lies 1.15-1.34 times above 585.
+- Where the strongest other detection has no known relation the margin is about 15 (seeds 2027 and 2028), against 2.3-4.1 for hits. Where it is a related version it falls to 3.4-4.2: Fanfare's Dubstyle version confirms 198 points, and Bomber Style, by the same producer (shared audio not established), 163.
+- The weakest answered query's strongest confident right detection holds 674-881 points by panel (881, 823, 674 and 845), 1.15-1.51 times the rule; the weakest single confident right detection holds 589, four points above it. (The margin table's minima include detections in 2 windows.)
 
 **Conclusion.** On 165 recordings of fresh seeds and 79 at half-bin speeds the pass loses nothing and gains two answers, with no wrong answer. Against unrelated recordings it separates by about 15 times; against related versions by 3-4, still above version 0's 1.5-4.1. Limits: the rule comes from one documented relation (0360); the ladder still answers the 4 sweep and 3 half-bin queries both invariant variants miss.

@@ -10,12 +10,12 @@
 | Strongest false candidate (all 2 windows) | 20 (Stakka's Clockwork remix under the original) | 291 (the same) |
 | Strongest false without a documented relation | 16 (Siren Bass naming Fixation) | 48 (Siren Bass naming Acid Life, same artist and year) |
 | Margin: weakest identifying over strongest false | 2.35 | 2.64 |
-| The same, the documented relation aside | 2.94 | 16.0 |
-| Rule (0304's procedure) | 40 in 3 windows, possible 35 | **585 in 3 windows, possible 580** |
+| The same, the documented relation aside (the rest have no documented relation; not shown unrelated) | 2.94 | 16.0 |
+| Rule (0304's procedure) | 40 in 3 windows, possible 35 | **585 in 3 windows, possible 580** (R1's text would give possible 100; brief D8) |
 | Weakest identifying over the rule | 1.18 | 1.31 |
 
 - **R1 holds**: twice the strongest false (582, rounded to 585) lies below the weakest identifying (768). Under the rule the calibration set gives 540 of 540 sweep answers, Stakka 11/11, leave-outs 8/11 and 0/11, no wrong answer, no held-out query confident: the same answers as version 0.
-- The pass multiplies a right answer's evidence about five times (median confirmed evidence over first-pass hits 4.9 on the sweep's own-file detections), but a remix that shares a passage with the played record confirms that passage's points: Stakka's Clockwork remix rises from 20 hits to 291 points, and the procedure doubles it. The rule is then set by shared material, not by chance: without it the set separates by a factor of 16.
+- The pass multiplies a right answer's evidence about five times (median confirmed evidence over first-pass hits 4.9 on the sweep's own-file detections), but a remix that shares a passage with the played record confirms that passage's points: Stakka's Clockwork remix rises from 20 hits to 291 points, and the procedure doubles it. The rule is then set by shared material, not by chance: without it the set separates by a factor of 16 from candidates with no documented relation.
 - On the sweep's own-file detections (540), the share of eligible points confirmed has median 0.83 (least 0.67), and their decoys' chance share median 0.020, close to the 1.6% the design estimated from event-point density.
 
-**Conclusion.** The confirmed count separates right answers from unrelated chance detections by 16 times on the calibration set, against 2.9 for hits, but against a remix sharing audio the margin moves only from 2.35 to 2.64, and 0304's procedure, which doubles the strongest false candidate whatever it is, sets a rule (585) that sits 1.31 times below the weakest right answer. Limits: 84 recordings; one documented relation sets the rule.
+**Conclusion.** The confirmed count separates right answers from false candidates without a documented relation by 16 times on the calibration set, against 2.9 for hits, but against a remix sharing audio the margin moves only from 2.35 to 2.64, and 0304's procedure, which doubles the strongest false candidate whatever it is, sets a rule (585) that sits 1.31 times below the weakest right answer. Limits: 84 recordings; one documented relation sets the rule.

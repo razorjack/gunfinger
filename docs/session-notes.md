@@ -117,6 +117,7 @@ that holds it.
 - "Session 91" (2026-12-05): the invariant engine under the whole protocol, with a registered rule. `this file`
 - "Session 92" (2026-12-05): the invariant engine at the NAS collection's size. `this file`
 - "Session 93" (2026-12-05): the invariant engine's first registered variants, and `query-dense` recommended as version 1. `this file`
+- "Session 94" (2026-12-05): a confirmation pass for the invariant engine, measured, failed at NAS scale and removed. `this file`
 
 
 ## Session 70
@@ -3517,3 +3518,135 @@ harness's 514 among them).
 `docs/pair-verdicts.txt` is unchanged since `d175434`. The builds
 `s93-start` and `s93-a` are deleted; the experiments name their commits
 (`d175434`, `d6db928`).
+
+## Session 94
+
+Brief `docs/brief-94.md` (the prompt, the state at the start, the
+design, the registration R0-R5, the decisions D1-D9), checklist
+`docs/session-94-checklist.md`, experiments 0360-0365. The fourth
+session of the invariant engine: a second pass behind the hash search
+that counts the reference's event points the query confirms at each
+candidate's alignment (the confirmation pass, `--invariant-confirm`),
+built, reviewed, registered and measured at 262 tracks and at NAS scale.
+It failed one bar of its registration (R2, the NAS sweep's margin), so
+its code left the tree by the house rule; it is in `83645db`. The tree's
+code is that of `2d99e9c` again: the final build is byte-identical to
+the start build, both regressions are identical and version 0's reports
+equal the start's. Session 92's texts were moved into the shared files
+first (`c2b6113`).
+
+### What was built (now only in `83645db`)
+
+- Core `invariant::confirm`: for each line of a detection's chain, the
+  record's event points expected in the line's window are predicted in
+  the query (step `(r - offset) / slope`, bin `b + 72 log2(slope)` on a
+  turntable, `b` under key lock) and looked for within ±2 steps and ±1
+  bin, one query point per reference point; the same at four decoys
+  with the reference moved -6.2, -5.0, +5.0 and +6.2 s; evidence is the
+  confirmed count less the median decoy share times the eligible points,
+  summed over the chain. `invariant::search_confirmed`;
+  `search::chained_detections_of` keeps each detection's chain.
+- Harness `invariant::confirm`: the global `--invariant-confirm` on
+  `sweep`, `scan`, `calibrate`, `mixes`, `robust`, `shared` (with
+  `--engine invariant`) and `invariant-nas`; a detection's hits become
+  its confirmed evidence; reports under `confirmed/`; every check in
+  `confirmations.jsonl` (each run opens with its command line). Records
+  are read from the loaded records or, at NAS scale, from the store, one
+  per candidate.
+- Reviews: Codex `gpt-6.2-sol` (high) before `83645db` (seven findings:
+  the decoys' median instead of their mean, the log appended per run,
+  `invariant-nas stats` refused, two comments taken; the in-place
+  commands' unnamed queries, the 3-window `--invariant-rule` and
+  cross-line counting at window edges recorded as limits; brief D6), and
+  before the removal `7f161e5` (no findings), and the experiments'
+  numbers against the reports before the final commit (every outcome
+  reproduced; ranges, rounding and several claims corrected, brief D11).
+
+### Results
+
+| | Version 0 | Confirmation pass | Ladder |
+|---|--:|--:|--:|
+| Rule from the calibration set (0304's procedure) | 40 in 3 windows | 585 in 3 windows (0360) | 240 |
+| Calibration margin; the documented remix aside | 2.35; 2.94 | 2.64; 16.0 | 6.75 |
+| Sweeps 2027-2029; half-bin (0361) | 1,615; 356 | 1,616; 357 | 1,620; 360 |
+| **NAS sweep: weakest right over strongest other, remix aside (0362)** | 1.09 | **2.68** (bar 3) | 7.0 |
+| NAS scans' margins (Stakka, 2003, Nocny) | 20.6, 17.0, 1.54 | 12.7, 13.5, 2.54 | 18.8, 21.7, 1.96 |
+| Mix plays confident of 154; without the window condition (0363) | 133 | 131; 144 | 146 |
+| `robust` confident of 2,600; without the window condition | 1,742 | 1,740; 1,863 | 1,937 |
+| Related version confident, played left out, of 419 (0364) | 149 | 94 | 105 |
+
+- No confident wrong answer on an unrelated recording on any panel;
+  every sweep query and development-mix track version 0 answers is
+  answered at both sizes.
+- What limits the pass is related material, not chance: at NAS scale the
+  strongest other detections are a VIP, a pair by one producer and a
+  remix, which confirm their shared passages' points (287 points
+  against a weakest right answer of 768).
+- The share of eligible points confirmed tells plays from related
+  versions on the shared panels where counts overlap (0364), and the
+  confirmed count without the 3-window condition recovers 12 of 14 brief
+  mix plays and 71 of 80 needle skips with no wrong answer (0363). Both
+  are descriptions of this session's data, not registered rules.
+- Cost, alone on the machine (0365): about 5% of the search or less at either
+  size (a 30 s query at NAS scale 0.5716 s on one thread, 0.5728 s with
+  the pass; Nocny 7.41 against 7.43 s per hour of mix on 32 jobs), and
+  1.1-1.9 record reads per query from the NAS store.
+
+### Questions for listening (none answered by agents)
+
+- Do Aphrodite - Karma Sutra and Aphrodite - Hazey Bass share material
+  (287 confirmed points, share 0.28; session 92 inferred it from the
+  ladder)? Do Decoder - Dead Fall and Trend - CQ (157 and 232 points in
+  two places), Mampi Swift - 2000 and The Kraft - Stab 2 Def (532, 3
+  windows), and Ryme Tyme - Payback and DJ Die - On Time (112-114)?
+
+### Handoff for the next session
+
+1. Build `work/bin/s94-final/` (the code of `2d99e9c`; byte-identical to
+   `s94-start`, `gunfinger` `a67c1f642c11...`, `gunfinger-eval`
+   `aba922d575a8...`), FFmpeg 9.0.2. Baselines `session-78-linux` and
+   `session-78-linux-nas`. The pass's build `s94-a` (`83645db`) and
+   `s94-start` (identical to `s94-final`) are deleted; rebuild the pass
+   from `83645db`.
+2. Stores unchanged: `work/invariant/peaks-262/`, `work/invariant/peaks-nas/`
+   (no entry changed since the session began), the ladder's stores and
+   `docs/pair-verdicts.txt`.
+3. Data: `work/s94/p` (the protocol with the pass: reports under
+   `reports/engine-invariant/confirmed/`, logs, `confirmations.jsonl`),
+   `work/s94/nas` (NAS scale), `work/s94/cost`; scripts
+   `work/s94/protocol.sh`, `nas.sh`, `cost.sh`, `compare.py`,
+   `brief_plays.py`, `shared_dist.py`. Renders deleted; every command
+   renders them again from its seed.
+4. To bring the pass back: `git show 83645db -- crates | git apply`
+   (the tree's code has not changed since), with a new registration.
+5. Next for the engine (roadmap): `query-dense` as the default with its
+   rule at NAS scale; a share-of-points condition (0364) and a rule
+   without the 3-window condition (0363), each registered on fresh data
+   and the validation halves; listening to the related pairs above
+   decides whether R2's failure was related material only.
+6. Not measured: key lock and `seconds` under the pass (D7); generated
+   mixes of another seed; the validation halves; the test set.
+
+### Final checks
+
+With `work/bin/s94-final/` (`work/s94/final.sh`, logs
+`work/s94/logs/final-*.log`), on the code of `2d99e9c` after the
+removal: `regress session-78-linux --strict` (1:07) and `regress
+session-78-linux-nas --strict` (4:54), each under the shared lock,
+identical; version 0's invariant sweep of seed 2026 and the Nocny and
+Stakka scans (`work/s94/final`) identical to the start's
+(`work/s94/start`) apart from timings; `scripts/check.sh` green (13:06,
+932 tests). `scripts/check.sh` was also green on `83645db` with the
+pass (`work/s94/logs/check-a.log`). `docs/pair-verdicts.txt` is at
+`2d99e9c`'s digest; no entry of the invariant stores, `work/peaks` or
+the ladder's NAS store changed since 19:10.
+
+### Times on the Linux machine (32 workers; shared between this session's runs unless marked)
+
+| Run | Time |
+|---|--:|
+| `scripts/check.sh` (start, under the start regressions; final) | 16:26; 13:06 |
+| `regress session-78-linux --strict`; `-nas` (start; final) | 2:52, 6:17; 1:07, 4:54 |
+| The protocol with the pass (`work/s94/protocol.sh`, without key lock) | 29:14 |
+| `invariant-nas` sweep with the pass; one scan | 3:31; 1:37-1:51 |
+| The cost runs, alone (0365) | 8:21 |

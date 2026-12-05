@@ -657,3 +657,30 @@ not change, and both ladder regressions are identical.
   confident under version 0's rule, with no new wrong answer (0342, a
   count).
 - Final checks are in the notes, section "Session 93".
+
+## 2026-12-05: session 94, a confirmation pass for the invariant engine, measured and removed
+
+Brief `docs/brief-94.md`, checklist `docs/session-94-checklist.md`,
+notes "Session 94"; experiments 0360-0365. A second pass behind the
+invariant engine's search counted, for each candidate, the reference's
+event points the query confirms at its alignment, against four decoy
+alignments. It was registered before its runs and measured at 262
+tracks and at NAS scale. The ladder engine, version 0 and the stores did
+not change; session 92's texts were moved into the shared files.
+
+- Its rule from the calibration set is 585 confirmed points in 3 windows
+  (0360). Under it nothing version 0 answers on the sweeps or the
+  development mixes is lost at either size, 2 answers are gained, and
+  no answer is wrong (0361, 0362).
+- It failed its main bar: at NAS scale the weakest right answer holds
+  2.68 times the strongest other detection, against a bar of 3 (version
+  0 1.09, the ladder 7.0). The strongest others are related recordings
+  (a VIP, a pair by one producer, a remix), whose shared passages confirm
+  as a play does (0362). The code left the tree; it is in `83645db`.
+- Related versions on the shared panels: 94 of 419 queries against
+  version 0's 149 (0364). The share of eligible points confirmed tells
+  plays from related versions where counts overlap, and without the
+  3-window condition the confirmed count recovers 12 of 14 brief mix
+  plays and 71 of 80 needle skips with no wrong answer (0363); neither
+  was registered. The pass costs about 5% of the search or less at either size
+  (0365).

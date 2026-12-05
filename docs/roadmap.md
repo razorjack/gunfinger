@@ -583,7 +583,7 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   0360) lost no answer of version 0's on the sweeps and the development
   mixes at either size and gained 2 (0361, 0362), named a related
   version on 94 of 419 shared-panel queries against 149 (0364), and
-  separated unrelated recordings by about 15 times at 262 tracks. Two
+  separated right answers from recordings without a known relation by about 15 times at 262 tracks. Two
   findings outlast the code (`83645db`): the share of eligible points
   confirmed tells plays (median 0.72-0.84, 98% at 0.5 or more) from
   related versions (median 0.33-0.35, 95% below 0.5) where counts
