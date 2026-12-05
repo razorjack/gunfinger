@@ -1,0 +1,1312 @@
+{
+ "panel_1_detections_by_index": {
+  "ladder": {
+   "everything": {
+    "queries": 250,
+    "flagged": 110,
+    "related_confident": 184,
+    "related_possible": 132,
+    "other_confident": 116,
+    "played_confident": 183,
+    "strongest_related": 601,
+    "strongest_other": 4569
+   },
+   "played left out": {
+    "queries": 250,
+    "flagged": 109,
+    "related_confident": 186,
+    "related_possible": 128,
+    "other_confident": 116,
+    "played_confident": 0,
+    "strongest_related": 601,
+    "strongest_other": 4569
+   },
+   "source left out": {
+    "queries": 105,
+    "flagged": 47,
+    "related_confident": 61,
+    "related_possible": 35,
+    "other_confident": 53,
+    "played_confident": 73,
+    "strongest_related": 582,
+    "strongest_other": 564
+   }
+  },
+  "invariant": {
+   "everything": {
+    "queries": 250,
+    "flagged": 105,
+    "related_confident": 196,
+    "related_possible": 29,
+    "other_confident": 138,
+    "played_confident": 182,
+    "strongest_related": 221,
+    "strongest_other": 1469
+   },
+   "played left out": {
+    "queries": 250,
+    "flagged": 105,
+    "related_confident": 196,
+    "related_possible": 29,
+    "other_confident": 138,
+    "played_confident": 0,
+    "strongest_related": 221,
+    "strongest_other": 1469
+   },
+   "source left out": {
+    "queries": 105,
+    "flagged": 50,
+    "related_confident": 56,
+    "related_possible": 9,
+    "other_confident": 73,
+    "played_confident": 75,
+    "strongest_related": 206,
+    "strongest_other": 189
+   }
+  }
+ },
+ "panel_2_detections_by_index": {
+  "ladder": {
+   "everything": {
+    "queries": 169,
+    "flagged": 8,
+    "related_confident": 6,
+    "related_possible": 292,
+    "other_confident": 3,
+    "played_confident": 129,
+    "strongest_related": 378,
+    "strongest_other": 277
+   },
+   "played left out": {
+    "queries": 169,
+    "flagged": 7,
+    "related_confident": 7,
+    "related_possible": 295,
+    "other_confident": 1,
+    "played_confident": 0,
+    "strongest_related": 297,
+    "strongest_other": 253
+   },
+   "source left out": {
+    "queries": 102,
+    "flagged": 4,
+    "related_confident": 4,
+    "related_possible": 130,
+    "other_confident": 1,
+    "played_confident": 78,
+    "strongest_related": 285,
+    "strongest_other": 245
+   }
+  },
+  "invariant": {
+   "everything": {
+    "queries": 169,
+    "flagged": 46,
+    "related_confident": 108,
+    "related_possible": 53,
+    "other_confident": 0,
+    "played_confident": 123,
+    "strongest_related": 106,
+    "strongest_other": 37
+   },
+   "played left out": {
+    "queries": 169,
+    "flagged": 46,
+    "related_confident": 108,
+    "related_possible": 53,
+    "other_confident": 0,
+    "played_confident": 0,
+    "strongest_related": 106,
+    "strongest_other": 37
+   },
+   "source left out": {
+    "queries": 102,
+    "flagged": 33,
+    "related_confident": 58,
+    "related_possible": 28,
+    "other_confident": 0,
+    "played_confident": 76,
+    "strongest_related": 106,
+    "strongest_other": 37
+   }
+  }
+ },
+ "panel_1_ladder_queries_by_index_and_scenario": {
+  "everything | dozer-1": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 291
+  },
+  "played left out | dozer-1": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 291
+  },
+  "source left out | dozer-1": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 291
+  },
+  "everything | dozer-2": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 273
+  },
+  "played left out | dozer-2": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 273
+  },
+  "everything | fire-1": {
+   "queries": 15,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 4,
+   "other_confident": 8,
+   "played_confident": 11,
+   "strongest_related": 498
+  },
+  "played left out | fire-1": {
+   "queries": 15,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 4,
+   "other_confident": 8,
+   "played_confident": 0,
+   "strongest_related": 498
+  },
+  "source left out | fire-1": {
+   "queries": 15,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 4,
+   "other_confident": 8,
+   "played_confident": 11,
+   "strongest_related": 498
+  },
+  "everything | fire-2": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 13,
+   "played_confident": 13,
+   "strongest_related": 565
+  },
+  "played left out | fire-2": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 13,
+   "played_confident": 0,
+   "strongest_related": 565
+  },
+  "everything | fire-3": {
+   "queries": 17,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 8,
+   "played_confident": 13,
+   "strongest_related": 582
+  },
+  "played left out | fire-3": {
+   "queries": 17,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 8,
+   "played_confident": 0,
+   "strongest_related": 582
+  },
+  "source left out | fire-3": {
+   "queries": 17,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 8,
+   "played_confident": 13,
+   "strongest_related": 582
+  },
+  "everything | fire-4": {
+   "queries": 17,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 8,
+   "played_confident": 13,
+   "strongest_related": 601
+  },
+  "played left out | fire-4": {
+   "queries": 17,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 8,
+   "played_confident": 0,
+   "strongest_related": 601
+  },
+  "everything | fire-5": {
+   "queries": 15,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 4,
+   "other_confident": 8,
+   "played_confident": 11,
+   "strongest_related": 494
+  },
+  "played left out | fire-5": {
+   "queries": 15,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 4,
+   "other_confident": 8,
+   "played_confident": 0,
+   "strongest_related": 494
+  },
+  "source left out | fire-5": {
+   "queries": 15,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 4,
+   "other_confident": 8,
+   "played_confident": 11,
+   "strongest_related": 494
+  },
+  "everything | fire-6": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 13,
+   "played_confident": 13,
+   "strongest_related": 515
+  },
+  "played left out | fire-6": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 8,
+   "related_possible_only": 6,
+   "other_confident": 13,
+   "played_confident": 0,
+   "strongest_related": 515
+  },
+  "everything | playground-shades-1": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 11
+  },
+  "played left out | playground-shades-1": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 11
+  },
+  "source left out | playground-shades-1": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 8,
+   "strongest_related": 11
+  },
+  "everything | playground-shades-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 11,
+   "strongest_related": 7
+  },
+  "played left out | playground-shades-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 7
+  },
+  "everything | pyro-1": {
+   "queries": 14,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 442
+  },
+  "played left out | pyro-1": {
+   "queries": 14,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 491
+  },
+  "source left out | pyro-1": {
+   "queries": 14,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 491
+  },
+  "everything | pyro-2": {
+   "queries": 16,
+   "flagged": 12,
+   "related_confident": 12,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 12,
+   "strongest_related": 432
+  },
+  "played left out | pyro-2": {
+   "queries": 16,
+   "flagged": 12,
+   "related_confident": 12,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 432
+  },
+  "everything | sonar-1": {
+   "queries": 14,
+   "flagged": 6,
+   "related_confident": 6,
+   "related_possible_only": 5,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 277
+  },
+  "played left out | sonar-1": {
+   "queries": 14,
+   "flagged": 5,
+   "related_confident": 5,
+   "related_possible_only": 6,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 275
+  },
+  "source left out | sonar-1": {
+   "queries": 14,
+   "flagged": 5,
+   "related_confident": 5,
+   "related_possible_only": 6,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 276
+  },
+  "everything | sonar-2": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 335
+  },
+  "played left out | sonar-2": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 335
+  },
+  "everything | watermelon-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 47
+  },
+  "played left out | watermelon-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 47
+  },
+  "everything | watermelon-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 43
+  },
+  "played left out | watermelon-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 48
+  }
+ },
+ "panel_1_invariant_queries_by_index_and_scenario": {
+  "everything | dozer-1": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 52
+  },
+  "played left out | dozer-1": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 52
+  },
+  "source left out | dozer-1": {
+   "queries": 14,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 52
+  },
+  "everything | dozer-2": {
+   "queries": 14,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 56
+  },
+  "played left out | dozer-2": {
+   "queries": 14,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 56
+  },
+  "everything | fire-1": {
+   "queries": 15,
+   "flagged": 11,
+   "related_confident": 11,
+   "related_possible_only": 0,
+   "other_confident": 11,
+   "played_confident": 11,
+   "strongest_related": 169
+  },
+  "played left out | fire-1": {
+   "queries": 15,
+   "flagged": 11,
+   "related_confident": 11,
+   "related_possible_only": 0,
+   "other_confident": 11,
+   "played_confident": 0,
+   "strongest_related": 169
+  },
+  "source left out | fire-1": {
+   "queries": 15,
+   "flagged": 11,
+   "related_confident": 11,
+   "related_possible_only": 0,
+   "other_confident": 11,
+   "played_confident": 11,
+   "strongest_related": 169
+  },
+  "everything | fire-2": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 13,
+   "related_possible_only": 0,
+   "other_confident": 13,
+   "played_confident": 13,
+   "strongest_related": 141
+  },
+  "played left out | fire-2": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 13,
+   "related_possible_only": 0,
+   "other_confident": 13,
+   "played_confident": 0,
+   "strongest_related": 141
+  },
+  "everything | fire-3": {
+   "queries": 17,
+   "flagged": 11,
+   "related_confident": 9,
+   "related_possible_only": 5,
+   "other_confident": 11,
+   "played_confident": 13,
+   "strongest_related": 206
+  },
+  "played left out | fire-3": {
+   "queries": 17,
+   "flagged": 11,
+   "related_confident": 9,
+   "related_possible_only": 5,
+   "other_confident": 11,
+   "played_confident": 0,
+   "strongest_related": 206
+  },
+  "source left out | fire-3": {
+   "queries": 17,
+   "flagged": 11,
+   "related_confident": 9,
+   "related_possible_only": 5,
+   "other_confident": 11,
+   "played_confident": 13,
+   "strongest_related": 206
+  },
+  "everything | fire-4": {
+   "queries": 17,
+   "flagged": 9,
+   "related_confident": 9,
+   "related_possible_only": 5,
+   "other_confident": 8,
+   "played_confident": 13,
+   "strongest_related": 221
+  },
+  "played left out | fire-4": {
+   "queries": 17,
+   "flagged": 9,
+   "related_confident": 9,
+   "related_possible_only": 5,
+   "other_confident": 8,
+   "played_confident": 0,
+   "strongest_related": 221
+  },
+  "everything | fire-5": {
+   "queries": 15,
+   "flagged": 11,
+   "related_confident": 11,
+   "related_possible_only": 0,
+   "other_confident": 11,
+   "played_confident": 11,
+   "strongest_related": 166
+  },
+  "played left out | fire-5": {
+   "queries": 15,
+   "flagged": 11,
+   "related_confident": 11,
+   "related_possible_only": 0,
+   "other_confident": 11,
+   "played_confident": 0,
+   "strongest_related": 166
+  },
+  "source left out | fire-5": {
+   "queries": 15,
+   "flagged": 11,
+   "related_confident": 11,
+   "related_possible_only": 0,
+   "other_confident": 11,
+   "played_confident": 11,
+   "strongest_related": 166
+  },
+  "everything | fire-6": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 13,
+   "related_possible_only": 1,
+   "other_confident": 13,
+   "played_confident": 13,
+   "strongest_related": 150
+  },
+  "played left out | fire-6": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 13,
+   "related_possible_only": 1,
+   "other_confident": 13,
+   "played_confident": 0,
+   "strongest_related": 150
+  },
+  "everything | playground-shades-1": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 0
+  },
+  "played left out | playground-shades-1": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 0
+  },
+  "source left out | playground-shades-1": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 0
+  },
+  "everything | playground-shades-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 0
+  },
+  "played left out | playground-shades-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 0
+  },
+  "everything | pyro-1": {
+   "queries": 14,
+   "flagged": 7,
+   "related_confident": 7,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 175
+  },
+  "played left out | pyro-1": {
+   "queries": 14,
+   "flagged": 7,
+   "related_confident": 7,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 175
+  },
+  "source left out | pyro-1": {
+   "queries": 14,
+   "flagged": 7,
+   "related_confident": 7,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 175
+  },
+  "everything | pyro-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 12,
+   "strongest_related": 31
+  },
+  "played left out | pyro-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 31
+  },
+  "everything | sonar-1": {
+   "queries": 14,
+   "flagged": 2,
+   "related_confident": 2,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 107
+  },
+  "played left out | sonar-1": {
+   "queries": 14,
+   "flagged": 2,
+   "related_confident": 2,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 107
+  },
+  "source left out | sonar-1": {
+   "queries": 14,
+   "flagged": 2,
+   "related_confident": 2,
+   "related_possible_only": 3,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 107
+  },
+  "everything | sonar-2": {
+   "queries": 14,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 99
+  },
+  "played left out | sonar-2": {
+   "queries": 14,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 99
+  },
+  "everything | watermelon-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 0
+  },
+  "played left out | watermelon-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 0
+  },
+  "everything | watermelon-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 0
+  },
+  "played left out | watermelon-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 0
+  }
+ },
+ "panel_2_ladder_queries_by_index_and_scenario": {
+  "everything | phantom-force-1": {
+   "queries": 17,
+   "flagged": 4,
+   "related_confident": 4,
+   "related_possible_only": 11,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 378
+  },
+  "played left out | phantom-force-1": {
+   "queries": 17,
+   "flagged": 6,
+   "related_confident": 6,
+   "related_possible_only": 8,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 297
+  },
+  "source left out | phantom-force-1": {
+   "queries": 17,
+   "flagged": 3,
+   "related_confident": 3,
+   "related_possible_only": 10,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 285
+  },
+  "everything | phantom-force-2": {
+   "queries": 16,
+   "flagged": 1,
+   "related_confident": 1,
+   "related_possible_only": 13,
+   "other_confident": 0,
+   "played_confident": 10,
+   "strongest_related": 259
+  },
+  "played left out | phantom-force-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 13,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 168
+  },
+  "everything | phantom-force-3": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 143
+  },
+  "played left out | phantom-force-3": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 143
+  },
+  "source left out | phantom-force-3": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 143
+  },
+  "everything | phantom-force-4": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 172
+  },
+  "played left out | phantom-force-4": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 172
+  },
+  "everything | phantom-force-5": {
+   "queries": 17,
+   "flagged": 3,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 3,
+   "played_confident": 15,
+   "strongest_related": 8
+  },
+  "played left out | phantom-force-5": {
+   "queries": 17,
+   "flagged": 1,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 1,
+   "played_confident": 0,
+   "strongest_related": 8
+  },
+  "source left out | phantom-force-5": {
+   "queries": 17,
+   "flagged": 1,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 1,
+   "played_confident": 13,
+   "strongest_related": 8
+  },
+  "everything | phantom-force-6": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 7
+  },
+  "played left out | phantom-force-6": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 7
+  },
+  "everything | star-trails-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 113
+  },
+  "played left out | star-trails-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 113
+  },
+  "source left out | star-trails-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 113
+  },
+  "everything | star-trails-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 131
+  },
+  "played left out | star-trails-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 131
+  },
+  "everything | we-r-the-ones-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 13,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 153
+  },
+  "played left out | we-r-the-ones-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 13,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 144
+  },
+  "source left out | we-r-the-ones-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 13,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 144
+  },
+  "everything | we-r-the-ones-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 178
+  },
+  "played left out | we-r-the-ones-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 178
+  },
+  "source left out | we-r-the-ones-2": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 14,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 178
+  }
+ },
+ "panel_2_invariant_queries_by_index_and_scenario": {
+  "everything | phantom-force-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 40
+  },
+  "played left out | phantom-force-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 40
+  },
+  "source left out | phantom-force-1": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 12,
+   "strongest_related": 40
+  },
+  "everything | phantom-force-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 7,
+   "strongest_related": 37
+  },
+  "played left out | phantom-force-2": {
+   "queries": 16,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 37
+  },
+  "everything | phantom-force-3": {
+   "queries": 17,
+   "flagged": 3,
+   "related_confident": 3,
+   "related_possible_only": 2,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 43
+  },
+  "played left out | phantom-force-3": {
+   "queries": 17,
+   "flagged": 3,
+   "related_confident": 3,
+   "related_possible_only": 2,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 43
+  },
+  "source left out | phantom-force-3": {
+   "queries": 17,
+   "flagged": 3,
+   "related_confident": 3,
+   "related_possible_only": 2,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 43
+  },
+  "everything | phantom-force-4": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 32
+  },
+  "played left out | phantom-force-4": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 32
+  },
+  "everything | phantom-force-5": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 0
+  },
+  "played left out | phantom-force-5": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 0
+  },
+  "source left out | phantom-force-5": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 12,
+   "strongest_related": 0
+  },
+  "everything | phantom-force-6": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 12,
+   "strongest_related": 0
+  },
+  "played left out | phantom-force-6": {
+   "queries": 17,
+   "flagged": 0,
+   "related_confident": 0,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 0
+  },
+  "everything | star-trails-1": {
+   "queries": 17,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 50
+  },
+  "played left out | star-trails-1": {
+   "queries": 17,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 50
+  },
+  "source left out | star-trails-1": {
+   "queries": 17,
+   "flagged": 8,
+   "related_confident": 8,
+   "related_possible_only": 0,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 50
+  },
+  "everything | star-trails-2": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 13,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 51
+  },
+  "played left out | star-trails-2": {
+   "queries": 17,
+   "flagged": 13,
+   "related_confident": 13,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 51
+  },
+  "everything | we-r-the-ones-1": {
+   "queries": 17,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 2,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 65
+  },
+  "played left out | we-r-the-ones-1": {
+   "queries": 17,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 2,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 65
+  },
+  "source left out | we-r-the-ones-1": {
+   "queries": 17,
+   "flagged": 10,
+   "related_confident": 10,
+   "related_possible_only": 2,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 65
+  },
+  "everything | we-r-the-ones-2": {
+   "queries": 17,
+   "flagged": 12,
+   "related_confident": 12,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 106
+  },
+  "played left out | we-r-the-ones-2": {
+   "queries": 17,
+   "flagged": 12,
+   "related_confident": 12,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 0,
+   "strongest_related": 106
+  },
+  "source left out | we-r-the-ones-2": {
+   "queries": 17,
+   "flagged": 12,
+   "related_confident": 12,
+   "related_possible_only": 1,
+   "other_confident": 0,
+   "played_confident": 13,
+   "strongest_related": 106
+  }
+ }
+}
