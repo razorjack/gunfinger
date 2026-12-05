@@ -1,0 +1,720 @@
+{
+ "2027": {
+  "ladder": {
+   "rows": [
+    {
+     "speed": -8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0019,
+     "max_err": 0.0054,
+     "median_hits": 1064.0,
+     "least_hits": 757
+    },
+    {
+     "speed": -5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0043,
+     "max_err": 0.0172,
+     "median_hits": 1063.5,
+     "least_hits": 747
+    },
+    {
+     "speed": -3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0053,
+     "max_err": 0.026,
+     "median_hits": 1043.0,
+     "least_hits": 677
+    },
+    {
+     "speed": -1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0044,
+     "max_err": 0.0165,
+     "median_hits": 1057.0,
+     "least_hits": 683
+    },
+    {
+     "speed": 0.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0019,
+     "max_err": 0.0056,
+     "median_hits": 1094.5,
+     "least_hits": 675
+    },
+    {
+     "speed": 1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0042,
+     "max_err": 0.0188,
+     "median_hits": 1091.0,
+     "least_hits": 769
+    },
+    {
+     "speed": 3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0045,
+     "max_err": 0.017,
+     "median_hits": 1091.5,
+     "least_hits": 732
+    },
+    {
+     "speed": 5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0049,
+     "max_err": 0.0143,
+     "median_hits": 1053.0,
+     "least_hits": 697
+    },
+    {
+     "speed": 8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0015,
+     "max_err": 0.0053,
+     "median_hits": 1067.5,
+     "least_hits": 734
+    }
+   ],
+   "strongest_other": [
+    30,
+    2,
+    "extra/APH37-Aphrodite-2001-sour/a-aphrodite-lava_flow-sour.mp3",
+    3.0,
+    "extra/APH038-Aphrodite - 2001/a-aphrodite-cloud_break-bpm.mp3"
+   ],
+   "missed": [],
+   "right": 540,
+   "wrong": 0,
+   "held_out_confident": 0
+  },
+  "invariant": {
+   "rows": [
+    {
+     "speed": -8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0035,
+     "max_err": 0.0118,
+     "median_hits": 161.0,
+     "least_hits": 45
+    },
+    {
+     "speed": -5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0065,
+     "max_err": 0.0205,
+     "median_hits": 197.0,
+     "least_hits": 81
+    },
+    {
+     "speed": -3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0054,
+     "max_err": 0.0206,
+     "median_hits": 253.5,
+     "least_hits": 81
+    },
+    {
+     "speed": -1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0048,
+     "max_err": 0.0245,
+     "median_hits": 321.5,
+     "least_hits": 111
+    },
+    {
+     "speed": 0.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.002,
+     "max_err": 0.0085,
+     "median_hits": 356.5,
+     "least_hits": 72
+    },
+    {
+     "speed": 1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0056,
+     "max_err": 0.0233,
+     "median_hits": 322.0,
+     "least_hits": 75
+    },
+    {
+     "speed": 3.0,
+     "right": 59,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0047,
+     "max_err": 0.0166,
+     "median_hits": 274.5,
+     "least_hits": 46
+    },
+    {
+     "speed": 5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0047,
+     "max_err": 0.012,
+     "median_hits": 258.0,
+     "least_hits": 82
+    },
+    {
+     "speed": 8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0026,
+     "max_err": 0.0209,
+     "median_hits": 234.0,
+     "least_hits": 50
+    }
+   ],
+   "strongest_other": [
+    11,
+    2,
+    "extra/a-mo_funk-slipstream-sour.mp3",
+    -1.0,
+    "extra/208-shimon_and_andy_c-firewire-sour.mp3"
+   ],
+   "missed": [
+    [
+     "extra/a-cause_4_concern-relentless-sour.mp3",
+     3.0,
+     179
+    ]
+   ],
+   "right": 539,
+   "wrong": 0,
+   "held_out_confident": 0
+  }
+ },
+ "2028": {
+  "ladder": {
+   "rows": [
+    {
+     "speed": -8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0017,
+     "max_err": 0.0055,
+     "median_hits": 1007.0,
+     "least_hits": 791
+    },
+    {
+     "speed": -5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0042,
+     "max_err": 0.0149,
+     "median_hits": 1020.0,
+     "least_hits": 747
+    },
+    {
+     "speed": -3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0049,
+     "max_err": 0.013,
+     "median_hits": 993.0,
+     "least_hits": 687
+    },
+    {
+     "speed": -1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0043,
+     "max_err": 0.0139,
+     "median_hits": 1023.5,
+     "least_hits": 718
+    },
+    {
+     "speed": 0.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.002,
+     "max_err": 0.0073,
+     "median_hits": 1053.0,
+     "least_hits": 765
+    },
+    {
+     "speed": 1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0038,
+     "max_err": 0.0117,
+     "median_hits": 1038.5,
+     "least_hits": 756
+    },
+    {
+     "speed": 3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0038,
+     "max_err": 0.0136,
+     "median_hits": 1045.5,
+     "least_hits": 779
+    },
+    {
+     "speed": 5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0041,
+     "max_err": 0.0127,
+     "median_hits": 1045.0,
+     "least_hits": 771
+    },
+    {
+     "speed": 8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0019,
+     "max_err": 0.0062,
+     "median_hits": 1032.5,
+     "least_hits": 801
+    }
+   ],
+   "strongest_other": [
+    21,
+    3,
+    "extra/AA. SKC -- Recharger 2007.mp3",
+    8.0,
+    "extra/A. SKC -- Recharger.mp3"
+   ],
+   "missed": [],
+   "right": 540,
+   "wrong": 0,
+   "held_out_confident": 0
+  },
+  "invariant": {
+   "rows": [
+    {
+     "speed": -8.0,
+     "right": 58,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0031,
+     "max_err": 0.0125,
+     "median_hits": 167.0,
+     "least_hits": 34
+    },
+    {
+     "speed": -5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0069,
+     "max_err": 0.0309,
+     "median_hits": 207.0,
+     "least_hits": 70
+    },
+    {
+     "speed": -3.0,
+     "right": 59,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0051,
+     "max_err": 0.0149,
+     "median_hits": 270.0,
+     "least_hits": 76
+    },
+    {
+     "speed": -1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0046,
+     "max_err": 0.0199,
+     "median_hits": 323.0,
+     "least_hits": 149
+    },
+    {
+     "speed": 0.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0016,
+     "max_err": 0.0107,
+     "median_hits": 357.0,
+     "least_hits": 169
+    },
+    {
+     "speed": 1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0038,
+     "max_err": 0.0125,
+     "median_hits": 328.5,
+     "least_hits": 151
+    },
+    {
+     "speed": 3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0047,
+     "max_err": 0.0144,
+     "median_hits": 293.5,
+     "least_hits": 125
+    },
+    {
+     "speed": 5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.005,
+     "max_err": 0.0206,
+     "median_hits": 263.0,
+     "least_hits": 106
+    },
+    {
+     "speed": 8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0025,
+     "max_err": 0.0117,
+     "median_hits": 247.5,
+     "least_hits": 82
+    }
+   ],
+   "strongest_other": [
+    15,
+    2,
+    "extra/2. SKC - Recharger (Black Sun Empire Remix).mp3",
+    -8.0,
+    "extra/c-black_sun_empire-1800_contact-sour.mp3"
+   ],
+   "missed": [
+    [
+     "extra/c-bad_company-the_fear-sour.mp3",
+     -8.0,
+     34
+    ],
+    [
+     "extra/02-Spy-Z_Plane-sour.mp3",
+     -8.0,
+     45
+    ],
+    [
+     "extra/02-Spy-Z_Plane-sour.mp3",
+     -3.0,
+     76
+    ]
+   ],
+   "right": 537,
+   "wrong": 0,
+   "held_out_confident": 0
+  }
+ },
+ "2029": {
+  "ladder": {
+   "rows": [
+    {
+     "speed": -8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0019,
+     "max_err": 0.0069,
+     "median_hits": 1039.0,
+     "least_hits": 748
+    },
+    {
+     "speed": -5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0054,
+     "max_err": 0.0165,
+     "median_hits": 1060.5,
+     "least_hits": 788
+    },
+    {
+     "speed": -3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0053,
+     "max_err": 0.014,
+     "median_hits": 1024.0,
+     "least_hits": 740
+    },
+    {
+     "speed": -1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0038,
+     "max_err": 0.0141,
+     "median_hits": 1041.5,
+     "least_hits": 750
+    },
+    {
+     "speed": 0.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0018,
+     "max_err": 0.0065,
+     "median_hits": 1119.5,
+     "least_hits": 736
+    },
+    {
+     "speed": 1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0046,
+     "max_err": 0.0134,
+     "median_hits": 1070.0,
+     "least_hits": 802
+    },
+    {
+     "speed": 3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0053,
+     "max_err": 0.0191,
+     "median_hits": 1086.5,
+     "least_hits": 786
+    },
+    {
+     "speed": 5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0054,
+     "max_err": 0.0134,
+     "median_hits": 1079.0,
+     "least_hits": 756
+    },
+    {
+     "speed": 8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0021,
+     "max_err": 0.0075,
+     "median_hits": 1080.0,
+     "least_hits": 767
+    }
+   ],
+   "strongest_other": [
+    61,
+    3,
+    "extra/APH035-Aphrodite - 2000/a-aphrodite-fanfare-sour.mp3",
+    3.0,
+    "extra/Aphrodite-Fanfare-APH35-2000-sour/b-aphrodite-fanfare_dubstyle-sour.mp3"
+   ],
+   "missed": [],
+   "right": 540,
+   "wrong": 0,
+   "held_out_confident": 0
+  },
+  "invariant": {
+   "rows": [
+    {
+     "speed": -8.0,
+     "right": 59,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.003,
+     "max_err": 0.0121,
+     "median_hits": 152.5,
+     "least_hits": 41
+    },
+    {
+     "speed": -5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0064,
+     "max_err": 0.0255,
+     "median_hits": 192.5,
+     "least_hits": 52
+    },
+    {
+     "speed": -3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0068,
+     "max_err": 0.0261,
+     "median_hits": 250.5,
+     "least_hits": 65
+    },
+    {
+     "speed": -1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0043,
+     "max_err": 0.0137,
+     "median_hits": 309.0,
+     "least_hits": 117
+    },
+    {
+     "speed": 0.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0019,
+     "max_err": 0.0098,
+     "median_hits": 349.5,
+     "least_hits": 49
+    },
+    {
+     "speed": 1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.005,
+     "max_err": 0.023,
+     "median_hits": 318.0,
+     "least_hits": 71
+    },
+    {
+     "speed": 3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0059,
+     "max_err": 0.0244,
+     "median_hits": 279.0,
+     "least_hits": 80
+    },
+    {
+     "speed": 5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.006,
+     "max_err": 0.0323,
+     "median_hits": 255.0,
+     "least_hits": 69
+    },
+    {
+     "speed": 8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0029,
+     "max_err": 0.0105,
+     "median_hits": 223.0,
+     "least_hits": 93
+    }
+   ],
+   "strongest_other": [
+    28,
+    2,
+    "extra/b-david_carbone-innocence_(cause_4_concern_remix)-sour.mp3",
+    5.0,
+    "extra/03-aquasky-structure.mp3"
+   ],
+   "missed": [
+    [
+     "extra/a-unknown-udfr014-(synthesis_vip)-sour.mp3",
+     -8.0,
+     148
+    ]
+   ],
+   "right": 539,
+   "wrong": 0,
+   "held_out_confident": 0
+  }
+ }
+}

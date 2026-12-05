@@ -113,6 +113,7 @@ that holds it.
 - "Session 87" (2026-11-08): results by recording family, and the split audit. `this file`
 - "Session 88" (2026-11-08): a set-aside threshold by posting count. `this file`
 - "Session 89" (2026-12-05): the invariant engine, version 0, beside the ladder at 262 tracks. `this file`
+- "Session 91" (2026-12-05): the invariant engine under the whole protocol, with a registered rule. `this file`
 
 
 ## Session 70
@@ -2821,3 +2822,207 @@ session 88's). The session's other builds (`s89-a`, `s89-b`, and `s89-c`,
 which was byte-identical to `s89-final`), the smoke store and the scratch
 copies of the sweep renders are deleted; the experiments name `s89-b`
 and `s89-c` by their commits. Nothing of session 90's was touched.
+
+## Session 91
+
+Brief `docs/brief-91.md` (the prompt, the state at the start, every
+decision, D1-D11), checklist `docs/session-91-checklist.md`,
+experiments 0304-0309, 0320 and 0321. The second session of the
+invariant engine: version 0 under the whole 262-track protocol, with an
+acceptance rule registered from the calibration set (0304) and tested
+on every other panel, each beside the ladder on the same renders. The
+engine's fingerprint and search did not change. The ladder engine did
+not change: `regress --strict` is identical at both scales, and the
+product's JSON report of the Stakka mix is byte-identical to
+`s89-final`'s. The product binary is not byte-identical, because the
+core's `confidence.rs` gained `INVARIANT_RULE`, which no product
+command reads. The ladder's stores, the NAS clusters file, the panels
+and the answer log are unchanged. Session 92 ran at the same time on
+its branch (`s92-nas-scale`); session 91 changed none of the core's
+`invariant/` files.
+
+### What changed
+
+- Core: `confidence.rs` `INVARIANT_RULE` (confident at 40 hits in 3
+  windows, possible from 35), which `Pass::Invariant.rule()` returns.
+  Three end-to-end tests of `invariant.rs` on synthetic tones assert
+  floors of hits instead of levels (D9).
+- Harness, tested and reviewed before the commit (D7):
+  `invariant/in_place.rs` builds an invariant index of the ladder
+  index's assets in the same order, so an `AssetId` names one file
+  under either engine, and `search_either` switches only the search
+  call. Through it `--engine invariant` reaches `robust`, `mixes`
+  (not `--kind drops`), `seconds` (reports under
+  `seconds/engine-invariant/`) and `shared` (not `--harmonic`).
+  `scan --engine invariant --leave-out`; `calibrate --engine invariant`
+  (`invariant/margin.rs`, which reads the invariant sweep and scan
+  reports and adds a table by windows); `sweep --speeds half-bin|key-lock`
+  for both engines (key-locked renders under `sweep/seed-N/key-lock/`).
+  `invariant-other-store` builds invariant records of the other
+  library's files that a ladder store names, read-only from the NAS,
+  at most 1,000 files; `--invariant-other-peaks-dir` names it. Without
+  `--engine` every output is unchanged (both regressions).
+- Documents: `docs/calibration.md` ("The invariant engine's
+  provisional rule"), the roadmap ("The invariant engine", active queue
+  item 12), `AGENTS.md` (module map).
+
+### Results (the rule: 40 hits in 3 windows, possible 35)
+
+| Panel | Invariant | Ladder | Recordings |
+|---|--:|--:|--:|
+| Calibration: sweep 2026; Stakka; leave-outs 3, 11 (0304) | 540/540; 11/11; 8/11, 0/11 | the same | 84 |
+| Sweep seeds 2027-2029 (0305) | 1,615 of 1,620, 0 wrong | 1,620, 0 wrong | 165 |
+| Half-bin speeds, seed 2026 (0306) | 356 of 360 | 360 | 79 |
+| Key lock, the sweep's tempos (0306) | 537 of 540 | 540 (both ladders) | 79 |
+| `robust`, 65 rows (0307) | 1,742 of 2,600 confident, 0 wrong | 1,937, 0 wrong | 50 |
+| Generated mixes, seed 2026: plays confident; possible (0308) | 133; 19 of 154, 0 wrong | 146; 8, 0 wrong (1 wrong possible) | 130 (107 indexed) |
+| Seconds of indexed plays labelled right (0308) | 87.4% | 95.4% | |
+| 2003; Nocny scans (0309) | 7/7; 9/9, 0 wrong | the same | 16 |
+| Shared panel 1, played file left out: queries with a related version confident, of 250 (0320) | 103 | 99 | 14 (+ the blend partner) |
+| Shared panel 2, the same, of 169 (0320) | 46 | 6 | 8 |
+
+- No panel has a confident wrong answer on an unrelated recording
+  under either engine, and no held-out query is confident.
+- The invariant engine's losses have two causes. (1) The window
+  condition: 13 of the 14 lost mix plays (all 20.9-37.5 s; the other
+  has no detection), 10 of the 12
+  sweep, half-bin and key-lock misses, and every needle-skip query
+  (0 of 80 against the ladder's 31) have hits in 2 windows only; its
+  lines need 3 hits of one asset in a window, and its hits are a
+  quarter of the ladder's, so a play's partial end windows drop out.
+  (2) The low octaves: under high-pass 1 kHz (21 against 80) and
+  broadcast processing (31 against 66), and on the Nocny broadcast
+  (identifying hits a median 0.23 of the ladder's; the weakest track,
+  Bulletproof - Anthrax, 54 hits against a rule of 40).
+- Its gains: the 2% pitch ride (80 against 24), pink noise at 0 dB
+  (12 against 0), key lock without a second ladder (0.70-0.99 of its
+  turntable hits at the same tempo, the ladder's key-locked rungs
+  0.46-0.58 at ±8%), and one brief mix play (Krust - Warhead, Ram
+  Trilogy remix, 25.1 s).
+- Half-bin speeds keep 0.57-0.76 of the neighbouring speeds' hits,
+  better than 0299's hash shares predicted. On three recordings a
+  second right chain lies 0.13-0.19 points off the speed at every
+  half-bin speed; on one of them (Swarm) it is the answer at two
+  speeds.
+- Shared material is not weaker under the invariant engine in general
+  (the brief's question after 0301's Clockwork remix at 7 hits). A
+  relation keeps 0.0-0.47 of the ladder's hits by family: Pyro 2 (0.06)
+  and the Clockwork remix are weak, Star Trails and We R The Ones
+  (0.38-0.47) strong. Because the invariant rule is a sixth of the
+  ladder's, the strong relations become confident: with the played file
+  left out, a remix, VIP or edit is confident on 46 of panel 2's 169
+  queries against the ladder's 6 (its 113-178 hits stay possible), and
+  on panel 1 on 103 of 250 against 99. The rule was set from one
+  documented relation (the Clockwork remix, 20 hits) and does not cover
+  remixes and VIPs; each variant's run should include the shared
+  panels, and a rule or check that counts versions is open.
+
+### Variants for session 93, ordered by this session's findings
+
+1. The window condition at a play's ends: lines of fewer hits in edge
+   windows, or a minimum span (decisions queue item 1), with the null
+   measured at the same time. It accounts for 13 of the 14 lost mix plays, most
+   sweep misses and the needle skips (0305, 0306, 0307, 0308).
+2. Ranking by level relative to the band, or a quota per octave: the
+   high-pass, broadcast and telephone losses and the Nocny margin
+   (0307, 0309). Session 89 placed it fifth because the lowest octaves
+   do not hold most triplets; this session's losses move it up.
+3. The hash without its three magnitude bits, or with fewer: raises
+   every count, which the thin margin needs (the rule sits 1.18 times
+   below the weakest identifying detection).
+4. Frequency read finer than a bin, or neighbouring frequency values
+   looked up: the half-bin loss is a third of the hits, not a half
+   (0306), so it ranks below the first three.
+5. More partners per anchor and the quota; the top octave.
+6. Chains that tolerate an offset jump (needle skips; an excerpt
+   effect in `robust`'s 30 s queries).
+7. The speed fit between rungs (a second chain 0.13-0.19 points off
+   at half-bin speeds, 0306).
+8. Then, as before: NAS scale (session 92's), a second pass at the
+   fitted speed or the ladder's verifier over the event points, a
+   cheaper transform and leaner posting, the authors' documented
+   configuration beside ours.
+
+Each variant is registered alone, read against 0299's stage table, then
+run under this session's protocol: the calibration set first (the rule
+is set again by D8's procedure if the counts move), then the panels in
+step 3's order, both engines on the same renders.
+
+### Questions for listening (none answered by agents)
+
+None new. The pack of session 86 (`work/s86/pack/07-breaks-s86.json`)
+still waits. Pyro 2's related version (17 hits under the invariant
+engine, 266-370 under the ladder) and the Clockwork remix are the two
+relations the invariant engine sees far more weakly than the ladder;
+why is open, and no listening is asked for it.
+
+### Handoff for the next session
+
+1. Build `work/bin/s91-final/` (the code of `fc4d25f`; `gunfinger`
+   `bc3e736232bf...`, `gunfinger-eval` `6ccf4efb0e5b...`), FFmpeg 9.0.2.
+   Baselines `session-78-linux` and `session-78-linux-nas`. The ladder's
+   stores and the NAS clusters file are unchanged.
+2. The invariant store of the library: `work/invariant/peaks-262/`
+   (session 89's). Of the other library's 109 files that the shared
+   panels add (session 85's ladder store `work/s85/stores/other`):
+   `work/s91/invariant-other/`, built by `invariant-other-store` in
+   1:05.
+3. This session's runs are scripted in `work/s91/` (`setup.sh`,
+   `calibrate.sh`, `panels.sh` for the invariant engine, `ladder.sh`
+   for the ladder on the same renders, `final.sh`), each run through
+   `run.sh` with a log in `work/s91/logs/`. Reports are in
+   `work/s91/cal/reports/` (calibration) and `work/s91/w/reports/`
+   (ladder; `engine-invariant/` below it; `library-other/` below each
+   for the shared panels). `tables.py` and `shared_detail.py` print the
+   tables of 0305-0309 and 0320. The renders are deleted; every command
+   renders them again from its seed.
+4. A variant session reuses the protocol: `calibrate.sh` first
+   (leave-outs before the plain scan and the sweep), then `panels.sh`.
+   The ladder's side need not be run again: its reports in
+   `work/s91/w/reports/` are the comparison, as long as the ladder does
+   not change.
+5. Not measured: a second seed of generated mixes, `shared-mixes`
+   under the invariant engine (no harness path; D10), the validation
+   halves, the test set, NAS scale (session 92).
+6. The harness commit (`964bdc5`) and the rule's commit (`fc4d25f`)
+   were reviewed before they were made by Codex `gpt-6.2-sol` at high
+   reasoning effort: eight findings, all taken (D7); then no blocking
+   findings (D9). The experiment files' numbers were checked against
+   the reports before the final commit by the fallback reviewer, Claude
+   Opus 5.5 at effort high, because Codex stopped on a usage limit
+   (D12): 11 mismatches in 0304-0308 (among them 0306's whole-bin
+   medians, taken from 0301 instead of this session's sweep, and its
+   speed error between rungs, which belongs to a second chain, not to
+   the answer), then 9 in 0320-0321 and none in the corrections; all
+   corrected.
+
+### Times on the Linux machine (32 workers; not measurements: session 92 decoded the NAS at `nice -n 10` throughout)
+
+| Run | Invariant | Ladder |
+|---|--:|--:|
+| Calibration scans (Stakka, leave-outs) | 0:43-1:19 | |
+| Sweep, one seed | 0:43-1:03 | 2:02-2:28 |
+| Sweep, half-bin; key lock | 1:18; 1:45 | 1:01; 1:15 |
+| `robust`, 3,250 queries | 2:54 | 10:50 |
+| `mixes`, 16 | 0:19 | 0:58 |
+| Scan of one development mix | 0:30-0:34 | |
+| `shared`, panel 1; panel 2 | 17:57; 11:52 | 27:33; 15:09 |
+| `invariant-other-store`, 109 files | 1:05 | |
+| `regress session-78-linux --strict`; `-nas` | | 3:28; 11:52 (5.3 GiB) |
+| `scripts/check.sh` | 28:11 | |
+
+### Final checks
+
+With `work/bin/s91-final/` (`work/s91/final.sh`, logs
+`work/s91/logs/final-*.log`): `regress session-78-linux --strict` and
+`regress session-78-linux-nas --strict`, each under the shared lock,
+identical, every report equal to its baseline's apart from timing.
+`scripts/check.sh` green (28:11 under session 92's load; 899 tests, the core's 256 and the harness's 505 among them). `gunfinger identify` on the Stakka
+mix gives the same bytes as `s89-final`'s, on standard output and in
+the saved report (`work/s91/cli/`; D11 for the product cache it
+rebuilt). `docs/pair-verdicts.txt`, the NAS clusters file and the
+answer log are at session 89's end digests
+(`work/s91/listening-digests-start-of-final.txt`). The builds `s91-a`,
+`s91-b` (the same code as `s91-final`) and `s91-start` (byte-identical
+to `s89-final`) are deleted; the experiments name them by their
+commits. Nothing of sessions 90 and 92 was touched.

@@ -19,7 +19,8 @@ use serde::Serialize;
 use crate::clusters::Clusters;
 use crate::families::{self, Families, Joins};
 use crate::files::{read_json, write_json};
-use crate::harness::Harness;
+use crate::harness::{Engine, Harness};
+use crate::invariant::in_place::INVARIANT;
 use crate::library_map::LibraryMap;
 use crate::manifest::Referable;
 use crate::matching::Matching;
@@ -245,6 +246,17 @@ pub fn seconds(harness: &Harness, args: SecondsArgs) -> Result<(), String> {
     let rules: Vec<seconds::Rule> = std::iter::once(seconds::Rule::Windows)
         .chain(min_spans.iter().map(|&span| seconds::Rule::MinSpan(span)))
         .collect();
+    if harness.search.engine == Engine::Invariant {
+        for path in &reports {
+            let report: serde_json::Value = read_json(path)?;
+            if report.get("ladder").and_then(serde_json::Value::as_str) != Some(INVARIANT) {
+                return Err(format!(
+                    "{} is not a report of `mixes --engine invariant`, the only one `seconds --engine invariant` reads",
+                    path.display()
+                ));
+            }
+        }
+    }
     let clusters = harness.clusters()?;
     for (path, kind, judged) in judged_reports(harness, &reports, &clusters, margin)? {
         let scored: Vec<seconds::Scored> = judged

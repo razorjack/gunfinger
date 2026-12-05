@@ -184,7 +184,7 @@ impl Calibration {
         strong
     }
 
-    fn print_rule(&self, rule: Rule) -> Result<(), String> {
+    pub(crate) fn print_rule(&self, rule: Rule) -> Result<(), String> {
         let weakest = self
             .weakest_identifying()
             .ok_or("no sweep or development reports")?;
@@ -224,7 +224,7 @@ impl Calibration {
     /// recording. The harness cannot tell a remix from an unrelated record,
     /// so it lists every false candidate at half the threshold or more for a
     /// person to check.
-    fn print_possible_tier(&self, rule: Rule) {
+    pub(crate) fn print_possible_tier(&self, rule: Rule) {
         let possible = rule.min_possible_hits;
         println!();
         println!("possible tier: hits >= {possible}");
@@ -273,7 +273,7 @@ pub fn describe(sample: &Sample) -> String {
     )
 }
 
-fn report_files(dir: &Path, prefix: &str) -> Result<Vec<PathBuf>, String> {
+pub(crate) fn report_files(dir: &Path, prefix: &str) -> Result<Vec<PathBuf>, String> {
     let entries =
         fs::read_dir(dir).map_err(|error| format!("cannot read {}: {error}", dir.display()))?;
     let mut paths: Vec<PathBuf> = entries

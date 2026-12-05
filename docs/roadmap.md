@@ -161,8 +161,15 @@ Each session takes the first item it can do without a pending decision.
     default. Its sessions follow `docs/session-rules.md`, "The invariant
     engine", and run apart from items 1-11.
     *Session 89 (0299-0303):* version 0 is built and measured at 262
-    tracks. Next: the variants in the order of "Matching", "The
-    invariant engine".
+    tracks. *Session 91 (0304-0309, 0320):* a provisional rule (40 hits
+    in 3 windows, possible 35) registered from 84 recordings and tested
+    on every panel beside the ladder, with no confident wrong answer on
+    an unrelated recording; it loses brief plays and low-octave damage,
+    and names remixes and VIPs confidently more often than the ladder
+    when the played file is not indexed (shared panel 2: 46 queries
+    against 6).
+    Next: session 92 at NAS scale, then the variants in the order of
+    "Matching", "The invariant engine" (session 93).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -462,44 +469,59 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   reviewed missed plays have strong, compatible segments that together
   pass 200; a rule counting only segments that advance through the
   reference is a proposal, not measured.
-- **The invariant engine.** *Version 0 built (session 89); variants
-  next.* A second engine (`--engine invariant` in the harness; ADR 0026,
-  the design note `docs/research/2026-12-05-invariant-engine-design.md`):
+- **The invariant engine.** *Version 0 measured under the whole
+  protocol with a provisional rule (session 91); variants next.* A
+  second engine (`--engine invariant` in the harness; ADR 0026, the
+  design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
   change of speed leaves alike, one lookup per hash instead of one per
-  rung. The product does not use it, and its acceptance rule (12 hits in
-  3 windows) is provisional, not registered. At 262 tracks it names the
-  right file on 540 of 540 sweep queries with no wrong answer, as the
-  ladder does, and every track of the three development mixes with no
-  wrong entry, on 0.27 times the ladder's postings and about a quarter
-  of its time for a 30 s query. Its evidence is thinner: 43% of a
-  query's hashes meet the reference's over the turntable speeds (66% at
-  the unchanged speed, 28-35% where the speed moves the spectrum by half
-  a bin), and the weakest right answer of the sweep has 2.9 times the
-  hits of the strongest other detection, against 6.9 times for the
-  ladder. Not measured: other seeds, key-locked queries in the sweep,
-  damaged queries, shared-material panels, NAS scale. At NAS scale the
-  first filter ("at least 3 hits for an asset in a window") will not
-  remove chance hits: a lookup would read about 8,600 postings
-  (inference from 0300). Next, in this order, one variant per
-  registration, each against 0299's stage table first: (1) the hash
-  without its three magnitude bits, or with fewer (they differ in 11-13%
-  of the hashes that should meet); (2) frequency read finer than a bin,
-  or neighbouring values of the frequency fields looked up (half-bin
-  shifts cost a third of the hashes); (3) more partners per anchor and
-  the quota (21 points of the reference's triplets are lost between
-  points found in order and triplets kept); (4) the top octave (73% of its points found
-  again, 23% of its hashes meet); (5) ranking by level relative to the
-  band, or a quota per band (the two lowest octaves hold 43% of the
-  triplets from 31% of the points, more than their share and not most);
-  (6) an acceptance rule registered from 0301's distribution and tested
-  on other seeds, key lock, the shared panels' development halves and
-  damaged queries; (7) NAS scale: a stricter first filter, the fullest
-  buckets, a saved index; (8) a second pass at the fitted speed, or the
-  ladder's verifier, over the event points; (9) a cheaper transform and
-  a leaner posting; (10) the authors' documented configuration beside
-  ours, once session 90's benchmark is in. Evidence: 0299-0303; 0001,
-  0014, 0150.
+  rung. The product does not use it. Its rule, `INVARIANT_RULE` (40
+  hits in 3 windows, possible from 35; `docs/calibration.md`), was
+  registered in session 91 from 84 recordings (0304): weakest
+  identifying 47 hits, strongest false 20, margin 2.35× against the
+  ladder's 6.75×, and every false detection has hits in 2 windows only.
+  Under it, at 262 tracks, nothing was confidently wrong on an
+  unrelated recording in any panel, as for the ladder: sweep seeds
+  2027-2029, 1,615 of 1,620 (ladder 1,620; 0305); half-bin speeds 356
+  of 360 (360; 0306); key lock 537 of 540 (540, with its second ladder),
+  keeping 0.70-0.99 of its turntable hits against the ladder's 0.46-0.58
+  at ±8%; `robust` 1,742 of 2,600 (1,937; 0307), better under the pitch
+  ride (80 against 24) and loud noise, worse under high-pass, broadcast,
+  the telephone band, echo, clipping and needle skips (0 against 31);
+  generated mixes 133 confident of 154 plays (146), 87% of seconds
+  right (95%; 0308); the three development mixes 27 of 27, the weakest
+  a broadcast track at 54 hits (0309). On the shared panels'
+  development halves, with the played file left out, it names a related
+  version (a remix, VIP or edit) confidently on 149 of 419 queries
+  against the ladder's 105 (0320): as often on panel 1, far more often
+  on panel 2 (46 against 6), where a remix and a VIP hold 50-106 hits
+  above its rule of 40 while the ladder's 113-178 stay below 240. Shared
+  material is not weaker under it in general; a relation keeps 0.0-0.47
+  of the ladder's hits by family (Pyro 2 and the Clockwork remix are
+  weak), and its rule, set from one documented relation, does not
+  cover remixes and VIPs. Its losses have two
+  causes: the window condition (13 of the 14 lost mix plays, 20-38 s, and most
+  sweep misses have hits in 2 windows) and the low octaves (high-pass
+  and broadcast remove where 41% of its triplets lie). Next, in this
+  order, one variant per registration, each against 0299's stage table
+  and under the protocol of session 91 (`docs/session-notes.md`,
+  "Session 91", for the measured basis of each), with the shared
+  panels' development halves in each run, since the rule's margin over
+  versions is the open question: (1) the window
+  condition at a play's ends: lines of fewer hits in edge windows, or a
+  minimum span (decisions queue item 1), with the null measured at the
+  same time; (2) ranking by level relative to the band, or a quota per
+  octave; (3) the hash without its three magnitude bits, or with fewer;
+  (4) frequency read finer than a bin, or neighbouring frequency values
+  looked up (half-bin speeds keep 0.57-0.76 of the hits; between rungs
+  a second chain lies 0.13-0.19 points off the speed); (5) more partners per anchor and the
+  quota; the top octave; (6) chains that tolerate an offset jump
+  (needle skips); (7) NAS scale (session 92): a stricter first filter,
+  the fullest buckets, a saved index; (8) a second pass at the fitted
+  speed, or the ladder's verifier, over the event points; (9) a
+  cheaper transform and a leaner posting; (10) the authors' documented
+  configuration beside ours, once session 90's benchmark is in.
+  Evidence: 0299-0309, 0320; 0001, 0014, 0150.
 
 ## Evaluation
 

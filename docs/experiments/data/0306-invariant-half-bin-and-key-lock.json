@@ -1,0 +1,433 @@
+{
+ "2026-half-bin": {
+  "ladder": {
+   "rows": [
+    {
+     "speed": -6.97,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0041,
+     "max_err": 0.0111,
+     "median_hits": 1046.0,
+     "least_hits": 690
+    },
+    {
+     "speed": -3.31,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0024,
+     "max_err": 0.0084,
+     "median_hits": 1066.5,
+     "least_hits": 751
+    },
+    {
+     "speed": -0.48,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0023,
+     "max_err": 0.0145,
+     "median_hits": 1079.0,
+     "least_hits": 721
+    },
+    {
+     "speed": 0.48,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0027,
+     "max_err": 0.0077,
+     "median_hits": 1099.0,
+     "least_hits": 714
+    },
+    {
+     "speed": 3.43,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0038,
+     "max_err": 0.0128,
+     "median_hits": 1096.0,
+     "least_hits": 776
+    },
+    {
+     "speed": 7.49,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0027,
+     "max_err": 0.0117,
+     "median_hits": 1054.0,
+     "least_hits": 734
+    }
+   ],
+   "strongest_other": [
+    95,
+    2,
+    "Skynet & Stakka - Clockwork.mp3",
+    -6.97,
+    "extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3"
+   ],
+   "missed": [],
+   "right": 360,
+   "wrong": 0,
+   "held_out_confident": 0
+  },
+  "invariant": {
+   "rows": [
+    {
+     "speed": -6.97,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0065,
+     "max_err": 0.0228,
+     "median_hits": 156.0,
+     "least_hits": 57
+    },
+    {
+     "speed": -3.31,
+     "right": 58,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0059,
+     "max_err": 0.0204,
+     "median_hits": 178.5,
+     "least_hits": 89
+    },
+    {
+     "speed": -0.48,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0068,
+     "max_err": 0.1653,
+     "median_hits": 225.5,
+     "least_hits": 91
+    },
+    {
+     "speed": 0.48,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0039,
+     "max_err": 0.016,
+     "median_hits": 223.0,
+     "least_hits": 68
+    },
+    {
+     "speed": 3.43,
+     "right": 59,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.009,
+     "max_err": 0.1642,
+     "median_hits": 183.5,
+     "least_hits": 37
+    },
+    {
+     "speed": 7.49,
+     "right": 59,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0056,
+     "max_err": 0.016,
+     "median_hits": 155.5,
+     "least_hits": 34
+    }
+   ],
+   "strongest_other": [
+    20,
+    2,
+    "extra/APH39B-Aphrodite-2001-sour/b-aphrodite-siren_bass-sour.mp3",
+    0.48,
+    "Ed Rush & Optical - Fixation.mp3"
+   ],
+   "missed": [
+    [
+     "extra/aa-cause_4_concern-abduction-sour.mp3",
+     3.43,
+     37
+    ],
+    [
+     "extra/aa-cause_4_concern-abduction-sour.mp3",
+     7.49,
+     34
+    ],
+    [
+     "extra/B_-_Decoder_-_Dead_Fall.mp3",
+     -3.31,
+     163
+    ],
+    [
+     "extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3",
+     -3.31,
+     102
+    ]
+   ],
+   "right": 356,
+   "wrong": 0,
+   "held_out_confident": 0
+  }
+ },
+ "2026-key-lock": {
+  "ladder": {
+   "rows": [
+    {
+     "speed": -8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0045,
+     "max_err": 0.0206,
+     "median_hits": 479.0,
+     "least_hits": 240
+    },
+    {
+     "speed": -5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0065,
+     "max_err": 0.022,
+     "median_hits": 565.5,
+     "least_hits": 291
+    },
+    {
+     "speed": -3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0072,
+     "max_err": 0.0199,
+     "median_hits": 681.0,
+     "least_hits": 401
+    },
+    {
+     "speed": -1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0077,
+     "max_err": 0.0325,
+     "median_hits": 875.5,
+     "least_hits": 623
+    },
+    {
+     "speed": 0.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0094,
+     "max_err": 0.052,
+     "median_hits": 1074.5,
+     "least_hits": 694
+    },
+    {
+     "speed": 1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0089,
+     "max_err": 0.0232,
+     "median_hits": 910.5,
+     "least_hits": 654
+    },
+    {
+     "speed": 3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0069,
+     "max_err": 0.0275,
+     "median_hits": 751.0,
+     "least_hits": 549
+    },
+    {
+     "speed": 5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0083,
+     "max_err": 0.0299,
+     "median_hits": 678.0,
+     "least_hits": 463
+    },
+    {
+     "speed": 8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0065,
+     "max_err": 0.0196,
+     "median_hits": 619.5,
+     "least_hits": 373
+    }
+   ],
+   "strongest_other": [
+    95,
+    2,
+    "Skynet & Stakka - Clockwork.mp3",
+    -1.0,
+    "extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3"
+   ],
+   "missed": [],
+   "right": 540,
+   "wrong": 0,
+   "held_out_confident": 0
+  },
+  "invariant": {
+   "rows": [
+    {
+     "speed": -8.0,
+     "right": 59,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0068,
+     "max_err": 0.0245,
+     "median_hits": 127.5,
+     "least_hits": 30
+    },
+    {
+     "speed": -5.0,
+     "right": 59,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0102,
+     "max_err": 0.0451,
+     "median_hits": 168.5,
+     "least_hits": 58
+    },
+    {
+     "speed": -3.0,
+     "right": 59,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0086,
+     "max_err": 0.0371,
+     "median_hits": 203.5,
+     "least_hits": 63
+    },
+    {
+     "speed": -1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0073,
+     "max_err": 0.0355,
+     "median_hits": 256.5,
+     "least_hits": 75
+    },
+    {
+     "speed": 0.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0097,
+     "max_err": 0.0569,
+     "median_hits": 351.5,
+     "least_hits": 132
+    },
+    {
+     "speed": 1.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0092,
+     "max_err": 0.0395,
+     "median_hits": 264.0,
+     "least_hits": 104
+    },
+    {
+     "speed": 3.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0109,
+     "max_err": 0.0353,
+     "median_hits": 229.5,
+     "least_hits": 69
+    },
+    {
+     "speed": 5.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0105,
+     "max_err": 0.0292,
+     "median_hits": 183.0,
+     "least_hits": 78
+    },
+    {
+     "speed": 8.0,
+     "right": 60,
+     "of": 60,
+     "wrong": 0,
+     "held_out_confident": 0,
+     "mean_err": 0.0088,
+     "max_err": 0.0272,
+     "median_hits": 155.5,
+     "least_hits": 59
+    }
+   ],
+   "strongest_other": [
+    14,
+    2,
+    "extra/APH39B-Aphrodite-2001-sour/b-aphrodite-siren_bass-sour.mp3",
+    -3.0,
+    "Ed Rush & Optical - Fixation.mp3"
+   ],
+   "missed": [
+    [
+     "extra/b-subwave-digital_symphony-sour.mp3",
+     -3.0,
+     107
+    ],
+    [
+     "extra/aa-cause_4_concern-abduction-sour.mp3",
+     -8.0,
+     30
+    ],
+    [
+     "extra/b-spinor-mutant_storm-sour.mp3",
+     -5.0,
+     112
+    ]
+   ],
+   "right": 537,
+   "wrong": 0,
+   "held_out_confident": 0
+  }
+ }
+}

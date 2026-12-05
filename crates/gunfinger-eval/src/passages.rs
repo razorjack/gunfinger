@@ -1354,6 +1354,7 @@ pub fn run(
         index: &index,
         ladder: options.ladder,
         matching: options.matching,
+        in_place: None,
         verifier: None,
         fault: None,
     };

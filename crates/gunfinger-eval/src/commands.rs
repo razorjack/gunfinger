@@ -262,11 +262,17 @@ pub enum Command {
     /// of the corpus and the collection, the sweep, a set's scan and the
     /// cost of a query, beside the ladder's NAS-scale runs (session 92).
     InvariantNas(invariant_scale::InvariantNasArgs),
+    /// The invariant engine's records of every file of the other
+    /// library's store (--other-peaks-dir), at most 1,000 (a panel's
+    /// extra files), written to --invariant-other-peaks-dir; the files are
+    /// read from that library, never written.
+    InvariantOtherStore,
 }
 
 /// The commands that take --other-peaks-dir, by `Command::name`.
-const OTHER_LIBRARY_COMMANDS: [&str; 32] = [
+const OTHER_LIBRARY_COMMANDS: [&str; 33] = [
     "validate",
+    "invariant-other-store",
     "second-records",
     "map-library",
     "clusters --from-peaks",
@@ -330,9 +336,24 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
 ];
 
 /// The commands that run the invariant engine under `--engine invariant`
-/// (ADR 0026). The engine's own commands (`invariant-store`,
-/// `invariant-stats`, `event-density`, `event-survival`) take no engine.
-const ENGINE_COMMANDS: [&str; 3] = ["sweep", "scan", "query-cost"];
+/// (ADR 0026; `seconds` reads the reports it wrote). The engine's own
+/// commands (`invariant-store`, `invariant-stats`, `event-density`,
+/// `event-survival`, `invariant-other-store`, `invariant-nas`) take no
+/// engine.
+const ENGINE_COMMANDS: [&str; 8] = [
+    "sweep",
+    "scan",
+    "query-cost",
+    "calibrate",
+    "robust",
+    "mixes",
+    "seconds",
+    "shared",
+];
+
+/// The commands that take --other-peaks-dir with `--engine invariant`:
+/// the invariant engine has records of a few of its files only.
+const ENGINE_OTHER_LIBRARY_COMMANDS: [&str; 1] = ["shared"];
 
 /// The commands that take --other-sample.
 const OTHER_SAMPLE_COMMANDS: [&str; 7] = [
@@ -397,6 +418,7 @@ impl Command {
             Command::EventSurvival(_) => "event-survival",
             Command::QueryCost(_) => "query-cost",
             Command::InvariantNas(_) => "invariant-nas",
+            Command::InvariantOtherStore => "invariant-other-store",
         }
     }
 }
@@ -412,9 +434,13 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                 listed(&ENGINE_COMMANDS)
             ));
         }
-        if harness.has_ladder_options() {
-            return Err(String::from(
-                "--engine invariant takes none of the ladder's options (--ladder, --extra-rungs, a matching variant, --verify, --rarity) and no other library",
+        let other_library = harness.other.other_peaks_dir.is_some();
+        if harness.has_search_options()
+            || (other_library && !ENGINE_OTHER_LIBRARY_COMMANDS.contains(&name))
+        {
+            return Err(format!(
+                "--engine invariant takes none of the ladder's options (--ladder, --extra-rungs, a matching variant, --verify, --rarity, a sample or replay of the other library), and another library only with {}",
+                listed(&ENGINE_OTHER_LIBRARY_COMMANDS)
             ));
         }
     }
@@ -537,6 +563,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
+        Command::InvariantOtherStore => shared::invariant_other_store(harness, jobs),
     }
 }
 
@@ -597,8 +624,18 @@ mod tests {
         assert_eq!(checked(&["--engine", "invariant", "scan", "set"]), Ok(()));
         assert_eq!(checked(&["--engine", "invariant", "query-cost"]), Ok(()));
         assert_eq!(checked(&["--engine", "ladder", "calibrate"]), Ok(()));
+        for command in [
+            &["calibrate"][..],
+            &["robust"],
+            &["mixes"],
+            &["seconds", "mixes.json"],
+            &["shared", "plan.json"],
+        ] {
+            let arguments = [&["--engine", "invariant"], command].concat();
+            assert_eq!(checked(&arguments), Ok(()), "{command:?}");
+        }
         assert!(
-            checked(&["--engine", "invariant", "calibrate"])
+            checked(&["--engine", "invariant", "grid"])
                 .is_err_and(|message| message.contains("does not take --engine"))
         );
         for ladder_option in [
@@ -617,6 +654,24 @@ mod tests {
     }
 
     #[test]
+    fn the_invariant_engine_takes_another_library_for_shared_only_and_no_sample_of_it() {
+        let other = ["--engine", "invariant", "--other-peaks-dir", "work/other"];
+
+        assert_eq!(
+            checked(&[&other[..], &["shared", "plan.json"]].concat()),
+            Ok(())
+        );
+        assert!(
+            checked(&[&other[..], &["--other-sample", "9", "shared", "plan.json"]].concat())
+                .is_err_and(|message| message.contains("none of the ladder's options"))
+        );
+        assert!(
+            checked(&[&other[..], &["robust"]].concat())
+                .is_err_and(|message| message.contains("none of the ladder's options"))
+        );
+    }
+
+    #[test]
     fn the_engine_moves_the_reports_to_a_directory_of_its_own() {
         let reports = |arguments: &[&str]| {
             Cli::try_parse_from([&["gunfinger-eval"], arguments].concat())
@@ -628,6 +683,17 @@ mod tests {
         assert_eq!(
             reports(&["--engine", "invariant", "sweep"]),
             std::path::Path::new("work/reports/engine-invariant")
+        );
+        assert_eq!(
+            reports(&[
+                "--engine",
+                "invariant",
+                "--other-peaks-dir",
+                "work/s91/other",
+                "shared",
+                "plan.json"
+            ]),
+            std::path::Path::new("work/reports/engine-invariant/library-other")
         );
     }
 

@@ -1,0 +1,2258 @@
+{
+ "rows": [
+  {
+   "condition": "control",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.992,
+   "invariant_retention": 0.824,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 94,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "control",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 1.009,
+   "invariant_retention": 1.184,
+   "invariant_strongest_wrong": 14,
+   "ladder_strongest_wrong": 99,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "bass-boost-12db",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.927,
+   "invariant_retention": 0.664,
+   "invariant_strongest_wrong": 10,
+   "ladder_strongest_wrong": 95,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "bass-boost-12db",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.945,
+   "invariant_retention": 0.998,
+   "invariant_strongest_wrong": 11,
+   "ladder_strongest_wrong": 84,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "bass-cut-250hz",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 36,
+   "ladder_possible": 40,
+   "invariant_possible": 37,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.868,
+   "invariant_retention": 0.499,
+   "invariant_strongest_wrong": 6,
+   "ladder_strongest_wrong": 93,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "bass-cut-250hz",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 37,
+   "ladder_possible": 40,
+   "invariant_possible": 38,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.885,
+   "invariant_retention": 0.728,
+   "invariant_strongest_wrong": 7,
+   "ladder_strongest_wrong": 75,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "low-pass-2khz",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 38,
+   "ladder_possible": 40,
+   "invariant_possible": 39,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.907,
+   "invariant_retention": 0.697,
+   "invariant_strongest_wrong": 14,
+   "ladder_strongest_wrong": 91,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "low-pass-2khz",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 39,
+   "ladder_possible": 40,
+   "invariant_possible": 39,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.875,
+   "invariant_retention": 1.112,
+   "invariant_strongest_wrong": 11,
+   "ladder_strongest_wrong": 66,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "low-pass-800hz",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 30,
+   "ladder_possible": 40,
+   "invariant_possible": 35,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.331,
+   "invariant_retention": 0.486,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 37,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "low-pass-800hz",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 33,
+   "ladder_possible": 40,
+   "invariant_possible": 35,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.332,
+   "invariant_retention": 0.79,
+   "invariant_strongest_wrong": 7,
+   "ladder_strongest_wrong": 33,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "high-pass-1khz",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 8,
+   "ladder_possible": 40,
+   "invariant_possible": 11,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.741,
+   "invariant_retention": 0.048,
+   "invariant_strongest_wrong": 7,
+   "ladder_strongest_wrong": 62,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "high-pass-1khz",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 13,
+   "ladder_possible": 40,
+   "invariant_possible": 17,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.744,
+   "invariant_retention": 0.152,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 75,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "telephone",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 32,
+   "ladder_possible": 40,
+   "invariant_possible": 35,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.957,
+   "invariant_retention": 0.389,
+   "invariant_strongest_wrong": 10,
+   "ladder_strongest_wrong": 86,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "telephone",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 34,
+   "ladder_possible": 40,
+   "invariant_possible": 38,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.956,
+   "invariant_retention": 0.627,
+   "invariant_strongest_wrong": 12,
+   "ladder_strongest_wrong": 72,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "echo",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 37,
+   "invariant": 24,
+   "ladder_possible": 40,
+   "invariant_possible": 29,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.292,
+   "invariant_retention": 0.194,
+   "invariant_strongest_wrong": 7,
+   "ladder_strongest_wrong": 68,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "echo",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 38,
+   "invariant": 25,
+   "ladder_possible": 40,
+   "invariant_possible": 30,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.298,
+   "invariant_retention": 0.209,
+   "invariant_strongest_wrong": 6,
+   "ladder_strongest_wrong": 67,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "clipping-12db",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 31,
+   "invariant": 20,
+   "ladder_possible": 40,
+   "invariant_possible": 28,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.252,
+   "invariant_retention": 0.239,
+   "invariant_strongest_wrong": 7,
+   "ladder_strongest_wrong": 73,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "clipping-12db",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 33,
+   "invariant": 25,
+   "ladder_possible": 40,
+   "invariant_possible": 34,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.27,
+   "invariant_retention": 0.295,
+   "invariant_strongest_wrong": 6,
+   "ladder_strongest_wrong": 73,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "pink-noise-snr-10db",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 37,
+   "invariant": 37,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.32,
+   "invariant_retention": 0.454,
+   "invariant_strongest_wrong": 13,
+   "ladder_strongest_wrong": 67,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "pink-noise-snr-10db",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 38,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.322,
+   "invariant_retention": 0.609,
+   "invariant_strongest_wrong": 7,
+   "ladder_strongest_wrong": 52,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "pink-noise-snr-0db",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 0,
+   "invariant": 6,
+   "ladder_possible": 17,
+   "invariant_possible": 10,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.035,
+   "invariant_retention": 0.064,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 15,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "pink-noise-snr-0db",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 0,
+   "invariant": 6,
+   "ladder_possible": 15,
+   "invariant_possible": 12,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.036,
+   "invariant_retention": 0.103,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 18,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "mp3-64k",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.643,
+   "invariant_retention": 0.703,
+   "invariant_strongest_wrong": 10,
+   "ladder_strongest_wrong": 94,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "mp3-64k",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.652,
+   "invariant_retention": 1.018,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 80,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "mp3-32k",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 38,
+   "ladder_possible": 40,
+   "invariant_possible": 38,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.435,
+   "invariant_retention": 0.573,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 77,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "mp3-32k",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 38,
+   "ladder_possible": 40,
+   "invariant_possible": 39,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.431,
+   "invariant_retention": 0.767,
+   "invariant_strongest_wrong": 10,
+   "ladder_strongest_wrong": 54,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "aac-48k",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 36,
+   "ladder_possible": 40,
+   "invariant_possible": 38,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.338,
+   "invariant_retention": 0.464,
+   "invariant_strongest_wrong": 6,
+   "ladder_strongest_wrong": 72,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "aac-48k",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 37,
+   "ladder_possible": 40,
+   "invariant_possible": 38,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.336,
+   "invariant_retention": 0.59,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 36,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "opus-24k",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 39,
+   "invariant": 38,
+   "ladder_possible": 40,
+   "invariant_possible": 39,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.318,
+   "invariant_retention": 0.459,
+   "invariant_strongest_wrong": 8,
+   "ladder_strongest_wrong": 49,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "opus-24k",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 36,
+   "ladder_possible": 40,
+   "invariant_possible": 39,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.331,
+   "invariant_retention": 0.578,
+   "invariant_strongest_wrong": 10,
+   "ladder_strongest_wrong": 50,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "blend--6db",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 36,
+   "invariant": 34,
+   "ladder_possible": 40,
+   "invariant_possible": 37,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.321,
+   "invariant_retention": 0.371,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 52,
+   "partner_ladder": 2,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "blend--6db",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 36,
+   "invariant": 35,
+   "ladder_possible": 40,
+   "invariant_possible": 37,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.341,
+   "invariant_retention": 0.503,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 42,
+   "partner_ladder": 1,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "blend-0db",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 16,
+   "invariant": 10,
+   "ladder_possible": 31,
+   "invariant_possible": 14,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.11,
+   "invariant_retention": 0.108,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 20,
+   "partner_ladder": 15,
+   "partner_invariant": 13
+  },
+  {
+   "condition": "blend-0db",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 15,
+   "invariant": 12,
+   "ladder_possible": 34,
+   "invariant_possible": 20,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.12,
+   "invariant_retention": 0.149,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 32,
+   "partner_ladder": 14,
+   "partner_invariant": 14
+  },
+  {
+   "condition": "voice-over",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 29,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.715,
+   "invariant_retention": 0.538,
+   "invariant_strongest_wrong": 10,
+   "ladder_strongest_wrong": 20,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "voice-over",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 37,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.727,
+   "invariant_retention": 0.784,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 46,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "speech-insert-8s",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 34,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.714,
+   "invariant_retention": 0.548,
+   "invariant_strongest_wrong": 12,
+   "ladder_strongest_wrong": 22,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "speech-insert-8s",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 36,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.718,
+   "invariant_retention": 0.822,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 82,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "needle-skip-2s",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 17,
+   "invariant": 0,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.374,
+   "invariant_retention": 0.435,
+   "invariant_strongest_wrong": 10,
+   "ladder_strongest_wrong": 104,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "needle-skip-2s",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 14,
+   "invariant": 0,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.384,
+   "invariant_retention": 0.627,
+   "invariant_strongest_wrong": 10,
+   "ladder_strongest_wrong": 82,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "pitch-ride-2pct",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 10,
+   "invariant": 40,
+   "ladder_possible": 25,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.063,
+   "invariant_retention": 0.984,
+   "invariant_strongest_wrong": 8,
+   "ladder_strongest_wrong": 78,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "pitch-ride-2pct",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 14,
+   "invariant": 40,
+   "ladder_possible": 29,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.095,
+   "invariant_retention": 0.929,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 90,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "wow-0.55hz",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.608,
+   "invariant_retention": 0.831,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 103,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "wow-0.55hz",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.657,
+   "invariant_retention": 1.099,
+   "invariant_strongest_wrong": 13,
+   "ladder_strongest_wrong": 86,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "wow-0.75hz",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.584,
+   "invariant_retention": 0.827,
+   "invariant_strongest_wrong": 7,
+   "ladder_strongest_wrong": 93,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "wow-0.75hz",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.625,
+   "invariant_retention": 1.097,
+   "invariant_strongest_wrong": 8,
+   "ladder_strongest_wrong": 89,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "broadcast",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 33,
+   "invariant": 13,
+   "ladder_possible": 40,
+   "invariant_possible": 15,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.307,
+   "invariant_retention": 0.115,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 65,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "broadcast",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 33,
+   "invariant": 18,
+   "ladder_possible": 40,
+   "invariant_possible": 22,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.326,
+   "invariant_retention": 0.168,
+   "invariant_strongest_wrong": 6,
+   "ladder_strongest_wrong": 66,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "beatmatched--6db",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 34,
+   "invariant": 34,
+   "ladder_possible": 40,
+   "invariant_possible": 38,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.319,
+   "invariant_retention": 0.357,
+   "invariant_strongest_wrong": 8,
+   "ladder_strongest_wrong": 70,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "beatmatched--6db",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 35,
+   "invariant": 38,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.321,
+   "invariant_retention": 0.485,
+   "invariant_strongest_wrong": 8,
+   "ladder_strongest_wrong": 54,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "beatmatched-0db",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 15,
+   "invariant": 9,
+   "ladder_possible": 31,
+   "invariant_possible": 15,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.104,
+   "invariant_retention": 0.107,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 41,
+   "partner_ladder": 12,
+   "partner_invariant": 12
+  },
+  {
+   "condition": "beatmatched-0db",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 13,
+   "invariant": 11,
+   "ladder_possible": 35,
+   "invariant_possible": 18,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.118,
+   "invariant_retention": 0.137,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 43,
+   "partner_ladder": 12,
+   "partner_invariant": 10
+  },
+  {
+   "condition": "combined",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 2,
+   "invariant": 3,
+   "ladder_possible": 32,
+   "invariant_possible": 7,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.083,
+   "invariant_retention": 0.06,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 46,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "combined",
+   "speed": 1.03,
+   "indexed": 40,
+   "ladder": 1,
+   "invariant": 3,
+   "ladder_possible": 33,
+   "invariant_possible": 5,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.073,
+   "invariant_retention": 0.086,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 29,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "speed-10pct",
+   "speed": 0.9,
+   "indexed": 40,
+   "ladder": 0,
+   "invariant": 0,
+   "ladder_possible": 0,
+   "invariant_possible": 0,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.0,
+   "invariant_retention": 0.078,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 9,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "speed-12pct",
+   "speed": 0.88,
+   "indexed": 40,
+   "ladder": 0,
+   "invariant": 0,
+   "ladder_possible": 0,
+   "invariant_possible": 0,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.0,
+   "invariant_retention": 0.0,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 0,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "speed-16pct",
+   "speed": 0.84,
+   "indexed": 40,
+   "ladder": 0,
+   "invariant": 0,
+   "ladder_possible": 0,
+   "invariant_possible": 0,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.0,
+   "invariant_retention": 0.0,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 0,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "speed+10pct",
+   "speed": 1.1,
+   "indexed": 40,
+   "ladder": 0,
+   "invariant": 0,
+   "ladder_possible": 0,
+   "invariant_possible": 0,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.0,
+   "invariant_retention": 0.083,
+   "invariant_strongest_wrong": 8,
+   "ladder_strongest_wrong": 9,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "speed+12pct",
+   "speed": 1.12,
+   "indexed": 40,
+   "ladder": 0,
+   "invariant": 0,
+   "ladder_possible": 0,
+   "invariant_possible": 0,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.0,
+   "invariant_retention": 0.0,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 0,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "speed+16pct",
+   "speed": 1.16,
+   "indexed": 40,
+   "ladder": 0,
+   "invariant": 0,
+   "ladder_possible": 0,
+   "invariant_possible": 0,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.0,
+   "invariant_retention": 0.0,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 6,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "key-lock-2pct",
+   "speed": 0.98,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.697,
+   "invariant_retention": 1.041,
+   "invariant_strongest_wrong": 9,
+   "ladder_strongest_wrong": 75,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "key-lock+2pct",
+   "speed": 1.02,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.747,
+   "invariant_retention": 1.112,
+   "invariant_strongest_wrong": 11,
+   "ladder_strongest_wrong": 102,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "key-lock-5pct",
+   "speed": 0.95,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.503,
+   "invariant_retention": 0.788,
+   "invariant_strongest_wrong": 0,
+   "ladder_strongest_wrong": 89,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "key-lock+5pct",
+   "speed": 1.05,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.619,
+   "invariant_retention": 0.863,
+   "invariant_strongest_wrong": 13,
+   "ladder_strongest_wrong": 69,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  },
+  {
+   "condition": "key-lock+8pct",
+   "speed": 1.08,
+   "indexed": 40,
+   "ladder": 40,
+   "invariant": 40,
+   "ladder_possible": 40,
+   "invariant_possible": 40,
+   "ladder_wrong": 0,
+   "invariant_wrong": 0,
+   "ladder_retention": 0.566,
+   "invariant_retention": 0.741,
+   "invariant_strongest_wrong": 7,
+   "ladder_strongest_wrong": 8,
+   "partner_ladder": 0,
+   "partner_invariant": 0
+  }
+ ],
+ "only_ladder": 309,
+ "only_invariant": [
+  [
+   [
+    "echo",
+    0.95,
+    12
+   ],
+   "extra/aphrodite-aphrodite-aph041-2002-sour/b-aphrodite-the_time_the_place-sour.mp3",
+   45,
+   216
+  ],
+  [
+   [
+    "echo",
+    0.95,
+    13
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/111-stakka_and_skynet_feat_dj_red-9000_series-sour.mp3",
+   99,
+   183
+  ],
+  [
+   [
+    "echo",
+    0.95,
+    35
+   ],
+   "extra/d. falcon - the stand.mp3",
+   40,
+   101
+  ],
+  [
+   [
+    "echo",
+    1.03,
+    35
+   ],
+   "extra/d. falcon - the stand.mp3",
+   44,
+   119
+  ],
+  [
+   [
+    "clipping-12db",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   65,
+   117
+  ],
+  [
+   [
+    "clipping-12db",
+    1.03,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   89,
+   140
+  ],
+  [
+   [
+    "clipping-12db",
+    1.03,
+    17
+   ],
+   "extra/aa-black_sun_empire-bnegative-sour.mp3",
+   42,
+   235
+  ],
+  [
+   [
+    "pink-noise-snr-10db",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   182,
+   208
+  ],
+  [
+   [
+    "pink-noise-snr-10db",
+    0.95,
+    23
+   ],
+   "Stakka & K.Tee - Auto Ignition.mp3",
+   114,
+   236
+  ],
+  [
+   [
+    "pink-noise-snr-10db",
+    0.95,
+    28
+   ],
+   "extra/[A]_-_Mudslide.mp3",
+   124,
+   236
+  ],
+  [
+   [
+    "pink-noise-snr-10db",
+    1.03,
+    23
+   ],
+   "Stakka & K.Tee - Auto Ignition.mp3",
+   133,
+   228
+  ],
+  [
+   [
+    "pink-noise-snr-10db",
+    1.03,
+    36
+   ],
+   "extra/01. Krot - Great Escape.mp3",
+   118,
+   237
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    0.95,
+    3
+   ],
+   "extra/A - Hak - Inside (Decoder remix).mp3",
+   41,
+   90
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   56,
+   27
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    0.95,
+    13
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/111-stakka_and_skynet_feat_dj_red-9000_series-sour.mp3",
+   53,
+   30
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    0.95,
+    19
+   ],
+   "extra/AA. Gridlok -- Struggle.mp3",
+   100,
+   168
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    0.95,
+    30
+   ],
+   "extra/AA-Nu_Balance-Overheads-sour.mp3",
+   67,
+   62
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    0.95,
+    35
+   ],
+   "extra/d. falcon - the stand.mp3",
+   47,
+   121
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    1.03,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   68,
+   36
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    1.03,
+    11
+   ],
+   "extra/APH038-Aphrodite - 2001/aa-aphrodite-karma_sutra-bpm.mp3",
+   69,
+   117
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    1.03,
+    18
+   ],
+   "extra/[AA]_-_Phoenix.mp3",
+   69,
+   116
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    1.03,
+    19
+   ],
+   "extra/AA. Gridlok -- Struggle.mp3",
+   113,
+   167
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    1.03,
+    30
+   ],
+   "extra/AA-Nu_Balance-Overheads-sour.mp3",
+   70,
+   67
+  ],
+  [
+   [
+    "pink-noise-snr-0db",
+    1.03,
+    35
+   ],
+   "extra/d. falcon - the stand.mp3",
+   60,
+   118
+  ],
+  [
+   [
+    "opus-24k",
+    0.95,
+    28
+   ],
+   "extra/[A]_-_Mudslide.mp3",
+   115,
+   235
+  ],
+  [
+   [
+    "blend--6db",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   84,
+   118
+  ],
+  [
+   [
+    "blend--6db",
+    0.95,
+    24
+   ],
+   "extra/B_-_Decoder_-_Dead_Fall.mp3",
+   54,
+   112
+  ],
+  [
+   [
+    "blend--6db",
+    0.95,
+    28
+   ],
+   "extra/[A]_-_Mudslide.mp3",
+   101,
+   109
+  ],
+  [
+   [
+    "blend--6db",
+    1.03,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   156,
+   156
+  ],
+  [
+   [
+    "blend--6db",
+    1.03,
+    28
+   ],
+   "extra/[A]_-_Mudslide.mp3",
+   164,
+   121
+  ],
+  [
+   [
+    "blend-0db",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   42,
+   36
+  ],
+  [
+   [
+    "blend-0db",
+    0.95,
+    13
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/111-stakka_and_skynet_feat_dj_red-9000_series-sour.mp3",
+   86,
+   73
+  ],
+  [
+   [
+    "blend-0db",
+    0.95,
+    16
+   ],
+   "extra/08-the_green_man-damn_wire_(nphect_and_dizplay_goddamn_wire_remix).mp3",
+   48,
+   149
+  ],
+  [
+   [
+    "blend-0db",
+    1.03,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   70,
+   51
+  ],
+  [
+   [
+    "blend-0db",
+    1.03,
+    13
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/111-stakka_and_skynet_feat_dj_red-9000_series-sour.mp3",
+   57,
+   71
+  ],
+  [
+   [
+    "blend-0db",
+    1.03,
+    30
+   ],
+   "extra/AA-Nu_Balance-Overheads-sour.mp3",
+   40,
+   115
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    2
+   ],
+   "extra/b-silent_witness_and_break-again_and_again-sour.mp3",
+   182,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    3
+   ],
+   "extra/A - Hak - Inside (Decoder remix).mp3",
+   241,
+   119
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    4
+   ],
+   "extra/aa-stakka_and_k_tee-rubber_bullet-sour.mp3",
+   154,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    6
+   ],
+   "Kraken - Side Effects (TeeBee Remix).mp3",
+   171,
+   8
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    7
+   ],
+   "extra/a1-skynet-acid_drops-sour.mp3",
+   224,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    8
+   ],
+   "extra/a-dj_reality-reasons.mp3",
+   239,
+   81
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    9
+   ],
+   "extra/aa-cause_4_concern-abduction-sour.mp3",
+   124,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   272,
+   146
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    11
+   ],
+   "extra/APH038-Aphrodite - 2001/aa-aphrodite-karma_sutra-bpm.mp3",
+   226,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    12
+   ],
+   "extra/aphrodite-aphrodite-aph041-2002-sour/b-aphrodite-the_time_the_place-sour.mp3",
+   214,
+   82
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    13
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/111-stakka_and_skynet_feat_dj_red-9000_series-sour.mp3",
+   258,
+   125
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    14
+   ],
+   "extra/Cyb Orc - Looter.mp3",
+   192,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    15
+   ],
+   "extra/b-stakka_and_skynet-global_report-sour.mp3",
+   291,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    16
+   ],
+   "extra/08-the_green_man-damn_wire_(nphect_and_dizplay_goddamn_wire_remix).mp3",
+   270,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    20
+   ],
+   "extra/06_-_skinnah_-_state_of_violance.mp3",
+   213,
+   89
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    21
+   ],
+   "extra/01 - Aquasky - Spectre.mp3",
+   189,
+   51
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    23
+   ],
+   "Stakka & K.Tee - Auto Ignition.mp3",
+   281,
+   114
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    24
+   ],
+   "extra/B_-_Decoder_-_Dead_Fall.mp3",
+   260,
+   208
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    25
+   ],
+   "extra/b-moth-sugar_crashing_(konflict_rmx)-sour.mp3",
+   211,
+   145
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    27
+   ],
+   "extra/b-bulletproof-scarred-sour.mp3",
+   189,
+   71
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    28
+   ],
+   "extra/[A]_-_Mudslide.mp3",
+   238,
+   63
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    29
+   ],
+   "extra/k-sta_and_paul_b-come_closer-sour.mp3",
+   187,
+   94
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    30
+   ],
+   "extra/AA-Nu_Balance-Overheads-sour.mp3",
+   272,
+   60
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    31
+   ],
+   "extra/aph031 - aphrodite - private plates vol. 4_1999/A. aphrodite - wobble.mp3",
+   291,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    32
+   ],
+   "extra/a-kemal-animation-sour.mp3",
+   214,
+   214
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    33
+   ],
+   "extra/c-total_science-yvon_is_on-sour.mp3",
+   116,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    34
+   ],
+   "extra/a-bullet_proof-anthrax-sour.mp3",
+   261,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    35
+   ],
+   "extra/d. falcon - the stand.mp3",
+   278,
+   15
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    37
+   ],
+   "extra/rawkuts-jo_s-rkt335-2001-sour/b-jo_s-separation-sour.mp3",
+   205,
+   112
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    0.95,
+    39
+   ],
+   "Skynet & Stakka - Clockwork.mp3",
+   158,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    3
+   ],
+   "extra/A - Hak - Inside (Decoder remix).mp3",
+   247,
+   109
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    6
+   ],
+   "Kraken - Side Effects (TeeBee Remix).mp3",
+   159,
+   31
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    7
+   ],
+   "extra/a1-skynet-acid_drops-sour.mp3",
+   224,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    8
+   ],
+   "extra/a-dj_reality-reasons.mp3",
+   258,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    9
+   ],
+   "extra/aa-cause_4_concern-abduction-sour.mp3",
+   91,
+   178
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   271,
+   127
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    12
+   ],
+   "extra/aphrodite-aphrodite-aph041-2002-sour/b-aphrodite-the_time_the_place-sour.mp3",
+   230,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    13
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/111-stakka_and_skynet_feat_dj_red-9000_series-sour.mp3",
+   277,
+   140
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    16
+   ],
+   "extra/08-the_green_man-damn_wire_(nphect_and_dizplay_goddamn_wire_remix).mp3",
+   216,
+   264
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    18
+   ],
+   "extra/[AA]_-_Phoenix.mp3",
+   205,
+   33
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    19
+   ],
+   "extra/AA. Gridlok -- Struggle.mp3",
+   243,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    21
+   ],
+   "extra/01 - Aquasky - Spectre.mp3",
+   229,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    23
+   ],
+   "Stakka & K.Tee - Auto Ignition.mp3",
+   219,
+   117
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    25
+   ],
+   "extra/b-moth-sugar_crashing_(konflict_rmx)-sour.mp3",
+   269,
+   62
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    26
+   ],
+   "extra/Aphro_Dubs-Shy_FX-OND001-2004-sour/a-shy_fx_and_uk_apache-original_nuttah_(aphrodite_mix)-sour.mp3.mp3",
+   215,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    27
+   ],
+   "extra/b-bulletproof-scarred-sour.mp3",
+   213,
+   73
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    28
+   ],
+   "extra/[A]_-_Mudslide.mp3",
+   204,
+   71
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    29
+   ],
+   "extra/k-sta_and_paul_b-come_closer-sour.mp3",
+   184,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    30
+   ],
+   "extra/AA-Nu_Balance-Overheads-sour.mp3",
+   256,
+   84
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    31
+   ],
+   "extra/aph031 - aphrodite - private plates vol. 4_1999/A. aphrodite - wobble.mp3",
+   221,
+   80
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    32
+   ],
+   "extra/a-kemal-animation-sour.mp3",
+   231,
+   102
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    33
+   ],
+   "extra/c-total_science-yvon_is_on-sour.mp3",
+   112,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    34
+   ],
+   "extra/a-bullet_proof-anthrax-sour.mp3",
+   200,
+   86
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    35
+   ],
+   "extra/d. falcon - the stand.mp3",
+   287,
+   0
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    37
+   ],
+   "extra/rawkuts-jo_s-rkt335-2001-sour/b-jo_s-separation-sour.mp3",
+   225,
+   133
+  ],
+  [
+   [
+    "pitch-ride-2pct",
+    1.03,
+    39
+   ],
+   "Skynet & Stakka - Clockwork.mp3",
+   204,
+   192
+  ],
+  [
+   [
+    "beatmatched--6db",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   99,
+   129
+  ],
+  [
+   [
+    "beatmatched--6db",
+    0.95,
+    17
+   ],
+   "extra/aa-black_sun_empire-bnegative-sour.mp3",
+   42,
+   200
+  ],
+  [
+   [
+    "beatmatched--6db",
+    0.95,
+    24
+   ],
+   "extra/B_-_Decoder_-_Dead_Fall.mp3",
+   55,
+   147
+  ],
+  [
+   [
+    "beatmatched--6db",
+    0.95,
+    28
+   ],
+   "extra/[A]_-_Mudslide.mp3",
+   94,
+   122
+  ],
+  [
+   [
+    "beatmatched--6db",
+    0.95,
+    31
+   ],
+   "extra/aph031 - aphrodite - private plates vol. 4_1999/A. aphrodite - wobble.mp3",
+   108,
+   218
+  ],
+  [
+   [
+    "beatmatched--6db",
+    1.03,
+    4
+   ],
+   "extra/aa-stakka_and_k_tee-rubber_bullet-sour.mp3",
+   53,
+   191
+  ],
+  [
+   [
+    "beatmatched--6db",
+    1.03,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   148,
+   150
+  ],
+  [
+   [
+    "beatmatched--6db",
+    1.03,
+    17
+   ],
+   "extra/aa-black_sun_empire-bnegative-sour.mp3",
+   60,
+   225
+  ],
+  [
+   [
+    "beatmatched--6db",
+    1.03,
+    28
+   ],
+   "extra/[A]_-_Mudslide.mp3",
+   179,
+   136
+  ],
+  [
+   [
+    "beatmatched-0db",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   55,
+   27
+  ],
+  [
+   [
+    "beatmatched-0db",
+    0.95,
+    13
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/111-stakka_and_skynet_feat_dj_red-9000_series-sour.mp3",
+   91,
+   90
+  ],
+  [
+   [
+    "beatmatched-0db",
+    0.95,
+    30
+   ],
+   "extra/AA-Nu_Balance-Overheads-sour.mp3",
+   51,
+   57
+  ],
+  [
+   [
+    "beatmatched-0db",
+    0.95,
+    37
+   ],
+   "extra/rawkuts-jo_s-rkt335-2001-sour/b-jo_s-separation-sour.mp3",
+   40,
+   203
+  ],
+  [
+   [
+    "beatmatched-0db",
+    1.03,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   78,
+   53
+  ],
+  [
+   [
+    "beatmatched-0db",
+    1.03,
+    13
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/111-stakka_and_skynet_feat_dj_red-9000_series-sour.mp3",
+   61,
+   83
+  ],
+  [
+   [
+    "beatmatched-0db",
+    1.03,
+    23
+   ],
+   "Stakka & K.Tee - Auto Ignition.mp3",
+   47,
+   94
+  ],
+  [
+   [
+    "beatmatched-0db",
+    1.03,
+    30
+   ],
+   "extra/AA-Nu_Balance-Overheads-sour.mp3",
+   52,
+   61
+  ],
+  [
+   [
+    "beatmatched-0db",
+    1.03,
+    37
+   ],
+   "extra/rawkuts-jo_s-rkt335-2001-sour/b-jo_s-separation-sour.mp3",
+   65,
+   217
+  ],
+  [
+   [
+    "combined",
+    0.95,
+    3
+   ],
+   "extra/A - Hak - Inside (Decoder remix).mp3",
+   58,
+   158
+  ],
+  [
+   [
+    "combined",
+    0.95,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   45,
+   33
+  ],
+  [
+   [
+    "combined",
+    1.03,
+    3
+   ],
+   "extra/A - Hak - Inside (Decoder remix).mp3",
+   83,
+   179
+  ],
+  [
+   [
+    "combined",
+    1.03,
+    10
+   ],
+   "extra/APH036-Aphrodite - 2000/b-aphrodite-crater.mp3",
+   54,
+   51
+  ]
+ ],
+ "totals": {
+  "ladder": 1937,
+  "invariant": 1742,
+  "ladder_wrong": 0,
+  "invariant_wrong": 0
+ }
+}

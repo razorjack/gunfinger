@@ -12,7 +12,8 @@ use crate::files::write_json;
 use crate::harness::Harness;
 use crate::invariant::scale::{self, Collection, SweepCensus};
 use crate::invariant::{self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE};
-use crate::sweep::Plan;
+use crate::manifest::load_set;
+use crate::sweep::{Plan, Speeds};
 
 #[derive(clap::Args)]
 pub struct InvariantNasArgs {
@@ -120,6 +121,7 @@ pub fn invariant_nas(
             drop(corpus);
             let options = engine::SweepOptions {
                 seed: *seed,
+                speeds: Speeds::Sweep,
                 same_titles: &harness.same_titles()?,
                 panels: &harness.paths.panels,
                 jobs,
@@ -135,7 +137,8 @@ pub fn invariant_nas(
                 work,
                 &options,
             )?;
-            let renders = engine::sweep_renders(&library, &plan.draws, work, *seed, jobs)?;
+            let renders =
+                engine::sweep_renders(&library, &plan.draws, options.speeds, work, *seed, jobs)?;
             let report = NasSweep {
                 search: Changes::of(&search),
                 sweep,
@@ -158,12 +161,18 @@ pub fn invariant_nas(
                 same_titles: &harness.same_titles()?,
             };
             let search = search_options(args, &built.index);
-            let scan =
-                engine::scan_on(&harness.sets(), set, &built.index, &search, &scoring, jobs)?;
-            let audio_path = crate::manifest::load_set(&harness.sets(), set, scoring.referable)
-                .map_err(|problems| problems.join("; "))?
-                .audio;
-            let audio = decode(&audio_path, PROFILE.sample_rate, Excerpt::default())
+            let loaded = load_set(&harness.sets(), set, scoring.referable)
+                .map_err(|problems| problems.join("; "))?;
+            let scan = engine::scan_on(
+                &loaded,
+                set,
+                &built.index,
+                &search,
+                &scoring,
+                engine::LeftOut::default(),
+                jobs,
+            )?;
+            let audio = decode(&loaded.audio, PROFILE.sample_rate, Excerpt::default())
                 .map_err(|error| error.to_string())?;
             let report = NasScan {
                 search: Changes::of(&search),

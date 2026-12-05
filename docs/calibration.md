@@ -31,6 +31,35 @@ ADR 0021, experiment 0179; a ladder with another step moves it, so
 measure it again with `--apart-in-speed`), the 90 s gap between segments
 of a play, and the 90 s scoring tolerance.
 
+## The invariant engine's provisional rule (session 91)
+
+The second engine (`--engine invariant` in the harness, ADR 0026) has a
+rule of its own, `confidence.rs` `INVARIANT_RULE`: confident at 40 hits
+in 3 windows, possible from 35 hits. The rule is provisional, and the
+product does not use the engine. It was registered in experiment 0304
+from sweep seed 2026, the Stakka scan and Stakka's two leave-outs, by
+the procedure above and ADR 0013: 84 distinct recordings (the sweep
+panel's 79 and Stakka's 11, 6 of them in both). Weakest identifying
+detection 47 hits, strongest false 20 (2 windows, the Stakka remix of
+Clockwork), margin 2.35×. The confident rule is twice the strongest
+false detection; the possible tier is twice the strongest false
+detection without a documented remix or version relation (16 hits,
+Aphrodite - Siren Bass naming Ed Rush & Optical - Fixation), rounded
+up to a multiple of 5. Every false detection of the set has hits in 2
+windows only, so the window condition does most of the separating.
+Tested in session 91 on sweep seeds 2027-2029, half-bin
+speeds, key lock, `robust`, generated mixes, the 2003 and Nocny scans
+and the shared panels' development halves (0305-0309, 0320): no
+confident wrong answer on an unrelated recording. Versions that share
+material are another matter: with the played file left out, the
+shared panels' remixes, VIPs and edits are confident on 149 of 419
+queries against the ladder's 105, and on panel 2 on 46 against 6,
+because a relation keeps up to 0.47 of the ladder's hits while the rule
+is a sixth of the ladder's. If the engine's
+fingerprint or search changes, or the library grows, measure it again
+the same way; at NAS scale the first filter is expected to let chance
+hits through (0300).
+
 ## Baseline to compare against
 
 | Measurement | At 262 tracks |

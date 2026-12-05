@@ -331,6 +331,7 @@ mod tests {
             windows,
             hits,
             fitted: true,
+            invariant: false,
             verified: None,
         }
     }

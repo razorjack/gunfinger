@@ -645,6 +645,7 @@ impl Evaluator<'_> {
             index: self.index,
             ladder: self.ladder,
             matching: self.matching,
+            in_place: None,
             verifier: None,
             fault,
         };
@@ -1108,6 +1109,7 @@ mod tests {
             windows,
             hits,
             fitted: true,
+            invariant: false,
             verified: None,
         }
     }

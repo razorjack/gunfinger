@@ -513,3 +513,46 @@ time), (d) runs first and (c) on top of it; otherwise (c), then (d).
   `work/s92/store-result-2.json`); the machine was idle (load 0.2).
 - The queues `s92-v0` and `s92-changes` died with the server and are not
   restarted until the merge is committed.
+
+## The merge of master (15:35-15:56)
+
+- `git merge master` (master at `a7f7063`, session 91's end) conflicted
+  in the four files the orchestrator named. Resolved so that both
+  sessions' behaviour stays: session 91's registered rule
+  (`INVARIANT_RULE`, experiment 0304), its sweep `speeds`, its scan
+  leave-outs, `invariant-other-store`, `in_place` and `margin`; this
+  session's `sweep_on`/`scan_on` with `invariant::Options`, the
+  threaded `search`, `invariant-store --sources-from` and
+  `invariant-nas`. `run_scan` now loads the set, works out the leave-out,
+  builds the index without the left-out files and calls `scan_on` with a
+  `LeftOut`; `sweep_on` passes the sweep's speeds to the renders and the
+  rows. Master's `in_place` search passes its `jobs` on to the core's
+  search (its callers pass 1). The core tests take master's hit-count
+  assertions.
+- **The review of the resolution.** Codex `gpt-6.2-sol` reported a usage
+  limit when started (15:45), so Claude Opus 5.5 at high effort reviewed
+  it instead, read-only. It found no defect and nothing lost from either
+  parent. Its style findings, taken: `LeftOut` is a struct with named
+  fields instead of a tuple; `invariant-nas` passes
+  `engine::LeftOut::default()` by name and the sweep's own speeds to the
+  census's renders, and imports `load_set`; `print_sweep` names the rule
+  as experiment 0304's instead of "provisional", and `InvariantScan`'s
+  comment no longer calls it provisional; `invariant-nas` is listed among
+  the engine's own commands. Not taken in the merge: master's
+  `invariant-other-store` and this session's `--sources-from` both list a
+  ladder store's files and check them on disk (two copies of one
+  mechanism); joining them is left for later, outside the merge.
+- **Checks.** `cargo test --release -p gunfinger-core -p gunfinger-eval`:
+  267 and 511 tests pass; clippy and fmt clean. With the merged build
+  `s92-g`, the invariant engine's 262-track sweep (seed 2026) and three
+  scans give reports identical to master's build `s91-final` (every field
+  but times) and detections identical to session 89's (experiment 0301,
+  0302: asset, times, speed, windows and hits; `confident` now follows
+  experiment 0304's rule). `regress session-78-linux --strict` and
+  `regress session-78-linux-nas --strict`, under the lock, with `s92-g`:
+  identical (720 of 720 sweep queries and every scan detection at both
+  scales). The review's fixes were rechecked with build `s92-h`.
+- From the merge on, runs that need an acceptance use experiment 0304's
+  rule (40 hits on one chain in 3 windows; possible from 35), and each
+  experiment names the rule its numbers use. The registration's margins
+  (weakest right answer, strongest other detection) do not depend on it.

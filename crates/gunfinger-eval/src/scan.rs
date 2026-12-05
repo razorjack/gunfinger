@@ -213,7 +213,7 @@ fn found(index: &Index, detection: &Detection, verified: Option<Verification>) -
 
 /// The tracks to leave out, drawn or named, with every member of their
 /// references' clusters, so no rip of a left-out track stays in the index.
-fn left_out(
+pub fn left_out(
     set: &Set,
     clusters: &Clusters,
     leave_out: &LeaveOut,

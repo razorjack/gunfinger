@@ -53,6 +53,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::clusters::Clusters;
 use crate::harmonic::{self, Analysed, Measured, Placement};
+use crate::invariant::in_place::{InPlace, Records, search_either};
 use crate::matching::Matching;
 use crate::padding::{OTHER_LIBRARY_PREFIX, Padding};
 use crate::rarity::{self, Rarity};
@@ -252,6 +253,9 @@ pub struct Options<'a> {
     pub ladder: &'a [Rung],
     pub matching: &'a Matching,
     pub padding: &'a Padding,
+    /// Under `--engine invariant`, the invariant engine's records: it
+    /// searches in place of the ladder (`invariant::in_place`).
+    pub invariant: Option<&'a Records>,
     pub jobs: usize,
     pub views: Views,
     /// Measure the hits' rarity of every detection the second pass counted
@@ -297,10 +301,16 @@ pub fn run(
             partner: &partner,
         };
         for (index_name, left_out) in indexes(&scenario.played, &roles.played, &indexed) {
+            let index = options
+                .matching
+                .index(options.padding.index(&records, &profile, &left_out)?);
+            let in_place = options
+                .invariant
+                .map(|records| records.in_place(&index))
+                .transpose()?;
             let searcher = QuerySearcher {
-                index: options
-                    .matching
-                    .index(options.padding.index(&records, &profile, &left_out)?),
+                index,
+                in_place,
                 roles: &roles,
                 verifier: &verifier,
                 roots,
@@ -362,6 +372,9 @@ impl Roles<'_> {
 /// What a scenario's rendered queries are searched with under one index.
 struct QuerySearcher<'a> {
     index: Index,
+    /// The invariant engine in place of the ladder, under `--engine
+    /// invariant`.
+    in_place: Option<InPlace<'a>>,
     roles: &'a Roles<'a>,
     verifier: &'a Verifier<'a>,
     roots: &'a Roots<'a>,
@@ -376,10 +389,11 @@ impl QuerySearcher<'_> {
     fn search(&self, query: &Query) -> Result<Vec<SharedFound>, String> {
         let path = query_path(self.dir, query);
         let audio = self.options.matching.decode_query(&path)?;
-        let detections =
+        let detections = search_either(self.in_place.as_ref(), &audio, 1, || {
             self.options
                 .matching
-                .search_audio(&self.index, &audio, self.options.ladder, 1);
+                .search_audio(&self.index, &audio, self.options.ladder, 1)
+        })?;
         let query = detections
             .iter()
             .any(|detection| self.measured(detection))

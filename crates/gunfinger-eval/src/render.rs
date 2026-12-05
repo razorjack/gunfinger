@@ -266,6 +266,26 @@ pub fn render_excerpt(
     encoding: Encoding,
     output: &Path,
 ) -> Result<(), String> {
+    render_played_excerpt(
+        source,
+        start,
+        seconds,
+        Playback::Turntable(speed),
+        encoding,
+        output,
+    )
+}
+
+/// `render_excerpt` with any playback: under key lock output time `t`
+/// holds source time `start + tempo * t`.
+fn render_played_excerpt(
+    source: &Path,
+    start: f64,
+    seconds: f64,
+    playback: Playback,
+    encoding: Encoding,
+    output: &Path,
+) -> Result<(), String> {
     let rendered = RenderFile::new(output);
     let mut command = encoder();
     command
@@ -274,7 +294,7 @@ pub fn render_excerpt(
         .arg("-i")
         .arg(source)
         .args(["-map", "0:a:0", "-ac", "2", "-af"])
-        .arg(Playback::Turntable(speed).filter())
+        .arg(playback.filter())
         .arg("-t")
         .arg(format!("{seconds:.3}"))
         .args(encoding.codec_args())
@@ -296,6 +316,30 @@ pub fn excerpt_once(
     let recipe = excerpt_recipe(source, start, seconds, speed, encoding)?;
     once(output, &recipe, || {
         render_excerpt(source, start, seconds, speed, encoding, output)
+    })
+}
+
+/// `excerpt_once` with any playback; a turntable's render is
+/// `excerpt_once`'s, with its recipe.
+pub fn played_excerpt_once(
+    source: &Path,
+    start: f64,
+    seconds: f64,
+    playback: Playback,
+    encoding: Encoding,
+    output: &Path,
+) -> Result<(), String> {
+    let tempo = match playback {
+        Playback::Turntable(speed) => {
+            return excerpt_once(source, start, seconds, speed, encoding, output);
+        }
+        Playback::KeyLocked(tempo) => tempo,
+    };
+    let steps = format!(
+        "render_excerpt from {start:?} s for {seconds:?} s key-locked at tempo {tempo:?}, {encoding:?}"
+    );
+    once(output, &Recipe::new(&[source], steps)?, || {
+        render_played_excerpt(source, start, seconds, playback, encoding, output)
     })
 }
 

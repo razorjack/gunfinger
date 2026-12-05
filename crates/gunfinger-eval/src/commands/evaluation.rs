@@ -1,6 +1,8 @@
 //! The standard evaluation and its relatives: `scan`, `calibrate`,
 //! `robust`, `baseline`, `regress`, `loss` and `memory`.
 
+use gunfinger_core::confidence::Pass;
+
 use super::sweep::{NO_FILTER_STUDY, run_sweep};
 use crate::files::write_json;
 use crate::harness::{Engine, Harness, IndexVariant, UNCHANGED_INDEX};
@@ -9,7 +11,8 @@ use crate::provenance::Provenance;
 use crate::scan::{LeaveOut, SlotRun};
 use crate::second_records::SecondRecords;
 use crate::{
-    calibrate, fullest, loss, memory, regress, robust, scan, second_records, stereo, sweep,
+    calibrate, fullest, invariant, loss, memory, regress, robust, scan, second_records, stereo,
+    sweep,
 };
 
 #[derive(clap::Args)]
@@ -134,19 +137,25 @@ pub fn scan(harness: &Harness, jobs: usize, args: ScanArgs) -> Result<(), String
         None => None,
     };
     if harness.search.engine == Engine::Invariant {
-        if leave_out.is_some() || !variant.suffix().is_empty() {
+        if !variant.suffix().is_empty() {
             return Err(String::from(
-                "scan --engine invariant takes the set only: it leaves nothing out and adds nothing to the index",
+                "scan --engine invariant adds nothing to the index: it takes the set and --leave-out only",
             ));
         }
-        return super::invariant::scan(harness, &set, jobs);
+        let name = scan_report_name(&set, leave_out.as_ref(), "");
+        return super::invariant::scan(harness, &set, leave_out.as_ref(), &name, jobs);
     }
     run_scan(harness, &set, leave_out.as_ref(), &variant, jobs)
 }
 
 pub fn calibrate(harness: &Harness, args: CalibrateArgs) -> Result<(), String> {
     let CalibrateArgs { set } = args;
-    calibrate::run(&harness.reports(), &set, harness.search.matching.rule())
+    match harness.search.engine {
+        Engine::Ladder => calibrate::run(&harness.reports(), &set, harness.search.matching.rule()),
+        Engine::Invariant => {
+            invariant::margin::run(&harness.reports(), &set, Pass::Invariant.rule())
+        }
+    }
 }
 
 pub fn robust(harness: &Harness, jobs: usize, args: RobustArgs) -> Result<(), String> {
@@ -158,6 +167,11 @@ pub fn robust(harness: &Harness, jobs: usize, args: RobustArgs) -> Result<(), St
     } = args;
     let ladder = harness.search.ladder;
     harness.check_panel(seed)?;
+    if harness.search.engine == Engine::Invariant && !variant.suffix().is_empty() {
+        return Err(String::from(
+            "robust --engine invariant adds nothing to the index: the invariant engine has records of the library's files only",
+        ));
+    }
     let padding = harness.padding(&variant)?;
     let report = robust::run(
         &harness.library()?,
@@ -169,10 +183,11 @@ pub fn robust(harness: &Harness, jobs: usize, args: RobustArgs) -> Result<(), St
             seed,
             panels: &harness.paths.panels,
             only: &only,
-            ladder_name: ladder.name(),
+            ladder_name: harness.engine_name(ladder),
             ladder: &harness.rungs(),
             padding: &padding,
             matching: &harness.search.matching,
+            invariant: harness.invariant_records()?.as_ref(),
             verify: harness.search.verify,
             query_channels,
             jobs,
@@ -365,8 +380,16 @@ fn run_scan(
             jobs,
         },
     )?;
-    let suffix = variant.suffix();
-    let name = match leave_out {
+    let name = scan_report_name(set, leave_out, &variant.suffix());
+    write_json(&harness.reports().join(name), &report)?;
+    scan::print_summary(&report);
+    Ok(())
+}
+
+/// The scan report's file name: by what was left out of the index, or by
+/// what was added to it (`suffix`).
+fn scan_report_name(set: &str, leave_out: Option<&LeaveOut>, suffix: &str) -> String {
+    match leave_out {
         _ if !suffix.is_empty() => format!("scale-scan-{set}{suffix}.json"),
         Some(LeaveOut::Drawn { count, seed }) => {
             format!("scan-{set}-leave-out-{count}-seed-{seed}.json")
@@ -379,10 +402,7 @@ fn run_scan(
                 .join("_")
         ),
         None => format!("scan-{set}.json"),
-    };
-    write_json(&harness.reports().join(name), &report)?;
-    scan::print_summary(&report);
-    Ok(())
+    }
 }
 
 #[derive(clap::Args)]
@@ -480,4 +500,27 @@ pub fn second_records(
         path.display()
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_scan_report_is_named_by_what_was_left_out_or_added() {
+        let drawn = LeaveOut::Drawn {
+            count: 3,
+            seed: 2026,
+        };
+
+        assert_eq!(scan_report_name("set", None, ""), "scan-set.json");
+        assert_eq!(
+            scan_report_name("set", Some(&drawn), ""),
+            "scan-set-leave-out-3-seed-2026.json"
+        );
+        assert_eq!(
+            scan_report_name("set", Some(&drawn), "-copies-2"),
+            "scale-scan-set-copies-2.json"
+        );
+    }
 }

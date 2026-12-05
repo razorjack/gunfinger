@@ -12,6 +12,7 @@ use gunfinger_core::store::PeakStore;
 
 use crate::clusters::{self, Clusters};
 use crate::files::read_lines;
+use crate::invariant::in_place::{OtherRecords, Records};
 use crate::library_map::LibraryMap;
 use crate::manifest::Referable;
 use crate::matching::Matching;
@@ -61,6 +62,11 @@ pub struct Paths {
     /// `invariant-store` writes it: never the ladder's store.
     #[arg(long, default_value = "work/invariant/peaks-262")]
     pub invariant_peaks_dir: PathBuf,
+    /// The invariant engine's records of the other library's files that
+    /// `shared` indexes beside the corpus (`invariant-other-store` writes
+    /// them; brief 91): with --engine invariant and --other-peaks-dir.
+    #[arg(long)]
+    pub invariant_other_peaks_dir: Option<PathBuf>,
 }
 
 /// How the harness searches, and where reports of other settings go.
@@ -383,14 +389,70 @@ impl Harness {
     pub fn reports(&self) -> PathBuf {
         match self.search.engine {
             Engine::Ladder => self.ladder_reports(),
-            Engine::Invariant => self.paths.work.join("reports").join("engine-invariant"),
+            Engine::Invariant => {
+                let reports = self.paths.work.join("reports").join("engine-invariant");
+                match self.other_name() {
+                    Some(name) => reports.join(format!("library-{name}")),
+                    None => reports,
+                }
+            }
         }
     }
 
-    /// Whether a ladder option or another library moves the ladder's
-    /// reports away from `reports/`.
-    pub fn has_ladder_options(&self) -> bool {
-        self.ladder_reports() != self.paths.work.join("reports")
+    /// Whether a ladder option other than the other library itself is
+    /// given: one that moves the ladder's reports below the library's
+    /// directory, a sample of the other library, or a replayed index.
+    pub fn has_search_options(&self) -> bool {
+        self.ladder_reports() != self.library_reports()
+            || self.other.replay_index.is_some()
+            || self.other.replay_leave_out.is_some()
+    }
+
+    /// The name a report gives the search: the ladder's, or `invariant`.
+    pub fn engine_name(&self, ladder: Ladder) -> &'static str {
+        match self.search.engine {
+            Engine::Ladder => ladder.name(),
+            Engine::Invariant => crate::invariant::in_place::INVARIANT,
+        }
+    }
+
+    /// Under `--engine invariant`, the invariant engine's records of the
+    /// library and, with --other-peaks-dir, of the other library's files
+    /// in --invariant-other-peaks-dir: what it searches in place of the
+    /// ladder (`invariant::in_place`). `None` for the ladder.
+    pub fn invariant_records(&self) -> Result<Option<Records>, String> {
+        if self.search.engine == Engine::Ladder {
+            return Ok(None);
+        }
+        let library = self.library()?;
+        let store = self.invariant_store()?;
+        let Some(ladder_store) = self.other_store()? else {
+            return Records::load(&library, &store, None).map(Some);
+        };
+        let dir = self
+            .paths
+            .invariant_other_peaks_dir
+            .as_ref()
+            .ok_or("--engine invariant with --other-peaks-dir needs --invariant-other-peaks-dir, the invariant engine's records of the other library's files (`invariant-other-store`)")?;
+        let other = PeakStore::open(dir).map_err(|error| error.to_string())?;
+        let library_of = |store: &PeakStore| store.library().map_err(|error| error.to_string());
+        if library_of(&other)? != library_of(&ladder_store)? {
+            return Err(format!(
+                "{} describes another library than {}",
+                dir.display(),
+                ladder_store.dir().display()
+            ));
+        }
+        let assets = current_sources(&ladder_store, available_parallelism())?;
+        Records::load(
+            &library,
+            &store,
+            Some(OtherRecords {
+                store: &other,
+                assets: &assets,
+            }),
+        )
+        .map(Some)
     }
 
     fn ladder_reports(&self) -> PathBuf {
@@ -457,7 +519,10 @@ impl Harness {
     /// Where `seconds` writes: `seconds/`, or with another library its own
     /// directory there, as for reports.
     pub fn seconds_dir(&self) -> PathBuf {
-        let dir = self.paths.work.join("seconds");
+        let dir = match self.search.engine {
+            Engine::Ladder => self.paths.work.join("seconds"),
+            Engine::Invariant => self.paths.work.join("seconds").join("engine-invariant"),
+        };
         match self.other_name() {
             Some(name) => dir.join(format!("library-{name}")),
             None => dir,
@@ -534,7 +599,9 @@ impl Harness {
     /// The saved index of the corpus and the whole other library, unless
     /// the run searches a sample of it or uses none.
     pub fn saved_index(&self) -> Option<SavedIndex> {
-        if self.other.other_sample.is_some() {
+        // Under the invariant engine the ladder's index of the other
+        // library only lists the assets: it is built in memory, never saved.
+        if self.other.other_sample.is_some() || self.search.engine == Engine::Invariant {
             return None;
         }
         let name = self.other_name()?;

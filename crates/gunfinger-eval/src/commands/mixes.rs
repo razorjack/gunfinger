@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use crate::files::{read_json, write_json};
-use crate::harness::{Harness, UNCHANGED_INDEX};
+use crate::harness::{Engine, Harness, UNCHANGED_INDEX};
 use crate::mixes::residual::{Pilot, Timing};
 use crate::mixes::{DropsOptions, KindOptions, MixKind, Playing};
 use crate::residual::{Fix, Rule};
@@ -319,6 +319,11 @@ pub fn mixes(harness: &Harness, jobs: usize, args: MixesArgs) -> Result<(), Stri
     if playing != Playing::Drawn && kind != MixKind::Short {
         return Err(String::from("--playing applies to short mixes only"));
     }
+    if kind == MixKind::Drops && harness.search.engine == Engine::Invariant {
+        return Err(String::from(
+            "--kind drops searches indexes of its own: it does not take --engine invariant",
+        ));
+    }
     let tagged = tagged.map(|path| tagged_assets(kind, &path)).transpose()?;
     let kind_options = match kind {
         MixKind::Short => KindOptions::Short {
@@ -355,10 +360,11 @@ pub fn mixes(harness: &Harness, jobs: usize, args: MixesArgs) -> Result<(), Stri
             other_root: other_root.as_deref(),
             panels: &harness.paths.panels,
             count,
-            ladder_name: harness.search.ladder.name(),
+            ladder_name: harness.engine_name(harness.search.ladder),
             ladder: &harness.rungs(),
             matching: &harness.search.matching,
             padding: &harness.padding(&UNCHANGED_INDEX)?,
+            invariant: harness.invariant_records()?.as_ref(),
             verify: harness.search.verify,
             residual: pilot.as_ref(),
             jobs,

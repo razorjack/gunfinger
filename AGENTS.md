@@ -242,7 +242,15 @@ calibrates the tile, `event-survival` (`invariant::survival`) counts
 event points and hashes that survive a change of speed without a
 search, `query-cost` times a query for either engine, and the global
 `--engine invariant` makes `sweep` and `scan` search with it; its
-reports go to `reports/engine-invariant/`.
+reports go to `reports/engine-invariant/`. `invariant::in_place` lets
+`robust`, `mixes` and `shared` search with it too: each builds the
+ladder's index as before and an invariant index of the same assets in
+the same order beside it, so the command scores both alike (`seconds`
+reads the invariant mixes reports); `invariant-other-store` gives a few
+files of the other library invariant records for `shared`.
+`invariant::margin` is `calibrate --engine invariant`. `sweep --speeds
+half-bin|key-lock` plays the panel at the half-bin speeds or key-locked,
+for either engine (brief 91).
 `audition` is the listening tool (below). `platform` names the
 system, for the few programs that only macOS or only Linux has (ADR
 0020).

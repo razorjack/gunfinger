@@ -93,6 +93,21 @@ pub fn evidence(windows: u32, hits: u32, fitted: bool) -> Evidence {
     }
 }
 
+/// Evidence as reports that may hold the invariant engine's detections
+/// store it (brief 91): its own pass when `invariant`, otherwise
+/// `evidence`.
+pub fn stored_evidence(windows: u32, hits: u32, fitted: bool, invariant: bool) -> Evidence {
+    if invariant {
+        Evidence {
+            windows,
+            hits,
+            pass: Pass::Invariant,
+        }
+    } else {
+        evidence(windows, hits, fitted)
+    }
+}
+
 /// A play (`gunfinger_core::plays`) as the scorer sees it.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FoundPlay {
@@ -240,19 +255,7 @@ pub fn score(
         .map(|slot| score_track(slot, found, plays))
         .collect();
 
-    let mut unmatched: Vec<&Found> = found
-        .iter()
-        .filter(|detection| {
-            !slots.iter().any(|slot| {
-                slot.covers(
-                    &detection.asset,
-                    detection.start_seconds,
-                    detection.end_seconds,
-                )
-            })
-        })
-        .collect();
-    unmatched.sort_by_key(|detection| std::cmp::Reverse(detection.hits));
+    let unmatched = unmatched_in(&slots, found);
     let wrong_identifications: Vec<Found> = unmatched
         .iter()
         .filter(|detection| detection.confident)
@@ -289,6 +292,36 @@ pub fn score(
             .collect(),
         unmatched_possible,
     }
+}
+
+/// Every detection that no track's window holds, strongest first: all of
+/// `score`'s false candidates, of which its report keeps ten.
+pub fn unmatched(
+    set: &Set,
+    duration_seconds: f64,
+    found: &[Found],
+    clusters: &Clusters,
+    titles: &SameTitles,
+) -> Vec<Found> {
+    let slots = slots(set, duration_seconds, clusters, titles);
+    unmatched_in(&slots, found).into_iter().cloned().collect()
+}
+
+fn unmatched_in<'f>(slots: &[Slot], found: &'f [Found]) -> Vec<&'f Found> {
+    let mut unmatched: Vec<&Found> = found
+        .iter()
+        .filter(|detection| {
+            !slots.iter().any(|slot| {
+                slot.covers(
+                    &detection.asset,
+                    detection.start_seconds,
+                    detection.end_seconds,
+                )
+            })
+        })
+        .collect();
+    unmatched.sort_by_key(|detection| std::cmp::Reverse(detection.hits));
+    unmatched
 }
 
 /// Whether a detection is credited to some track only through a file
@@ -370,6 +403,13 @@ mod tests {
     use gunfinger_core::confidence::MIN_POSSIBLE_HITS;
 
     use super::*;
+
+    #[test]
+    fn stored_evidence_keeps_the_invariant_engines_pass_apart() {
+        assert_eq!(stored_evidence(3, 40, false, true).pass, Pass::Invariant);
+        assert_eq!(stored_evidence(3, 40, true, false), evidence(3, 40, true));
+        assert_eq!(stored_evidence(3, 40, false, false), evidence(3, 40, false));
+    }
 
     fn track(position: u32, start: u64, references: &[&str]) -> Track {
         Track {

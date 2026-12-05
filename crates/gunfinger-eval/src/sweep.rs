@@ -29,7 +29,7 @@ use crate::library_map::LibraryMap;
 use crate::matching::Matching;
 use crate::padding::{OTHER_LIBRARY_PREFIX, Padding, original_path};
 use crate::rarity::Rarity;
-use crate::render::{Encoding, excerpt_once};
+use crate::render::{Encoding, Playback, played_excerpt_once};
 use crate::rng::Rng;
 use crate::titles::SameTitles;
 use crate::verifier::{Verification, Verifier};
@@ -42,6 +42,10 @@ pub const EDGE_SPEEDS_PERCENT: [f64; 18] = [
     -12.0, -11.2, -10.8, -10.4, -10.0, -9.6, -9.2, -8.8, -8.4, 8.4, 8.8, 9.2, 9.6, 10.0, 10.4,
     10.8, 11.2, 12.0,
 ];
+/// Turntable speeds that move a spectrum of 72 bins per octave by an odd
+/// number of half bins, ±0.5, ±3.5 and ±7.5 (experiment 0299): where the
+/// invariant engine's hashes meet least (brief 91).
+pub const HALF_BIN_SPEEDS_PERCENT: [f64; 6] = [-6.97, -3.31, -0.48, 0.48, 3.43, 7.49];
 const HELD_OUT_SHARE: f64 = 0.2;
 const INDEXED_EXCERPTS: usize = 60;
 const HELD_OUT_EXCERPTS: usize = 20;
@@ -298,14 +302,58 @@ pub enum Speeds {
     Sweep,
     /// At and past the ladder's ends (`EDGE_SPEEDS_PERCENT`).
     Edge,
+    /// Where the invariant engine's spectrum moves by half a bin
+    /// (`HALF_BIN_SPEEDS_PERCENT`).
+    HalfBin,
+    /// The sweep's own as tempos under key lock: tempo changes, pitch does
+    /// not.
+    KeyLock,
 }
 
 impl Speeds {
     pub fn percents(self) -> &'static [f64] {
         match self {
-            Speeds::Sweep => &SPEEDS_PERCENT,
+            Speeds::Sweep | Speeds::KeyLock => &SPEEDS_PERCENT,
             Speeds::Edge => &EDGE_SPEEDS_PERCENT,
+            Speeds::HalfBin => &HALF_BIN_SPEEDS_PERCENT,
         }
+    }
+
+    /// The report's name's part.
+    pub fn suffix(self) -> &'static str {
+        match self {
+            Speeds::Sweep => "",
+            Speeds::Edge => "-edge",
+            Speeds::HalfBin => "-half-bin",
+            Speeds::KeyLock => "-key-lock",
+        }
+    }
+}
+
+/// The renders of `draws` at each of `speeds`, made where missing under
+/// `dir`; key-locked ones under `dir/key-lock/`, since their names are the
+/// turntable's.
+pub fn render_speeds<'d>(
+    source: impl Fn(&Draw) -> PathBuf + Sync,
+    draws: impl Iterator<Item = (usize, &'d Draw)>,
+    speeds: Speeds,
+    dir: &Path,
+    jobs: usize,
+) -> Result<Vec<(&'d Draw, f64, PathBuf)>, String> {
+    match speeds {
+        Speeds::KeyLock => {
+            let dir = dir.join("key-lock");
+            fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+            render_with(
+                source,
+                draws,
+                speeds.percents(),
+                &dir,
+                jobs,
+                Playback::KeyLocked,
+            )
+        }
+        _ => render_all(source, draws, speeds.percents(), dir, jobs),
     }
 }
 
@@ -338,6 +386,7 @@ pub fn run(
         speeds,
         jobs,
     } = *options;
+    let played = speeds;
     let speeds = speeds.percents();
     let profile = Profile::CURRENT;
     let (records, _) = load_records(library, store, &profile, &BTreeSet::new());
@@ -363,7 +412,7 @@ pub fn run(
     fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
     let source = |draw: &Draw| library.root.join(&draw.asset);
     let renders: Vec<(&Draw, f64, PathBuf)> =
-        render_all(source, draws.iter().enumerate(), speeds, &dir, jobs)?
+        render_speeds(source, draws.iter().enumerate(), played, &dir, jobs)?
             .into_iter()
             .enumerate()
             .filter(|(render, _)| searched_draws.contains(&(render / speeds.len())))
@@ -537,6 +586,18 @@ pub fn render_all<'d>(
     dir: &Path,
     jobs: usize,
 ) -> Result<Vec<(&'d Draw, f64, PathBuf)>, String> {
+    render_with(source, draws, speeds, dir, jobs, Playback::Turntable)
+}
+
+/// `render_all` with each speed ratio played back by `playback`.
+fn render_with<'d>(
+    source: impl Fn(&Draw) -> PathBuf + Sync,
+    draws: impl Iterator<Item = (usize, &'d Draw)>,
+    speeds: &[f64],
+    dir: &Path,
+    jobs: usize,
+    playback: fn(f64) -> Playback,
+) -> Result<Vec<(&'d Draw, f64, PathBuf)>, String> {
     let work: Vec<(&Draw, f64, PathBuf)> = draws
         .flat_map(|(number, draw)| {
             speeds.iter().map(move |&speed| {
@@ -551,11 +612,11 @@ pub fn render_all<'d>(
         .collect();
     let failures: Vec<String> = map_in_order(&work, jobs, |(draw, speed, path)| {
         let speed_ratio = 1.0 + speed / 100.0;
-        excerpt_once(
+        played_excerpt_once(
             &source(draw),
             draw.start_seconds,
             EXCERPT_SECONDS,
-            speed_ratio,
+            playback(speed_ratio),
             Encoding::Mp3(128),
             path,
         )
@@ -571,12 +632,15 @@ pub fn render_all<'d>(
 }
 
 /// A speed in a render's name: whole percents as the sweep has always
-/// named them (`+3`), others to a tenth (`+8.4`).
+/// named them (`+3`), others to a tenth (`+8.4`) or, where that is not
+/// exact, a hundredth (`-6.97`).
 fn speed_name(speed_percent: f64) -> String {
     if speed_percent.fract() == 0.0 {
         format!("{speed_percent:+.0}")
-    } else {
+    } else if (speed_percent * 10.0).fract().abs() < 1e-9 {
         format!("{speed_percent:+.1}")
+    } else {
+        format!("{speed_percent:+.2}")
     }
 }
 
@@ -730,6 +794,34 @@ mod tests {
     use gunfinger_core::store::RecordHeader;
 
     use super::*;
+
+    #[test]
+    fn the_half_bin_speeds_move_72_bins_an_octave_by_an_odd_number_of_half_bins() {
+        let shifts: Vec<f64> = HALF_BIN_SPEEDS_PERCENT
+            .iter()
+            .map(|percent| 72.0 * (1.0 + percent / 100.0_f64).log2())
+            .collect();
+
+        for (shift, half_bins) in shifts.iter().zip([-15.0, -7.0, -1.0, 1.0, 7.0, 15.0]) {
+            assert!((shift - half_bins / 2.0).abs() < 0.01, "{shift} bins");
+        }
+    }
+
+    #[test]
+    fn each_set_of_speeds_but_the_sweeps_own_names_its_report() {
+        let suffixes = [
+            Speeds::Sweep,
+            Speeds::Edge,
+            Speeds::HalfBin,
+            Speeds::KeyLock,
+        ]
+        .map(Speeds::suffix);
+
+        assert_eq!(suffixes, ["", "-edge", "-half-bin", "-key-lock"]);
+        let names = [3.0, -8.4, -6.97, 0.48].map(speed_name);
+        assert_eq!(names, ["+3", "-8.4", "-6.97", "+0.48"]);
+        assert_eq!(Speeds::KeyLock.percents(), Speeds::Sweep.percents());
+    }
 
     fn record(path: &str) -> PeakRecord {
         PeakRecord {

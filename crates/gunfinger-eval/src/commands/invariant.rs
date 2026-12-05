@@ -10,7 +10,8 @@ use gunfinger_core::profile::Profile as LadderProfile;
 use crate::files::write_json;
 use crate::harness::{Engine, Harness, UNCHANGED_INDEX};
 use crate::invariant::{self, Recheck, survival};
-use crate::sweep::Plan;
+use crate::scan::LeaveOut;
+use crate::sweep::{Plan, Speeds};
 
 #[derive(clap::Args)]
 pub struct InvariantStoreArgs {
@@ -177,7 +178,7 @@ pub fn event_survival(
 }
 
 /// `sweep --engine invariant`.
-pub fn sweep(harness: &Harness, seed: u64, jobs: usize) -> Result<(), String> {
+pub fn sweep(harness: &Harness, seed: u64, speeds: Speeds, jobs: usize) -> Result<(), String> {
     let report = invariant::run_sweep(
         &harness.library()?,
         &harness.invariant_store()?,
@@ -185,21 +186,30 @@ pub fn sweep(harness: &Harness, seed: u64, jobs: usize) -> Result<(), String> {
         &harness.paths.work,
         &invariant::SweepOptions {
             seed,
+            speeds,
             same_titles: &harness.same_titles()?,
             panels: &harness.paths.panels,
             jobs,
         },
     )?;
     write_json(
-        &harness.reports().join(format!("sweep-seed-{seed}.json")),
+        &harness
+            .reports()
+            .join(format!("sweep-seed-{seed}{}.json", speeds.suffix())),
         &report,
     )?;
     invariant::print_sweep(&report);
     Ok(())
 }
 
-/// `scan --engine invariant`.
-pub fn scan(harness: &Harness, set: &str, jobs: usize) -> Result<(), String> {
+/// `scan --engine invariant`, written to `report_name`.
+pub fn scan(
+    harness: &Harness,
+    set: &str,
+    leave_out: Option<&LeaveOut>,
+    report_name: &str,
+    jobs: usize,
+) -> Result<(), String> {
     let library = harness.library()?;
     let report = invariant::run_scan(
         &harness.sets(),
@@ -211,9 +221,10 @@ pub fn scan(harness: &Harness, set: &str, jobs: usize) -> Result<(), String> {
             clusters: &harness.corpus_clusters()?,
             same_titles: &harness.same_titles()?,
         },
+        leave_out,
         jobs,
     )?;
-    write_json(&harness.reports().join(format!("scan-{set}.json")), &report)?;
+    write_json(&harness.reports().join(report_name), &report)?;
     invariant::print_scan(&report);
     Ok(())
 }

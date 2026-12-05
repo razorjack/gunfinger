@@ -1,0 +1,2178 @@
+{
+ "ladder": {
+  "indexed_plays": 154,
+  "levels": {
+   "confident": 146,
+   "possible": 8
+  },
+  "wrong_confident": 0,
+  "wrong_possible": 1,
+  "median_position_error": -4.660642183296204e-05,
+  "max_position_error": 0.004971547024325673,
+  "strongest_false": [
+   64,
+   5,
+   "extra/a-sinthetix-neurotoxin-sour.mp3"
+  ],
+  "held_out_confident": 0
+ },
+ "invariant": {
+  "indexed_plays": 154,
+  "levels": {
+   "confident": 133,
+   "possible": 19,
+   "none": 2
+  },
+  "wrong_confident": 0,
+  "wrong_possible": 0,
+  "median_position_error": 8.69782246155637e-05,
+  "max_position_error": 0.016935798937225854,
+  "strongest_false": [
+   15,
+   2,
+   "extra/c-black_sun_empire-1800_contact-sour.mp3"
+  ],
+  "held_out_confident": 0
+ },
+ "only_ladder": [
+  [
+   [
+    "mix-01",
+    9
+   ],
+   "extra/APH28-Aphrodite-VINYL-1998-LAME/a-aphrodite-wikki_wikki_plate-lame.mp3",
+   25.6,
+   "possible",
+   177,
+   751
+  ],
+  [
+   [
+    "mix-02",
+    6
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/108-stakka_and_skynet_feat_shimon-spider_monkey-sour.mp3",
+   22.1,
+   "possible",
+   37,
+   447
+  ],
+  [
+   [
+    "mix-03",
+    7
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/104-stakka_and_skynet_feat_keaton-isolation-sour.mp3",
+   27.9,
+   "possible",
+   58,
+   662
+  ],
+  [
+   [
+    "mix-04",
+    8
+   ],
+   "extra/A. SKC -- Recharger.mp3",
+   26.4,
+   "possible",
+   224,
+   731
+  ],
+  [
+   [
+    "mix-07",
+    0
+   ],
+   "extra/a-sinthetix-neurotoxin-sour.mp3",
+   26.1,
+   "possible",
+   153,
+   682
+  ],
+  [
+   [
+    "mix-07",
+    3
+   ],
+   "extra/b-moth-sugar_crashing_(konflict_rmx)-sour.mp3",
+   27.7,
+   "possible",
+   86,
+   523
+  ],
+  [
+   [
+    "mix-08",
+    9
+   ],
+   "extra/b-cause_4_concern-give_it_2_em-sour.mp3",
+   26.9,
+   "possible",
+   37,
+   608
+  ],
+  [
+   [
+    "mix-09",
+    2
+   ],
+   "Bad Company - The Pulse.mp3",
+   25.5,
+   "possible",
+   61,
+   286
+  ],
+  [
+   [
+    "mix-09",
+    7
+   ],
+   "extra/[AA]_-_Phoenix.mp3",
+   30.4,
+   "possible",
+   90,
+   756
+  ],
+  [
+   [
+    "mix-12",
+    1
+   ],
+   "extra/2. SKC - Recharger (Black Sun Empire Remix).mp3",
+   20.9,
+   "possible",
+   155,
+   780
+  ],
+  [
+   [
+    "mix-12",
+    3
+   ],
+   "extra/[A]_-_Drumsound_&_Simon_Bassline_Smith_-_Dirty_Dancing.mp3",
+   37.5,
+   "possible",
+   107,
+   869
+  ],
+  [
+   [
+    "mix-12",
+    7
+   ],
+   "extra/c-black_sun_empire-1800_contact-sour.mp3",
+   32.7,
+   "possible",
+   83,
+   712
+  ],
+  [
+   [
+    "mix-15",
+    4
+   ],
+   "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/102-stakka_and_skynet_feat_kemal_and_rob_data-bios_fear-sour.mp3",
+   22.0,
+   "possible",
+   145,
+   758
+  ],
+  [
+   [
+    "mix-15",
+    8
+   ],
+   "extra/a-unknown-udfr014-(synthesis_vip)-sour.mp3",
+   23.0,
+   "none",
+   null,
+   437
+  ]
+ ],
+ "only_invariant": [
+  [
+   [
+    "mix-02",
+    2
+   ],
+   "Krust - Warhead (Ram Trilogy Remix).m4a",
+   "possible"
+  ]
+ ],
+ "seconds": {
+  "mixes-seed-2026.json": [
+   {
+    "name": "mix-00",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 401,
+      "possible": 0,
+      "unlabelled": 7,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 16,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.16148046875000002,
+       "end_error_seconds": -0.3507369204184556
+      },
+      {
+       "start_seconds": 47.464822857918456,
+       "start_error_seconds": 0.008657610831541263,
+       "end_error_seconds": -4.000129221917916
+      },
+      {
+       "start_seconds": 78.12066189538294,
+       "start_error_seconds": 2.572088104617066,
+       "end_error_seconds": -3.21170352770163
+      },
+      {
+       "start_seconds": 118.75067876935096,
+       "start_error_seconds": 1.2706415431490399,
+       "end_error_seconds": -6.4321335353117775
+      },
+      {
+       "start_seconds": 155.3456928574726,
+       "start_error_seconds": 5.74406300190239,
+       "end_error_seconds": -1.1953620687059754
+      },
+      {
+       "start_seconds": 198.75294013205075,
+       "start_error_seconds": 3.662856742949259,
+       "end_error_seconds": -2.1498188693541636
+      },
+      {
+       "start_seconds": 224.64256321589556,
+       "start_error_seconds": 2.4287024091044316,
+       "end_error_seconds": -0.2994035880849424
+      },
+      {
+       "start_seconds": 261.89667702558495,
+       "start_error_seconds": 0.013252661915032604,
+       "end_error_seconds": -2.7718636333081577
+      },
+      {
+       "start_seconds": 297.9898259957212,
+       "start_error_seconds": 1.631197441778795,
+       "end_error_seconds": -0.19178504911127447
+      },
+      {
+       "start_seconds": 341.5950286692873,
+       "start_error_seconds": 5.283606096337735,
+       "end_error_seconds": -8.715735466362787
+      },
+      {
+       "start_seconds": 374.0385930466121,
+       "start_error_seconds": 2.6510475783878746,
+       "end_error_seconds": -0.20457539865270746
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-01",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 342,
+      "possible": 9,
+      "unlabelled": 9,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 65,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.19278125,
+       "end_error_seconds": -2.25261104998048
+      },
+      {
+       "start_seconds": 63.492804096667015,
+       "start_error_seconds": 3.018467387707986,
+       "end_error_seconds": -2.8955456232879158
+      },
+      {
+       "start_seconds": 117.15174417457295,
+       "start_error_seconds": 2.5803417629270484,
+       "end_error_seconds": -5.881848546768509
+      },
+      {
+       "start_seconds": 155.47801788108322,
+       "start_error_seconds": 5.070986025166775,
+       "end_error_seconds": -2.81133968490758
+      },
+      {
+       "start_seconds": 214.41011419265055,
+       "start_error_seconds": 4.522245182349451,
+       "end_error_seconds": -3.849509883561865
+      },
+      {
+       "start_seconds": 241.27623909467897,
+       "start_error_seconds": 2.89229215532103,
+       "end_error_seconds": -3.3038564195337585
+      },
+      {
+       "start_seconds": 266.9935433352947,
+       "start_error_seconds": 4.244456664705297,
+       "end_error_seconds": -5.286383187405022
+      },
+      {
+       "start_seconds": 303.73347397069955,
+       "start_error_seconds": 4.647830716800456,
+       "end_error_seconds": -0.2796079416953603
+      },
+      {
+       "start_seconds": 385.4119626659491,
+       "start_error_seconds": 0.07918577155089679,
+       "end_error_seconds": -0.4493353902409467
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-02",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 287,
+      "possible": 15,
+      "unlabelled": 7,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 118,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.3247734375,
+       "end_error_seconds": -2.6148946981041874
+      },
+      {
+       "start_seconds": 37.14164130131746,
+       "start_error_seconds": 3.1556458080575354,
+       "end_error_seconds": -3.435465705435334
+      },
+      {
+       "start_seconds": 81.54722125168037,
+       "start_error_seconds": 3.9594896858196336,
+       "end_error_seconds": -1.868554719677789
+      },
+      {
+       "start_seconds": 117.38047744936831,
+       "start_error_seconds": 4.431585050631682,
+       "end_error_seconds": -0.33072507106754756
+      },
+      {
+       "start_seconds": 191.6041032403945,
+       "start_error_seconds": 2.5061858221054933,
+       "end_error_seconds": -0.770433216133398
+      },
+      {
+       "start_seconds": 207.06975257011212,
+       "start_error_seconds": 3.5241400080128926,
+       "end_error_seconds": -3.7202776883230797
+      },
+      {
+       "start_seconds": 289.7075925076848,
+       "start_error_seconds": 0.33591921106517475,
+       "end_error_seconds": -0.30019837228508095
+      },
+      {
+       "start_seconds": 333.93731751291006,
+       "start_error_seconds": -0.022364387910045025,
+       "end_error_seconds": -1.7724901102554895
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-03",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 194,
+      "possible": 10,
+      "unlabelled": 7,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 139,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.019287109375,
+       "end_error_seconds": -0.12278326388589278
+      },
+      {
+       "start_seconds": 38.93943365451089,
+       "start_error_seconds": 0.07156634548911,
+       "end_error_seconds": -0.1216057761849001
+      },
+      {
+       "start_seconds": 62.9398557761849,
+       "start_error_seconds": 0.22216375506510389,
+       "end_error_seconds": -3.543760080406642
+      },
+      {
+       "start_seconds": 93.60219769875594,
+       "start_error_seconds": 4.871302301244057,
+       "end_error_seconds": -1.9293743372861627
+      },
+      {
+       "start_seconds": 172.96105103318737,
+       "start_error_seconds": 2.9886442793126378,
+       "end_error_seconds": -3.7571402998324004
+      },
+      {
+       "start_seconds": 205.94297978011213,
+       "start_error_seconds": 4.1229674855128735,
+       "end_error_seconds": -2.3242416520936615
+      },
+      {
+       "start_seconds": 228.0315603975642,
+       "start_error_seconds": 2.1898146024358027,
+       "end_error_seconds": -2.701839889380892
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-04",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 347,
+      "possible": 0,
+      "unlabelled": 9,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 71,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.037925781250000005,
+       "end_error_seconds": -2.9543791142277165
+      },
+      {
+       "start_seconds": 96.60466625229942,
+       "start_error_seconds": 5.497728278950575,
+       "end_error_seconds": -2.3354125206102623
+      },
+      {
+       "start_seconds": 118.9706452047194,
+       "start_error_seconds": 3.6695969827805897,
+       "end_error_seconds": -0.1830384343841729
+      },
+      {
+       "start_seconds": 166.41156577813416,
+       "start_error_seconds": -0.005464215634162883,
+       "end_error_seconds": -2.33485420198042
+      },
+      {
+       "start_seconds": 212.9589707088145,
+       "start_error_seconds": 5.170476556810513,
+       "end_error_seconds": -4.7273992584250095
+      },
+      {
+       "start_seconds": 247.91377829226596,
+       "start_error_seconds": 2.7693779577340365,
+       "end_error_seconds": -1.9055390889119508
+      },
+      {
+       "start_seconds": 289.214310122268,
+       "start_error_seconds": 1.3366898777319989,
+       "end_error_seconds": -4.39387476575132
+      },
+      {
+       "start_seconds": 304.48209199135607,
+       "start_error_seconds": 3.8660720711439467,
+       "end_error_seconds": -2.641862067056138
+      },
+      {
+       "start_seconds": 335.4579749369664,
+       "start_error_seconds": 4.615995766158562,
+       "end_error_seconds": -4.333161437801039
+      },
+      {
+       "start_seconds": 382.93674736665326,
+       "start_error_seconds": 2.2163463833467176,
+       "end_error_seconds": -0.2739681153200877
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-05",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 317,
+      "possible": 0,
+      "unlabelled": 6,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 101,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.2081953125,
+       "end_error_seconds": -1.8989634760328897
+      },
+      {
+       "start_seconds": 108.69532447295398,
+       "start_error_seconds": 0.10043333954601508,
+       "end_error_seconds": -3.0709148386964387
+      },
+      {
+       "start_seconds": 147.40542924196822,
+       "start_error_seconds": 2.982213336156775,
+       "end_error_seconds": -2.7162998514932326
+      },
+      {
+       "start_seconds": 227.63717950073516,
+       "start_error_seconds": 0.17832245238983546,
+       "end_error_seconds": -0.33847599229983416
+      },
+      {
+       "start_seconds": 271.46105997667485,
+       "start_error_seconds": 0.11728572645017721,
+       "end_error_seconds": -3.6431227495234566
+      },
+      {
+       "start_seconds": 306.208128480861,
+       "start_error_seconds": 6.299277769138996,
+       "end_error_seconds": -1.2456795035689083
+      },
+      {
+       "start_seconds": 339.35065731984616,
+       "start_error_seconds": 4.195592680153823,
+       "end_error_seconds": -4.172609444212185
+      },
+      {
+       "start_seconds": 377.9478560639925,
+       "start_error_seconds": 3.187376357882499,
+       "end_error_seconds": -0.5325327019595534
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-06",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 265,
+      "possible": 16,
+      "unlabelled": 10,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 52,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 43.75432227786692,
+       "start_error_seconds": 6.537267565883084,
+       "end_error_seconds": -0.357511162798005
+      },
+      {
+       "start_seconds": 71.167065850298,
+       "start_error_seconds": 0.19916071220200138,
+       "end_error_seconds": -4.550323052350919
+      },
+      {
+       "start_seconds": 91.67955708155132,
+       "start_error_seconds": 3.2999663559486834,
+       "end_error_seconds": -2.803467841375877
+      },
+      {
+       "start_seconds": 108.3773677396376,
+       "start_error_seconds": 4.458753354112389,
+       "end_error_seconds": -4.157610911864154
+      },
+      {
+       "start_seconds": 120.1440568403778,
+       "start_error_seconds": 1.2827947221222047,
+       "end_error_seconds": -0.24063592851152293
+      },
+      {
+       "start_seconds": 152.9528800691365,
+       "start_error_seconds": -0.0057550691365122475,
+       "end_error_seconds": -2.449688270401282
+      },
+      {
+       "start_seconds": 165.75754897461547,
+       "start_error_seconds": 5.531740087884515,
+       "end_error_seconds": -1.8317203195750267
+      },
+      {
+       "start_seconds": 236.9090461109904,
+       "start_error_seconds": 3.110055451509595,
+       "end_error_seconds": -1.4491443698998978
+      },
+      {
+       "start_seconds": 284.99607135389186,
+       "start_error_seconds": 5.477702083608108,
+       "end_error_seconds": -0.363975353963383
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-07",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 297,
+      "possible": 0,
+      "unlabelled": 1,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 1,
+      "silent": 47,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.0,
+       "end_error_seconds": -4.8877380774049115
+      },
+      {
+       "start_seconds": 13.144589556158811,
+       "start_error_seconds": -1.488991899908811,
+       "end_error_seconds": -0.43386316115100954
+      },
+      {
+       "start_seconds": 86.02443250353265,
+       "start_error_seconds": 1.2599737464673524,
+       "end_error_seconds": -5.092867637749606
+      },
+      {
+       "start_seconds": 101.04854604025044,
+       "start_error_seconds": 4.451180522249558,
+       "end_error_seconds": -2.4846079228704525
+      },
+      {
+       "start_seconds": 127.47398084636448,
+       "start_error_seconds": 4.675128528635511,
+       "end_error_seconds": -7.7290151297303
+      },
+      {
+       "start_seconds": 171.43543345539538,
+       "start_error_seconds": 2.7538438883546235,
+       "end_error_seconds": -0.3564389527683147
+      },
+      {
+       "start_seconds": 208.15906981214331,
+       "start_error_seconds": -0.02708543714331313,
+       "end_error_seconds": -4.509698576569036
+      },
+      {
+       "start_seconds": 232.29888403353667,
+       "start_error_seconds": 6.654365966463331,
+       "end_error_seconds": -3.097875705164199
+      },
+      {
+       "start_seconds": 258.97987766299497,
+       "start_error_seconds": 5.342555930755054,
+       "end_error_seconds": -3.535079352468074
+      },
+      {
+       "start_seconds": 282.698190223491,
+       "start_error_seconds": 2.3222316515090142,
+       "end_error_seconds": -4.931913924339028
+      },
+      {
+       "start_seconds": 317.1101401805158,
+       "start_error_seconds": 5.910121538234193,
+       "end_error_seconds": -0.3541935415916555
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-08",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 328,
+      "possible": 0,
+      "unlabelled": 27,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 66,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.0,
+       "end_error_seconds": -1.5504816960239225
+      },
+      {
+       "start_seconds": 55.25662748339074,
+       "start_error_seconds": 2.2934506416092617,
+       "end_error_seconds": -5.252053908886538
+      },
+      {
+       "start_seconds": 123.19594460321002,
+       "start_error_seconds": 8.081059303039979,
+       "end_error_seconds": -0.300244595726582
+      },
+      {
+       "start_seconds": 177.7520258457266,
+       "start_error_seconds": 0.10037845114840138,
+       "end_error_seconds": -7.188671145699118
+      },
+      {
+       "start_seconds": 216.0636457981625,
+       "start_error_seconds": 5.367940139337492,
+       "end_error_seconds": -4.957901493716918
+      },
+      {
+       "start_seconds": 241.09020093264664,
+       "start_error_seconds": 3.94934203610336,
+       "end_error_seconds": -0.6732191568394796
+      },
+      {
+       "start_seconds": 268.2720882974645,
+       "start_error_seconds": -0.00946329746449237,
+       "end_error_seconds": -4.567900011597544
+      },
+      {
+       "start_seconds": 328.6560729232881,
+       "start_error_seconds": 2.8821380142119324,
+       "end_error_seconds": -1.613825405365617
+      },
+      {
+       "start_seconds": 382.97081746842855,
+       "start_error_seconds": 3.3974325315714395,
+       "end_error_seconds": -0.18207774552092815
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-09",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 369,
+      "possible": 13,
+      "unlabelled": 1,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 0,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.0,
+       "end_error_seconds": -1.4556807091765016
+      },
+      {
+       "start_seconds": 21.735835240215906,
+       "start_error_seconds": 4.585203822284093,
+       "end_error_seconds": -3.518587843943962
+      },
+      {
+       "start_seconds": 63.96555748764453,
+       "start_error_seconds": 5.262327277980475,
+       "end_error_seconds": -7.2972223360360715
+      },
+      {
+       "start_seconds": 77.07702804457996,
+       "start_error_seconds": 3.7910461741700345,
+       "end_error_seconds": -3.0023530953659616
+      },
+      {
+       "start_seconds": 111.10649677383805,
+       "start_error_seconds": 2.791647757411951,
+       "end_error_seconds": -2.6240602154467183
+      },
+      {
+       "start_seconds": 158.24956537560428,
+       "start_error_seconds": 0.13803228064571726,
+       "end_error_seconds": -2.1970198466079296
+      },
+      {
+       "start_seconds": 206.37504100200815,
+       "start_error_seconds": 4.97848829486685,
+       "end_error_seconds": -2.347600603414378
+      },
+      {
+       "start_seconds": 231.0296671324242,
+       "start_error_seconds": 3.152114117575792,
+       "end_error_seconds": -2.834183400848133
+      },
+      {
+       "start_seconds": 278.8941219884834,
+       "start_error_seconds": 3.613956136516606,
+       "end_error_seconds": -3.394509745242601
+      },
+      {
+       "start_seconds": 305.96267094202784,
+       "start_error_seconds": 3.084329057972184,
+       "end_error_seconds": -0.38718178501972034
+      },
+      {
+       "start_seconds": 328.67929897251975,
+       "start_error_seconds": -0.02273647251973898,
+       "end_error_seconds": -0.1839191670403011
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-10",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 273,
+      "possible": 21,
+      "unlabelled": 9,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 95,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.18660546875,
+       "end_error_seconds": -0.4426059848126016
+      },
+      {
+       "start_seconds": 50.426438016062605,
+       "start_error_seconds": -0.0020747348126022302,
+       "end_error_seconds": -3.783701623547273
+      },
+      {
+       "start_seconds": 86.55027779542228,
+       "start_error_seconds": 3.5743472045777196,
+       "end_error_seconds": -2.6976256208359644
+      },
+      {
+       "start_seconds": 130.70393360920363,
+       "start_error_seconds": 7.0292402189213306,
+       "end_error_seconds": -6.098150960392985
+      },
+      {
+       "start_seconds": 232.16060313929393,
+       "start_error_seconds": 1.146310923206073,
+       "end_error_seconds": -0.22882144669489435
+      },
+      {
+       "start_seconds": 275.1946261341949,
+       "start_error_seconds": -0.026563634194872066,
+       "end_error_seconds": -0.12727578367622527
+      },
+      {
+       "start_seconds": 361.61280319552634,
+       "start_error_seconds": 2.328821804473648,
+       "end_error_seconds": -3.5378604529196878
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-11",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 254,
+      "possible": 0,
+      "unlabelled": 27,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 147,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 28.132579661377065,
+       "start_error_seconds": 17.852213307372935,
+       "end_error_seconds": -0.29730506139469526
+      },
+      {
+       "start_seconds": 68.2149574051447,
+       "start_error_seconds": 0.004140251105297921,
+       "end_error_seconds": -0.16169930402240595
+      },
+      {
+       "start_seconds": 131.23695377339416,
+       "start_error_seconds": 0.02642122660583368,
+       "end_error_seconds": -5.287421220792027
+      },
+      {
+       "start_seconds": 210.8466886107314,
+       "start_error_seconds": 0.025971545518586936,
+       "end_error_seconds": -0.22170444568786252
+      },
+      {
+       "start_seconds": 259.61520639881286,
+       "start_error_seconds": 0.029094382437165223,
+       "end_error_seconds": -6.389389454760817
+      },
+      {
+       "start_seconds": 271.9134033955369,
+       "start_error_seconds": 3.8420028544631464,
+       "end_error_seconds": -0.25425363786212074
+      },
+      {
+       "start_seconds": 359.2235915286459,
+       "start_error_seconds": 0.2992737057290924,
+       "end_error_seconds": -5.4740701329725425
+      },
+      {
+       "start_seconds": 399.5698104517581,
+       "start_error_seconds": 2.249705173241921,
+       "end_error_seconds": -0.48447797725498276
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-12",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 292,
+      "possible": 0,
+      "unlabelled": 14,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 60,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.16681249999999995,
+       "end_error_seconds": -5.433280261769273
+      },
+      {
+       "start_seconds": 22.598883956709507,
+       "start_error_seconds": 5.196772293290493,
+       "end_error_seconds": -0.3654460980790404
+      },
+      {
+       "start_seconds": 43.49748906682904,
+       "start_error_seconds": 0.039397651920957344,
+       "end_error_seconds": -2.5787511779572156
+      },
+      {
+       "start_seconds": 59.947465818913926,
+       "start_error_seconds": 4.729573243586074,
+       "end_error_seconds": -3.427018934226112
+      },
+      {
+       "start_seconds": 86.29866372672743,
+       "start_error_seconds": 1.5871604920225764,
+       "end_error_seconds": -5.188254625592151
+      },
+      {
+       "start_seconds": 117.59647341850774,
+       "start_error_seconds": 4.099464081492258,
+       "end_error_seconds": -0.9366673387611684
+      },
+      {
+       "start_seconds": 151.2713186326598,
+       "start_error_seconds": 4.783775117340184,
+       "end_error_seconds": -0.18603395129059663
+      },
+      {
+       "start_seconds": 188.0777839512906,
+       "start_error_seconds": 0.1125910487093904,
+       "end_error_seconds": -5.4358675103142104
+      },
+      {
+       "start_seconds": 206.41427467627852,
+       "start_error_seconds": 4.9261081362214725,
+       "end_error_seconds": -5.280310566145175
+      },
+      {
+       "start_seconds": 275.6410639460693,
+       "start_error_seconds": 4.6097329289306685,
+       "end_error_seconds": -2.7664319727021507
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-13",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 349,
+      "possible": 0,
+      "unlabelled": 1,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 43,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.1343671875,
+       "end_error_seconds": -4.318188126434979
+      },
+      {
+       "start_seconds": 24.935657532996142,
+       "start_error_seconds": 2.688057310753859,
+       "end_error_seconds": -2.121672951926847
+      },
+      {
+       "start_seconds": 55.81899387762781,
+       "start_error_seconds": 4.44070924737219,
+       "end_error_seconds": -4.842841574833443
+      },
+      {
+       "start_seconds": 82.81123412785641,
+       "start_error_seconds": 1.8039904815185963,
+       "end_error_seconds": -2.7798749519949126
+      },
+      {
+       "start_seconds": 126.64707314881026,
+       "start_error_seconds": 1.8733604449397347,
+       "end_error_seconds": -0.3742169077355868
+      },
+      {
+       "start_seconds": 207.94138954810464,
+       "start_error_seconds": 0.030485451895373217,
+       "end_error_seconds": -4.0039001995668
+      },
+      {
+       "start_seconds": 223.8337405061303,
+       "start_error_seconds": 4.489193087619697,
+       "end_error_seconds": -6.661315934103925
+      },
+      {
+       "start_seconds": 263.66495742377447,
+       "start_error_seconds": 1.9808824199755577,
+       "end_error_seconds": -0.8026156311857449
+      },
+      {
+       "start_seconds": 280.6564802284458,
+       "start_error_seconds": 1.4695822715542022,
+       "end_error_seconds": -0.3982492138102316
+      },
+      {
+       "start_seconds": 324.0121749950602,
+       "start_error_seconds": 0.056108208064813425,
+       "end_error_seconds": -4.52990004339938
+      },
+      {
+       "start_seconds": 336.5715072457923,
+       "start_error_seconds": 6.621940019832721,
+       "end_error_seconds": -0.35347107905050734
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-14",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 313,
+      "possible": 0,
+      "unlabelled": 7,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 108,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 36.15601131318489,
+       "start_error_seconds": 0.190328530565111,
+       "end_error_seconds": -1.650402720285797
+      },
+      {
+       "start_seconds": 83.73807881481116,
+       "start_error_seconds": 1.8754368101888446,
+       "end_error_seconds": -0.2683451276195541
+      },
+      {
+       "start_seconds": 105.05994669011956,
+       "start_error_seconds": 0.061791591130443635,
+       "end_error_seconds": -0.28577876300755634
+      },
+      {
+       "start_seconds": 147.09414399738256,
+       "start_error_seconds": 0.0321450651174473,
+       "end_error_seconds": -3.712485410617745
+      },
+      {
+       "start_seconds": 277.7344400971923,
+       "start_error_seconds": 1.890239590307715,
+       "end_error_seconds": -4.256861757795548
+      },
+      {
+       "start_seconds": 300.6184093409181,
+       "start_error_seconds": 3.5899734715819136,
+       "end_error_seconds": -7.6192997507171185
+      },
+      {
+       "start_seconds": 325.2861784062865,
+       "start_error_seconds": 2.140325499963467,
+       "end_error_seconds": -4.62457035008083
+      },
+      {
+       "start_seconds": 369.9585244883719,
+       "start_error_seconds": 1.999313402253108,
+       "end_error_seconds": -0.11936024402905332
+      },
+      {
+       "start_seconds": 401.0945516502791,
+       "start_error_seconds": 0.3536651465959153,
+       "end_error_seconds": -0.42715043052294277
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-15",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 279,
+      "possible": 0,
+      "unlabelled": 8,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 126,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.1434375,
+       "end_error_seconds": -0.3051233012433556
+      },
+      {
+       "start_seconds": 35.680263926243356,
+       "start_error_seconds": -0.017990488743357957,
+       "end_error_seconds": -7.075412492798556
+      },
+      {
+       "start_seconds": 48.41068195952096,
+       "start_error_seconds": 3.4710524154790434,
+       "end_error_seconds": -4.511773880272045
+      },
+      {
+       "start_seconds": 72.94915712970058,
+       "start_error_seconds": 3.7020616202994177,
+       "end_error_seconds": -0.4404237158369142
+      },
+      {
+       "start_seconds": 129.93575770021192,
+       "start_error_seconds": 0.004625112288067612,
+       "end_error_seconds": -3.8090703686932557
+      },
+      {
+       "start_seconds": 185.14159501987268,
+       "start_error_seconds": -0.09848564487268163,
+       "end_error_seconds": -1.022943538039442
+      },
+      {
+       "start_seconds": 215.3278640591858,
+       "start_error_seconds": 1.1494816439391968,
+       "end_error_seconds": -3.9799641906138845
+      },
+      {
+       "start_seconds": 254.27514304560083,
+       "start_error_seconds": 4.002224141899148,
+       "end_error_seconds": -3.075443110484798
+      },
+      {
+       "start_seconds": 265.76486143741784,
+       "start_error_seconds": 5.185037000082161,
+       "end_error_seconds": -2.5006627945600144
+      }
+     ]
+    }
+   }
+  ],
+  "engine-invariant/mixes-seed-2026.json": [
+   {
+    "name": "mix-00",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 387,
+      "possible": 0,
+      "unlabelled": 21,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 16,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 1.2,
+       "end_error_seconds": -1.1128228579184594
+      },
+      {
+       "start_seconds": 47.464822857918456,
+       "start_error_seconds": 0.16717714208154177,
+       "end_error_seconds": -6.408273753167904
+      },
+      {
+       "start_seconds": 78.12066189538294,
+       "start_error_seconds": 2.343338104617061,
+       "end_error_seconds": -5.918703527701624
+      },
+      {
+       "start_seconds": 118.75067876935096,
+       "start_error_seconds": 5.505321230649045,
+       "end_error_seconds": -6.63594994156179
+      },
+      {
+       "start_seconds": 155.3456928574726,
+       "start_error_seconds": 5.670307142527378,
+       "end_error_seconds": -3.8202487874559665
+      },
+      {
+       "start_seconds": 198.75294013205075,
+       "start_error_seconds": 6.535059867949258,
+       "end_error_seconds": -3.0144204318541767
+      },
+      {
+       "start_seconds": 224.64256321589556,
+       "start_error_seconds": 5.45343678410444,
+       "end_error_seconds": -0.6886770255849228
+      },
+      {
+       "start_seconds": 261.89667702558495,
+       "start_error_seconds": 0.19132297441507262,
+       "end_error_seconds": -4.358250352058121
+      },
+      {
+       "start_seconds": 297.9898259957212,
+       "start_error_seconds": 2.2901740042787537,
+       "end_error_seconds": -0.8834745022363109
+      },
+      {
+       "start_seconds": 341.5950286692873,
+       "start_error_seconds": 5.684971330712699,
+       "end_error_seconds": -8.543288200737777
+      },
+      {
+       "start_seconds": 374.0385930466121,
+       "start_error_seconds": 4.609406953387918,
+       "end_error_seconds": -1.5083468830276843
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-01",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 300,
+      "possible": 30,
+      "unlabelled": 30,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 65,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.928,
+       "end_error_seconds": -5.094642299980471
+      },
+      {
+       "start_seconds": 63.492804096667015,
+       "start_error_seconds": 4.339195903332978,
+       "end_error_seconds": -3.9218229670379117
+      },
+      {
+       "start_seconds": 117.15174417457295,
+       "start_error_seconds": 3.3362558254270454,
+       "end_error_seconds": -9.079707921768517
+      },
+      {
+       "start_seconds": 155.47801788108322,
+       "start_error_seconds": 7.321982118916793,
+       "end_error_seconds": -6.061019372407571
+      },
+      {
+       "start_seconds": 214.41011419265055,
+       "start_error_seconds": 6.757885807349453,
+       "end_error_seconds": -5.225025508561885
+      },
+      {
+       "start_seconds": 241.27623909467897,
+       "start_error_seconds": 3.3477609053210244,
+       "end_error_seconds": -4.465856419533793
+      },
+      {
+       "start_seconds": 266.9935433352947,
+       "start_error_seconds": 5.198456664705304,
+       "end_error_seconds": -5.174133187405005
+      },
+      {
+       "start_seconds": 385.4119626659491,
+       "start_error_seconds": 0.29203733405091725,
+       "end_error_seconds": -5.079358827740975
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-02",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 275,
+      "possible": 12,
+      "unlabelled": 22,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 118,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.04,
+       "end_error_seconds": -4.658254073104189
+      },
+      {
+       "start_seconds": 37.14164130131746,
+       "start_error_seconds": 5.82635869868254,
+       "end_error_seconds": -6.055401252310347
+      },
+      {
+       "start_seconds": 64.57574191707592,
+       "start_error_seconds": 5.304258082924079,
+       "end_error_seconds": -2.850511641453025
+      },
+      {
+       "start_seconds": 81.54722125168037,
+       "start_error_seconds": 6.5407787483196245,
+       "end_error_seconds": -7.184132844677791
+      },
+      {
+       "start_seconds": 117.38047744936831,
+       "start_error_seconds": 6.299522550631693,
+       "end_error_seconds": -1.3175922585675437
+      },
+      {
+       "start_seconds": 207.06975257011212,
+       "start_error_seconds": 3.8262474298878715,
+       "end_error_seconds": -3.832822610198093
+      },
+      {
+       "start_seconds": 289.7075925076848,
+       "start_error_seconds": 0.3724074923151761,
+       "end_error_seconds": -0.4013175129100546
+      },
+      {
+       "start_seconds": 333.93731751291006,
+       "start_error_seconds": 0.2706824870899709,
+       "end_error_seconds": -2.798833860255513
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-03",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 180,
+      "possible": 0,
+      "unlabelled": 31,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 139,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.176,
+       "end_error_seconds": -1.1794336545108948
+      },
+      {
+       "start_seconds": 38.93943365451089,
+       "start_error_seconds": 0.28456634548910387,
+       "end_error_seconds": -0.8278557761848973
+      },
+      {
+       "start_seconds": 62.9398557761849,
+       "start_error_seconds": 0.10814422381510269,
+       "end_error_seconds": -3.49185383040664
+      },
+      {
+       "start_seconds": 93.60219769875594,
+       "start_error_seconds": 6.909802301244056,
+       "end_error_seconds": -5.821874337286161
+      },
+      {
+       "start_seconds": 172.96105103318737,
+       "start_error_seconds": 3.342948966812628,
+       "end_error_seconds": -6.426316081082405
+      },
+      {
+       "start_seconds": 205.94297978011213,
+       "start_error_seconds": 5.745020219887863,
+       "end_error_seconds": -4.049677198968652
+      },
+      {
+       "start_seconds": 228.0315603975642,
+       "start_error_seconds": 2.8004396024358016,
+       "end_error_seconds": -3.860953170630893
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-04",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 318,
+      "possible": 18,
+      "unlabelled": 20,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 71,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.08,
+       "end_error_seconds": -5.146234582977716
+      },
+      {
+       "start_seconds": 96.60466625229942,
+       "start_error_seconds": 4.923333747700582,
+       "end_error_seconds": -3.7390961143602652
+      },
+      {
+       "start_seconds": 118.9706452047194,
+       "start_error_seconds": 2.365354795280595,
+       "end_error_seconds": -0.5475657781341567
+      },
+      {
+       "start_seconds": 166.41156577813416,
+       "start_error_seconds": 1.0604342218658473,
+       "end_error_seconds": -3.101690139480411
+      },
+      {
+       "start_seconds": 212.9589707088145,
+       "start_error_seconds": 7.3850292911855036,
+       "end_error_seconds": -7.11687777405001
+      },
+      {
+       "start_seconds": 247.91377829226596,
+       "start_error_seconds": 5.238221707734027,
+       "end_error_seconds": -4.499046901411987
+      },
+      {
+       "start_seconds": 304.48209199135607,
+       "start_error_seconds": 7.461908008643945,
+       "end_error_seconds": -4.559713629556143
+      },
+      {
+       "start_seconds": 335.4579749369664,
+       "start_error_seconds": 4.61402506303358,
+       "end_error_seconds": -6.432003234676017
+      },
+      {
+       "start_seconds": 382.93674736665326,
+       "start_error_seconds": 3.3272526333467454,
+       "end_error_seconds": -0.4619622559450818
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-05",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 287,
+      "possible": 0,
+      "unlabelled": 36,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 101,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.264,
+       "end_error_seconds": -8.562518163532893
+      },
+      {
+       "start_seconds": 108.69532447295398,
+       "start_error_seconds": 1.3846755270460136,
+       "end_error_seconds": -6.238479291821449
+      },
+      {
+       "start_seconds": 147.40542924196822,
+       "start_error_seconds": 3.586570758031769,
+       "end_error_seconds": -3.879938523368253
+      },
+      {
+       "start_seconds": 227.63717950073516,
+       "start_error_seconds": 0.5228204992648386,
+       "end_error_seconds": -1.5410599766748305
+      },
+      {
+       "start_seconds": 271.46105997667485,
+       "start_error_seconds": 0.08294002332513628,
+       "end_error_seconds": -8.724171577648463
+      },
+      {
+       "start_seconds": 306.208128480861,
+       "start_error_seconds": 14.647871519139017,
+       "end_error_seconds": -5.406726378568919
+      },
+      {
+       "start_seconds": 339.35065731984616,
+       "start_error_seconds": 4.337342680153824,
+       "end_error_seconds": -5.018359444212194
+      },
+      {
+       "start_seconds": 377.9478560639925,
+       "start_error_seconds": 9.276143936007486,
+       "end_error_seconds": -1.5367690300845425
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-06",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 249,
+      "possible": 11,
+      "unlabelled": 31,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 52,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 43.75432227786692,
+       "start_error_seconds": 6.421677722133083,
+       "end_error_seconds": -0.8230658502980077
+      },
+      {
+       "start_seconds": 71.167065850298,
+       "start_error_seconds": 0.04893414970199217,
+       "end_error_seconds": -7.09736211485091
+      },
+      {
+       "start_seconds": 91.67955708155132,
+       "start_error_seconds": 5.128442918448684,
+       "end_error_seconds": -4.208534247625877
+      },
+      {
+       "start_seconds": 108.3773677396376,
+       "start_error_seconds": 6.1586322603623955,
+       "end_error_seconds": -4.807700755614164
+      },
+      {
+       "start_seconds": 120.1440568403778,
+       "start_error_seconds": 5.271943159622197,
+       "end_error_seconds": -0.7128800691365029
+      },
+      {
+       "start_seconds": 152.9528800691365,
+       "start_error_seconds": 0.06311993086347911,
+       "end_error_seconds": -3.7126687391512974
+      },
+      {
+       "start_seconds": 165.75754897461547,
+       "start_error_seconds": 8.882451025384512,
+       "end_error_seconds": -3.4957125070750408
+      },
+      {
+       "start_seconds": 236.9090461109904,
+       "start_error_seconds": 4.546953889009586,
+       "end_error_seconds": -5.673757651149913
+      },
+      {
+       "start_seconds": 284.99607135389186,
+       "start_error_seconds": 6.171928646108142,
+       "end_error_seconds": -1.1479558227134135
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-07",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 246,
+      "possible": 32,
+      "unlabelled": 21,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 47,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 13.144589556158811,
+       "start_error_seconds": 6.19941044384119,
+       "end_error_seconds": -1.0874569111510155
+      },
+      {
+       "start_seconds": 101.04854604025044,
+       "start_error_seconds": 6.655453959749551,
+       "end_error_seconds": -4.970561047870461
+      },
+      {
+       "start_seconds": 127.47398084636448,
+       "start_error_seconds": 5.094019153635529,
+       "end_error_seconds": -9.40000731723029
+      },
+      {
+       "start_seconds": 171.43543345539538,
+       "start_error_seconds": 7.436566544604631,
+       "end_error_seconds": -1.4950698121433277
+      },
+      {
+       "start_seconds": 208.15906981214331,
+       "start_error_seconds": 0.19293018785668892,
+       "end_error_seconds": -7.169807951569027
+      },
+      {
+       "start_seconds": 232.29888403353667,
+       "start_error_seconds": 9.181115966463324,
+       "end_error_seconds": -6.968500705164217
+      },
+      {
+       "start_seconds": 258.97987766299497,
+       "start_error_seconds": 6.108122337005057,
+       "end_error_seconds": -6.458427008718047
+      },
+      {
+       "start_seconds": 282.698190223491,
+       "start_error_seconds": 4.461809776509028,
+       "end_error_seconds": -6.256124861838998
+      },
+      {
+       "start_seconds": 317.1101401805158,
+       "start_error_seconds": 6.377859819484172,
+       "end_error_seconds": -0.6543068228416473
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-08",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 290,
+      "possible": 17,
+      "unlabelled": 48,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 66,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.152,
+       "end_error_seconds": -2.559731696023924
+      },
+      {
+       "start_seconds": 55.25662748339074,
+       "start_error_seconds": 3.2073725166092615,
+       "end_error_seconds": -6.375163283886536
+      },
+      {
+       "start_seconds": 123.19594460321002,
+       "start_error_seconds": 10.90005539678998,
+       "end_error_seconds": -0.568025845726595
+      },
+      {
+       "start_seconds": 177.7520258457266,
+       "start_error_seconds": 0.10397415427340206,
+       "end_error_seconds": -8.286208255074143
+      },
+      {
+       "start_seconds": 216.0636457981625,
+       "start_error_seconds": 7.648354201837492,
+       "end_error_seconds": -6.55600696246691
+      },
+      {
+       "start_seconds": 241.09020093264664,
+       "start_error_seconds": 5.741799067353355,
+       "end_error_seconds": -1.3760882974644915
+      },
+      {
+       "start_seconds": 268.2720882974645,
+       "start_error_seconds": 0.055911702535468066,
+       "end_error_seconds": -6.787525011597552
+      },
+      {
+       "start_seconds": 382.97081746842855,
+       "start_error_seconds": 4.861182531571444,
+       "end_error_seconds": -1.4006714955208963
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-09",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 328,
+      "possible": 23,
+      "unlabelled": 32,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 0,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.056,
+       "end_error_seconds": -5.613876021676504
+      },
+      {
+       "start_seconds": 21.735835240215906,
+       "start_error_seconds": 8.280164759784093,
+       "end_error_seconds": -4.312978468943953
+      },
+      {
+       "start_seconds": 77.07702804457996,
+       "start_error_seconds": 6.84297195542004,
+       "end_error_seconds": -4.264388251615969
+      },
+      {
+       "start_seconds": 111.10649677383805,
+       "start_error_seconds": 2.869503226161953,
+       "end_error_seconds": -6.757148106071696
+      },
+      {
+       "start_seconds": 158.24956537560428,
+       "start_error_seconds": 0.22243462439573136,
+       "end_error_seconds": -5.018273752857937
+      },
+      {
+       "start_seconds": 206.37504100200815,
+       "start_error_seconds": 6.7849589979918505,
+       "end_error_seconds": -6.958319353414396
+      },
+      {
+       "start_seconds": 231.0296671324242,
+       "start_error_seconds": 2.9463328675757907,
+       "end_error_seconds": -6.052601369598165
+      },
+      {
+       "start_seconds": 278.8941219884834,
+       "start_error_seconds": 3.689878011516612,
+       "end_error_seconds": -4.204158182742617
+      },
+      {
+       "start_seconds": 305.96267094202784,
+       "start_error_seconds": 3.661329057972182,
+       "end_error_seconds": -0.7272989725197476
+      },
+      {
+       "start_seconds": 328.67929897251975,
+       "start_error_seconds": 2.1447010274802665,
+       "end_error_seconds": -3.3875051045403097
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-10",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 259,
+      "possible": 24,
+      "unlabelled": 20,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 95,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.12,
+       "end_error_seconds": -0.9384380160626051
+      },
+      {
+       "start_seconds": 50.426438016062605,
+       "start_error_seconds": 0.6695619839373919,
+       "end_error_seconds": -7.094277795422272
+      },
+      {
+       "start_seconds": 86.55027779542228,
+       "start_error_seconds": 4.7617222045777226,
+       "end_error_seconds": -6.04475062083597
+      },
+      {
+       "start_seconds": 130.70393360920363,
+       "start_error_seconds": 6.54406639079636,
+       "end_error_seconds": -7.021815022892952
+      },
+      {
+       "start_seconds": 232.16060313929393,
+       "start_error_seconds": 2.2233968607060604,
+       "end_error_seconds": -0.8506261341948971
+      },
+      {
+       "start_seconds": 275.1946261341949,
+       "start_error_seconds": 0.037373865805136575,
+       "end_error_seconds": -0.9306937524262366
+      },
+      {
+       "start_seconds": 361.61280319552634,
+       "start_error_seconds": 3.531196804473666,
+       "end_error_seconds": -5.076721781044682
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-11",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 246,
+      "possible": 0,
+      "unlabelled": 35,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 147,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 28.132579661377065,
+       "start_error_seconds": 17.64342033862294,
+       "end_error_seconds": -0.8469574051447069
+      },
+      {
+       "start_seconds": 68.2149574051447,
+       "start_error_seconds": 0.06504259485529928,
+       "end_error_seconds": -0.8120625852724004
+      },
+      {
+       "start_seconds": 131.23695377339416,
+       "start_error_seconds": 0.6270462266058416,
+       "end_error_seconds": -5.626948564542033
+      },
+      {
+       "start_seconds": 210.8466886107314,
+       "start_error_seconds": 0.03331138926859012,
+       "end_error_seconds": -0.8952063988128316
+      },
+      {
+       "start_seconds": 259.61520639881286,
+       "start_error_seconds": 0.09679360118713021,
+       "end_error_seconds": -7.011600392260846
+      },
+      {
+       "start_seconds": 271.9134033955369,
+       "start_error_seconds": 7.47059660446314,
+       "end_error_seconds": -1.3218708253621685
+      },
+      {
+       "start_seconds": 359.2235915286459,
+       "start_error_seconds": 1.7524084713541015,
+       "end_error_seconds": -7.512861148597551
+      },
+      {
+       "start_seconds": 399.5698104517581,
+       "start_error_seconds": 2.990189548241915,
+       "end_error_seconds": -1.075813914755031
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-12",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 230,
+      "possible": 30,
+      "unlabelled": 46,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 60,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.24,
+       "end_error_seconds": -6.312186511769273
+      },
+      {
+       "start_seconds": 43.49748906682904,
+       "start_error_seconds": 0.11051093317095706,
+       "end_error_seconds": -5.18099727170722
+      },
+      {
+       "start_seconds": 86.29866372672743,
+       "start_error_seconds": 5.509336273272581,
+       "end_error_seconds": -7.584160875592147
+      },
+      {
+       "start_seconds": 117.59647341850774,
+       "start_error_seconds": 4.555526581492259,
+       "end_error_seconds": -5.856065776261147
+      },
+      {
+       "start_seconds": 151.2713186326598,
+       "start_error_seconds": 4.896681367340193,
+       "end_error_seconds": -0.8377839512905894
+      },
+      {
+       "start_seconds": 188.0777839512906,
+       "start_error_seconds": 2.4902160487094136,
+       "end_error_seconds": -11.0389807915642
+      },
+      {
+       "start_seconds": 206.41427467627852,
+       "start_error_seconds": 7.94572532372149,
+       "end_error_seconds": -7.262396503645164
+      },
+      {
+       "start_seconds": 275.6410639460693,
+       "start_error_seconds": 5.542936053930703,
+       "end_error_seconds": -8.008361660202183
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-13",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 339,
+      "possible": 0,
+      "unlabelled": 11,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 43,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 1.328,
+       "end_error_seconds": -5.854059220184979
+      },
+      {
+       "start_seconds": 24.935657532996142,
+       "start_error_seconds": 3.416342467003858,
+       "end_error_seconds": -4.415221780051851
+      },
+      {
+       "start_seconds": 55.81899387762781,
+       "start_error_seconds": 4.533006122372186,
+       "end_error_seconds": -5.187782981083444
+      },
+      {
+       "start_seconds": 82.81123412785641,
+       "start_error_seconds": 3.980765872143593,
+       "end_error_seconds": -4.042115186369898
+      },
+      {
+       "start_seconds": 126.64707314881026,
+       "start_error_seconds": 2.5929268511897448,
+       "end_error_seconds": -1.110511829610573
+      },
+      {
+       "start_seconds": 207.94138954810464,
+       "start_error_seconds": 0.13861045189537435,
+       "end_error_seconds": -8.117025199566797
+      },
+      {
+       "start_seconds": 223.8337405061303,
+       "start_error_seconds": 6.254259493869682,
+       "end_error_seconds": -6.553479996603926
+      },
+      {
+       "start_seconds": 263.66495742377447,
+       "start_error_seconds": 2.9110425762255545,
+       "end_error_seconds": -3.163072662435752
+      },
+      {
+       "start_seconds": 280.6564802284458,
+       "start_error_seconds": 4.783519771554211,
+       "end_error_seconds": -1.2441749950602343
+      },
+      {
+       "start_seconds": 324.0121749950602,
+       "start_error_seconds": 0.11582500493977932,
+       "end_error_seconds": -7.122839496524421
+      },
+      {
+       "start_seconds": 336.5715072457923,
+       "start_error_seconds": 6.612492754207722,
+       "end_error_seconds": -0.7735980321755278
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-14",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 300,
+      "possible": 0,
+      "unlabelled": 20,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 108,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 36.15601131318489,
+       "start_error_seconds": 0.10798868681511209,
+       "end_error_seconds": -4.080103892160807
+      },
+      {
+       "start_seconds": 83.73807881481116,
+       "start_error_seconds": 2.853921185188838,
+       "end_error_seconds": -0.8119466901195551
+      },
+      {
+       "start_seconds": 105.05994669011956,
+       "start_error_seconds": 0.24405330988044227,
+       "end_error_seconds": -0.8781439973825513
+      },
+      {
+       "start_seconds": 147.09414399738256,
+       "start_error_seconds": 0.3778560026174489,
+       "end_error_seconds": -5.018040098117723
+      },
+      {
+       "start_seconds": 277.7344400971923,
+       "start_error_seconds": 4.193559902807692,
+       "end_error_seconds": -5.24366644529556
+      },
+      {
+       "start_seconds": 300.6184093409181,
+       "start_error_seconds": 6.837590659081911,
+       "end_error_seconds": -8.367266547592124
+      },
+      {
+       "start_seconds": 325.2861784062865,
+       "start_error_seconds": 8.265821593713497,
+       "end_error_seconds": -5.13075785008084
+      },
+      {
+       "start_seconds": 369.9585244883719,
+       "start_error_seconds": 2.401475511628121,
+       "end_error_seconds": -0.43055165027908515
+      },
+      {
+       "start_seconds": 401.0945516502791,
+       "start_error_seconds": 0.16944834972093759,
+       "end_error_seconds": -0.9742422273978946
+      }
+     ]
+    }
+   },
+   {
+    "name": "mix-15",
+    "rule": "3 windows",
+    "score": {
+     "seconds": {
+      "correct": 260,
+      "possible": 0,
+      "unlabelled": 27,
+      "unlabelled_in_margin": 0,
+      "mislabelled": 0,
+      "silent": 126,
+      "mislabelled_unindexed": 0
+     },
+     "boundaries": [
+      {
+       "start_seconds": 0.0,
+       "start_error_seconds": 0.496,
+       "end_error_seconds": -0.4882639262433557
+      },
+      {
+       "start_seconds": 35.680263926243356,
+       "start_error_seconds": 0.10373607375664307,
+       "end_error_seconds": -9.18909999279856
+      },
+      {
+       "start_seconds": 48.41068195952096,
+       "start_error_seconds": 6.149318040479045,
+       "end_error_seconds": -6.447703567772038
+      },
+      {
+       "start_seconds": 72.94915712970058,
+       "start_error_seconds": 6.466842870299416,
+       "end_error_seconds": -1.0637577002119087
+      },
+      {
+       "start_seconds": 129.93575770021192,
+       "start_error_seconds": 0.06424229978807716,
+       "end_error_seconds": -4.170990290568255
+      },
+      {
+       "start_seconds": 185.14159501987268,
+       "start_error_seconds": 0.1544049801273104,
+       "end_error_seconds": -3.933584163039427
+      },
+      {
+       "start_seconds": 215.3278640591858,
+       "start_error_seconds": 1.16813594081421,
+       "end_error_seconds": -4.3916575499888495
+      },
+      {
+       "start_seconds": 265.76486143741784,
+       "start_error_seconds": 5.707138562582145,
+       "end_error_seconds": -3.645819044560028
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
