@@ -408,3 +408,43 @@ the ratio's window. Its six findings:
   and the three scans at 262 tracks give session 89's reports exactly
   (`work/s92/logs/check262-s92-f.log`). 0331 and the changes run on this
   build.
+
+## The changes registered (14:25), before any scored run at NAS scale
+
+Each change runs alone against version 0 (not combined), on build
+`s92-f`, with the same commands as 0331 plus its option, in
+`work/s92/w`, its reports in `variant-<name>/`. The order: if 0331's
+version 0 has a confident detection of another recording (on an indexed
+or a held-out query, or a wrong entry in a scan), or its strongest other
+detection comes within half of its weakest right answer in hits, (c)
+runs first; if version 0 is stopped by the limits of 0331 (memory or
+time), (d) runs first and (c) on top of it; otherwise (c), then (d).
+
+- **(c) `--pitch tied`**, experiment 0332. Expected: chance lines need
+  their hits near one of two shifts instead of whatever shift they
+  share. The census's chance hits have shifts spread over tens of bins,
+  so about a tenth of them or fewer are admitted at a slope, and the
+  strongest other detection (indexed and held-out queries, and the
+  scans' strongest detection of a file that does not play) falls by half
+  or more. A turntable play's hits keep their shift, so the right
+  answers keep at least 90% of their hits. It fails if any of these
+  holds: an indexed query of the sweep, or a referenced track of a scan,
+  that version 0 answered is not answered; the weakest right answer at
+  any speed holds less than 90% of version 0's hits for the same query;
+  a confident wrong detection or wrong entry that version 0 did not have
+  appears; or the strongest other detection, over the sweep's indexed
+  and held-out queries together, is not at most half of version 0's.
+- **(d) `--set-aside-fullest 1`**, experiment 0333. Expected: the fullest
+  1% of the buckets in use hold about half the postings (the smoke run:
+  46.8%), so the postings read per lookup and the search time per query
+  fall by about a third to a half; the chance hits per pair fall with
+  them; right answers lose the share of their hits that fell in those
+  buckets. It fails if any of these holds: the mean search time per 30 s
+  query (one at a time, one thread; `invariant-nas cost`) falls by less
+  than 30%; an indexed query or referenced track that version 0
+  answered is not answered; a confident wrong detection or wrong entry
+  appears that version 0 did not have; or the weakest right answer at
+  any speed holds less than 50% of version 0's hits for the same query.
+- If one change passes and time allows, the two together run as a
+  third arm, reported beside them in the closing table (0335) without a
+  bar of its own; it does not count as a third change.
