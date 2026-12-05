@@ -152,6 +152,37 @@ conservative option, write it down here and continue.
   first mixes run read the panel while the sweep was writing it and
   failed at once; it was started again (the queue log).
 
+- D7 (21:03). D6 revised. `regress --strict` digests `docs/panels/`,
+  so the two new panels made the final 262-track regression fail on
+  provenance alone (every report identical). The panels were moved to
+  `work/s95/panels/` and are not committed (each sweep draws them again
+  from its seed); the final checks were started again.
+- D8 (21:00). **The outcome: the candidate fails B1, B2 and B3.** At NAS
+  scale it names Bad Company - The Nine (Evol Intent VIP), a pair with a
+  listening verdict `different`, confidently on 7 queries per seed
+  (B1); the ladder has 0 and 1 confident detections of another
+  recording on those queries (B2); the mixes lose 9 of version 0's
+  plays and `robust` 224 queries (B3). B4 holds (141 mix plays against
+  139). By the house rule and step 4, the code leaves the tree again:
+  `git show 7020743 -- crates | git apply -R` leaves the code of
+  `d633ca9` (`git diff d633ca9 -- crates` empty), and `s95-final` is
+  byte-identical to `s94-final`. The candidate was not adjusted.
+
+- D9 (21:10). The review of the removal and the experiments' numbers
+  (Codex `gpt-6.2-sol`, high): the removal is exact (the reverse of
+  `7020743`, no diff against `d633ca9`, both binaries identical to
+  `s94-final`), and every registered outcome reproduced. Corrections
+  taken: distinct recordings counted with duplicate clusters joined (132
+  for the sweeps, 128 for the mixes); the VIP's shares 0.62-0.73; B2's
+  convention stated (same-title credits count as right, as the reports
+  score them; counting seed 2032's 8 China Cup credits as well, 7 and 15
+  against the ladder's 0 and 9, still a failure); the 262-track margins;
+  the gained plays' lengths; `robust`'s blend partner confident on a
+  held-out query (it plays there, so no wrong answer); the share's role
+  in `robust`'s losses stated as likely, not established (the log names
+  no query); 0364's panels described as the shared panels' development
+  halves.
+
 ## The candidate (step 1), frozen before any fresh panel is rendered or searched
 
 Build `work/bin/s95-a` (the commit that records this brief's code),
@@ -249,4 +280,4 @@ held-out mix play).
 
 ## Running now
 
-Nothing yet.
+Nothing: every run of the session has ended (logs in `work/s95/logs/`).

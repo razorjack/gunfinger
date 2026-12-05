@@ -15,12 +15,14 @@ for scope and rules.
 
 - [x] 1. The candidate (C0-C5) and the registration (B1-B4), committed
   before any fresh panel is rendered or searched
-- [ ] 2. The code: the pass restored (D3), `--invariant-accept` (D4),
-  tests; review (Codex `gpt-6.2-sol`, high); commit
-- [ ] 3a. Sweeps 2031 and 2032 at 262 tracks (D1)
-- [ ] 3b. The same seeds at NAS scale
-- [ ] 3c. Generated mixes of seed 2031
-- [ ] 3d. `robust --seed 2031`, if time allows
-- [ ] 4. The outcome by the registration
-- [ ] 5. Experiments 0380 and up
-- [ ] 6. Documents; final checks; commit
+- [x] 2. The code: the pass restored (D3), `--invariant-accept` (D4),
+  tests; review (Codex `gpt-6.2-sol`, high; D5); `7020743`
+- [x] 3a. Sweeps 2031 and 2032 at 262 tracks (D1; 0381)
+- [x] 3b. The same seeds at NAS scale (0381)
+- [x] 3c. Generated mixes of seed 2031 (0382)
+- [x] 3d. `robust --seed 2031` (0382)
+- [x] 4. The outcome: B1, B2 and B3 fail, B4 holds (D8; 0383); the code
+  removed (reviewed)
+- [x] 5. Experiments 0380-0383
+- [x] 6. Roadmap (item and queue item 12), notes, status; `AGENTS.md`
+  unchanged (the pass left); final checks; commit

@@ -684,3 +684,23 @@ not change; session 92's texts were moved into the shared files.
   plays and 71 of 80 needle skips with no wrong answer (0363); neither
   was registered. The pass costs about 5% of the search or less at either size
   (0365).
+
+## 2026-12-05: session 95, the confirmation pass as a revised candidate, failed and removed
+
+Brief `docs/brief-95.md`, checklist `docs/session-95-checklist.md`,
+notes "Session 95"; experiments 0380-0383. Session 94's pass came back
+with a registered acceptance (confirmed evidence of 585 in 2 windows,
+and at least half the chain's eligible points confirmed), frozen from
+session 94's data and run on panels no invariant run had searched. The
+ladder engine, version 0 and the stores did not change.
+
+- It failed three of its four bars. At NAS scale it names Bad Company -
+  The Nine (Evol Intent VIP), a pair with a listening verdict
+  `different`, confidently on 7 queries per seed, where the ladder
+  names it on 0 and 1 (0381). The share falls below 0.5 for true plays
+  at a mix's edges and under damage, so 9 mix plays and 224 `robust`
+  queries of version 0's are lost (0382).
+- It kept every sweep answer at both sizes, gained 11 brief mix plays
+  in 2 windows and 60 of 80 needle skips, with no wrong answer at 262
+  tracks (0382, 0383).
+- The code left the tree again; the candidate is in `7020743`.

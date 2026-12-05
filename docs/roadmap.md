@@ -185,9 +185,17 @@ Each session takes the first item it can do without a pending decision.
     against decoys, raised the NAS sweep's margin from 1.09 to 2.68 but
     failed its bar of 3: remixes, VIPs and the same producer's tracks
     confirm their shared passages; the code left the tree (`83645db`).
+    *Session 95 (0380-0383):* the pass again, with a share of eligible
+    points confirmed of 0.5 and 2 windows, registered and run on fresh
+    seeds: it failed three of four bars. At NAS scale it names The
+    Nine's Evol Intent VIP (verdict `different`) on 7 queries per seed,
+    where the ladder names it on 0 and 1, and the share loses true plays
+    at mix edges and under damage (9 mix plays, 224 `robust` queries);
+    the 2-window form gained 11 mix plays and 60 of 80 needle skips with
+    no wrong answer. The code left the tree again (`7020743`).
     Next: adopting `query-dense` with its rule derived at NAS scale;
-    then a share-of-points condition (0364) or a minimum span in place
-    of 3 windows (0342, 0363), each registered on fresh data; every
+    then a minimum span in place of 3 windows (0342, 0363, 0383),
+    registered on fresh data without the share; every
     variant measured at NAS scale as well as at 262 tracks ("Matching",
     "The invariant engine").
 
@@ -493,7 +501,8 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   protocol with a provisional rule (session 91); five variants
   screened, measured under the protocol, and `query-dense` recommended
   as version 1, not adopted (session 93); a second pass over the event
-  points measured and failed at NAS scale (session 94).* A
+  points measured and failed at NAS scale (session 94), and failed
+  again as a revised candidate with a share condition (session 95).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -590,7 +599,25 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   overlap (0364); and without the 3-window condition the confirmed count
   makes 12 of the 14 brief mix plays and 71 of 80 needle skips confident
   with no wrong answer (0363). Neither was registered.
-  Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365; 0001,
+  *Session 95 (0380-0383):* both findings registered together as a
+  candidate (confirmed evidence of 585 in 2 windows, share over the chain
+  at least 0.5, no possible tier; 0380) and run on panels no invariant
+  run had searched (sweeps 2031 and 2032 at both sizes, mixes and
+  `robust` of seed 2031). It failed B1 and B2: at NAS scale Bad Company -
+  The Nine (Evol Intent VIP), with a listening verdict `different`,
+  confirms 0.62-0.73 of its eligible points on the queries of The Nine
+  (761-931 points, 7 queries per seed; the ladder names it on 0 and 1,
+  version 0 on 9 and 7; 0381). It failed B3: the share, taken over whole
+  10 s windows, falls below 0.5 for true plays at a mix's edges and under
+  damage (9 mix plays and 224 `robust` queries of version 0's lost;
+  0382). It met B4 (141 mix plays against 139) and kept every sweep
+  answer at both sizes. The share is ruled out as a defence against a
+  VIP that reuses an excerpt's audio, and as computed here it costs true
+  plays; the 2-window form (11 mix plays gained, needle skips 60 of 80
+  against 0 and the ladder's 28, no wrong answer) remains the finding
+  worth a registration of its own. The code left the tree again; the
+  candidate is in `7020743` (0383).
+  Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383; 0001,
   0014, 0150.
 
 ## Evaluation

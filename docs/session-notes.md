@@ -118,6 +118,7 @@ that holds it.
 - "Session 92" (2026-12-05): the invariant engine at the NAS collection's size. `this file`
 - "Session 93" (2026-12-05): the invariant engine's first registered variants, and `query-dense` recommended as version 1. `this file`
 - "Session 94" (2026-12-05): a confirmation pass for the invariant engine, measured, failed at NAS scale and removed. `this file`
+- "Session 95" (2026-12-05): the confirmation pass as a revised candidate with a share condition and 2 windows, failed on fresh panels and removed. `this file`
 
 
 ## Session 70
@@ -3650,3 +3651,120 @@ the ladder's NAS store changed since 19:10.
 | The protocol with the pass (`work/s94/protocol.sh`, without key lock) | 29:14 |
 | `invariant-nas` sweep with the pass; one scan | 3:31; 1:37-1:51 |
 | The cost runs, alone (0365) | 8:21 |
+
+## Session 95
+
+Brief `docs/brief-95.md` (the prompt, the state at the start, the
+candidate C0-C5, the registration B1-B4, the decisions D1-D8),
+checklist `docs/session-95-checklist.md`, experiments 0380-0383. The
+fifth session of the invariant engine: session 94's confirmation pass as
+a revised candidate, its acceptance frozen from session 94's saved data
+and registered before any fresh panel, then run on panels no invariant
+run had searched. It failed three of four bars, so its code left the
+tree again; the candidate is in `7020743`. The tree's code is that of
+`d633ca9` (and `2d99e9c`): the final build is byte-identical to
+`s94-final`.
+
+### What was built (now only in `7020743`)
+
+- The pass restored from `83645db` (`git show 83645db -- crates | git
+  apply`; D3), and `--invariant-accept` (needs `--invariant-confirm`,
+  replaces `--invariant-rule`): the rule `confirm::ACCEPTED_RULE`
+  (confirmed evidence of 585 in 2 windows, possible tier at 585, so none
+  below it) and `Check::meets_share` (summed confirmed over summed
+  eligible points of the chain at least one half, in integers); a
+  detection failing the share is left out of the answer and kept in
+  `confirmations.jsonl` (D4). Reports under `confirmed/accepted/`.
+- Reviews: Codex `gpt-6.2-sol` (high) before `7020743` (no finding in
+  the calibration's reasoning, the option-off paths or the scoring;
+  taken: `u64` sums in the share test, wording of the flag's help; the
+  `robust` report's missing file names recorded; D5), and before the
+  removal and the final commit (the removal exact; corrections to the
+  experiments' counts and claims taken, the outcome reproduced; D9).
+
+### Results
+
+| | Ladder | Version 0, rule 40 | Candidate |
+|---|--:|--:|--:|
+| Sweeps 2031, 2032 at 262 tracks: right of 540 each | 540, 540 | 538, 540 | 540, 540 |
+| The same at NAS scale | 540, 540 | 539, 540 | 540, 540 |
+| NAS: confident detections of another recording, same-title credits as right (B2) | 0, 1 | 9, 14 | **7, 7** |
+| NAS margin, weakest right over strongest other | 2.28, 2.72 | 0.40, 0.65 | 0.65, 0.84 |
+| Mixes of seed 2031: plays of 159 (lost against version 0) | 147 | 139 | 141 (**9**) |
+| `robust` of seed 2031: confident of 2,600 (lost) | 1,898 | 1,749 | 1,657 (**224**) |
+| Needle skips of 80 | 28 | 0 | 60 |
+
+- B1 and B2 fail on one pair: Bad Company - The Nine (Evol Intent VIP)
+  (`second-library/__youtube_archivists/i-witness-dnb/`) on the queries
+  of The Nine at seven speeds per seed, 761-931 points in 3 windows,
+  shares 0.62-0.73; `docs/pair-verdicts.txt` holds `different` for the
+  pair. No other confident detection of another recording on any fresh
+  panel.
+- B3 fails on the mixes and `robust`: the share, taken over whole 10 s
+  windows, falls below 0.5 at a play's edges (windows where another
+  track plays in part) and under damage (blends, echo, pink noise,
+  high-pass, clipping), while the count stays above 585 (0382).
+- B4 holds: 11 mix plays gained, all 20-29 s in 2 windows, no wrong
+  entry.
+
+### Questions for listening (none answered by agents)
+
+- Bad Company - The Nine and The Nine (Evol Intent VIP): the verdict
+  `different` stands; how much of the VIP reuses the original's audio
+  (the candidate confirms about two thirds of the original's points in
+  its excerpts)?
+- Konflict - Pendulum and Paragliders - Share Of Bitterness (Konflict
+  Remix) (verdict `different`; version 0 named the remix confidently on
+  7 held-out queries).
+- Still open from session 94: Aphrodite - Karma Sutra and Aphrodite -
+  Hazey Bass; Decoder - Dead Fall and Trend - CQ; Mampi Swift - 2000 and
+  The Kraft - Stab 2 Def; Ryme Tyme - Payback and DJ Die - On Time.
+
+### Handoff for the next session
+
+1. Build `work/bin/s95-final/` (the code of `d633ca9`; byte-identical to
+   `s94-final`: `gunfinger` `a67c1f642c11...`, `gunfinger-eval`
+   `aba922d575a8...`), FFmpeg 9.0.2. Baselines `session-78-linux` and
+   `session-78-linux-nas`. The candidate's build `s95-a` is deleted;
+   rebuild from `7020743`.
+2. Stores unchanged: `work/invariant/peaks-262/`,
+   `work/invariant/peaks-nas/`, the ladder's stores and
+   `docs/pair-verdicts.txt`.
+3. Data: `work/s95/w` (reports of all three engines on the fresh panels,
+   both `confirmations.jsonl`), `work/s95/panels/` (the panels of sweep
+   seeds 2031 and 2032, kept out of `docs/panels/` because
+   `regress --strict` digests that directory; D7), scripts
+   `work/s95/sweeps.py`, `mixes.py`, `base-a.sh`, `base-b.sh`,
+   `cand.sh`, `final.sh`. Renders deleted.
+4. Seeds 2031 and 2032 (sweeps) and 2031 (mixes, `robust`) are now seen
+   by the invariant engine; seed 2030 was seen in session 94 (D1).
+5. Next for the engine: adopting `query-dense` with its rule at NAS
+   scale; the 2-window form (or a minimum span) registered on its own,
+   without the share, on fresh seeds; a share over the span a play
+   covers would be a new design. Related recordings that reuse an
+   excerpt's audio are not separable by the confirmed points.
+
+### Final checks
+
+With `work/bin/s95-final/` (`work/s95/final.sh`, logs
+`work/s95/logs/final-*.log`), on the code of `d633ca9` after the
+removal: `regress session-78-linux --strict` (1:06) and `regress
+session-78-linux-nas --strict` (4:44), each under the shared lock,
+identical (the first attempt of the 262-track run failed on the panels'
+provenance digest alone, D7); version 0's invariant sweep of seed 2026
+and the Nocny and Stakka scans (`work/s95/final`) identical to session
+94's final reports apart from timings; `scripts/check.sh` green (12:40, 932 tests).
+`docs/pair-verdicts.txt` is at `d633ca9`'s state; no entry of the
+invariant stores, `work/peaks` or the ladder's NAS store changed during
+the session.
+
+### Times on the Linux machine (32 workers; runs shared the machine)
+
+| Run | Time |
+|---|--:|
+| Ladder sweep at 262 tracks (2031, 2032) | 1:03, 1:38 |
+| Ladder sweep at NAS scale (2031 with its index built, 2032) | 8:37, 2:43 |
+| Version 0, `invariant-nas sweep` (2031, 2032) | 3:06, 1:48 |
+| Candidate, `invariant-nas sweep` (2031, 2032) | 3:39, 3:14 |
+| `robust` of seed 2031: ladder, version 0, candidate | 5:44, 1:48, 1:55 |
+| `scripts/check.sh` (final) | 12:40 |

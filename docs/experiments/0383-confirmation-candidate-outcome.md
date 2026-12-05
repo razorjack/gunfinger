@@ -1,0 +1,17 @@
+# 0383: the revised confirmation candidate: the registration's outcome
+
+**Question** (brief 95, step 4). Did the candidate of 0380 meet its registration (B1-B4, `f3a66d8`) on the fresh panels, and what does the outcome rule out?
+**Method.** No new run: 0381 (sweeps 2031 and 2032 at 262 tracks and at NAS scale, 132 distinct recordings) and 0382 (generated mixes of seed 2031, 128 distinct recordings; `robust` of seed 2031, 50). The candidate was frozen before any of these panels was rendered and was not changed after.
+
+| Bar | Result | Panels |
+|---|---|---|
+| B1: no confident detection of another recording outside a cluster or same-title judgment | **fails**: 14, all Bad Company - The Nine (Evol Intent VIP) on queries of The Nine, a pair with a listening verdict `different` (761-931 points, shares 0.62-0.73) | NAS sweeps; none elsewhere |
+| B2: at NAS scale, confident detections of another recording at most the ladder's | **fails**: 7 and 7 against the ladder's 0 and 1 (version 0: 9 and 14), same-title credits counted as right; counting seed 2032's 8 China Cup credits too, 7 and 15 against 0 and 9 | NAS sweeps |
+| B3: at least version 0's confident right answers on each panel, none lost | holds on the four sweeps (540 each, 0 lost, 3 gained); **fails** on the mixes (9 lost) and `robust` (1,657 against 1,749; 224 lost) | all |
+| B4: more mix plays confident than version 0 | holds: 141 against 139 (11 gained, all in 2 windows; plays under 40 s 66 against 63) | mixes |
+
+- **What the failures rule out.** (1) A share of eligible points confirmed does not separate a VIP that reuses most of an excerpt's audio from the play: both the count and the share accepted this pair (shares 0.62-0.73); how much of the VIP reuses the original's audio was not measured. Neither the count nor the share is a defence against such related recordings at NAS scale, where the ladder's rule holds this VIP below confidence on 13 of 14 queries. (2) A share of 0.5 over whole 10 s windows loses true plays: at a play's edges the windows hold eligible points the mix does not play, so six mix plays with counts above the rule fall to shares of 0.39-0.49; in `robust` 179 strong checks fail the share (0.37-0.50), which likely, but not provably, explains many of its 224 losses. 0364 measured the share on the shared panels' development halves, without mix edges.
+- **What held.** The 2-window form of the rule adds plays without a wrong answer on these panels (11 mix plays, needle skips 60 of 80 in `robust` against version 0's 0 and the ladder's 28), as 0363 suggested; it was tested here only together with the share condition.
+- **The code.** By the house rule it leaves the tree again (brief 95, D8): the tree's code is `d633ca9`'s, the final build byte-identical to `s94-final`; the candidate stays in `7020743`, the first pass in `83645db`.
+
+**Conclusion.** The candidate fails its registration on B1, B2 and B3. Its 2-window rule gains brief plays and needle skips with no wrong answer, but its share condition both admits a VIP sharing the excerpt's audio and rejects true plays at mix edges and under damage. Whether a share computed over the span the play covers would recover the mix losses was not measured, and nothing here separates such a VIP from the play; either would be a new design, registered on data not used here. Limits: one VIP pair decides B1 and B2; two sweep seeds, one seed of mixes and of `robust`.
