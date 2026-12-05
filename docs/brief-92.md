@@ -448,3 +448,68 @@ time), (d) runs first and (c) on top of it; otherwise (c), then (d).
 - If one change passes and time allows, the two together run as a
   third arm, reported beside them in the closing table (0335) without a
   bar of its own; it does not count as a third change.
+
+## Early final checks on `s92-f` (14:19-14:39)
+
+- **14:20.** The change runs are queued behind version 0's
+  (`work/s92/queue-changes.sh`, tmux `s92-changes`): (c), then (d), as
+  registered for the case that version 0 runs within its limits. If 0331
+  shows version 0 stopped by a limit, the queue is stopped and (d) runs
+  first.
+- `regress session-78-linux --strict` (7:17) and `regress
+  session-78-linux-nas --strict` (10:06), each under the lock, with
+  build `s92-f`: identical, 720 of 720 sweep queries and every scan
+  detection at both scales (`work/s92/logs/final-262-s92-f.log`,
+  `final-nas-s92-f.log`; load 77-95, shared).
+- **14:39. `scripts/check.sh` failed one test that this session did not
+  touch**: `catalog::fallback_tests::a_partial_library_scan_never_falls_back_to_all_records`
+  in the CLI crate (`crates/gunfinger/` is unchanged from master). The
+  test asserts that the error's debug text contains "explicitly use
+  --store-only"; the error is rendered at 80 columns with the test
+  directory's absolute path in it, and this worktree's path is 26
+  characters longer than the main checkout's, so the line breaks between
+  "explicitly use" and "--store-only" (printed and checked at 14:45). It
+  fails the same way on every run here and passes in the main checkout.
+  The rest of `check.sh`'s steps run with `--no-fail-fast`
+  (`work/s92/check-nofail.sh`) to show that nothing else fails. A note
+  for the merge: the test depends on the checkout's path length.
+- The `--no-fail-fast` run (`work/s92/logs/check-nofail-s92-f.log`)
+  reached the harness's tests before 15:07 (below): fmt, clippy and
+  clippy for the other platform clean; the CLI's tests 102 of 103 (the
+  one above), its end-to-end tests 18 of 18, the core's 267 of 267, its
+  codec and stall tests 15 and 2. The harness's tests and the page's and
+  scripts' tests did not finish.
+
+## The orchestrator's message (15:40, verbatim)
+
+> The orchestrator's message, 15:40 on 2026-12-05. Record it in your brief. Your runs are dead, through no fault of yours; here is what happened and what to do, in order.
+>
+> What happened. At 15:07:43 every tmux session on the machine was stopped at once (the system journal shows it). The tmux server had been started first by session 90, so it lived in that session's process group; when that session's process was stopped (the account's usage limit was reached then, and the sessions were resumed at about 15:30), systemd stopped everything in the group, the tmux server and with it every session's panes. Your NAS store build died at 21,262 records of 40,666 (`work/invariant/peaks-nas/`, 2.0 GB), your queued NAS runs died with it (`queue-v0.log` and `queue-changes.log` are empty), and your `--no-fail-fast` check run died at 15:06:55 without its exit line, so the background wait you left on its log will never end: stop that wait.
+>
+> The fix, in place now. A tmux server runs in a systemd user unit of its own, `gunfinger-tmux.service`, with one session named `keepalive`. `tmux new-session -d -s s92-...` from your shell joins that server, which no session's stop can take down. Never kill the `keepalive` session, and never run `tmux kill-server`; kill only sessions you started, by name. Check with `tmux ls` that `keepalive` is there before you start a run.
+>
+> What changed on master. Session 91 is finished (master at `a7f7063`). It registered the invariant engine's acceptance rule (experiment 0304; `INVARIANT_RULE`: confident at 40 hits on one chain in 3 windows, possible from 35), put `--engine invariant` on `robust`, `mixes`, `seconds`, `shared`, `scan --leave-out` and `calibrate`, and added half-bin and key-locked sweeps. Against my request it also changed `crates/gunfinger-core/src/invariant.rs` (21 lines) and `confidence.rs`, and many harness files. A trial merge of your branch into master conflicts in four files: `crates/gunfinger-core/src/invariant.rs`, `crates/gunfinger-eval/src/commands.rs`, `crates/gunfinger-eval/src/commands/invariant.rs` and `crates/gunfinger-eval/src/invariant.rs`. I aborted it; you know your code, so the merge is yours.
+>
+> Do now, in this order:
+>
+> 1. Restart the store build under the new tmux server. It is resumable: check that the 21,262 records are whole (the store's writes are atomic, but confirm that the count of `.peaks` and `.tags` files agrees and that no temporary file is left), then run the same command again. It took 1 h 45 min to reach the half; expect about as long again.
+>
+> 2. While it runs, merge master into your branch, in your worktree (`git merge master`). Resolve the four conflicts so that both sessions' behaviour is kept: session 91's rule and its commands, your scale path and your two opt-in changes. Then verify: your 262-track identity check (version 0's detections equal to experiment 0301's with every option off), `cargo test` for the core and the harness, and both ladder regressions under the `flock`. The merge's resolution is code, so the standing rule applies: the Codex reviewer (`gpt-6.2-sol`, high) reads the resolved conflicts before you commit the merge; on a usage limit, Claude Opus 5.5 at high effort, and say so (session 91's last review already hit Codex's limit, so expect it). Commit the merge on your branch. Do this before anything else in your plan: I am waiting for that commit to fast-forward master to it, and session 93 starts on master right after.
+>
+> 3. From the merge on, use session 91's registered rule where a run needs an acceptance, in place of session 89's provisional one, and say in each experiment which rule its numbers use.
+>
+> 4. Then continue your plan (the registered measurements and the two changes at NAS scale) once the store is whole. Your deadline stays about 21:00, soft.
+>
+> After I fast-forward master to your merge commit, master moves again: session 93 measures variants of the fingerprint there. It will change `invariant/hash.rs`, `invariant/events.rs` and `invariant/profile.rs`, and possibly the hash's layout, which decides the index's bucket addressing in `invariant/index.rs`. Your later commits will be merged at your end, so from now on change those files only where your work requires it, and keep the search and the scale path in `invariant.rs`, `invariant/lines.rs` and your own modules.
+>
+> Two notes. Your `check.sh` failure from line wrapping in the worktree's longer path: once the merge is on master the orchestrator's sessions run `check.sh` there, where the path is the usual one; in your worktree, report that one test as failing for that reason, with the evidence, and treat every other failure as real. And the account's usage limit can pause you again: write the state of running work into the brief before each long wait, so that a resumed session knows what was running and where its logs are.
+
+## After the stop (15:33)
+
+- **15:33.** The store's 21,262 records are whole (21,262 `.peaks` and
+  21,262 `.tags` files, no temporary file, 2.0 GB). The build restarted
+  with the same command under the new tmux server (`work/s92/store2.sh`,
+  tmux `s92-store2`, log `work/s92/logs/store2.log`, result
+  `work/s92/store-result-2.json`); the machine was idle (load 0.2).
+- The queues `s92-v0` and `s92-changes` died with the server and are not
+  restarted until the merge is committed.
