@@ -78,3 +78,9 @@ anything else:
    and session 95's (0380 and up);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
+17. for work on UnmixDB (the public dataset of generated DJ mixes,
+   from session 97): `docs/brief-97.md` (its split: sets 044, 222 and
+   281 open, sets 123, 230 and 275 kept unsearched for one registered
+   confirmation, which is the user's decision), the notes "Session 97",
+   experiments 0400 and up, and `work/s97/lists/README.txt`. Never
+   extract, decode, fingerprint or search a file of the kept sets

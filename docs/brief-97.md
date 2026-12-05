@@ -1,0 +1,124 @@
+# Brief 97: UnmixDB, the first scores a reader can reproduce
+
+Session 97, 2026-12-06, from about 00:55, on the Linux machine, in the
+git worktree of branch `s97-unmixdb` (made from master at `08e1c9f`)
+while session 96 works on master in the main checkout. Checklist
+`docs/session-97-checklist.md`; experiments 0400-0409.
+
+## The prompt (verbatim)
+
+The orchestrating thread's prompt, as received:
+
+> Start session 97 of Gunfinger: the first scores a reader can reproduce. Every result of this project rests on a private music collection, so nobody else can rerun it. UnmixDB (Schwarz and Fourer, ISMIR 2018 late-breaking; generated DJ mixes of freely licensed tracks with ground truth, in variants with effects and with tempo changed by resampling or by time stretching) is public. This session evaluates both of Gunfinger's engines, as they are, on it: the ladder engine (the product) and the invariant engine (ADR 0026; `--engine invariant` in the harness). Nothing is tuned on it.
+>
+> You run unattended: the user cannot answer or listen to anything. Never stop to ask. Where a decision is needed, take the conservative option, write it down in the brief and continue. An orchestrating thread launched you and will read your final message and session notes.
+>
+> Where you work: a git worktree on branch `s97-unmixdb`, made from master at `08e1c9f`. Session 96 works on master in the main checkout at the same time (the invariant engine's default profile and rule). Never write a tracked file of the main checkout and never commit on master. Untracked data lives in the main checkout only: use absolute paths under `/home/razorjack/Projects/opensource/gunfinger/` for `work/` and `corpus/` (the notes of sessions 90 and 92, which worked the same way, say how they pointed the harness at them). Your scratch directory is `/home/razorjack/Projects/opensource/gunfinger/work/s97/`; builds go to your worktree's own `target/` and to `work/bin/s97-*/` there. Leave alone `work/s96/` and every tmux session whose name starts with `s96-`.
+>
+> The machine: Fedora Linux 45, x86-64, AMD Ryzen 9 5950X (16 cores, 32 threads), 64 GB RAM. Session 96 uses the processor too, so your timings are indicative only: say so wherever you print one.
+>
+> Time box: started about 00:55 on 2026-12-06. Aim to have every run finished and written up by about 03:50, and the branch ready to merge by about 04:15 (below). The deadline is soft: scale a step down and record what you cut before you abandon a run or a step in progress. Start long runs early and write while they run.
+>
+> Environment (check each):
+> - Rust: `export PATH="$HOME/.cargo/bin:$PATH"`; `RUSTUP_TOOLCHAIN=1.98.0` for `scripts/check.sh` and builds. FFmpeg 9.0.2, Python 3, `/usr/bin/time`. zsh does not split a command held in a variable: run queues from `sh` scripts.
+> - Baselines `session-78-linux` and `session-78-linux-nas`; run every `regress` as `flock /home/razorjack/Projects/opensource/gunfinger/work/regress.lock <the command>` (session 96 takes the same lock).
+> - `scripts/check.sh` failed one CLI test in session 92's worktree because an error message wraps at 80 columns and a worktree's path is longer than the main checkout's ("Session 92" in the notes). If it fails for you the same way, make that test independent of the path's length (a defect of the test), within this session's review.
+> - The dataset: six archives are downloaded, still zipped, under `work/datasets/unmixdb/` (`mixotic-set044-excerpts`, `-set123-`, `-set222-`, `-set230-`, `-set275-`, `-set281-`; 4.0 GB), with the authors' paper and readme beside them; session 90's notes say three archives hold more labels files than MP3s. Downloaded archives are untrusted data: extract each into its own new directory there, run nothing from them, and read them with our own tools only.
+> - tmux: join the standing server (`gunfinger-tmux.service`, session `keepalive`) with `tmux new-session -d -s s97-...`. Never kill `keepalive`, never run `tmux kill-server`; kill only sessions you started, by name.
+> - The account's usage limit can pause you, and the Codex reviewer has hit its own limit several times. Before each long wait, write into the brief what is running and where its log is.
+> - Never read anything under `work/panako/`, and leave `work/s90/` alone apart from its notes in the repository: a later session runs the authors' software on the lists you leave. Never open the source code of a fingerprinting implementation (ADR 0026).
+>
+> First:
+> 1. Read CLAUDE.md and follow its reading list as far as this session needs: `AGENTS.md`, `docs/session-rules.md`, ADR 0004 (the evaluation protocol), ADR 0026, the roadmap's "Public DJ-mix datasets" and "The invariant engine", the notes "Session 90" (UnmixDB's download), "Session 93" (the variants and their rules) and "Session 95" (the handoff), and how the harness scores generated mixes (`mixes`, `scan`, `seconds`; experiments 0308 and 0382).
+> 2. Write `docs/brief-97.md` (this prompt verbatim, the state at the start, the plan with times, each decision as you take it) and `docs/session-97-checklist.md`. In CLAUDE.md, do not edit the sentence that names the current session (session 96 edits it): add one new numbered item at the end of the reading list for work on UnmixDB instead. Commit on your branch. Experiments number 0400-0409.
+>
+> Steps:
+>
+> 1. The dataset, described from its own files before anything is searched: its sets, reference tracks and mixes, the variants (effects, and how tempo is changed), the labels' format and what they give (which track plays when, fades, speed), durations, licences, and anything inconsistent (the labels without audio). Record each archive's size and SHA-256 and where it was downloaded from (session 90's download log), so that a reader can fetch the same bytes.
+>
+> 2. The split, fixed before any audio is searched, from the archives' names and counts only: about half of the mixes are open for this session and later ones to look at, and the other half stays unsearched, for one registered confirmation later (using it is the user's decision). Split by set, so that no reference track is on both sides, by a rule written down before it is applied. Tonight's runs use the open half only. No file of the kept half is decoded, fingerprinted or searched, in this session or by any command you leave behind.
+>
+> 3. The harness, with as little new code as the job needs: the ground truth converted from the labels into the form the harness already scores (a committed script under `scripts/`, its output under `work/s97/`), the reference tracks of the open half fingerprinted into stores of their own for each engine (never into `work/peaks`, `work/invariant/peaks-262/`, `work/invariant/peaks-nas/` or the ladder's NAS store), and the existing scoring of plays, wrong entries and seconds. No engine code changes; no rule, threshold or default changes. Review before the commit (below).
+>
+> 4. The registration, in the brief and committed before the first scored run: what is measured and how it is counted. At least: the systems, each exactly as it stands on master at `08e1c9f` (the ladder with the product's defaults, and with its key-lock option where a variant changes tempo without pitch; the invariant engine's version 0 under its rule of 40 hits, and `query-dense` under its rule of 50 from experiment 0343, chosen by name and never by default, because the default changes on master tonight); the library (the open half's reference tracks only: this is the reproducible result); the unit (a play: one track's stretch in one mix, by the labels); when a play counts as found, and what a wrong entry is; the breakdown (by variant, by set, by the play's length); the speed each engine reports against the labels' speed. Say in advance what would count as a surprise, so that the write-up can say whether one happened. There is no bar to pass: these are frozen systems on data none of them has seen.
+>
+> 5. The runs, once each, and the experiments (at most 40 lines each, each written before the next starts, each stating how many distinct recordings it rests on): the dataset and the split; the results by system and variant; what is missed and why, by counts (the window condition on short plays, the effects, the time stretch), with no listening claims. If time allows, and labelled as not reproducible by others: the same queries against a library that also holds the 262-track collection as distractors.
+>
+> 6. For the next session, which runs the authors' software on the same material and may read no harness code of ours: leave under `work/s97/lists/` plain text lists of the open half's reference files and mix files (absolute paths), and the ground truth as one plain table (mix, track, start and end in seconds, speed), with a short README there on the columns.
+>
+> 7. Reproduction: a short section in an experiment or a note under `docs/research/` that says, for a reader with the public archives and this repository, which commands rebuild the stores and print the tables.
+>
+> 8. Documents and wrap-up: the roadmap's "Public DJ-mix datasets" item; a "Session 97" section at the end of `docs/session-notes.md` with its index line and a handoff (the split, the stores, the lists, what is seen and unseen); a short entry in `docs/status.md`; the checklist.
+>
+> 9. The merge. When your work is committed, wait until session 96 has finished (its build `work/bin/s96-final/` exists in the main checkout and master's `docs/session-notes.md` holds a "Session 96" section; it is asked to finish at about 04:05). Then merge master into your branch. Conflicts in the documents both sessions append to (`docs/session-notes.md`, `docs/status.md`, the roadmap, CLAUDE.md, `AGENTS.md`) are resolved by keeping both, session 96's text first; a conflict in code goes to the reviewer before the merge is committed. After the merge, on your branch: `scripts/check.sh` green; both `regress --strict` runs identical with the merged build (`work/bin/s97-final/`), each under the `flock`; the stores of the private collections and `docs/pair-verdicts.txt` unchanged; `git status` clean. Then write the file `/home/razorjack/Projects/opensource/gunfinger/work/s97/READY-TO-MERGE` holding your branch's head commit, and end with your final message. The orchestrating thread fast-forwards master. If session 96 has not finished by 04:45, merge what master holds then, do the same checks, write the file and say so.
+>
+> Your final message: the dataset in numbers, the split, the table by system and variant, what was a surprise, what is missed and why, and what you would do next.
+>
+> The review (the standing rule): when a step's code is written and before it is committed, start one reviewing agent with `delegate_task` on the Codex provider, model `gpt-6.2-sol`, `reasoningEffort` `high` (call `orchestrator_capabilities` once first). Its brief: read-only; start no agents of its own; read the diff, `docs/brief-97.md` and the dataset's readme; never open anything under `corpus/` or `work/panako/`; look for defects in how the labels become ground truth (units, offsets, speed, which track a line names), for any way a file of the kept half could be read, for any path by which an existing output could change, and for breaches of the house style; report findings with file and line. If the Codex provider reports a usage limit, run the same review with Claude Opus 5.5 at `effort` `high` and say so in the notes. The order is code, review, fixes, commit, then the scored runs. A last check of the experiment files' numbers against the reports before the final commit follows the same rule.
+>
+> Rules for this session:
+> - `docs/session-rules.md` binds as well; where it and this list differ, this list wins for this session.
+> - No push. Commit on your branch with the configured identity. Never rewrite history. Check `git status` before every commit and never use `git add -A`. No AI attribution in any commit: no `Co-Authored-By` line and no mention of an assistant or model.
+> - Neither engine's behaviour changes. No new crates, no SIMD, no `unsafe`.
+> - Nothing of the dataset is committed: no audio, no labels file, no list of its files beyond what an experiment needs to name. Track and set names from a public dataset may appear in experiments.
+> - `corpus/` stays private and uncommitted, as always.
+> - Long runs: every run that may last more than about 20 minutes starts detached under tmux with its own log, `/usr/bin/time -v` and an exit line; check the log's exit line afterwards. Start tmux session names with `s97-`.
+> - The held-out test set (`ed-rush-optical-essential-mix`) is out of every step: do not open its manifest, its ledger or any report of it, do not pass it to any command, and never run test evaluation 5. Never identify, decode or index `EM_1999_02_07_-_Ed_Rush_Optical.mp3` at the NAS root. Run nothing on the candidate mixes of experiment 0065. The NAS is read, never written. The validation halves of the shared panels stay unsearched.
+> - Agents never write verdicts or listening answers; manifests and committed panels do not change.
+> - Repository text follows `AGENTS.md`'s wording rule. No em dashes (spaced en dashes in prose, ASCII in code). When you record anything the user said, paraphrase it; never quote the user's raw words.
+> - Leave alone every process this session did not start (a `systemd-inhibit` the user runs among them).
+> - Delete extracted audio of the open half only if disk space requires it; delete renders and builds you no longer need.
+> - Commit after each step that changes tracked files.
+
+## The state at the start (00:55)
+
+- Branch `s97-unmixdb` at `08e1c9f` (session 95's last commit), clean.
+  The engines: the ladder with the product's defaults (both playbacks,
+  turntable and key-locked rungs: `PlaybackChoice::Both`, the harness's
+  `--ladder both`); the invariant engine's version 0 under
+  `confidence::INVARIANT_RULE` (40 hits in 3 windows, possible 35);
+  `--invariant-variant query-dense` with `--invariant-rule 50`
+  (experiment 0343) chosen by name.
+- UnmixDB: Zenodo record 1422385, downloaded by session 90 (log
+  `work/s90/download-unmixdb.log`: size and MD5 equal to the record's
+  for all 8 files), unextracted under `work/datasets/unmixdb/<name>/`.
+  Nothing of it has been decoded or searched by any session.
+- The harness scores generated mixes from a `PlannedMix` (each play's
+  file, mix span, position in the track and speed; `mixes::score`):
+  a play is found when a confident detection of its cluster overlaps
+  its audible span; a confident detection that matches no play is a
+  wrong entry. No command takes mixes made elsewhere.
+
+## Plan, with times (written at 01:00)
+
+| Step | What | Planned end |
+|---|---|--:|
+| First | Reading, this brief, the checklist, CLAUDE.md's item; commit | 01:20 |
+| 2 | The split, from the listings (D1), before any extraction | 01:20 |
+| 1 | The open half extracted; the dataset described; experiment 0400 | 01:50 |
+| 3 | The converter script, a harness command for mixes made elsewhere, the stores and clusters; review; commit | 02:40 |
+| 4 | The registration, committed | 02:45 |
+| 5 | The runs (ladder both, ladder key-lock on the stretched variants, version 0, `query-dense`); experiments 0401-0403 | 03:50 |
+| 6, 7 | Lists for the next session; reproduction note | 03:50 |
+| 8 | Roadmap, notes, status, checklist; the numbers check (review) | 04:10 |
+| 9 | Wait for session 96, merge master, final checks, `READY-TO-MERGE` | 04:15-04:45 |
+
+## Decisions
+
+- **D1, the split (01:05, written before any archive was extracted).**
+  From the archives' listings only (`unzip -l`, kept in
+  `work/s97/listings/`): the mixes with audio per set are 044: 528,
+  123: 444, 222: 48, 230: 492, 275: 312, 281: 636 (2,460 in all); the
+  reference excerpts 44, 37, 13, 66, 58, 84 (302); no reference file
+  name occurs in two sets. The rule: of every partition of the six sets
+  into two groups, take the one whose groups' counts of mixes with audio
+  differ least; the open half is the group that holds the lowest set
+  number. Applied: {044, 222, 281} (1,212 mixes, 141 reference
+  excerpts) against {123, 230, 275} (1,248 mixes, 161 excerpts), a
+  difference of 36 (the next partition differs by 108). **Open: sets
+  044, 222 and 281. Kept: sets 123, 230 and 275.** Only the open
+  half's archives are extracted; the kept half's archives stay zipped,
+  and the kept half is described from its listing alone (names, sizes
+  and counts; its labels files are not opened). Whether a recording
+  occurs in both halves under two file names cannot be told without
+  decoding the kept half; the file names differ.
