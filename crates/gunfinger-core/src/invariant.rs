@@ -591,7 +591,7 @@ mod tests {
     fn a_bucket_limit_with_neighbouring_lookups_is_refused() {
         let neighbours = Profile {
             hash: hash::Design {
-                neighbours: Neighbours::Intervals,
+                neighbours: Neighbours::IntervalsAndBand,
                 ..hash::Design::VERSION_0
             },
             ..SMALL
@@ -613,7 +613,7 @@ mod tests {
     fn a_census_refuses_a_bucket_limit_with_neighbouring_lookups() {
         let neighbours = Profile {
             hash: hash::Design {
-                neighbours: Neighbours::Intervals,
+                neighbours: Neighbours::IntervalsAndBand,
                 ..hash::Design::VERSION_0
             },
             ..SMALL
