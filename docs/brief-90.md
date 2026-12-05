@@ -375,3 +375,33 @@ the Linux paths (the scratch sweep reports did not exist yet).
   wrong (`work/s90/gf/reports/`); the first run's report of 2027 is
   identical to the second's (`report_identity.py`). The saved Gunfinger
   columns are `work/s90/gunfinger-columns.json`.
+
+## Step 1: UnmixDB (10:46-11:01)
+
+All 8 files of Zenodo record 1422385 arrived (10:46-11:01), each in its own
+new directory under `work/datasets/unmixdb/<name without extension>/`, size
+and MD5 equal to the record's (log `work/s90/download-unmixdb.log`). Nothing
+extracted. Licence CC BY-NC-ND 4.0 (the record's metadata).
+
+| File | Bytes | Entries | Mixes (`mixes/*.mp3`) | Track excerpts (`refsongs/*.mp3`) |
+|---|--:|--:|--:|--:|
+| `mixotic-set044-excerpts.zip` | 889,938,864 | 1,201 | 528 | 44 |
+| `mixotic-set123-excerpts.zip` | 752,511,978 | 1,021 | 444 | 37 |
+| `mixotic-set222-excerpts.zip` | 85,106,114 | 208 | 48 | 13 |
+| `mixotic-set230-excerpts.zip` | 838,033,879 | 1,195 | 492 | 66 |
+| `mixotic-set275-excerpts.zip` | 550,234,665 | 835 | 312 | 58 |
+| `mixotic-set281-excerpts.zip` | 1,113,151,140 | 1,705 | 636 | 84 |
+| `README.txt` | 3,526 | | | |
+| `schwarz-fourer-ismir2018late-breaking-unmixdb.pdf` | 130,929 | | | |
+
+Layout of each archive (`unzip -l`): one top folder
+`mixotic-setNNN-excerpts/` with `mixes/` (per mix an `.mp3` and a
+`.labels.txt`; names such as `set222mix3-none-bass-06`, playlist, time
+scaling, effect and variant) and `refsongs/` (per track excerpt an
+`.excerptNN.mp3`, its `.excerptNN.txt` and the full track's `.beat.xml`),
+plus a `__MACOSX/` folder of resource forks. The README: each mix plays 3
+track excerpts (about 20 s of each track's start and end) beat-synchronously,
+each playlist mixed 12 times (4 effect variants by 3 time-scaling variants,
+with sox); labels are tab-separated start, end, label. A few mixes have a
+labels file without an `.mp3` (set 222: 157 entries in `mixes/` for 48
+MP3s), to be looked into when the dataset is evaluated.
