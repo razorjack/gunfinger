@@ -14,8 +14,8 @@ anything else:
    history, not live rules: the standing rules are collected in
    `docs/session-rules.md` (2026-11-05). Read an older brief only when a
    document points to it for a procedure, for example `docs/brief-64.md`
-   for a prune. The current session is 93: `docs/brief-93.md` and
-   `docs/session-93-checklist.md`, with item 16 below.
+   for a prune. The current session is 94: `docs/brief-94.md` and
+   `docs/session-94-checklist.md`, with item 16 below.
 3. `docs/session-notes.md`: its index and the newest session's section
    (the handoff: baselines, store revision, builds, open questions);
    older sessions are in `docs/history/`, named in the index
@@ -74,6 +74,6 @@ anything else:
    (what the papers specify, what they leave open, version 0's choices,
    the candidate variants); the two papers in `work/papers/` (Six &
    Leman 2014, Six 2021); session 89's experiments (0299-0303), session 91's (0304-0309,
-   0320, 0321) and session 93's (0340 and up);
+   0320, 0321), session 93's (0340-0345) and session 94's (0360 and up);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
