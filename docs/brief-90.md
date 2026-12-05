@@ -513,3 +513,8 @@ building).
   Panako from the default cache (213 files), and queried at the defaults
   and at T (S*_T = 12). It was not in the registration, so it is reported
   apart, as a fourth seed with T frozen; it changes no choice.
+- **13:00, seed 2029 (D10)**: the harness rendered the 720 excerpts in 50 s
+  and found 60 of 60 at every speed, 0 wrong (`work/s90/gf/reports/`);
+  Panako at the defaults 349 (6 wrong, none at 13), at T 388 at S*_T = 12
+  with 5 wrong answers scoring 13-15 (S* on 2029 itself would be 16:
+  385). Added to 0311 as its own row.

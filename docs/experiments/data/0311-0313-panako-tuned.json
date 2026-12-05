@@ -1270,6 +1270,108 @@
     "wrong_answers": []
    }
   },
+  "T-2029": {
+   "seed": 2029,
+   "s_star": 16,
+   "indexed_queries": 540,
+   "recordings_indexed": 60,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 395,
+    "recalled_in_position": 368,
+    "recalled_per_speed": [
+     40,
+     39,
+     40,
+     44,
+     55,
+     48,
+     43,
+     47,
+     39
+    ],
+    "wrong": 71,
+    "wrong_from_held_out": 9,
+    "recordings_recalled": 60,
+    "strongest_wrong_score": 15
+   },
+   "at_min_score": {
+    "threshold": 12,
+    "recalled": 388,
+    "recalled_in_position": 368,
+    "recalled_per_speed": [
+     40,
+     38,
+     40,
+     42,
+     54,
+     47,
+     42,
+     47,
+     38
+    ],
+    "wrong": 5,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 60,
+    "wrong_answers": [
+     {
+      "query": "044--8",
+      "truth": "Skynet & Stakka - Logistics.mp3",
+      "answer": "DJ Trace - Sonar.m4a",
+      "score": 13,
+      "held_out": false
+     },
+     {
+      "query": "025--5",
+      "truth": "01-muffler-bleak_(original_mix).mp3",
+      "answer": "d-marcus_intalex_and_s_t_files-balderdash-sour.mp3",
+      "score": 13,
+      "held_out": false
+     },
+     {
+      "query": "036--1",
+      "truth": "B. falcon - china delight.mp3",
+      "answer": "2. Bassrk - My Failure.mp3",
+      "score": 15,
+      "held_out": false
+     },
+     {
+      "query": "036--1",
+      "truth": "B. falcon - china delight.mp3",
+      "answer": "203-moving_fusion_and_andy_c-foul_mouth-sour.mp3",
+      "score": 13,
+      "held_out": false
+     },
+     {
+      "query": "042-+5",
+      "truth": "01-aphrodite-defjammer-bpm.mp3",
+      "answer": "a-aphrodite-wikki_wikki_plate-lame.mp3",
+      "score": 14,
+      "held_out": false
+     }
+    ]
+   },
+   "at_s_star": {
+    "threshold": 16,
+    "recalled": 385,
+    "recalled_in_position": 368,
+    "recalled_per_speed": [
+     40,
+     38,
+     40,
+     42,
+     54,
+     47,
+     40,
+     47,
+     37
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 60,
+    "wrong_answers": []
+   }
+  },
   "T1-2026": {
    "seed": 2026,
    "s_star": 12,
@@ -1531,6 +1633,72 @@
     "wrong": 0,
     "wrong_from_held_out": 0,
     "recordings_recalled": 55,
+    "wrong_answers": []
+   }
+  },
+  "d-2029": {
+   "seed": 2029,
+   "s_star": 12,
+   "indexed_queries": 540,
+   "recordings_indexed": 60,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 349,
+    "recalled_in_position": 349,
+    "recalled_per_speed": [
+     37,
+     32,
+     37,
+     42,
+     51,
+     47,
+     32,
+     43,
+     28
+    ],
+    "wrong": 6,
+    "wrong_from_held_out": 1,
+    "recordings_recalled": 57,
+    "strongest_wrong_score": 11
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 349,
+    "recalled_in_position": 349,
+    "recalled_per_speed": [
+     37,
+     32,
+     37,
+     42,
+     51,
+     47,
+     32,
+     43,
+     28
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 57,
+    "wrong_answers": []
+   },
+   "at_s_star": {
+    "threshold": 12,
+    "recalled": 349,
+    "recalled_in_position": 349,
+    "recalled_per_speed": [
+     37,
+     32,
+     37,
+     42,
+     51,
+     47,
+     32,
+     43,
+     28
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 57,
     "wrong_answers": []
    }
   },
