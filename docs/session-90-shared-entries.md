@@ -23,10 +23,13 @@ documented settings and measured behaviour only (ADR 0026).
 Nothing in Gunfinger changed: no Rust code, no store, no baseline.
 `scripts/analysis/panako_compare.py` gained the Linux machine's report
 paths, renders in other forms (`.wav`), `summary` (a sweep in short at
-its own S*) and `misses` (session 90's exploratory classification).
-Experiments 0310-0313; brief `docs/brief-90.md`, checklist
+its own S*) and `misses` (an exploratory classification). Experiments
+0310-0313; brief `docs/brief-90.md`, checklist
 `docs/session-90-checklist.md`. UnmixDB is downloaded, unextracted, in
 `work/datasets/unmixdb/` (brief, "Step 1"); nothing was evaluated on it.
+Reviews: Codex `gpt-6.2-sol` (high) reviewed the scorer before its
+first commit and the code, experiments and these entries before the
+last commits.
 
 ### What Panako is and how it ran here
 
@@ -37,67 +40,68 @@ ADR 0026's `invariant` engine starts from. Commit `f1248f7`, the same as
 12 s. On the Linux machine the jar carries its own native code (LMDB
 through lmdbjava, JGaborator), so no LMDB build was needed. It ran from
 `work/panako/run/` (the jar, the documented `config.properties` with
-`STRATEGY=PANAKO`, a launcher that redirects Java's preferences and
-temporary folder into `work/panako/`); nothing was written to the home
+`STRATEGY=PANAKO`, a launcher that keeps Java's preferences and
+temporary files under `work/panako/`); nothing was written to the home
 directory. Its unit tests were not run (they download audio); a smoke
 test was the self-check. Nothing of Panako is in the repository.
 
-### The numbers (sweep queries of 540 indexed, 59-60 recordings per seed)
+### The numbers (sweep queries of 540 indexed, 57-60 recordings per seed)
 
-| | 0150, the Mac, defaults | Defaults here | T, tuned on 2026 | Gunfinger |
+| | 0150, the Mac, defaults at 13 | Defaults here at 13 | T', tuned on 2026, at 13 | Gunfinger |
 |---|---|---|---|---|
-| Seed 2026 (tuning) | 339, 1 wrong | 333 | 378 | 540 |
-| Seeds 2027, 2028 | 309, 291 | 311, 278 | 338, 317 (1 wrong each) | 540, 540 |
-| Seed 2029 (added) | 341 | 349 | 388 (5 wrong) | 540 |
+| Seed 2026 (tuning) | 339 | 333 | 371 | 540 |
+| Seeds 2027, 2028 | 309, 291 | 311, 278 | 319, 296 | 540, 540 |
+| Seed 2029 (added) | 341 | 349 | 370 (1 wrong) | 540 |
 | Development mixes, 27 tracks | 26 | 26 | 25 (1 wrong) | 27 |
-| Generated mixes, seed 2026 | 105 of 115 (12 mixes) | 138 of 154 (16) | 142 of 154 | 146 of 154 |
+| Generated mixes, seed 2026 | 104 of 115 (12 mixes) | 136 of 154 (16) | 138 of 154 | 146 of 154 |
 
-Wrong answers are counted at the threshold each column uses (S* = 13
-for the defaults, as 0150; S*_T = 12 for T). T is Panako's defaults with
-`PANAKO_HIT_PART_DIVIDER=3`, `PANAKO_MIN_SEC_WITH_MATCH=0` and
-`PANAKO_QUERY_RANGE=4`; no extraction setting tried beat it.
+No wrong answer unless named. T' is Panako's defaults with
+`PANAKO_HIT_PART_DIVIDER=3` and `PANAKO_MIN_SEC_WITH_MATCH=0`; no
+extraction setting tried beat it. A scoring error (a run scored before
+it ended) first led to T, T' plus `PANAKO_QUERY_RANGE=4` at 12, which
+was confirmed too: 338, 317 and 388 with 1, 1 and 5 wrong answers
+(0311, brief D11).
 
 ### What the session found
 
 - **Reproduced** (0310): seed 2026 at the defaults gives 333-336 of 540
-  against 0150's 339, S* = 13 again. Panako's answer to a query moves
-  with the index's other files and with the other queries in the same
-  run, by about 3 of 540, deterministically for a given index and batch
-  (0313).
-- **Settings explain little** (0311): T gains 27, 39 and 39 queries on
-  the unseen seeds (12-20% of the gap to Gunfinger) and 4 plays in the
-  generated mixes; the development mixes gain nothing. Its threshold,
-  chosen on one seed, lets 1, 1 and 5 wrong answers through on the
-  others. Denser event points (`PANAKO_TIME_MAX_FILTER_SIZE`,
-  `PANAKO_FREQ_MAX_FILTER_SIZE`) or a finer time resolution raise wrong
-  answers' scores faster than right ones'; a time filter of 10 makes
-  Panako store no print at all, silently.
-- **The format explains a fifth at most** (0312): lossless queries
-  recover 37 of 204 misses at the defaults and 19 of 163 at T; MP3 at
-  192 kbit/s lies between. Lossless at T finds 55 of 60 queries at 0%
-  and 36-37 at +-8%. A 4 ms delay costs 16 queries at the defaults and 2
-  at T. 0150's lost matches at 128 kbit/s and at 4 ms are consistent with
-  single queries near the acceptance's edge.
-- **What the rest is** (0313, exploratory): of T's 162 misses on seed
-  2026, 124 get no answer naming the right file even with the acceptance
-  opened as far as its settings go; 37 get a weak one (median score
-  10.5). The gap is in how much evidence for the right recording
-  survives a change of speed, not in the acceptance.
-- **Cost** (0310, 0311): fingerprinting at 90 times real time on one
+  against 0150's 339, S* = 13 again.
+- **Panako's answers vary between runs** (0313): repeated runs of the
+  same queries against the same index printed one of two answer sets,
+  3 recalls apart net (254 of 540 queries print other lines), with no
+  way to tell from the inputs which. Differences of a few queries
+  between single runs are not readable.
+- **Settings explain little** (0311): T' gains 8, 18 and 21 queries on
+  the unseen seeds (3-11% of the gap to Gunfinger) and 2 generated-mix
+  plays at the same threshold; the development mixes gain nothing. Its
+  threshold, chosen on one seed, lets 1 wrong answer through on seed
+  2029. Settings that store more prints (`PANAKO_TIME_MAX_FILTER_SIZE`
+  15, `PANAKO_FREQ_MAX_FILTER_SIZE` 51, `PANAKO_TRANSF_TIME_RESOLUTION`
+  64) raised the strongest wrong score more than the recall;
+  `PANAKO_TIME_MAX_FILTER_SIZE=10` stores no print at all, silently.
+- **The format** (0312): lossless queries add 37 recalls at the
+  defaults and 21 at T'; MP3 at 192 kbit/s lies between; most misses
+  remain with no encoding (167 and 145). Every form recalls most at 0%
+  (lossless at T': 55 of 60) and least at -8, -5 or +8% (36-38 of 60).
+  A 4 ms delay costs 16 at the defaults and 2 at T'.
+- **What is missed** (0313, exploratory): of T''s 169 misses on seed
+  2026, 124 get no printed answer naming the right file even with the
+  acceptance settings opened; 45 get a right answer, mostly weak.
+- **Cost** (0310, brief): fingerprinting at 90 times real time on one
   processor here (0150: 58 on the Mac); the library's LMDB 194.1 MB and
   cache 110.6 MB (3.48 M prints, 34 per second of audio); a sweep of 720
-  renders 275 s wall on one processor at the defaults, 483 s at T
-  (rough), 45 s on 8 processors. Gunfinger: 540 of 540 on every seed.
+  renders 275 s wall on one processor at the defaults, 45 s on 8.
+  Gunfinger: 540 of 540 on every seed, 0 wrong.
 
 ### Data and how to run it again
 
 - `work/panako/`: the clone (`src-clone/Panako`), Gradle's home, the run
   folder, the databases (`db/all-265`, `db/seed-NNNN-265`,
   `db/cache-default`), Panako's logs. `work/s90/`: the scripts
-  (`scripts/run.sh`, `qC.sh` and the others, verbatim in the brief's
-  appendix), the outputs (`out/`), the scores (`scores/`), Gunfinger's
-  scratch runs (`gf/`: seeds 2027-2029 and seed 2029's renders) and
-  `gunfinger-columns.json`.
+  (`scripts/run.sh`, the queues; verbatim in the brief's appendix), the
+  outputs (`out/`), the scores (`scores/`), copies of Panako's logs
+  (`panako-logs/`), Gunfinger's scratch runs (`gf/`: seeds 2027-2029,
+  seed 2029's renders) and `gunfinger-columns.json`.
 - To run again: build as in the brief, `sh work/s90/scripts/run.sh
   install`, `smoke`, `store all-265 work/panako/lists/265/index-all.txt
   cache-default`, then `store seed-NNNN-265 ...` from that cache, `sweep
@@ -111,18 +115,18 @@ for the defaults, as 0150; S*_T = 12 for T). T is Panako's defaults with
 
 About 4,200 hours of audio decoded again (Panako cannot read
 Gunfinger's peaks): about 47 hours on one processor at the rate
-measured here, perhaps 10 hours on 8 processors (group B's stores ran
-seed 2026's 212 files in 3-9 minutes; rough, while session 89 built);
-about 29 GB of LMDB and 16 GB of cache at this library's bytes per
-second of audio. Given 0311-0313, a larger run would mainly add wrong answers to
+measured here, perhaps 10 hours on 8 processors (group B's stores of
+seed 2026's 212 files took 3-9 minutes on 8; rough, under load); about
+29 GB of LMDB and 16 GB of cache at this library's bytes per second of
+audio. Given 0311-0313, a larger run would mainly add wrong answers to
 weigh against a recall that stays well below Gunfinger's at 262 tracks;
 it stays demoted.
 
 ### Open questions
 
-- Why Panako's answers move with unrelated index files and queries was
-  measured, not traced (tracing it means reading its code, which ADR
-  0026 keeps out of the engine work's documents).
+- Why Panako's answers vary between runs was measured, not traced
+  (tracing it means reading its code, which ADR 0026 keeps out of the
+  engine work's documents).
 - UnmixDB: three archives hold more labels files than MP3s (brief,
   "Step 1"); look at it before scoring the dataset.
 
@@ -137,19 +141,20 @@ did not change.
 
 - Panako 2.1 ran on the Linux machine with its own native code;
   0150's seed 2026 count was reproduced (333-336 of 540 against 339).
-- Tuned on seed 2026 and frozen, it recalls 63%, 59% and 72% of the
+- Tuned on seed 2026 and frozen, it recalls 59%, 55% and 69% of the
   unseen seeds' queries (defaults 58%, 51%, 65%; Gunfinger 100%), with
-  1, 1 and 5 wrong answers at its frozen threshold (0311).
-- Lossless queries recover a fifth of its misses; most of the rest are
-  off-speed queries for which it names the right file not at all
-  (0312, 0313).
+  1 wrong answer at its frozen threshold (0311). Its answers vary
+  between runs by a few queries (0313).
+- Lossless queries recover an eighth to a fifth of its misses;
+  recall is highest at 0% and lowest at the outer speeds in every form
+  (0312).
 - UnmixDB is downloaded into `work/datasets/unmixdb/`, unextracted.
 
 ## For `docs/roadmap.md` (replaces the bullet under "Done and closed")
 
 - **Panako as an outside benchmark.** Run in session 24b at 262 tracks
   (0130, 0131, 0150) and tuned in session 90 on the Linux machine
-  (0310-0313): tuned on one seed it recalls 59-72% of the other seeds'
-  queries (Gunfinger 100%), with wrong answers at its frozen threshold;
-  the format explains a fifth of its misses, speed most of the rest. A
-  large Panako run stays demoted.
+  (0310-0313): tuned on one seed it recalls 55-69% of the other seeds'
+  queries (defaults 51-65%; Gunfinger 100%); lossless queries add a
+  little, and recall falls away from 0% speed. A large Panako run stays
+  demoted.

@@ -205,62 +205,62 @@
    "recordings_indexed": 59,
    "every_answer": {
     "threshold": 1,
-    "recalled": 223,
-    "recalled_in_position": 219,
+    "recalled": 338,
+    "recalled_in_position": 332,
     "recalled_per_speed": [
-     19,
-     20,
-     23,
      28,
-     33,
-     28,
-     28,
-     27,
-     17
+     30,
+     37,
+     43,
+     48,
+     42,
+     40,
+     41,
+     29
     ],
-    "wrong": 2,
+    "wrong": 3,
     "wrong_from_held_out": 0,
-    "recordings_recalled": 42,
+    "recordings_recalled": 58,
     "strongest_wrong_score": 10
    },
    "at_min_score": {
     "threshold": 1,
-    "recalled": 223,
-    "recalled_in_position": 219,
+    "recalled": 338,
+    "recalled_in_position": 332,
     "recalled_per_speed": [
-     19,
-     20,
-     23,
      28,
-     33,
-     28,
-     28,
-     27,
-     17
+     30,
+     37,
+     43,
+     48,
+     42,
+     40,
+     41,
+     29
     ],
-    "wrong": 2,
+    "wrong": 3,
     "wrong_from_held_out": 0,
-    "recordings_recalled": 42,
+    "recordings_recalled": 58,
     "strongest_wrong_score": 10
    },
    "at_s_star": {
     "threshold": 11,
-    "recalled": 223,
-    "recalled_in_position": 219,
+    "recalled": 338,
+    "recalled_in_position": 332,
     "recalled_per_speed": [
-     19,
-     20,
-     23,
      28,
-     33,
-     28,
-     28,
-     27,
-     17
+     30,
+     37,
+     43,
+     48,
+     42,
+     40,
+     41,
+     29
     ],
     "wrong": 0,
     "wrong_from_held_out": 0,
-    "recordings_recalled": 42,
+    "recordings_recalled": 58,
     "wrong_answers": []
    }
   },
@@ -726,6 +726,72 @@
     "wrong_answers": []
    }
   },
+  "A2.2r": {
+   "seed": 2026,
+   "s_star": 11,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 371,
+    "recalled_in_position": 346,
+    "recalled_per_speed": [
+     33,
+     37,
+     39,
+     48,
+     49,
+     43,
+     46,
+     43,
+     33
+    ],
+    "wrong": 53,
+    "wrong_from_held_out": 10,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 10
+   },
+   "at_min_score": {
+    "threshold": 1,
+    "recalled": 371,
+    "recalled_in_position": 346,
+    "recalled_per_speed": [
+     33,
+     37,
+     39,
+     48,
+     49,
+     43,
+     46,
+     43,
+     33
+    ],
+    "wrong": 53,
+    "wrong_from_held_out": 10,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 10
+   },
+   "at_s_star": {
+    "threshold": 11,
+    "recalled": 368,
+    "recalled_in_position": 346,
+    "recalled_per_speed": [
+     32,
+     37,
+     39,
+     47,
+     49,
+     43,
+     46,
+     42,
+     33
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   }
+  },
   "A2.3": {
    "seed": 2026,
    "s_star": 12,
@@ -858,7 +924,139 @@
     "wrong_answers": []
    }
   },
+  "B1.1r": {
+   "seed": 2026,
+   "s_star": 131,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 312,
+    "recalled_in_position": 287,
+    "recalled_per_speed": [
+     25,
+     30,
+     39,
+     39,
+     42,
+     40,
+     32,
+     39,
+     26
+    ],
+    "wrong": 2039,
+    "wrong_from_held_out": 522,
+    "recordings_recalled": 58,
+    "strongest_wrong_score": 130
+   },
+   "at_min_score": {
+    "threshold": 1,
+    "recalled": 312,
+    "recalled_in_position": 287,
+    "recalled_per_speed": [
+     25,
+     30,
+     39,
+     39,
+     42,
+     40,
+     32,
+     39,
+     26
+    ],
+    "wrong": 2039,
+    "wrong_from_held_out": 522,
+    "recordings_recalled": 58,
+    "strongest_wrong_score": 130
+   },
+   "at_s_star": {
+    "threshold": 131,
+    "recalled": 288,
+    "recalled_in_position": 287,
+    "recalled_per_speed": [
+     22,
+     27,
+     36,
+     35,
+     40,
+     38,
+     29,
+     36,
+     25
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 58,
+    "wrong_answers": []
+   }
+  },
   "B1.2": {
+   "seed": 2026,
+   "s_star": 1,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 0,
+    "recalled_in_position": 0,
+    "recalled_per_speed": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 0,
+    "strongest_wrong_score": null
+   },
+   "at_min_score": {
+    "threshold": 1,
+    "recalled": 0,
+    "recalled_in_position": 0,
+    "recalled_per_speed": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 0,
+    "strongest_wrong_score": null
+   },
+   "at_s_star": {
+    "threshold": 1,
+    "recalled": 0,
+    "recalled_in_position": 0,
+    "recalled_per_speed": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 0,
+    "wrong_answers": []
+   }
+  },
+  "B1.2r": {
    "seed": 2026,
    "s_star": 1,
    "indexed_queries": 540,
@@ -990,6 +1188,72 @@
     "wrong_answers": []
    }
   },
+  "B1.3r": {
+   "seed": 2026,
+   "s_star": 39,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 362,
+    "recalled_in_position": 334,
+    "recalled_per_speed": [
+     38,
+     36,
+     42,
+     39,
+     50,
+     44,
+     40,
+     42,
+     31
+    ],
+    "wrong": 1586,
+    "wrong_from_held_out": 374,
+    "recordings_recalled": 58,
+    "strongest_wrong_score": 38
+   },
+   "at_min_score": {
+    "threshold": 1,
+    "recalled": 362,
+    "recalled_in_position": 334,
+    "recalled_per_speed": [
+     38,
+     36,
+     42,
+     39,
+     50,
+     44,
+     40,
+     42,
+     31
+    ],
+    "wrong": 1586,
+    "wrong_from_held_out": 374,
+    "recordings_recalled": 58,
+    "strongest_wrong_score": 38
+   },
+   "at_s_star": {
+    "threshold": 39,
+    "recalled": 350,
+    "recalled_in_position": 334,
+    "recalled_per_speed": [
+     38,
+     33,
+     40,
+     39,
+     49,
+     42,
+     36,
+     42,
+     31
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 58,
+    "wrong_answers": []
+   }
+  },
   "B1.4": {
    "seed": 2026,
    "s_star": 75,
@@ -1053,6 +1317,72 @@
     "wrong": 0,
     "wrong_from_held_out": 0,
     "recordings_recalled": 55,
+    "wrong_answers": []
+   }
+  },
+  "B1.4r": {
+   "seed": 2026,
+   "s_star": 83,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 285,
+    "recalled_in_position": 261,
+    "recalled_per_speed": [
+     24,
+     20,
+     29,
+     39,
+     45,
+     43,
+     28,
+     38,
+     19
+    ],
+    "wrong": 503,
+    "wrong_from_held_out": 157,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 82
+   },
+   "at_min_score": {
+    "threshold": 1,
+    "recalled": 285,
+    "recalled_in_position": 261,
+    "recalled_per_speed": [
+     24,
+     20,
+     29,
+     39,
+     45,
+     43,
+     28,
+     38,
+     19
+    ],
+    "wrong": 503,
+    "wrong_from_held_out": 157,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 82
+   },
+   "at_s_star": {
+    "threshold": 83,
+    "recalled": 211,
+    "recalled_in_position": 208,
+    "recalled_per_speed": [
+     13,
+     14,
+     23,
+     33,
+     42,
+     33,
+     18,
+     27,
+     8
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 53,
     "wrong_answers": []
    }
   },
@@ -1435,6 +1765,278 @@
     "wrong": 0,
     "wrong_from_held_out": 0,
     "recordings_recalled": 59,
+    "wrong_answers": []
+   }
+  },
+  "Tr-2026": {
+   "seed": 2026,
+   "s_star": 13,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 377,
+    "recalled_in_position": 352,
+    "recalled_per_speed": [
+     38,
+     37,
+     37,
+     48,
+     56,
+     42,
+     41,
+     46,
+     32
+    ],
+    "wrong": 18,
+    "wrong_from_held_out": 6,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 12
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 371,
+    "recalled_in_position": 352,
+    "recalled_per_speed": [
+     38,
+     37,
+     37,
+     47,
+     55,
+     40,
+     40,
+     45,
+     32
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   },
+   "at_s_star": {
+    "threshold": 13,
+    "recalled": 371,
+    "recalled_in_position": 352,
+    "recalled_per_speed": [
+     38,
+     37,
+     37,
+     47,
+     55,
+     40,
+     40,
+     45,
+     32
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   }
+  },
+  "Tr-2027": {
+   "seed": 2027,
+   "s_star": 13,
+   "indexed_queries": 540,
+   "recordings_indexed": 57,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 326,
+    "recalled_in_position": 313,
+    "recalled_per_speed": [
+     30,
+     32,
+     37,
+     38,
+     47,
+     44,
+     34,
+     37,
+     27
+    ],
+    "wrong": 30,
+    "wrong_from_held_out": 5,
+    "recordings_recalled": 56,
+    "strongest_wrong_score": 12
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 319,
+    "recalled_in_position": 313,
+    "recalled_per_speed": [
+     28,
+     32,
+     37,
+     38,
+     46,
+     41,
+     33,
+     37,
+     27
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 56,
+    "wrong_answers": []
+   },
+   "at_s_star": {
+    "threshold": 13,
+    "recalled": 319,
+    "recalled_in_position": 313,
+    "recalled_per_speed": [
+     28,
+     32,
+     37,
+     38,
+     46,
+     41,
+     33,
+     37,
+     27
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 56,
+    "wrong_answers": []
+   }
+  },
+  "Tr-2028": {
+   "seed": 2028,
+   "s_star": 11,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 303,
+    "recalled_in_position": 288,
+    "recalled_per_speed": [
+     30,
+     24,
+     34,
+     38,
+     46,
+     42,
+     26,
+     37,
+     26
+    ],
+    "wrong": 40,
+    "wrong_from_held_out": 17,
+    "recordings_recalled": 58,
+    "strongest_wrong_score": 10
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 296,
+    "recalled_in_position": 288,
+    "recalled_per_speed": [
+     30,
+     24,
+     32,
+     36,
+     46,
+     42,
+     26,
+     36,
+     24
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 57,
+    "wrong_answers": []
+   },
+   "at_s_star": {
+    "threshold": 11,
+    "recalled": 297,
+    "recalled_in_position": 288,
+    "recalled_per_speed": [
+     30,
+     24,
+     32,
+     36,
+     46,
+     42,
+     26,
+     36,
+     25
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 58,
+    "wrong_answers": []
+   }
+  },
+  "Tr-2029": {
+   "seed": 2029,
+   "s_star": 15,
+   "indexed_queries": 540,
+   "recordings_indexed": 60,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 381,
+    "recalled_in_position": 357,
+    "recalled_per_speed": [
+     40,
+     36,
+     39,
+     45,
+     54,
+     48,
+     39,
+     45,
+     35
+    ],
+    "wrong": 46,
+    "wrong_from_held_out": 7,
+    "recordings_recalled": 58,
+    "strongest_wrong_score": 14
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 370,
+    "recalled_in_position": 357,
+    "recalled_per_speed": [
+     40,
+     35,
+     38,
+     44,
+     52,
+     47,
+     38,
+     44,
+     32
+    ],
+    "wrong": 1,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 58,
+    "wrong_answers": [
+     {
+      "query": "042-+5",
+      "truth": "01-aphrodite-defjammer-bpm.mp3",
+      "answer": "a-aphrodite-wikki_wikki_plate-lame.mp3",
+      "score": 14,
+      "held_out": false
+     }
+    ]
+   },
+   "at_s_star": {
+    "threshold": 15,
+    "recalled": 368,
+    "recalled_in_position": 357,
+    "recalled_per_speed": [
+     40,
+     35,
+     38,
+     44,
+     52,
+     47,
+     37,
+     43,
+     32
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 58,
     "wrong_answers": []
    }
   },
@@ -2091,6 +2693,344 @@
      39,
      45,
      40
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   }
+  },
+  "fmt-Tr-M128": {
+   "seed": 2026,
+   "s_star": 13,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 380,
+    "recalled_in_position": 353,
+    "recalled_per_speed": [
+     38,
+     39,
+     37,
+     48,
+     57,
+     41,
+     42,
+     46,
+     32
+    ],
+    "wrong": 12,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 12
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 374,
+    "recalled_in_position": 353,
+    "recalled_per_speed": [
+     38,
+     39,
+     37,
+     46,
+     56,
+     40,
+     41,
+     45,
+     32
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   },
+   "at_s_star": {
+    "threshold": 13,
+    "recalled": 374,
+    "recalled_in_position": 353,
+    "recalled_per_speed": [
+     38,
+     39,
+     37,
+     46,
+     56,
+     40,
+     41,
+     45,
+     32
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   }
+  },
+  "fmt-Tr-M192": {
+   "seed": 2026,
+   "s_star": 13,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 384,
+    "recalled_in_position": 364,
+    "recalled_per_speed": [
+     36,
+     37,
+     39,
+     47,
+     53,
+     42,
+     41,
+     48,
+     41
+    ],
+    "wrong": 18,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 12
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 379,
+    "recalled_in_position": 364,
+    "recalled_per_speed": [
+     36,
+     35,
+     37,
+     47,
+     53,
+     41,
+     41,
+     48,
+     41
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   },
+   "at_s_star": {
+    "threshold": 13,
+    "recalled": 379,
+    "recalled_in_position": 364,
+    "recalled_per_speed": [
+     36,
+     35,
+     37,
+     47,
+     53,
+     41,
+     41,
+     48,
+     41
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   }
+  },
+  "fmt-Tr-W": {
+   "seed": 2026,
+   "s_star": 15,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 400,
+    "recalled_in_position": 379,
+    "recalled_per_speed": [
+     38,
+     40,
+     41,
+     51,
+     56,
+     48,
+     43,
+     47,
+     36
+    ],
+    "wrong": 15,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 14
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 395,
+    "recalled_in_position": 379,
+    "recalled_per_speed": [
+     38,
+     40,
+     40,
+     51,
+     55,
+     47,
+     42,
+     46,
+     36
+    ],
+    "wrong": 1,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": [
+     {
+      "query": "038--8",
+      "truth": "b-skc-recharger_(black_sun_empire_remix)-sour.mp3",
+      "answer": "2. Konflict - Pendulum.mp3",
+      "score": 14,
+      "held_out": false
+     }
+    ]
+   },
+   "at_s_star": {
+    "threshold": 15,
+    "recalled": 394,
+    "recalled_in_position": 379,
+    "recalled_per_speed": [
+     38,
+     40,
+     40,
+     51,
+     54,
+     47,
+     42,
+     46,
+     36
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   }
+  },
+  "fmt-Tr-WD": {
+   "seed": 2026,
+   "s_star": 12,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 400,
+    "recalled_in_position": 379,
+    "recalled_per_speed": [
+     38,
+     38,
+     43,
+     45,
+     56,
+     49,
+     45,
+     47,
+     39
+    ],
+    "wrong": 25,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 11
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 393,
+    "recalled_in_position": 379,
+    "recalled_per_speed": [
+     38,
+     36,
+     43,
+     45,
+     55,
+     47,
+     43,
+     47,
+     39
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   },
+   "at_s_star": {
+    "threshold": 12,
+    "recalled": 394,
+    "recalled_in_position": 379,
+    "recalled_per_speed": [
+     38,
+     37,
+     43,
+     45,
+     55,
+     47,
+     43,
+     47,
+     39
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   }
+  },
+  "fmt-d-M128-again": {
+   "seed": 2026,
+   "s_star": 13,
+   "indexed_queries": 540,
+   "recordings_indexed": 59,
+   "every_answer": {
+    "threshold": 1,
+    "recalled": 333,
+    "recalled_in_position": 332,
+    "recalled_per_speed": [
+     30,
+     30,
+     32,
+     43,
+     54,
+     38,
+     34,
+     44,
+     28
+    ],
+    "wrong": 2,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "strongest_wrong_score": 12
+   },
+   "at_min_score": {
+    "threshold": 13,
+    "recalled": 333,
+    "recalled_in_position": 332,
+    "recalled_per_speed": [
+     30,
+     30,
+     32,
+     43,
+     54,
+     38,
+     34,
+     44,
+     28
+    ],
+    "wrong": 0,
+    "wrong_from_held_out": 0,
+    "recordings_recalled": 59,
+    "wrong_answers": []
+   },
+   "at_s_star": {
+    "threshold": 13,
+    "recalled": 333,
+    "recalled_in_position": 332,
+    "recalled_per_speed": [
+     30,
+     30,
+     32,
+     43,
+     54,
+     38,
+     34,
+     44,
+     28
     ],
     "wrong": 0,
     "wrong_from_held_out": 0,
@@ -2867,6 +3807,217 @@
     }
    ]
   },
+  "Tr-1-nocny-trans-vertical-2002-08-23": {
+   "identified": 7,
+   "referenced": 9,
+   "missed": [
+    " 9. Bulletproof - Anthrax",
+    "18. Mo-Funk - Slipstream"
+   ],
+   "wrong": [
+    {
+     "answer": "a-bullet_proof-anthrax-sour.mp3",
+     "start_seconds": 2381.171
+    }
+   ],
+   "boundaries": [
+    {
+     "position": 1,
+     "error_seconds": 0.915
+    },
+    {
+     "position": 3,
+     "error_seconds": 96.23500000000001
+    },
+    {
+     "position": 5,
+     "error_seconds": 41.5630000000001
+    },
+    {
+     "position": 10,
+     "error_seconds": 156.02700000000004
+    },
+    {
+     "position": 11,
+     "error_seconds": 51.802999999999884
+    },
+    {
+     "position": 13,
+     "error_seconds": 1.0349999999998545
+    },
+    {
+     "position": 16,
+     "error_seconds": 51.11499999999978
+    }
+   ]
+  },
+  "Tr-1-razorjack-2003-03-29": {
+   "identified": 7,
+   "referenced": 7,
+   "missed": [],
+   "wrong": [
+    {
+     "answer": "b1_from_the_east-drum.mp3",
+     "start_seconds": 727.307
+    }
+   ],
+   "boundaries": []
+  },
+  "Tr-1-stakka-skynet-knowledge": {
+   "identified": 11,
+   "referenced": 11,
+   "missed": [],
+   "wrong": [],
+   "boundaries": [
+    {
+     "position": 1,
+     "error_seconds": 12.179
+    },
+    {
+     "position": 2,
+     "error_seconds": -2.173000000000002
+    },
+    {
+     "position": 3,
+     "error_seconds": -12.469000000000051
+    },
+    {
+     "position": 4,
+     "error_seconds": -48.09299999999996
+    },
+    {
+     "position": 5,
+     "error_seconds": 13.674999999999955
+    },
+    {
+     "position": 6,
+     "error_seconds": 10.98700000000008
+    },
+    {
+     "position": 7,
+     "error_seconds": -13.740999999999985
+    },
+    {
+     "position": 8,
+     "error_seconds": 4.298999999999978
+    },
+    {
+     "position": 9,
+     "error_seconds": -56.797000000000025
+    },
+    {
+     "position": 10,
+     "error_seconds": 81.17900000000009
+    },
+    {
+     "position": 11,
+     "error_seconds": 4.123000000000047
+    }
+   ]
+  },
+  "Tr-13-nocny-trans-vertical-2002-08-23": {
+   "identified": 7,
+   "referenced": 9,
+   "missed": [
+    " 9. Bulletproof - Anthrax",
+    "18. Mo-Funk - Slipstream"
+   ],
+   "wrong": [
+    {
+     "answer": "a-bullet_proof-anthrax-sour.mp3",
+     "start_seconds": 2381.171
+    }
+   ],
+   "boundaries": [
+    {
+     "position": 1,
+     "error_seconds": 0.915
+    },
+    {
+     "position": 3,
+     "error_seconds": 96.23500000000001
+    },
+    {
+     "position": 5,
+     "error_seconds": 41.5630000000001
+    },
+    {
+     "position": 10,
+     "error_seconds": 156.02700000000004
+    },
+    {
+     "position": 11,
+     "error_seconds": 51.802999999999884
+    },
+    {
+     "position": 13,
+     "error_seconds": 1.0349999999998545
+    },
+    {
+     "position": 16,
+     "error_seconds": 51.11499999999978
+    }
+   ]
+  },
+  "Tr-13-razorjack-2003-03-29": {
+   "identified": 7,
+   "referenced": 7,
+   "missed": [],
+   "wrong": [],
+   "boundaries": []
+  },
+  "Tr-13-stakka-skynet-knowledge": {
+   "identified": 11,
+   "referenced": 11,
+   "missed": [],
+   "wrong": [],
+   "boundaries": [
+    {
+     "position": 1,
+     "error_seconds": 26.627
+    },
+    {
+     "position": 2,
+     "error_seconds": -2.173000000000002
+    },
+    {
+     "position": 3,
+     "error_seconds": -12.469000000000051
+    },
+    {
+     "position": 4,
+     "error_seconds": -48.09299999999996
+    },
+    {
+     "position": 5,
+     "error_seconds": 13.674999999999955
+    },
+    {
+     "position": 6,
+     "error_seconds": 10.98700000000008
+    },
+    {
+     "position": 7,
+     "error_seconds": 4.707000000000107
+    },
+    {
+     "position": 8,
+     "error_seconds": 4.298999999999978
+    },
+    {
+     "position": 9,
+     "error_seconds": 2.882999999999811
+    },
+    {
+     "position": 10,
+     "error_seconds": 81.17900000000009
+    },
+    {
+     "position": 11,
+     "error_seconds": 4.123000000000047
+    }
+   ]
+  },
   "d-1-nocny-trans-vertical-2002-08-23": {
    "identified": 8,
    "referenced": 9,
@@ -3346,6 +4497,286 @@
     "wrong": []
    }
   ],
+  "Tr-1": [
+   {
+    "mix": "mix-00",
+    "indexed_plays": 11,
+    "found": 11,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-01",
+    "indexed_plays": 10,
+    "found": 7,
+    "missed": [
+     "b-subwave-digital_symphony-sour.mp3",
+     "aa-stakka_and_k_tee-terratorial-sour.mp3",
+     "a-aphrodite-wikki_wikki_plate-lame.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-02",
+    "indexed_plays": 9,
+    "found": 8,
+    "missed": [
+     "108-stakka_and_skynet_feat_shimon-spider_monkey-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-03",
+    "indexed_plays": 8,
+    "found": 6,
+    "missed": [
+     "04_-_dj_hidden_-_skektics.mp3",
+     "Ed Rush & Optical - Mystery Machine.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-04",
+    "indexed_plays": 10,
+    "found": 9,
+    "missed": [
+     "Krust - Warhead (Ram Trilogy Remix).m4a"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-05",
+    "indexed_plays": 8,
+    "found": 8,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-06",
+    "indexed_plays": 10,
+    "found": 9,
+    "missed": [
+     "310-future_cut-horns_2000-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-07",
+    "indexed_plays": 11,
+    "found": 9,
+    "missed": [
+     "Ed Rush & Optical - Watermelon.mp3",
+     "Ed Rush & Optical - Mystery Machine.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-08",
+    "indexed_plays": 9,
+    "found": 8,
+    "missed": [
+     "b-cause_4_concern-give_it_2_em-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-09",
+    "indexed_plays": 12,
+    "found": 12,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-10",
+    "indexed_plays": 9,
+    "found": 9,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-11",
+    "indexed_plays": 8,
+    "found": 8,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-12",
+    "indexed_plays": 10,
+    "found": 9,
+    "missed": [
+     "c-black_sun_empire-1800_contact-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-13",
+    "indexed_plays": 11,
+    "found": 10,
+    "missed": [
+     "07 - Bad Company - Oxygen.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-14",
+    "indexed_plays": 9,
+    "found": 9,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-15",
+    "indexed_plays": 9,
+    "found": 8,
+    "missed": [
+     "B. falcon - china delight.mp3"
+    ],
+    "wrong": []
+   }
+  ],
+  "Tr-13": [
+   {
+    "mix": "mix-00",
+    "indexed_plays": 11,
+    "found": 10,
+    "missed": [
+     "b-stratus-waves-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-01",
+    "indexed_plays": 10,
+    "found": 7,
+    "missed": [
+     "b-subwave-digital_symphony-sour.mp3",
+     "aa-stakka_and_k_tee-terratorial-sour.mp3",
+     "a-aphrodite-wikki_wikki_plate-lame.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-02",
+    "indexed_plays": 9,
+    "found": 8,
+    "missed": [
+     "108-stakka_and_skynet_feat_shimon-spider_monkey-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-03",
+    "indexed_plays": 8,
+    "found": 6,
+    "missed": [
+     "04_-_dj_hidden_-_skektics.mp3",
+     "Ed Rush & Optical - Mystery Machine.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-04",
+    "indexed_plays": 10,
+    "found": 9,
+    "missed": [
+     "Krust - Warhead (Ram Trilogy Remix).m4a"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-05",
+    "indexed_plays": 8,
+    "found": 8,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-06",
+    "indexed_plays": 10,
+    "found": 9,
+    "missed": [
+     "310-future_cut-horns_2000-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-07",
+    "indexed_plays": 11,
+    "found": 9,
+    "missed": [
+     "Ed Rush & Optical - Watermelon.mp3",
+     "Ed Rush & Optical - Mystery Machine.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-08",
+    "indexed_plays": 9,
+    "found": 8,
+    "missed": [
+     "b-cause_4_concern-give_it_2_em-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-09",
+    "indexed_plays": 12,
+    "found": 12,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-10",
+    "indexed_plays": 9,
+    "found": 8,
+    "missed": [
+     "Stakka & K.Tee - Auto Ignition.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-11",
+    "indexed_plays": 8,
+    "found": 8,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-12",
+    "indexed_plays": 10,
+    "found": 9,
+    "missed": [
+     "c-black_sun_empire-1800_contact-sour.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-13",
+    "indexed_plays": 11,
+    "found": 10,
+    "missed": [
+     "07 - Bad Company - Oxygen.mp3"
+    ],
+    "wrong": []
+   },
+   {
+    "mix": "mix-14",
+    "indexed_plays": 9,
+    "found": 9,
+    "missed": [],
+    "wrong": []
+   },
+   {
+    "mix": "mix-15",
+    "indexed_plays": 9,
+    "found": 8,
+    "missed": [
+     "B. falcon - china delight.mp3"
+    ],
+    "wrong": []
+   }
+  ],
   "d-1": [
    {
     "mix": "mix-00",
@@ -3648,15 +5079,16 @@
     26
    ],
    "counts": {
-    "no_right_candidate": 124,
+    "no_right_answer": 124,
     "right_strongest": 37,
-    "right_not_strongest": 1
+    "right_tied_or_outranked": 1
    },
    "no_answer_at_all_in_loose": 2,
    "median_right_score": 10.5,
+   "right_scores_at_least_min_score": 15,
    "max_right_score": 29,
    "queries": {
-    "no_right_candidate": [
+    "no_right_answer": [
      "000-+8",
      "001--8",
      "001--5",
@@ -3821,7 +5253,209 @@
      "054-+1",
      "056-+3"
     ],
-    "right_not_strongest": [
+    "right_tied_or_outranked": [
+     "049-+1"
+    ]
+   }
+  },
+  "Tr-2026": {
+   "seed": 2026,
+   "min_score": 13,
+   "missed": 169,
+   "missed_per_speed": [
+    22,
+    23,
+    23,
+    13,
+    5,
+    20,
+    20,
+    15,
+    28
+   ],
+   "counts": {
+    "no_right_answer": 124,
+    "right_strongest": 40,
+    "right_tied_or_outranked": 5
+   },
+   "no_answer_at_all_in_loose": 1,
+   "median_right_score": 10,
+   "right_scores_at_least_min_score": 12,
+   "max_right_score": 25,
+   "queries": {
+    "no_right_answer": [
+     "000-+8",
+     "001--8",
+     "001--5",
+     "001--3",
+     "001--1",
+     "002-+1",
+     "002-+3",
+     "003--5",
+     "003-+8",
+     "004--8",
+     "004--3",
+     "004-+3",
+     "004-+5",
+     "005--8",
+     "005--3",
+     "005-+5",
+     "005-+8",
+     "007--5",
+     "008--8",
+     "008--5",
+     "009--3",
+     "009-+1",
+     "009-+3",
+     "009-+8",
+     "010--8",
+     "010--5",
+     "012-+1",
+     "012-+3",
+     "012-+5",
+     "012-+8",
+     "013--8",
+     "013--5",
+     "013-+1",
+     "014--3",
+     "014-+5",
+     "014-+8",
+     "015--1",
+     "015-+3",
+     "015-+5",
+     "016--8",
+     "016--5",
+     "016--3",
+     "016--1",
+     "016-+0",
+     "016-+3",
+     "016-+5",
+     "016-+8",
+     "017-+1",
+     "018--8",
+     "018--5",
+     "018-+1",
+     "018-+3",
+     "018-+5",
+     "018-+8",
+     "020--1",
+     "020-+8",
+     "021--8",
+     "021--1",
+     "022--3",
+     "023--5",
+     "023--3",
+     "023-+8",
+     "024--1",
+     "024-+1",
+     "024-+3",
+     "024-+5",
+     "024-+8",
+     "025--5",
+     "025-+1",
+     "025-+3",
+     "025-+8",
+     "026--3",
+     "026-+1",
+     "026-+3",
+     "026-+5",
+     "027--3",
+     "028-+8",
+     "029--5",
+     "029--3",
+     "029--1",
+     "029-+0",
+     "029-+1",
+     "029-+5",
+     "029-+8",
+     "032--5",
+     "032--3",
+     "032-+5",
+     "032-+8",
+     "033--8",
+     "034--3",
+     "034-+5",
+     "036--8",
+     "036--1",
+     "036-+0",
+     "036-+1",
+     "036-+3",
+     "037--3",
+     "037--1",
+     "037-+1",
+     "037-+3",
+     "037-+8",
+     "039--5",
+     "039-+8",
+     "042-+8",
+     "045-+3",
+     "046--5",
+     "048--8",
+     "049--8",
+     "049--3",
+     "049-+3",
+     "049-+5",
+     "049-+8",
+     "050--8",
+     "050--5",
+     "050-+1",
+     "050-+3",
+     "051-+3",
+     "051-+8",
+     "052--8",
+     "052--3",
+     "052-+8",
+     "054--8",
+     "054-+8",
+     "055--5"
+    ],
+    "right_strongest": [
+     "000--3",
+     "000--1",
+     "000-+3",
+     "002--3",
+     "002-+8",
+     "009--8",
+     "009-+5",
+     "014-+1",
+     "017-+8",
+     "018--1",
+     "018-+0",
+     "021--5",
+     "023--8",
+     "023-+1",
+     "024--8",
+     "024--5",
+     "025--1",
+     "026-+8",
+     "029--8",
+     "030--5",
+     "030-+1",
+     "032--8",
+     "036--5",
+     "036--3",
+     "036-+8",
+     "037-+5",
+     "038--3",
+     "041--8",
+     "041--3",
+     "041-+8",
+     "043-+8",
+     "046--3",
+     "049--5",
+     "049--1",
+     "050--3",
+     "052--5",
+     "052-+3",
+     "054-+1",
+     "056-+3",
+     "058-+3"
+    ],
+    "right_tied_or_outranked": [
+     "000--5",
+     "000-+0",
+     "000-+1",
+     "038-+1",
      "049-+1"
     ]
    }

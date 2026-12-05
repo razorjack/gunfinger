@@ -418,7 +418,7 @@ printed answer's recall and wrong answers beside):
 | A1.1 | `PANAKO_QUERY_RANGE=1` | 319, 1 | 8 | 319 |
 | A1.2 | `PANAKO_QUERY_RANGE=3` | 331, 1 | 7 | 331 |
 | A1.3 | `PANAKO_QUERY_RANGE=4` | 336, 1 | 8 | 336 |
-| A1.4 | `PANAKO_QUERY_RANGE=6` | 223, 2 | 11 | 223 |
+| A1.4 | `PANAKO_QUERY_RANGE=6` | 338, 3 (first scored before the run ended: 223, 2; D11) | 11 | 338 |
 | A1.5 | `PANAKO_HIT_PART_DIVIDER=3` | 357, 4 | 13 | 356 |
 | A1.6 | `PANAKO_HIT_PART_DIVIDER=10` | 288, 3 | 13 | 288 |
 | A1.7 | `PANAKO_MIN_SEC_WITH_MATCH=0` | 363, 15 | 13 | 356 |
@@ -519,9 +519,74 @@ building).
   with 5 wrong answers scoring 13-15 (S* on 2029 itself would be 16:
   385). Added to 0311 as its own row.
 
+## D11, 13:07: the final review found a scoring error in group A
+
+- **What happened.** At 11:27 A1.4 (`PANAKO_QUERY_RANGE=6`) was scored
+  while its run was still writing its output: the score held its first
+  240 answers (223 recalled at S* = 11). The complete output gives **338
+  recalled, 3 wrong, S* = 11** (the partial score is kept as
+  `work/s90/summary-A1.4-partial.json`). A1's choice does not change
+  (A1.5, 356), but A2's registered order does: the range key's best A1
+  value is 6 (338), not 4 (336), and it beats duration 1 (336). The
+  registered path is share 0 (A2.1, 371, as run), then range 6, then
+  duration 1. The run on the wrong path added range 4 instead.
+- **What follows**, by the registration as written: A2.2' = A2.1 +
+  `PANAKO_QUERY_RANGE=6`, kept if it raises recall at its own S*; A2.3' =
+  the result + `PANAKO_MIN_MATCH_DURATION=1`, likewise. Group A's corrected
+  choice is the best of A1, A2.1, A2.2' and A2.3'. If it differs from
+  A2.3, group B runs again on it (the same four settings, 212 inputs as
+  before), and the corrected configuration T' is frozen in a commit and
+  confirmed on the same panels (seeds 2027, 2028, 2029, the development
+  mixes, the generated mixes) and the formats. The confirmation of T
+  (range 4) already run stays as evidence for that configuration, named
+  as such; T' is the session's registered result.
+- **13:08, A2 on the registered path.** A2.2' (A2.1 + `PANAKO_QUERY_RANGE=6`):
+  371 printed, 53 wrong (strongest 10), S* = 11, **368**: not kept. A2.3'
+  (A2.1 + `PANAKO_MIN_MATCH_DURATION=1`) has the same settings as the
+  earlier A2.2, whose run stands (runs are deterministic for a given index
+  and batch): 371, equal, not kept. **Group A's corrected choice: A2.1**,
+  `PANAKO_HIT_PART_DIVIDER=3` with `PANAKO_MIN_SEC_WITH_MATCH=0`, 371 at
+  S* = 13. Group B runs again on it (`qB1r.sh`, the same four settings).
+- **13:09-13:54, group B again on A2.1** (`qB1r.sh`; load 7-116, session
+  89's heavy runs had started): `PANAKO_TIME_MAX_FILTER_SIZE=15` 312 printed,
+  2,039 wrong (strongest 130), S* 131, **288**; `=10` no print, **0**;
+  `PANAKO_FREQ_MAX_FILTER_SIZE=51` 362, 1,586 wrong (38), S* 39, **350**;
+  `PANAKO_TRANSF_TIME_RESOLUTION=64` 285, 503 wrong (82), S* 83, **211**.
+  None beats 371; no B2; group B's choice: none. Prints of the 206 stored
+  files: 13.86 M, 0, 33.01 M, 5.79 M. Three settings stored exactly the
+  prints of their first runs; `PANAKO_FREQ_MAX_FILTER_SIZE=51` stored
+  33.01 M this time against 33.60 M at 11:43 (same 212 inputs, 206 stored,
+  8 processors both times; not looked into).
+- **T', frozen (13:55)**: Panako's defaults with `PANAKO_HIT_PART_DIVIDER=3`
+  and `PANAKO_MIN_SEC_WITH_MATCH=0`, the default extraction, at **S*_T' =
+  13**. This is the registered result. T (with `PANAKO_QUERY_RANGE=4`, S* =
+  12) stays as the configuration first confirmed, reported beside it.
+- **13:55-15:01, T''s confirmation** (`qC2.sh`, load 60-130 from other
+  sessions' runs, so every time is rough): seeds 2027, 2028, 2029 at 13:
+  319, 296, 370 (0, 0, 1 wrong); development mixes 11, 7, 7 (1 wrong:
+  nocny's Anthrax past its window, as under T); generated mixes 138 of 154,
+  0 wrong. The format renders, deleted at 13:00 to save space, were made
+  again by the same script (13:20); T''s formats at 13: W 395 (1 wrong,
+  score 14), M192 379, M128 374, WD 393. Every run exit 0, no exception.
+- **D12, 14:07, runs are not repeatable.** The defaults' M128 run on the
+  new renders printed the answer set of the 720-render sweep against 265
+  files (333), where the first M128 run at 12:09 had printed the set of the
+  262-file sweep (336); the new renders decode to the same samples. So D9's
+  "deterministic for a given index and batch" was wrong: runs give one of
+  (at least) two answer sets, unpredictably from their inputs, 3 recalls
+  apart net (0313). 0310 and 0313 now say so. A2.3' took A2.2's earlier
+  count (371) without a rerun; a rerun could differ by a few queries.
+- The final review's other findings were applied: `misses` validates query
+  names and reports ties apart; the documents name settings and measured
+  counts only (the scorer's docstring no longer explains Panako's time
+  factor; the launcher's note no longer describes JGaborator's temporary
+  files); 0310's loads per run and memory in MB (from KiB); 0311 says "212
+  inputs, 206 stored" for group B; the generated mixes' columns name their
+  thresholds; recordings per seed are 57-60.
+
 ## Appendix: the run scripts (in `work/s90/scripts/`, not committed; verbatim)
 
-Group A's stage A2 ran by hand, one command each (9 A1 runs from `qA1.sh`, then 3 A2 runs and, after D11, A2.2'; brief "Group A's result" and D11): `sh work/s90/scripts/run.sh sweep A2.N seed-2026-265 2026 AVAILABLE_PROCESSORS=8` with the keys of that row. The exploratory runs of 0313 used `run.sh query` and `run.sh sweep` the same way (`x-*` outputs).
+Group A's stage A2 ran by hand, one command each (9 A1 runs from `qA1.sh`, then A2.1-A2.3 and, after D11, A2.2'): `sh work/s90/scripts/run.sh sweep A2.N seed-2026-265 2026 AVAILABLE_PROCESSORS=8` with the keys of that row. The exploratory runs of 0313 used `run.sh query` and `run.sh sweep` the same way (`x-*` outputs), and T's one-processor cost run was `run.sh sweep T1-2026 seed-2026-265 2026` with T's keys and a 2 GB heap.
 
 `work/s90/scripts/run.sh`:
 
@@ -751,6 +816,43 @@ sh $R query T-2029 seed-2029-265 /home/razorjack/Projects/opensource/gunfinger/w
 echo "exit q2029 $(date '+%F %T')" > /home/razorjack/Projects/opensource/gunfinger/work/s90/q2029.done
 ```
 
+`work/s90/scripts/qB1r.sh`:
+
+```sh
+#!/bin/sh
+# Session 90, group B, stage B1 again after D11 (docs/brief-90.md): one extraction key at a time, group A's matching frozen.
+R=/home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh
+export PANAKO_HEAP=2g
+A="PANAKO_HIT_PART_DIVIDER=3 PANAKO_MIN_SEC_WITH_MATCH=0"
+b() { run=$1; shift
+  sh $R store seed-2026-$run /home/razorjack/Projects/opensource/gunfinger/work/panako/lists/265/index-seed-2026.txt cache-$run AVAILABLE_PROCESSORS=8 "$@"
+  sh $R sweep $run seed-2026-$run 2026 AVAILABLE_PROCESSORS=8 $A "$@"
+}
+b B1.1r PANAKO_TIME_MAX_FILTER_SIZE=15
+b B1.2r PANAKO_TIME_MAX_FILTER_SIZE=10
+b B1.3r PANAKO_FREQ_MAX_FILTER_SIZE=51
+b B1.4r PANAKO_TRANSF_TIME_RESOLUTION=64
+echo "exit qB1r $(date '+%F %T')" > /home/razorjack/Projects/opensource/gunfinger/work/s90/qB1r.done
+```
+
+`work/s90/scripts/qC2.sh`:
+
+```sh
+#!/bin/sh
+# Session 90, after D11: the confirmation of T' (frozen), its formats, and the exploratory opened run.
+R=/home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh
+export PANAKO_HEAP=2g
+T="PANAKO_HIT_PART_DIVIDER=3 PANAKO_MIN_SEC_WITH_MATCH=0"
+for seed in 2027 2028; do sh $R sweep Tr-$seed seed-$seed-265 $seed AVAILABLE_PROCESSORS=8 $T; done
+sh $R query Tr-2029 seed-2029-265 /home/razorjack/Projects/opensource/gunfinger/work/s90/gf/sweep/seed-2029/*.mp3 -- AVAILABLE_PROCESSORS=8 $T
+sh $R query fmt-d-M128-again seed-2026-265 /home/razorjack/Projects/opensource/gunfinger/work/s90/formats/M128/* -- AVAILABLE_PROCESSORS=8
+for form in W M192 M128 WD; do sh $R query fmt-Tr-$form seed-2026-265 /home/razorjack/Projects/opensource/gunfinger/work/s90/formats/$form/* -- AVAILABLE_PROCESSORS=8 $T; done
+for set in stakka-skynet-knowledge razorjack-2003-03-29 nocny-trans-vertical-2002-08-23; do sh $R monitor Tr all-265 $set $T; done
+sh $R mixes Tr seed-2026-265 $T
+sh $R sweep x-loose-r seed-2026-265 2026 AVAILABLE_PROCESSORS=8 $T PANAKO_MIN_HITS_UNFILTERED=1 PANAKO_MIN_HITS_FILTERED=0 PANAKO_MIN_MATCH_DURATION=0 PANAKO_MIN_TIME_FACTOR=0.5 PANAKO_MAX_TIME_FACTOR=2.0 PANAKO_MIN_FREQ_FACTOR=0.5 PANAKO_MAX_FREQ_FACTOR=2.0
+echo "exit qC2 $(date '+%F %T')" > /home/razorjack/Projects/opensource/gunfinger/work/s90/qC2.done
+```
+
 `work/s90/scripts/gf.sh`:
 
 ```sh
@@ -891,7 +993,7 @@ M=/home/razorjack/Projects/opensource/gunfinger
 WT=/home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4
 S=$M/work/s90/scores
 for name in stakka-skynet-knowledge razorjack-2003-03-29 nocny-trans-vertical-2002-08-23; do
-  for cfg in d:1 d:13 T:1 T:12; do
+  for cfg in d:1 d:13 T:1 T:12 Tr:1 Tr:13; do
     c=${cfg%:*}; t=${cfg#*:}
     python3 -I $WT/scripts/analysis/panako_compare.py --min-score $t scan $M $name $M/work/s90/out/monitor-$c-$name.out > $S/scan-$c-$t-$name.json
     python3 -I -c "
@@ -901,7 +1003,7 @@ for w in d['wrong']: print('    wrong', w)
 " $S/scan-$c-$t-$name.json "$name $c >=$t"
   done
 done
-for cfg in d:1 d:13 T:1 T:12; do
+for cfg in d:1 d:13 T:1 T:12 Tr:1 Tr:13; do
   c=${cfg%:*}; t=${cfg#*:}
   python3 -I $WT/scripts/analysis/panako_compare.py --min-score $t mixes $M $M/work/s90/out/mix-$c-mix-*.out > $S/mixes-$c-$t.json
   python3 -I -c "
@@ -956,46 +1058,3 @@ for f in sorted(os.listdir(S)):
 json.dump(data, open(out, "w"), indent=1)
 print(len(data["sweeps"]), len(data["scans"]), len(data["mixes"]))
 ```
-
-## D11, 13:07: the final review found a scoring error in group A
-
-- **What happened.** At 11:27 A1.4 (`PANAKO_QUERY_RANGE=6`) was scored
-  while its run was still writing its output: the score held its first
-  240 answers (223 recalled at S* = 11). The complete output gives **338
-  recalled, 3 wrong, S* = 11** (the partial score is kept as
-  `work/s90/summary-A1.4-partial.json`). A1's choice does not change
-  (A1.5, 356), but A2's registered order does: the range key's best A1
-  value is 6 (338), not 4 (336), and it beats duration 1 (336). The
-  registered path is share 0 (A2.1, 371, as run), then range 6, then
-  duration 1. The run on the wrong path added range 4 instead.
-- **What follows**, by the registration as written: A2.2' = A2.1 +
-  `PANAKO_QUERY_RANGE=6`, kept if it raises recall at its own S*; A2.3' =
-  the result + `PANAKO_MIN_MATCH_DURATION=1`, likewise. Group A's corrected
-  choice is the best of A1, A2.1, A2.2' and A2.3'. If it differs from
-  A2.3, group B runs again on it (the same four settings, 212 inputs as
-  before), and the corrected configuration T' is frozen in a commit and
-  confirmed on the same panels (seeds 2027, 2028, 2029, the development
-  mixes, the generated mixes) and the formats. The confirmation of T
-  (range 4) already run stays as evidence for that configuration, named
-  as such; T' is the session's registered result.
-- **13:08, A2 on the registered path.** A2.2' (A2.1 + `PANAKO_QUERY_RANGE=6`):
-  371 printed, 53 wrong (strongest 10), S* = 11, **368**: not kept. A2.3'
-  (A2.1 + `PANAKO_MIN_MATCH_DURATION=1`) has the same settings as the
-  earlier A2.2, whose run stands (runs are deterministic for a given index
-  and batch): 371, equal, not kept. **Group A's corrected choice: A2.1**,
-  `PANAKO_HIT_PART_DIVIDER=3` with `PANAKO_MIN_SEC_WITH_MATCH=0`, 371 at
-  S* = 13. Group B runs again on it (`qB1r.sh`, the same four settings).
-- **13:09-13:54, group B again on A2.1** (`qB1r.sh`; load 7-116, session
-  89's heavy runs had started): `PANAKO_TIME_MAX_FILTER_SIZE=15` 312 printed,
-  2,039 wrong (strongest 130), S* 131, **288**; `=10` no print, **0**;
-  `PANAKO_FREQ_MAX_FILTER_SIZE=51` 362, 1,586 wrong (38), S* 39, **350**;
-  `PANAKO_TRANSF_TIME_RESOLUTION=64` 285, 503 wrong (82), S* 83, **211**.
-  None beats 371; no B2; group B's choice: none. Prints of the 206 stored
-  files: 13.86 M, 0, 33.01 M, 5.79 M. Three settings stored exactly the
-  prints of their first runs; `PANAKO_FREQ_MAX_FILTER_SIZE=51` stored
-  33.01 M this time against 33.60 M at 11:43 (same 212 inputs, 206 stored,
-  8 processors both times; not looked into).
-- **T', frozen (13:55)**: Panako's defaults with `PANAKO_HIT_PART_DIVIDER=3`
-  and `PANAKO_MIN_SEC_WITH_MATCH=0`, the default extraction, at **S*_T' =
-  13**. This is the registered result. T (with `PANAKO_QUERY_RANGE=4`, S* =
-  12) stays as the configuration first confirmed, reported beside it.

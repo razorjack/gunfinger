@@ -1,40 +1,40 @@
 # 0313: what Panako's remaining misses are (exploratory)
 
-**Question.** Session 90: after tuning (0311) and the format (0312), what are the queries
-Panako still misses? Exploratory: not registered, decides nothing.
+**Question.** Session 90: how far do Panako's answers vary between runs, and what are the
+queries the tuned settings (0311's T') still miss? Exploratory: not registered, decides
+nothing.
 
-**Method.** Seed 2026 (540 indexed queries, 59 recordings), 265-file index. (1) Repeat
-runs at the defaults with other indexes and other batches of queries per `query` run.
-(2) T's misses at S*_T = 12, classed by a run of the 720 queries with the acceptance opened
-(T plus `PANAKO_MIN_HITS_UNFILTERED=1`, `PANAKO_MIN_HITS_FILTERED=0`,
+**Method.** Seed 2026 (540 indexed queries, 59 recordings), 265-file index. (1) Repeat runs
+at the defaults with the same and with other indexes and batches of queries per `query` run.
+(2) T''s misses at 13, classed by a run of the 720 queries with the acceptance opened (T'
+plus `PANAKO_MIN_HITS_UNFILTERED=1`, `PANAKO_MIN_HITS_FILTERED=0`,
 `PANAKO_MIN_MATCH_DURATION=0`, factors 0.5-2.0; `panako_compare.py misses`).
 
-**(1) Answers depend on the index and on the batch.** Each run is deterministic: the
-same index and the same list of queries print the same answers on 1 and 8 processors and
-when run again. But the 720 renders against the 262-file index and the 540 indexed
-renders alone against the 265-file index print identical answers, while the 720 against
-265 print other lines for 254 of the 540 queries (scores mostly) and recall 333, not 336.
-Draw 000 at 0% against the 265-file index: score 507 alone, and in a run with its four
-slower renders; no match within the 540-query run; no match alone against 262 files. The
-3 files that make 262 into 265 are named by no query and no answer. So answers move with
-things unrelated to them, by about 3 of 540 in recall; smaller differences (0311's A2.2
-against A2.1, the 4 ms delay at T in 0312) are not readable.
+**(1) Answers vary between runs.** Eight runs of seed 2026's renders at the defaults printed
+one of two answer sets, A (333 recalled) or C (336). A: the 720 renders against 265 files
+(three runs, on 1 and on 8 processors) and the 540 M128 renders at 14:05. C: the 720 renders
+against 262 files (twice), the 540 sweep renders alone against 265 files, and the same 540
+M128 renders at 12:09, which decode to the same samples as at 14:05. The two sets print
+other lines for 254 of the 540 queries (mostly scores); C loses 4 of A's recalls and gains
+7. Draw 000 at 0% scores 507 in some runs and gets no match in others. Which set a run gives
+was not predictable from its inputs. So a single run's recall is uncertain by a few queries,
+and differences of that size (0311's A2.2 against A2.1, the 4 ms delay at T' in 0312) are not
+readable.
 
-**(2) Most misses have no candidate.** T misses 162 queries of 46 recordings (none at every
-speed); per speed -8 ... +8: 24, 22, 24, 11, 7, 18, 14, 16, 26.
+**(2) T''s misses.** T' misses 169 queries of 48 recordings (none at every speed); per speed
+-8 ... +8: 22, 23, 23, 13, 5, 20, 20, 15, 28. In the opened run:
 
-| T's misses | Queries | Recordings | At 0% |
+| T''s misses at 13 | Queries | Recordings | At 0% |
 |---|--:|--:|--:|
-| No answer naming the right file, even with the acceptance opened | 124 | 42 | 5 |
-| The right file is the strongest answer, but scores below 12 | 37 | 25 | 2 |
-| The right file is answered, but another file scores higher | 1 | 1 | 0 |
+| No printed answer names the right file | 124 | 42 | 3 |
+| The right file is the strongest answer | 40 | 26 | 1 |
+| The right file ties with or scores below another file | 5 | 3 | 1 |
 
-Weak right answers score 10.5 at the median (29 at most); 2 of the 162 get no answer at all.
+Of the 40, 28 score below 13 in the opened run and 12 score 13-25 (median 11), so the opened
+settings also change which right answers pass. 1 of the 169 gets no answer at all.
 
-**Conclusion.** Three quarters of what T misses never becomes a candidate for the right
-file, so no acceptance setting recovers it; those misses lie mostly off speed (0312:
-lossless at T finds 55 of 60 at 0%, 36-37 at +-8%), and more prints (0311's group B) raise
-wrong answers' scores faster than right ones'. The other quarter is weak evidence just
-below the threshold the wrong answers set. The gap to Gunfinger is in how much evidence
-for the right recording survives a change of speed, not in the acceptance. Run-to-run
-sensitivity of about 3 of 540 bounds every comparison here.
+**Conclusion.** Three quarters of T''s misses get no answer naming the right file even with
+every acceptance setting opened as far as the runs tried; a quarter get a weak right answer.
+Those misses lie mostly at speeds other than 0% (0312). More prints (0311's group B) raised
+the strongest wrong scores more than the recall. Run-to-run variation of a few queries
+applies to every count here.

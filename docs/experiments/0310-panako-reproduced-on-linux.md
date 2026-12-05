@@ -22,11 +22,11 @@ Wrong: 0150's `018--8` (Phoenix as Kemal "Mechanizm", 12) and `038-+0` (SKC
 13, as 0150's, and every count is the same at S*; all 59 recordings recalled.
 
 **Why they differ.** (1) The queries are other files, rendered by another
-FFmpeg. (2) An answer depends on what else is indexed: the 262 and 265 indexes
-differ by 3 files no query or answer names, yet 7 queries are lost, 4 gained,
-and 240 right answers change score (draw 000 at 0%: none at 262, 507 at 265).
-Runs are deterministic per index (1 and 8 processors print identical answers).
-3 of 540 is within what 3 unrelated files cause: reproduced.
+FFmpeg. (2) Answers vary between runs: the 262 and 265 runs differ by 3 files no
+query or answer names, yet 7 queries are lost, 4 gained, and 240 right answers
+change score. Later repeats (0313) gave both of these answer sets for one and
+the same index, so the variation is the run's, not the 3 files'. 3 of 540 is
+within it: reproduced.
 
 | Cost, defaults, one processor (1-minute load) | here | 0150, the Mac |
 |---|---|---|
@@ -36,4 +36,4 @@ Runs are deterministic per index (1 and 8 processors print identical answers).
 | Sweep of 720 renders | 275 s wall, 304 s user, 26 s system, 520 MB (load 2.7-1.8); 8 processors: 45 s, 406 s, 653 MB (1.3-6.1) | 321 s wall |
 
 **Conclusion.** Reproduced (333-336 against 339, S* = 13). Tuning (0311) runs at
-265 files on 8 processors.
+265 files on 8 processors (the same answers as 1 processor in the check made).
