@@ -90,6 +90,19 @@ pub struct SearchOptions {
     /// go to the usual names, so run it in a scratch `--work` directory.
     #[arg(long, global = true, value_name = "RULE")]
     pub invariant_rule: Option<String>,
+    /// With --engine invariant, or with invariant-nas: confirm each
+    /// detection's event points at its alignment after the search (brief
+    /// 94, `invariant/confirm.rs`); detections report the confirmed
+    /// evidence as their hits. Reports go to `confirmed/` below the
+    /// invariant engine's usual directory, with `confirmations.jsonl`.
+    #[arg(long, global = true)]
+    pub invariant_confirm: bool,
+    /// With --invariant-confirm: the acceptance registered for the pass in
+    /// brief 95 (confirmed evidence of 585 in 2 windows, and at least half
+    /// the chain's eligible points confirmed; `confirm::ACCEPTED_RULE`) in
+    /// place of --invariant-rule. Reports go to `confirmed/accepted/`.
+    #[arg(long, global = true)]
+    pub invariant_accept: bool,
     /// Rungs searched by sweep, scan, robust and regress; the default is
     /// `identify`'s. Reports of other ladders go to `reports/ladder-<name>/`,
     /// so that calibrate and regress read one ladder at a time.
@@ -415,9 +428,14 @@ impl Harness {
     /// variant's directory when one is chosen.
     pub fn invariant_reports(&self) -> PathBuf {
         let reports = self.paths.work.join("reports").join("engine-invariant");
-        match &self.search.invariant_variant {
+        let reports = match &self.search.invariant_variant {
             Some(names) => reports.join(format!("variant-{names}")),
             None => reports,
+        };
+        match (self.search.invariant_confirm, self.search.invariant_accept) {
+            (true, true) => reports.join("confirmed").join("accepted"),
+            (true, false) => reports.join("confirmed"),
+            _ => reports,
         }
     }
 
@@ -446,6 +464,16 @@ impl Harness {
         if self.search.engine == Engine::Ladder {
             return Ok(None);
         }
+        let records = self.invariant_records_unconfirmed()?;
+        if let Some(records) = &records
+            && crate::invariant::confirm::chosen()
+        {
+            crate::invariant::confirm::provide(|| records.confirm_sources(&self.reports()))?;
+        }
+        Ok(records)
+    }
+
+    fn invariant_records_unconfirmed(&self) -> Result<Option<Records>, String> {
         let library = self.library()?;
         let store = self.invariant_store()?;
         let Some(ladder_store) = self.other_store()? else {

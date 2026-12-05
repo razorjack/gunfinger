@@ -11,6 +11,7 @@
 //! of version 0's choices are in
 //! `docs/research/2026-12-05-invariant-engine-design.md`.
 
+pub mod confirm;
 pub mod events;
 pub mod hash;
 pub mod index;
@@ -23,6 +24,7 @@ pub use lines::PitchRule;
 pub use profile::Profile;
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use crate::confidence::Pass;
 use crate::index::AssetId;
@@ -177,6 +179,19 @@ pub fn search_with(
     jobs: usize,
 ) -> Vec<Detection> {
     options.check(profile);
+    let lines = lines_of(index, fingerprints, profile, options, jobs);
+    search::detections_of(&lines, Pass::Invariant)
+}
+
+/// The lines of a query's fingerprints, window by window on `jobs`
+/// threads, sorted by asset and window.
+fn lines_of(
+    index: &Index,
+    fingerprints: &[Fingerprint],
+    profile: &Profile,
+    options: &Options,
+    jobs: usize,
+) -> Vec<Line> {
     let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
     let windows = windows_of(fingerprints, profile);
     let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
@@ -190,7 +205,77 @@ pub fn search_with(
     // asset, then window. The sort is stable, so the lines of one asset
     // and window keep their order, strongest first.
     lines.sort_by_key(|line| (line.asset, line.window));
-    search::detections_of(&lines, Pass::Invariant)
+    lines
+}
+
+/// A detection of the first pass with its chain confirmed (`confirm`).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Confirmed {
+    /// As the first pass found it, its evidence the first pass's.
+    pub detection: Detection,
+    pub check: confirm::Check,
+}
+
+impl Confirmed {
+    /// The detection with the confirmed evidence in place of its hits; its
+    /// windows stay the first pass's.
+    pub fn confirmed_detection(&self) -> Detection {
+        let mut detection = self.detection.clone();
+        detection.evidence.hits = self.check.evidence();
+        detection
+    }
+}
+
+/// `search_with`, then the confirmation pass on each detection of
+/// `min_first_hits` hits or more (`confirm::MIN_FIRST_HITS` in the
+/// harness), on `jobs` threads: its chain's
+/// lines checked against the event points `reference` gives for its asset
+/// (`None` leaves the detection out). `events` are the query's event
+/// points, the fingerprints' source, in a query of `length_steps` steps.
+/// Returns the confirmed detections in the first pass's order.
+#[allow(clippy::too_many_arguments)]
+pub fn search_confirmed(
+    index: &Index,
+    events: &[Peak],
+    length_steps: usize,
+    fingerprints: &[Fingerprint],
+    profile: &Profile,
+    options: &Options,
+    reference: &(dyn Fn(AssetId) -> Option<Arc<Vec<Peak>>> + Sync),
+    min_first_hits: u32,
+    jobs: usize,
+) -> Vec<Confirmed> {
+    options.check(profile);
+    let lines = lines_of(index, fingerprints, profile, options, jobs);
+    let candidates: Vec<(Detection, Vec<usize>)> =
+        search::chained_detections_of(&lines, Pass::Invariant)
+            .into_iter()
+            .filter(|(detection, _)| detection.evidence.hits >= min_first_hits)
+            .collect();
+    let query = confirm::QueryPoints::new(events, length_steps);
+    map_in_order(&candidates, jobs, |(detection, chain)| {
+        let points = reference(detection.asset)?;
+        let alignments: Vec<confirm::Alignment> = chain
+            .iter()
+            .map(|&line| {
+                let line = &lines[line];
+                confirm::Alignment::of_line(
+                    line.window,
+                    line.speed,
+                    lines::invariant_steps(profile, line.offset),
+                    line.playback,
+                    profile,
+                )
+            })
+            .collect();
+        Some(Confirmed {
+            detection: detection.clone(),
+            check: confirm::check(&query, &points, &alignments, profile),
+        })
+    })
+    .into_iter()
+    .flatten()
+    .collect()
 }
 
 /// The fingerprints of each window of query time that holds any, in
@@ -497,6 +582,72 @@ mod tests {
             // test is of the speed and the alignment, with a floor of hits
             // far below any rule's.
             assert!(best.evidence.hits >= 6, "{:?}", best.evidence);
+        }
+    }
+
+    #[test]
+    fn a_play_at_another_speed_confirms_most_of_its_points_and_its_decoys_few() {
+        // Synthetic bursts keep few hashes under a speed change (the
+        // search's tests above): a lower bound below the harness's.
+        const FEW_HITS: u32 = 4;
+        let front_end = FrontEnd::new(SMALL);
+        let audio = track(80.0, RATE);
+        let (first, second) = audio.split_at(40 * RATE as usize);
+        let records = [
+            record("first.mp3", first, &front_end),
+            record("second.mp3", second, &front_end),
+        ];
+        let index = Index::build(&records, &SMALL).unwrap();
+        let reference = |asset: AssetId| Some(Arc::new(records[asset.0 as usize].peaks.clone()));
+
+        for (speed, playback) in [(1.04, Playback::Turntable), (0.97, Playback::Turntable)] {
+            let query = played(first, speed, 4.0, 25.0, RATE);
+            let events = front_end.events(&query, 2);
+            let length = step_count(query.len(), &SMALL);
+            let fingerprints = fingerprints(&events, &SMALL);
+
+            let confirmed = search_confirmed(
+                &index,
+                &events,
+                length,
+                &fingerprints,
+                &SMALL,
+                &Options::default(),
+                &reference,
+                FEW_HITS,
+                2,
+            );
+
+            let best = &confirmed[0];
+            assert_eq!(best.detection.asset, AssetId(0));
+            assert_eq!(best.detection.playback, playback);
+            let check = &best.check;
+            let share = f64::from(check.confirmed()) / f64::from(check.eligible());
+            let chance: f64 = check
+                .lines
+                .iter()
+                .map(confirm::LineCheck::chance_share)
+                .sum::<f64>()
+                / check.lines.len() as f64;
+            assert!(check.eligible() > 300, "{speed}: {check:?}");
+            assert!(share > 0.6, "{speed}: share {share}");
+            assert!(chance < 0.15, "{speed}: chance {chance}");
+            let evidence = best.confirmed_detection().evidence;
+            assert_eq!(evidence.hits, check.evidence());
+            assert_eq!(evidence.windows, best.detection.evidence.windows);
+            assert!(
+                evidence.hits > 5 * best.detection.evidence.hits,
+                "{speed}: {evidence:?}"
+            );
+            // Only detections of the lower bound's hits or more are
+            // confirmed.
+            let first_pass = search(&index, &fingerprints, &SMALL, 2);
+            let kept = first_pass
+                .iter()
+                .filter(|found| found.evidence.hits >= FEW_HITS)
+                .count();
+            assert_eq!(confirmed.len(), kept);
+            assert_eq!(best.detection, first_pass[0]);
         }
     }
 

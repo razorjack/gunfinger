@@ -129,6 +129,29 @@ conservative option, write it down here and continue.
   Reports go to `confirmed/accepted/`. Without the option nothing
   changes, and without `--invariant-confirm` nothing of the pass runs.
 
+- D5 (20:45). The review (Codex `gpt-6.2-sol`, high) of the code
+  added since `83645db`: no finding in the calibration's reasoning (585
+  reproduced from 0360's data), none suggesting the fresh panels shaped
+  the candidate (the registration's commit `f3a66d8` precedes the first
+  fresh run in the queue log), none in the option checks, report
+  directories or scoring paths, and no output change with the option off
+  apart from `--help`, which lists the new flag (unavoidable for any
+  option). Taken: the share test sums its totals in `u64` (they summed
+  in `u32` before, which a synthetic chain could overflow); the flag's
+  help and the rule's comment say "confirmed evidence of 585", not "585
+  confirmed points"; a test comment's 0.9 corrected to 0.68. Recorded:
+  `robust`'s report keeps a wrong answer's evidence but not its file,
+  and the in-place commands log no query name (brief 94, D6), so on F4 a
+  confident detection of another recording is counted, and named where
+  the log can be joined to the report; C5's 1-window example cannot
+  occur, since the search keeps no chain of one line.
+- D6 (20:41). The sweep writes the panel it draws to
+  `docs/panels/sweep-seed-<seed>.json` when none exists, as for seeds
+  2027-2029: the new panels of seeds 2031 and 2032 are committed with
+  the session's documents (new files; no committed panel changes). The
+  first mixes run read the panel while the sweep was writing it and
+  failed at once; it was started again (the queue log).
+
 ## The candidate (step 1), frozen before any fresh panel is rendered or searched
 
 Build `work/bin/s95-a` (the commit that records this brief's code),
