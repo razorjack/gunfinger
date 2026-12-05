@@ -302,6 +302,16 @@ conservative option, write it down here and continue.
   `neighbours-intervals` (6 threads). `magnitude-only-12` waits for a
   free slot. Experiment 0340.
 
+- **D11. A check outside the registration (18:00).** The registered
+  combination holds `magnitude-none`, whose protocol (0343) names 166
+  related versions against version 0's 149 and so fails R2 (3), while
+  `neighbours-band` (141) and `query-dense` (147) meet R2. Their pair,
+  `neighbours-band+query-dense`, was not registered before these data
+  were read, and no fresh panel exists for it (the validation halves stay
+  unsearched), so it runs the protocol as a labelled check
+  (`work/s93/p-check-band-dense`) that informs the next step and cannot
+  be recommended in this session.
+
 ## Running now
 
 - 16:35: `work/s93/p-v0` (`scripts/invariant-protocol.sh v0 work/s93/p-v0
