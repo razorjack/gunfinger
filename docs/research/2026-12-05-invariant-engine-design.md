@@ -1,10 +1,9 @@
 # The invariant engine: the papers, their open points, version 0
 
-Session 89, 2026-12-05, written before any engine code (ADR 0026). Sources:
-Six & Leman 2014 and Six 2021 (`work/papers/`), read in full; Brown 1991
-and Brown & Puckette 1992 for the transform, as generally known (not read
-again today). No source code of any fingerprinting implementation was
-read, and nothing under `work/panako/`.
+Session 89, 2026-12-05, written before any engine code (ADR 0026).
+Sources: Six & Leman 2014 and Six 2021 (`work/papers/`), read in full;
+Brown & Puckette 1992 for the transform, as generally known. No source
+code of a fingerprinting implementation was read, nor `work/panako/`.
 
 ## 1. What the papers specify
 
@@ -58,10 +57,10 @@ read, and nothing under `work/panako/`.
   and query is constant or changes linearly along a true match; "a linear
   regression from the first matches to the last" with "some small margin"
   accepts matches.
-- *Storage* (§2): hashes in key order in a B-tree, which "facilitates
-  storing more fingerprints per second of audio".
-- *Evaluation* (§3): the text describes the software at one commit, so
-  every parameter it does not state is the software's.
+- *Storage and evaluation* (§2, §3): hashes in key order in a B-tree,
+  which "facilitates storing more fingerprints per second"; the text
+  describes the software at one commit, so every parameter it does not
+  state is the software's.
 
 ## 2. What the papers leave open
 
@@ -210,12 +209,11 @@ identifier), `transform.rs` (kernels, one frame at a time), `events.rs`
 **Profile and store.** A store of its own, in the ladder's record format
 (`GUNFPEAK`, version 2), so skip notes, tags and `library.txt` work
 unchanged; today's is `work/invariant/peaks-262/`. A record's peak is an
-event point: the step in `frame` (no fraction), the bin in `bin`, the
-level plus 100 dB in `magnitude`. The identifier names every parameter
-of O1-O9 (`events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360
-...`), so no ladder record is ever current for it, nor the reverse. Event
-points are the source of truth (ADR 0003): partners, quota and hash are
-derived, under a design tag of their own (`triplets-v0 ...`).
+event point: the step in `frame`, the bin in `bin`, the level plus
+100 dB in `magnitude`. The identifier names every parameter of O1-O9
+(`events-v0 rate=8000 step=64 cq=72/oct ...`), so no ladder record is
+current for it, nor the reverse. Event points are the source of truth
+(ADR 0003): partners, quota and hash are derived (`triplets-v0 ...`).
 
 **Hash**, 25 bits of a `u32`, most significant first (2021's order):
 
@@ -307,20 +305,17 @@ step 4b.
 
 ## 7. Today's measurements, and what counts as working
 
-4a as above (0299). 4b: the store of the 262-track library and its
-index: time, event points and postings per second, bytes per posting,
-bucket occupancy, the share of event points and fingerprints per octave
-(0300). 4c: sweep seed 2026 in a scratch work directory, under a
-provisional acceptance registered before the run, beside the ladder on
-the same renders and the baseline's figures; then the three development
-mixes if time allows (0301, 0302). 4d: analysis and search time per
-query, beside the ladder's (0303).
+4a as above (0299). 4b: the 262-track library's store and index: time,
+event points and postings per second, bytes per posting, bucket
+occupancy, the shares per octave (0300). 4c: sweep seed 2026 in a
+scratch work directory, under a provisional acceptance registered before
+the run, beside the ladder's figures; the three development mixes if
+time allows (0301, 0302). 4d: analysis and search time per query (0303).
 
 Version 0 works when it is correct end to end, which is not a product
 bar: a file searched against itself returns its own fingerprints; the
 synthetic changes of speed, pitch and both leave the hash unchanged; at
-speed 0 the sweep's indexed queries are answered with the right file
-and a speed within 0.5 points; and recall falls with speed no faster
-than 4a's hits per second explain. For scale, the authors' software at
-its defaults answered 59% of these sweeps' queries (experiment 0150).
-What version 0 answers beyond that is the result, as it falls.
+speed 0 the sweep's indexed queries name the right file at a speed
+within 0.5 points; and recall falls with speed no faster than 4a's hits
+per second explain. For scale, the authors' software at its defaults
+answered 59% of these sweeps' queries (experiment 0150).

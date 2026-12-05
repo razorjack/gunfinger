@@ -131,7 +131,7 @@ rough.
   & Puckette (1992) as they are generally known; if they are downloaded
   and read today, `docs/references.md` gains entries, and otherwise it
   says they were not read again.
-- **12:05. The design note** (`docs/research/2026-12-05-invariant-engine-design.md`)
+- **11:05. The design note** (`docs/research/2026-12-05-invariant-engine-design.md`)
   holds version 0's choice for each of the 26 open points, with its
   reason. The ones taken with the least support from the papers: 72 bins
   per octave with Brown's Q (O3, O4); partners chosen as the two loudest
@@ -140,11 +140,11 @@ rough.
   41 speeds as slopes per asset and window, then the existing chains
   (O20-O23). The tile's ΔT is fixed from the library's density before
   any matching result (O7).
-- **12:05. The transform** is Brown & Puckette's (one real FFT per step
+- **11:05. The transform** is Brown & Puckette's (one real FFT per step
   and sparse kernels), since `realfft` has no complex transform and no
   crate may be added. The non-stationary Gabor transform is a variant
   for cost.
-- **12:05. The software's configuration** was not opened (it is under
+- **11:05. The software's configuration** was not opened (it is under
   `work/panako/`). If the orchestrator relays documented values for the
   open points before the code is written, version 0 takes them where the
   note says so, and this brief records which.
