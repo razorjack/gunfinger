@@ -146,7 +146,6 @@ pub fn search(index: &Index, fingerprints: &[Fingerprint], profile: &Profile) ->
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::confidence::Confidence;
     use crate::index::AssetId;
     use crate::library::{Asset, Timestamp};
     use crate::search::test_audio::{played, track};
@@ -245,7 +244,10 @@ mod tests {
         assert!((best.track_start_seconds - best.start_seconds - 7.0).abs() < 0.1);
         assert_eq!(best.evidence.pass, Pass::Invariant);
         assert_eq!(best.evidence.windows, 3);
-        assert_eq!(best.evidence.confidence(), Confidence::Confident);
+        // Synthetic tones keep far fewer hashes than music: the tests of the
+        // search check a count, not the rule calibrated on the library
+        // (`INVARIANT_RULE`).
+        assert!(best.evidence.hits >= 12, "{:?}", best.evidence);
         assert!(detections.iter().all(|other| other.asset == AssetId(1)));
     }
 
@@ -277,11 +279,7 @@ mod tests {
         assert_eq!(best.asset, AssetId(1));
         assert!((best.speed.0 - 1.0).abs() < 0.004, "speed {}", best.speed.0);
         assert!((best.track_start_seconds - best.start_seconds - 7.0).abs() < 0.1);
-        assert!(
-            best.evidence.confidence() >= Confidence::Possible,
-            "{:?}",
-            best.evidence
-        );
+        assert!(best.evidence.hits >= 6, "{:?}", best.evidence);
     }
 
     #[test]
@@ -308,12 +306,9 @@ mod tests {
             let track_at_start = best.track_start_seconds - speed * best.start_seconds;
             assert!((track_at_start - 4.0).abs() < 0.2, "{track_at_start} s");
             // Synthetic bursts keep few hashes under a speed change: the
-            // test is of the speed and the alignment, not of a count.
-            assert!(
-                best.evidence.confidence() >= Confidence::Possible,
-                "{:?}",
-                best.evidence
-            );
+            // test is of the speed and the alignment, with a floor of hits
+            // far below any rule's.
+            assert!(best.evidence.hits >= 6, "{:?}", best.evidence);
         }
     }
 

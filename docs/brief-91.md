@@ -189,3 +189,12 @@ generated-mix seed; `shared-mixes`; `seconds`; the shared panel 2.
   0291 or `docs/same-titles.txt`; anything else counts as unrelated),
   rounded up to a multiple of 5, and the tier exists only if P is
   below H; otherwise there is no possible tier (P = H).
+- D9 (13:55, step 2). The procedure of D8 on the calibration set
+  (experiment 0304) gives confident at 40 hits in 3 windows, possible
+  from 35, set as `INVARIANT_RULE` in `crates/gunfinger-core/src/confidence.rs`
+  (outside `invariant/`). Three end-to-end tests on synthetic tones in
+  `crates/gunfinger-core/src/invariant.rs` asserted levels of the
+  provisional rule; they now assert the same floors of hits (12 in 3
+  windows, 6), since a calibrated rule is not what they test. Reviewed
+  by Codex `gpt-6.2-sol`, high: no blocking findings; two comments
+  clarified.

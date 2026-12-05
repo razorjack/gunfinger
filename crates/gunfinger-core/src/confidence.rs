@@ -82,15 +82,20 @@ pub const FITTED_RULE: Rule = Rule {
     min_possible_hits: MIN_POSSIBLE_HITS,
 };
 
-/// The invariant engine's provisional acceptance (brief 89), registered
-/// before its first sweep and not a product rule: three windows as the
-/// ladder's rules, and four hits a window, the upper of the "three or
-/// four" matches per identifier of Six & Leman (2014, §2.6). Its rule
-/// comes from the measured null, by the procedure of `docs/calibration.md`.
+/// The invariant engine's rule (brief 91, experiment 0304), registered
+/// for the harness's measurements and not a product rule. Set by the
+/// procedure of `docs/calibration.md` on sweep seed 2026, the development
+/// scan and its leave-outs (84 recordings): about twice the strongest
+/// false candidate (20 hits, the passage the Stakka remix of Clockwork
+/// shares with the original) and below the weakest identifying detection
+/// (47 hits, a 30 s excerpt at +8%); three windows as the ladder's rules.
+/// The possible tier is about twice the strongest false candidate without
+/// a documented remix or version relation to the played recording (16
+/// hits).
 pub const INVARIANT_RULE: Rule = Rule {
-    min_hits: 12,
+    min_hits: 40,
     min_windows: MIN_WINDOWS,
-    min_possible_hits: 6,
+    min_possible_hits: 35,
 };
 
 impl Pass {
