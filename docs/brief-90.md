@@ -339,3 +339,19 @@ per-file fingerprinting, from `store`'s per-file lines, against 0150's
 seed 2026 on one processor (wall, user and system CPU, maximum resident
 memory from `/usr/bin/time -v`), and the same for T. Times measured
 while session 89 builds or tests are rough.
+
+## The first review (11:05-11:20): the scorer, before any tuned count
+
+Codex `gpt-6.2-sol` at reasoning effort high, read-only, reviewed the
+uncommitted `panako_compare.py` against the pre-registration and A1-A11.
+Five findings, all fixed before the commit: `summary --min-score` could
+replace the run's S* by the requested threshold (S* now comes from every
+printed answer; the requested threshold is reported apart, with its own
+per-speed and recording counts); a speed error of exactly one point could
+fall outside the inclusive limit through floating point (a 1e-9 slack, one
+test for strict recall and for the list of other positions); a no-answer
+line with blank fields could raise before being skipped (the match path
+and the score are checked first); the list of other positions now carries
+the frequency factor beside the time factor. It found nothing wrong in the
+WAV truth keys, the denominators, the clusters, held-out wrong answers or
+the Linux paths (the scratch sweep reports did not exist yet).
