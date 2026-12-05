@@ -956,3 +956,25 @@ for f in sorted(os.listdir(S)):
 json.dump(data, open(out, "w"), indent=1)
 print(len(data["sweeps"]), len(data["scans"]), len(data["mixes"]))
 ```
+
+## D11, 13:07: the final review found a scoring error in group A
+
+- **What happened.** At 11:27 A1.4 (`PANAKO_QUERY_RANGE=6`) was scored
+  while its run was still writing its output: the score held its first
+  240 answers (223 recalled at S* = 11). The complete output gives **338
+  recalled, 3 wrong, S* = 11** (the partial score is kept as
+  `work/s90/summary-A1.4-partial.json`). A1's choice does not change
+  (A1.5, 356), but A2's registered order does: the range key's best A1
+  value is 6 (338), not 4 (336), and it beats duration 1 (336). The
+  registered path is share 0 (A2.1, 371, as run), then range 6, then
+  duration 1. The run on the wrong path added range 4 instead.
+- **What follows**, by the registration as written: A2.2' = A2.1 +
+  `PANAKO_QUERY_RANGE=6`, kept if it raises recall at its own S*; A2.3' =
+  the result + `PANAKO_MIN_MATCH_DURATION=1`, likewise. Group A's corrected
+  choice is the best of A1, A2.1, A2.2' and A2.3'. If it differs from
+  A2.3, group B runs again on it (the same four settings, 212 inputs as
+  before), and the corrected configuration T' is frozen in a commit and
+  confirmed on the same panels (seeds 2027, 2028, 2029, the development
+  mixes, the generated mixes) and the formats. The confirmation of T
+  (range 4) already run stays as evidence for that configuration, named
+  as such; T' is the session's registered result.
