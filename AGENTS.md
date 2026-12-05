@@ -134,7 +134,11 @@ the two opt-in variants that brief 93 kept, a lookup of neighbouring
 classes and bands and a query without its quota), `index` files the hashes in
 buckets with the time ratio in the posting, for near-exact lookups, and
 `lines` aligns one asset's hits in one window by trying the ladder's
-speeds as slopes. Its lines go through `search`'s `chains`, and its
+speeds as slopes. `index::Builder` builds the index in batches of records, so a
+collection never sits in memory at once; the search runs a query's
+windows on threads. `invariant::Options` holds the opt-in changes of
+session 92, both off by default: `PitchRule::Tied` and a bucket limit
+(`Index::fullest_cut`). Its lines go through `search`'s `chains`, and its
 detections carry `Pass::Invariant`. Event points are kept in the peak
 store's record format, in a store of their own; `engine` names the two
 engines for `indexing`.
@@ -240,7 +244,8 @@ writes it beside the saved index, `--set-aside-from` applies it, and
 `--replay-index`, `--replay-leave-out` re-create a prune in memory from a
 saved index (session 88; ADR 0014's share stays the default).
 `invariant` runs the second engine (ADR 0026): `invariant-store` fills
-its store, `invariant-stats` measures its index, `event-density`
+its store (`--sources-from` fills it with the files a ladder store holds
+records of, such as the NAS collection's), `invariant-stats` measures its index, `event-density`
 calibrates the tile, `event-survival` (`invariant::survival`) counts
 event points and hashes that survive a change of speed without a
 search, `query-cost` times a query for either engine, and the global
@@ -251,6 +256,9 @@ ladder's index as before and an invariant index of the same assets in
 the same order beside it, so the command scores both alike (`seconds`
 reads the invariant mixes reports); `invariant-other-store` gives a few
 files of the other library invariant records for `shared`.
+`invariant-nas` (`commands/invariant_scale.rs`, `invariant::scale`)
+runs the invariant engine at the size of the other library by the
+padding protocol (ADR 0014): `stats`, `sweep`, `scan` and `cost`.
 `invariant::margin` is `calibrate --engine invariant`. `sweep --speeds
 half-bin|key-lock` plays the panel at the half-bin speeds or key-locked,
 for either engine (brief 91). `invariant::variant` names the hash's

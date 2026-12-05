@@ -168,14 +168,23 @@ Each session takes the first item it can do without a pending decision.
     and names remixes and VIPs confidently more often than the ladder
     when the played file is not indexed (shared panel 2: 46 queries
     against 6).
+    *Session 92 (0330-0335):* version 0 at the NAS collection's size
+    (40,688 files) answers as the ladder does (540 of 540 indexed
+    sweep queries, 40 of 40 tracks) and searches an hour of mix in about the
+    ladder's time on 32 jobs, but its weakest right answers (47-54 hits)
+    sit just above its strongest other detections (35-43), against the
+    ladder's factor of 7 in the sweep; the pitch tied to the speed and
+    the fullest buckets set aside both fail their registrations.
     *Session 93 (0340-0345):* a protocol command; five of eight
     variants passed the screening, and under the protocol, each under
     its own derived rule (50 hits), `query-dense` (5,000 right, 0 wrong,
     147 related; version 0 4,950, 0, 149) is recommended as version 1
     by the registered criterion; it needs no new store.
-    Next: session 92 at NAS scale; then adopting `query-dense` with its
-    rule derived at NAS scale, and a minimum span in place of 3 windows
-    ("Matching", "The invariant engine").
+    Next: adopting `query-dense` with its rule derived at NAS scale,
+    and a minimum span in place of 3 windows; the variants and any
+    second pass measured at NAS scale as well as at 262 tracks, since
+    the margin there is what version 0 lacks ("Matching", "The
+    invariant engine").
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -511,6 +520,18 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   causes: the window condition (13 of the 14 lost mix plays, 20-38 s, and most
   sweep misses have hits in 2 windows) and the low octaves (high-pass
   and broadcast remove where 41% of its triplets lie).
+  At NAS scale (session 92, 0330-0335) version 0 answers every indexed sweep
+  query and development-mix track, as the ladder, with each query's
+  own file keeping its hits from 262 tracks, but 93% of the (asset,
+  window) pairs in which a query has any hit hold 3 hits or more, and the
+  strongest other detections (43 hits in the sweep, 35 in Nocny) come
+  within a few hits of the weakest right answers (47, 54); the ladder
+  keeps 704 against 100. Tying the pitch to the speed (0332) removes
+  four in five chance detections but not the related recordings at the
+  top; setting aside the fullest 1% of buckets (0333) makes the search
+  five to ten times faster and removes chance hits faster than right
+  ones on the whole, but some right answers lose most of their hits and
+  3 answers are lost.
   *Session 93 (0340-0345):* one command runs the protocol for a
   profile and derives its rule by 0304's procedure
   (`scripts/invariant-protocol.sh`; it reproduces version 0's 4,950
@@ -540,12 +561,12 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   refined in frequency), and the pair of `neighbours-band` and
   `query-dense` registered and tested on panels it was not chosen on
   (0345 is a labelled check only); (4) chains that tolerate an offset
-  jump (needle skips); (5) NAS scale (session 92): a stricter first
-  filter, the fullest buckets, a saved index; (6) a second pass at the
+  jump (needle skips); (5) at NAS scale (session 92 measured version
+  0 there): a stricter first filter, a saved index; (6) a second pass at the
   fitted speed, or the ladder's verifier, over the event points; (7) a
   cheaper transform and a leaner posting; (8) the authors' documented
   configuration beside ours, once session 90's benchmark is in.
-  Evidence: 0299-0309, 0320, 0340-0345; 0001, 0014, 0150.
+  Evidence: 0299-0309, 0320, 0330-0335, 0340-0345; 0001, 0014, 0150.
 
 ## Evaluation
 

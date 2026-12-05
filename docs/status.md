@@ -600,6 +600,35 @@ engine, the product's output and the ladder's stores did not change.
   play's ends first, then the low octaves.
 - Final checks are in the notes, section "Session 91".
 
+## 2026-12-05: session 92, the invariant engine at the NAS collection's size
+
+Brief `docs/brief-92.md`, checklist `docs/session-92-checklist.md`,
+notes "Session 92"; experiments 0330-0335. Version 0 of the invariant
+engine ran at the NAS collection's size beside the ladder's NAS-scale
+baseline, under experiment 0304's rule. The ladder engine, the
+product's output, the ladder's stores and the NAS clusters did not
+change.
+
+- The invariant store of the NAS collection is built:
+  `work/invariant/peaks-nas/`, 40,666 records, 3.76 GB
+  (`invariant-store --sources-from`). `invariant-nas` runs the
+  padding protocol's sweep, scans, index statistics and query cost.
+- Version 0 runs at this size without a limit reached: 302.6 million
+  postings in 2.42 GB, an index build of 141 s, 8.4 GB with a sweep, and
+  a search of 19.5-24.4 s per hour of mix on 32 jobs, about the
+  ladder's (0330, 0334).
+- It answers every indexed query of the sweep (540) and every
+  referenced track of the three development mixes (40), as the ladder,
+  with no wrong answer but a remix both engines name. Its margin is
+  what it loses: the weakest right answers (47 hits in the sweep, 54 in
+  a mix) sit just above the strongest other detections (43 and 35),
+  where the ladder keeps 7 times in the sweep (0331, 0335).
+- Both registered changes fail: the pitch tied to the speed removes
+  four in five chance detections but not the strongest, which are
+  related recordings (0332); setting aside the fullest 1% of buckets
+  makes the search five to ten times faster but loses 3 answers (0333). The
+  search with its windows on threads changes no detection (0334).
+
 ## 2026-12-05: session 93, the invariant engine's first registered variants
 
 Brief `docs/brief-93.md`, checklist `docs/session-93-checklist.md`,
