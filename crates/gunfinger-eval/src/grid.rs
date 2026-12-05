@@ -158,6 +158,7 @@ pub fn run(
         index: &index,
         ladder: options.ladder,
         matching: options.matching,
+        in_place: None,
         verifier: verifier.as_ref(),
         fault: None,
     };
@@ -436,6 +437,7 @@ mod tests {
             windows: 3,
             hits: 300,
             fitted: true,
+            invariant: false,
             verified: None,
         }
     }
@@ -513,6 +515,7 @@ mod tests {
             windows: 2,
             hits: 450,
             fitted: false,
+            invariant: false,
             verified: None,
         };
 

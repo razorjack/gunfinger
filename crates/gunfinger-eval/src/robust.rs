@@ -22,6 +22,7 @@ use gunfinger_core::store::PeakStore;
 use serde::{Deserialize, Serialize};
 
 use crate::clusters::Clusters;
+use crate::invariant::in_place::{Records, search_either, searched_with};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::platform::Platform;
@@ -461,6 +462,9 @@ pub struct Options<'a> {
     /// What is added to the index to measure a larger library.
     pub padding: &'a Padding,
     pub matching: &'a Matching,
+    /// Under `--engine invariant`, the invariant engine's records: it
+    /// searches in place of the ladder (`invariant::in_place`).
+    pub invariant: Option<&'a Records>,
     /// Measure every detection with the peak verifier.
     pub verify: bool,
     /// What is searched of each query.
@@ -485,6 +489,7 @@ pub fn run(
         ladder,
         padding,
         matching,
+        invariant,
         verify,
         query_channels,
         same_titles,
@@ -502,6 +507,9 @@ pub fn run(
     let index = matching.index(padding.index(&records, &profile, &plan.held_out)?);
     same_titles.warn_outside(&index, &plan.held_out);
     drop(records);
+    let in_place = invariant
+        .map(|records| records.in_place(&index))
+        .transpose()?;
     let draws = searched_draws(&plan);
     let dir = work.join("robust").join(format!("seed-{seed}"));
     let speech = speech_samples(&dir)?;
@@ -515,7 +523,9 @@ pub fn run(
             choice => QueryAudio::Mono(choice.decode(&job.path, profile.sample_rate)?),
         };
         let started = Instant::now();
-        let detections = matching.search_audio(&index, &audio, ladder, 1);
+        let detections = search_either(in_place.as_ref(), &audio, 1, || {
+            matching.search_audio(&index, &audio, ladder, 1)
+        })?;
         let search_seconds = started.elapsed().as_secs_f64();
         let own = clusters.cluster_of(&job.draw.asset);
         let own_title = same_titles.credited(clusters, &own);
@@ -1190,8 +1200,9 @@ fn summarise(conditions: &[Condition], queries: &[QueryResult]) -> Vec<Row> {
 
 pub fn print_summary(report: &RobustReport) {
     println!(
-        "robustness, seed {}, {} ladder: {INDEXED} indexed and {HELD_OUT} held-out excerpts per row",
-        report.seed, report.ladder
+        "robustness, seed {}, {}: {INDEXED} indexed and {HELD_OUT} held-out excerpts per row",
+        report.seed,
+        searched_with(&report.ladder)
     );
     println!(
         "{:<22} {:>6} {:>9} {:>9} {:>8} {:>6} {:>6} {:>7} {:>9} {:>7}",

@@ -24,7 +24,7 @@ use serde::Serialize;
 use crate::clusters::Clusters;
 use crate::manifest::Set;
 use crate::mixes::{MixFound, PlannedMix};
-use crate::scoring::{Found, evidence};
+use crate::scoring::{Found, stored_evidence};
 
 /// The confident rule detections are levelled by.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -68,11 +68,13 @@ pub struct Segment {
     pub windows: u32,
     pub hits: u32,
     pub fitted: bool,
+    /// Counted by the invariant engine (brief 91).
+    pub invariant: bool,
 }
 
 impl Segment {
     fn evidence(&self) -> Evidence {
-        evidence(self.windows, self.hits, self.fitted)
+        stored_evidence(self.windows, self.hits, self.fitted, self.invariant)
     }
 }
 
@@ -217,10 +219,13 @@ impl From<&MixFound> for Segment {
             windows: found.windows,
             hits: found.hits,
             fitted: found.fitted,
+            invariant: found.invariant,
         }
     }
 }
 
+/// A scan's detection: the ladder's, since the invariant engine's scans
+/// keep a report of their own.
 impl From<&Found> for Segment {
     fn from(found: &Found) -> Segment {
         Segment {
@@ -230,6 +235,7 @@ impl From<&Found> for Segment {
             windows: found.windows,
             hits: found.hits,
             fitted: found.fitted,
+            invariant: false,
         }
     }
 }
@@ -450,6 +456,7 @@ pub fn labels(segments: &[Segment], rule: Rule) -> Vec<Label<'_>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::scoring::evidence;
 
     fn truth(asset: &str, start_seconds: f64, end_seconds: f64, in_library: bool) -> Truth {
         Truth {
@@ -474,6 +481,7 @@ mod tests {
             windows,
             hits,
             fitted: true,
+            invariant: false,
         }
     }
 

@@ -23,6 +23,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::clusters::Clusters;
 use crate::files::read_json;
+use crate::invariant::in_place::{InPlace, Records, search_either, searched_with};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::render::{
@@ -31,7 +32,7 @@ use crate::render::{
 };
 use crate::rng::Rng;
 use crate::robust::{Fault, faulted};
-use crate::scoring::{Level, evidence};
+use crate::scoring::{Level, stored_evidence};
 use crate::shared::Roots;
 use crate::sweep::Plan;
 use crate::tempo::{Structure, beat_period, onset_envelope};
@@ -523,6 +524,9 @@ pub struct MixFound {
     /// Counted by the second pass (`Pass::Fitted`).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub fitted: bool,
+    /// Counted by the invariant engine (`Pass::Invariant`, brief 91).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub invariant: bool,
     /// The peak verifier's measures, with `--verify`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub verified: Option<Verification>,
@@ -539,12 +543,13 @@ impl MixFound {
             windows: detection.evidence.windows,
             hits: detection.evidence.hits,
             fitted: detection.evidence.pass == Pass::Fitted,
+            invariant: detection.evidence.pass == Pass::Invariant,
             verified,
         }
     }
 
     pub fn confidence(&self) -> Confidence {
-        evidence(self.windows, self.hits, self.fitted).confidence()
+        stored_evidence(self.windows, self.hits, self.fitted, self.invariant).confidence()
     }
 
     fn overlaps(&self, play: &PlannedPlay) -> bool {
@@ -1382,6 +1387,9 @@ pub struct Options<'a> {
     pub matching: &'a Matching,
     /// The other library's records beside the corpus's (`--other-peaks-dir`).
     pub padding: &'a Padding,
+    /// Under `--engine invariant`, the invariant engine's records: it
+    /// searches in place of the ladder (`invariant::in_place`).
+    pub invariant: Option<&'a Records>,
     /// Measure every detection with the peak verifier.
     pub verify: bool,
     /// Search each confident play's span again with what it explains
@@ -1756,10 +1764,15 @@ pub fn run(
             mix.map(|mix| (mix, path))
         })
         .collect::<Result<_, _>>()?;
+    let in_place = options
+        .invariant
+        .map(|records| records.in_place(index))
+        .transpose()?;
     let searcher = Searcher {
         index,
         ladder: options.ladder,
         matching: options.matching,
+        in_place: in_place.as_ref(),
         verifier: verifier.as_ref(),
         fault: options.kind.stereo_fault(),
     };
@@ -1827,6 +1840,9 @@ pub struct Searcher<'a> {
     pub index: &'a Index,
     pub ladder: &'a [Rung],
     pub matching: &'a Matching,
+    /// The invariant engine in place of the ladder, under `--engine
+    /// invariant`.
+    pub in_place: Option<&'a InPlace<'a>>,
     pub verifier: Option<&'a Verifier<'a>>,
     /// The stereo fault the mixes are rendered with (`render`).
     pub fault: Option<Fault>,
@@ -1883,22 +1899,24 @@ pub fn search_mix(
         index,
         ladder,
         matching,
+        in_place,
         verifier,
         fault,
     } = *searcher;
     render_once(mix, roots, fault, path)?;
     let profile = matching.profile();
     let audio = matching.decode_query(path)?;
-    let detections: Vec<MixFound> = matching
-        .search_audio(index, &audio, ladder, 1)
-        .iter()
-        .map(|detection| {
-            let verified = verifier.zip(audio.mono()).and_then(|(verifier, samples)| {
-                verifier.verify(index, detection, samples, &profile)
-            });
-            MixFound::new(index, detection, verified)
-        })
-        .collect();
+    let detections: Vec<MixFound> = search_either(in_place, &audio, 1, || {
+        matching.search_audio(index, &audio, ladder, 1)
+    })?
+    .iter()
+    .map(|detection| {
+        let verified = verifier
+            .zip(audio.mono())
+            .and_then(|(verifier, samples)| verifier.verify(index, detection, samples, &profile));
+        MixFound::new(index, detection, verified)
+    })
+    .collect();
     Ok(MixResult {
         mix: mix.clone(),
         score: score(mix, &detections, clusters, titles),
@@ -1915,9 +1933,9 @@ pub fn print_summary(report: &MixesReport, kind: MixKind) {
     let indexed: Vec<&&PlayScore> = plays.iter().filter(|play| !play.truth.held_out).collect();
     let count = |level: Level| indexed.iter().filter(|play| play.level == level).count();
     println!(
-        "generated mixes, seed {}, {} ladder: {} mixes, {} plays of indexed tracks, {} of held-out ones",
+        "generated mixes, seed {}, {}: {} mixes, {} plays of indexed tracks, {} of held-out ones",
         report.seed,
-        report.ladder,
+        searched_with(&report.ladder),
         report.mixes.len(),
         indexed.len(),
         plays.len() - indexed.len()
@@ -2142,6 +2160,7 @@ mod tests {
             windows: 4,
             hits,
             fitted: false,
+            invariant: false,
             verified: None,
         }
     }

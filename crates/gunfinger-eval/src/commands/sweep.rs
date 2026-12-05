@@ -20,9 +20,11 @@ pub struct SweepArgs {
     /// (`sweep-seed-<seed>-other-rips.json`).
     #[arg(long)]
     pub other_rips: bool,
-    /// The speeds played: the sweep's own, within the ladder, or
-    /// `edge`, ±8.4% to ±12% (session 51; `-edge` in the report's
-    /// name).
+    /// The speeds played: the sweep's own, within the ladder; `edge`,
+    /// ±8.4% to ±12% (session 51); `half-bin`, the six speeds that move
+    /// the invariant engine's spectrum by half a bin; or `key-lock`, the
+    /// sweep's own as tempos under key lock (brief 91). Each but the
+    /// sweep's own adds `-<speeds>` to the report's name.
     #[arg(long, value_enum, default_value_t = sweep::Speeds::Sweep)]
     pub speeds: sweep::Speeds,
     #[command(flatten)]
@@ -37,10 +39,12 @@ pub fn sweep(harness: &Harness, jobs: usize, args: SweepArgs) -> Result<(), Stri
         filter,
     } = args;
     if harness.search.engine == Engine::Invariant {
-        if other_rips || speeds != sweep::Speeds::Sweep || !filter.suffix().is_empty() {
-            return Err(String::from("sweep --engine invariant takes --seed only"));
+        if other_rips || !filter.suffix().is_empty() {
+            return Err(String::from(
+                "sweep --engine invariant takes --seed and --speeds only",
+            ));
         }
-        return super::invariant::sweep(harness, seed, jobs);
+        return super::invariant::sweep(harness, seed, speeds, jobs);
     }
     run_sweep(harness, seed, other_rips, speeds, &filter, jobs)
 }
@@ -191,12 +195,9 @@ pub fn run_sweep(
         },
     )?;
     let other_rips = if other_rips { "-other-rips" } else { "" };
-    let edge = match speeds {
-        sweep::Speeds::Sweep => "",
-        sweep::Speeds::Edge => "-edge",
-    };
     let name = format!(
-        "sweep-seed-{seed}{other_rips}{edge}{}.json",
+        "sweep-seed-{seed}{other_rips}{}{}.json",
+        speeds.suffix(),
         filter.suffix()
     );
     write_json(&harness.reports().join(name), &report)?;

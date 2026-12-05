@@ -118,3 +118,53 @@ generated-mix seed; `shared-mixes`; `seconds`; the shared panel 2.
 
 - D1 (13:15). Start regressions skipped: `s91-start` is byte-identical
   to `s89-final` and the stores are unchanged (digests above).
+- D2 (13:30, the harness design). The invariant engine reaches
+  `robust`, `mixes`, `shared` (and `seconds`, which reads `mixes`'s
+  reports) through one new module, `invariant/in_place.rs` in the
+  harness: each command builds the ladder's index as before, and under
+  `--engine invariant` an invariant index of the same assets in the same
+  order beside it, so an `AssetId` names one file under either engine and
+  the command reads, scores and reports both alike. Only the search call
+  is switched. The ladder's index is still built (for its list of assets
+  and, in `shared`, the peak verifier's diagnostic). The alternative, a
+  second runner per command as session 89 wrote for `sweep` and `scan`,
+  would copy each command's plan, render and scoring code.
+- D3 (13:30). `scan --engine invariant --leave-out` extends session 89's
+  invariant scan (same report, with the left-out tracks and files), so
+  that its scans and leave-outs keep one report format; `calibrate
+  --engine invariant` (`invariant/margin.rs`) reads those reports and the
+  invariant sweep reports, counts their evidence under `Pass::Invariant`,
+  prints `calibrate`'s two blocks and a table by windows.
+- D4 (13:30). `sweep --speeds half-bin` (the six speeds of 0299 that
+  shift the spectrum by ±0.5, ±3.5, ±7.5 bins) and `sweep --speeds
+  key-lock` (the sweep's nine tempos, key-locked with `atempo`, rendered
+  under `sweep/seed-N/key-lock/`) for both engines; the ladder runs them
+  with both ladders, its default.
+- D5 (13:30). `mixes --engine invariant` refuses `--kind drops`, which
+  searches indexes of its own; `shared --engine invariant` refuses
+  `--harmonic`. `mixes`' saved detections gain an `invariant` flag
+  (skipped when false, so ladder reports are unchanged), because
+  `mixes` and `seconds` re-derive a play's level from the stored counts.
+- D6 (13:30). The shared panels' extra files (the 109 NAS files of
+  session 85's `work/s85/stores/other`, a ladder store) get invariant
+  records from a new command, `invariant-other-store`, decoded from the
+  NAS read-only into `work/s91/invariant-other/` (at most 1,000 files);
+  `--invariant-other-peaks-dir` names it for `shared`.
+- D7 (13:40, the review of step 1). Codex `gpt-6.2-sol` at high effort
+  (no usage limit) reviewed the harness diff and found no path that
+  changes the ladder's output; eight findings, all taken:
+  (1) `invariant-other-store` refuses a store that is the other
+  library's ladder store or holds any record not of event points;
+  (2) the invariant scan report keeps every false candidate (the
+  ladder's keeps ten), through `scoring::unmatched`; (3) the other
+  library's invariant records are loaded by the ladder store's assets
+  (path, size and time), the two stores must name one library, and the
+  builder checks each file's size and time before decoding it; (4)
+  `seconds --engine invariant` reads only reports of `mixes --engine
+  invariant` and writes under `seconds/engine-invariant/`; (5) the
+  margin's identifying detection is the strongest confident right one
+  (per sweep query; per track, the strongest credited), else the
+  strongest right one; (6) no ladder saved index is read or written
+  under the invariant engine; (7) `robust --engine invariant` refuses
+  index variants; (8) half-bin speeds are named to the hundredth, and
+  the summaries of `robust` and `mixes` name "the invariant engine".

@@ -2,6 +2,8 @@
 //! library, the statistics of its index, and its runs of the sweep, of a
 //! set's scan and of the cost per query, beside the ladder's.
 
+pub mod in_place;
+pub mod margin;
 pub mod survival;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -24,8 +26,9 @@ use serde::Serialize;
 use crate::clusters::Clusters;
 use crate::manifest::{Referable, load_set};
 use crate::rng::Rng;
-use crate::scoring::{Found, score};
-use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, SweepReport};
+use crate::scan::{LeaveOut, left_out};
+use crate::scoring::{Found, score, unmatched};
+use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, Speeds, SweepReport};
 use crate::titles::SameTitles;
 
 /// The profile the harness's invariant runs use.
@@ -422,6 +425,7 @@ pub struct Strength {
 
 pub struct SweepOptions<'a> {
     pub seed: u64,
+    pub speeds: Speeds,
     pub same_titles: &'a SameTitles,
     pub panels: &'a Path,
     pub jobs: usize,
@@ -436,6 +440,7 @@ pub fn run_sweep(
 ) -> Result<InvariantSweep, String> {
     let SweepOptions {
         seed,
+        speeds,
         same_titles,
         panels,
         jobs,
@@ -449,7 +454,7 @@ pub fn run_sweep(
         .collect();
     let (index, index_build_seconds) = build_index(&indexed)?;
     drop(indexed);
-    let renders = sweep_renders(library, &draws, work, seed, jobs)?;
+    let renders = sweep_renders(library, &draws, speeds, work, seed, jobs)?;
 
     // One excerpt per thread, each analysed and searched on one thread.
     let searched: Vec<Result<(Query, Answer), String>> =
@@ -508,7 +513,8 @@ pub fn run_sweep(
                 .collect::<BTreeSet<_>>()
                 .len(),
             indexed_assets: index.assets().len(),
-            per_speed: SPEEDS_PERCENT
+            per_speed: speeds
+                .percents()
                 .iter()
                 .map(|&speed| sweep::speed_row(speed, &queries))
                 .collect(),
@@ -523,6 +529,7 @@ pub fn run_sweep(
 fn sweep_renders<'d>(
     library: &Library,
     draws: &'d [Draw],
+    speeds: Speeds,
     work: &Path,
     seed: u64,
     jobs: usize,
@@ -530,13 +537,7 @@ fn sweep_renders<'d>(
     let dir = work.join("sweep").join(format!("seed-{seed}"));
     fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
     let source = |draw: &Draw| library.root.join(&draw.asset);
-    sweep::render_all(
-        source,
-        draws.iter().enumerate(),
-        &SPEEDS_PERCENT,
-        &dir,
-        jobs,
-    )
+    sweep::render_speeds(source, draws.iter().enumerate(), speeds, &dir, jobs)
 }
 
 fn margin(queries: &[Query]) -> Margin {
@@ -668,6 +669,10 @@ pub struct InvariantScan {
     pub profile: String,
     pub rule: String,
     pub duration_seconds: f64,
+    /// Labels of the tracks whose whole clusters were left out of the
+    /// index, and the files left out.
+    pub left_out_tracks: Vec<String>,
+    pub left_out_assets: Vec<String>,
     pub fingerprints: usize,
     pub analysis_seconds: f64,
     pub search_seconds: f64,
@@ -678,7 +683,8 @@ pub struct InvariantScan {
     pub tracks: Vec<TrackResult>,
     /// Confident detections credited to no track.
     pub wrong_identifications: Vec<Detected>,
-    /// The strongest detections, confident or not, that match no track.
+    /// Every detection, confident or not, that matches no track,
+    /// strongest first (the ladder's scan report keeps ten).
     pub false_candidates: Vec<Detected>,
     /// Every detection, strongest first.
     pub detections: Vec<Detected>,
@@ -692,6 +698,9 @@ pub struct TrackResult {
     /// The strongest detection of an accepted file in the track's window,
     /// confident or not.
     pub strongest_candidate: Option<Detected>,
+    /// The strongest of its confident detections there, which identifies
+    /// it.
+    pub strongest_credited: Option<Detected>,
 }
 
 /// A detection of the invariant engine, its evidence counted by
@@ -729,12 +738,15 @@ pub struct Scoring<'a> {
     pub same_titles: &'a SameTitles,
 }
 
+/// `leave_out` names the tracks whose whole clusters are left out of the
+/// index, as `scan --leave-out` does for the ladder.
 pub fn run_scan(
     sets_dir: &Path,
     set_name: &str,
     library: &Library,
     store: &PeakStore,
     scoring: &Scoring,
+    leave_out: Option<&LeaveOut>,
     jobs: usize,
 ) -> Result<InvariantScan, String> {
     let Scoring {
@@ -743,8 +755,17 @@ pub fn run_scan(
         same_titles,
     } = *scoring;
     let set = load_set(sets_dir, set_name, referable).map_err(|problems| problems.join("; "))?;
+    let (left_out_tracks, left_out_assets) = match leave_out {
+        Some(leave_out) => left_out(&set, clusters, leave_out)?,
+        None => (Vec::new(), BTreeSet::new()),
+    };
     let front_end = FrontEnd::new(PROFILE);
-    let (index, _) = build_index(&records(library, store)?)?;
+    let indexed: Vec<PeakRecord> = records(library, store)?
+        .into_iter()
+        .filter(|record| !left_out_assets.contains(&record.header.source.path))
+        .collect();
+    let (index, _) = build_index(&indexed)?;
+    drop(indexed);
     let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
         .map_err(|error| error.to_string())?;
     let answer = answer(&front_end, &index, &audio.samples, jobs);
@@ -782,6 +803,8 @@ pub fn run_scan(
             .rule()
             .to_string(),
         duration_seconds,
+        left_out_tracks,
+        left_out_assets: left_out_assets.into_iter().collect(),
         fingerprints: answer.fingerprints,
         analysis_seconds: answer.analysis_seconds,
         search_seconds: answer.search_seconds,
@@ -797,10 +820,21 @@ pub fn run_scan(
                 referenced: track.referenced,
                 identified: track.identified,
                 strongest_candidate: track.strongest_candidate.as_ref().map(Detected::from),
+                strongest_credited: track
+                    .credited
+                    .iter()
+                    .max_by_key(|found| found.hits)
+                    .map(Detected::from),
             })
             .collect(),
         wrong_identifications: detected(&score.wrong_identifications),
-        false_candidates: detected(&score.false_candidates),
+        false_candidates: detected(&unmatched(
+            &set,
+            duration_seconds,
+            &detections,
+            clusters,
+            same_titles,
+        )),
         detections: detected(&detections),
     })
 }

@@ -829,6 +829,7 @@ mod tests {
             windows: 20,
             hits: 900,
             fitted: true,
+            invariant: false,
             verified: None,
         };
         let score = PlayScore {
@@ -859,6 +860,7 @@ mod tests {
             windows: 5,
             hits: 120,
             fitted: false,
+            invariant: false,
             verified: None,
         }
     }

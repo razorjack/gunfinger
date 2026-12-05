@@ -416,6 +416,7 @@ mod tests {
             windows: 6,
             hits: 1_500,
             fitted: true,
+            invariant: false,
         }
     }
 
