@@ -556,3 +556,23 @@ time), (d) runs first and (c) on top of it; otherwise (c), then (d).
   rule (40 hits on one chain in 3 windows; possible from 35), and each
   experiment names the rule its numbers use. The registration's margins
   (weakest right answer, strongest other detection) do not depend on it.
+
+## Running work at 15:57 (for a resumed session)
+
+- The merge commit `42ebf4c` was announced to the orchestrating thread.
+- tmux `s92-store2` (keepalive server): the NAS store build, log
+  `work/s92/logs/store2.log` (its exit line starts `exit store`), result
+  `work/s92/store-result-2.json`; about 26,500 of 40,666 records at
+  15:56, about 230 a minute, so whole near 17:00. Resumable: rerun
+  `sh work/s92/store2.sh` with a new log.
+- tmux `s92-v0b`: `work/s92/queue-v0.sh` waits for the store's exit line,
+  then runs 0330/0331 with build `s92-h` (the merge's code) in
+  `work/s92/w`: `stats`, `sweep`, the three `scan`s, `cost` (log
+  `work/s92/logs/v0.log`), then the Stakka scan on one thread in
+  `work/s92/w1` (log `v0-one-thread.log`), and prints `queue done`.
+- tmux `s92-changesb`: `work/s92/queue-changes.sh` waits for that, then
+  runs (c) `--pitch tied` (sweep, scans; log `pitch-tied.log`) and (d)
+  `--set-aside-fullest 1` (sweep, scans, cost; log `fullest.log`).
+- The registered runs move from build `s92-f` to `s92-h`: the same code
+  of this session plus session 91's, with 0304's rule; `s92-h`'s 262-track
+  invariant reports equal `s91-final`'s.
