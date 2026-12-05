@@ -168,3 +168,24 @@ generated-mix seed; `shared-mixes`; `seconds`; the shared panel 2.
   under the invariant engine; (7) `robust --engine invariant` refuses
   index variants; (8) half-bin speeds are named to the hundredth, and
   the summaries of `robust` and `mixes` name "the invariant engine".
+- D8 (13:45, before any calibration result was read: the procedure of
+  step 2). The calibration set is sweep seed 2026 (60 indexed and 20
+  held-out recordings at nine speeds), the Stakka scan and its two
+  leave-outs (`--leave-out 3 --seed 2026`, `--leave-out 11 --seed
+  2026`), all under `--engine invariant` in `work/s91/cal`, read by
+  `calibrate --engine invariant`. The rule's form is the ladder's:
+  confident at H hits on one chain in at least 3 windows (the window
+  condition is not library-dependent, `docs/calibration.md`). H is set
+  as the register sets the ladder's: about twice the strongest false
+  candidate of the calibration set, whatever its windows (audio not in
+  the index included), rounded up to a multiple of 5, and it must lie
+  below the weakest identifying detection; if twice the strongest false
+  reaches the weakest identifying, H is the geometric mean of the two
+  and the collision is reported as a failure of hits alone to separate
+  them. A possible tier is registered only if the data support one: its
+  threshold P is twice the strongest false candidate that is not a
+  documented remix or version of the played recording (documented: a
+  relation named in `docs/calibration.md`, ADR 0006, experiments 0006,
+  0291 or `docs/same-titles.txt`; anything else counts as unrelated),
+  rounded up to a multiple of 5, and the tier exists only if P is
+  below H; otherwise there is no possible tier (P = H).
