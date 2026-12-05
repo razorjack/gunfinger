@@ -1,0 +1,39 @@
+rule: hits >= 40 and windows >= 3
+identifying detections: 559 (0 below the rule)
+false candidates: 20 (0 accepted by the rule)
+same-title credits: 0 (right, counted apart; ADR 0022)
+weakest identifying: 768 hits, 3 windows (sweep extra/[AA]_-_Apollo_Creed.mp3 at -3.00%: extra/[AA]_-_Apollo_Creed.mp3)
+strongest false:     291 hits, 2 windows (scan-stakka-skynet-knowledge.json: extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3 at 1223 s)
+margin: 2.64x in hits; the threshold is 0.14x the strongest false and 19.20x below the weakest identifying
+
+possible tier: hits >= 35
+strongest on audio not in the index: 38 hits, 2 windows (sweep extra/07-item.code-magnetics-whoa.mp3 at -8.00%: extra/a-cause_4_concern-relentless-sour.mp3); the threshold is 0.92x that
+false candidates at 17 hits or more: 14 (10 shown as possible); each must be a remix or version of the played recording
+  291 hits, 2 windows (scan-stakka-skynet-knowledge-leave-out-11-seed-2026.json: extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3 at 1223 s)
+  291 hits, 2 windows (scan-stakka-skynet-knowledge-leave-out-3-seed-2026.json: extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3 at 1223 s)
+  291 hits, 2 windows (scan-stakka-skynet-knowledge.json: extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3 at 1223 s)
+  48 hits, 2 windows (sweep extra/APH39B-Aphrodite-2001-sour/b-aphrodite-siren_bass-sour.mp3 at +0.00%: extra/APH37-Aphrodite-2001-sour/aa-aphrodite-acid_life-sour.mp3)
+  43 hits, 2 windows (sweep extra/b-skc-recharger_(black_sun_empire_remix)-sour.mp3 at +3.00%: extra/b-spinor-mutant_storm-sour.mp3)
+  39 hits, 2 windows (sweep extra/b-skc-recharger_(black_sun_empire_remix)-sour.mp3 at -8.00%: extra/c-black_sun_empire-1800_contact-sour.mp3)
+  38 hits, 2 windows (sweep extra/07-item.code-magnetics-whoa.mp3 at -8.00%: extra/a-cause_4_concern-relentless-sour.mp3)
+  36 hits, 2 windows (scan-stakka-skynet-knowledge-leave-out-11-seed-2026.json: extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3 at 3034 s)
+  36 hits, 2 windows (scan-stakka-skynet-knowledge-leave-out-3-seed-2026.json: extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3 at 3034 s)
+  36 hits, 2 windows (scan-stakka-skynet-knowledge.json: extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3 at 3034 s)
+  29 hits, 2 windows (sweep extra/APH038-Aphrodite - 2001/aa-aphrodite-karma_sutra-bpm.mp3 at +8.00%: extra/a-unknown-udfr014-(synthesis_vip)-sour.mp3)
+  29 hits, 2 windows (sweep extra/APH39B-Aphrodite-2001-sour/b-aphrodite-siren_bass-sour.mp3 at -3.00%: extra/APH37-Aphrodite-2001-sour/aa-aphrodite-acid_life-sour.mp3)
+  27 hits, 2 windows (sweep extra/APH39B-Aphrodite-2001-sour/b-aphrodite-siren_bass-sour.mp3 at -1.00%: Ed Rush & Optical - Fixation.mp3)
+  21 hits, 2 windows (sweep extra/b-skc-recharger_(black_sun_empire_remix)-sour.mp3 at +3.00%: extra/d-the_militia-you_and_i_know-sour.mp3)
+strongest false candidate under 17 hits: 9 hits, 2 windows (scan-stakka-skynet-knowledge.json: extra/d-dj_friction_and_nu_balancemovement_(stakka_and_tee_remix)-rfl.mp3 at 3040 s)
+
+by the windows a detection has hits in:
+  2 windows: 0 identifying, weakest -; 20 false candidates, strongest 291 hits, 2 windows (scan-stakka-skynet-knowledge-leave-out-11-seed-2026.json: extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3 at 1223 s); on audio not in the index, strongest 38 hits, 2 windows (sweep extra/07-item.code-magnetics-whoa.mp3 at -8.00%: extra/a-cause_4_concern-relentless-sour.mp3)
+  3 windows: 540 identifying, weakest 768 hits, 3 windows (sweep extra/[AA]_-_Apollo_Creed.mp3 at -3.00%: extra/[AA]_-_Apollo_Creed.mp3); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 16 windows: 2 identifying, weakest 5020 hits, 16 windows (scan-stakka-skynet-knowledge-leave-out-3-seed-2026.json:  4. Skynet & Stakka - Pathogen); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 19 windows: 2 identifying, weakest 7216 hits, 19 windows (scan-stakka-skynet-knowledge-leave-out-3-seed-2026.json:  5. Skynet & Stakka - Clockwork); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 26 windows: 1 identifying, weakest 8001 hits, 26 windows (scan-stakka-skynet-knowledge.json:  6. Kraken - Side Effects (TeeBee Remix)); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 28 windows: 2 identifying, weakest 7429 hits, 28 windows (scan-stakka-skynet-knowledge-leave-out-3-seed-2026.json:  3. Kemal & Rob Data - Star Trails); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 31 windows: 3 identifying, weakest 9845 hits, 31 windows (scan-stakka-skynet-knowledge.json:  1. Skynet & Stakka - Night Lore); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 33 windows: 2 identifying, weakest 9624 hits, 33 windows (scan-stakka-skynet-knowledge-leave-out-3-seed-2026.json:  7. Kraken - Dominion); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 37 windows: 1 identifying, weakest 9984 hits, 37 windows (scan-stakka-skynet-knowledge.json:  8. Kemal & Paul Reset - Kontempt); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 38 windows: 4 identifying, weakest 10190 hits, 38 windows (scan-stakka-skynet-knowledge-leave-out-3-seed-2026.json:  9. Stakka & Skynet feat. Kemal & Rob Data - Bios-Fear); 0 false candidates, strongest -; on audio not in the index, strongest -
+ 40 windows: 2 identifying, weakest 14355 hits, 40 windows (scan-stakka-skynet-knowledge-leave-out-3-seed-2026.json: 10. Skynet & Stakka - Logistics); 0 false candidates, strongest -; on audio not in the index, strongest -
