@@ -44,7 +44,7 @@ const INDEXED: usize = 40;
 const HELD_OUT: usize = 10;
 /// Speeds for conditions that do not set their own: one below and one above
 /// native speed, both between rungs.
-const BASE_SPEEDS: [f64; 2] = [0.95, 1.03];
+pub(crate) const BASE_SPEEDS: [f64; 2] = [0.95, 1.03];
 /// Seconds of source skipped by the needle at mid-excerpt.
 const SKIP_SECONDS: f64 = 2.0;
 /// The pitch ride: speed rises by this much over the excerpt.
@@ -56,9 +56,11 @@ const RIDE_SECONDS: f64 = 3.0;
 /// Wow: the speed swings by this much either way once per revolution. A
 /// worn deck's; a well-kept Technics 1200 stays near 0.01%.
 const WOW_DEPTH: f64 = 0.002;
+/// A high-pass at 1 kHz, as from a DJ mixer's filter.
+pub(crate) const HIGH_PASS_1K: &str = "highpass=f=1000,highpass=f=1000";
 /// FM broadcast processing: slow gain riding, fast compression, then a hard
 /// limiter.
-const BROADCAST: &str = "acompressor=threshold=0.05:ratio=6:attack=20:release=250:makeup=4,acompressor=threshold=0.2:ratio=20:attack=0.5:release=40:makeup=2,alimiter=limit=0.7:attack=0.5:release=20:level=false";
+pub(crate) const BROADCAST: &str = "acompressor=threshold=0.05:ratio=6:attack=20:release=250:makeup=4,acompressor=threshold=0.2:ratio=20:attack=0.5:release=40:makeup=2,alimiter=limit=0.7:attack=0.5:release=20:level=false";
 /// A beatmatched partner plays within this share of its native speed.
 const PARTNER_RANGE: f64 = 0.1;
 /// Ratios between a found beat period and the true one.
@@ -306,7 +308,7 @@ impl Condition {
             Condition::BassCut => Some("highpass=f=250,highpass=f=250"),
             Condition::LowPass2k => Some("lowpass=f=2000,lowpass=f=2000"),
             Condition::LowPass800 => Some("lowpass=f=800,lowpass=f=800"),
-            Condition::HighPass1k => Some("highpass=f=1000,highpass=f=1000"),
+            Condition::HighPass1k => Some(HIGH_PASS_1K),
             Condition::Telephone => {
                 Some("highpass=f=300,highpass=f=300,lowpass=f=3400,lowpass=f=3400")
             }
@@ -1050,7 +1052,7 @@ fn with_noise(samples: &[f32], snr_db: f64, rng: &mut Rng) -> Vec<f32> {
 }
 
 /// `partner` mixed under `samples` at `partner_db` relative RMS level.
-fn mixed(samples: &[f32], partner: &[f32], partner_db: f64) -> Vec<f32> {
+pub(crate) fn mixed(samples: &[f32], partner: &[f32], partner_db: f64) -> Vec<f32> {
     let gain = rms(samples) / rms(partner).max(1e-12) * 10_f64.powf(partner_db / 20.0);
     samples
         .iter()

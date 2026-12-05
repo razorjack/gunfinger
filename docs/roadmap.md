@@ -687,8 +687,9 @@ One line per finished or closed item; the history is in
 - **A full-screen TUI.** Replaced in session 14 by `questions
   detections` and `audition` (ADR 0016).
 - **Panako as an outside benchmark.** Run in session 24b at 262 tracks
-  (0130, 0131, 0150); the NAS-scale run was not needed, since Panako
-  found only 7 plays that Gunfinger reports as possible. A large Panako
-  run is demoted (the active queue). An engine of our own after the
-  same papers is "The invariant engine" under "Matching" (ADR 0026);
-  Panako itself run again as a benchmark is session 90's work.
+  (0130, 0131, 0150) and tuned in session 90 on the Linux machine
+  (0310-0313): tuned on one seed it recalls 55-69% of the other seeds'
+  queries (defaults 51-65%; Gunfinger 100%); lossless queries add a
+  little, and recall falls away from 0% speed. A large Panako run stays
+  demoted. An engine of our own after the same papers is "The invariant
+  engine" under "Matching" (ADR 0026).

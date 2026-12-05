@@ -351,6 +351,9 @@ const ENGINE_COMMANDS: [&str; 8] = [
     "shared",
 ];
 
+/// The commands that take --invariant-variant without --engine invariant.
+const VARIANT_COMMANDS: [&str; 1] = ["invariant-stats"];
+
 /// The commands that take --other-peaks-dir with `--engine invariant`:
 /// the invariant engine has records of a few of its files only.
 const ENGINE_OTHER_LIBRARY_COMMANDS: [&str; 1] = ["shared"];
@@ -427,6 +430,18 @@ impl Command {
 /// given to a command that does not take it.
 fn check_global_options(harness: &Harness, command: &Command) -> Result<(), String> {
     let name = command.name();
+    let invariant = harness.search.engine == Engine::Invariant;
+    if harness.search.invariant_variant.is_some()
+        && !(invariant || VARIANT_COMMANDS.contains(&name))
+    {
+        return Err(format!(
+            "--invariant-variant needs --engine invariant, or one of {}",
+            listed(&VARIANT_COMMANDS)
+        ));
+    }
+    if harness.search.invariant_rule.is_some() && !invariant {
+        return Err(String::from("--invariant-rule needs --engine invariant"));
+    }
     if harness.search.engine == Engine::Invariant {
         if !ENGINE_COMMANDS.contains(&name) {
             return Err(format!(
@@ -505,6 +520,20 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
     Ok(())
 }
 
+/// Makes the invariant variant and rule the options name this process's
+/// (`invariant::variant`); without them nothing is chosen.
+fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
+    let design = match &harness.search.invariant_variant {
+        Some(names) => Some(crate::invariant::variant::design(names)?),
+        None => None,
+    };
+    let rule = match &harness.search.invariant_rule {
+        Some(text) => Some(crate::invariant::variant::rule(text)?),
+        None => None,
+    };
+    crate::invariant::variant::choose(design, rule)
+}
+
 /// `a, b and c`.
 fn listed(names: &[&str]) -> String {
     match names.split_last() {
@@ -516,6 +545,7 @@ fn listed(names: &[&str]) -> String {
 
 pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), String> {
     check_global_options(harness, &command)?;
+    choose_invariant_variant(harness)?;
     match command {
         Command::Validate(args) => library::validate(harness, args),
         Command::Survival(args) => library::survival(harness, args),
@@ -585,6 +615,16 @@ mod tests {
         let cli = Cli::try_parse_from([&["gunfinger-eval"], arguments].concat())
             .map_err(|error| error.to_string())?;
         check_global_options(&cli.harness, &cli.command)
+    }
+
+    #[test]
+    fn an_invariant_variant_and_rule_need_the_invariant_engine() {
+        let variant = ["--invariant-variant", "partners-3"];
+        assert!(checked(&[&variant[..], &["sweep"]].concat()).is_err());
+        assert!(checked(&[&variant[..], &["--engine", "invariant", "sweep"]].concat()).is_ok());
+        assert!(checked(&[&variant[..], &["invariant-stats"]].concat()).is_ok());
+        assert!(checked(&["--invariant-rule", "45", "sweep"]).is_err());
+        assert!(checked(&["--engine", "invariant", "--invariant-rule", "45", "sweep"]).is_ok());
     }
 
     #[test]

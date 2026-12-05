@@ -1,0 +1,465 @@
+{
+ "method": "event-survival --seed 2026 --files 24, build work/bin/s93-a (commit d6db928); true hits per second of query and postings per second of reference by group of conditions; lookup: invariant-stats, postings a lookup of the library's own fingerprints reads when formed and kept as a query's",
+ "profiles": {
+  "v0": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit",
+   "groups": {
+    "whole-bin": {
+     "hits": 9.743233618233619,
+     "hashes": 20.005698005698004,
+     "post": 19.891230325471856,
+     "met": 0.4751931498558052
+    },
+    "half-bin": {
+     "hits": 7.034188034188034,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.3398218761666045
+    },
+    "key-lock": {
+     "hits": 8.666488603988604,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.42160083326656517
+    },
+    "high-pass-1khz": {
+     "hits": 1.6370192307692308,
+     "hashes": 19.89503205128205,
+     "post": 19.891230325471856,
+     "met": 0.08023641810379727
+    },
+    "broadcast": {
+     "hits": 1.7179487179487178,
+     "hashes": 20.009615384615383,
+     "post": 19.891230325471856,
+     "met": 0.07178137651821863
+    },
+    "blend-0db": {
+     "hits": 1.8052884615384615,
+     "hashes": 20.003205128205128,
+     "post": 19.891230325471856,
+     "met": 0.08072874493927125
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 55.862597361820924,
+    "buckets_in_use": 81393,
+    "mean_postings_per_lookup": 55.862597361820924
+   }
+  },
+  "magnitude-none": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit magnitude=none",
+   "groups": {
+    "whole-bin": {
+     "hits": 10.436253561253562,
+     "hashes": 20.005698005698004,
+     "post": 19.891230325471856,
+     "met": 0.5079663189375868
+    },
+    "half-bin": {
+     "hits": 7.735309829059829,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.3729667751053277
+    },
+    "key-lock": {
+     "hits": 9.627314814814815,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.46700317816414283
+    },
+    "high-pass-1khz": {
+     "hits": 2.1153846153846154,
+     "hashes": 19.89503205128205,
+     "post": 19.891230325471856,
+     "met": 0.10323050765120233
+    },
+    "broadcast": {
+     "hits": 2.52724358974359,
+     "hashes": 20.009615384615383,
+     "post": 19.891230325471856,
+     "met": 0.10129554655870446
+    },
+    "blend-0db": {
+     "hits": 2.1514423076923075,
+     "hashes": 20.003205128205128,
+     "post": 19.891230325471856,
+     "met": 0.09445344129554656
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 128.78521102784578,
+    "buckets_in_use": 16147,
+    "mean_postings_per_lookup": 128.78521102784578
+   }
+  },
+  "quota-octave": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit quota-per=octave",
+   "groups": {
+    "whole-bin": {
+     "hits": 8.127849002849002,
+     "hashes": 19.809472934472936,
+     "post": 19.58385366378117,
+     "met": 0.4012545946383155
+    },
+    "half-bin": {
+     "hits": 5.9564636752136755,
+     "hashes": 19.814636752136753,
+     "post": 19.58385366378117,
+     "met": 0.2930433025792983
+    },
+    "key-lock": {
+     "hits": 7.352564102564102,
+     "hashes": 19.813924501424502,
+     "post": 19.58385366378117,
+     "met": 0.3621469078882328
+    },
+    "high-pass-1khz": {
+     "hits": 1.185897435897436,
+     "hashes": 12.80048076923077,
+     "post": 19.58385366378117,
+     "met": 0.05883074407195421
+    },
+    "broadcast": {
+     "hits": 1.3533653846153846,
+     "hashes": 19.979166666666668,
+     "post": 19.58385366378117,
+     "met": 0.057195421095666395
+    },
+    "blend-0db": {
+     "hits": 1.419871794871795,
+     "hashes": 19.982371794871796,
+     "post": 19.58385366378117,
+     "met": 0.06537470869618546
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 52.247248276895775,
+    "buckets_in_use": 84380,
+    "mean_postings_per_lookup": 52.247248276895775
+   }
+  },
+  "rank-octave": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit ranking=octave-relative+-125",
+   "groups": {
+    "whole-bin": {
+     "hits": 5.897792022792022,
+     "hashes": 20.00338319088319,
+     "post": 19.8929390904322,
+     "met": 0.2863192356279914
+    },
+    "half-bin": {
+     "hits": 4.373397435897436,
+     "hashes": 20.006410256410255,
+     "post": 19.8929390904322,
+     "met": 0.21296641791044776
+    },
+    "key-lock": {
+     "hits": 6.584935897435898,
+     "hashes": 20.004095441595442,
+     "post": 19.8929390904322,
+     "met": 0.32369952483493797
+    },
+    "high-pass-1khz": {
+     "hits": 1.8405448717948718,
+     "hashes": 19.896634615384617,
+     "post": 19.8929390904322,
+     "met": 0.08852671169167307
+    },
+    "broadcast": {
+     "hits": 1.0520833333333333,
+     "hashes": 20.00801282051282,
+     "post": 19.8929390904322,
+     "met": 0.044732052578361985
+    },
+    "blend-0db": {
+     "hits": 1.0592948717948718,
+     "hashes": 20.002403846153847,
+     "post": 19.8929390904322,
+     "met": 0.04881303837909977
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 66.11431642168185,
+    "buckets_in_use": 81880,
+    "mean_postings_per_lookup": 66.11431642168185
+   }
+  },
+  "neighbours-intervals": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit neighbours=intervals",
+   "groups": {
+    "whole-bin": {
+     "hits": 10.359152421652421,
+     "hashes": 20.005698005698004,
+     "post": 19.891230325471856,
+     "met": 0.5021362196033752
+    },
+    "half-bin": {
+     "hits": 8.607905982905983,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.41563116633779534
+    },
+    "key-lock": {
+     "hits": 9.229522792022792,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.4455216373331909
+    },
+    "high-pass-1khz": {
+     "hits": 1.8084935897435896,
+     "hashes": 19.89503205128205,
+     "post": 19.891230325471856,
+     "met": 0.08772569022751195
+    },
+    "broadcast": {
+     "hits": 1.9150641025641026,
+     "hashes": 20.009615384615383,
+     "post": 19.891230325471856,
+     "met": 0.078582995951417
+    },
+    "blend-0db": {
+     "hits": 2.0576923076923075,
+     "hashes": 20.003205128205128,
+     "post": 19.891230325471856,
+     "met": 0.09097165991902834
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 85.54813617604,
+    "buckets_in_use": 81393,
+    "mean_postings_per_lookup": 55.862597361820924
+   }
+  },
+  "neighbours-band": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit neighbours=intervals,band+-9",
+   "groups": {
+    "whole-bin": {
+     "hits": 11.21011396011396,
+     "hashes": 20.005698005698004,
+     "post": 19.891230325471856,
+     "met": 0.5435699789938405
+    },
+    "half-bin": {
+     "hits": 9.34107905982906,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.45137592661724707
+    },
+    "key-lock": {
+     "hits": 9.25462962962963,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.4467323665304596
+    },
+    "high-pass-1khz": {
+     "hits": 1.986378205128205,
+     "hashes": 19.89503205128205,
+     "post": 19.891230325471856,
+     "met": 0.09642943891182901
+    },
+    "broadcast": {
+     "hits": 2.112980769230769,
+     "hashes": 20.009615384615383,
+     "post": 19.891230325471856,
+     "met": 0.08688259109311741
+    },
+    "blend-0db": {
+     "hits": 2.2315705128205128,
+     "hashes": 20.003205128205128,
+     "post": 19.891230325471856,
+     "met": 0.09923076923076923
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 108.91719563909831,
+    "buckets_in_use": 81393,
+    "mean_postings_per_lookup": 55.862597361820924
+   }
+  },
+  "partners-3": {
+   "design": "triplets-v0 partners=3/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit",
+   "groups": {
+    "whole-bin": {
+     "hits": 9.734152421652421,
+     "hashes": 20.007122507122507,
+     "post": 19.917565408978383,
+     "met": 0.47366734037911906
+    },
+    "half-bin": {
+     "hits": 6.96741452991453,
+     "hashes": 20.005876068376068,
+     "post": 19.917565408978383,
+     "met": 0.3249329973198928
+    },
+    "key-lock": {
+     "hits": 8.228454415954415,
+     "hashes": 20.00462962962963,
+     "post": 19.917565408978383,
+     "met": 0.39380420651457676
+    },
+    "high-pass-1khz": {
+     "hits": 1.2980769230769231,
+     "hashes": 19.99919871794872,
+     "post": 19.917565408978383,
+     "met": 0.06389957481271512
+    },
+    "broadcast": {
+     "hits": 1.7756410256410255,
+     "hashes": 20.01121794871795,
+     "post": 19.917565408978383,
+     "met": 0.06778700141729095
+    },
+    "blend-0db": {
+     "hits": 1.794871794871795,
+     "hashes": 20.00400641025641,
+     "post": 19.917565408978383,
+     "met": 0.07804147092175603
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 44.43675036450735,
+    "buckets_in_use": 88425,
+    "mean_postings_per_lookup": 44.43675036450735
+   }
+  },
+  "query-dense": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit query-quota=none",
+   "groups": {
+    "whole-bin": {
+     "hits": 10.858262108262108,
+     "hashes": 50.3034188034188,
+     "post": 19.891230325471856,
+     "met": 0.5292039021611422
+    },
+    "half-bin": {
+     "hits": 7.8872863247863245,
+     "hashes": 50.2724358974359,
+     "post": 19.891230325471856,
+     "met": 0.38181963628606475
+    },
+    "key-lock": {
+     "hits": 9.678952991452991,
+     "hashes": 50.21688034188034,
+     "post": 19.891230325471856,
+     "met": 0.4714009739248102
+    },
+    "high-pass-1khz": {
+     "hits": 1.7980769230769231,
+     "hashes": 31.745192307692307,
+     "post": 19.891230325471856,
+     "met": 0.08813051574771273
+    },
+    "broadcast": {
+     "hits": 2.0552884615384617,
+     "hashes": 51.986378205128204,
+     "post": 19.891230325471856,
+     "met": 0.08692307692307692
+    },
+    "blend-0db": {
+     "hits": 2.3701923076923075,
+     "hashes": 52.26282051282051,
+     "post": 19.891230325471856,
+     "met": 0.10692307692307693
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 44.36465243913816,
+    "buckets_in_use": 81393,
+    "mean_postings_per_lookup": 55.862597361820924
+   }
+  },
+  "magnitude-only-12": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit magnitude=only-001",
+   "groups": {
+    "whole-bin": {
+     "hits": 10.328881766381766,
+     "hashes": 20.005698005698004,
+     "post": 19.891230325471856,
+     "met": 0.5028126891444441
+    },
+    "half-bin": {
+     "hits": 7.625267094017094,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.36766039144578955
+    },
+    "key-lock": {
+     "hits": 9.494480056980057,
+     "hashes": 20.00534188034188,
+     "post": 19.891230325471856,
+     "met": 0.4607447765047316
+    },
+    "high-pass-1khz": {
+     "hits": 2.0376602564102564,
+     "hashes": 19.89503205128205,
+     "post": 19.891230325471856,
+     "met": 0.09950611286535503
+    },
+    "broadcast": {
+     "hits": 2.3966346153846154,
+     "hashes": 20.009615384615383,
+     "post": 19.891230325471856,
+     "met": 0.09639676113360324
+    },
+    "blend-0db": {
+     "hits": 2.1009615384615383,
+     "hashes": 20.003205128205128,
+     "post": 19.891230325471856,
+     "met": 0.09251012145748988
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 110.90186079765765,
+    "buckets_in_use": 31173,
+    "mean_postings_per_lookup": 110.90186079765765
+   }
+  },
+  "magnitude-none+neighbours-band+query-dense": {
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit magnitude=none query-quota=none neighbours=intervals,band+-9",
+   "groups": {
+    "whole-bin": {
+     "hits": 13.432692307692308,
+     "hashes": 50.3034188034188,
+     "post": 19.891230325471856,
+     "met": 0.6489390109303237
+    },
+    "half-bin": {
+     "hits": 11.54727564102564,
+     "hashes": 50.2724358974359,
+     "post": 19.891230325471856,
+     "met": 0.5579169110980747
+    },
+    "key-lock": {
+     "hits": 11.51139601139601,
+     "hashes": 50.21688034188034,
+     "post": 19.891230325471856,
+     "met": 0.5545673868724906
+    },
+    "high-pass-1khz": {
+     "hits": 2.829326923076923,
+     "hashes": 31.745192307692307,
+     "post": 19.891230325471856,
+     "met": 0.1370334385879686
+    },
+    "broadcast": {
+     "hits": 3.6931089743589745,
+     "hashes": 51.986378205128204,
+     "post": 19.891230325471856,
+     "met": 0.14834008097165993
+    },
+    "blend-0db": {
+     "hits": 3.530448717948718,
+     "hashes": 52.26282051282051,
+     "post": 19.891230325471856,
+     "met": 0.15421052631578946
+    }
+   },
+   "lookup": {
+    "postings_per_query_lookup": 218.83367748981908,
+    "buckets_in_use": 16147,
+    "mean_postings_per_lookup": 128.78521102784578
+   }
+  }
+ }
+}

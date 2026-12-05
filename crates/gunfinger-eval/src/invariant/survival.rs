@@ -8,6 +8,13 @@
 //! reference posting at the true alignment, and, for the reference
 //! triplets whose three points were all found, what kept the query from
 //! hashing them alike.
+//!
+//! Brief 93 adds three damages as `robust` makes them, each on a turntable
+//! render at `robust`'s two speeds: a high-pass at 1 kHz, the broadcast
+//! processing, and an equal-level blend with the next excerpt drawn. And
+//! beside the true hits per second of query, the postings per second of
+//! reference, so that a hash design that only stores more does not look
+//! better than it is.
 
 use std::collections::{BTreeSet, HashSet};
 use std::fs;
@@ -15,18 +22,19 @@ use std::path::Path;
 
 use gunfinger_core::decode::{Excerpt, decode};
 use gunfinger_core::invariant::hash::{
-    EventPoint, Fields, RATIO_LEVELS, Triplet, candidates, triplets,
+    EventPoint, Fields, RATIO_LEVELS, Triplet, candidates, reference_triplets, triplets,
 };
 use gunfinger_core::invariant::index::RATIO_WINDOW;
-use gunfinger_core::invariant::{self, FrontEnd, Index, Profile};
+use gunfinger_core::invariant::{FrontEnd, Index, Profile};
 use gunfinger_core::library::Library;
 use gunfinger_core::parallel::map_in_order;
 use gunfinger_core::store::{PeakRecord, RecordHeader};
 use serde::Serialize;
 
 use crate::clusters::Clusters;
-use crate::render::{Encoding, Playback, RENDER_RATE, encode, render_samples_as_indexed};
+use crate::render::{Encoding, Playback, RENDER_RATE, encode, limited, render_samples_as_indexed};
 use crate::rng::Rng;
+use crate::robust::{BASE_SPEEDS, BROADCAST, HIGH_PASS_1K, mixed};
 use crate::sweep::SPEEDS_PERCENT;
 
 const EXCERPT_SECONDS: f64 = 30.0;
@@ -83,6 +91,9 @@ pub struct ProfileSurvival {
 #[derive(Serialize)]
 pub struct Condition {
     pub key_lock: bool,
+    /// The damage of the render, as `robust` names it; none when absent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub damage: Option<&'static str>,
     pub speed_percent: f64,
     /// Bins the playback shifts the spectrum by.
     pub bins_shifted: f64,
@@ -109,6 +120,10 @@ pub struct Counts {
     pub query_seconds: f64,
     pub query_hashes: u64,
     pub query_hashes_meeting: u64,
+    /// The postings of the reference's index and the length of the whole
+    /// reference file, summed over files.
+    pub reference_postings: u64,
+    pub reference_seconds: f64,
     /// Reference triplets (after the quota) anchored in the interior.
     pub reference_triplets: u64,
     /// Of those: all three points found again, each in a query point of
@@ -116,12 +131,17 @@ pub struct Counts {
     /// that the found points make a triplet (the twin); then also made
     /// by the query's choice of partners; then also kept by the query's
     /// quota; then also hashed alike (the same bucket, the ratio within
-    /// the lookup's window).
+    /// the lookup's window). Fields are compared as the profile's design
+    /// hashes them, so a comparison a variant drops never differs.
     pub all_points_found: u64,
     pub in_order: u64,
     pub formed: u64,
     pub kept: u64,
     pub kept_and_alike: u64,
+    /// Of the kept twins, those whose lookup finds their reference
+    /// triplet's posting: `kept_and_alike` and the twins a neighbour
+    /// lookup recovers across a class's edge.
+    pub kept_and_met: u64,
     /// Of the twins, those that hash alike, whatever the query formed
     /// and kept.
     pub alike: u64,
@@ -141,6 +161,8 @@ pub struct Differs {
     pub band: u64,
     pub later_gap_longer: u64,
     pub magnitude_order: u64,
+    /// Each magnitude comparison apart: `m3 > m2`, `m3 > m1`, `m1 > m2`.
+    pub magnitude_bits: [u64; 3],
     pub frequency_order: u64,
     pub ratio_beyond_window: u64,
 }
@@ -174,18 +196,25 @@ impl Counts {
         self.query_seconds += other.query_seconds;
         self.query_hashes += other.query_hashes;
         self.query_hashes_meeting += other.query_hashes_meeting;
+        self.reference_postings += other.reference_postings;
+        self.reference_seconds += other.reference_seconds;
         self.reference_triplets += other.reference_triplets;
         self.all_points_found += other.all_points_found;
         self.in_order += other.in_order;
         self.formed += other.formed;
         self.kept += other.kept;
         self.kept_and_alike += other.kept_and_alike;
+        self.kept_and_met += other.kept_and_met;
         self.alike += other.alike;
         self.differs.upper_interval += other.differs.upper_interval;
         self.differs.lower_interval += other.differs.lower_interval;
         self.differs.band += other.differs.band;
         self.differs.later_gap_longer += other.differs.later_gap_longer;
         self.differs.magnitude_order += other.differs.magnitude_order;
+        add_each(
+            &mut self.differs.magnitude_bits,
+            &other.differs.magnitude_bits,
+        );
         self.differs.frequency_order += other.differs.frequency_order;
         self.differs.ratio_beyond_window += other.differs.ratio_beyond_window;
         add_each(&mut self.ratio_moved, &other.ratio_moved);
@@ -200,6 +229,16 @@ impl Counts {
 
     fn meeting_share(&self) -> f64 {
         share(self.query_hashes_meeting, self.query_hashes)
+    }
+
+    /// True hits per second of query: query hashes that meet their
+    /// reference at the true alignment.
+    pub fn hits_per_second(&self) -> f64 {
+        self.query_hashes_meeting as f64 / self.query_seconds.max(f64::MIN_POSITIVE)
+    }
+
+    pub fn postings_per_second(&self) -> f64 {
+        self.reference_postings as f64 / self.reference_seconds.max(f64::MIN_POSITIVE)
     }
 }
 
@@ -239,6 +278,63 @@ fn playbacks(profile: &Profile) -> Vec<Playback> {
                 .map(|percent| Playback::KeyLocked(1.0 + percent / 100.0)),
         )
         .collect()
+}
+
+/// A damage `robust` makes, applied to a turntable render.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Damage {
+    None,
+    HighPass1k,
+    Broadcast,
+    /// The next excerpt drawn, at the same playback, mixed in at the same
+    /// RMS level.
+    Blend,
+}
+
+impl Damage {
+    const MEASURED: [Damage; 3] = [Damage::HighPass1k, Damage::Broadcast, Damage::Blend];
+
+    /// `robust`'s name of the condition.
+    fn name(self) -> Option<&'static str> {
+        match self {
+            Damage::None => None,
+            Damage::HighPass1k => Some("high-pass-1khz"),
+            Damage::Broadcast => Some("broadcast"),
+            Damage::Blend => Some("blend-0db"),
+        }
+    }
+
+    fn filter(self) -> Option<&'static str> {
+        match self {
+            Damage::HighPass1k => Some(HIGH_PASS_1K),
+            Damage::Broadcast => Some(BROADCAST),
+            Damage::None | Damage::Blend => None,
+        }
+    }
+}
+
+/// What one render plays.
+#[derive(Debug, Clone, Copy)]
+struct Render {
+    playback: Playback,
+    damage: Damage,
+}
+
+/// The renders measured: every playback undamaged (`playbacks`), then,
+/// with `damages`, each damage at `robust`'s two turntable speeds.
+fn renders(profile: &Profile, damages: bool) -> Vec<Render> {
+    let undamaged = playbacks(profile).into_iter().map(|playback| Render {
+        playback,
+        damage: Damage::None,
+    });
+    let measured: &[Damage] = if damages { &Damage::MEASURED } else { &[] };
+    let damaged = measured.iter().copied().flat_map(|damage| {
+        BASE_SPEEDS.into_iter().map(move |speed| Render {
+            playback: Playback::Turntable(speed),
+            damage,
+        })
+    });
+    undamaged.chain(damaged).collect()
 }
 
 /// The speed a playback's render has: the renderer rounds a turntable's
@@ -321,6 +417,8 @@ pub struct Options<'a> {
     pub files: usize,
     /// The profiles measured on the same renders, for comparing variants.
     pub profiles: &'a [Profile],
+    /// Whether the damages are rendered as well as the playbacks.
+    pub damages: bool,
     pub jobs: usize,
 }
 
@@ -338,9 +436,15 @@ pub fn run(
         seed,
         files,
         profiles,
+        damages,
         jobs,
     } = *options;
     let excerpts = draw(durations, clusters, seed, files);
+    if damages && excerpts.len() < 2 {
+        return Err(String::from(
+            "the blend mixes another recording's excerpt in: measure 2 files or more",
+        ));
+    }
     // A directory of this run's own: two runs at once never share a render.
     let dir = work
         .join("event-survival")
@@ -348,9 +452,17 @@ pub fn run(
     fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
     let front_ends: Vec<FrontEnd> = profiles.iter().copied().map(FrontEnd::new).collect();
     let numbered: Vec<(usize, &Excerpted)> = excerpts.iter().enumerate().collect();
-    // Per file, per profile, per playback.
+    // Per file, per profile, per render.
     let measured: Vec<Vec<Vec<Measured>>> = map_in_order(&numbered, jobs, |(number, excerpt)| {
-        let counts = measure(library, excerpt, &front_ends, &dir.join(number.to_string()));
+        let partner = &excerpts[(number + 1) % excerpts.len()];
+        let counts = measure(
+            library,
+            excerpt,
+            partner,
+            &front_ends,
+            damages,
+            &dir.join(number.to_string()),
+        );
         eprintln!("measured {}", excerpt.asset);
         counts
     })
@@ -362,18 +474,19 @@ pub fn run(
         .enumerate()
         .map(|(number, front_end)| {
             let profile = front_end.profile();
-            let conditions: Vec<Condition> = playbacks(profile)
+            let conditions: Vec<Condition> = renders(profile, damages)
                 .into_iter()
                 .enumerate()
-                .map(|(position, playback)| {
+                .map(|(position, render)| {
                     let per_file = measured.iter().map(|file| &file[number][position]);
                     let mut counts = Counts::new(profile);
                     for file in per_file.clone() {
                         counts.add(&file.counts);
                     }
-                    let mapping = Mapping::new(profile, 0.0, playback);
+                    let mapping = Mapping::new(profile, 0.0, render.playback);
                     Condition {
-                        key_lock: matches!(playback, Playback::KeyLocked(_)),
+                        key_lock: matches!(render.playback, Playback::KeyLocked(_)),
+                        damage: render.damage.name(),
                         speed_percent: (mapping.speed - 1.0) * 100.0,
                         bins_shifted: mapping.shift_bins,
                         counts,
@@ -388,14 +501,16 @@ pub fn run(
             let mean = |key_lock: bool| {
                 let shares: Vec<f64> = conditions
                     .iter()
-                    .filter(|condition| condition.key_lock == key_lock)
+                    .filter(|condition| {
+                        condition.key_lock == key_lock && condition.damage.is_none()
+                    })
                     .map(|condition| condition.counts.meeting_share())
                     .collect();
                 shares.iter().sum::<f64>() / shares.len().max(1) as f64
             };
             ProfileSurvival {
                 profile: profile.id(),
-                hashes: invariant::hash::design(),
+                hashes: profile.hash.id(),
                 mean_turntable_meeting_share: mean(false),
                 mean_key_lock_meeting_share: mean(true),
                 conditions,
@@ -440,11 +555,14 @@ fn draw(
     excerpts
 }
 
-/// The counts of one excerpt under each profile and each playback.
+/// The counts of one excerpt under each profile and each render;
+/// `partner` is the excerpt a blend mixes in.
 fn measure(
     library: &Library,
     excerpt: &Excerpted,
+    partner: &Excerpted,
     front_ends: &[FrontEnd],
+    damages: bool,
     scratch: &Path,
 ) -> Result<Vec<Vec<Measured>>, String> {
     let source = library.root.join(&excerpt.asset);
@@ -468,10 +586,12 @@ fn measure(
                 peaks: front_end.events(&whole.samples, 1),
             };
             let points: Vec<EventPoint> = record.peaks.iter().map(EventPoint::from).collect();
+            let seconds = record.header.duration_seconds;
             Ok(Reference {
-                triplets: triplets(&points, profile),
+                triplets: reference_triplets(&points, profile),
                 index: Index::build(&[record], profile).map_err(|error| error.to_string())?,
                 points,
+                seconds,
             })
         })
         .collect::<Result<_, String>>()?;
@@ -479,14 +599,29 @@ fn measure(
 
     let mut counts: Vec<Vec<Measured>> = front_ends.iter().map(|_| Vec::new()).collect();
     let rendered = scratch.with_extension(Encoding::Lossless.extension());
-    for playback in playbacks(front_ends[0].profile()) {
+    for render in renders(front_ends[0].profile(), damages) {
+        let playback = render.playback;
         let samples = render_samples_as_indexed(
             &source,
             excerpt.start_seconds,
             EXCERPT_SECONDS,
             playback,
-            None,
+            render.damage.filter(),
         )?;
+        let samples = match render.damage {
+            Damage::None => samples,
+            Damage::HighPass1k | Damage::Broadcast => limited(samples),
+            Damage::Blend => {
+                let other = render_samples_as_indexed(
+                    &library.root.join(&partner.asset),
+                    partner.start_seconds,
+                    EXCERPT_SECONDS,
+                    playback,
+                    None,
+                )?;
+                limited(mixed(&samples, &other, 0.0))
+            }
+        };
         encode(&samples, None, Encoding::Lossless, &rendered)?;
         let query =
             decode(&rendered, rate, Excerpt::default()).map_err(|error| error.to_string())?;
@@ -517,6 +652,8 @@ struct Reference {
     points: Vec<EventPoint>,
     triplets: Vec<Triplet>,
     index: Index,
+    /// The whole file's length.
+    seconds: f64,
 }
 
 /// Counts one query's points (ordered by step, then bin) against its
@@ -538,6 +675,8 @@ fn count(
     };
     let mut counts = Counts::new(profile);
     counts.query_seconds = profile.seconds(interior.to - interior.from);
+    counts.reference_postings = reference.index.posting_count() as u64;
+    counts.reference_seconds = reference.seconds;
     counts.query_points = query
         .iter()
         .filter(|point| interior.holds(f64::from(point.step)))
@@ -596,7 +735,7 @@ fn count(
 
     // The reference's triplets, each with the query points found for it.
     let key = |triplet: &Triplet| triplet.0.map(|point| (point.step, point.bin));
-    let formed: HashSet<_> = candidates(query).iter().map(key).collect();
+    let formed: HashSet<_> = candidates(query, profile).iter().map(key).collect();
     let kept: HashSet<_> = query_triplets.iter().map(key).collect();
     for triplet in &reference.triplets {
         let anchor = triplet.0[0];
@@ -623,6 +762,9 @@ fn count(
         counts.differs.band += u64::from(differs.band);
         counts.differs.later_gap_longer += u64::from(differs.later_gap_longer);
         counts.differs.magnitude_order += u64::from(differs.magnitude_order);
+        for (bit, count) in counts.differs.magnitude_bits.iter_mut().enumerate() {
+            *count += u64::from(differs.magnitude_bits & (0b100 >> bit) != 0);
+        }
         counts.differs.frequency_order += u64::from(differs.frequency_order);
         counts.differs.ratio_beyond_window += u64::from(differs.ratio_beyond_window);
         let alike = !differs.any();
@@ -632,6 +774,16 @@ fn count(
             if kept.contains(&key(&twin)) {
                 counts.kept += 1;
                 counts.kept_and_alike += u64::from(alike);
+                let met = reference
+                    .index
+                    .near(twin.hash(profile))
+                    .iter()
+                    .any(|posting| {
+                        posting.step() == anchor.step
+                            && posting.bin() == u32::from(anchor.bin)
+                            && posting.span() == triplet.span()
+                    });
+                counts.kept_and_met += u64::from(met);
             }
         }
     }
@@ -725,6 +877,8 @@ struct Differing {
     band: bool,
     later_gap_longer: bool,
     magnitude_order: bool,
+    /// The magnitude comparisons that differ, as the field's bits.
+    magnitude_bits: u32,
     frequency_order: bool,
     ratio_beyond_window: bool,
 }
@@ -748,6 +902,7 @@ fn differing(a: &Fields, b: &Fields) -> Differing {
         band: a.band != b.band,
         later_gap_longer: a.later_gap_longer != b.later_gap_longer,
         magnitude_order: a.magnitude_order != b.magnitude_order,
+        magnitude_bits: a.magnitude_order ^ b.magnitude_order,
         frequency_order: a.frequency_order != b.frequency_order,
         ratio_beyond_window: a.ratio.abs_diff(b.ratio) > RATIO_WINDOW,
     }
@@ -766,18 +921,20 @@ pub fn print(report: &SurvivalReport) {
         println!("{}", profile.profile);
         println!("{}", profile.hashes);
         println!(
-            "{:>9} {:>7} {:>7} {:>8} {:>13} {:>6} | {:>6} {:>6} {:>6} {:>6} {:>6} | {:>14}",
+            "{:>9} {:>7} {:>7} {:>8} {:>13} {:>6} {:>6} | {:>6} {:>6} {:>6} {:>6} {:>6} {:>6} | {:>14}",
             "speed",
             "bins",
             "points",
             "hashes",
             "(files)",
             "hits/s",
+            "post/s",
             "found3",
             "order",
             "formed",
             "kept",
             "alike",
+            "met",
             "offset (files)"
         );
         for condition in &profile.conditions {
@@ -786,22 +943,28 @@ pub fn print(report: &SurvivalReport) {
             let offsets = &condition.offset_steps_per_file;
             let of_triplets = |part: u64| 100.0 * share(part, counts.reference_triplets);
             println!(
-                "{:>8.3}% {:>7.2} {:>6.1}% {:>7.1}% {:>5.1}-{:>5.1}% {:>6.2} | {:>5.1}% {:>5.1}% {:>5.1}% {:>5.1}% {:>5.1}% | {:>5.2} to {:>5.2}{}",
+                "{:>8.3}% {:>7.2} {:>6.1}% {:>7.1}% {:>5.1}-{:>5.1}% {:>6.2} {:>6.2} | {:>5.1}% {:>5.1}% {:>5.1}% {:>5.1}% {:>5.1}% {:>5.1}% | {:>5.2} to {:>5.2}{}{}",
                 condition.speed_percent,
                 condition.bins_shifted,
                 100.0 * share(counts.points_found, counts.reference_points),
                 100.0 * counts.meeting_share(),
                 100.0 * per_file.iter().copied().fold(f64::INFINITY, f64::min),
                 100.0 * per_file.iter().copied().fold(0.0, f64::max),
-                counts.query_hashes_meeting as f64 / counts.query_seconds,
+                counts.hits_per_second(),
+                counts.postings_per_second(),
                 of_triplets(counts.all_points_found),
                 of_triplets(counts.in_order),
                 of_triplets(counts.formed),
                 of_triplets(counts.kept),
                 of_triplets(counts.kept_and_alike),
+                of_triplets(counts.kept_and_met),
                 offsets.iter().copied().fold(f64::INFINITY, f64::min),
                 offsets.iter().copied().fold(f64::NEG_INFINITY, f64::max),
-                if condition.key_lock { "  key lock" } else { "" }
+                if condition.key_lock { "  key lock" } else { "" },
+                condition
+                    .damage
+                    .map(|damage| format!("  {damage}"))
+                    .unwrap_or_default()
             );
         }
         println!(
@@ -809,17 +972,25 @@ pub fn print(report: &SurvivalReport) {
             100.0 * profile.mean_turntable_meeting_share,
             100.0 * profile.mean_key_lock_meeting_share
         );
-        for key_lock in [false, true] {
+        let kinds = [(false, None), (true, None)]
+            .into_iter()
+            .chain(Damage::MEASURED.map(|damage| (false, damage.name())));
+        for (key_lock, damage) in kinds {
             let mut pooled = Counts {
                 octaves: vec![OctaveCounts::default(); profile.conditions[0].counts.octaves.len()],
                 ..Counts::default()
             };
             for condition in &profile.conditions {
-                if condition.key_lock == key_lock {
+                if condition.key_lock == key_lock && condition.damage == damage {
                     pooled.add(&condition.counts);
                 }
             }
-            print_pooled(if key_lock { "key lock" } else { "turntable" }, &pooled);
+            let name = match (key_lock, damage) {
+                (_, Some(damage)) => damage,
+                (true, None) => "key lock",
+                (false, None) => "turntable",
+            };
+            print_pooled(name, &pooled);
         }
     }
 }
@@ -837,14 +1008,22 @@ fn print_pooled(name: &str, counts: &Counts) {
     );
     let differs = &counts.differs;
     println!(
-        "    upper interval {:.1}%, lower interval {:.1}%, band {:.1}%, later gap longer {:.1}%, magnitude order {:.1}%, frequency order {:.1}%, ratio beyond +-{RATIO_WINDOW} {:.1}%",
+        "    upper interval {:.1}%, lower interval {:.1}%, band {:.1}%, later gap longer {:.1}%, magnitude order {:.1}% (m3>m2 {:.1}%, m3>m1 {:.1}%, m1>m2 {:.1}%), frequency order {:.1}%, ratio beyond +-{RATIO_WINDOW} {:.1}%",
         percent(differs.upper_interval, found),
         percent(differs.lower_interval, found),
         percent(differs.band, found),
         percent(differs.later_gap_longer, found),
         percent(differs.magnitude_order, found),
+        percent(differs.magnitude_bits[0], found),
+        percent(differs.magnitude_bits[1], found),
+        percent(differs.magnitude_bits[2], found),
         percent(differs.frequency_order, found),
         percent(differs.ratio_beyond_window, found)
+    );
+    println!(
+        "  true hits per second of query {:.2}; postings per second of reference {:.2}",
+        counts.hits_per_second(),
+        counts.postings_per_second()
     );
     let row = |cells: &[u64]| {
         cells

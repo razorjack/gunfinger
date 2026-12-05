@@ -78,6 +78,18 @@ pub struct SearchOptions {
     /// `reports/engine-invariant/`.
     #[arg(long, global = true, value_enum, default_value_t = Engine::Ladder)]
     pub engine: Engine,
+    /// With --engine invariant, or with invariant-stats: values of the
+    /// invariant engine's hash design other than version 0's, by name,
+    /// joined by `+` (brief 93; `invariant/variant.rs` lists the names).
+    /// Reports go to `reports/engine-invariant/variant-<NAMES>/`.
+    #[arg(long, global = true, value_name = "NAMES")]
+    pub invariant_variant: Option<String>,
+    /// With --engine invariant: measure under this rule (`HITS` or
+    /// `HITS,POSSIBLE`, in 3 windows) in place of the registered one, as
+    /// a variant's rule derived again from the calibration set. Reports
+    /// go to the usual names, so run it in a scratch `--work` directory.
+    #[arg(long, global = true, value_name = "RULE")]
+    pub invariant_rule: Option<String>,
     /// Rungs searched by sweep, scan, robust and regress; the default is
     /// `identify`'s. Reports of other ladders go to `reports/ladder-<name>/`,
     /// so that calibrate and regress read one ladder at a time.
@@ -390,12 +402,22 @@ impl Harness {
         match self.search.engine {
             Engine::Ladder => self.ladder_reports(),
             Engine::Invariant => {
-                let reports = self.paths.work.join("reports").join("engine-invariant");
+                let reports = self.invariant_reports();
                 match self.other_name() {
                     Some(name) => reports.join(format!("library-{name}")),
                     None => reports,
                 }
             }
+        }
+    }
+
+    /// The invariant engine's reports of the library: below the chosen
+    /// variant's directory when one is chosen.
+    pub fn invariant_reports(&self) -> PathBuf {
+        let reports = self.paths.work.join("reports").join("engine-invariant");
+        match &self.search.invariant_variant {
+            Some(names) => reports.join(format!("variant-{names}")),
+            None => reports,
         }
     }
 
@@ -521,7 +543,13 @@ impl Harness {
     pub fn seconds_dir(&self) -> PathBuf {
         let dir = match self.search.engine {
             Engine::Ladder => self.paths.work.join("seconds"),
-            Engine::Invariant => self.paths.work.join("seconds").join("engine-invariant"),
+            Engine::Invariant => {
+                let dir = self.paths.work.join("seconds").join("engine-invariant");
+                match &self.search.invariant_variant {
+                    Some(names) => dir.join(format!("variant-{names}")),
+                    None => dir,
+                }
+            }
         };
         match self.other_name() {
             Some(name) => dir.join(format!("library-{name}")),

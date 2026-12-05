@@ -551,6 +551,24 @@ the product's output and the ladder's stores did not change.
   the notes' handoff.
 - Final checks are in the notes, section "Session 89".
 
+## 2026-12-05: session 90, Panako tuned as an outside benchmark
+
+Brief `docs/brief-90.md`, checklist `docs/session-90-checklist.md`;
+notes "Session 90"; experiments 0310-0313. A measurement session in a
+worktree beside session 89: the product, the stores and the baselines
+did not change.
+
+- Panako 2.1 ran on the Linux machine with its own native code;
+  0150's seed 2026 count was reproduced (333-336 of 540 against 339).
+- Tuned on seed 2026 and frozen, it recalls 59%, 55% and 69% of the
+  unseen seeds' queries (defaults 58%, 51%, 65%; Gunfinger 100%), with
+  1 wrong answer at its frozen threshold (0311). Its answers vary
+  between runs by a few queries (0313).
+- Lossless queries recover 13-18% of its misses at 128 kbit/s;
+  recall is highest at 0% and lowest at the outer speeds in every form
+  (0312).
+- UnmixDB is downloaded into `work/datasets/unmixdb/`, unextracted.
+
 ## 2026-12-05: session 91, the invariant engine under the whole protocol
 
 Brief `docs/brief-91.md`, checklist `docs/session-91-checklist.md`,

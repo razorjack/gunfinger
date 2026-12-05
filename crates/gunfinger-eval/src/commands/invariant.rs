@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use gunfinger_core::indexing::load_records;
+use gunfinger_core::invariant::Profile;
 use gunfinger_core::profile::Profile as LadderProfile;
 
 use crate::files::write_json;
@@ -41,13 +42,20 @@ pub struct EventDensityArgs {
     pub tile_steps: Vec<usize>,
 }
 
-#[derive(Clone, Copy, clap::Args)]
+#[derive(Clone, clap::Args)]
 pub struct EventSurvivalArgs {
     #[arg(long, default_value_t = 2026)]
     pub seed: u64,
     /// Recordings measured, one excerpt of each, drawn with the seed.
     #[arg(long, default_value_t = 24)]
     pub files: usize,
+    /// Hash designs measured side by side on the same renders: `v0`, or
+    /// variant names joined by `+` (`--invariant-variant`), separated by
+    /// commas. The renders then include three damages as `robust` makes
+    /// them (brief 93), and the report is
+    /// `event-survival-seed-<SEED>-variants.json`.
+    #[arg(long, value_delimiter = ',')]
+    pub variants: Vec<String>,
 }
 
 #[derive(Clone, Copy, clap::Args)]
@@ -144,7 +152,25 @@ pub fn event_survival(
     jobs: usize,
     args: EventSurvivalArgs,
 ) -> Result<(), String> {
-    let EventSurvivalArgs { seed, files } = args;
+    let EventSurvivalArgs {
+        seed,
+        files,
+        variants,
+    } = args;
+    let profiles: Vec<Profile> = if variants.is_empty() {
+        vec![invariant::PROFILE]
+    } else {
+        variants
+            .iter()
+            .map(|names| match names.as_str() {
+                "v0" => Ok(invariant::PROFILE),
+                names => invariant::variant::design(names).map(|hash| Profile {
+                    hash,
+                    ..invariant::PROFILE
+                }),
+            })
+            .collect::<Result<_, _>>()?
+    };
     let library = harness.library()?;
     // The ladder's records are read for the files' lengths only.
     let (records, _) = load_records(
@@ -165,14 +191,17 @@ pub fn event_survival(
         &survival::Options {
             seed,
             files,
-            profiles: &[invariant::PROFILE],
+            profiles: &profiles,
+            damages: !variants.is_empty(),
             jobs,
         },
     )?;
-    write_json(
-        &reports(harness).join(format!("event-survival-seed-{seed}.json")),
-        &report,
-    )?;
+    let name = if variants.is_empty() {
+        format!("event-survival-seed-{seed}.json")
+    } else {
+        format!("event-survival-seed-{seed}-variants.json")
+    };
+    write_json(&reports(harness).join(name), &report)?;
     survival::print(&report);
     Ok(())
 }
@@ -284,7 +313,8 @@ pub fn query_cost(harness: &Harness, jobs: usize, args: QueryCostArgs) -> Result
     Ok(())
 }
 
-/// Where the invariant engine's own commands write, whatever `--engine`.
+/// Where the invariant engine's own commands write, whatever `--engine`:
+/// below the chosen variant's directory when one is chosen.
 fn reports(harness: &Harness) -> std::path::PathBuf {
-    harness.paths.work.join("reports").join("engine-invariant")
+    harness.invariant_reports()
 }

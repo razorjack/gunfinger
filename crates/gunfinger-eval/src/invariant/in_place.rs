@@ -18,7 +18,7 @@ use gunfinger_core::parallel::map_in_order;
 use gunfinger_core::search::Detection;
 use gunfinger_core::store::{PeakRecord, PeakStore, RecordHeader, Stored};
 
-use super::{PROFILE, records};
+use super::{PROFILE, records, variant};
 use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::stereo::QueryAudio;
 
@@ -55,7 +55,7 @@ impl Records {
             by_path.insert(record.header.source.path.clone(), record);
         }
         Ok(Records {
-            front_end: FrontEnd::new(PROFILE),
+            front_end: FrontEnd::new(variant::profile()),
             by_path,
         })
     }
@@ -75,8 +75,8 @@ impl Records {
                 })
             })
             .collect::<Result<_, _>>()?;
-        let index =
-            invariant::Index::build(&records, &PROFILE).map_err(|error| error.to_string())?;
+        let index = invariant::Index::build(&records, &variant::profile())
+            .map_err(|error| error.to_string())?;
         Ok(InPlace {
             front_end: &self.front_end,
             index,
