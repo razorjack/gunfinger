@@ -1,0 +1,29 @@
+{
+  "search": {
+    "pitch": "free",
+    "bucket_limit": 34075
+  },
+  "one_thread": {
+    "engine": "invariant, search on 1 threads",
+    "queries": 90,
+    "excerpt_seconds": 30.0,
+    "mean_decode_seconds": 0.17596122052222227,
+    "mean_analysis_seconds": 0.15990423807777773,
+    "mean_search_seconds": 0.2876621826333334,
+    "median_total_seconds": 0.408813466,
+    "slowest_total_seconds": 1.105698811
+  },
+  "every_job": {
+    "engine": "invariant, search on 32 threads",
+    "queries": 90,
+    "excerpt_seconds": 30.0,
+    "mean_decode_seconds": 0.17678609371111106,
+    "mean_analysis_seconds": 0.16150539344444437,
+    "mean_search_seconds": 0.12926608212222218,
+    "median_total_seconds": 0.27025849,
+    "slowest_total_seconds": 0.513021682
+  },
+  "jobs": 32,
+  "indexed_assets": 40563,
+  "missing": []
+}
