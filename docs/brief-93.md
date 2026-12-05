@@ -320,10 +320,21 @@ conservative option, write it down here and continue.
   so that adoption and the check of D11 can be repeated. Version 0's code
   paths return to `d175434`'s.
 
+- **D13. The final check of the experiments' numbers (19:00; Codex
+  `gpt-6.2-sol`, high).** No mismatch in 0341 or 0345, and the
+  recommendation stands. Corrected: 0342's upper bound (174 with the 55
+  `robust` queries neither engine finds, not 119), its plays' range
+  (22.0-37.5 s) and names, its sweep note (10 right detections of
+  confident queries have 40 hits in 2 windows), and its measure, named
+  a minimum span (0136's variant A), since the reports do not save
+  supported time; 0343's combination at a common 40 (5,264, not 5,263:
+  `common_rule.py` read only a play's best detection) and its claim
+  about chance hits (the calibration shows false candidates gaining
+  hits, not why); 0340's count of passing variants (five) and two
+  ranges; two denominators labelled (0342, 0344).
+
 ## Running now
 
-- 18:25: `work/s93/p-check-band-dense` (D11; `scripts/invariant-protocol.sh
-  neighbours-band+query-dense work/s93/p-check-band-dense work/bin/s93-a 12`,
-  tmux `s93-p-check`, log `work/s93/logs/p-check-band-dense.log`), at the
-  shared panels; and the review of D12's code and the protocol script's
-  setup rewrite (Codex).
+Nothing (19:05). The protocol directories under `work/s93/` keep their
+reports, logs and tables; their renders are deleted. The builds
+`s93-start` and `s93-a` are deleted; `work/bin/s93-final` stays.
