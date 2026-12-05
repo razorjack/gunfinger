@@ -406,3 +406,38 @@ with sox); labels are tab-separated start, end, label. Three archives hold
 labels files without an `.mp3` (set 222: 108 labels for 48 MP3s; set 275:
 336 for 312; set 281: 804 for 636), to be looked into when the dataset is
 evaluated.
+
+## Group A's result (11:27-11:34; scores `work/s90/scores/summary-*.json`)
+
+Seed 2026, 265 files, each run at its own S* (recalled of 540; every
+printed answer's recall and wrong answers beside):
+
+| Run | Setting | Every answer, wrong | S* | Recalled at S* |
+|---|---|---|--:|--:|
+| defaults | | 333, 2 | 13 | 333 |
+| A1.1 | `PANAKO_QUERY_RANGE=1` | 319, 1 | 8 | 319 |
+| A1.2 | `PANAKO_QUERY_RANGE=3` | 331, 1 | 7 | 331 |
+| A1.3 | `PANAKO_QUERY_RANGE=4` | 336, 1 | 8 | 336 |
+| A1.4 | `PANAKO_QUERY_RANGE=6` | 223, 2 | 11 | 223 |
+| A1.5 | `PANAKO_HIT_PART_DIVIDER=3` | 357, 4 | 13 | 356 |
+| A1.6 | `PANAKO_HIT_PART_DIVIDER=10` | 288, 3 | 13 | 288 |
+| A1.7 | `PANAKO_MIN_SEC_WITH_MATCH=0` | 363, 15 | 13 | 356 |
+| A1.8 | `PANAKO_MIN_MATCH_DURATION=1` | 336, 3 | 13 | 336 |
+| A1.9 | `PANAKO_MIN_HITS_UNFILTERED=5`, `PANAKO_MIN_HITS_FILTERED=2` | 333, 33 | 6 | 333 |
+| A2.1 | A1.5 + `PANAKO_MIN_SEC_WITH_MATCH=0` | 377, 18 | 13 | 371 (kept) |
+| A2.2 | A2.1 + `PANAKO_MIN_MATCH_DURATION=1` | 377, 19 | 13 | 371 (not kept) |
+| A2.3 | A2.1 + `PANAKO_QUERY_RANGE=4` | 382, 32 | 12 | 378 (kept) |
+
+- A1's choice: A1.5 and A1.7 tie at 356; both change one key, and the
+  divider's change (5 to 3, 40%) is smaller than the share's (0.2 to 0,
+  100%), so A1.5. A2's order: A1.7 (356), then A1.8 and A1.3 (336 each;
+  A1.8's change, 3 to 1, 67%, is smaller than A1.3's, 2 to 4, 100%).
+- **Group A's choice: A2.3**, `PANAKO_HIT_PART_DIVIDER=3`,
+  `PANAKO_MIN_SEC_WITH_MATCH=0`, `PANAKO_QUERY_RANGE=4`: 378 of 540 at S* =
+  12 (defaults: 333 at 13); 355 in position; all 59 recordings. These are
+  frozen for group B.
+- Group B fingerprints only seed 2026's 212 files per setting (straight into
+  that seed's index, caching their prints), not all 265: only seed 2026 is
+  scored in tuning, and the chosen setting's other 53 files are
+  fingerprinted at the confirmation. A saving of time, not a change of
+  what is measured.
