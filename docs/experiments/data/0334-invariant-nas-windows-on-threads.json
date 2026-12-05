@@ -9,7 +9,7 @@
   "duration_seconds": 3369.679875,
   "wall": "3:28",
   "load": "shared, 90-115",
-  "peak_rss_kbytes": 8232760
+  "peak_rss_kibibytes": 8232760
  },
  "one_thread": {
   "jobs": 1,
@@ -19,8 +19,8 @@
   "duration_seconds": 3369.679875,
   "wall": "28:52",
   "user_seconds": 1348.38,
-  "peak_rss_kbytes": 5094412,
-  "load": "shared, 17-100"
+  "load": "shared, 17-100",
+  "peak_rss_kibibytes": 5094412
  },
  "identical": {
   "detections": true,

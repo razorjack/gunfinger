@@ -698,3 +698,44 @@ Checks on `s92-final` (`e15c043`): the 262-track identity check holds
 session 89's); `regress session-78-linux --strict` identical (17:55).
 The fixes for 1 and 4 are under review before their commit; the final
 build is then rebuilt and the final checks run on it.
+
+## The review of the experiments' numbers (18:20)
+
+Codex `gpt-6.2-sol` (high), read-only, checked 0330-0335 and the shared
+entries against the reports. The headline counts held (540 and 40 for
+version 0 and the ladder; 540 and 40 with the tied pitch; 538 and 39
+with the fullest buckets set aside). Its 18 findings, and what was
+done:
+
+- Taken, and a correction to a result: **(d) fails one registered
+  criterion, not two.** The registration's hit criterion is the weakest
+  right answer at each speed against version 0's hits on that query;
+  read so, the least is 57% (69% counting the lost queries'
+  detections), above 50%. The 37% was the least over all queries. 0333,
+  the shared entries and the section "The changes' results (17:50)"
+  above are corrected by this one; (d) still fails, on the 3 answers
+  lost.
+- Taken: "each right answer keeps exactly its hits from 262 tracks" was
+  true of each query's own file only; on 14 queries another rip in the
+  collection scores 2-35 hits higher (0331, 0335, the shared entries).
+- Taken: the sweep has 80 draws of 79 distinct recordings (two indexed
+  draws are copies of one recording); every experiment says so.
+- Taken: 0330's 47% is the share of the fullest 1% of all bucket slots
+  (5,242), not of the buckets in use, which (d) sets aside; 0330's hits
+  per hour of mix are 413-444 million; the registered octave breakdown
+  is added to 0330; the 93% is of the pairs with any hit.
+- Taken: memory and store sizes are in decimal GB throughout
+  (`/usr/bin/time -v` reports KiB); the store is 3.76 GB against the
+  ladder's 2.87 GB, about a third larger.
+- Taken: wording that the data do not establish. "Shared material"
+  becomes related recordings by name or by the ladder's pairing;
+  "unrelated" becomes no evident relation; the tied pitch's time saving
+  is "probably" from fewer lines; the 43-hit detection would need a rule
+  of 2 windows; the ladder's margins are 7 times in the sweep and 2-22
+  times in the scans; (d) removes chance hits faster than the median
+  right answer's.
+- Taken: 0331's time per query at 262 tracks is the sweep's 0.030 s
+  (0301), not the isolated 0.013 s; scan index builds are 141-156 s;
+  0334 names the merged builds, whose confidence differs by 0304's rule.
+- No action: the earlier registration's stale scan counts were already
+  corrected in this brief (16:00).
