@@ -238,8 +238,9 @@ pub enum Command {
     /// unless --strict is given.
     Regress(evaluation::RegressArgs),
     /// Bring the invariant engine's store (--invariant-peaks-dir, ADR
-    /// 0026) up to date with the event points of every library file.
-    InvariantStore,
+    /// 0026) up to date with the event points of every library file, or
+    /// of the files a ladder store holds records of (--sources-from).
+    InvariantStore(invariant::InvariantStoreArgs),
     /// The invariant engine's index of its store: postings and bytes per
     /// second of audio, how full the buckets are, and each octave's share
     /// of the event points and triplets (`index-stats.json`).
@@ -385,7 +386,7 @@ impl Command {
             Command::Fullest(_) => "fullest",
             Command::SetAsideThreshold(_) => "set-aside-threshold",
             Command::Regress(_) => "regress",
-            Command::InvariantStore => "invariant-store",
+            Command::InvariantStore(_) => "invariant-store",
             Command::InvariantStats => "invariant-stats",
             Command::EventDensity(_) => "event-density",
             Command::EventSurvival(_) => "event-survival",
@@ -524,7 +525,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::Fullest(args) => library::fullest(harness, args),
         Command::SetAsideThreshold(args) => library::set_aside_threshold(harness, args),
         Command::Regress(args) => evaluation::regress(harness, jobs, args),
-        Command::InvariantStore => invariant::invariant_store(harness, jobs),
+        Command::InvariantStore(args) => invariant::invariant_store(harness, jobs, &args),
         Command::InvariantStats => invariant::invariant_stats(harness),
         Command::EventDensity(args) => invariant::event_density(harness, jobs, args),
         Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),

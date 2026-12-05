@@ -6,7 +6,7 @@ pub mod survival;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use gunfinger_core::decode::{Decoder, Excerpt, decode};
@@ -15,8 +15,9 @@ use gunfinger_core::indexing::{
     IndexingOptions, Outcome as Indexed, TrackLength, index_library_for, load_records_under,
 };
 use gunfinger_core::invariant::{self, FrontEnd, Index, Profile};
-use gunfinger_core::library::Library;
+use gunfinger_core::library::{Asset, Library};
 use gunfinger_core::parallel::map_in_order;
+use gunfinger_core::profile::Profile as LadderProfile;
 use gunfinger_core::search::Detection;
 use gunfinger_core::store::{PeakRecord, PeakStore, Stored};
 use serde::Serialize;
@@ -48,6 +49,7 @@ pub struct StoreBuilt {
 pub fn build_store(
     library: &Library,
     store: &PeakStore,
+    recheck: Recheck,
     jobs: usize,
 ) -> Result<StoreBuilt, String> {
     // Whatever the files' state: a record of another engine at a file's
@@ -97,6 +99,19 @@ pub fn build_store(
     };
     for (asset, outcome) in library.assets.iter().zip(&outcomes) {
         match outcome {
+            Indexed::Extracted { .. }
+                if matches!(recheck, Recheck::SourceUnchanged)
+                    && !asset.matches_file(&library.absolute_path(asset)) =>
+            {
+                let removed = fs::remove_file(store.record_path(&asset.path)).map_or_else(
+                    |error| format!("; its record could not be removed: {error}"),
+                    |()| String::new(),
+                );
+                built.failed.push(format!(
+                    "{}: changed while it was decoded{removed}",
+                    asset.path
+                ));
+            }
             Indexed::Extracted { peaks } => {
                 built.extracted += 1;
                 built.event_points += peaks;
@@ -109,6 +124,104 @@ pub fn build_store(
         }
     }
     Ok(built)
+}
+
+/// The ladder store at `dir`, which must exist: opening a store creates a
+/// missing directory, and a mistyped path must not leave one behind.
+pub fn existing_ladder_store(dir: &Path) -> Result<PeakStore, String> {
+    if !dir.is_dir() {
+        return Err(format!("no peak store at {}", dir.display()));
+    }
+    PeakStore::open(dir).map_err(|error| error.to_string())
+}
+
+/// Fails when `store` is `protected` or lies inside it: the invariant
+/// engine's store must not write into the ladder's store or the library.
+pub fn refuse_inside(store: &Path, protected: &Path) -> Result<(), String> {
+    let resolved = |path: &Path| path.canonicalize().unwrap_or_else(|_| path.to_owned());
+    if resolved(store).starts_with(resolved(protected)) {
+        return Err(format!(
+            "{} lies in {}, which the invariant engine's store must not write into",
+            store.display(),
+            protected.display()
+        ));
+    }
+    Ok(())
+}
+
+/// The files a ladder store holds a current record of, as a library under
+/// the root that store names, and what is left out. The invariant engine's
+/// store of a larger collection is built from this list, so that both
+/// engines index the same files and nothing the ladder's store leaves out
+/// is decoded.
+pub struct LadderSources {
+    pub library: Library,
+    /// Each file left out, with the reason: its record cannot be read, its
+    /// path does not stay below the root, or its file has another size or
+    /// modification time than the record says (decoding it would describe
+    /// other audio).
+    pub left_out: Vec<String>,
+}
+
+pub fn ladder_sources(ladder: &PeakStore, jobs: usize) -> Result<LadderSources, String> {
+    let root = ladder
+        .library()
+        .map_err(|error| error.to_string())?
+        .ok_or_else(|| {
+            format!(
+                "{} names no library (no `library.txt`), so its files cannot be found",
+                ladder.dir().display()
+            )
+        })?;
+    let root = PathBuf::from(root);
+    let (assets, problems) = ladder
+        .current_sources(&LadderProfile::CURRENT, jobs)
+        .map_err(|error| error.to_string())?;
+    let mut left_out: Vec<String> = problems
+        .iter()
+        .map(|problem| format!("unreadable ladder record: {problem}"))
+        .collect();
+    let checked = map_in_order(&assets, jobs, |asset| source_problem(&root, asset));
+    let mut kept = Vec::new();
+    for (asset, problem) in assets.into_iter().zip(checked) {
+        match problem {
+            None => kept.push(asset),
+            Some(problem) => left_out.push(format!("{}: {problem}", asset.path)),
+        }
+    }
+    Ok(LadderSources {
+        library: Library {
+            root,
+            assets: kept,
+            ..Library::default()
+        },
+        left_out,
+    })
+}
+
+/// Why the file of `asset` under `root` cannot be decoded for its ladder
+/// record, if it cannot.
+fn source_problem(root: &Path, asset: &Asset) -> Option<&'static str> {
+    let relative = Path::new(&asset.path);
+    if !relative
+        .components()
+        .all(|component| matches!(component, Component::Normal(_)))
+    {
+        return Some("the path does not stay below the library's root");
+    }
+    (!asset.matches_file(&root.join(relative)))
+        .then_some("changed or gone since the ladder's record, not decoded")
+}
+
+/// What `build_store` checks again after each file is decoded.
+#[derive(Clone, Copy)]
+pub enum Recheck {
+    None,
+    /// The file still has the size and modification time of the asset it
+    /// was listed as: a file replaced while it waited or while it was
+    /// decoded would otherwise keep a record of other audio under the
+    /// listed asset, current to every later run.
+    SourceUnchanged,
 }
 
 /// The store's records of the library, every file's: a store that lacks
@@ -997,6 +1110,109 @@ mod tests {
             detections,
             candidates: None,
         }
+    }
+
+    #[test]
+    fn the_ladder_stores_files_are_listed_under_its_library_and_changed_files_apart() {
+        let dir =
+            std::env::temp_dir().join(format!("gunfinger-ladder-sources-{}", std::process::id()));
+        let root = dir.join("library");
+        std::fs::create_dir_all(root.join("a")).unwrap();
+        for name in ["a/kept.mp3", "a/changed.mp3", "unrecorded.mp3"] {
+            std::fs::write(root.join(name), b"audio").unwrap();
+        }
+        let ladder = PeakStore::open(&dir.join("peaks")).unwrap();
+        ladder.claim_library(&root).unwrap();
+        let scanned = Library::scan(&root).unwrap();
+        for asset in scanned
+            .assets
+            .iter()
+            .filter(|asset| asset.path != "unrecorded.mp3")
+        {
+            ladder
+                .save(&PeakRecord {
+                    header: gunfinger_core::store::RecordHeader {
+                        profile: LadderProfile::CURRENT.id(),
+                        source: asset.clone(),
+                        duration_seconds: 1.0,
+                    },
+                    peaks: Vec::new(),
+                })
+                .unwrap();
+        }
+        std::fs::write(root.join("a/changed.mp3"), b"other audio").unwrap();
+        let named_root = root.canonicalize().unwrap();
+
+        let sources = ladder_sources(&ladder, 2);
+        std::fs::remove_dir_all(&dir).unwrap();
+
+        let sources = sources.unwrap();
+        assert_eq!(sources.library.root, named_root);
+        let listed: Vec<&str> = sources
+            .library
+            .assets
+            .iter()
+            .map(|asset| asset.path.as_str())
+            .collect();
+        assert_eq!(listed, ["a/kept.mp3"]);
+        assert_eq!(
+            sources.left_out,
+            ["a/changed.mp3: changed or gone since the ladder's record, not decoded"]
+        );
+    }
+
+    #[test]
+    fn a_path_that_leaves_the_root_is_not_decoded() {
+        let asset = |path: &str| Asset {
+            path: path.to_owned(),
+            size: 1,
+            modified: gunfinger_core::library::Timestamp {
+                seconds: 0,
+                nanos: 0,
+            },
+        };
+        let root = Path::new("/nowhere/library");
+
+        for path in ["../outside.mp3", "/etc/passwd", "a/../../b.mp3"] {
+            assert_eq!(
+                source_problem(root, &asset(path)),
+                Some("the path does not stay below the library's root"),
+                "{path}"
+            );
+        }
+        assert_eq!(
+            source_problem(root, &asset("a/b.mp3")),
+            Some("changed or gone since the ladder's record, not decoded")
+        );
+    }
+
+    #[test]
+    fn the_invariant_store_may_not_lie_in_a_protected_directory() {
+        let protected = Path::new("/nowhere/peaks");
+
+        assert!(refuse_inside(Path::new("/nowhere/peaks"), protected).is_err());
+        assert!(refuse_inside(Path::new("/nowhere/peaks/events"), protected).is_err());
+        assert!(refuse_inside(Path::new("/nowhere/peaks-events"), protected).is_ok());
+    }
+
+    #[test]
+    fn a_missing_ladder_store_is_refused_and_not_created() {
+        let dir = std::env::temp_dir().join(format!("gunfinger-no-ladder-{}", std::process::id()));
+
+        assert!(existing_ladder_store(&dir).is_err());
+        assert!(!dir.exists());
+    }
+
+    #[test]
+    fn a_ladder_store_that_names_no_library_gives_no_files() {
+        let dir =
+            std::env::temp_dir().join(format!("gunfinger-ladder-unnamed-{}", std::process::id()));
+        let ladder = PeakStore::open(&dir).unwrap();
+
+        let sources = ladder_sources(&ladder, 2);
+        std::fs::remove_dir_all(&dir).unwrap();
+
+        assert!(sources.is_err_and(|error| error.contains("names no library")));
     }
 
     #[test]
