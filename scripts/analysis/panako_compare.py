@@ -1,7 +1,8 @@
 """Session 24b: Panako as an outside benchmark beside Gunfinger, scored as
 pre-registered in `docs/brief-24b.md` (step 3) and experiment 0130.
 Session 90 (`docs/brief-90.md`): the Linux machine's saved reports, renders
-in other forms (`.wav`), and a summary per run with its own S*.
+in other forms (`.wav`), a summary per run with its own S*, `misses`, and a
+refusal of output files cut short.
 
 usage: python3 -I scripts/analysis/panako_compare.py COMMAND MAIN ...
 
@@ -20,6 +21,13 @@ renders and Gunfinger's saved reports (read only). Commands:
                              position at S*, and the distinct recordings
                              (duplicate clusters) behind the indexed and
                              the recalled queries
+  misses MAIN SEED RESULTS LOOSE
+                             the indexed queries without a right answer at
+                             --min-score in RESULTS, classed by LOOSE (a run
+                             of the same queries with the acceptance opened):
+                             no answer naming the right file, or its best
+                             right answer above the best wrong one, or tied
+                             with or below it (session 90, exploratory)
   scan MAIN SET RESULTS      Panako's detections in a development mix
   mixes MAIN RESULTS...      Panako's detections in seed 2026's mixes
                              (one output file per mix, named mix-NN*)
@@ -28,13 +36,13 @@ renders and Gunfinger's saved reports (read only). Commands:
 Panako's result lines (README) are `;`-separated: index, total, query
 path, query start and stop, match path, match id, match start and stop,
 score, time factor, frequency factor, share of seconds with a match.
-Query and match start and stop are the times of the first and last
-aligned hits, so their spans' ratio is Gunfinger's speed; Panako's time
-factor is 1/(1 - slope) of match minus query time against query time,
-which is 1/(2 - speed), and is reported beside. A `monitor` line's query
-path ends in `-<window start>_<window stop>`, and its times are within
-the window. A sweep render is `NNN-+S.mp3` or `NNN-+S.wav` (the same
-excerpt in another form, session 90); the truth is keyed by `NNN-+S`. Every printed result is a confident answer; `--min-score S`
+The speed is the ratio of the matched spans in the reference and in the
+query (0130's amendment A1); the printed time factor is not the speed
+and is reported beside. A `monitor` line's query path ends in
+`-<window start>_<window stop>`, and its times are within the window. A
+sweep render is `NNN-+S.mp3` or `NNN-+S.wav` (the same excerpt in another
+form, session 90); the truth is keyed by `NNN-+S`. Every printed result
+is a confident answer; `--min-score S`
 keeps those with a score of at least S (the stricter acceptance chosen
 on seed 2026's sweep). Prints JSON with file names only. Refuses any
 path naming the held-out test set.
@@ -50,10 +58,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import devscore  # noqa: E402
 
 SEEDS = (2026, 2027, 2028, 2029)
-# Seeds whose renders are on the Linux machine (session 90): Gunfinger's
-# side reads seed 2026's sweep from the baseline, 2027 and 2028 from the
-# session's scratch reports.
-LINUX_SEEDS = (2026, 2027, 2028)
+# Seeds scored on the Linux machine (session 90): Gunfinger's side reads
+# seed 2026's sweep from the baseline, 2027-2029 from the session's scratch
+# reports (seed 2029 rendered there).
+LINUX_SEEDS = (2026, 2027, 2028, 2029)
 SPEEDS = (-8.0, -5.0, -3.0, -1.0, 0.0, 1.0, 3.0, 5.0, 8.0)
 START_LIMIT = 3.0
 SPEED_LIMIT = 1.0
@@ -117,11 +125,14 @@ def answers(results, library, min_score=1):
     a match (no path, or a score below 1) is no answer."""
     found = []
     prefix = str(library).rstrip("/") + "/"
+    indices, totals = set(), set()
     with open(results) as file:
         for line in file:
             fields = [field.strip() for field in line.split(";")]
             if len(fields) < 13 or not fields[0].isdigit():
                 continue
+            indices.add(int(fields[0]))
+            totals.add(int(fields[1]))
             match = ";".join(fields[5:-7])
             if match in ("", "null"):
                 continue
@@ -144,6 +155,11 @@ def answers(results, library, min_score=1):
                 "seconds_with_match": float(fields[-1].rstrip("%").strip()),
             }
             found.append(answer)
+    # Every query prints at least one line, numbered 1..Total; an output
+    # cut short (scored before its run ended) lacks some numbers. An output
+    # with no result line at all (an index holding no print) is allowed.
+    if totals and (len(totals) > 1 or not set(range(1, max(totals) + 1)) <= indices):
+        raise SystemExit(f"incomplete output: {results}")
     return found
 
 
@@ -262,6 +278,49 @@ def summary(seed, found, cluster_of, min_score):
         "every_answer": every,
         "at_min_score": at(min_score),
         "at_s_star": at(s_star),
+    }
+
+
+def misses(seed, found, loose, cluster_of, min_score):
+    truth = sweep_truth(seed)
+
+    def by_query(answers_):
+        grouped = {}
+        for answer in answers_:
+            name = Path(answer["query"]).name
+            if not RENDER.search(name) or Path(name).stem not in truth:
+                raise SystemExit(f"not a render of seed {seed}: {answer['query']}")
+            grouped.setdefault(Path(name).stem, []).append(answer)
+        return grouped
+
+    found, loose = by_query(found), by_query(loose)
+    classes = {"no_right_answer": [], "right_strongest": [], "right_tied_or_outranked": []}
+    scores = {"right_strongest": [], "right_tied_or_outranked": []}
+    for name, query in truth.items():
+        own = cluster_of(query["asset"])
+        if query["held_out"] or any(a["asset"] in own and a["score"] >= min_score for a in found.get(name, [])):
+            continue
+        right = [a["score"] for a in loose.get(name, []) if a["asset"] in own]
+        other = [a["score"] for a in loose.get(name, []) if a["asset"] not in own]
+        if not right:
+            classes["no_right_answer"].append(name)
+            continue
+        kind = "right_strongest" if max(right) > max(other, default=0) else "right_tied_or_outranked"
+        classes[kind].append(name)
+        scores[kind].append(max(right))
+    missed = [name for names in classes.values() for name in names]
+    return {
+        "seed": seed,
+        "min_score": min_score,
+        "missed": len(missed),
+        "missed_per_speed": [sum(1 for name in missed if truth[name]["speed_percent"] == speed) for speed in SPEEDS],
+        "counts": {key: len(names) for key, names in classes.items()},
+        "no_answer_at_all_in_loose": sum(1 for name in missed if not loose.get(name)),
+        "right_scores": {kind: {"median": statistics.median(values) if values else None,
+                                "at_least_min_score": sum(1 for value in values if value >= min_score),
+                                "max": max(values, default=None)}
+                         for kind, values in scores.items()},
+        "queries": classes,
     }
 
 
@@ -445,6 +504,10 @@ def main():
         result = summary(seed, answers(results, where["library"]), cluster_of, min_score)
         for part in ("every_answer", "at_min_score", "at_s_star"):
             result[part]["other_position"] = len(result[part]["other_position"])
+    elif command == "misses":
+        seed, results, loose = int(rest[0]), rest[1], rest[2]
+        result = misses(seed, answers(results, where["library"]), answers(loose, where["library"]),
+                        cluster_of, min_score)
     elif command == "scan":
         name, results = rest
         devscore.refuse_test_set(name)
