@@ -112,6 +112,7 @@ that holds it.
 - "Session 86" (2026-11-08): a library-wide clustering in a scratch file, and break search as retrieval. `this file`
 - "Session 87" (2026-11-08): results by recording family, and the split audit. `this file`
 - "Session 88" (2026-11-08): a set-aside threshold by posting count. `this file`
+- "Session 89" (2026-12-05): the invariant engine, version 0, beside the ladder at 262 tracks. `this file`
 
 
 ## Session 70
@@ -2590,3 +2591,233 @@ answer log are at their start digests
 sweep renders are deleted; `s87-final` and older finals are left as
 they were. A read-only review by a subagent recomputed the figures;
 its corrections were taken (brief 88, 09:55).
+
+## Session 89
+
+Brief `docs/brief-89.md` (the prompt, the orchestrating thread's message
+on the design note, every decision and registration, both reviews),
+checklist `docs/session-89-checklist.md`, ADR 0026, the design note
+`docs/research/2026-12-05-invariant-engine-design.md`, experiments
+0299-0303. The first session of the invariant engine: version 0 of a
+second engine, written from Six & Leman (2014) and Six (2021) only, and
+its first measurements beside the ladder at 262 tracks. The ladder engine
+did not change: `regress --strict` is identical at both scales, and the
+product's JSON report of the Stakka mix is byte-identical to
+`s88-final`'s. The product binary itself is not byte-identical (the core
+gained the engine's code, which no product command calls). The ladder's
+stores, the NAS clusters file, the panels and the answer log are
+unchanged.
+
+### What changed
+
+- Core, tested, `crates/gunfinger-core/src/invariant/`: the profile
+  (`Profile::VERSION_0`), a constant-Q transform after Brown and Puckette
+  on the FFT crate the core already uses, event points (strict maxima of
+  a tile, refined over a 3x3 neighbourhood), hashes of three event
+  points (25 bits; the fields are in the design note), an index of
+  2^19 buckets with postings ordered by the time ratio, and the search:
+  hits per asset and 10 s window, the ladder's 41 speeds tried as slopes,
+  a cluster of offsets, a pitch shift within one bin, then the ladder's
+  chains and `Detection`s (`Pass::Invariant`). Event points are stored in
+  the peak store's record format under a profile id that starts with
+  `events-`, in a directory of their own. No new crate, no SIMD, no
+  `unsafe`.
+- Harness, tested: the global `--engine <ladder|invariant>` (default
+  ladder) on `sweep`, `scan` and `query-cost`, with reports under
+  `reports/engine-invariant/`; `--invariant-peaks-dir` (default
+  `work/invariant/peaks-262`); the commands `invariant-store`,
+  `invariant-stats`, `event-density`, `event-survival` and `query-cost`.
+  Under `--engine invariant` the harness refuses every ladder option and
+  the other library.
+- Documents: the design note, `AGENTS.md` (module map, the "No dead
+  code" exception), `docs/references.md` (Brown 1991, Brown & Puckette
+  1992), the roadmap ("The invariant engine" under "Matching", active
+  queue item 12, pointers from "Longer hashes" and "Panako as an outside
+  benchmark"), experiments 0299-0303.
+
+### Version 0, as measured
+
+8 kHz, a step of 64 samples (8 ms), 110 Hz to 3.5 kHz in 360 bins (72 per
+octave), atoms with Brown's Q for 36 bins per octave (51.4: 0.47 s at
+110 Hz, 15 ms at the top), a tile of ±11 steps and ±12 bins, a floor of
+-60 dB. Profile id: `events-v0 rate=8000 step=64 cq=72/oct from=110Hz
+bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3`. A triplet is an
+anchor and the 2 loudest of the later event points within 128 steps and
+±63 bins, at least 16 steps long, 20 triplets per second kept by summed
+energy. A lookup reads the hash's bucket for time ratios within ±2 of 64.
+Acceptance, provisional and not registered: confident at 12 hits in 3
+windows, possible from 6 hits.
+
+### Results
+
+- **0299, event points and hashes under a change of speed** (24
+  recordings, lossless, 15 turntable speeds and 9 key-locked tempos). Q
+  was decided here by the rule registered before the run: the share of a
+  query's hashes that meet the reference's, averaged over the turntable
+  speeds, is 43.3% with Q 51.4 and 36.4% with Q 103.4 (Brown's for 72
+  bins). With Q 51.4, 84.5-91.1% of event points are found again; 66% of
+  hashes meet at the unchanged speed, 52-54% where the speed moves the
+  spectrum by whole bins, 28-35% at half-bin shifts; key lock 43.3%. The
+  stages for the reference's triplets under turntable speeds: all three
+  points found 82%, in order 81%, formed 67%, kept by both quotas 60%,
+  kept and alike 42%. Of formed twins that differ, the magnitude order
+  differs most often (10.6% of twins, 13.4% under key lock), then the
+  band and the lower interval (8.1% each), the frequency order (7.7%),
+  the upper interval (5.1%); the ratio moves beyond the lookup's window
+  in 0.7%. The two lowest octaves hold 43% of the triplets and 53% of the
+  hashes that meet, from 31% of the points: more than their share, not
+  most. The top octave is the weakest (73% of points found, 23% of its
+  hashes meet).
+- **0300, the store and index of the library** (265 files, 106,496 s).
+  5,266,788 event points (49.5/s), 26.4 MB (the ladder's store: 19.9 MB),
+  built in 48 s on 32 threads, about 82 times real time per thread with
+  decoding. 2,114,792 postings (19.9/s; the ladder's index: 7,927,686),
+  19.0 MB in memory, built in 4.8 s. 15.5% of the buckets are in use; the
+  fullest 1% hold 49% of the postings; a lookup of one of the index's own
+  hashes reads 56 postings.
+- **0301, the sweep, seed 2026** (212 files indexed, 48 clusters held
+  out). Invariant: 540 of 540 right, 0 wrong, 0 of 180 held-out queries
+  confident, speed error at most 0.033 points (ladder 0.016). The weakest
+  right answer has 47 hits (at +8%), the median 249; the strongest other
+  detection has 16 hits in 2 windows, so the margin in hits is 2.9
+  times. The ladder: 540 of 540, weakest right 690, strongest other 100
+  (a remix that shares material; 25 among unrelated files): 6.9 and 28
+  times.
+- **0302, the three development mixes** (all 265 files indexed). Stakka
+  11 of 11, 2003-03-29 7 of 7, Nocny 9 of 9, no wrong entry, as the
+  ladder. Weakest right 619, 359 and 54 hits; strongest detection of a
+  file that does not play 20, 10 and 11 hits in 2 windows. The invariant
+  engine's detections span fewer windows than the ladder's on 23 of 27
+  tracks, and hold 0.41, 0.29 and 0.23 times the ladder's hits (medians).
+- **0303, cost** (rough: the machine was shared). A 30 s query on one
+  thread: 0.119 s of analysis and 0.013 s of search, 0.13 s against the
+  ladder's 0.48-0.52 s. Search time grows with the library; at NAS size
+  about 1.9 s for a 30 s query is an inference, not a measurement.
+
+### Decided this session, open to change
+
+- Every choice the papers leave open is in the design note with its
+  reason (O1-O26). The ones that shaped the numbers: 72 bins per
+  octave on a grid from 110 Hz; Q by 0299's rule; the tile's steps set to
+  come nearest 50 event points per second on 12 files before any matching
+  result; 2 partners; the magnitude bits, the band field and the
+  symmetric quota kept in version 0 and counted apart in 0299.
+- The engine reuses the ladder's windows, speeds and chains, so a
+  detection needs 2 windows of 3 hits each. This is a choice of ours, not
+  the papers'.
+- The acceptance rule is provisional. The harness's invariant scans do
+  not score the possible tier.
+- The end-to-end tests on synthetic tone bursts use a test-only profile
+  with the longer atoms; one test runs the search on `VERSION_0` itself.
+
+### What the papers leave open
+
+The design note lists 26 points (O1-O26) with version 0's value and
+reason for each. In short: the 2014 paper gives the method and a few
+numbers (a constant-Q transform with 36 bins per octave, 24 to 60 event
+points and 8 to 20 fingerprints per second, the hash's fields in 32
+bits, a threshold of three or four matches per identifier, alignment by
+a constant offset and a constant frequency difference). It leaves open
+the sample rate, the frequency range, Q and the time step, the tile's
+size, what "nearby" means for a triplet and how many partners a point
+gets, every field's width and the ratio's scaling, the tolerances for
+"constant", and what count accepts a match at a given library size. The
+2021 paper names the hash's fields in order (with the magnitude
+comparisons and the ratio last, so that a range of ratios can be read)
+and an acceptance by a line through the matches, and gives no width,
+band count, lookup range, margin or minimum count; it describes the
+authors' software at one commit, which this initiative does not read.
+Neither paper uses the fact that a change of speed ties the pitch factor
+to the time factor (O25), and version 0 does not use it either: it is a
+filter a later variant can add. Neither treats a long query with several
+tracks (O22), which version 0 takes from the ladder's windows and
+chains.
+
+### Questions for listening (none answered by agents)
+
+None new. The pack of session 86 (`work/s86/pack/07-breaks-s86.json`)
+still waits.
+
+### Handoff for the next session
+
+1. Build `work/bin/s89-final/` (master; `gunfinger` `9c799f864648...`,
+   `gunfinger-eval` `19548fb87200...`), FFmpeg 9.0.2. Baselines
+   `session-78-linux` and `session-78-linux-nas`. The ladder's stores and
+   the NAS clusters file are unchanged.
+2. The invariant store: `work/invariant/peaks-262/` (265 records, the
+   profile id above, FFmpeg 9.0.2; "262" is the library's historical
+   name). It is rebuilt with `gunfinger-eval invariant-store` (48 s); the
+   command refuses a directory that holds ladder records. No invariant
+   store of the NAS collection exists.
+3. Again, in a scratch work directory that holds a copy of
+   `work/reports/duplicate-clusters.json` under `reports/`:
+   `gunfinger-eval --work W event-survival --seed 2026 --files 24`
+   (0299); `invariant-stats` (0300); `--engine invariant sweep --seed
+   2026` (0301); `--engine invariant scan SET` with the set named (0302);
+   `--engine ENGINE query-cost --seed 2026 --queries 10` (0303);
+   `event-density --tile-steps a,b` for a tile. Reports go to
+   `W/reports/engine-invariant/`. This session's are in `work/s89/w/`,
+   with `work/s89/table-4a.py` and `table-sweep.py` for the tables.
+4. The next variants, in order, one registration each, read against
+   0299's stage table before any sweep: (1) the three magnitude bits,
+   removed or fewer; (2) frequency finer than a bin, or neighbouring
+   values of the frequency fields looked up, for the half-bin loss;
+   (3) more partners and the quota; (4) the top octave; (5) ranking by
+   level relative to the band, or a quota per band; (6) a registered
+   acceptance rule, tested on other seeds, key lock, the shared panels'
+   development halves and damaged queries; (7) NAS scale; (8) a second
+   pass at the fitted speed, or the ladder's verifier; (9) a cheaper
+   transform and a leaner posting; (10) the authors' documented
+   configuration beside ours. The ranking by level relative to the band
+   is not first, because the lowest octaves do not hold most triplets
+   (0299, 0300).
+5. At NAS scale "at least 3 hits for an asset in a window" will not
+   filter chance hits. At 262 tracks a lookup reads 56 postings; at the
+   NAS collection's size about 8,600 (an inference from 0300), so a 30 s
+   query would spread several million chance hits over the assets'
+   windows. The first filter needs to be stricter, or to act on the
+   offset, before a NAS-scale store is worth building.
+6. Not measured: seeds other than 2026, key-locked queries in the sweep
+   (0299 has them at the level of hashes only), damaged queries, the
+   shared-material panels, NAS scale, memory under load.
+7. Both code commits were reviewed before they were made by Codex
+   `gpt-6.2-astra` at high reasoning effort (`dc75176`: ten findings,
+   all taken; `1ab9596`: two findings, both taken); no usage limit, so
+   the fallback model was not used. The later commits change documents
+   and data only.
+8. Two slips, both in the brief: a smoke build and smoke runs were made
+   before the code's review (their numbers are in no experiment), and a
+   listing command printed the head of the test-set ledger (nothing of it
+   was used).
+
+### Times on the Linux machine (32 workers; rough, the machine was shared)
+
+| Run | Time | Peak memory |
+|---|--:|--:|
+| `event-survival`, 24 recordings (0299) | 0:42 | 0.7 GiB |
+| `invariant-store`, 265 files (0300) | 0:48 | 0.7 GiB |
+| `invariant-stats` (0300) | 0:05 | 0.1 GiB |
+| sweep, invariant / ladder (0301) | 0:43 / 0:36 | 0.1 / 0.2 GiB |
+| scan of one mix, invariant / ladder (0302) | 0:09-0:11 / 0:06-0:08 | 0.3 / 0.2 GiB |
+| `query-cost`, invariant / ladder (0303) | 0:27 / 0:55-1:00 | 0.1 GiB |
+| `regress session-78-linux --strict` | 1:32 | 0.4 GiB |
+| `regress session-78-linux-nas --strict` | 5:18 | 5.3 GiB |
+| `scripts/check.sh` | 13:03 | |
+
+### Final checks
+
+With `work/bin/s89-final/` (the code of `1ab9596`, master at `f9421f0`
+when built; `gunfinger` `9c799f864648...`, `gunfinger-eval`
+`19548fb87200...`; `work/s89/final.sh`, logs `work/s89/logs/final*.log`):
+`regress session-78-linux --strict` and `regress session-78-linux-nas
+--strict` identical, every report equal to its baseline's apart from
+timing; `scripts/check.sh` green (13:06; 888 tests, the core's 256 and
+the harness's 494 among them). `gunfinger identify` on the Stakka mix
+gives the same bytes as `s88-final`'s, on standard output and in the
+saved report (`work/s89/cli/`); `work/peaks` was read and not written.
+`docs/pair-verdicts.txt`, the NAS clusters file and the answer log are
+at their start digests (`work/s89/listening-digests-end.txt`, equal to
+session 88's). The session's other builds (`s89-a`, `s89-b`, and `s89-c`,
+which was byte-identical to `s89-final`), the smoke store and the scratch
+copies of the sweep renders are deleted; the experiments name `s89-b`
+and `s89-c` by their commits. Nothing of session 90's was touched.

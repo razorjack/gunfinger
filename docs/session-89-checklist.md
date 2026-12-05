@@ -26,14 +26,16 @@ for scope and rules.
 - [x] 4a. Event points and hashes without a search (0299), registered
   first: Q 51.4 taken (43.3% of query hashes meet over the turntable
   speeds, against 36.4%); the loser removed after a short review
-- [ ] 4b. The invariant store of the 262-track library and its index
-  (0300)
-- [ ] 4c. Sweep seed 2026 with the invariant engine beside the ladder's
-  (0301), under a provisional acceptance registered first; the three
-  development mixes if time allows (0302)
-- [ ] 4d. Cost per query beside the ladder's (0303)
-- [ ] 5. Documents: `AGENTS.md`, the roadmap, `docs/references.md`, the
+- [x] 4b. The invariant store of the 262-track library and its index
+  (0300): 265 records, 49.5 event points and 19.9 postings per second
+- [x] 4c. Sweep seed 2026 with the invariant engine beside the ladder's
+  (0301), under a provisional acceptance registered first: 540 of 540,
+  no wrong answer; the three development mixes (0302): every track, no
+  wrong entry
+- [x] 4d. Cost per query beside the ladder's (0303): about a quarter of
+  the ladder's time for a 30 s query
+- [x] 5. Documents: `AGENTS.md`, the roadmap, `docs/references.md`, the
   next variants in the handoff
-- [ ] 6. Wrap-up: notes with the handoff, status, final checks
+- [x] 6. Wrap-up: notes with the handoff, status, final checks
   (`scripts/check.sh`; both regressions identical with `--strict`;
   `docs/pair-verdicts.txt` unchanged; `git status` clean), commit

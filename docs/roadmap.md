@@ -155,6 +155,14 @@ Each session takes the first item it can do without a pending decision.
     measured in session 88 (0298), in the decisions queue (item 11),
     registered bars met but the gain small; next step: the user's
     decision.
+12. **The invariant engine** (ADR 0026, from session 89): a second
+    engine with speed-invariant hashes, built from Six & Leman (2014)
+    and Six (2021) only and kept beside the ladder, which stays the
+    default. Its sessions follow `docs/session-rules.md`, "The invariant
+    engine", and run apart from items 1-11.
+    *Session 89 (0299-0303):* version 0 is built and measured at 262
+    tracks. Next: the variants in the order of "Matching", "The
+    invariant engine".
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -445,13 +453,53 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   shows lookups still dominate after simpler changes; a one-byte
   companion selector per posting (proposal 4 of
   `docs/research/2026-10-14-matching-proposals.md`) only if grouping
-  still dominates.
+  still dominates. This item is about triplets of the ladder's peaks;
+  triplet hashes that a change of speed leaves alike are "The invariant
+  engine" below.
 - **Evidence summed across a play.** *Deferred.* Summing every segment
   is unsafe (chance sums reach 125 hits, 0011); a looped shared passage
   would become confident (0055). Revisit when several independently
   reviewed missed plays have strong, compatible segments that together
   pass 200; a rule counting only segments that advance through the
   reference is a proposal, not measured.
+- **The invariant engine.** *Version 0 built (session 89); variants
+  next.* A second engine (`--engine invariant` in the harness; ADR 0026,
+  the design note `docs/research/2026-12-05-invariant-engine-design.md`):
+  a constant-Q transform, event points, hashes of three points that a
+  change of speed leaves alike, one lookup per hash instead of one per
+  rung. The product does not use it, and its acceptance rule (12 hits in
+  3 windows) is provisional, not registered. At 262 tracks it names the
+  right file on 540 of 540 sweep queries with no wrong answer, as the
+  ladder does, and every track of the three development mixes with no
+  wrong entry, on 0.27 times the ladder's postings and about a quarter
+  of its time for a 30 s query. Its evidence is thinner: 43% of a
+  query's hashes meet the reference's over the turntable speeds (66% at
+  the unchanged speed, 28-35% where the speed moves the spectrum by half
+  a bin), and the weakest right answer of the sweep has 2.9 times the
+  hits of the strongest other detection, against 6.9 times for the
+  ladder. Not measured: other seeds, key-locked queries in the sweep,
+  damaged queries, shared-material panels, NAS scale. At NAS scale the
+  first filter ("at least 3 hits for an asset in a window") will not
+  remove chance hits: a lookup would read about 8,600 postings
+  (inference from 0300). Next, in this order, one variant per
+  registration, each against 0299's stage table first: (1) the hash
+  without its three magnitude bits, or with fewer (they differ in 11-13%
+  of the hashes that should meet); (2) frequency read finer than a bin,
+  or neighbouring values of the frequency fields looked up (half-bin
+  shifts cost a third of the hashes); (3) more partners per anchor and
+  the quota (21 points of the reference's triplets are lost between
+  points found in order and triplets kept); (4) the top octave (73% of its points found
+  again, 23% of its hashes meet); (5) ranking by level relative to the
+  band, or a quota per band (the two lowest octaves hold 43% of the
+  triplets from 31% of the points, more than their share and not most);
+  (6) an acceptance rule registered from 0301's distribution and tested
+  on other seeds, key lock, the shared panels' development halves and
+  damaged queries; (7) NAS scale: a stricter first filter, the fullest
+  buckets, a saved index; (8) a second pass at the fitted speed, or the
+  ladder's verifier, over the event points; (9) a cheaper transform and
+  a leaner posting; (10) the authors' documented configuration beside
+  ours, once session 90's benchmark is in. Evidence: 0299-0303; 0001,
+  0014, 0150.
 
 ## Evaluation
 
@@ -619,4 +667,6 @@ One line per finished or closed item; the history is in
 - **Panako as an outside benchmark.** Run in session 24b at 262 tracks
   (0130, 0131, 0150); the NAS-scale run was not needed, since Panako
   found only 7 plays that Gunfinger reports as possible. A large Panako
-  run is demoted (the active queue).
+  run is demoted (the active queue). An engine of our own after the
+  same papers is "The invariant engine" under "Matching" (ADR 0026);
+  Panako itself run again as a benchmark is session 90's work.

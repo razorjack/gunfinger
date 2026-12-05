@@ -520,3 +520,33 @@ default.
   (decisions queue item 11). Our recommendation is to keep today's rule.
 - Final checks are in the notes, section "Session 88".
 
+## 2026-12-05: session 89, the invariant engine, version 0
+
+Brief `docs/brief-89.md`, checklist `docs/session-89-checklist.md`;
+notes "Session 89"; ADR 0026; the design note
+`docs/research/2026-12-05-invariant-engine-design.md`; experiments
+0299-0303. The first session of the second engine. The ladder engine,
+the product's output and the ladder's stores did not change.
+
+- The core has `invariant/`: a constant-Q transform, event points,
+  hashes of three points that a change of speed leaves alike, an index
+  and a search that ends in the ladder's chains and detections. It is
+  written from Six & Leman (2014) and Six (2021) only, with no new
+  crate. The harness has `--engine invariant` on `sweep`, `scan` and
+  `query-cost`, and five commands for the engine's own measurements.
+- Q was decided by a rule registered before the run (0299): atoms with
+  Brown's Q for 36 bins per octave, on a grid of 72, keep 43.3% of a
+  query's hashes over the turntable speeds, against 36.4% for the longer
+  atoms. Hashes meet at 66% at the unchanged speed and at 28-35% where
+  the speed moves the spectrum by half a bin.
+- At 262 tracks the engine names the right file on 540 of 540 sweep
+  queries and every track of the three development mixes, with no wrong
+  answer, as the ladder does (0301, 0302), on 0.27 times the postings
+  (0300) and about a quarter of the time for a 30 s query (0303). Its
+  margin is thinner: 2.9 times in hits between the weakest right answer
+  and the strongest other detection, against 6.9 for the ladder.
+- The acceptance rule is provisional, and nothing is measured at NAS
+  scale, where the first filter will not remove chance hits. The next
+  variants are ordered in the roadmap ("The invariant engine") and in
+  the notes' handoff.
+- Final checks are in the notes, section "Session 89".

@@ -349,3 +349,36 @@ corrected. An unused accessor is removed.
   unchanged speed is added, and the profile's comment and the note's
   row O2 no longer say the atoms last over a second below 110 Hz
   (0.47 s at 110 Hz now).
+
+## After the commit of version 0
+
+- **12:36-12:46. Steps 4b to 4d ran** on the build `work/bin/s89-c`
+  (commit `1ab9596`), each with its experiment committed after its run:
+  0300 (the store and index), 0301 (the sweep; the provisional
+  acceptance of 11:53 was not changed after it), 0302 (the three
+  development mixes, named one by one), 0303 (the cost). No code changed
+  after `1ab9596`, so no fix follows a scored run. The slack went to
+  0299's breakdowns and to the three mixes; no variant was run.
+- **12:49. The product's output checked beside the last session's.**
+  `gunfinger identify` on the Stakka mix (`--saved-index off`, JSON,
+  `work/peaks` read and not written) gives byte-identical reports with
+  `work/bin/s88-final` and `work/bin/s89-final`, on standard output and
+  under `--save-dir`. The binaries differ, because the core now holds
+  the engine's code.
+- **12:53. Documents.** The roadmap gets the engine as an item under
+  "Matching" and as active queue item 12; the notes' handoff orders the
+  variants by 0299's table. The ranking by level relative to the band is
+  fifth, not first: the two lowest octaves hold 43% of the triplets from
+  31% of the event points (0299; 41% in the whole library, 0300), which
+  is more than their share and not most of the triplets. The handoff
+  says that at NAS scale "at least 3 hits for an asset in a window" will
+  not filter chance hits.
+- **13:07. Final checks** with `work/bin/s89-final` (the code of
+  `1ab9596`): `regress --strict` identical on `session-78-linux` and
+  `session-78-linux-nas`; `scripts/check.sh` green (888 tests);
+  `docs/pair-verdicts.txt`, the NAS clusters file and the answer log at
+  their start digests. The builds `s89-a`, `s89-b` and `s89-c`, the
+  smoke data and the sweep renders under `work/s89/` are deleted. The
+  session ends about nine hours before its time box; the slack is not
+  spent on variants, as the orchestrating thread asked.
+
