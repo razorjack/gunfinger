@@ -21,10 +21,13 @@ pub mod transform;
 pub use index::Index;
 pub use profile::Profile;
 
+use std::collections::BTreeMap;
+
 use crate::confidence::Pass;
+use crate::index::AssetId;
 use crate::parallel::map_in_order;
 use crate::peaks::Peak;
-use crate::search::{self, Detection, WINDOW_SECONDS};
+use crate::search::{self, Detection, Line, WINDOW_SECONDS};
 use crate::speed;
 use events::extract_events_in;
 use hash::{EventPoint, TripletHash, triplets};
@@ -122,14 +125,56 @@ pub fn fingerprints(events: &[Peak], profile: &Profile) -> Vec<Fingerprint> {
 /// the lines chained across windows. Returns the detections strongest
 /// first, their evidence `Pass::Invariant`; the caller decides which are
 /// confident.
-pub fn search(index: &Index, fingerprints: &[Fingerprint], profile: &Profile) -> Vec<Detection> {
+///
+/// The windows are searched one per thread, on `jobs` threads, so that only
+/// one window's hits per thread are held at once: at the NAS collection's
+/// size a lookup reads thousands of postings. A line lies in one window,
+/// so the detections do not depend on `jobs`.
+pub fn search(
+    index: &Index,
+    fingerprints: &[Fingerprint],
+    profile: &Profile,
+    jobs: usize,
+) -> Vec<Detection> {
+    let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
+    let windows = windows_of(fingerprints, profile);
+    let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
+        let mut hits = hits_of(index, fingerprints, *window);
+        lines::lines(&mut hits, profile, &slopes)
+    })
+    .into_iter()
+    .flatten()
+    .collect();
+    // Each window's lines are in asset order; the chains read them by
+    // asset, then window. The sort is stable, so the lines of one asset
+    // and window keep their order, strongest first.
+    lines.sort_by_key(|line| (line.asset, line.window));
+    search::detections_of(&lines, Pass::Invariant)
+}
+
+/// The fingerprints of each window of query time that holds any, in
+/// window order.
+fn windows_of<'f>(
+    fingerprints: &'f [Fingerprint],
+    profile: &Profile,
+) -> Vec<(u32, Vec<&'f Fingerprint>)> {
     let window_steps = profile.steps(WINDOW_SECONDS);
-    let mut hits: Vec<Hit> = Vec::new();
+    let mut windows: BTreeMap<u32, Vec<&Fingerprint>> = BTreeMap::new();
+    for fingerprint in fingerprints {
+        let window = (f64::from(fingerprint.step) / window_steps) as u32;
+        windows.entry(window).or_default().push(fingerprint);
+    }
+    windows.into_iter().collect()
+}
+
+/// The hits of the fingerprints of one window.
+fn hits_of(index: &Index, fingerprints: &[&Fingerprint], window: u32) -> Vec<Hit> {
+    let mut hits = Vec::new();
     for fingerprint in fingerprints {
         for posting in index.near(fingerprint.hash) {
             hits.push(Hit {
                 asset: posting.asset(),
-                window: (f64::from(fingerprint.step) / window_steps) as u32,
+                window,
                 query_step: fingerprint.step,
                 reference_step: posting.step(),
                 query_span: fingerprint.span,
@@ -138,16 +183,93 @@ pub fn search(index: &Index, fingerprints: &[Fingerprint], profile: &Profile) ->
             });
         }
     }
-    let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
-    let lines = lines::lines(&mut hits, profile, &slopes);
-    search::detections_of(&lines, Pass::Invariant)
+    hits
+}
+
+/// Groups of more hits than this are counted together in a census.
+pub const CENSUS_MOST_HITS: usize = 1024;
+
+/// How a query's hits fall on the assets of the index, window by window,
+/// before any alignment: on audio the index does not hold, the chance
+/// level the first filter must stand above.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Census {
+    pub fingerprints: u64,
+    /// The postings the query's lookups read, which are its hits.
+    pub hits: u64,
+    /// `groups[n]` counts the pairs of an asset and a window with `n` hits
+    /// (the last entry, `CENSUS_MOST_HITS` or more); assets without a hit
+    /// in a window are not counted.
+    pub groups: Vec<u64>,
+    /// The hits of the fullest pair, exactly.
+    pub largest: u64,
+}
+
+impl Census {
+    pub fn new() -> Census {
+        Census {
+            fingerprints: 0,
+            hits: 0,
+            groups: vec![0; CENSUS_MOST_HITS + 1],
+            largest: 0,
+        }
+    }
+
+    /// Adds another census's counts to this one's.
+    pub fn add(&mut self, other: &Census) {
+        self.fingerprints += other.fingerprints;
+        self.hits += other.hits;
+        self.largest = self.largest.max(other.largest);
+        for (mine, theirs) in self.groups.iter_mut().zip(&other.groups) {
+            *mine += theirs;
+        }
+    }
+}
+
+impl Default for Census {
+    fn default() -> Census {
+        Census::new()
+    }
+}
+
+/// The census of a query's fingerprints, on `jobs` threads.
+pub fn census(
+    index: &Index,
+    fingerprints: &[Fingerprint],
+    profile: &Profile,
+    jobs: usize,
+) -> Census {
+    let windows = windows_of(fingerprints, profile);
+    let mut total = Census::new();
+    for counted in map_in_order(&windows, jobs, |(_, fingerprints)| {
+        let mut census = Census::new();
+        let mut assets: Vec<AssetId> = Vec::new();
+        for fingerprint in fingerprints {
+            census.fingerprints += 1;
+            assets.extend(
+                index
+                    .near(fingerprint.hash)
+                    .iter()
+                    .map(|posting| posting.asset()),
+            );
+        }
+        census.hits = assets.len() as u64;
+        assets.sort_unstable();
+        for group in assets.chunk_by(|a, b| a == b) {
+            census.groups[group.len().min(CENSUS_MOST_HITS)] += 1;
+            census.largest = census.largest.max(group.len() as u64);
+        }
+        census
+    }) {
+        total.add(&counted);
+    }
+    total
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::confidence::Confidence;
-    use crate::index::AssetId;
     use crate::library::{Asset, Timestamp};
     use crate::search::test_audio::{played, track};
     use crate::speed::Playback;
@@ -208,6 +330,7 @@ mod tests {
             index,
             &fingerprints(&front_end.events(samples, 2), &SMALL),
             &SMALL,
+            1,
         )
     }
 
@@ -271,6 +394,7 @@ mod tests {
             &index,
             &fingerprints(&front_end.events(&query, 2), &profile),
             &profile,
+            1,
         );
 
         let best = &detections[0];
@@ -315,6 +439,66 @@ mod tests {
                 best.evidence
             );
         }
+    }
+
+    #[test]
+    fn the_threads_do_not_change_the_detections() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, second, index) = two_tracks(&front_end);
+        // Both tracks and a stretch of neither, over several windows.
+        let mut query = played(&first, 1.03, 3.0, 30.0, RATE);
+        query.extend(first.iter().rev().take(12 * RATE as usize));
+        query.extend(played(&second, 0.98, 5.0, 25.0, RATE));
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+
+        let on_one = search(&index, &fingerprints, &SMALL, 1);
+        let on_four = search(&index, &fingerprints, &SMALL, 4);
+
+        // Version 0's search: every hit of the query at once.
+        let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
+        let mut every_hit: Vec<Hit> = windows_of(&fingerprints, &SMALL)
+            .iter()
+            .flat_map(|(window, fingerprints)| hits_of(&index, fingerprints, *window))
+            .collect();
+        let at_once = search::detections_of(
+            &lines::lines(&mut every_hit, &SMALL, &slopes),
+            Pass::Invariant,
+        );
+
+        assert!(on_one.iter().any(|found| found.asset == AssetId(0)));
+        assert!(on_one.iter().any(|found| found.asset == AssetId(1)));
+        assert_eq!(on_one, at_once);
+        assert_eq!(on_four, at_once);
+    }
+
+    #[test]
+    fn a_census_counts_each_assets_hits_per_window() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        let query = played(&first, 1.0, 2.0, 25.0, RATE);
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+
+        let census = census(&index, &fingerprints, &SMALL, 2);
+
+        let read: usize = fingerprints
+            .iter()
+            .map(|fingerprint| index.near(fingerprint.hash).len())
+            .sum();
+        assert_eq!(census.fingerprints, fingerprints.len() as u64);
+        assert_eq!(census.hits, read as u64);
+        let counted: u64 = census
+            .groups
+            .iter()
+            .enumerate()
+            .map(|(hits, &groups)| hits as u64 * groups)
+            .sum();
+        assert_eq!(counted, census.hits);
+        let fullest = census.groups.iter().rposition(|&count| count > 0).unwrap();
+        assert_eq!(census.largest, fullest as u64);
+        // 25 s span three windows, and the track's own asset has hits in
+        // each; the other asset may have some by chance.
+        let groups: u64 = census.groups.iter().sum();
+        assert!((3..=6).contains(&groups), "{groups} groups");
     }
 
     #[test]

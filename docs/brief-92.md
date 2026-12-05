@@ -130,7 +130,7 @@ conservative option, write it down here and continue.
   version 0 at scale as it stands; 0332-0334 the parallel search and the
   two changes; 0335 the closing table; 0336-0339 spare.
 
-## The review of `--sources-from` (13:40)
+## The review of `--sources-from` (13:20)
 
 One reviewing agent, Codex `gpt-6.2-sol` at reasoning effort high,
 read-only, on the uncommitted tree (no usage limit). It found no
@@ -165,3 +165,182 @@ findings:
 8. Taken in part. The test compares the root the store names with the
    canonical path. The further command-level tests it suggested are left
    out; the functions they would cover are tested one by one.
+
+## Step 1 started (13:23)
+
+`work/s92/store.sh` under tmux `s92-store` at `nice -n 10`, 32 jobs, build
+`work/bin/s92-b` (commit `9956a98`), FFmpeg 9.0.2, log
+`work/s92/logs/store.log`, result `work/s92/store-result.json`. It
+shares the machine with session 91 (load 50-130 during the first hour),
+so its time is no product timing. About 280 records a minute at the
+start: some 2.5 hours for 40,666 records.
+
+## Step 2: the code (13:25-13:37)
+
+- Core, `invariant/index.rs`: `index::Builder` adds records a batch at a
+  time on several threads and `finish`es the index; `Index::build` is
+  one batch of it. The index is the same whatever the batches and threads
+  (a test compares them), so a collection is indexed without holding its
+  records in memory.
+- Core, `invariant.rs`: `search` takes `jobs` and searches the windows of
+  query time one per thread (candidate (a), the refactor). A line lies in
+  one window and the lines are sorted stably by asset and window before
+  the chains, so the detections do not depend on `jobs` (a test compares
+  1 and 4 threads); per thread only one window's hits are held, where
+  version 0 held every hit of the query (at NAS scale, by the inference
+  of 0300, some 600 million for an hour of mix). `census` counts each
+  query's hits per asset and window before any alignment, for the chance
+  level.
+- Harness: `invariant::scale` and `commands/invariant_scale.rs`, the
+  command `invariant-nas --ladder-peaks-dir DIR --collection-peaks-dir
+  DIR <stats|sweep|scan SET|cost>`. It indexes the corpus library's
+  invariant records (from `--invariant-peaks-dir`) and then the
+  collection's, less the copies corpus files stand for
+  (`reports/library-<name>/library-map.json` in `--work`), named
+  `second-library/<path>`, as `padding` does for the ladder; the sweep
+  leaves out the held-out recordings by the collection's clusters
+  (`duplicate-clusters.json` beside the map), as the ladder's NAS-scale
+  sweep does, and scoring uses those clusters. The collection's records
+  are read by the ladder store's list, 512 at a time. In
+  `invariant.rs` the sweep's and scan's searches are split from their
+  index builds (`sweep_on`, `scan_on`), and the index statistics from
+  the records (`RecordSums`, `stats_of`), so that both scales share
+  them; the sweep and scans at 262 tracks do what they did.
+- **13:33. A smoke run** of `invariant-nas stats` on the partial store
+  (3,288 of the collection's records then), in `work/s92/smoke`: 538
+  postings per lookup at 349 hours of audio, 46.8% of postings in the
+  fullest 1% of buckets, 0.84 GB peak memory, 22 s. Not an experiment;
+  it registers nothing and changes no parameter.
+- **13:35. The identity check of (a)** at 262 tracks runs: the sweep of
+  seed 2026 and the three scans with the refactored search, in
+  `work/s92/w262-s92-c`, compared detection by detection with session
+  89's reports (`work/s89/w/reports/engine-invariant/`).
+
+## The registration (13:37), before any scored run at NAS scale
+
+All runs: `gunfinger-eval --work work/s92/w ... invariant-nas
+--ladder-peaks-dir ~/.local/share/gunfinger/nas-dnb-peaks
+--collection-peaks-dir work/invariant/peaks-nas`, with
+`--invariant-peaks-dir work/invariant/peaks-262`, the committed panels,
+verdicts and same-title judgments, and the NAS map and clusters copied
+into `work/s92/w/reports/library-nas-dnb-peaks/` (the same bytes as the
+main checkout's; digest of the clusters file `c4d3da2e...`). The index
+is the corpus library's 265 invariant records and the collection's
+40,666 less the copies corpus files stand for: the same files as the
+ladder's NAS index, which holds 40,563 assets in the sweep with the held
+out left out. Files whose invariant record is missing (failed in step 1)
+are reported, and the two libraries then differ by them.
+
+**0330, the store and the index at scale (descriptive, no bar).** The
+store: records, failures, wall time, CPU time, size on disk, FFmpeg's
+version. `invariant-nas stats`: the index's build time (32 threads for
+hashing, one for the sort) and peak memory (`/usr/bin/time -v`), postings
+and bytes per posting with the table, buckets in use, postings per
+bucket in use (mean, median, 99th percentile, largest), the share of
+postings in the fullest 1% of buckets, postings read by a lookup of the
+index's own hashes, and each octave's share. From the sweep's census
+(0331's run): postings read per lookup by real queries, indexed and held
+out apart, and the hits per asset and window of the held-out queries
+(the chance level): mean, median, 99th and 99.9th percentiles, largest,
+the share of pairs with 3 hits or more. `invariant-nas cost --seed 2026
+--queries 10`: seconds per 30 s query, one at a time, the analysis on
+one thread and the search on one thread and on 32. Per hour of mix: the
+scans' search seconds on 32 threads, divided by the mixes' hours. Load
+averages are written beside every time.
+
+**0331, version 0 at NAS scale as it stands.** `invariant-nas sweep
+--seed 2026`, then `invariant-nas scan` for `stakka-skynet-knowledge`,
+`razorjack-2003-03-29` and `nocny-trans-vertical-2002-08-23`, named
+one by one. Version 0 unchanged: fingerprint, lookup window, lines,
+chains, and session 89's provisional acceptance (12 hits on one chain in
+3 windows; not changed here). Reported beside the ladder's figures from
+`session-78-linux-nas` (sweep 540 of 540 indexed queries; 7 confident
+detections on the 180 held-out queries, all of one remix of a held-out
+recording; scans 11 of 11, 7 of 7, 9 of 9 with no wrong entry): right
+answers of 60 per speed, wrong answers as `speed_row` counts them,
+held-out queries with a confident detection, speed error; the margin at
+each count of windows (weakest right answer, strongest other detection
+on indexed and on held-out queries); for the scans, tracks identified,
+wrong identifications and the strongest detection that matches no
+track. Each figure says how many distinct recordings it rests on (the
+sweep: 60 indexed and 20 held-out recordings; the scans: 27 referenced
+tracks). Limits stated in advance: version 0 counts as unable to run at
+this size if a run needs more than 40 GB of memory (the machine has 62
+GB and is shared), or if the sweep takes more than 90 minutes or a scan
+more than 60 minutes of wall time; a run past either is stopped and the
+experiment says what stopped it, with numbers. There is no bar for the
+answers: 0331 says what version 0 does.
+
+**The changes.** At most two, each opt-in (off by default, version 0's
+detections unchanged when off), each registered here before its scored
+run, with what it is expected to do and what would count as failing,
+chosen in the order 0331 suggests: if chance detections reach the
+acceptance or crowd the right answers, a first filter that holds at
+chance level (b) or the turntable's constraint (c) comes first; if time
+or memory stops version 0, setting the fullest buckets aside (d). Each
+change's code is reviewed and committed before its run, and with the
+option off the sweep of seed 2026 and the three scans at 262 tracks are
+rerun and must give experiment 0301's and 0302's detections.
+
+**The identity check of (a).** The refactored search must give, at 262
+tracks, the detections of session 89's reports (0301's sweep, 0302's
+three scans): every query's detections equal in asset, times, speed,
+windows, hits and confidence. Timing fields are left out of the
+comparison.
+- **13:39. The identity check of (a) holds.** With build `work/bin/s92-c`
+  (the uncommitted step-2 code), the sweep of seed 2026 and the three
+  scans at 262 tracks give session 89's reports exactly, timing fields
+  left out (`work/s92/compare262.py`; sweep 720 queries, scans 51, 19 and
+  18 detections). The scans' search ran on 32 threads, session 89's on
+  one. Times (load 100-140, shared): sweep 2:16, scans 0:36-0:52.
+
+## The review of step 2's code (13:42)
+
+One reviewing agent, Codex `gpt-6.2-sol` at reasoning effort high,
+read-only (no usage limit). It confirmed that the window-parallel search
+keeps version 0's detections and their order, ties included, that no
+posting field overflows for the registered inputs, that the builder
+numbers assets in record order, and that `invariant-nas` selects,
+names, leaves out and scores the same files as the ladder's NAS-scale
+runs. It found no path into the ladder's matching. Its nine findings:
+
+1. Taken. `strongest_per_moment` compares each detection with every kept
+   one, of any asset: with chance detections of tens of thousands of
+   assets, quadratic. The invariant engine's `detections_of` now uses
+   `strongest_per_moment_of_each_asset`, which compares a detection only
+   with its own asset's kept ones (the only ones that can drop it): the
+   same detections in the same order (a test compares the two on a mixed
+   set). The ladder's calls keep the old function.
+2. Taken in part. A line's hits were removed from its group with
+   `contains` on the members, quadratic in a dense group; now by a mask.
+   Keeping the shifts' counts as the cluster of offsets moves is not
+   done: an optimisation to take only if 0331 shows the alignment's time
+   matters.
+3. Not taken: merging the lookups by asset to hold fewer hits. A window
+   holds about 1.3 million hits at the inferred 6,500-8,600 postings per
+   lookup, some 40 MB per thread; 0330 reports the peak memory.
+4. Taken. The NAS build counted octaves before the builder checked each
+   point's bin, so a foreign bin would panic before the named error; the
+   sums now follow `Builder::add`.
+5. Taken. `invariant-nas sweep` and `cost` refuse a seed whose panel does
+   not exist, as the ladder's NAS-scale runs do, so no panel is drawn with
+   the collection's clusters.
+6. Taken. The census keeps the largest pair's hits exactly
+   (`Census::largest`); its percentiles count pairs of 1,024 hits or more
+   as 1,024, as the field's comment says.
+7. Taken. `invariant-nas cost` reports the indexed assets and the missing
+   records, and prints its own line instead of the formatter that says
+   "on one thread".
+8. Not taken: reusing the scored run's fingerprints for the census. The
+   census runs after the scored search and outside its times; its extra
+   analysis costs seconds.
+9. Taken in part. The test of the threads now also compares both with
+   version 0's search of every hit at once, and the builder's rollback
+   test uses a record with a triplet and compares offsets and postings.
+   A NAS fixture for the asset selection is not added; the selection
+   reuses `padding`'s functions and the map, and the reviewer checked it
+   against the ladder's.
+- **13:50. The identity check holds after the fixes.** Build
+  `work/bin/s92-d` (the code of the next commit): the sweep of seed 2026
+  and the three scans at 262 tracks give session 89's reports exactly
+  (`work/s92/logs/check262-s92-d.log`).

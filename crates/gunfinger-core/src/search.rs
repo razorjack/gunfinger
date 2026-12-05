@@ -15,6 +15,7 @@ mod lines;
 mod refine;
 
 use std::cmp::Reverse;
+use std::collections::HashMap;
 use std::ops::Range;
 
 use crate::confidence::{Evidence, Pass};
@@ -554,10 +555,34 @@ pub(crate) fn detections_of(lines: &[Line], pass: Pass) -> Vec<Detection> {
         chained.detection.evidence.pass = pass;
     }
     chained.sort_by_key(|chained| Reverse(chained.detection.evidence.hits));
-    strongest_per_moment(chained, None)
+    strongest_per_moment_of_each_asset(chained)
         .into_iter()
         .map(|chained| chained.detection)
         .collect()
+}
+
+/// `strongest_per_moment` without a speed share, each detection compared
+/// only with the kept detections of its own asset, which are the only ones
+/// that can drop it: the same detections in the same order, in time
+/// proportional to the detections and each asset's kept ones. At the NAS
+/// collection's size the invariant engine has chance detections of tens of
+/// thousands of assets in one query, where comparing each with every kept
+/// detection would be quadratic (session 92).
+fn strongest_per_moment_of_each_asset(detections: Vec<Chained>) -> Vec<Chained> {
+    let mut kept_spans: HashMap<AssetId, Vec<(f64, f64)>> = HashMap::new();
+    let mut kept = Vec::new();
+    for chained in detections {
+        let detection = &chained.detection;
+        let spans = kept_spans.entry(detection.asset).or_default();
+        let overlaps_stronger = spans
+            .iter()
+            .any(|&(start, end)| start < detection.end_seconds && detection.start_seconds < end);
+        if !overlaps_stronger {
+            spans.push((detection.start_seconds, detection.end_seconds));
+            kept.push(chained);
+        }
+    }
+    kept
 }
 
 /// The detections of several searches of one query with `options`, as one
@@ -803,6 +828,39 @@ mod tests {
             .map(|chained| (chained.detection.asset.0, chained.detection.start_seconds))
             .collect();
         assert_eq!(spans, [(1, 100.0), (2, 350.0), (1, 600.0)]);
+    }
+
+    #[test]
+    fn suppression_by_asset_keeps_what_suppression_over_all_keeps() {
+        let strongest_first = vec![
+            detection(1, 100.0, 400.0, 900),
+            detection(2, 120.0, 300.0, 800),
+            detection(1, 350.0, 500.0, 300),
+            detection(3, 0.0, 50.0, 300),
+            detection(2, 300.0, 310.0, 250), // touches the kept span's end: kept
+            detection(1, 400.0, 420.0, 200), // touches the kept span's end: kept
+            detection(2, 290.0, 305.0, 120),
+            detection(3, 49.0, 60.0, 100),
+        ];
+
+        let over_all = strongest_per_moment(
+            strongest_first.iter().cloned().map(unchained).collect(),
+            None,
+        );
+        let by_asset = strongest_per_moment_of_each_asset(
+            strongest_first.into_iter().map(unchained).collect(),
+        );
+
+        let summary = |kept: &[Chained]| -> Vec<(u32, f64)> {
+            kept.iter()
+                .map(|chained| (chained.detection.asset.0, chained.detection.start_seconds))
+                .collect()
+        };
+        assert_eq!(summary(&by_asset), summary(&over_all));
+        assert_eq!(
+            summary(&by_asset),
+            [(1, 100.0), (2, 120.0), (3, 0.0), (2, 300.0), (1, 400.0)]
+        );
     }
 
     #[test]

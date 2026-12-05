@@ -69,11 +69,12 @@ pub(super) fn lines(hits: &mut [Hit], profile: &Profile, slopes: &[f64]) -> Vec<
                 break;
             };
             lines.push(line_of(&left, &alignment, profile));
-            let mut position = 0;
-            left.retain(|_| {
-                position += 1;
-                !alignment.members.contains(&(position - 1))
-            });
+            let mut taken = vec![false; left.len()];
+            for &member in &alignment.members {
+                taken[member] = true;
+            }
+            let mut taken = taken.into_iter();
+            left.retain(|_| !taken.next().unwrap_or(false));
         }
     }
     lines

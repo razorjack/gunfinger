@@ -72,7 +72,7 @@ pub fn invariant_store(
             jobs,
         )?,
         Some(dir) => {
-            let ladder = invariant::existing_ladder_store(dir)?;
+            let ladder = invariant::existing_store(dir)?;
             let sources = invariant::ladder_sources(&ladder, jobs)?;
             if args.list {
                 return list(&sources);

@@ -3,6 +3,7 @@
 mod clusters;
 mod evaluation;
 mod invariant;
+mod invariant_scale;
 mod library;
 mod listening;
 mod mixes;
@@ -257,6 +258,10 @@ pub enum Command {
     /// Seconds per query of the engine --engine names: excerpts of the
     /// sweep's panel searched one at a time on one thread.
     QueryCost(invariant::QueryCostArgs),
+    /// The invariant engine at the scale of a larger collection: its index
+    /// of the corpus and the collection, the sweep, a set's scan and the
+    /// cost of a query, beside the ladder's NAS-scale runs (session 92).
+    InvariantNas(invariant_scale::InvariantNasArgs),
 }
 
 /// The commands that take --other-peaks-dir, by `Command::name`.
@@ -391,6 +396,7 @@ impl Command {
             Command::EventDensity(_) => "event-density",
             Command::EventSurvival(_) => "event-survival",
             Command::QueryCost(_) => "query-cost",
+            Command::InvariantNas(_) => "invariant-nas",
         }
     }
 }
@@ -530,6 +536,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::EventDensity(args) => invariant::event_density(harness, jobs, args),
         Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
+        Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
     }
 }
 

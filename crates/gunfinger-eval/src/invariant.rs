@@ -2,6 +2,7 @@
 //! library, the statistics of its index, and its runs of the sweep, of a
 //! set's scan and of the cost per query, beside the ladder's.
 
+pub mod scale;
 pub mod survival;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -126,9 +127,9 @@ pub fn build_store(
     Ok(built)
 }
 
-/// The ladder store at `dir`, which must exist: opening a store creates a
+/// The peak store at `dir`, which must exist: opening a store creates a
 /// missing directory, and a mistyped path must not leave one behind.
-pub fn existing_ladder_store(dir: &Path) -> Result<PeakStore, String> {
+pub fn existing_store(dir: &Path) -> Result<PeakStore, String> {
     if !dir.is_dir() {
         return Err(format!("no peak store at {}", dir.display()));
     }
@@ -283,19 +284,59 @@ pub struct Octave {
     pub triplets: usize,
 }
 
+/// What the statistics read of the records indexed, summed record by
+/// record so that a collection need not be held in memory.
+pub struct RecordSums {
+    pub files: usize,
+    pub audio_seconds: f64,
+    pub event_points: usize,
+    /// Event points by octave of the profile, lowest first.
+    pub octave_points: Vec<usize>,
+}
+
+impl RecordSums {
+    pub fn new() -> RecordSums {
+        RecordSums {
+            files: 0,
+            audio_seconds: 0.0,
+            event_points: 0,
+            octave_points: vec![0; PROFILE.bins.div_ceil(PROFILE.bins_per_octave as usize)],
+        }
+    }
+
+    pub fn add(&mut self, record: &PeakRecord) {
+        self.files += 1;
+        self.audio_seconds += record.header.duration_seconds;
+        self.event_points += record.peaks.len();
+        for peak in &record.peaks {
+            self.octave_points[peak.bin.round() as usize / PROFILE.bins_per_octave as usize] += 1;
+        }
+    }
+}
+
 pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
     let (index, build_seconds) = build_index(records)?;
+    let mut sums = RecordSums::new();
+    for record in records {
+        sums.add(record);
+    }
+    Ok(stats_of(&index, build_seconds, &sums))
+}
+
+/// The statistics of `index`, built in `build_seconds` from records
+/// summed in `sums`.
+pub fn stats_of(index: &Index, build_seconds: f64, sums: &RecordSums) -> IndexStats {
     let octave_bins = PROFILE.bins_per_octave as usize;
-    let mut octaves: Vec<Octave> = (0..PROFILE.bins.div_ceil(octave_bins))
-        .map(|octave| Octave {
+    let mut octaves: Vec<Octave> = sums
+        .octave_points
+        .iter()
+        .enumerate()
+        .map(|(octave, &event_points)| Octave {
             from_hz: PROFILE.frequency((octave * octave_bins) as f64),
-            event_points: 0,
+            event_points,
             triplets: 0,
         })
         .collect();
-    for peak in records.iter().flat_map(|record| &record.peaks) {
-        octaves[peak.bin.round() as usize / octave_bins].event_points += 1;
-    }
     let mut sizes = Vec::new();
     let mut lookups = 0_u64;
     for bucket in index.buckets() {
@@ -318,11 +359,12 @@ pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
     sizes.sort_unstable();
     let buckets = index.buckets().count();
     let postings = index.posting_count();
-    let audio_seconds: f64 = records
-        .iter()
-        .map(|record| record.header.duration_seconds)
-        .sum();
-    let event_points: usize = records.iter().map(|record| record.peaks.len()).sum();
+    let RecordSums {
+        files,
+        audio_seconds,
+        event_points,
+        ..
+    } = *sums;
     let percentile = |share: f64| {
         sizes
             .get(((sizes.len() as f64 * share) as usize).min(sizes.len().saturating_sub(1)))
@@ -330,10 +372,10 @@ pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
             .unwrap_or(0)
     };
     let fullest: usize = sizes.iter().rev().take(buckets / 100).sum();
-    Ok(IndexStats {
+    IndexStats {
         profile: PROFILE.id(),
         design: invariant::design(),
-        files: records.len(),
+        files,
         audio_seconds,
         event_points,
         event_points_per_second: event_points as f64 / audio_seconds,
@@ -351,7 +393,7 @@ pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
         share_in_fullest_percent: 100.0 * fullest as f64 / postings.max(1) as f64,
         mean_postings_per_lookup: lookups as f64 / postings.max(1) as f64,
         octaves,
-    })
+    }
 }
 
 pub fn print_index_stats(stats: &IndexStats) {
@@ -464,15 +506,15 @@ struct Answer {
     search_seconds: f64,
 }
 
-/// Searches `samples` on `jobs` threads of analysis; hashing and the
-/// search run on one.
+/// Searches `samples` on `jobs` threads: the analysis by blocks of
+/// steps, the search by windows; hashing runs on one.
 fn answer(front_end: &FrontEnd, index: &Index, samples: &[f32], jobs: usize) -> Answer {
     let started = Instant::now();
     let events = front_end.events(samples, jobs);
     let analysis_seconds = started.elapsed().as_secs_f64();
     let started = Instant::now();
     let fingerprints = invariant::fingerprints(&events, front_end.profile());
-    let detections = invariant::search(index, &fingerprints, front_end.profile());
+    let detections = invariant::search(index, &fingerprints, front_end.profile(), jobs);
     Answer {
         detections,
         fingerprints: fingerprints.len(),
@@ -547,22 +589,45 @@ pub fn run_sweep(
     work: &Path,
     options: &SweepOptions,
 ) -> Result<InvariantSweep, String> {
-    let SweepOptions {
-        seed,
-        same_titles,
-        panels,
-        jobs,
-    } = *options;
-    let front_end = FrontEnd::new(PROFILE);
     let records = records(library, store)?;
-    let Plan { held_out, draws } = Plan::for_seed(&records, clusters, seed, panels)?;
+    let plan = Plan::for_seed(&records, clusters, options.seed, options.panels)?;
     let indexed: Vec<PeakRecord> = records
         .into_iter()
-        .filter(|record| !held_out.contains(&record.header.source.path))
+        .filter(|record| !plan.held_out.contains(&record.header.source.path))
         .collect();
     let (index, index_build_seconds) = build_index(&indexed)?;
     drop(indexed);
-    let renders = sweep_renders(library, &draws, work, seed, jobs)?;
+    sweep_on(
+        &index,
+        index_build_seconds,
+        &plan,
+        library,
+        clusters,
+        work,
+        options,
+    )
+}
+
+/// The sweep of `plan` searched on `index`, which holds no held-out file
+/// and was built in `index_build_seconds`.
+pub fn sweep_on(
+    index: &Index,
+    index_build_seconds: f64,
+    plan: &Plan,
+    library: &Library,
+    clusters: &Clusters,
+    work: &Path,
+    options: &SweepOptions,
+) -> Result<InvariantSweep, String> {
+    let SweepOptions {
+        seed,
+        same_titles,
+        jobs,
+        ..
+    } = *options;
+    let Plan { held_out, draws } = plan;
+    let front_end = FrontEnd::new(PROFILE);
+    let renders = sweep_renders(library, draws, work, seed, jobs)?;
 
     // One excerpt per thread, each analysed and searched on one thread.
     let searched: Vec<Result<(Query, Answer), String>> =
@@ -571,7 +636,7 @@ pub fn run_sweep(
                 .map_err(|error| error.to_string())?;
             let own_cluster = clusters.cluster_of(&draw.asset);
             let own_title = same_titles.credited(clusters, &own_cluster);
-            let answer = answer(&front_end, &index, &audio.samples, 1);
+            let answer = answer(&front_end, index, &audio.samples, 1);
             let query = Query {
                 asset: draw.asset.clone(),
                 held_out: draw.held_out,
@@ -633,7 +698,7 @@ pub fn run_sweep(
 }
 
 /// The sweep's renders of `draws` under `work`, made where missing.
-fn sweep_renders<'d>(
+pub fn sweep_renders<'d>(
     library: &Library,
     draws: &'d [Draw],
     work: &Path,
@@ -850,6 +915,18 @@ pub fn run_scan(
     scoring: &Scoring,
     jobs: usize,
 ) -> Result<InvariantScan, String> {
+    let (index, _) = build_index(&records(library, store)?)?;
+    scan_on(sets_dir, set_name, &index, scoring, jobs)
+}
+
+/// A set scanned on `index` and scored.
+pub fn scan_on(
+    sets_dir: &Path,
+    set_name: &str,
+    index: &Index,
+    scoring: &Scoring,
+    jobs: usize,
+) -> Result<InvariantScan, String> {
     let Scoring {
         referable,
         clusters,
@@ -857,10 +934,9 @@ pub fn run_scan(
     } = *scoring;
     let set = load_set(sets_dir, set_name, referable).map_err(|problems| problems.join("; "))?;
     let front_end = FrontEnd::new(PROFILE);
-    let (index, _) = build_index(&records(library, store)?)?;
     let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
         .map_err(|error| error.to_string())?;
-    let answer = answer(&front_end, &index, &audio.samples, jobs);
+    let answer = answer(&front_end, index, &audio.samples, jobs);
     // The scorer's form of a detection; it reads `confident` as given.
     let detections: Vec<Found> = answer
         .detections
@@ -1199,7 +1275,7 @@ mod tests {
     fn a_missing_ladder_store_is_refused_and_not_created() {
         let dir = std::env::temp_dir().join(format!("gunfinger-no-ladder-{}", std::process::id()));
 
-        assert!(existing_ladder_store(&dir).is_err());
+        assert!(existing_store(&dir).is_err());
         assert!(!dir.exists());
     }
 
