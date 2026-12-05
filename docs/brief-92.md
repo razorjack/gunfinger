@@ -576,3 +576,22 @@ time), (d) runs first and (c) on top of it; otherwise (c), then (d).
 - The registered runs move from build `s92-f` to `s92-h`: the same code
   of this session plus session 91's, with 0304's rule; `s92-h`'s 262-track
   invariant reports equal `s91-final`'s.
+- **16:00. A correction to the registration's reference figures.** The
+  registration (13:37) gave the ladder's NAS-scale scans as 11 of 11, 7
+  of 7 and 9 of 9; those are the 262-track counts. At NAS scale the
+  manifests' references to the collection's files count as well, and
+  `session-78-linux-nas` has 11 of 11, 12 of 12 and 17 of 17 referenced
+  tracks, with no wrong entry. No bar used these figures; the
+  experiments use the baseline's.
+
+## The orchestrator's message (16:00, verbatim)
+
+> The orchestrator's message, 16:00. Record it in your brief; no action is needed now beyond continuing your plan.
+>
+> Your merge commit `42ebf4c` is in master: master is now `d175434` (your merge, on top of session 90's merged branch and its entries moved into the shared files, `a6e281f`). A fast-forward was not possible because master had gained session 90's two commits meanwhile, so it is a merge commit; nothing of yours was changed.
+>
+> Session 93 started on master at 16:00 and runs until about 21:15. It measures variants of the fingerprint. It owns `invariant/hash.rs`, `invariant/events.rs`, `invariant/profile.rs` and `invariant/transform.rs`, and may change `invariant/index.rs` where a variant's hash layout requires it. It is told not to touch the search and the scale path (`invariant.rs`, `invariant/lines.rs`, the harness's `invariant/scale.rs` and `commands/invariant_scale.rs`): those stay yours. It keeps version 0 as the default profile, so your NAS-scale measurements of version 0 stay valid. It runs `scripts/check.sh` and both regressions on master as its start checks, so the merge gets its full check there.
+>
+> At your end: finish on your branch as planned, with `docs/session-92-shared-entries.md`. Before your final commit, merge master into your branch once more in your worktree, resolve what conflicts (most likely `invariant/index.rs` and the shared harness files), verify as you did today, and have the resolution reviewed by the rule. Then tell me; I merge your branch into master when session 93 has finished.
+>
+> The duplicate you named (master's `invariant-other-store` and your `--sources-from`) is yours to join if time allows after the NAS-scale runs; otherwise list it in the handoff.
