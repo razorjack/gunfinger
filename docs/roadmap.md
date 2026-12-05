@@ -174,7 +174,7 @@ Each session takes the first item it can do without a pending decision.
     147 related; version 0 4,950, 0, 149) is recommended as version 1
     by the registered criterion; it needs no new store.
     Next: session 92 at NAS scale; then adopting `query-dense` with its
-    rule derived at NAS scale, and a rule counting supported time
+    rule derived at NAS scale, and a minimum span in place of 3 windows
     ("Matching", "The invariant engine").
 
 Demoted until new evidence addresses their recorded failures: another
@@ -527,15 +527,15 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   By the criterion registered before the runs, `query-dense` is the
   recommendation for version 1 (0344): it changes no event point,
   posting or index, so a store of version 0's serves it, and it reads
-  about twice the postings per second of query. Supported time (15 s)
-  in place of 3 windows would make 8 of the 14 lost mix plays
+  about twice the postings per second of query. A minimum span of 15 s
+  (first to last aligned hit) in place of 3 windows would make 8 of the 14 lost mix plays
   confident, with no new wrong answer and 12 more related versions
   (0342, a count). The losing variants left the tree; `neighbours-band`
   and `query-dense` stay as opt-in values (`--invariant-variant`).
   Next, in this order: (1) adopting `query-dense` as the default after
   session 92's branch is merged, with its rule derived again at NAS
-  scale; (2) the window condition at a play's ends, as a rule counting
-  supported time (0342; decisions queue item 1), with the null measured
+  scale; (2) the window condition at a play's ends, as a minimum span
+  or supported time (0342; decisions queue item 1), with the null measured
   at the same time; (3) frequency read finer than a bin (event points
   refined in frequency), and the pair of `neighbours-band` and
   `query-dense` registered and tested on panels it was not chosen on

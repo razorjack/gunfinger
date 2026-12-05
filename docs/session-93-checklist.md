@@ -28,6 +28,8 @@ for scope and rules.
   rule derived again for each (0343)
 - [x] 5. The recommendation, by a criterion registered before step 4's runs
   (R2; 0344: `query-dense`)
-- [x] 6. The count under a condition on supported time (no change; 0342)
+- [x] 6. The count under a condition on supported time (no change; 0342,
+  measured as a minimum span: 0136's first-to-last span, since the
+  reports do not save the seconds holding hits)
 - [~] 7. Experiments (0340 and up); roadmap, design note, `AGENTS.md`
 - [~] 8. Wrap-up: notes and handoff, status, final checks, commit
