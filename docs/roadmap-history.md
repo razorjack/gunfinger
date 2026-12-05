@@ -1329,6 +1329,22 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   only segments advancing through the reference would leave the repeats
   out (proposal, not measured).
 
+- **The invariant engine.** *(session 91's order of variants, replaced
+  in session 93)* After version 0 was measured under the whole protocol
+  (0304-0309, 0320), the next steps were, in this order: (1) the window
+  condition at a play's ends; (2) ranking by level relative to the band,
+  or a quota per octave; (3) the hash without its three magnitude bits,
+  or with fewer; (4) frequency read finer than a bin, or neighbouring
+  frequency values looked up; (5) more partners per anchor and the
+  quota; the top octave; (6) chains that tolerate an offset jump;
+  (7) NAS scale; (8) a second pass at the fitted speed, or the ladder's
+  verifier; (9) a cheaper transform and a leaner posting; (10) the
+  authors' documented configuration. Session 93 screened (2), (3), the
+  lookup half of (4) and partners from (5) (0340), measured the five
+  that passed under the protocol (0343), recommended `query-dense`
+  (0344), and counted (1) as supported time (0342) without changing
+  the rule.
+
 ## Evaluation
 
 - **The verdicts by ear on borderline pairs.** At NAS scale 28 pairs of

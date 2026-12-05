@@ -302,9 +302,28 @@ conservative option, write it down here and continue.
   `neighbours-intervals` (6 threads). `magnitude-only-12` waits for a
   free slot. Experiment 0340.
 
+- **D11. A check outside the registration (18:00).** The registered
+  combination holds `magnitude-none`, whose protocol (0343) names 166
+  related versions against version 0's 149 and so fails R2 (3), while
+  `neighbours-band` (141) and `query-dense` (147) meet R2. Their pair,
+  `neighbours-band+query-dense`, was not registered before these data
+  were read, and no fresh panel exists for it (the validation halves stay
+  unsearched), so it runs the protocol as a labelled check
+  (`work/s93/p-check-band-dense`) that informs the next step and cannot
+  be recommended in this session.
+
+- **D12. The losing variants leave the tree (18:20).** After 0344,
+  `magnitude-none`, `magnitude-only-*`, `neighbours-intervals`,
+  `quota-octave`, `rank-octave` and `partners-3` are removed from the
+  code; their results stay in 0340 and 0343, reproducible from commit
+  `3a53312`. `neighbours-band` and `query-dense` stay as opt-in values,
+  so that adoption and the check of D11 can be repeated. Version 0's code
+  paths return to `d175434`'s.
+
 ## Running now
 
-- 16:35: `work/s93/p-v0` (`scripts/invariant-protocol.sh v0 work/s93/p-v0
-  work/bin/s93-a 12`, tmux `s93-pv0`, logs `work/s93/p-v0/logs/`) and the
-  screening (`work/s93/screen.sh`, tmux `s93-screen`, log
-  `work/s93/logs/screen.log`).
+- 18:25: `work/s93/p-check-band-dense` (D11; `scripts/invariant-protocol.sh
+  neighbours-band+query-dense work/s93/p-check-band-dense work/bin/s93-a 12`,
+  tmux `s93-p-check`, log `work/s93/logs/p-check-band-dense.log`), at the
+  shared panels; and the review of D12's code and the protocol script's
+  setup rewrite (Codex).

@@ -130,7 +130,8 @@ constant-Q transform (Brown & Puckette's kernels on the core's FFT),
 makes triplets of an anchor and its partners and packs each into a hash
 that a change of speed leaves alone (its `Design`, a value of the
 profile outside the records' identifier, holds version 0's choices and
-the opt-in variants of brief 93), `index` files the hashes in
+the two opt-in variants that brief 93 kept, a lookup of neighbouring
+classes and bands and a query without its quota), `index` files the hashes in
 buckets with the time ratio in the posting, for near-exact lookups, and
 `lines` aligns one asset's hits in one window by trying the ladder's
 speeds as slopes. Its lines go through `search`'s `chains`, and its

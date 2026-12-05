@@ -55,7 +55,7 @@ case "$REAL" in
   *) echo "WORK must lie below work/" >&2; exit 2 ;;
 esac
 L="$W/logs"
-mkdir -p "$L"
+mkdir -p "$L" || exit 1
 BUILD=$(sha256sum "$E" | cut -d' ' -f1)
 
 # The scratch directory: the clusters, the render caches (copied, never
@@ -75,27 +75,43 @@ identity() {
 setup() {
   identity profile.txt "$PROFILE"
   identity build.txt "$BUILD"
-  [ -f "$W/setup.done" ] && return 0
-  (
-    set -e
-    for dir in "$W" "$W/cal"; do
-      mkdir -p "$dir/reports" "$dir/sweep"
-      cp -p work/reports/duplicate-clusters.json "$dir/reports/"
-      [ -d "$dir/sweep/seed-2026" ] || cp -r --reflink=auto work/sweep/seed-2026 "$dir/sweep/"
-    done
-    mkdir -p "$W/reports/library-other" "$W/robust" "$W/mixes" "$W/shared"
-    for seed in 2027 2028 2029; do
-      [ -d "$W/sweep/seed-$seed" ] || cp -r --reflink=auto "work/sweep/seed-$seed" "$W/sweep/"
-    done
-    [ -d "$W/robust/seed-2026" ] || cp -r --reflink=auto work/robust/seed-2026 "$W/robust/"
-    [ -d "$W/mixes/seed-2026" ] || cp -r --reflink=auto work/mixes/seed-2026 "$W/mixes/"
-    for dir in work/shared/shared-material-*seed-2026-development-*; do
-      [ -d "$W/shared/$(basename "$dir")" ] || cp -r --reflink=auto "$dir" "$W/shared/"
-    done
-    cp -p work/reports/library-nas-dnb-peaks/duplicate-clusters.json \
-      work/reports/library-nas-dnb-peaks/library-map.json "$W/reports/library-other/"
-  ) || { echo "setup failed" >&2; exit 1; }
-  touch "$W/setup.done"
+  if [ -e "$W/setup.done" ]; then
+    [ -f "$W/setup.done" ] && return 0
+    echo "$W/setup.done is not a file" >&2
+    exit 1
+  fi
+  # Render caches that do not exist yet are made by the runs themselves.
+  # A cache is copied beside its place and renamed into it, so that a
+  # failed copy never looks finished to a resumed run.
+  copy() {
+    [ -e "$1" ] || return 0
+    to="$2/$(basename "$1")"
+    if [ -e "$to" ]; then
+      [ -d "$to" ] && return 0
+      echo "setup failed: $to is not a directory" >&2
+      exit 1
+    fi
+    rm -rf "$to.partial" || exit 1
+    cp -r -p --reflink=auto "$1" "$to.partial" && mv "$to.partial" "$to" \
+      || { echo "setup failed: $1" >&2; exit 1; }
+  }
+  for dir in "$W" "$W/cal"; do
+    mkdir -p "$dir/reports" "$dir/sweep" || exit 1
+    cp -p work/reports/duplicate-clusters.json "$dir/reports/" || exit 1
+    copy work/sweep/seed-2026 "$dir/sweep"
+  done
+  mkdir -p "$W/reports/library-other" "$W/robust" "$W/mixes" "$W/shared" || exit 1
+  for seed in 2027 2028 2029; do
+    copy "work/sweep/seed-$seed" "$W/sweep"
+  done
+  copy work/robust/seed-2026 "$W/robust"
+  copy work/mixes/seed-2026 "$W/mixes"
+  for dir in work/shared/shared-material-*seed-2026-development-*; do
+    copy "$dir" "$W/shared"
+  done
+  cp -p work/reports/library-nas-dnb-peaks/duplicate-clusters.json \
+    work/reports/library-nas-dnb-peaks/library-map.json "$W/reports/library-other/" || exit 1
+  touch "$W/setup.done" || exit 1
 }
 
 # step NAME ARGS...: one run with its log, /usr/bin/time -v and an exit line.
@@ -114,7 +130,7 @@ step() {
   return $code
 }
 
-setup
+setup || exit 1
 F="--engine invariant"
 [ "$PROFILE" != v0 ] && F="$F --invariant-variant $PROFILE"
 [ -n "$JOBS" ] && F="$F --jobs $JOBS"

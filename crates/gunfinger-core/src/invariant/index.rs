@@ -604,12 +604,13 @@ mod tests {
         use crate::invariant::hash::{Design, Neighbours};
         let neighbours = Profile {
             hash: Design {
-                neighbours: Neighbours::Intervals,
+                neighbours: Neighbours::IntervalsAndBand,
                 ..Design::VERSION_0
             },
             ..PROFILE
         };
-        // Indexed: |f2 - f1| = 39 (class 9). The query reads 40 (class 10
+        // The anchor, bin 100, lies 10 bins inside band 2, so only the
+        // interval is flagged. Indexed: |f2 - f1| = 39 (class 9). The query reads 40 (class 10
         // at its lower edge), one bin off.
         let index = Index::build(
             &[record(

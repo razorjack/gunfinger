@@ -626,7 +626,7 @@ mod tests {
 
     #[test]
     fn an_invariant_variant_and_rule_need_the_invariant_engine() {
-        let variant = ["--invariant-variant", "partners-3"];
+        let variant = ["--invariant-variant", "query-dense"];
         assert!(checked(&[&variant[..], &["sweep"]].concat()).is_err());
         assert!(checked(&[&variant[..], &["--engine", "invariant", "sweep"]].concat()).is_ok());
         assert!(checked(&[&variant[..], &["invariant-stats"]].concat()).is_ok());

@@ -168,8 +168,14 @@ Each session takes the first item it can do without a pending decision.
     and names remixes and VIPs confidently more often than the ladder
     when the played file is not indexed (shared panel 2: 46 queries
     against 6).
-    Next: session 92 at NAS scale, then the variants in the order of
-    "Matching", "The invariant engine" (session 93).
+    *Session 93 (0340-0345):* a protocol command; five of eight
+    variants passed the screening, and under the protocol, each under
+    its own derived rule (50 hits), `query-dense` (5,000 right, 0 wrong,
+    147 related; version 0 4,950, 0, 149) is recommended as version 1
+    by the registered criterion; it needs no new store.
+    Next: session 92 at NAS scale; then adopting `query-dense` with its
+    rule derived at NAS scale, and a rule counting supported time
+    ("Matching", "The invariant engine").
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -470,7 +476,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   pass 200; a rule counting only segments that advance through the
   reference is a proposal, not measured.
 - **The invariant engine.** *Version 0 measured under the whole
-  protocol with a provisional rule (session 91); variants next.* A
+  protocol with a provisional rule (session 91); five variants
+  screened, measured under the protocol, and `query-dense` recommended
+  as version 1, not adopted (session 93).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -502,26 +510,42 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   cover remixes and VIPs. Its losses have two
   causes: the window condition (13 of the 14 lost mix plays, 20-38 s, and most
   sweep misses have hits in 2 windows) and the low octaves (high-pass
-  and broadcast remove where 41% of its triplets lie). Next, in this
-  order, one variant per registration, each against 0299's stage table
-  and under the protocol of session 91 (`docs/session-notes.md`,
-  "Session 91", for the measured basis of each), with the shared
-  panels' development halves in each run, since the rule's margin over
-  versions is the open question: (1) the window
-  condition at a play's ends: lines of fewer hits in edge windows, or a
-  minimum span (decisions queue item 1), with the null measured at the
-  same time; (2) ranking by level relative to the band, or a quota per
-  octave; (3) the hash without its three magnitude bits, or with fewer;
-  (4) frequency read finer than a bin, or neighbouring frequency values
-  looked up (half-bin speeds keep 0.57-0.76 of the hits; between rungs
-  a second chain lies 0.13-0.19 points off the speed); (5) more partners per anchor and the
-  quota; the top octave; (6) chains that tolerate an offset jump
-  (needle skips); (7) NAS scale (session 92): a stricter first filter,
-  the fullest buckets, a saved index; (8) a second pass at the fitted
-  speed, or the ladder's verifier, over the event points; (9) a
-  cheaper transform and a leaner posting; (10) the authors' documented
+  and broadcast remove where 41% of its triplets lie).
+  *Session 93 (0340-0345):* one command runs the protocol for a
+  profile and derives its rule by 0304's procedure
+  (`scripts/invariant-protocol.sh`; it reproduces version 0's 4,950
+  right, 0 wrong, 149 related exactly, 0341). `event-survival
+  --variants` screened eight variants under speed and three damages
+  (0340): five raised true hits per second by 16-24% (the magnitude
+  bits dropped or reduced, neighbouring classes and bands looked up, a
+  query without its quota); a quota per octave, ranking within an
+  octave and a third partner lost hits. Under the protocol each
+  variant's own calibration raised the rule from 40 to 50 hits, so the
+  gains shrank to 0-77 answers (0343): `query-dense` 5,000 right, 0
+  wrong, 147 related; `neighbours-band` 4,981, 0, 141; the magnitude
+  variants gained more but named related versions more often (163-166).
+  By the criterion registered before the runs, `query-dense` is the
+  recommendation for version 1 (0344): it changes no event point,
+  posting or index, so a store of version 0's serves it, and it reads
+  about twice the postings per second of query. Supported time (15 s)
+  in place of 3 windows would make 8 of the 14 lost mix plays
+  confident, with no new wrong answer and 12 more related versions
+  (0342, a count). The losing variants left the tree; `neighbours-band`
+  and `query-dense` stay as opt-in values (`--invariant-variant`).
+  Next, in this order: (1) adopting `query-dense` as the default after
+  session 92's branch is merged, with its rule derived again at NAS
+  scale; (2) the window condition at a play's ends, as a rule counting
+  supported time (0342; decisions queue item 1), with the null measured
+  at the same time; (3) frequency read finer than a bin (event points
+  refined in frequency), and the pair of `neighbours-band` and
+  `query-dense` registered and tested on panels it was not chosen on
+  (0345 is a labelled check only); (4) chains that tolerate an offset
+  jump (needle skips); (5) NAS scale (session 92): a stricter first
+  filter, the fullest buckets, a saved index; (6) a second pass at the
+  fitted speed, or the ladder's verifier, over the event points; (7) a
+  cheaper transform and a leaner posting; (8) the authors' documented
   configuration beside ours, once session 90's benchmark is in.
-  Evidence: 0299-0309, 0320; 0001, 0014, 0150.
+  Evidence: 0299-0309, 0320, 0340-0345; 0001, 0014, 0150.
 
 ## Evaluation
 
