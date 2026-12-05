@@ -1,0 +1,49 @@
+{
+  "profile": "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3",
+  "design": "invariant-v0 triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit window=+-2 min-hits=3 line=4st span=2st shift=1bin per-asset=3 slopes=ladder=0.92..1.08/0.004",
+  "files": 40688,
+  "audio_seconds": 15340841.637375958,
+  "event_points": 748537460,
+  "event_points_per_second": 48.79376749293117,
+  "postings": 302620412,
+  "postings_per_second": 19.726454333685634,
+  "index_bytes": 2423060452,
+  "bytes_per_posting": 8.00692998858253,
+  "build_seconds": 140.743923153,
+  "buckets": 524288,
+  "buckets_in_use": 97128,
+  "mean_bucket": 3115.686640309694,
+  "median_bucket": 643,
+  "p99_bucket": 34140,
+  "largest_bucket": 362740,
+  "share_in_fullest_percent": 46.9784824032293,
+  "mean_postings_per_lookup": 6422.712447936262,
+  "octaves": [
+    {
+      "from_hz": 110.0,
+      "event_points": 93833638,
+      "triplets": 48078969
+    },
+    {
+      "from_hz": 220.0,
+      "event_points": 133034506,
+      "triplets": 63784819
+    },
+    {
+      "from_hz": 440.0,
+      "event_points": 158098265,
+      "triplets": 66619494
+    },
+    {
+      "from_hz": 880.0,
+      "event_points": 170314575,
+      "triplets": 72116904
+    },
+    {
+      "from_hz": 1760.0,
+      "event_points": 193256476,
+      "triplets": 52020226
+    }
+  ],
+  "missing": []
+}

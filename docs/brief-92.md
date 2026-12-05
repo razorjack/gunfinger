@@ -595,3 +595,17 @@ time), (d) runs first and (c) on top of it; otherwise (c), then (d).
 > At your end: finish on your branch as planned, with `docs/session-92-shared-entries.md`. Before your final commit, merge master into your branch once more in your worktree, resolve what conflicts (most likely `invariant/index.rs` and the shared harness files), verify as you did today, and have the resolution reviewed by the rule. Then tell me; I merge your branch into master when session 93 has finished.
 >
 > The duplicate you named (master's `invariant-other-store` and your `--sources-from`) is yours to join if time allows after the NAS-scale runs; otherwise list it in the handoff.
+
+## Step 1 done (16:52)
+
+The invariant store of the NAS collection is whole:
+`work/invariant/peaks-nas/`, 40,666 records (every source of the ladder
+NAS store; no file left out, none failed), 347,796,483 event points in
+the second run's 19,404 records, 3.8 GB on disk, profile `events-v0
+rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12
+floor=-60 blur=3x3`, FFmpeg 9.0.2, build `s92-b`. First run 13:22:57 to
+15:07:43 (stopped from outside; 21,262 records in 1:44:46, load 50-140
+from session 91's runs); second run 15:33:32 to 16:52:12 (19,404 records
+in 1:18:40, 81,793 s user and 13,215 s system CPU, 20 threads busy on
+average, peak 1.2 GB; idle machine at first, session 93's runs from
+16:00). Neither time is a product timing.
