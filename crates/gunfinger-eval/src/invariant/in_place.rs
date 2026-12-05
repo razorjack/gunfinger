@@ -18,7 +18,7 @@ use gunfinger_core::parallel::map_in_order;
 use gunfinger_core::search::Detection;
 use gunfinger_core::store::{PeakRecord, PeakStore, RecordHeader, Stored};
 
-use super::{PROFILE, confirm, records, variant};
+use super::{PROFILE, records, variant};
 use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::stereo::QueryAudio;
 
@@ -60,12 +60,6 @@ impl Records {
         })
     }
 
-    /// Every record's points as the confirmation pass's source, with its log
-    /// in `reports`.
-    pub fn confirm_sources(&self, reports: &Path) -> Result<confirm::Sources, String> {
-        Ok(confirm::Sources::new(reports)?.with_records(self.by_path.values()))
-    }
-
     /// The invariant engine beside `ladder`: its index of the same assets
     /// in the same order. Every asset of `ladder` must have a record.
     pub fn in_place(&self, ladder: &Index) -> Result<InPlace<'_>, String> {
@@ -105,21 +99,13 @@ impl InPlace<'_> {
             .mono()
             .ok_or("the invariant engine searches the downmix only")?;
         let events = self.front_end.events(samples, jobs);
-        let profile = self.front_end.profile();
-        let fingerprints = invariant::fingerprints(&events, profile);
-        if confirm::chosen() {
-            return confirm::search(
-                &self.index,
-                &events,
-                invariant::transform::step_count(samples.len(), profile),
-                &fingerprints,
-                profile,
-                &invariant::Options::default(),
-                "",
-                jobs,
-            );
-        }
-        Ok(invariant::search(&self.index, &fingerprints, profile, jobs))
+        let fingerprints = invariant::fingerprints(&events, self.front_end.profile());
+        Ok(invariant::search(
+            &self.index,
+            &fingerprints,
+            self.front_end.profile(),
+            jobs,
+        ))
     }
 }
 

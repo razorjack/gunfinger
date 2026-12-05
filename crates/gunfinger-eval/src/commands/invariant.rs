@@ -209,7 +209,6 @@ pub fn event_survival(
 
 /// `sweep --engine invariant`.
 pub fn sweep(harness: &Harness, seed: u64, speeds: Speeds, jobs: usize) -> Result<(), String> {
-    provide_confirm_sources(harness)?;
     let report = invariant::run_sweep(
         &harness.library()?,
         &harness.invariant_store()?,
@@ -241,7 +240,6 @@ pub fn scan(
     report_name: &str,
     jobs: usize,
 ) -> Result<(), String> {
-    provide_confirm_sources(harness)?;
     let library = harness.library()?;
     let report = invariant::run_scan(
         &harness.sets(),
@@ -302,7 +300,7 @@ pub fn query_cost(harness: &Harness, jobs: usize, args: QueryCostArgs) -> Result
             invariant::cost("ladder", &renders, ladder_profile.sample_rate, |samples| {
                 let started = std::time::Instant::now();
                 matching.search(&index, samples, &ladder_profile, &rungs, 1);
-                Ok((None, started.elapsed().as_secs_f64()))
+                (None, started.elapsed().as_secs_f64())
             })?
         }
     };
@@ -318,18 +316,6 @@ pub fn query_cost(harness: &Harness, jobs: usize, args: QueryCostArgs) -> Result
 
 /// Where the invariant engine's own commands write, whatever `--engine`:
 /// below the chosen variant's directory when one is chosen.
-/// With --invariant-confirm, the library's records as the confirmation
-/// pass's source, its log beside the command's reports.
-fn provide_confirm_sources(harness: &Harness) -> Result<(), String> {
-    if !invariant::confirm::chosen() {
-        return Ok(());
-    }
-    invariant::confirm::provide(|| {
-        let records = invariant::records(&harness.library()?, &harness.invariant_store()?)?;
-        Ok(invariant::confirm::Sources::new(&harness.reports())?.with_records(&records))
-    })
-}
-
 fn reports(harness: &Harness) -> std::path::PathBuf {
     harness.invariant_reports()
 }

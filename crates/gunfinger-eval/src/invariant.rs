@@ -2,7 +2,6 @@
 //! library, the statistics of its index, and its runs of the sweep, of a
 //! set's scan and of the cost per query, beside the ladder's.
 
-pub mod confirm;
 pub mod in_place;
 pub mod margin;
 pub mod scale;
@@ -578,44 +577,27 @@ struct Answer {
 }
 
 /// Searches `samples` on `jobs` threads: the analysis by blocks of
-/// steps, the search by windows; hashing runs on one. With
-/// `--invariant-confirm` the detections are confirmed (`confirm`), the
-/// pass's time counted in the search's, and `query` names the query in
-/// the pass's log.
+/// steps, the search by windows; hashing runs on one.
 fn answer(
     front_end: &FrontEnd,
     index: &Index,
     search: &invariant::Options,
     samples: &[f32],
-    query: &str,
     jobs: usize,
-) -> Result<Answer, String> {
+) -> Answer {
     let started = Instant::now();
     let events = front_end.events(samples, jobs);
     let analysis_seconds = started.elapsed().as_secs_f64();
     let started = Instant::now();
-    let profile = front_end.profile();
-    let fingerprints = invariant::fingerprints(&events, profile);
-    let detections = if confirm::chosen() {
-        confirm::search(
-            index,
-            &events,
-            invariant::transform::step_count(samples.len(), profile),
-            &fingerprints,
-            profile,
-            search,
-            query,
-            jobs,
-        )?
-    } else {
-        invariant::search_with(index, &fingerprints, profile, search, jobs)
-    };
-    Ok(Answer {
+    let fingerprints = invariant::fingerprints(&events, front_end.profile());
+    let detections =
+        invariant::search_with(index, &fingerprints, front_end.profile(), search, jobs);
+    Answer {
         detections,
         fingerprints: fingerprints.len(),
         analysis_seconds,
         search_seconds: started.elapsed().as_secs_f64(),
-    })
+    }
 }
 
 /// The sweep (`sweep::run`) answered by the invariant engine: the same
@@ -736,8 +718,7 @@ pub fn sweep_on(
                 .map_err(|error| error.to_string())?;
             let own_cluster = clusters.cluster_of(&draw.asset);
             let own_title = same_titles.credited(clusters, &own_cluster);
-            let label = format!("{} {speed_percent:+}%", draw.asset);
-            let answer = answer(&front_end, index, search, &audio.samples, &label, 1)?;
+            let answer = answer(&front_end, index, search, &audio.samples, 1);
             let query = Query {
                 asset: draw.asset.clone(),
                 held_out: draw.held_out,
@@ -1070,7 +1051,7 @@ pub fn scan_on(
     let front_end = FrontEnd::new(variant::profile());
     let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
         .map_err(|error| error.to_string())?;
-    let answer = answer(&front_end, index, search, &audio.samples, set_name, jobs)?;
+    let answer = answer(&front_end, index, search, &audio.samples, jobs);
     // The scorer's form of a detection; it reads `confident` as given.
     let detections: Vec<Found> = answer
         .detections
@@ -1236,7 +1217,7 @@ pub fn cost(
     engine: &str,
     renders: &[(&Draw, f64, PathBuf)],
     sample_rate: u32,
-    search: impl Fn(&[f32]) -> Result<(Option<f64>, f64), String>,
+    search: impl Fn(&[f32]) -> (Option<f64>, f64),
 ) -> Result<Cost, String> {
     let mut decode_seconds = 0.0;
     let mut analysis_seconds = None;
@@ -1247,7 +1228,7 @@ pub fn cost(
         let audio =
             decode(path, sample_rate, Excerpt::default()).map_err(|error| error.to_string())?;
         decode_seconds += started.elapsed().as_secs_f64();
-        let (analysis, rest) = search(&audio.samples)?;
+        let (analysis, rest) = search(&audio.samples);
         if let Some(analysis) = analysis {
             *analysis_seconds.get_or_insert(0.0) += analysis;
         }
@@ -1288,10 +1269,9 @@ pub fn cost_of_invariant(
             &index,
             &invariant::Options::default(),
             samples,
-            "",
             1,
-        )?;
-        Ok((Some(answer.analysis_seconds), answer.search_seconds))
+        );
+        (Some(answer.analysis_seconds), answer.search_seconds)
     })
 }
 

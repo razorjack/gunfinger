@@ -550,15 +550,6 @@ impl Search<'_> {
 /// their evidence counted as `pass`'s. The lines are sorted by asset and
 /// window, their times in frames of `Profile::CURRENT`.
 pub(crate) fn detections_of(lines: &[Line], pass: Pass) -> Vec<Detection> {
-    chained_detections_of(lines, pass)
-        .into_iter()
-        .map(|(detection, _)| detection)
-        .collect()
-}
-
-/// `detections_of`, each detection with its chain: the indexes in `lines`
-/// of the lines it took, in window order.
-pub(crate) fn chained_detections_of(lines: &[Line], pass: Pass) -> Vec<(Detection, Vec<usize>)> {
     let mut chained = chains::detections(lines, &Profile::CURRENT, Links::default(), false);
     for chained in &mut chained {
         chained.detection.evidence.pass = pass;
@@ -566,7 +557,7 @@ pub(crate) fn chained_detections_of(lines: &[Line], pass: Pass) -> Vec<(Detectio
     chained.sort_by_key(|chained| Reverse(chained.detection.evidence.hits));
     strongest_per_moment_of_each_asset(chained)
         .into_iter()
-        .map(|chained| (chained.detection, chained.lines))
+        .map(|chained| chained.detection)
         .collect()
 }
 
