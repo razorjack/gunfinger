@@ -1,0 +1,33 @@
+{
+ "set": "stakka-skynet-knowledge",
+ "build": "s92-h",
+ "every_job": {
+  "jobs": 32,
+  "analysis_seconds": 2.533589569,
+  "search_seconds": 22.872931088,
+  "index_build_seconds": 140.967440858,
+  "duration_seconds": 3369.679875,
+  "wall": "3:28",
+  "load": "shared, 90-115",
+  "peak_rss_kbytes": 8232760
+ },
+ "one_thread": {
+  "jobs": 1,
+  "analysis_seconds": 17.03643492,
+  "search_seconds": 144.727293152,
+  "index_build_seconds": 1540.786549873,
+  "duration_seconds": 3369.679875,
+  "wall": "28:52",
+  "user_seconds": 1348.38,
+  "peak_rss_kbytes": 5094412,
+  "load": "shared, 17-100"
+ },
+ "identical": {
+  "detections": true,
+  "tracks": true,
+  "census": true,
+  "false_candidates": true,
+  "detection_count": 1931
+ },
+ "source": "work/s92/w and work/s92/w1, reports/engine-invariant/library-nas-dnb-peaks/scan-stakka-skynet-knowledge.json; the full one-thread report equals data/0331-invariant-nas-scan-stakka-skynet-knowledge.json apart from these timing fields"
+}
