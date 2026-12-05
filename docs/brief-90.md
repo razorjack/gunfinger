@@ -484,3 +484,25 @@ building).
   identical to 1 on seed 2026); `monitor` runs (development and generated
   mixes) on 1 processor, the configuration file's value, since the
   processor check covered `query` only.
+
+## The confirmation (12:00-12:55) and what followed
+
+- `work/s90/scripts/qC.sh` ran the confirmation and the formats in one
+  queue (both registered in `d5f0a14`, T frozen in `89e4599`), 12:00-12:35,
+  every run exit 0, no exception. `run.sh`'s generated-mix loop covered
+  mixes 00-11 only; mixes 12-15 ran at 12:38 (`q_mix_rest.sh`), the loop
+  now covers 16. Scores: `work/s90/scores/`; experiments 0311 and 0312.
+- **The order of the experiment files.** 0311 and 0312 were written after
+  both had run (one queue), and after the exploratory runs of 0313
+  (12:36-12:53: repeat runs on other indexes and batches, the opened
+  acceptance, T's cost on one processor). Their registrations were
+  committed before any of their counts; only the writing came late.
+- **D9, 12:36, answers depend on the batch.** M128 (the same samples as the
+  sweep's renders) gave other answers than the sweep's renders. Repeat runs
+  showed that Panako's answer to a query depends on the index's other files
+  and on the other queries in the same run, deterministically (0313). I
+  did not trace the cause in Panako's code (that would describe its
+  internals); the measured size, about 3 of 540, is stated beside every
+  comparison.
+- `panako_compare.py misses` (the classification of 0313) was written
+  after the first review; the final review covers it before its commit.
