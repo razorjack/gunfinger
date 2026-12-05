@@ -506,3 +506,10 @@ building).
   comparison.
 - `panako_compare.py misses` (the classification of 0313) was written
   after the first review; the final review covers it before its commit.
+- **D10, 13:02, seed 2029 added.** Time allows it, so seed 2029 is
+  rendered in the scratch work directory by the harness itself
+  (`gunfinger-eval sweep --seed 2029 --work work/s90/gf`, FFmpeg 9.0.2,
+  which also gives Gunfinger's answers on those renders), indexed for
+  Panako from the default cache (213 files), and queried at the defaults
+  and at T (S*_T = 12). It was not in the registration, so it is reported
+  apart, as a fourth seed with T frozen; it changes no choice.
