@@ -441,3 +441,17 @@ printed answer's recall and wrong answers beside):
   scored in tuning, and the chosen setting's other 53 files are
   fingerprinted at the confirmation. A saving of time, not a change of
   what is measured.
+- **D8, 11:34, the heap.** Group B's first store on 8 processors ended
+  with `java.lang.OutOfMemoryError: Java heap space` under the startup
+  script's 256 MB (B1.1 and B1.2, exit 3, `-XX:+ExitOnOutOfMemoryError`
+  ended the JVM; the queue's sweep of B1.1 then ran on the partial index).
+  As 0130 provides, the runs were deleted and rerun with `-Xmx2g`
+  (`PANAKO_HEAP=2g`; the failed outputs are kept in
+  `work/s90/out/failed-heap/`, never scored). From here every group B run,
+  and every run of T, uses 2 GB; the heap changes nothing that is matched.
+- **11:40, the format renders** (`work/s90/scripts/render_formats.py`, 4
+  jobs, 3.1 min): 2,160 files, none failed; 30.000 s at 44.1 kHz, 2
+  channels. WD's samples are W's moved by 176 samples (3.99 ms). M128's
+  files are not byte-identical to the sweep's (MP3 tags name FFmpeg's
+  libraries), but all 540 decode to the same samples as the sweep's own
+  renders, so FFmpeg 8.1.3 and 9.0.2 encode this audio identically.
