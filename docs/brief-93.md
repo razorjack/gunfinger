@@ -1,0 +1,128 @@
+# Session 93 brief: the first registered variants of the invariant engine's fingerprint
+
+Written on 2026-12-05, so the plan survives context compaction. Work
+autonomously and never stop to ask. Where a decision is needed, take the
+conservative option, write it down here and continue.
+
+## Read after every compaction
+
+1. `docs/brief.md` (never edit it), `AGENTS.md` and
+   `docs/session-rules.md` ("The invariant engine" above all).
+2. This file, and `docs/session-93-checklist.md` (progress).
+3. ADR 0026, the design note
+   `docs/research/2026-12-05-invariant-engine-design.md`, experiments
+   0299-0309, 0320, 0321 and the notes' "Session 89" and "Session 91".
+4. Never open the source code of a fingerprinting implementation, and
+   never read anything under `work/panako/`.
+5. `work/s93/logs/queue.log` (what ran and what is running) and the
+   section "Running now" at the end of this file.
+
+## The prompt (verbatim)
+
+> Start session 93 of Gunfinger: the first registered variants of the invariant engine's fingerprint, and a recommendation for its version 1. Session 89 built version 0 from the papers (ADR 0026; the design note `docs/research/2026-12-05-invariant-engine-design.md`; experiments 0299-0303), and its experiment 0299 counted, without a search, where version 0's hashes are lost: the three magnitude bits most often, then frequency read to the whole bin (the band, the intervals and their order, worst at speeds that shift the spectrum by half a bin), then the choice of partners and the quota. Session 91 (experiments 0304-0309, 0320, 0321; notes "Session 91") registered an acceptance rule (confident at 40 hits on one chain in 3 windows) and ran version 0 through the 262-track protocol beside the ladder: no confident wrong answer on an unrelated recording, about 96% of the ladder's confident answers on the panels with exact truth (4,950 against 5,170), and three weaknesses: brief plays (their hits fall in 2 windows), audio that has lost its low octaves (high-pass at 1 kHz 21 against the ladder's 80, broadcast processing 31 against 66), and related versions (with the played file not indexed, 149 of 419 shared-panel queries name a related version, against the ladder's 105). This session measures variants against those losses, each registered before its scored run, and ends with the combination it recommends as version 1. It does not change the default: version 0 stays the default profile today, because session 92 is measuring version 0 at NAS scale.
+>
+> You run unattended: the user cannot answer or listen to anything. Never stop to ask. Where a decision is needed, take the conservative option, write it down in the brief and continue. An orchestrating thread launched you and will read your final message and session notes.
+>
+> The machine: Fedora Linux 45, x86-64, AMD Ryzen 9 5950X (16 cores, 32 threads), 64 GB RAM; default jobs (32).
+>
+> Time box: started about 16:00 on 2026-12-05. Aim to finish everything by about 21:15. The deadline is soft: plan against it, scale steps down to fit and record what you cut, but do not abandon a run or a step in progress to meet it.
+>
+> State of master (`d175434`): it holds session 91's work, session 90's merged branch (the authors' Java software tuned as an outside benchmark, experiments 0310-0313) and session 92's branch as of its merge of master (the scale path: `invariant-nas`, a batched index build, the search by windows on threads, two opt-in changes to the search). That merge was verified by session 92 in its worktree (the 262-track invariant reports identical to `s91-final`'s, both ladder regressions identical), but `scripts/check.sh` has not run on master since. Your start checks are therefore real, not a formality.
+>
+> Other work on the machine:
+> - Session 92 (branch `s92-nas-scale`, in its own worktree) continues: the invariant store of the NAS collection is building on every thread at `nice -n 10` until about 17:20, then its NAS-scale runs follow, until about 21:00. Your runs will be slower: report no time as a measurement. It writes `work/s92/`, `work/invariant/peaks-nas/` and `work/bin/s92-*` in this checkout; never touch them. It owns the search and the scale path (`crates/gunfinger-core/src/invariant.rs`, `invariant/lines.rs`, the harness's `invariant/scale.rs` and `commands/invariant_scale.rs`): do not change those files. Yours are `invariant/hash.rs`, `invariant/events.rs`, `invariant/profile.rs` and `invariant/transform.rs`; change `invariant/index.rs` only where a variant's hash layout requires it, as little as possible, since session 92 changed it too and its later commits are merged after you.
+> - `regress` writes into the reports directory it compares, so two sessions must not run it at once: run every `regress` as `flock /home/razorjack/Projects/opensource/gunfinger/work/regress.lock <the command>`.
+> - tmux: a tmux server runs in a systemd user unit of its own (`gunfinger-tmux.service`) with a session named `keepalive`. Earlier today a session's stop took down the tmux server it had started and every session's runs with it. `tmux new-session -d -s s93-...` joins the standing server. Never kill `keepalive`, never run `tmux kill-server`; kill only sessions you started, by name. Check `tmux ls` shows `keepalive` before you start a run.
+> - The account's usage limit can pause you for a while (it did once today, for about 25 minutes), and the Codex reviewer hit its own limit twice this afternoon. Before each long wait, write into the brief what is running and where its log is, so that a resumed session can pick it up.
+> - Never read anything under `work/panako/` (source code the engine's sessions must not see); leave `work/s90/` and `work/datasets/` alone.
+>
+> Environment (check each; the handoffs of "Session 89" and "Session 91" in docs/session-notes.md have the commands):
+> - Rust: `export PATH="$HOME/.cargo/bin:$PATH"`; `RUSTUP_TOOLCHAIN=1.98.0` for `scripts/check.sh` and builds. FFmpeg 9.0.2, Python 3, `/usr/bin/time`. zsh does not split a command held in a variable: run queues from `sh` scripts.
+> - Builds `work/bin/s91-final/` (master before the merges) and `s89-final`. Baselines `session-78-linux` and `session-78-linux-nas`; `regress --strict` fails on any difference. `scripts/check.sh` takes 13 to 28 minutes depending on load and has one load-sensitive test (`decode::watch`): rerun it before suspecting a change.
+> - The invariant store of the library: `work/invariant/peaks-262/` (265 records, version 0's event points). The hash is derived from the stored event points, so a variant that changes only partners, quota, hash fields or lookup needs no new store; a variant that changes the event points needs a store of its own under `work/s93/`. The ladder's stores are never written.
+> - Session 91's panel runs, their scratch work directory layout and their scripts are in `work/s91/` and its handoff. Run every measurement in a scratch work directory under `work/s93/`, never in the reports directory `regress` compares.
+>
+> First:
+> 1. Read CLAUDE.md and follow its reading list (item 16 for the invariant engine; ADR 0026, 0004, 0013; the design note, above all its sections 2 to 4; experiments 0299-0309, 0320 and 0321; `docs/calibration.md`'s section on the invariant engine's rule; the notes "Session 89" and "Session 91"; `docs/brief-92.md` for what the scale path added). Read the core's `invariant/` and `invariant.rs`, and the harness's `event-survival`, the margin report and the commands session 91 put `--engine invariant` on.
+> 2. Write `docs/brief-93.md` (this prompt verbatim, the state at the start, the plan with times, each decision as you take it) and `docs/session-93-checklist.md`; point CLAUDE.md's reading list at them. Commit. Experiments number 0340-0359 (0330-0339 are session 92's).
+> 3. Start checks on master as merged: build `work/bin/s93-start`; `scripts/check.sh`; `regress --strict` on both baselines under the `flock`; and version 0's 262-track sweep of seed 2026 and one scan, identical to session 91's reports. If anything differs or fails, find out why and fix it before step 1 (a fix to code is reviewed before it is committed, as below), and say so in your final message.
+>
+> Steps:
+>
+> 1. One command for the protocol. Session 91 ran its panels by hand. Write a harness command or a script under `scripts/` that runs the invariant engine's panel set for a named profile in one scratch directory and writes one table beside version 0's and the ladder's: the calibration set (sweep seed 2026, the Stakka scan and its leave-outs) with the rule derived from it by experiment 0304's procedure, applied without judgment; sweep seeds 2027-2029; the half-bin speeds; key lock; `robust` by condition; generated mixes of seed 2026; the scans of `razorjack-2003-03-29` and `nocny-trans-vertical-2002-08-23`; the shared panels' development halves with the played file indexed and left out. Check it by reproducing session 91's numbers for version 0. Every later session that measures a variant will use it, so make it resumable and make its table name the profile, the rule and the build.
+>
+> 2. Screening without a search. Extend `event-survival` (0299) so that it reports the same stage table under a few damaging conditions as well as under speed: at least high-pass at 1 kHz, the broadcast processing and an equal-level blend with another track, as `robust` makes them, since two of session 91's three weaknesses are losses of that kind and 0299 measured clean audio only. One number to compare variants by: true hits per second of query (hashes meeting their reference at the true alignment), per condition, with the count of postings per second of reference beside it, because a variant that only stores more must not look better than it is.
+>
+> 3. The variants, each registered in the brief and committed before its screening run, with what it is expected to gain, where, and what would count as failing. Each is an opt-in value of the profile or of the hash's design, with version 0 unchanged and its reports identical when no variant is chosen. In this order, which follows the losses session 91 and 0299 measured:
+>    a. The magnitude bits: removed, and reduced to the one comparison that 0299's table shows steadiest. Expected: more hashes meet under every condition, at the price of a less specific hash (report the buckets in use and the postings a lookup reads, as 0300 does).
+>    b. The low octaves: a quota per octave or per band, and partners ranked by level relative to their band, for audio that has lost its low end. Expected: high-pass and broadcast keep more; clean audio loses little.
+>    c. Frequency finer than a bin: neighbouring values of the frequency fields looked up too (no new store), and event points refined below a bin with the differences quantised after subtraction (a store of its own). Expected: the half-bin speeds rise towards the whole-bin ones.
+>    d. Partners and density: three partners per anchor; the query denser than the reference (no quota on the query side). Expected: more true hits per second, most under damage.
+>    Take them one at a time against version 0 in the screening, then the combination of those that pass. Stop adding variants when the time left is needed for step 4: a variant not reached is listed as next, not rushed.
+>
+> 4. The protocol for what passed the screening, with step 1's command: each passing variant alone if time allows, and the combination in any case. For each, the rule is derived again by 0304's procedure on the calibration set, since hit counts change, and the table is read against version 0's and the ladder's. Report per panel, and three things above all: confident right answers on the panels with exact truth (version 0: 4,950; the ladder: 5,170); any confident wrong answer on an unrelated recording (version 0: none); and the shared panels' queries naming a related version with the played file left out (version 0: 149 of 419; the ladder: 105), since a variant that raises every count raises related versions too.
+>
+> 5. The recommendation, as an experiment and in the handoff: which combination should become version 1, by a criterion you register before step 4's runs (for example: more confident right answers than version 0 on the panels with exact truth, no confident wrong answer on an unrelated recording, and no more shared-panel queries naming a related version than version 0). If nothing meets it, say so; that is a result. Variants that lost are deleted from the tree at the end (the house rule; their results stay in the experiments); the recommended ones stay as opt-in values. Do not change the default profile, `Profile::VERSION_0` or the registered rule's values for version 0: adopting version 1 is a later step, after session 92's branch is merged, and it would need the NAS store's event points to remain valid or be rebuilt, so say plainly whether the recommended combination changes the event points.
+>
+> 6. The brief plays (session 91's first weakness) belong to the acceptance rule's window condition and to the search, not to the fingerprint, so they are not this session's to change. But from your saved reports, count for the handoff how many of the plays and queries that only the ladder finds would be confident under a condition on supported time (for example 15 s) in place of 3 windows, with the wrong answers that would come with it, as experiments 0136-0142 did for the ladder. A count, not a change.
+>
+> 7. Experiments, at most 40 lines each, each written before the next starts, each stating how many distinct recordings or relation families it rests on. Documents: the roadmap's "The invariant engine" item and active queue item 12; the design note's list of candidate variants, marked with what was measured; `AGENTS.md`'s module map for new modules and the protocol command.
+>
+> 8. Wrap-up: a "Session 93" section at the end of `docs/session-notes.md` with its index line and a handoff (the build, how to run the protocol command and the screening, the recommended combination and whether it needs a new store, what was not reached); a short entry in `docs/status.md`; the checklist. Final checks: `scripts/check.sh` green; `regress --strict session-78-linux` and `regress --strict session-78-linux-nas` identical with the final build (`work/bin/s93-final/`), each under the `flock`; version 0's invariant reports identical to the start's; `docs/pair-verdicts.txt` unchanged; `git status` clean. Commit. Your final message: the start checks' outcome, each variant's screening and protocol numbers beside version 0's and the ladder's, the recommendation and its criterion, and what you would measure next.
+>
+> The review (the standing rule): when a step's code is written and before it is committed, start one reviewing agent with `delegate_task` on the Codex provider, model `gpt-6.2-sol`, `reasoningEffort` `high` (call `orchestrator_capabilities` once first). Its brief: read-only; start no agents of its own; read the diff, `docs/brief-93.md`, ADR 0026, the design note and `AGENTS.md`; never open anything under `corpus/` or `work/panako/`; look for defects in the hash's fields and their packing, in the lookup, and in the screening's counting; for any path by which version 0's reports or the ladder's output could change; and for breaches of the house style; report findings with file and line. If the Codex provider reports a usage limit, run the same review with Claude Opus 5.5 at `effort` `high` and say so in the notes; try Codex again at the next review. The order is code, review, fixes, commit, then the scored runs. Commits of documents only need no review; a last review of the experiment files' numbers against the reports before the final commit follows the same rule.
+>
+> Rules for this session:
+> - `docs/session-rules.md` binds as well ("The invariant engine" among its sections: engine code from the papers only, never the source code of any fingerprinting implementation); where it and this list differ, this list wins for this session.
+> - No push. Commit on master with the configured identity. Never rewrite history. Check `git status` before every commit and never use `git add -A`. No AI attribution in any commit: no `Co-Authored-By` line and no mention of an assistant or model.
+> - The ladder engine's behaviour does not change: no threshold, parameter, rule, default or output change.
+> - No new crates, no SIMD, no `unsafe`.
+> - Long runs: every run that may last more than about 20 minutes starts detached under tmux with its own log, `/usr/bin/time -v` and an exit line; check the log's exit line afterwards. Give tmux sessions names that are not prefixes of each other, and start them with `s93-`.
+> - The held-out test set (`ed-rush-optical-essential-mix`) is out of every step: do not open its manifest, its ledger or any report of it, do not pass it to any command, and never run test evaluation 5. Never identify, decode or index `EM_1999_02_07_-_Ed_Rush_Optical.mp3` at the NAS root. Run nothing on the candidate mixes of experiment 0065. The validation halves of the panels stay unsearched. The NAS is read, never written. Name every development set explicitly.
+> - Agents never write verdicts or listening answers; manifests and committed panels do not change. List questions for listening instead.
+> - Repository text follows `AGENTS.md`'s wording rule. No em dashes (spaced en dashes in prose, ASCII in code). When you record anything the user said, paraphrase it; never quote the user's raw words.
+> - Leave alone every process this session did not start (session 92's, and a `systemd-inhibit` the user may run).
+> - Scratch data goes under `work/s93/`; delete renders and builds you no longer need.
+> - Commit after each step that changes tracked files.
+
+## State at the start (16:00)
+
+- Master at `d175434`, `git status` clean. FFmpeg 9.0.2.
+- `work/bin/s93-start/` built from `d175434`: `gunfinger` `b1c4d7cfdc92...`,
+  `gunfinger-eval` `d2a76e9fcbca...`. Not byte-identical to
+  `s91-final` (session 92's merge changed the core and the harness), so
+  the start regressions run (`work/s93/start-regress.sh`, logs
+  `work/s93/logs/start-*.log`).
+- Session 92's tmux sessions `s92-store2`, `s92-v0b`, `s92-changesb` were
+  running at the start; `keepalive` was up.
+- Version 0's reports to compare against: `work/s91/cal/reports/engine-invariant/`
+  (sweep 2026, the Stakka scan and its leave-outs) and
+  `work/s91/w/reports/engine-invariant/` (the other panels); the ladder's
+  in `work/s91/w/reports/` and the regress directory `work/reports/`.
+
+## The plan (times are targets)
+
+| Time | Work |
+|---|---|
+| 16:00-16:40 | reading; this brief and the checklist; start checks launched (check.sh, both regressions, version 0's sweep 2026 and the Nocny and Stakka scans) |
+| 16:40-18:00 | code, one review for steps 1-3 together: the variant switch (`--invariant-variant`), the variants' values in the hash's design, the screening's damage conditions and counts, the protocol script |
+| 18:00-18:20 | review fixes, commit; registrations of the variants committed |
+| 18:20-18:40 | screening (step 2's runs; each variant beside version 0 on the same renders); experiment 0340 |
+| 18:40-20:30 | the protocol (step 1's script) for version 0 (reproduction), the passing variants and their combination, in parallel scratch directories with one total worker budget |
+| 20:30-21:15 | experiments, the recommendation, the supported-time count (step 6), documents, final checks, wrap-up |
+
+## Decisions
+
+- **D1. One review for the code of steps 1-3.** The variants' values, the
+  variant switch and the screening's extension touch the same files
+  (`hash.rs`, the harness's `invariant.rs` and `survival.rs`), and two
+  review rounds would cost an hour of a five-hour session. The code of
+  steps 1-3 is written first and reviewed once before any of it is
+  committed; registrations follow in a commit of documents before the
+  screening's run. The order (code, review, fixes, commit, then scored
+  runs) is kept.
+- **D2. The second half of variant c (event points refined below a bin,
+  a store of its own) is not attempted** unless the time left after the
+  first protocol runs allows it: it changes the event points, the record
+  format's use and the posting, and needs a store, a review of its own
+  and the NAS store rebuilt for any adoption. It is listed as next.
