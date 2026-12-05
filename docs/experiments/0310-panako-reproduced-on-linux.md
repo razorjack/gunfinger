@@ -28,12 +28,12 @@ and 240 right answers change score (draw 000 at 0%: none at 262, 507 at 265).
 Runs are deterministic per index (1 and 8 processors print identical answers).
 3 of 540 is within what 3 unrelated files cause: reproduced.
 
-| Cost, defaults, one processor | here (load 0.4-1.6) | 0150, the Mac |
+| Cost, defaults, one processor (1-minute load) | here | 0150, the Mac |
 |---|---|---|
 | Fingerprinting | 102,317 s of audio (256 files) in 1,140 s: 90 times real time (69-94 per file) | 58 |
-| Store of the library | 19.0 min wall, 1,393 s user, 632 MB | about 29 min |
+| Store of the library | 19.0 min wall, 1,393 s user, 647 MB (load 0.6-1.6) | about 29 min |
 | Index on disk | LMDB 194.1 MB, cache 110.6 MB; 3.48 M prints, 34 per s of audio | 237.5 MB, 107.6 MB |
-| Sweep of 720 renders | 275 s wall, 304 s user, 26 s system, 508 MB (8 processors: 45 s wall, 406 s user, 638 MB) | 321 s wall |
+| Sweep of 720 renders | 275 s wall, 304 s user, 26 s system, 520 MB (load 2.7-1.8); 8 processors: 45 s, 406 s, 653 MB (1.3-6.1) | 321 s wall |
 
 **Conclusion.** Reproduced (333-336 against 339, S* = 13). Tuning (0311) runs at
 265 files on 8 processors.

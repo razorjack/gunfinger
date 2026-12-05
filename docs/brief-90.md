@@ -166,8 +166,8 @@ Rules for this session:
   startup script's options (the two `--add-opens`, `-server -Xms256m
   -Xmx256m`) plus four that change nothing that is matched:
   `-Djava.util.prefs.userRoot` and `-Djava.util.prefs.systemRoot` under
-  `work/panako/prefs/`, `-Djava.io.tmpdir=work/panako/tmp` (JGaborator
-  copies its library to the temporary folder and deletes it after use),
+  `work/panako/prefs/`, `-Djava.io.tmpdir=work/panako/tmp` (so that its
+  temporary files stay under `work/`),
   and `-XX:+ExitOnOutOfMemoryError` (0150's A11: a heap failure ends the
   JVM instead of hanging it). The configuration file beside the jar is
   the documented one (`resources/defaults/config.properties`) with
@@ -521,7 +521,7 @@ building).
 
 ## Appendix: the run scripts (in `work/s90/scripts/`, not committed; verbatim)
 
-Group A's stage A2 ran by hand, one command each (13 runs in all, brief "Group A's result"): `sh work/s90/scripts/run.sh sweep A2.N seed-2026-265 2026 AVAILABLE_PROCESSORS=8` with the keys of that row. The exploratory runs of 0313 used `run.sh query` and `run.sh sweep` the same way (`x-*` outputs).
+Group A's stage A2 ran by hand, one command each (9 A1 runs from `qA1.sh`, then 3 A2 runs and, after D11, A2.2'; brief "Group A's result" and D11): `sh work/s90/scripts/run.sh sweep A2.N seed-2026-265 2026 AVAILABLE_PROCESSORS=8` with the keys of that row. The exploratory runs of 0313 used `run.sh query` and `run.sh sweep` the same way (`x-*` outputs).
 
 `work/s90/scripts/run.sh`:
 
@@ -985,3 +985,17 @@ print(len(data["sweeps"]), len(data["scans"]), len(data["mixes"]))
   and batch): 371, equal, not kept. **Group A's corrected choice: A2.1**,
   `PANAKO_HIT_PART_DIVIDER=3` with `PANAKO_MIN_SEC_WITH_MATCH=0`, 371 at
   S* = 13. Group B runs again on it (`qB1r.sh`, the same four settings).
+- **13:09-13:54, group B again on A2.1** (`qB1r.sh`; load 7-116, session
+  89's heavy runs had started): `PANAKO_TIME_MAX_FILTER_SIZE=15` 312 printed,
+  2,039 wrong (strongest 130), S* 131, **288**; `=10` no print, **0**;
+  `PANAKO_FREQ_MAX_FILTER_SIZE=51` 362, 1,586 wrong (38), S* 39, **350**;
+  `PANAKO_TRANSF_TIME_RESOLUTION=64` 285, 503 wrong (82), S* 83, **211**.
+  None beats 371; no B2; group B's choice: none. Prints of the 206 stored
+  files: 13.86 M, 0, 33.01 M, 5.79 M. Three settings stored exactly the
+  prints of their first runs; `PANAKO_FREQ_MAX_FILTER_SIZE=51` stored
+  33.01 M this time against 33.60 M at 11:43 (same 212 inputs, 206 stored,
+  8 processors both times; not looked into).
+- **T', frozen (13:55)**: Panako's defaults with `PANAKO_HIT_PART_DIVIDER=3`
+  and `PANAKO_MIN_SEC_WITH_MATCH=0`, the default extraction, at **S*_T' =
+  13**. This is the registered result. T (with `PANAKO_QUERY_RANGE=4`, S* =
+  12) stays as the configuration first confirmed, reported beside it.
