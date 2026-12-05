@@ -9,23 +9,10 @@ use std::sync::OnceLock;
 
 use gunfinger_core::confidence::{self, MIN_WINDOWS, Rule};
 use gunfinger_core::invariant::Profile;
-use gunfinger_core::invariant::hash::{
-    Design, Magnitude, MagnitudeBit, Neighbours, Quota, Ranking,
-};
+use gunfinger_core::invariant::hash::{Design, Neighbours};
 
 /// Each name with what it sets, in the order the brief registers them.
-pub const NAMES: [&str; 10] = [
-    "magnitude-none",
-    "magnitude-only-32",
-    "magnitude-only-31",
-    "magnitude-only-12",
-    "quota-octave",
-    "rank-octave",
-    "neighbours-intervals",
-    "neighbours-band",
-    "partners-3",
-    "query-dense",
-];
+pub const NAMES: [&str; 2] = ["neighbours-band", "query-dense"];
 
 /// The design of `names`, values of version 0's changed one name at a
 /// time. Two names that set one value are refused, as is a name twice.
@@ -39,34 +26,9 @@ pub fn design(names: &str) -> Result<Design, String> {
     let mut set: Vec<&str> = Vec::new();
     for name in names.split('+') {
         let value = match name {
-            "magnitude-none" | "magnitude-only-32" | "magnitude-only-31" | "magnitude-only-12" => {
-                design.magnitude = match name {
-                    "magnitude-none" => Magnitude::None,
-                    "magnitude-only-32" => Magnitude::One(MagnitudeBit::ThirdOverSecond),
-                    "magnitude-only-31" => Magnitude::One(MagnitudeBit::ThirdOverFirst),
-                    _ => Magnitude::One(MagnitudeBit::FirstOverSecond),
-                };
-                "magnitude"
-            }
-            "quota-octave" => {
-                design.quota = Quota::PerOctave;
-                "quota"
-            }
-            "rank-octave" => {
-                design.ranking = Ranking::BandRelative;
-                "ranking"
-            }
-            "neighbours-intervals" | "neighbours-band" => {
-                design.neighbours = if name == "neighbours-band" {
-                    Neighbours::IntervalsAndBand
-                } else {
-                    Neighbours::Intervals
-                };
+            "neighbours-band" => {
+                design.neighbours = Neighbours::IntervalsAndBand;
                 "neighbours"
-            }
-            "partners-3" => {
-                design.partners = 3;
-                "partners"
             }
             "query-dense" => {
                 design.query_quota = false;
@@ -175,19 +137,17 @@ mod tests {
 
     #[test]
     fn names_set_one_value_each_and_combine() {
-        assert_eq!(design("magnitude-none").unwrap().magnitude, Magnitude::None);
-        let both = design("quota-octave+partners-3").unwrap();
-        assert_eq!(both.quota, Quota::PerOctave);
-        assert_eq!(both.partners, 3);
-        assert_eq!(both.magnitude, Magnitude::All);
-        assert!(design("magnitude-none+magnitude-only-12").is_err());
-        assert!(design("partners-3+partners-3").is_err());
+        let both = design("neighbours-band+query-dense").unwrap();
+        assert_eq!(both.neighbours, Neighbours::IntervalsAndBand);
+        assert!(!both.query_quota);
+        assert!(design("magnitude-none").is_err());
+        assert!(design("query-dense+query-dense").is_err());
         assert!(design("louder").is_err());
         for name in NAMES {
             assert_ne!(design(name).unwrap(), Design::VERSION_0, "{name}");
         }
         assert_eq!(design("v0").unwrap(), Design::VERSION_0);
-        assert!(design("v0+partners-3").is_err());
+        assert!(design("v0+query-dense").is_err());
     }
 
     #[test]

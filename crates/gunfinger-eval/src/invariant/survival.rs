@@ -735,7 +735,7 @@ fn count(
 
     // The reference's triplets, each with the query points found for it.
     let key = |triplet: &Triplet| triplet.0.map(|point| (point.step, point.bin));
-    let formed: HashSet<_> = candidates(query, profile).iter().map(key).collect();
+    let formed: HashSet<_> = candidates(query).iter().map(key).collect();
     let kept: HashSet<_> = query_triplets.iter().map(key).collect();
     for triplet in &reference.triplets {
         let anchor = triplet.0[0];
