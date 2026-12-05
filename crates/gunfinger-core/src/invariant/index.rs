@@ -12,6 +12,7 @@ use super::hash::{
 };
 use super::profile::Profile;
 use crate::index::{AssetId, IndexError, IndexedAsset, MAX_ASSETS};
+use crate::parallel::map_in_order;
 use crate::store::PeakRecord;
 
 /// A lookup takes the postings whose ratio is at most this many levels
@@ -98,42 +99,9 @@ impl Index {
     /// Builds the index from records of event points; asset `i` is
     /// `records[i]`.
     pub fn build(records: &[PeakRecord], profile: &Profile) -> Result<Index, IndexError> {
-        assert!(
-            profile.bins <= MAX_BINS,
-            "a posting holds bins below {MAX_BINS}"
-        );
-        if records.len() > MAX_ASSETS {
-            return Err(IndexError::TooManyAssets);
-        }
-        let mut filed: Vec<(u32, Posting)> = Vec::new();
-        for (asset, record) in records.iter().enumerate() {
-            let points = points_of(record, profile)?;
-            for triplet in triplets(&points, profile) {
-                filed.push(file(&triplet, AssetId(asset as u32), profile));
-            }
-            if filed.len() as u64 > u64::from(u32::MAX) {
-                return Err(IndexError::TooManyPostings);
-            }
-        }
-        filed.sort_unstable();
-        let mut offsets = vec![0_u32; (1 << (HASH_BITS - RATIO_BITS)) + 1];
-        for &(bucket, _) in &filed {
-            offsets[bucket as usize + 1] += 1;
-        }
-        for bucket in 1..offsets.len() {
-            offsets[bucket] += offsets[bucket - 1];
-        }
-        Ok(Index {
-            assets: records
-                .iter()
-                .map(|record| IndexedAsset {
-                    path: record.header.source.path.clone(),
-                    duration_seconds: record.header.duration_seconds,
-                })
-                .collect(),
-            offsets,
-            postings: filed.into_iter().map(|(_, posting)| posting).collect(),
-        })
+        let mut builder = Builder::new(profile);
+        builder.add(records, 1)?;
+        Ok(builder.finish())
     }
 
     /// The postings a near-exact lookup of `hash` finds: those of its
@@ -147,6 +115,29 @@ impl Index {
         let first = bucket.partition_point(|posting| posting.ratio() < lowest);
         let end = bucket.partition_point(|posting| posting.ratio() <= highest);
         &bucket[first..end]
+    }
+
+    /// The postings of the bucket `hash` names, whatever their ratio.
+    pub fn bucket_size(&self, hash: TripletHash) -> usize {
+        self.bucket(hash.bucket() as usize).len()
+    }
+
+    /// The most postings a bucket keeps when the fullest `share` of the
+    /// buckets in use are set aside, by the ladder's rule for its fullest
+    /// lists (`index::kept_at_cut`): the share's count is rounded, ties at
+    /// the cut are kept, and `None` when the share rounds to none.
+    pub fn fullest_cut(&self, share: f64) -> Option<usize> {
+        let mut sizes: Vec<usize> = self
+            .buckets()
+            .map(<[Posting]>::len)
+            .filter(|&size| size > 0)
+            .collect();
+        let dropped = (share * sizes.len() as f64).round() as usize;
+        if dropped == 0 {
+            return None;
+        }
+        sizes.sort_unstable_by(|a, b| b.cmp(a));
+        Some(sizes.get(dropped).copied().unwrap_or(0))
     }
 
     fn bucket(&self, bucket: usize) -> &[Posting] {
@@ -173,6 +164,91 @@ impl Index {
     /// Bytes the index occupies: the offsets table and the postings.
     pub fn size_bytes(&self) -> usize {
         size_of_val(self.offsets.as_slice()) + size_of_val(self.postings.as_slice())
+    }
+}
+
+/// An index built from records added a batch at a time, so that a library
+/// too large to hold in memory as records is indexed with only a batch of
+/// them loaded. Assets are numbered in the order their records are added;
+/// the index does not depend on how the records are batched or on the
+/// threads that hash them.
+pub struct Builder {
+    profile: Profile,
+    assets: Vec<IndexedAsset>,
+    /// Each posting with its bucket, in the order filed; sorted by
+    /// `finish`.
+    filed: Vec<(u32, Posting)>,
+}
+
+impl Builder {
+    pub fn new(profile: &Profile) -> Builder {
+        assert!(
+            profile.bins <= MAX_BINS,
+            "a posting holds bins below {MAX_BINS}"
+        );
+        Builder {
+            profile: *profile,
+            assets: Vec::new(),
+            filed: Vec::new(),
+        }
+    }
+
+    /// Adds `records` as the next assets, hashing them on `jobs` threads.
+    /// On an error nothing of `records` is added.
+    pub fn add(&mut self, records: &[PeakRecord], jobs: usize) -> Result<(), IndexError> {
+        if self.assets.len() + records.len() > MAX_ASSETS {
+            return Err(IndexError::TooManyAssets);
+        }
+        let first = self.assets.len();
+        let numbered: Vec<(usize, &PeakRecord)> = records
+            .iter()
+            .enumerate()
+            .map(|(number, record)| (first + number, record))
+            .collect();
+        let profile = &self.profile;
+        let hashed = map_in_order(&numbered, jobs, |&(asset, record)| {
+            let points = points_of(record, profile)?;
+            Ok(triplets(&points, profile)
+                .iter()
+                .map(|triplet| file(triplet, AssetId(asset as u32), profile))
+                .collect::<Vec<_>>())
+        });
+        let hashed = hashed
+            .into_iter()
+            .collect::<Result<Vec<Vec<(u32, Posting)>>, IndexError>>()?;
+        let added: usize = hashed.iter().map(Vec::len).sum();
+        if (self.filed.len() + added) as u64 > u64::from(u32::MAX) {
+            return Err(IndexError::TooManyPostings);
+        }
+        self.filed.reserve(added);
+        for postings in hashed {
+            self.filed.extend(postings);
+        }
+        self.assets
+            .extend(records.iter().map(|record| IndexedAsset {
+                path: record.header.source.path.clone(),
+                duration_seconds: record.header.duration_seconds,
+            }));
+        Ok(())
+    }
+
+    pub fn finish(self) -> Index {
+        let Builder {
+            mut filed, assets, ..
+        } = self;
+        filed.sort_unstable();
+        let mut offsets = vec![0_u32; (1 << (HASH_BITS - RATIO_BITS)) + 1];
+        for &(bucket, _) in &filed {
+            offsets[bucket as usize + 1] += 1;
+        }
+        for bucket in 1..offsets.len() {
+            offsets[bucket] += offsets[bucket - 1];
+        }
+        Index {
+            assets,
+            offsets,
+            postings: filed.into_iter().map(|(_, posting)| posting).collect(),
+        }
     }
 }
 
@@ -363,6 +439,103 @@ mod tests {
         assert_eq!(sizes.iter().sum::<usize>(), 3);
         assert_eq!(sizes.len(), 1 << 19);
         assert_eq!(index.size_bytes(), ((1 << 19) + 1) * 4 + 3 * 8);
+    }
+
+    #[test]
+    fn an_index_built_in_batches_on_threads_is_the_index_built_at_once() {
+        let shape = |start: u32, bin: u16| {
+            [
+                (start, bin, -20.0),
+                (start + 30, bin + 40, -12.0),
+                (start + 40, bin - 16, -30.0),
+                (start + 70, bin + 8, -25.0),
+            ]
+        };
+        let records: Vec<PeakRecord> = (0..7)
+            .map(|number| {
+                let points = [shape(100, 120 + number), shape(400, 200 - number)].concat();
+                record(&format!("{number}.mp3"), &points)
+            })
+            .collect();
+        let at_once = Index::build(&records, &PROFILE).unwrap();
+
+        let mut builder = Builder::new(&PROFILE);
+        builder.add(&records[..3], 4).unwrap();
+        builder.add(&records[3..], 2).unwrap();
+        let in_batches = builder.finish();
+
+        assert!(at_once.posting_count() > 7);
+        assert_eq!(in_batches.offsets, at_once.offsets);
+        assert_eq!(in_batches.postings, at_once.postings);
+        let paths = |index: &Index| -> Vec<String> {
+            index
+                .assets()
+                .iter()
+                .map(|asset| asset.path.clone())
+                .collect()
+        };
+        assert_eq!(paths(&in_batches), paths(&at_once));
+    }
+
+    #[test]
+    fn a_batch_with_a_refused_record_adds_nothing() {
+        let triplet = [(100, 128, -20.0), (165, 170, -12.0), (175, 112, -30.0)];
+        let good = record("good.mp3", &triplet);
+        let alone = Index::build(std::slice::from_ref(&good), &PROFILE).unwrap();
+        let mut builder = Builder::new(&PROFILE);
+        builder.add(&[good], 1).unwrap();
+
+        let refused = builder.add(
+            &[
+                record("also-good.mp3", &triplet),
+                record("long.mp3", &[(MAX_STEPS, 100, -9.0)]),
+            ],
+            2,
+        );
+
+        assert!(matches!(refused, Err(IndexError::TooLong { path }) if path == "long.mp3"));
+        let index = builder.finish();
+        assert_eq!(index.assets().len(), 1);
+        assert_eq!(index.posting_count(), 1);
+        assert_eq!(index.offsets, alone.offsets);
+        assert_eq!(index.postings, alone.postings);
+    }
+
+    #[test]
+    fn the_fullest_cut_leaves_the_fullest_share_of_the_buckets_in_use_above_it() {
+        // Ten shapes in their own buckets, the first in four files, the
+        // second in two, the rest in one.
+        let shape = |interval: u16| {
+            [
+                (100, 128, -20.0),
+                (130, 128 + 4 * interval, -12.0),
+                (140, 112, -30.0),
+            ]
+        };
+        let mut records = Vec::new();
+        for (number, interval) in [1, 1, 1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+            .iter()
+            .enumerate()
+        {
+            records.push(record(&format!("{number}.mp3"), &shape(*interval)));
+        }
+        let index = Index::build(&records, &PROFILE).unwrap();
+
+        assert_eq!(
+            index.buckets().filter(|bucket| !bucket.is_empty()).count(),
+            10
+        );
+        // The fullest 10%: one bucket of four lies above a cut of two.
+        assert_eq!(index.fullest_cut(0.1), Some(2));
+        // 6% of ten buckets rounds to one, 4% to none.
+        assert_eq!(index.fullest_cut(0.06), Some(2));
+        assert_eq!(index.fullest_cut(0.04), None);
+        // The fullest 20%: the buckets of four and two; ties at one kept.
+        assert_eq!(index.fullest_cut(0.2), Some(1));
+        assert_eq!(index.fullest_cut(1.0), Some(0));
+        let hash = |interval| hash_of(shape(interval));
+        assert_eq!(index.bucket_size(hash(1)), 4);
+        assert_eq!(index.bucket_size(hash(2)), 2);
     }
 
     #[test]

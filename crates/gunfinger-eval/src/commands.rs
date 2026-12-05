@@ -3,6 +3,7 @@
 mod clusters;
 mod evaluation;
 mod invariant;
+mod invariant_scale;
 mod library;
 mod listening;
 mod mixes;
@@ -238,8 +239,9 @@ pub enum Command {
     /// unless --strict is given.
     Regress(evaluation::RegressArgs),
     /// Bring the invariant engine's store (--invariant-peaks-dir, ADR
-    /// 0026) up to date with the event points of every library file.
-    InvariantStore,
+    /// 0026) up to date with the event points of every library file, or
+    /// of the files a ladder store holds records of (--sources-from).
+    InvariantStore(invariant::InvariantStoreArgs),
     /// The invariant engine's index of its store: postings and bytes per
     /// second of audio, how full the buckets are, and each octave's share
     /// of the event points and triplets (`index-stats.json`).
@@ -256,6 +258,10 @@ pub enum Command {
     /// Seconds per query of the engine --engine names: excerpts of the
     /// sweep's panel searched one at a time on one thread.
     QueryCost(invariant::QueryCostArgs),
+    /// The invariant engine at the scale of a larger collection: its index
+    /// of the corpus and the collection, the sweep, a set's scan and the
+    /// cost of a query, beside the ladder's NAS-scale runs (session 92).
+    InvariantNas(invariant_scale::InvariantNasArgs),
     /// The invariant engine's records of every file of the other
     /// library's store (--other-peaks-dir), at most 1,000 (a panel's
     /// extra files), written to --invariant-other-peaks-dir; the files are
@@ -332,7 +338,8 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
 /// The commands that run the invariant engine under `--engine invariant`
 /// (ADR 0026; `seconds` reads the reports it wrote). The engine's own
 /// commands (`invariant-store`, `invariant-stats`, `event-density`,
-/// `event-survival`, `invariant-other-store`) take no engine.
+/// `event-survival`, `invariant-other-store`, `invariant-nas`) take no
+/// engine.
 const ENGINE_COMMANDS: [&str; 8] = [
     "sweep",
     "scan",
@@ -405,11 +412,12 @@ impl Command {
             Command::Fullest(_) => "fullest",
             Command::SetAsideThreshold(_) => "set-aside-threshold",
             Command::Regress(_) => "regress",
-            Command::InvariantStore => "invariant-store",
+            Command::InvariantStore(_) => "invariant-store",
             Command::InvariantStats => "invariant-stats",
             Command::EventDensity(_) => "event-density",
             Command::EventSurvival(_) => "event-survival",
             Command::QueryCost(_) => "query-cost",
+            Command::InvariantNas(_) => "invariant-nas",
             Command::InvariantOtherStore => "invariant-other-store",
         }
     }
@@ -549,11 +557,12 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::Fullest(args) => library::fullest(harness, args),
         Command::SetAsideThreshold(args) => library::set_aside_threshold(harness, args),
         Command::Regress(args) => evaluation::regress(harness, jobs, args),
-        Command::InvariantStore => invariant::invariant_store(harness, jobs),
+        Command::InvariantStore(args) => invariant::invariant_store(harness, jobs, &args),
         Command::InvariantStats => invariant::invariant_stats(harness),
         Command::EventDensity(args) => invariant::event_density(harness, jobs, args),
         Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
+        Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
         Command::InvariantOtherStore => shared::invariant_other_store(harness, jobs),
     }
 }

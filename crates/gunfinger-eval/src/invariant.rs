@@ -4,11 +4,12 @@
 
 pub mod in_place;
 pub mod margin;
+pub mod scale;
 pub mod survival;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use gunfinger_core::decode::{Decoder, Excerpt, decode};
@@ -17,14 +18,15 @@ use gunfinger_core::indexing::{
     IndexingOptions, Outcome as Indexed, TrackLength, index_library_for, load_records_under,
 };
 use gunfinger_core::invariant::{self, FrontEnd, Index, Profile};
-use gunfinger_core::library::Library;
+use gunfinger_core::library::{Asset, Library};
 use gunfinger_core::parallel::map_in_order;
+use gunfinger_core::profile::Profile as LadderProfile;
 use gunfinger_core::search::Detection;
 use gunfinger_core::store::{PeakRecord, PeakStore, Stored};
 use serde::Serialize;
 
 use crate::clusters::Clusters;
-use crate::manifest::{Referable, load_set};
+use crate::manifest::{Referable, Set, load_set};
 use crate::rng::Rng;
 use crate::scan::{LeaveOut, left_out};
 use crate::scoring::{Found, score, unmatched};
@@ -51,6 +53,7 @@ pub struct StoreBuilt {
 pub fn build_store(
     library: &Library,
     store: &PeakStore,
+    recheck: Recheck,
     jobs: usize,
 ) -> Result<StoreBuilt, String> {
     // Whatever the files' state: a record of another engine at a file's
@@ -100,6 +103,19 @@ pub fn build_store(
     };
     for (asset, outcome) in library.assets.iter().zip(&outcomes) {
         match outcome {
+            Indexed::Extracted { .. }
+                if matches!(recheck, Recheck::SourceUnchanged)
+                    && !asset.matches_file(&library.absolute_path(asset)) =>
+            {
+                let removed = fs::remove_file(store.record_path(&asset.path)).map_or_else(
+                    |error| format!("; its record could not be removed: {error}"),
+                    |()| String::new(),
+                );
+                built.failed.push(format!(
+                    "{}: changed while it was decoded{removed}",
+                    asset.path
+                ));
+            }
             Indexed::Extracted { peaks } => {
                 built.extracted += 1;
                 built.event_points += peaks;
@@ -112,6 +128,104 @@ pub fn build_store(
         }
     }
     Ok(built)
+}
+
+/// The peak store at `dir`, which must exist: opening a store creates a
+/// missing directory, and a mistyped path must not leave one behind.
+pub fn existing_store(dir: &Path) -> Result<PeakStore, String> {
+    if !dir.is_dir() {
+        return Err(format!("no peak store at {}", dir.display()));
+    }
+    PeakStore::open(dir).map_err(|error| error.to_string())
+}
+
+/// Fails when `store` is `protected` or lies inside it: the invariant
+/// engine's store must not write into the ladder's store or the library.
+pub fn refuse_inside(store: &Path, protected: &Path) -> Result<(), String> {
+    let resolved = |path: &Path| path.canonicalize().unwrap_or_else(|_| path.to_owned());
+    if resolved(store).starts_with(resolved(protected)) {
+        return Err(format!(
+            "{} lies in {}, which the invariant engine's store must not write into",
+            store.display(),
+            protected.display()
+        ));
+    }
+    Ok(())
+}
+
+/// The files a ladder store holds a current record of, as a library under
+/// the root that store names, and what is left out. The invariant engine's
+/// store of a larger collection is built from this list, so that both
+/// engines index the same files and nothing the ladder's store leaves out
+/// is decoded.
+pub struct LadderSources {
+    pub library: Library,
+    /// Each file left out, with the reason: its record cannot be read, its
+    /// path does not stay below the root, or its file has another size or
+    /// modification time than the record says (decoding it would describe
+    /// other audio).
+    pub left_out: Vec<String>,
+}
+
+pub fn ladder_sources(ladder: &PeakStore, jobs: usize) -> Result<LadderSources, String> {
+    let root = ladder
+        .library()
+        .map_err(|error| error.to_string())?
+        .ok_or_else(|| {
+            format!(
+                "{} names no library (no `library.txt`), so its files cannot be found",
+                ladder.dir().display()
+            )
+        })?;
+    let root = PathBuf::from(root);
+    let (assets, problems) = ladder
+        .current_sources(&LadderProfile::CURRENT, jobs)
+        .map_err(|error| error.to_string())?;
+    let mut left_out: Vec<String> = problems
+        .iter()
+        .map(|problem| format!("unreadable ladder record: {problem}"))
+        .collect();
+    let checked = map_in_order(&assets, jobs, |asset| source_problem(&root, asset));
+    let mut kept = Vec::new();
+    for (asset, problem) in assets.into_iter().zip(checked) {
+        match problem {
+            None => kept.push(asset),
+            Some(problem) => left_out.push(format!("{}: {problem}", asset.path)),
+        }
+    }
+    Ok(LadderSources {
+        library: Library {
+            root,
+            assets: kept,
+            ..Library::default()
+        },
+        left_out,
+    })
+}
+
+/// Why the file of `asset` under `root` cannot be decoded for its ladder
+/// record, if it cannot.
+fn source_problem(root: &Path, asset: &Asset) -> Option<&'static str> {
+    let relative = Path::new(&asset.path);
+    if !relative
+        .components()
+        .all(|component| matches!(component, Component::Normal(_)))
+    {
+        return Some("the path does not stay below the library's root");
+    }
+    (!asset.matches_file(&root.join(relative)))
+        .then_some("changed or gone since the ladder's record, not decoded")
+}
+
+/// What `build_store` checks again after each file is decoded.
+#[derive(Clone, Copy)]
+pub enum Recheck {
+    None,
+    /// The file still has the size and modification time of the asset it
+    /// was listed as: a file replaced while it waited or while it was
+    /// decoded would otherwise keep a record of other audio under the
+    /// listed asset, current to every later run.
+    SourceUnchanged,
 }
 
 /// The store's records of the library, every file's: a store that lacks
@@ -173,19 +287,59 @@ pub struct Octave {
     pub triplets: usize,
 }
 
+/// What the statistics read of the records indexed, summed record by
+/// record so that a collection need not be held in memory.
+pub struct RecordSums {
+    pub files: usize,
+    pub audio_seconds: f64,
+    pub event_points: usize,
+    /// Event points by octave of the profile, lowest first.
+    pub octave_points: Vec<usize>,
+}
+
+impl RecordSums {
+    pub fn new() -> RecordSums {
+        RecordSums {
+            files: 0,
+            audio_seconds: 0.0,
+            event_points: 0,
+            octave_points: vec![0; PROFILE.bins.div_ceil(PROFILE.bins_per_octave as usize)],
+        }
+    }
+
+    pub fn add(&mut self, record: &PeakRecord) {
+        self.files += 1;
+        self.audio_seconds += record.header.duration_seconds;
+        self.event_points += record.peaks.len();
+        for peak in &record.peaks {
+            self.octave_points[peak.bin.round() as usize / PROFILE.bins_per_octave as usize] += 1;
+        }
+    }
+}
+
 pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
     let (index, build_seconds) = build_index(records)?;
+    let mut sums = RecordSums::new();
+    for record in records {
+        sums.add(record);
+    }
+    Ok(stats_of(&index, build_seconds, &sums))
+}
+
+/// The statistics of `index`, built in `build_seconds` from records
+/// summed in `sums`.
+pub fn stats_of(index: &Index, build_seconds: f64, sums: &RecordSums) -> IndexStats {
     let octave_bins = PROFILE.bins_per_octave as usize;
-    let mut octaves: Vec<Octave> = (0..PROFILE.bins.div_ceil(octave_bins))
-        .map(|octave| Octave {
+    let mut octaves: Vec<Octave> = sums
+        .octave_points
+        .iter()
+        .enumerate()
+        .map(|(octave, &event_points)| Octave {
             from_hz: PROFILE.frequency((octave * octave_bins) as f64),
-            event_points: 0,
+            event_points,
             triplets: 0,
         })
         .collect();
-    for peak in records.iter().flat_map(|record| &record.peaks) {
-        octaves[peak.bin.round() as usize / octave_bins].event_points += 1;
-    }
     let mut sizes = Vec::new();
     let mut lookups = 0_u64;
     for bucket in index.buckets() {
@@ -208,11 +362,12 @@ pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
     sizes.sort_unstable();
     let buckets = index.buckets().count();
     let postings = index.posting_count();
-    let audio_seconds: f64 = records
-        .iter()
-        .map(|record| record.header.duration_seconds)
-        .sum();
-    let event_points: usize = records.iter().map(|record| record.peaks.len()).sum();
+    let RecordSums {
+        files,
+        audio_seconds,
+        event_points,
+        ..
+    } = *sums;
     let percentile = |share: f64| {
         sizes
             .get(((sizes.len() as f64 * share) as usize).min(sizes.len().saturating_sub(1)))
@@ -220,10 +375,10 @@ pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
             .unwrap_or(0)
     };
     let fullest: usize = sizes.iter().rev().take(buckets / 100).sum();
-    Ok(IndexStats {
+    IndexStats {
         profile: PROFILE.id(),
         design: invariant::design(),
-        files: records.len(),
+        files,
         audio_seconds,
         event_points,
         event_points_per_second: event_points as f64 / audio_seconds,
@@ -241,7 +396,7 @@ pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
         share_in_fullest_percent: 100.0 * fullest as f64 / postings.max(1) as f64,
         mean_postings_per_lookup: lookups as f64 / postings.max(1) as f64,
         octaves,
-    })
+    }
 }
 
 pub fn print_index_stats(stats: &IndexStats) {
@@ -354,15 +509,22 @@ struct Answer {
     search_seconds: f64,
 }
 
-/// Searches `samples` on `jobs` threads of analysis; hashing and the
-/// search run on one.
-fn answer(front_end: &FrontEnd, index: &Index, samples: &[f32], jobs: usize) -> Answer {
+/// Searches `samples` on `jobs` threads: the analysis by blocks of
+/// steps, the search by windows; hashing runs on one.
+fn answer(
+    front_end: &FrontEnd,
+    index: &Index,
+    search: &invariant::Options,
+    samples: &[f32],
+    jobs: usize,
+) -> Answer {
     let started = Instant::now();
     let events = front_end.events(samples, jobs);
     let analysis_seconds = started.elapsed().as_secs_f64();
     let started = Instant::now();
     let fingerprints = invariant::fingerprints(&events, front_end.profile());
-    let detections = invariant::search(index, &fingerprints, front_end.profile());
+    let detections =
+        invariant::search_with(index, &fingerprints, front_end.profile(), search, jobs);
     Answer {
         detections,
         fingerprints: fingerprints.len(),
@@ -438,23 +600,49 @@ pub fn run_sweep(
     work: &Path,
     options: &SweepOptions,
 ) -> Result<InvariantSweep, String> {
+    let records = records(library, store)?;
+    let plan = Plan::for_seed(&records, clusters, options.seed, options.panels)?;
+    let indexed: Vec<PeakRecord> = records
+        .into_iter()
+        .filter(|record| !plan.held_out.contains(&record.header.source.path))
+        .collect();
+    let (index, index_build_seconds) = build_index(&indexed)?;
+    drop(indexed);
+    sweep_on(
+        &index,
+        &invariant::Options::default(),
+        index_build_seconds,
+        &plan,
+        library,
+        clusters,
+        work,
+        options,
+    )
+}
+
+/// The sweep of `plan` searched on `index` with the changes of `search`;
+/// `index` holds no held-out file and was built in `index_build_seconds`.
+#[allow(clippy::too_many_arguments)]
+pub fn sweep_on(
+    index: &Index,
+    search: &invariant::Options,
+    index_build_seconds: f64,
+    plan: &Plan,
+    library: &Library,
+    clusters: &Clusters,
+    work: &Path,
+    options: &SweepOptions,
+) -> Result<InvariantSweep, String> {
     let SweepOptions {
         seed,
         speeds,
         same_titles,
-        panels,
         jobs,
+        ..
     } = *options;
+    let Plan { held_out, draws } = plan;
     let front_end = FrontEnd::new(PROFILE);
-    let records = records(library, store)?;
-    let Plan { held_out, draws } = Plan::for_seed(&records, clusters, seed, panels)?;
-    let indexed: Vec<PeakRecord> = records
-        .into_iter()
-        .filter(|record| !held_out.contains(&record.header.source.path))
-        .collect();
-    let (index, index_build_seconds) = build_index(&indexed)?;
-    drop(indexed);
-    let renders = sweep_renders(library, &draws, speeds, work, seed, jobs)?;
+    let renders = sweep_renders(library, draws, speeds, work, seed, jobs)?;
 
     // One excerpt per thread, each analysed and searched on one thread.
     let searched: Vec<Result<(Query, Answer), String>> =
@@ -463,7 +651,7 @@ pub fn run_sweep(
                 .map_err(|error| error.to_string())?;
             let own_cluster = clusters.cluster_of(&draw.asset);
             let own_title = same_titles.credited(clusters, &own_cluster);
-            let answer = answer(&front_end, &index, &audio.samples, 1);
+            let answer = answer(&front_end, index, search, &audio.samples, 1);
             let query = Query {
                 asset: draw.asset.clone(),
                 held_out: draw.held_out,
@@ -526,7 +714,7 @@ pub fn run_sweep(
 }
 
 /// The sweep's renders of `draws` under `work`, made where missing.
-fn sweep_renders<'d>(
+pub fn sweep_renders<'d>(
     library: &Library,
     draws: &'d [Draw],
     speeds: Speeds,
@@ -606,7 +794,7 @@ fn group_of(by_windows: &mut BTreeMap<u32, WindowsMargin>, windows: u32) -> &mut
 pub fn print_sweep(report: &InvariantSweep) {
     println!("{}", report.design);
     println!("{}", report.profile);
-    println!("provisional acceptance: {}", report.rule);
+    println!("acceptance (experiment 0304): {}", report.rule);
     sweep::print_summary(&report.sweep);
     let held_out_confident = report
         .sweep
@@ -659,8 +847,7 @@ pub fn print_sweep(report: &InvariantSweep) {
 
 /// A set scanned by the invariant engine and scored against its manifest
 /// as `scan` scores the ladder's (`scoring::score`). The possible tier is
-/// left out of the report, not counted as empty: the provisional
-/// acceptance has no measured threshold for it, and the scorer reads a
+/// left out of the report, not counted as empty: the scorer reads a
 /// play's confidence under the ladder's rules.
 #[derive(Serialize)]
 pub struct InvariantScan {
@@ -749,26 +936,55 @@ pub fn run_scan(
     leave_out: Option<&LeaveOut>,
     jobs: usize,
 ) -> Result<InvariantScan, String> {
-    let Scoring {
-        referable,
-        clusters,
-        same_titles,
-    } = *scoring;
-    let set = load_set(sets_dir, set_name, referable).map_err(|problems| problems.join("; "))?;
-    let (left_out_tracks, left_out_assets) = match leave_out {
-        Some(leave_out) => left_out(&set, clusters, leave_out)?,
+    let set =
+        load_set(sets_dir, set_name, scoring.referable).map_err(|problems| problems.join("; "))?;
+    let (tracks, assets) = match leave_out {
+        Some(leave_out) => left_out(&set, scoring.clusters, leave_out)?,
         None => (Vec::new(), BTreeSet::new()),
     };
-    let front_end = FrontEnd::new(PROFILE);
     let indexed: Vec<PeakRecord> = records(library, store)?
         .into_iter()
-        .filter(|record| !left_out_assets.contains(&record.header.source.path))
+        .filter(|record| !assets.contains(&record.header.source.path))
         .collect();
     let (index, _) = build_index(&indexed)?;
     drop(indexed);
+    let search = invariant::Options::default();
+    let left_out = LeftOut { tracks, assets };
+    scan_on(&set, set_name, &index, &search, scoring, left_out, jobs)
+}
+
+/// What a scan's index leaves out: the tracks, by their labels, and
+/// their files.
+#[derive(Default)]
+pub struct LeftOut {
+    pub tracks: Vec<String>,
+    pub assets: BTreeSet<String>,
+}
+
+/// `set` scanned on `index`, which leaves out the files of `left_out`,
+/// with the changes of `search`, and scored.
+pub fn scan_on(
+    set: &Set,
+    set_name: &str,
+    index: &Index,
+    search: &invariant::Options,
+    scoring: &Scoring,
+    left_out: LeftOut,
+    jobs: usize,
+) -> Result<InvariantScan, String> {
+    let Scoring {
+        clusters,
+        same_titles,
+        ..
+    } = *scoring;
+    let LeftOut {
+        tracks: left_out_tracks,
+        assets: left_out_assets,
+    } = left_out;
+    let front_end = FrontEnd::new(PROFILE);
     let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
         .map_err(|error| error.to_string())?;
-    let answer = answer(&front_end, &index, &audio.samples, jobs);
+    let answer = answer(&front_end, index, search, &audio.samples, jobs);
     // The scorer's form of a detection; it reads `confident` as given.
     let detections: Vec<Found> = answer
         .detections
@@ -787,7 +1003,7 @@ pub fn run_scan(
         .collect();
     let duration_seconds = audio.samples.len() as f64 / f64::from(PROFILE.sample_rate);
     let score = score(
-        &set,
+        set,
         duration_seconds,
         &detections,
         &[],
@@ -829,7 +1045,7 @@ pub fn run_scan(
             .collect(),
         wrong_identifications: detected(&score.wrong_identifications),
         false_candidates: detected(&unmatched(
-            &set,
+            set,
             duration_seconds,
             &detections,
             clusters,
@@ -981,7 +1197,13 @@ pub fn cost_of_invariant(
         .collect();
     let (index, _) = build_index(&indexed)?;
     cost("invariant", renders, PROFILE.sample_rate, |samples| {
-        let answer = answer(&front_end, &index, samples, 1);
+        let answer = answer(
+            &front_end,
+            &index,
+            &invariant::Options::default(),
+            samples,
+            1,
+        );
         (Some(answer.analysis_seconds), answer.search_seconds)
     })
 }
@@ -1031,6 +1253,109 @@ mod tests {
             detections,
             candidates: None,
         }
+    }
+
+    #[test]
+    fn the_ladder_stores_files_are_listed_under_its_library_and_changed_files_apart() {
+        let dir =
+            std::env::temp_dir().join(format!("gunfinger-ladder-sources-{}", std::process::id()));
+        let root = dir.join("library");
+        std::fs::create_dir_all(root.join("a")).unwrap();
+        for name in ["a/kept.mp3", "a/changed.mp3", "unrecorded.mp3"] {
+            std::fs::write(root.join(name), b"audio").unwrap();
+        }
+        let ladder = PeakStore::open(&dir.join("peaks")).unwrap();
+        ladder.claim_library(&root).unwrap();
+        let scanned = Library::scan(&root).unwrap();
+        for asset in scanned
+            .assets
+            .iter()
+            .filter(|asset| asset.path != "unrecorded.mp3")
+        {
+            ladder
+                .save(&PeakRecord {
+                    header: gunfinger_core::store::RecordHeader {
+                        profile: LadderProfile::CURRENT.id(),
+                        source: asset.clone(),
+                        duration_seconds: 1.0,
+                    },
+                    peaks: Vec::new(),
+                })
+                .unwrap();
+        }
+        std::fs::write(root.join("a/changed.mp3"), b"other audio").unwrap();
+        let named_root = root.canonicalize().unwrap();
+
+        let sources = ladder_sources(&ladder, 2);
+        std::fs::remove_dir_all(&dir).unwrap();
+
+        let sources = sources.unwrap();
+        assert_eq!(sources.library.root, named_root);
+        let listed: Vec<&str> = sources
+            .library
+            .assets
+            .iter()
+            .map(|asset| asset.path.as_str())
+            .collect();
+        assert_eq!(listed, ["a/kept.mp3"]);
+        assert_eq!(
+            sources.left_out,
+            ["a/changed.mp3: changed or gone since the ladder's record, not decoded"]
+        );
+    }
+
+    #[test]
+    fn a_path_that_leaves_the_root_is_not_decoded() {
+        let asset = |path: &str| Asset {
+            path: path.to_owned(),
+            size: 1,
+            modified: gunfinger_core::library::Timestamp {
+                seconds: 0,
+                nanos: 0,
+            },
+        };
+        let root = Path::new("/nowhere/library");
+
+        for path in ["../outside.mp3", "/etc/passwd", "a/../../b.mp3"] {
+            assert_eq!(
+                source_problem(root, &asset(path)),
+                Some("the path does not stay below the library's root"),
+                "{path}"
+            );
+        }
+        assert_eq!(
+            source_problem(root, &asset("a/b.mp3")),
+            Some("changed or gone since the ladder's record, not decoded")
+        );
+    }
+
+    #[test]
+    fn the_invariant_store_may_not_lie_in_a_protected_directory() {
+        let protected = Path::new("/nowhere/peaks");
+
+        assert!(refuse_inside(Path::new("/nowhere/peaks"), protected).is_err());
+        assert!(refuse_inside(Path::new("/nowhere/peaks/events"), protected).is_err());
+        assert!(refuse_inside(Path::new("/nowhere/peaks-events"), protected).is_ok());
+    }
+
+    #[test]
+    fn a_missing_ladder_store_is_refused_and_not_created() {
+        let dir = std::env::temp_dir().join(format!("gunfinger-no-ladder-{}", std::process::id()));
+
+        assert!(existing_store(&dir).is_err());
+        assert!(!dir.exists());
+    }
+
+    #[test]
+    fn a_ladder_store_that_names_no_library_gives_no_files() {
+        let dir =
+            std::env::temp_dir().join(format!("gunfinger-ladder-unnamed-{}", std::process::id()));
+        let ladder = PeakStore::open(&dir).unwrap();
+
+        let sources = ladder_sources(&ladder, 2);
+        std::fs::remove_dir_all(&dir).unwrap();
+
+        assert!(sources.is_err_and(|error| error.contains("names no library")));
     }
 
     #[test]

@@ -91,8 +91,9 @@ pub struct InPlace<'a> {
 }
 
 impl InPlace<'_> {
-    /// The invariant engine's detections of `audio`, analysed on `jobs`
-    /// threads; their assets are those of the ladder's index beside it.
+    /// The invariant engine's detections of `audio`, analysed and searched
+    /// on `jobs` threads; their assets are those of the ladder's index
+    /// beside it.
     pub fn search(&self, audio: &QueryAudio, jobs: usize) -> Result<Vec<Detection>, String> {
         let samples = audio
             .mono()
@@ -103,6 +104,7 @@ impl InPlace<'_> {
             &self.index,
             &fingerprints,
             self.front_end.profile(),
+            jobs,
         ))
     }
 }

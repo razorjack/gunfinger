@@ -2,15 +2,32 @@
 //! `scan` run under `--engine invariant`.
 
 use std::collections::BTreeSet;
+use std::path::PathBuf;
 
 use gunfinger_core::indexing::load_records;
 use gunfinger_core::profile::Profile as LadderProfile;
 
 use crate::files::write_json;
 use crate::harness::{Engine, Harness, UNCHANGED_INDEX};
-use crate::invariant::{self, survival};
+use crate::invariant::{self, Recheck, survival};
 use crate::scan::LeaveOut;
 use crate::sweep::{Plan, Speeds};
+
+#[derive(clap::Args)]
+pub struct InvariantStoreArgs {
+    /// Instead of the corpus library, take the files this ladder store
+    /// holds a current record of, in the library it names (its
+    /// `library.txt`), so that both engines index the same files. A file
+    /// whose size or modification time differs from its ladder record, or
+    /// changes while it is decoded, is reported and gets no record. The
+    /// ladder store is only read.
+    #[arg(long, value_name = "DIR")]
+    pub sources_from: Option<PathBuf>,
+    /// With --sources-from: print the files that would be decoded, and
+    /// those left out, and decode nothing; fails when any is left out.
+    #[arg(long, requires = "sources_from")]
+    pub list: bool,
+}
 
 #[derive(clap::Args)]
 pub struct EventDensityArgs {
@@ -43,8 +60,34 @@ pub struct QueryCostArgs {
     pub queries: usize,
 }
 
-pub fn invariant_store(harness: &Harness, jobs: usize) -> Result<(), String> {
-    let built = invariant::build_store(&harness.library()?, &harness.invariant_store()?, jobs)?;
+pub fn invariant_store(
+    harness: &Harness,
+    jobs: usize,
+    args: &InvariantStoreArgs,
+) -> Result<(), String> {
+    let built = match &args.sources_from {
+        None => invariant::build_store(
+            &harness.library()?,
+            &harness.invariant_store()?,
+            Recheck::None,
+            jobs,
+        )?,
+        Some(dir) => {
+            let ladder = invariant::existing_store(dir)?;
+            let sources = invariant::ladder_sources(&ladder, jobs)?;
+            if args.list {
+                return list(&sources);
+            }
+            let store = harness.invariant_store()?;
+            invariant::refuse_inside(store.dir(), ladder.dir())?;
+            invariant::refuse_inside(store.dir(), &sources.library.root)?;
+            let mut built =
+                invariant::build_store(&sources.library, &store, Recheck::SourceUnchanged, jobs)?;
+            built.files += sources.left_out.len();
+            built.failed.extend(sources.left_out);
+            built
+        }
+    };
     println!(
         "{}",
         serde_json::to_string(&built).map_err(|error| error.to_string())?
@@ -55,6 +98,22 @@ pub fn invariant_store(harness: &Harness, jobs: usize) -> Result<(), String> {
             built.failed.len()
         )),
         None => Ok(()),
+    }
+}
+
+/// `invariant-store --list`: the files a build would decode, then those it
+/// would leave out, which fail the command so that an incomplete list is
+/// never taken for the whole.
+fn list(sources: &invariant::LadderSources) -> Result<(), String> {
+    for asset in &sources.library.assets {
+        println!("{}", asset.path);
+    }
+    for left_out in &sources.left_out {
+        println!("left out: {left_out}");
+    }
+    match sources.left_out.len() {
+        0 => Ok(()),
+        count => Err(format!("{count} of the ladder store's files are left out")),
     }
 }
 

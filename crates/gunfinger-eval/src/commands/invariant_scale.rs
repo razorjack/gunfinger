@@ -1,0 +1,373 @@
+//! `invariant-nas`: the invariant engine's runs at the scale of a larger
+//! collection (session 92), beside the ladder's NAS-scale runs.
+
+use std::path::PathBuf;
+use std::time::Instant;
+
+use gunfinger_core::decode::{Excerpt, decode};
+use gunfinger_core::invariant::{self, FrontEnd};
+use serde::Serialize;
+
+use crate::files::write_json;
+use crate::harness::Harness;
+use crate::invariant::scale::{self, Collection, SweepCensus};
+use crate::invariant::{self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE};
+use crate::manifest::load_set;
+use crate::sweep::{Plan, Speeds};
+
+#[derive(clap::Args)]
+pub struct InvariantNasArgs {
+    /// The ladder's store of the collection: its files are the
+    /// collection's, its directory's name names the reports, and
+    /// `reports/library-<name>/` in --work holds its `library-map.json`
+    /// and `duplicate-clusters.json`. Only read.
+    #[arg(long, value_name = "DIR")]
+    pub ladder_peaks_dir: PathBuf,
+    /// The invariant engine's store of the same files, as `invariant-store
+    /// --sources-from` wrote it. The corpus library's records are read from
+    /// --invariant-peaks-dir.
+    #[arg(long, value_name = "DIR")]
+    pub collection_peaks_dir: PathBuf,
+    /// Opt-in change (session 92): a line's hits must have the shift of
+    /// pitch its slope implies on a turntable, or none (key lock).
+    /// Reports go to `variant-<changes>/` below the usual directory.
+    #[arg(long, value_enum, default_value_t = Pitch::Free)]
+    pub pitch: Pitch,
+    /// Opt-in change (session 92): leave the fullest PERCENT of the
+    /// buckets in use out of every lookup, as the ladder sets aside its
+    /// fullest lists (ADR 0014). The limit in postings is read off the
+    /// index each run searches.
+    #[arg(long, value_name = "PERCENT")]
+    pub set_aside_fullest: Option<f64>,
+    #[command(subcommand)]
+    pub run: Run,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Pitch {
+    /// Version 0: any shift the line's hits share.
+    Free,
+    Tied,
+}
+
+#[derive(clap::Subcommand)]
+pub enum Run {
+    /// The index of the corpus and the whole collection: postings and bytes
+    /// per second of audio, how full the buckets are, the postings a lookup
+    /// reads (`index-stats.json`).
+    Stats,
+    /// The sweep's panel of a seed searched on the index less the held-out
+    /// recordings, scored with the collection's clusters as the ladder's
+    /// NAS-scale sweep, with the census of every query's hits.
+    Sweep {
+        #[arg(long, default_value_t = 2026)]
+        seed: u64,
+    },
+    /// A set's mix searched on the whole index and scored against its
+    /// manifest, with the census of its hits.
+    Scan { set: String },
+    /// Seconds per 30 s query, one query at a time: the analysis on one
+    /// thread, the search on one thread and on every job.
+    Cost {
+        #[arg(long, default_value_t = 2026)]
+        seed: u64,
+        /// Indexed excerpts of the seed's panel timed, each at every sweep
+        /// speed.
+        #[arg(long, default_value_t = 10)]
+        queries: usize,
+    },
+}
+
+pub fn invariant_nas(
+    harness: &Harness,
+    jobs: usize,
+    args: &InvariantNasArgs,
+) -> Result<(), String> {
+    let work = &harness.paths.work;
+    if args
+        .set_aside_fullest
+        .is_some_and(|percent| !(0.0..100.0).contains(&percent))
+    {
+        return Err(String::from(
+            "--set-aside-fullest takes a percentage from 0 up to 100",
+        ));
+    }
+    let collection = Collection::open(&args.ladder_peaks_dir, &args.collection_peaks_dir, work)?;
+    let mut reports = work
+        .join("reports")
+        .join("engine-invariant")
+        .join(format!("library-{}", collection.name));
+    if let Some(name) = changes_name(args) {
+        reports.push(format!("variant-{name}"));
+    }
+    let library = harness.library()?;
+    let corpus = engine::records(&library, &harness.invariant_store()?)?;
+    match &args.run {
+        Run::Stats => {
+            let built = scale::build(&corpus, &collection, &Default::default(), jobs)?;
+            let stats = Stats {
+                stats: engine::stats_of(&built.index, built.build_seconds, &built.sums),
+                missing: built.missing,
+            };
+            write_json(&reports.join("index-stats.json"), &stats)?;
+            engine::print_index_stats(&stats.stats);
+            print_missing(&stats.missing);
+        }
+        Run::Sweep { seed } => {
+            check_panel(harness, *seed)?;
+            let clusters = collection.clusters(work)?;
+            let plan = Plan::for_seed(&corpus, &clusters, *seed, &harness.paths.panels)?;
+            let built = scale::build(&corpus, &collection, &plan.held_out, jobs)?;
+            drop(corpus);
+            let options = engine::SweepOptions {
+                seed: *seed,
+                speeds: Speeds::Sweep,
+                same_titles: &harness.same_titles()?,
+                panels: &harness.paths.panels,
+                jobs,
+            };
+            let search = search_options(args, &built.index);
+            let sweep = engine::sweep_on(
+                &built.index,
+                &search,
+                built.build_seconds,
+                &plan,
+                &library,
+                &clusters,
+                work,
+                &options,
+            )?;
+            let renders =
+                engine::sweep_renders(&library, &plan.draws, options.speeds, work, *seed, jobs)?;
+            let report = NasSweep {
+                search: Changes::of(&search),
+                sweep,
+                census: scale::sweep_census(&built.index, &search, &renders, jobs)?,
+                missing: built.missing,
+            };
+            write_json(&reports.join(format!("sweep-seed-{seed}.json")), &report)?;
+            engine::print_sweep(&report.sweep);
+            print_census("indexed queries", &report.census.indexed);
+            print_census("held-out queries", &report.census.held_out);
+            print_missing(&report.missing);
+        }
+        Run::Scan { set } => {
+            let built = scale::build(&corpus, &collection, &Default::default(), jobs)?;
+            drop(corpus);
+            let clusters = collection.clusters(work)?;
+            let scoring = engine::Scoring {
+                referable: &collection.referable(&library),
+                clusters: &clusters,
+                same_titles: &harness.same_titles()?,
+            };
+            let search = search_options(args, &built.index);
+            let loaded = load_set(&harness.sets(), set, scoring.referable)
+                .map_err(|problems| problems.join("; "))?;
+            let scan = engine::scan_on(
+                &loaded,
+                set,
+                &built.index,
+                &search,
+                &scoring,
+                engine::LeftOut::default(),
+                jobs,
+            )?;
+            let audio = decode(&loaded.audio, PROFILE.sample_rate, Excerpt::default())
+                .map_err(|error| error.to_string())?;
+            let report = NasScan {
+                search: Changes::of(&search),
+                scan,
+                index_build_seconds: built.build_seconds,
+                census: scale::census_of(&built.index, &search, &audio.samples, jobs),
+                missing: built.missing,
+            };
+            write_json(&reports.join(format!("scan-{set}.json")), &report)?;
+            engine::print_scan(&report.scan);
+            print_census("the mix", &report.census);
+            print_missing(&report.missing);
+        }
+        Run::Cost { seed, queries } => {
+            check_panel(harness, *seed)?;
+            let clusters = collection.clusters(work)?;
+            let plan = Plan::for_seed(&corpus, &clusters, *seed, &harness.paths.panels)?;
+            let built = scale::build(&corpus, &collection, &plan.held_out, jobs)?;
+            drop(corpus);
+            let renders = engine::cost_renders(&library, &plan.draws, work, *seed, *queries, jobs)?;
+            let front_end = FrontEnd::new(PROFILE);
+            let search = search_options(args, &built.index);
+            let timed = |search_jobs: usize| {
+                engine::cost(
+                    &format!("invariant, search on {search_jobs} threads"),
+                    &renders,
+                    PROFILE.sample_rate,
+                    |samples| {
+                        let started = Instant::now();
+                        let events = front_end.events(samples, 1);
+                        let analysis = started.elapsed().as_secs_f64();
+                        let started = Instant::now();
+                        let fingerprints = invariant::fingerprints(&events, &PROFILE);
+                        invariant::search_with(
+                            &built.index,
+                            &fingerprints,
+                            &PROFILE,
+                            &search,
+                            search_jobs,
+                        );
+                        (Some(analysis), started.elapsed().as_secs_f64())
+                    },
+                )
+            };
+            let report = NasCost {
+                search: Changes::of(&search),
+                one_thread: timed(1)?,
+                every_job: timed(jobs)?,
+                jobs,
+                indexed_assets: built.index.assets().len(),
+                missing: built.missing,
+            };
+            write_json(
+                &reports.join(format!("query-cost-seed-{seed}.json")),
+                &report,
+            )?;
+            for cost in [&report.one_thread, &report.every_job] {
+                println!(
+                    "{}: {} queries of {:.0} s, one at a time, the analysis on one thread: analysis {:.4} s, search {:.4} s; total median {:.4} s, slowest {:.4} s",
+                    cost.engine,
+                    cost.queries,
+                    cost.excerpt_seconds,
+                    cost.mean_analysis_seconds.unwrap_or(0.0),
+                    cost.mean_search_seconds,
+                    cost.median_total_seconds,
+                    cost.slowest_total_seconds
+                );
+            }
+            println!(
+                "{} assets indexed; a 30 s query has 3 or 4 windows, so at most that many threads search it",
+                report.indexed_assets
+            );
+            print_missing(&report.missing);
+        }
+    }
+    Ok(())
+}
+
+/// The changes the options name, with the bucket limit read off `index`.
+fn search_options(args: &InvariantNasArgs, index: &invariant::Index) -> invariant::Options {
+    invariant::Options {
+        pitch: match args.pitch {
+            Pitch::Free => invariant::PitchRule::Free,
+            Pitch::Tied => invariant::PitchRule::Tied,
+        },
+        bucket_limit: args
+            .set_aside_fullest
+            .and_then(|percent| index.fullest_cut(percent / 100.0)),
+    }
+}
+
+/// The changes' name for the reports' directory, by the options alone:
+/// the limit in postings depends on the index, the share does not.
+fn changes_name(args: &InvariantNasArgs) -> Option<String> {
+    let mut parts = Vec::new();
+    if args.pitch == Pitch::Tied {
+        parts.push(String::from("pitch-tied"));
+    }
+    if let Some(percent) = args.set_aside_fullest {
+        parts.push(format!("set-aside-fullest-{percent:.3}"));
+    }
+    (!parts.is_empty()).then(|| parts.join("-"))
+}
+
+/// The search's changes as reports record them.
+#[derive(Serialize)]
+struct Changes {
+    pitch: &'static str,
+    /// The most postings a bucket looked up holds; `null` for every bucket.
+    bucket_limit: Option<usize>,
+}
+
+impl Changes {
+    fn of(options: &invariant::Options) -> Changes {
+        Changes {
+            pitch: match options.pitch {
+                invariant::PitchRule::Free => "free",
+                invariant::PitchRule::Tied => "tied",
+            },
+            bucket_limit: options.bucket_limit,
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct Stats {
+    #[serde(flatten)]
+    stats: IndexStats,
+    missing: Vec<String>,
+}
+
+#[derive(Serialize)]
+struct NasSweep {
+    search: Changes,
+    #[serde(flatten)]
+    sweep: InvariantSweep,
+    census: SweepCensus,
+    missing: Vec<String>,
+}
+
+#[derive(Serialize)]
+struct NasScan {
+    search: Changes,
+    #[serde(flatten)]
+    scan: InvariantScan,
+    index_build_seconds: f64,
+    census: scale::CensusSummary,
+    missing: Vec<String>,
+}
+
+#[derive(Serialize)]
+struct NasCost {
+    search: Changes,
+    one_thread: Cost,
+    /// The search on `jobs` threads, one window of the query each.
+    every_job: Cost,
+    jobs: usize,
+    indexed_assets: usize,
+    missing: Vec<String>,
+}
+
+/// The seed's panel must exist: drawn here, it would be drawn with the
+/// collection's clusters, put the collection's files among the held-out
+/// recordings and be saved for later runs (`Harness::check_panel`).
+fn check_panel(harness: &Harness, seed: u64) -> Result<(), String> {
+    let panel = harness.paths.panels.join(format!("sweep-seed-{seed}.json"));
+    if panel.exists() {
+        return Ok(());
+    }
+    Err(format!(
+        "{} does not exist; draw it with `sweep --seed {seed}` without --other-peaks-dir first",
+        panel.display()
+    ))
+}
+
+fn print_census(what: &str, census: &scale::CensusSummary) {
+    println!(
+        "census of {what}: {} queries, {:.0} postings read per lookup; pairs of an asset and a window: {} with hits, mean {:.2} hits, median {}, 99th percentile {}, 99.9th {}, largest {}; {:.1}% with 3 or more",
+        census.queries,
+        census.hits_per_fingerprint,
+        census.groups,
+        census.mean_group_hits,
+        census.median_group_hits,
+        census.p99_group_hits,
+        census.p999_group_hits,
+        census.largest_group_hits,
+        100.0 * census.share_with_3_or_more
+    );
+}
+
+fn print_missing(missing: &[String]) {
+    if let Some(first) = missing.first() {
+        println!(
+            "{} of the collection's indexed files have no invariant record and are left out, such as {first}",
+            missing.len()
+        );
+    }
+}
