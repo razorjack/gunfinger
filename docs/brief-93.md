@@ -268,6 +268,20 @@ conservative option, write it down here and continue.
   right answers; at equal counts, the fewer related versions. If none
   meets it, version 0 stays the recommendation, and that is the result.
 
+- **R3. The single magnitude comparison (16:42, from version 0's rows of
+  the first screening only).** Of version 0's undamaged twins (234,508,
+  turntable and key lock pooled), `m3 > m2` differs in 8.32%, `m3 > m1`
+  in 2.67%, `m1 > m2` in 2.09%. The steadiest is `m1 > m2`:
+  `magnitude-only-12` is screened in a second run with the same seed and
+  files (`--variants v0,magnitude-only-12`), under 3a's target and R1.
+- **D8. A run stopped by an edit (16:41).** `scripts/invariant-protocol.sh`
+  was rewritten (the setup's copies, D7's follow-up: `set -e` is
+  ignored on the left of `||`, so a failed copy did not stop it; seed
+  2029's render cache does not exist, and the sweep makes it) while
+  `sh` was reading it for `work/s93/p-v0`; that run ended with exit 1
+  after its fourth step. It was started again at 16:42 and skipped the
+  four finished steps (resumable by design). No measurement is affected.
+  The rewrite is reviewed with the next code.
 ## Running now
 
 - 16:35: `work/s93/p-v0` (`scripts/invariant-protocol.sh v0 work/s93/p-v0
