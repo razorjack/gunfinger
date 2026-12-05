@@ -1,0 +1,1499 @@
+{
+ "stakka-skynet-knowledge": {
+  "set": "stakka-skynet-knowledge",
+  "design": "invariant-v0 triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit window=+-2 min-hits=3 line=4st span=2st shift=1bin per-asset=3 slopes=ladder=0.92..1.08/0.004",
+  "profile": "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3",
+  "rule": "confident: 12 hits in 3 windows; possible: 6 hits",
+  "duration_seconds": 3369.679875,
+  "fingerprints": 67123,
+  "analysis_seconds": 0.926628323,
+  "search_seconds": 2.248946902,
+  "referenced": 11,
+  "identified": 11,
+  "wrong": 0,
+  "same_title": 0,
+  "tracks": [
+   {
+    "label": " 1. Skynet & Stakka - Night Lore",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Skynet & Stakka - Night Lore.mp3",
+     "start_seconds": 0.216,
+     "end_seconds": 302.816,
+     "speed": 1.0267742048528732,
+     "windows": 31,
+     "hits": 1612,
+     "confident": true
+    }
+   },
+   {
+    "label": " 2. Skynet & Stakka - Decoy",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Skynet & Stakka - Decoy.mp3",
+     "start_seconds": 303.712,
+     "end_seconds": 603.672,
+     "speed": 1.0286912815051423,
+     "windows": 31,
+     "hits": 1806,
+     "confident": true
+    }
+   },
+   {
+    "label": " 3. Kemal & Rob Data - Star Trails",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Kemal & Rob Data - Star Trails.mp3",
+     "start_seconds": 583.528,
+     "end_seconds": 869.824,
+     "speed": 1.0428617859619225,
+     "windows": 28,
+     "hits": 1103,
+     "confident": true
+    }
+   },
+   {
+    "label": " 4. Skynet & Stakka - Pathogen",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Skynet & Stakka - Pathogen.mp3",
+     "start_seconds": 904.544,
+     "end_seconds": 1067.096,
+     "speed": 1.0160047727012964,
+     "windows": 16,
+     "hits": 619,
+     "confident": true
+    }
+   },
+   {
+    "label": " 5. Skynet & Stakka - Clockwork",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Skynet & Stakka - Clockwork.mp3",
+     "start_seconds": 1084.128,
+     "end_seconds": 1267.552,
+     "speed": 1.014061223558774,
+     "windows": 19,
+     "hits": 862,
+     "confident": true
+    }
+   },
+   {
+    "label": " 6. Kraken - Side Effects (TeeBee Remix)",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Kraken - Side Effects (TeeBee Remix).mp3",
+     "start_seconds": 1291.608,
+     "end_seconds": 1547.52,
+     "speed": 1.003421281667715,
+     "windows": 26,
+     "hits": 1036,
+     "confident": true
+    }
+   },
+   {
+    "label": " 7. Kraken - Dominion",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/Kraken+Arkane - Dominion+Neuro - A - Dominion.mp3",
+     "start_seconds": 1574.552,
+     "end_seconds": 1919.696,
+     "speed": 1.0162807868152577,
+     "windows": 33,
+     "hits": 1342,
+     "confident": true
+    }
+   },
+   {
+    "label": " 8. Kemal & Paul Reset - Kontempt",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Kemal & Paul Reset - Kontempt.mp3",
+     "start_seconds": 1864.456,
+     "end_seconds": 2249.336,
+     "speed": 1.0293125648731887,
+     "windows": 37,
+     "hits": 2151,
+     "confident": true
+    }
+   },
+   {
+    "label": " 9. Stakka & Skynet feat. Kemal & Rob Data - Bios-Fear",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Stakka & Skynet feat. Kemal & Rob Data - Bios-Fear.mp3",
+     "start_seconds": 2224.4,
+     "end_seconds": 2598.824,
+     "speed": 1.0101118643604998,
+     "windows": 38,
+     "hits": 1982,
+     "confident": true
+    }
+   },
+   {
+    "label": "10. Skynet & Stakka - Logistics",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Skynet & Stakka - Logistics.mp3",
+     "start_seconds": 2603.968,
+     "end_seconds": 2996.4,
+     "speed": 1.0222478432336721,
+     "windows": 40,
+     "hits": 2292,
+     "confident": true
+    }
+   },
+   {
+    "label": "11. Stakka & K.Tee - Auto Ignition",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "Stakka & K.Tee - Auto Ignition.mp3",
+     "start_seconds": 2994.6,
+     "end_seconds": 3362.208,
+     "speed": 1.0134022425386293,
+     "windows": 38,
+     "hits": 2063,
+     "confident": true
+    }
+   }
+  ],
+  "wrong_identifications": [],
+  "false_candidates": [
+   {
+    "asset": "extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3",
+    "start_seconds": 1223.224,
+    "end_seconds": 1238.768,
+    "speed": 1.012,
+    "windows": 2,
+    "hits": 20,
+    "confident": false
+   },
+   {
+    "asset": "extra/d-dj_friction_and_nu_balancemovement_(stakka_and_tee_remix)-rfl.mp3",
+    "start_seconds": 3040.2,
+    "end_seconds": 3067.664,
+    "speed": 0.988,
+    "windows": 2,
+    "hits": 12,
+    "confident": false
+   },
+   {
+    "asset": "extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3",
+    "start_seconds": 3052.56,
+    "end_seconds": 3067.664,
+    "speed": 1.0058181818181817,
+    "windows": 2,
+    "hits": 11,
+    "confident": false
+   },
+   {
+    "asset": "extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3",
+    "start_seconds": 3034.032,
+    "end_seconds": 3057.736,
+    "speed": 1.009818181818182,
+    "windows": 2,
+    "hits": 11,
+    "confident": false
+   },
+   {
+    "asset": "extra/d-dj_friction_and_nu_balancemovement_(stakka_and_tee_remix)-rfl.mp3",
+    "start_seconds": 3100.616,
+    "end_seconds": 3125.872,
+    "speed": 0.988,
+    "windows": 2,
+    "hits": 9,
+    "confident": false
+   },
+   {
+    "asset": "extra/d-dj_friction_and_nu_balancemovement_(stakka_and_tee_remix)-rfl.mp3",
+    "start_seconds": 3254.92,
+    "end_seconds": 3268.136,
+    "speed": 0.988,
+    "windows": 2,
+    "hits": 9,
+    "confident": false
+   },
+   {
+    "asset": "extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3",
+    "start_seconds": 3023.728,
+    "end_seconds": 3036.08,
+    "speed": 1.004,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3",
+    "start_seconds": 3080.024,
+    "end_seconds": 3107.48,
+    "speed": 1.004,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3",
+    "start_seconds": 3061.488,
+    "end_seconds": 3075.224,
+    "speed": 1.0095,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3",
+    "start_seconds": 3210.144,
+    "end_seconds": 3224.192,
+    "speed": 1.0090000000000001,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   }
+  ],
+  "detections": [
+   {
+    "asset": "Skynet & Stakka - Logistics.mp3",
+    "start_seconds": 2603.968,
+    "end_seconds": 2996.4,
+    "speed": 1.0222478432336721,
+    "windows": 40,
+    "hits": 2292,
+    "confident": true
+   },
+   {
+    "asset": "extra/AA-Stakka_and_Skynet-Logistics-sour.mp3",
+    "start_seconds": 2603.968,
+    "end_seconds": 2996.4,
+    "speed": 1.0222478432336721,
+    "windows": 40,
+    "hits": 2292,
+    "confident": true
+   },
+   {
+    "asset": "Kemal & Paul Reset - Kontempt.mp3",
+    "start_seconds": 1864.456,
+    "end_seconds": 2249.336,
+    "speed": 1.0293125648731887,
+    "windows": 37,
+    "hits": 2151,
+    "confident": true
+   },
+   {
+    "asset": "Stakka & K.Tee - Auto Ignition.mp3",
+    "start_seconds": 2994.6,
+    "end_seconds": 3362.208,
+    "speed": 1.0134022425386293,
+    "windows": 38,
+    "hits": 2063,
+    "confident": true
+   },
+   {
+    "asset": "Stakka & Skynet feat. Kemal & Rob Data - Bios-Fear.mp3",
+    "start_seconds": 2224.4,
+    "end_seconds": 2598.824,
+    "speed": 1.0101118643604998,
+    "windows": 38,
+    "hits": 1982,
+    "confident": true
+   },
+   {
+    "asset": "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/102-stakka_and_skynet_feat_kemal_and_rob_data-bios_fear-sour.mp3",
+    "start_seconds": 2224.4,
+    "end_seconds": 2598.824,
+    "speed": 1.0101118643604998,
+    "windows": 38,
+    "hits": 1982,
+    "confident": true
+   },
+   {
+    "asset": "Skynet & Stakka - Decoy.mp3",
+    "start_seconds": 303.712,
+    "end_seconds": 603.672,
+    "speed": 1.0286912815051423,
+    "windows": 31,
+    "hits": 1806,
+    "confident": true
+   },
+   {
+    "asset": "Skynet & Stakka - Night Lore.mp3",
+    "start_seconds": 0.216,
+    "end_seconds": 302.816,
+    "speed": 1.0267742048528732,
+    "windows": 31,
+    "hits": 1612,
+    "confident": true
+   },
+   {
+    "asset": "extra/a-stakka_and_skynet-nightlore-sour.mp3",
+    "start_seconds": 0.216,
+    "end_seconds": 302.816,
+    "speed": 1.0267742048528732,
+    "windows": 31,
+    "hits": 1612,
+    "confident": true
+   },
+   {
+    "asset": "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/101-stakka_and_skynet-decoy-sour.mp3",
+    "start_seconds": 303.712,
+    "end_seconds": 603.672,
+    "speed": 1.026986688629221,
+    "windows": 31,
+    "hits": 1607,
+    "confident": true
+   },
+   {
+    "asset": "extra/Kraken+Arkane - Dominion+Neuro - A - Dominion.mp3",
+    "start_seconds": 1574.552,
+    "end_seconds": 1919.696,
+    "speed": 1.0162807868152577,
+    "windows": 33,
+    "hits": 1342,
+    "confident": true
+   },
+   {
+    "asset": "Kemal & Rob Data - Star Trails.mp3",
+    "start_seconds": 583.528,
+    "end_seconds": 869.824,
+    "speed": 1.0428617859619225,
+    "windows": 28,
+    "hits": 1103,
+    "confident": true
+   },
+   {
+    "asset": "Kraken - Side Effects (TeeBee Remix).mp3",
+    "start_seconds": 1291.608,
+    "end_seconds": 1547.52,
+    "speed": 1.003421281667715,
+    "windows": 26,
+    "hits": 1036,
+    "confident": true
+   },
+   {
+    "asset": "Kraken - Dominion.opus",
+    "start_seconds": 1574.552,
+    "end_seconds": 1919.696,
+    "speed": 1.0162324213361387,
+    "windows": 33,
+    "hits": 897,
+    "confident": true
+   },
+   {
+    "asset": "Skynet & Stakka - Clockwork.mp3",
+    "start_seconds": 1084.128,
+    "end_seconds": 1267.552,
+    "speed": 1.014061223558774,
+    "windows": 19,
+    "hits": 862,
+    "confident": true
+   },
+   {
+    "asset": "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/103-stakka_and_skynet-clockwork-sour.mp3",
+    "start_seconds": 1084.128,
+    "end_seconds": 1267.552,
+    "speed": 1.014061223558774,
+    "windows": 19,
+    "hits": 862,
+    "confident": true
+   },
+   {
+    "asset": "Skynet & Stakka - Pathogen.mp3",
+    "start_seconds": 904.544,
+    "end_seconds": 1067.096,
+    "speed": 1.0160047727012964,
+    "windows": 16,
+    "hits": 619,
+    "confident": true
+   },
+   {
+    "asset": "extra/A-Stakka_and_Skynet-Pathogen-sour.mp3",
+    "start_seconds": 904.544,
+    "end_seconds": 1067.096,
+    "speed": 1.0160047727012964,
+    "windows": 16,
+    "hits": 619,
+    "confident": true
+   },
+   {
+    "asset": "Stakka & Skynet feat. Kemal & Rob Data - Bios-Fear.mp3",
+    "start_seconds": 2600.2,
+    "end_seconds": 2619.696,
+    "speed": 1.008,
+    "windows": 2,
+    "hits": 25,
+    "confident": false
+   },
+   {
+    "asset": "extra/stakka_and_skynet-clockwork-udfr04cd-2002-sour/102-stakka_and_skynet_feat_kemal_and_rob_data-bios_fear-sour.mp3",
+    "start_seconds": 2600.2,
+    "end_seconds": 2619.696,
+    "speed": 1.008,
+    "windows": 2,
+    "hits": 25,
+    "confident": false
+   },
+   {
+    "asset": "extra/a-stakka_and_skynet-clockwork_(stakka_rmx)-sour.mp3",
+    "start_seconds": 1223.224,
+    "end_seconds": 1238.768,
+    "speed": 1.012,
+    "windows": 2,
+    "hits": 20,
+    "confident": false
+   },
+   {
+    "asset": "extra/d-dj_friction_and_nu_balancemovement_(stakka_and_tee_remix)-rfl.mp3",
+    "start_seconds": 3040.2,
+    "end_seconds": 3067.664,
+    "speed": 0.988,
+    "windows": 2,
+    "hits": 12,
+    "confident": false
+   },
+   {
+    "asset": "extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3",
+    "start_seconds": 3052.56,
+    "end_seconds": 3067.664,
+    "speed": 1.0058181818181817,
+    "windows": 2,
+    "hits": 11,
+    "confident": false
+   },
+   {
+    "asset": "extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3",
+    "start_seconds": 3034.032,
+    "end_seconds": 3057.736,
+    "speed": 1.009818181818182,
+    "windows": 2,
+    "hits": 11,
+    "confident": false
+   },
+   {
+    "asset": "extra/Kraken+Arkane - Dominion+Neuro - A - Dominion.mp3",
+    "start_seconds": 1543.464,
+    "end_seconds": 1566.056,
+    "speed": 1.014,
+    "windows": 2,
+    "hits": 10,
+    "confident": false
+   },
+   {
+    "asset": "extra/d-dj_friction_and_nu_balancemovement_(stakka_and_tee_remix)-rfl.mp3",
+    "start_seconds": 3100.616,
+    "end_seconds": 3125.872,
+    "speed": 0.988,
+    "windows": 2,
+    "hits": 9,
+    "confident": false
+   },
+   {
+    "asset": "extra/d-dj_friction_and_nu_balancemovement_(stakka_and_tee_remix)-rfl.mp3",
+    "start_seconds": 3254.92,
+    "end_seconds": 3268.136,
+    "speed": 0.988,
+    "windows": 2,
+    "hits": 9,
+    "confident": false
+   },
+   {
+    "asset": "extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3",
+    "start_seconds": 3023.728,
+    "end_seconds": 3036.08,
+    "speed": 1.004,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3",
+    "start_seconds": 3080.024,
+    "end_seconds": 3107.48,
+    "speed": 1.004,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3",
+    "start_seconds": 3061.488,
+    "end_seconds": 3075.224,
+    "speed": 1.0095,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/J-Technical_Itch_and_Decoder-Abduction-sour.mp3",
+    "start_seconds": 3210.144,
+    "end_seconds": 3224.192,
+    "speed": 1.0090000000000001,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/rawkuts-gridlok-rkt337-2001-sour/b-gridlok-soul_sucker-sour.mp3",
+    "start_seconds": 3143.008,
+    "end_seconds": 3158.816,
+    "speed": 1.016,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3",
+    "start_seconds": 3253.024,
+    "end_seconds": 3269.504,
+    "speed": 1.004,
+    "windows": 2,
+    "hits": 7,
+    "confident": false
+   },
+   {
+    "asset": "extra/A. D-Struct -- Merkaba.mp3",
+    "start_seconds": 3024.248,
+    "end_seconds": 3032.624,
+    "speed": 1.0091428571428571,
+    "windows": 2,
+    "hits": 7,
+    "confident": false
+   },
+   {
+    "asset": "extra/a-brockie_and_ed_solo-voices-sour.mp3",
+    "start_seconds": 3056.36,
+    "end_seconds": 3067.344,
+    "speed": 1.0034285714285713,
+    "windows": 2,
+    "hits": 7,
+    "confident": false
+   },
+   {
+    "asset": "extra/d-dj_friction_and_nu_balancemovement_(stakka_and_tee_remix)-rfl.mp3",
+    "start_seconds": 3231.056,
+    "end_seconds": 3246.848,
+    "speed": 0.9862857142857143,
+    "windows": 2,
+    "hits": 7,
+    "confident": false
+   },
+   {
+    "asset": "Ed Rush & Optical - Funktion.mp3",
+    "start_seconds": 3221.968,
+    "end_seconds": 3235.704,
+    "speed": 0.976,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "Ed Rush & Optical - Funktion.mp3",
+    "start_seconds": 3300.24,
+    "end_seconds": 3313.44,
+    "speed": 0.9860000000000001,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "Ed Rush & Optical - Wormhole.mp3",
+    "start_seconds": 3274.16,
+    "end_seconds": 3283.776,
+    "speed": 1.034,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/01 - Ed Rush & Optical - Funktion.mp3",
+    "start_seconds": 3221.968,
+    "end_seconds": 3235.704,
+    "speed": 0.976,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/01 - Ed Rush & Optical - Funktion.mp3",
+    "start_seconds": 3300.24,
+    "end_seconds": 3313.44,
+    "speed": 0.9860000000000001,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/01-muffler-bleak_(original_mix).mp3",
+    "start_seconds": 3093.072,
+    "end_seconds": 3115.384,
+    "speed": 1.006,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/06_-_skinnah_-_state_of_violance.mp3",
+    "start_seconds": 1955.856,
+    "end_seconds": 1964.088,
+    "speed": 0.9940000000000001,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/06_-_skinnah_-_state_of_violance.mp3",
+    "start_seconds": 2080.84,
+    "end_seconds": 2094.752,
+    "speed": 0.996,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/2. Bassrk - My Failure.mp3",
+    "start_seconds": 3131.344,
+    "end_seconds": 3158.8,
+    "speed": 0.996,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/A. D-Struct -- Merkaba.mp3",
+    "start_seconds": 3210.984,
+    "end_seconds": 3246.68,
+    "speed": 1.018,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/A. Pyro -- Time Is Broken.mp3",
+    "start_seconds": 3254.08,
+    "end_seconds": 3287.04,
+    "speed": 1.0,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/A. SKC -- Recharger.mp3",
+    "start_seconds": 3050.336,
+    "end_seconds": 3069.56,
+    "speed": 1.004,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/a-unknown-udfr014-(synthesis_vip)-sour.mp3",
+    "start_seconds": 2627.464,
+    "end_seconds": 2632.448,
+    "speed": 0.996,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/aph042 - aphrodite - ganja man/B - Aphrodite - Heat Haze.mp3",
+    "start_seconds": 3101.808,
+    "end_seconds": 3118.272,
+    "speed": 1.008,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/rawkuts-gridlok-rkt337-2001-sour/b-gridlok-soul_sucker-sour.mp3",
+    "start_seconds": 2207.208,
+    "end_seconds": 2218.192,
+    "speed": 1.016,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   }
+  ]
+ },
+ "razorjack-2003-03-29": {
+  "set": "razorjack-2003-03-29",
+  "design": "invariant-v0 triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit window=+-2 min-hits=3 line=4st span=2st shift=1bin per-asset=3 slopes=ladder=0.92..1.08/0.004",
+  "profile": "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3",
+  "rule": "confident: 12 hits in 3 windows; possible: 6 hits",
+  "duration_seconds": 2770.155125,
+  "fingerprints": 55247,
+  "analysis_seconds": 0.77830933,
+  "search_seconds": 1.2680415520000001,
+  "referenced": 7,
+  "identified": 7,
+  "wrong": 0,
+  "same_title": 0,
+  "tracks": [
+   {
+    "label": " 1. Kemal & Rob Data - Konspiracy",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 2. Future Cut - The Specialist",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/01-future_cut-the_specialist-trt.mp3",
+     "start_seconds": 150.552,
+     "end_seconds": 339.4,
+     "speed": 1.0475028025299964,
+     "windows": 19,
+     "hits": 840,
+     "confident": true
+    }
+   },
+   {
+    "label": " 3. Narcosis - Escape Route",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 4. Digital & Spirit - Phantom Force",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 5. Tee Bee - Two Faced",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/g-tee_bee-two_faced-sour.mp3",
+     "start_seconds": 901.528,
+     "end_seconds": 1099.456,
+     "speed": 1.0412874566204586,
+     "windows": 18,
+     "hits": 697,
+     "confident": true
+    }
+   },
+   {
+    "label": " 6. Omni Trio - Kinetic",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 7. Carlito & Addiction - Into Music",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/h-carlito_and_addiction-into_music-sour.mp3",
+     "start_seconds": 1471.248,
+     "end_seconds": 1749.16,
+     "speed": 1.0569870808334494,
+     "windows": 26,
+     "hits": 827,
+     "confident": true
+    }
+   },
+   {
+    "label": " 8. Omni Trio - Artificial Life (Harp Tune)",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 9. Total Science - Yvon Is On",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/c-total_science-yvon_is_on-sour.mp3",
+     "start_seconds": 1872.48,
+     "end_seconds": 2132.264,
+     "speed": 1.058145101388629,
+     "windows": 22,
+     "hits": 819,
+     "confident": true
+    }
+   },
+   {
+    "label": "10. Marcus Intalex & ST Files - Balderdash",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/d-marcus_intalex_and_s_t_files-balderdash-sour.mp3",
+     "start_seconds": 2123.672,
+     "end_seconds": 2418.992,
+     "speed": 1.0580703439614323,
+     "windows": 26,
+     "hits": 795,
+     "confident": true
+    }
+   },
+   {
+    "label": "11. Spirit - Out Of Control",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/b-spirit-out_of_control-sour.mp3",
+     "start_seconds": 2350.408,
+     "end_seconds": 2529.616,
+     "speed": 1.064524107048921,
+     "windows": 15,
+     "hits": 359,
+     "confident": true
+    }
+   },
+   {
+    "label": "12. DJ Hidden - Skektics",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/04_-_dj_hidden_-_skektics.mp3",
+     "start_seconds": 2536.056,
+     "end_seconds": 2638.56,
+     "speed": 1.0431966065423757,
+     "windows": 10,
+     "hits": 617,
+     "confident": true
+    }
+   }
+  ],
+  "wrong_identifications": [],
+  "false_candidates": [
+   {
+    "asset": "Fortran - Splinter.mp3",
+    "start_seconds": 201.456,
+    "end_seconds": 219.904,
+    "speed": 1.0704,
+    "windows": 2,
+    "hits": 10,
+    "confident": false
+   },
+   {
+    "asset": "extra/02_-_skinnah_-_figurehead.mp3",
+    "start_seconds": 236.408,
+    "end_seconds": 243.656,
+    "speed": 1.044,
+    "windows": 2,
+    "hits": 10,
+    "confident": false
+   },
+   {
+    "asset": "Ed Rush & Optical - Funktion.mp3",
+    "start_seconds": 195.208,
+    "end_seconds": 209.728,
+    "speed": 1.012,
+    "windows": 2,
+    "hits": 9,
+    "confident": false
+   },
+   {
+    "asset": "extra/01 - Ed Rush & Optical - Funktion.mp3",
+    "start_seconds": 195.208,
+    "end_seconds": 209.728,
+    "speed": 1.012,
+    "windows": 2,
+    "hits": 9,
+    "confident": false
+   },
+   {
+    "asset": "Ed Rush & Optical - Compound.mp3",
+    "start_seconds": 472.488,
+    "end_seconds": 484.984,
+    "speed": 1.074,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/2.Kemal - Bleed.mp3",
+    "start_seconds": 1821.736,
+    "end_seconds": 1832.832,
+    "speed": 1.08,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/a-mo_funk-slipstream-sour.mp3",
+    "start_seconds": 215.8,
+    "end_seconds": 238.208,
+    "speed": 1.056,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   }
+  ],
+  "detections": [
+   {
+    "asset": "extra/01-future_cut-the_specialist-trt.mp3",
+    "start_seconds": 150.552,
+    "end_seconds": 339.4,
+    "speed": 1.0475028025299964,
+    "windows": 19,
+    "hits": 840,
+    "confident": true
+   },
+   {
+    "asset": "extra/h-carlito_and_addiction-into_music-sour.mp3",
+    "start_seconds": 1471.248,
+    "end_seconds": 1749.16,
+    "speed": 1.0569870808334494,
+    "windows": 26,
+    "hits": 827,
+    "confident": true
+   },
+   {
+    "asset": "extra/c-total_science-yvon_is_on-sour.mp3",
+    "start_seconds": 1872.48,
+    "end_seconds": 2132.264,
+    "speed": 1.058145101388629,
+    "windows": 22,
+    "hits": 819,
+    "confident": true
+   },
+   {
+    "asset": "extra/d-marcus_intalex_and_s_t_files-balderdash-sour.mp3",
+    "start_seconds": 2123.672,
+    "end_seconds": 2418.992,
+    "speed": 1.0580703439614323,
+    "windows": 26,
+    "hits": 795,
+    "confident": true
+   },
+   {
+    "asset": "extra/g-tee_bee-two_faced-sour.mp3",
+    "start_seconds": 901.528,
+    "end_seconds": 1099.456,
+    "speed": 1.0412874566204586,
+    "windows": 18,
+    "hits": 697,
+    "confident": true
+   },
+   {
+    "asset": "extra/04_-_dj_hidden_-_skektics.mp3",
+    "start_seconds": 2536.056,
+    "end_seconds": 2638.56,
+    "speed": 1.0431966065423757,
+    "windows": 10,
+    "hits": 617,
+    "confident": true
+   },
+   {
+    "asset": "extra/b-spirit-out_of_control-sour.mp3",
+    "start_seconds": 2350.408,
+    "end_seconds": 2529.616,
+    "speed": 1.064524107048921,
+    "windows": 15,
+    "hits": 359,
+    "confident": true
+   },
+   {
+    "asset": "extra/04_-_dj_hidden_-_skektics.mp3",
+    "start_seconds": 2680.176,
+    "end_seconds": 2759.984,
+    "speed": 1.0431757506906065,
+    "windows": 5,
+    "hits": 303,
+    "confident": true
+   },
+   {
+    "asset": "extra/04_-_dj_hidden_-_skektics.mp3",
+    "start_seconds": 2650.6,
+    "end_seconds": 2669.264,
+    "speed": 1.0440000000000003,
+    "windows": 2,
+    "hits": 153,
+    "confident": false
+   },
+   {
+    "asset": "extra/g-tee_bee-two_faced-sour.mp3",
+    "start_seconds": 1101.424,
+    "end_seconds": 1168.952,
+    "speed": 1.041357272508979,
+    "windows": 5,
+    "hits": 99,
+    "confident": true
+   },
+   {
+    "asset": "extra/01-future_cut-the_specialist-trt.mp3",
+    "start_seconds": 341.76,
+    "end_seconds": 403.328,
+    "speed": 1.047875521299845,
+    "windows": 6,
+    "hits": 95,
+    "confident": true
+   },
+   {
+    "asset": "Fortran - Splinter.mp3",
+    "start_seconds": 201.456,
+    "end_seconds": 219.904,
+    "speed": 1.0704,
+    "windows": 2,
+    "hits": 10,
+    "confident": false
+   },
+   {
+    "asset": "extra/02_-_skinnah_-_figurehead.mp3",
+    "start_seconds": 236.408,
+    "end_seconds": 243.656,
+    "speed": 1.044,
+    "windows": 2,
+    "hits": 10,
+    "confident": false
+   },
+   {
+    "asset": "Ed Rush & Optical - Funktion.mp3",
+    "start_seconds": 195.208,
+    "end_seconds": 209.728,
+    "speed": 1.012,
+    "windows": 2,
+    "hits": 9,
+    "confident": false
+   },
+   {
+    "asset": "extra/01 - Ed Rush & Optical - Funktion.mp3",
+    "start_seconds": 195.208,
+    "end_seconds": 209.728,
+    "speed": 1.012,
+    "windows": 2,
+    "hits": 9,
+    "confident": false
+   },
+   {
+    "asset": "Ed Rush & Optical - Compound.mp3",
+    "start_seconds": 472.488,
+    "end_seconds": 484.984,
+    "speed": 1.074,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/2.Kemal - Bleed.mp3",
+    "start_seconds": 1821.736,
+    "end_seconds": 1832.832,
+    "speed": 1.08,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/a-mo_funk-slipstream-sour.mp3",
+    "start_seconds": 215.8,
+    "end_seconds": 238.208,
+    "speed": 1.056,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   },
+   {
+    "asset": "extra/h-carlito_and_addiction-into_music-sour.mp3",
+    "start_seconds": 1810.48,
+    "end_seconds": 1835.936,
+    "speed": 1.056,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   }
+  ]
+ },
+ "nocny-trans-vertical-2002-08-23": {
+  "set": "nocny-trans-vertical-2002-08-23",
+  "design": "invariant-v0 triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit window=+-2 min-hits=3 line=4st span=2st shift=1bin per-asset=3 slopes=ladder=0.92..1.08/0.004",
+  "profile": "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3",
+  "rule": "confident: 12 hits in 3 windows; possible: 6 hits",
+  "duration_seconds": 4007.92675,
+  "fingerprints": 80094,
+  "analysis_seconds": 1.153208735,
+  "search_seconds": 1.040864533,
+  "referenced": 9,
+  "identified": 9,
+  "wrong": 0,
+  "same_title": 0,
+  "tracks": [
+   {
+    "label": " 1. Drumsound & Simon Bassline Smith - Phoenix",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/[AA]_-_Phoenix.mp3",
+     "start_seconds": 1.056,
+     "end_seconds": 126.32,
+     "speed": 1.041574002201891,
+     "windows": 13,
+     "hits": 422,
+     "confident": true
+    }
+   },
+   {
+    "label": " 2. Trace & Fresh - Mutated (Version X)",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 3. Friction & Nu Balance - Final Judgement",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/a-dj_friction_and_nu_balance_final_judgement-rfl.mp3",
+     "start_seconds": 606.728,
+     "end_seconds": 879.744,
+     "speed": 1.022545069123262,
+     "windows": 26,
+     "hits": 552,
+     "confident": true
+    }
+   },
+   {
+    "label": " 4. Dieselboy - The Descent (Phunckateck VIP)",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 5. Bulletproof - Scarred",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/b-bulletproof-scarred-sour.mp3",
+     "start_seconds": 1134.544,
+     "end_seconds": 1318.792,
+     "speed": 1.0360326369845843,
+     "windows": 17,
+     "hits": 280,
+     "confident": true
+    }
+   },
+   {
+    "label": " 6. Dieselboy - Invid (E-Sassin VIP)",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 7. Kon.Rad - Mistaken Identity",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 8. Bulletproof - Nephelim (Konflict remix)",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": " 9. Bulletproof - Anthrax",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/a-bullet_proof-anthrax-sour.mp3",
+     "start_seconds": 2193.368,
+     "end_seconds": 2303.56,
+     "speed": 1.0351925070288244,
+     "windows": 10,
+     "hits": 54,
+     "confident": true
+    }
+   },
+   {
+    "label": "10. Cause 4 Concern - Blindside",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/e-cause_4_concern-blindside-sour.mp3",
+     "start_seconds": 2390.4,
+     "end_seconds": 2556.424,
+     "speed": 1.0446639376504607,
+     "windows": 15,
+     "hits": 270,
+     "confident": true
+    }
+   },
+   {
+    "label": "11. Decoder - Dead Fall",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/B_-_Decoder_-_Dead_Fall.mp3",
+     "start_seconds": 2551.816,
+     "end_seconds": 2788.496,
+     "speed": 1.0628626126251126,
+     "windows": 16,
+     "hits": 344,
+     "confident": true
+    }
+   },
+   {
+    "label": "12. The Kraft - Stab 2 Def",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": "13. Future Cut - Horns 2000",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/310-future_cut-horns_2000-sour.mp3",
+     "start_seconds": 2930.064,
+     "end_seconds": 3026.056,
+     "speed": 1.0609637573149049,
+     "windows": 9,
+     "hits": 156,
+     "confident": true
+    }
+   },
+   {
+    "label": "14. Klute - We R The Ones (VIP)",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": "15. Sonic - Cannibal",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": "16. Aquasky - Lords of Motion (Tech Itch Remix)",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/B-Aquasky-Lords_Of_Motion_(Technical_Itch_Remix)-sour.mp3",
+     "start_seconds": 3493.248,
+     "end_seconds": 3684.72,
+     "speed": 1.047037200898169,
+     "windows": 19,
+     "hits": 401,
+     "confident": true
+    }
+   },
+   {
+    "label": "17. ID - ID",
+    "referenced": false,
+    "identified": false,
+    "strongest_candidate": null
+   },
+   {
+    "label": "18. Mo-Funk - Slipstream",
+    "referenced": true,
+    "identified": true,
+    "strongest_candidate": {
+     "asset": "extra/a-mo_funk-slipstream-sour.mp3",
+     "start_seconds": 3910.12,
+     "end_seconds": 3994.624,
+     "speed": 1.043685454952867,
+     "windows": 9,
+     "hits": 202,
+     "confident": true
+    }
+   }
+  ],
+  "wrong_identifications": [],
+  "false_candidates": [
+   {
+    "asset": "extra/310-future_cut-horns_2000-sour.mp3",
+    "start_seconds": 2600.312,
+    "end_seconds": 2616.848,
+    "speed": 1.064,
+    "windows": 2,
+    "hits": 11,
+    "confident": false
+   },
+   {
+    "asset": "extra/b-spinor-mutant_storm-sour.mp3",
+    "start_seconds": 3603.216,
+    "end_seconds": 3629.84,
+    "speed": 1.052,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/09-muffler-downfall_(original_mix).mp3",
+    "start_seconds": 2773.504,
+    "end_seconds": 2785.488,
+    "speed": 1.034,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   }
+  ],
+  "detections": [
+   {
+    "asset": "extra/a-dj_friction_and_nu_balance_final_judgement-rfl.mp3",
+    "start_seconds": 606.728,
+    "end_seconds": 879.744,
+    "speed": 1.022545069123262,
+    "windows": 26,
+    "hits": 552,
+    "confident": true
+   },
+   {
+    "asset": "extra/[AA]_-_Phoenix.mp3",
+    "start_seconds": 1.056,
+    "end_seconds": 126.32,
+    "speed": 1.041574002201891,
+    "windows": 13,
+    "hits": 422,
+    "confident": true
+   },
+   {
+    "asset": "extra/B-Aquasky-Lords_Of_Motion_(Technical_Itch_Remix)-sour.mp3",
+    "start_seconds": 3493.248,
+    "end_seconds": 3684.72,
+    "speed": 1.047037200898169,
+    "windows": 19,
+    "hits": 401,
+    "confident": true
+   },
+   {
+    "asset": "extra/B_-_Decoder_-_Dead_Fall.mp3",
+    "start_seconds": 2551.816,
+    "end_seconds": 2788.496,
+    "speed": 1.0628626126251126,
+    "windows": 16,
+    "hits": 344,
+    "confident": true
+   },
+   {
+    "asset": "extra/b-bulletproof-scarred-sour.mp3",
+    "start_seconds": 1134.544,
+    "end_seconds": 1318.792,
+    "speed": 1.0360326369845843,
+    "windows": 17,
+    "hits": 280,
+    "confident": true
+   },
+   {
+    "asset": "extra/e-cause_4_concern-blindside-sour.mp3",
+    "start_seconds": 2390.4,
+    "end_seconds": 2556.424,
+    "speed": 1.0446639376504607,
+    "windows": 15,
+    "hits": 270,
+    "confident": true
+   },
+   {
+    "asset": "extra/a-mo_funk-slipstream-sour.mp3",
+    "start_seconds": 3910.12,
+    "end_seconds": 3994.624,
+    "speed": 1.043685454952867,
+    "windows": 9,
+    "hits": 202,
+    "confident": true
+   },
+   {
+    "asset": "extra/310-future_cut-horns_2000-sour.mp3",
+    "start_seconds": 2930.064,
+    "end_seconds": 3026.056,
+    "speed": 1.0609637573149049,
+    "windows": 9,
+    "hits": 156,
+    "confident": true
+   },
+   {
+    "asset": "extra/[AA]_-_Phoenix.mp3",
+    "start_seconds": 278.024,
+    "end_seconds": 382.088,
+    "speed": 1.0416317986221924,
+    "windows": 8,
+    "hits": 68,
+    "confident": true
+   },
+   {
+    "asset": "extra/a-bullet_proof-anthrax-sour.mp3",
+    "start_seconds": 2193.368,
+    "end_seconds": 2303.56,
+    "speed": 1.0351925070288244,
+    "windows": 10,
+    "hits": 54,
+    "confident": true
+   },
+   {
+    "asset": "extra/e-cause_4_concern-blindside-sour.mp3",
+    "start_seconds": 2293.968,
+    "end_seconds": 2327.016,
+    "speed": 1.0449349826394263,
+    "windows": 4,
+    "hits": 32,
+    "confident": true
+   },
+   {
+    "asset": "extra/a-bullet_proof-anthrax-sour.mp3",
+    "start_seconds": 2330.504,
+    "end_seconds": 2390.48,
+    "speed": 1.0357938217294331,
+    "windows": 4,
+    "hits": 22,
+    "confident": true
+   },
+   {
+    "asset": "extra/[AA]_-_Phoenix.mp3",
+    "start_seconds": 164.472,
+    "end_seconds": 188.32,
+    "speed": 1.041331985340416,
+    "windows": 3,
+    "hits": 21,
+    "confident": true
+   },
+   {
+    "asset": "extra/a-dj_friction_and_nu_balance_final_judgement-rfl.mp3",
+    "start_seconds": 884.936,
+    "end_seconds": 899.248,
+    "speed": 1.0222222222222221,
+    "windows": 2,
+    "hits": 18,
+    "confident": false
+   },
+   {
+    "asset": "extra/310-future_cut-horns_2000-sour.mp3",
+    "start_seconds": 2600.312,
+    "end_seconds": 2616.848,
+    "speed": 1.064,
+    "windows": 2,
+    "hits": 11,
+    "confident": false
+   },
+   {
+    "asset": "extra/b-spinor-mutant_storm-sour.mp3",
+    "start_seconds": 3603.216,
+    "end_seconds": 3629.84,
+    "speed": 1.052,
+    "windows": 2,
+    "hits": 8,
+    "confident": false
+   },
+   {
+    "asset": "extra/b-bulletproof-scarred-sour.mp3",
+    "start_seconds": 1115.464,
+    "end_seconds": 1122.912,
+    "speed": 1.026857142857143,
+    "windows": 2,
+    "hits": 7,
+    "confident": false
+   },
+   {
+    "asset": "extra/09-muffler-downfall_(original_mix).mp3",
+    "start_seconds": 2773.504,
+    "end_seconds": 2785.488,
+    "speed": 1.034,
+    "windows": 2,
+    "hits": 6,
+    "confident": false
+   }
+  ]
+ }
+}
