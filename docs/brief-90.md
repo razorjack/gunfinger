@@ -455,3 +455,32 @@ printed answer's recall and wrong answers beside):
   files are not byte-identical to the sweep's (MP3 tags name FFmpeg's
   libraries), but all 540 decode to the same samples as the sweep's own
   renders, so FFmpeg 8.1.3 and 9.0.2 encode this audio identically.
+
+## Group B's result (11:35-11:59) and T, frozen (12:00)
+
+Group A's matching frozen; each run fingerprinted seed 2026's 212 files on
+8 processors with a 2 GB heap (D8). Rough times (load 7-146: session 89 was
+building).
+
+| Run | Setting | Prints (206 files) | Index + cache | Store wall | Every answer, wrong (strongest) | S* | Recalled at S* |
+|---|---|--:|--:|--:|---|--:|--:|
+| A2.3 | default extraction | 2.82 M | 164 MB + (cache of 265) | | 382, 32 (11) | 12 | 378 |
+| B1.1 | `PANAKO_TIME_MAX_FILTER_SIZE=15` | 13.86 M | 849 + 438 MB | 3.2 min | 304, 2,387 (217) | 218 | 281 |
+| B1.2 | `PANAKO_TIME_MAX_FILTER_SIZE=10` | 0 | | 0.8 min | none | 1 | 0 |
+| B1.3 | `PANAKO_FREQ_MAX_FILTER_SIZE=51` | 33.60 M | 1,936 + 1,073 MB | 8.6 min | 371, 2,142 (28) | 29 | 368 |
+| B1.4 | `PANAKO_TRANSF_TIME_RESOLUTION=64` | 5.79 M | 313 + 184 MB | 6.3 min | 295, 599 (74) | 75 | 247 |
+
+- B1.2 decoded all 212 files and stored no print, with no error or
+  warning in its log: at a time filter of 10 Panako fingerprints nothing.
+- No B1 run beat its starting point (378), so stage B2 has no candidate
+  and does not run. Group B's choice: none.
+- **T, frozen**: Panako's defaults with `PANAKO_HIT_PART_DIVIDER=3`,
+  `PANAKO_MIN_SEC_WITH_MATCH=0`, `PANAKO_QUERY_RANGE=4`, the default
+  extraction (so the default index and cache serve T), at **S*_T = 12**.
+  Nothing below changes it.
+- The confirmation runs at the defaults and at T, all with a 2 GB heap
+  (no effect on matching; the defaults' monitor runs fit in 256 MB in
+  0150 but one heap for all is simpler). Sweeps on 8 processors (checked
+  identical to 1 on seed 2026); `monitor` runs (development and generated
+  mixes) on 1 processor, the configuration file's value, since the
+  processor check covered `query` only.
