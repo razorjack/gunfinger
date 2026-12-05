@@ -3,7 +3,7 @@
 
 use super::sweep::{NO_FILTER_STUDY, run_sweep};
 use crate::files::write_json;
-use crate::harness::{Harness, IndexVariant, UNCHANGED_INDEX};
+use crate::harness::{Engine, Harness, IndexVariant, UNCHANGED_INDEX};
 use crate::padding::Padding;
 use crate::provenance::Provenance;
 use crate::scan::{LeaveOut, SlotRun};
@@ -133,6 +133,14 @@ pub fn scan(harness: &Harness, jobs: usize, args: ScanArgs) -> Result<(), String
         None if !leave_out_slots.is_empty() => Some(LeaveOut::Slots(leave_out_slots)),
         None => None,
     };
+    if harness.search.engine == Engine::Invariant {
+        if leave_out.is_some() || !variant.suffix().is_empty() {
+            return Err(String::from(
+                "scan --engine invariant takes the set only: it leaves nothing out and adds nothing to the index",
+            ));
+        }
+        return super::invariant::scan(harness, &set, jobs);
+    }
     run_scan(harness, &set, leave_out.as_ref(), &variant, jobs)
 }
 

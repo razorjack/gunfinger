@@ -30,6 +30,9 @@ pub enum Pass {
     /// Each candidate's span analysed again at its fitted speed
     /// (`Matcher::Fitted`, the default).
     Fitted,
+    /// The invariant engine's search (ADR 0026): near-exact triplet hits
+    /// aligned on lines.
+    Invariant,
 }
 
 /// The thresholds of one pass.
@@ -79,6 +82,17 @@ pub const FITTED_RULE: Rule = Rule {
     min_possible_hits: MIN_POSSIBLE_HITS,
 };
 
+/// The invariant engine's provisional acceptance (brief 89), registered
+/// before its first sweep and not a product rule: three windows as the
+/// ladder's rules, and four hits a window, the upper of the "three or
+/// four" matches per identifier of Six & Leman (2014, §2.6). Its rule
+/// comes from the measured null, by the procedure of `docs/calibration.md`.
+pub const INVARIANT_RULE: Rule = Rule {
+    min_hits: 12,
+    min_windows: MIN_WINDOWS,
+    min_possible_hits: 6,
+};
+
 impl Pass {
     pub fn rule(self) -> Rule {
         match self {
@@ -88,6 +102,7 @@ impl Pass {
                 min_possible_hits: MIN_POSSIBLE_HITS,
             },
             Pass::Fitted => FITTED_RULE,
+            Pass::Invariant => INVARIANT_RULE,
         }
     }
 }

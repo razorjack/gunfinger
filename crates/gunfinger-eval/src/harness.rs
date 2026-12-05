@@ -57,11 +57,21 @@ pub struct Paths {
     /// for the other's title, and counts such credits apart.
     #[arg(long, default_value = "docs/same-titles.txt")]
     pub same_titles: PathBuf,
+    /// The invariant engine's store of the library (ADR 0026), as
+    /// `invariant-store` writes it: never the ladder's store.
+    #[arg(long, default_value = "work/invariant/peaks-262")]
+    pub invariant_peaks_dir: PathBuf,
 }
 
 /// How the harness searches, and where reports of other settings go.
 #[derive(clap::Args)]
 pub struct SearchOptions {
+    /// The matching engine (ADR 0026). `invariant` searches the store of
+    /// --invariant-peaks-dir with the invariant engine; it takes none of
+    /// the ladder's options below, and its reports go to
+    /// `reports/engine-invariant/`.
+    #[arg(long, global = true, value_enum, default_value_t = Engine::Ladder)]
+    pub engine: Engine,
     /// Rungs searched by sweep, scan, robust and regress; the default is
     /// `identify`'s. Reports of other ladders go to `reports/ladder-<name>/`,
     /// so that calibrate and regress read one ladder at a time.
@@ -143,6 +153,13 @@ pub struct OtherLibraryOptions {
     /// the index searched, as if pruned from the store (brief 88).
     #[arg(long, global = true, value_name = "FILE")]
     pub replay_leave_out: Option<PathBuf>,
+}
+
+/// The matching engine a command measures.
+#[derive(Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub enum Engine {
+    Ladder,
+    Invariant,
 }
 
 /// Whether runs with --other-peaks-dir use the saved index, as
@@ -279,6 +296,22 @@ impl Harness {
         PeakStore::open(&self.paths.peaks_dir).map_err(|error| error.to_string())
     }
 
+    /// The invariant engine's store, which must not be the ladder's.
+    pub fn invariant_store(&self) -> Result<PeakStore, String> {
+        let dir = &self.paths.invariant_peaks_dir;
+        let same = |a: &PathBuf, b: &PathBuf| match (a.canonicalize(), b.canonicalize()) {
+            (Ok(a), Ok(b)) => a == b,
+            _ => a == b,
+        };
+        if same(dir, &self.paths.peaks_dir) {
+            return Err(format!(
+                "{} is the ladder's store; the invariant engine keeps its own",
+                dir.display()
+            ));
+        }
+        PeakStore::open(dir).map_err(|error| error.to_string())
+    }
+
     /// The other library's store, which must exist.
     pub fn other_store(&self) -> Result<Option<PeakStore>, String> {
         let Some(dir) = &self.other.other_peaks_dir else {
@@ -348,6 +381,19 @@ impl Harness {
     }
 
     pub fn reports(&self) -> PathBuf {
+        match self.search.engine {
+            Engine::Ladder => self.ladder_reports(),
+            Engine::Invariant => self.paths.work.join("reports").join("engine-invariant"),
+        }
+    }
+
+    /// Whether a ladder option or another library moves the ladder's
+    /// reports away from `reports/`.
+    pub fn has_ladder_options(&self) -> bool {
+        self.ladder_reports() != self.paths.work.join("reports")
+    }
+
+    fn ladder_reports(&self) -> PathBuf {
         let mut reports = self.base_reports();
         if self.search.ladder != Ladder::Both {
             reports.push(format!("ladder-{}", self.search.ladder.name()));

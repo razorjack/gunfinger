@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 
 use crate::files::{read_lines, write_json};
-use crate::harness::{Harness, UNCHANGED_INDEX};
+use crate::harness::{Engine, Harness, UNCHANGED_INDEX};
 use crate::library_map::LibraryMap;
 use crate::matching::Matching;
 use crate::padding::{ExactCopies, Padding};
@@ -36,6 +36,12 @@ pub fn sweep(harness: &Harness, jobs: usize, args: SweepArgs) -> Result<(), Stri
         speeds,
         filter,
     } = args;
+    if harness.search.engine == Engine::Invariant {
+        if other_rips || speeds != sweep::Speeds::Sweep || !filter.suffix().is_empty() {
+            return Err(String::from("sweep --engine invariant takes --seed only"));
+        }
+        return super::invariant::sweep(harness, seed, jobs);
+    }
     run_sweep(harness, seed, other_rips, speeds, &filter, jobs)
 }
 

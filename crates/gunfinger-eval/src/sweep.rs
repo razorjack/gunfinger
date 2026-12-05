@@ -589,9 +589,26 @@ pub fn outcome(
     own_title: &BTreeSet<String>,
     verified: Option<Verification>,
 ) -> Outcome {
-    let asset = &index.asset(detection.asset).path;
+    outcome_of(
+        &index.asset(detection.asset).path,
+        detection,
+        own_cluster,
+        own_title,
+        verified,
+    )
+}
+
+/// `outcome`, for a detection of the file `asset` names in either
+/// engine's index.
+pub fn outcome_of(
+    asset: &str,
+    detection: &Detection,
+    own_cluster: &BTreeSet<String>,
+    own_title: &BTreeSet<String>,
+    verified: Option<Verification>,
+) -> Outcome {
     Outcome {
-        asset: asset.clone(),
+        asset: asset.to_owned(),
         correct: own_cluster.contains(original_path(asset)),
         same_title: own_title.contains(original_path(asset)),
         confident: detection.evidence.is_confident(),

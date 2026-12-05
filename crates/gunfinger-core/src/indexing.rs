@@ -8,10 +8,10 @@ use std::thread;
 use std::time::Duration;
 
 use crate::decode::{Decoder, Excerpt};
+use crate::engine::Engine;
 use crate::index::{HashedRecord, Index, IndexError};
 use crate::library::{Asset, Library};
 use crate::parallel::map_in_order;
-use crate::peaks::extract_peaks;
 use crate::profile::Profile;
 use crate::store::{
     PeakRecord, PeakStore, RecordHeader, SkipNote, SkipReason, StoreError, TagNote, fnv1a,
@@ -122,8 +122,21 @@ pub fn index_library(
     options: &IndexingOptions,
     report: impl Fn(&Asset, &Outcome) + Sync,
 ) -> Vec<Outcome> {
+    index_library_for(library, store, &Engine::Ladder(*profile), options, report)
+}
+
+/// `index_library` for either engine: the store is brought up to date with
+/// the records of `engine`'s front end (ADR 0026). A store holds one
+/// engine's records.
+pub fn index_library_for(
+    library: &Library,
+    store: &PeakStore,
+    engine: &Engine,
+    options: &IndexingOptions,
+    report: impl Fn(&Asset, &Outcome) + Sync,
+) -> Vec<Outcome> {
     map_in_order(&library.assets, options.jobs, |asset| {
-        let outcome = index_asset(library, asset, store, profile, options);
+        let outcome = index_asset(library, asset, store, engine, options);
         report(asset, &outcome);
         outcome
     })
@@ -133,11 +146,12 @@ fn index_asset(
     library: &Library,
     asset: &Asset,
     store: &PeakStore,
-    profile: &Profile,
+    engine: &Engine,
     options: &IndexingOptions,
 ) -> Outcome {
     let path = library.absolute_path(asset);
-    if store.has_current(asset, profile) {
+    let profile_id = engine.record_profile();
+    if store.has_current_under(asset, &profile_id) {
         if let Err(error) = store.forget_skip(&asset.path) {
             return Outcome::Failed {
                 reason: error.to_string(),
@@ -184,7 +198,7 @@ fn index_asset(
         start: None,
         duration: Some(length.max + Duration::from_secs(1)),
     };
-    let audio = match options.decoder.decode(&path, profile.sample_rate, excerpt) {
+    let audio = match options.decoder.decode(&path, engine.sample_rate(), excerpt) {
         Ok(audio) => audio,
         Err(error) => {
             let reason = error.to_string();
@@ -206,11 +220,11 @@ fn index_asset(
     }
     let record = PeakRecord {
         header: RecordHeader {
-            profile: profile.id(),
+            profile: profile_id,
             source: asset.clone(),
             duration_seconds: audio.duration().as_secs_f64(),
         },
-        peaks: extract_peaks(&audio.samples, profile),
+        peaks: engine.peaks(&audio.samples),
     };
     if let Err(error) = store.save(&record) {
         return Outcome::Failed {
@@ -271,13 +285,23 @@ pub fn load_records(
     profile: &Profile,
     excluded: &BTreeSet<String>,
 ) -> (Vec<PeakRecord>, Vec<StoreError>) {
+    load_records_under(library, store, &profile.id(), excluded)
+}
+
+/// `load_records`, for the profile with this identifier: either engine's.
+pub fn load_records_under(
+    library: &Library,
+    store: &PeakStore,
+    profile_id: &str,
+    excluded: &BTreeSet<String>,
+) -> (Vec<PeakRecord>, Vec<StoreError>) {
     let mut records = Vec::new();
     let mut problems = Vec::new();
     for asset in &library.assets {
         if excluded.contains(&asset.path) {
             continue;
         }
-        match store.load(asset, profile) {
+        match store.load_under(asset, profile_id) {
             Ok(record) => records.push(record),
             Err(problem) => problems.push(problem),
         }

@@ -16,11 +16,13 @@ for scope and rules.
 
 - [x] 1. The design note committed before any engine code; the turn ends
   with a summary and the points for a second opinion
-- [ ] 2. Version 0 in `gunfinger-core` (front end, event points and their
+- [x] 2. Version 0 in `gunfinger-core` (front end, event points and their
   store, triplet hashes, index, matcher), tested; `--engine` in the
-  harness
-- [ ] 3. The review (Codex `gpt-6.2-astra`, high; Opus 5.5 high if a
-  usage limit stops it), the fixes, the commit
+  harness (`sweep`, `scan`, `query-cost`), with `invariant-store`,
+  `invariant-stats`, `event-density` and `event-survival`
+- [x] 3. The review (Codex `gpt-6.2-astra`, high; no usage limit), its
+  ten findings fixed (the brief lists them), `scripts/check.sh` green,
+  the commit
 - [ ] 4a. Event points and hashes without a search (0299), registered
   first
 - [ ] 4b. The invariant store of the 262-track library and its index

@@ -56,7 +56,7 @@ pub(super) fn design() -> String {
 
 /// Hits of one asset along one line within one window.
 #[derive(Debug, Clone, PartialEq)]
-pub(super) struct Line {
+pub(crate) struct Line {
     pub asset: AssetId,
     pub window: u32,
     /// The rung the line was found on.

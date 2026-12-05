@@ -1,0 +1,400 @@
+//! From hits to lines: the invariant engine's alignment check.
+//!
+//! A hit is a query fingerprint that met a reference posting. Hits of one
+//! asset in one window of query time are aligned when they lie on one line
+//! `reference time = slope * query time + offset` and share one shift of
+//! pitch (Six & Leman 2014, §2.6, step 6). Six (2021, §2) fits the line by
+//! regression and accepts hits within a margin of it. Here every speed of
+//! the ladder is tried as the slope instead, and the hits within the
+//! margin counted: a hit off the line cannot pull it, as it would pull a
+//! regression. The lines are the ladder engine's (`search::lines::Line`),
+//! so its chains join them across windows.
+
+use super::profile::Profile;
+use crate::index::AssetId;
+use crate::profile::Profile as LadderProfile;
+use crate::search::Line;
+use crate::speed::Playback;
+
+/// Fewer hits of an asset in a window are chance (the 2014 paper: "a
+/// threshold of three or four suffices"), and no line is looked for.
+pub(super) const MIN_LINE_HITS: usize = 3;
+/// A line's hits have offsets within this many steps of each other: 32 ms,
+/// the ladder's line span.
+const LINE_SPAN_STEPS: f64 = 4.0;
+/// A hit's own time factor (its triplet's span in the reference over that
+/// in the query) agrees with a slope when the spans differ by at most this
+/// many steps after scaling: each span is read to the step.
+const SPAN_TOLERANCE_STEPS: f64 = 2.0;
+/// A line's hits share a shift of pitch to within this many bins: each
+/// anchor's bin is read to the bin.
+const SHIFT_TOLERANCE_BINS: i32 = 1;
+/// A repeated section matches its reference at several offsets; keep a
+/// few, as the ladder does.
+const MAX_LINES_PER_ASSET: usize = 3;
+
+pub(super) fn design() -> String {
+    format!(
+        "min-hits={MIN_LINE_HITS} line={LINE_SPAN_STEPS}st span={SPAN_TOLERANCE_STEPS}st shift={SHIFT_TOLERANCE_BINS}bin per-asset={MAX_LINES_PER_ASSET}"
+    )
+}
+
+/// A query fingerprint and a reference posting its hash met.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) struct Hit {
+    pub asset: AssetId,
+    /// The window of query time the query's anchor lies in.
+    pub window: u32,
+    /// The anchors' steps in the query and in the reference.
+    pub query_step: u32,
+    pub reference_step: u32,
+    /// The triplets' spans `t3 - t1` in the query and in the reference.
+    pub query_span: u32,
+    pub reference_span: u32,
+    /// The query anchor's bin minus the reference anchor's.
+    pub shift_bins: i32,
+}
+
+/// The lines of `hits`, sorted by asset and window: for each asset and
+/// window, up to `MAX_LINES_PER_ASSET` lines on hits no stronger line of
+/// them took, each of `MIN_LINE_HITS` hits or more. `slopes` are the
+/// speeds tried.
+pub(super) fn lines(hits: &mut [Hit], profile: &Profile, slopes: &[f64]) -> Vec<Line> {
+    hits.sort_unstable();
+    let mut lines = Vec::new();
+    for group in hits.chunk_by(|a, b| (a.asset, a.window) == (b.asset, b.window)) {
+        let mut left = group.to_vec();
+        for _ in 0..MAX_LINES_PER_ASSET {
+            let Some(alignment) = best_alignment(&left, slopes) else {
+                break;
+            };
+            lines.push(line_of(&left, &alignment, profile));
+            let mut position = 0;
+            left.retain(|_| {
+                position += 1;
+                !alignment.members.contains(&(position - 1))
+            });
+        }
+    }
+    lines
+}
+
+/// Hits lying on one line of slope `slope` with one shift of pitch.
+struct Alignment {
+    slope: f64,
+    /// Their positions among the hits searched.
+    members: Vec<usize>,
+    /// The most frequent shift of pitch among the line's hits, in bins.
+    shift_bins: i32,
+    /// How far apart their offsets lie, in steps.
+    spread: f64,
+}
+
+/// The alignment with the most hits over all slopes, the tightest of
+/// equals and then the slowest, when it has `MIN_LINE_HITS` hits.
+fn best_alignment(hits: &[Hit], slopes: &[f64]) -> Option<Alignment> {
+    if hits.len() < MIN_LINE_HITS {
+        return None;
+    }
+    let mut best: Option<Alignment> = None;
+    for &slope in slopes {
+        let found = alignment_at(hits, slope);
+        let better = best.as_ref().is_none_or(|best| {
+            found.members.len() > best.members.len()
+                || (found.members.len() == best.members.len() && found.spread < best.spread)
+        });
+        if better {
+            best = Some(found);
+        }
+    }
+    best.filter(|best| best.members.len() >= MIN_LINE_HITS)
+}
+
+/// The largest set of `hits` aligned at `slope`. Of the hits whose own
+/// time factor agrees with the slope, every cluster of offsets within
+/// `LINE_SPAN_STEPS` is reduced to the hits near its most frequent shift
+/// of pitch; the cluster that keeps the most hits wins, the tightest of
+/// equals, then the one with the lowest offsets. Clusters are compared
+/// after the shift's filter: a cluster of many hits with scattered shifts
+/// must not hide a smaller one whose hits agree.
+fn alignment_at(hits: &[Hit], slope: f64) -> Alignment {
+    let mut offsets: Vec<(f64, usize)> = hits
+        .iter()
+        .enumerate()
+        .filter(|(_, hit)| {
+            let scaled = slope * f64::from(hit.query_span);
+            (f64::from(hit.reference_span) - scaled).abs() <= SPAN_TOLERANCE_STEPS
+        })
+        .map(|(position, hit)| (offset(hit, slope), position))
+        .collect();
+    offsets.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+    let mut best = Alignment {
+        slope,
+        members: Vec::new(),
+        shift_bins: 0,
+        spread: 0.0,
+    };
+    let mut end = 0;
+    let mut last_end = 0;
+    for start in 0..offsets.len() {
+        while end < offsets.len() && offsets[end].0 - offsets[start].0 <= LINE_SPAN_STEPS {
+            end += 1;
+        }
+        // A cluster that ends where the one before it ended lies inside it.
+        if start > 0 && end == last_end {
+            continue;
+        }
+        last_end = end;
+        let found = of_one_shift(hits, &offsets[start..end], slope);
+        if found.members.len() > best.members.len()
+            || (found.members.len() == best.members.len() && found.spread < best.spread)
+        {
+            best = found;
+        }
+    }
+    best
+}
+
+/// The hits of `cluster` (offsets in order, with the hits' positions)
+/// near the cluster's most frequent shift of pitch.
+fn of_one_shift(hits: &[Hit], cluster: &[(f64, usize)], slope: f64) -> Alignment {
+    let shift_bins = most_frequent_shift(cluster.iter().map(|&(_, hit)| hits[hit].shift_bins));
+    let aligned: Vec<(f64, usize)> = cluster
+        .iter()
+        .copied()
+        .filter(|&(_, hit)| (hits[hit].shift_bins - shift_bins).abs() <= SHIFT_TOLERANCE_BINS)
+        .collect();
+    Alignment {
+        slope,
+        shift_bins,
+        spread: match (aligned.first(), aligned.last()) {
+            (Some(first), Some(last)) => last.0 - first.0,
+            _ => 0.0,
+        },
+        members: aligned.into_iter().map(|(_, hit)| hit).collect(),
+    }
+}
+
+/// Where a hit puts the reference at query time 0 on a line of slope
+/// `slope`, in steps.
+fn offset(hit: &Hit, slope: f64) -> f64 {
+    f64::from(hit.reference_step) - slope * f64::from(hit.query_step)
+}
+
+/// The value most of `shifts` take; of equally frequent ones, the nearest
+/// to no shift, then the lower. 0 when there are none.
+fn most_frequent_shift(shifts: impl Iterator<Item = i32>) -> i32 {
+    let mut sorted: Vec<i32> = shifts.collect();
+    sorted.sort_unstable();
+    sorted
+        .chunk_by(|a, b| a == b)
+        .max_by(|a, b| {
+            a.len()
+                .cmp(&b.len())
+                .then(b[0].abs().cmp(&a[0].abs()))
+                .then(b[0].cmp(&a[0]))
+        })
+        .map_or(0, |most| most[0])
+}
+
+/// The line of an alignment's hits, in the ladder's frames.
+fn line_of(hits: &[Hit], alignment: &Alignment, profile: &Profile) -> Line {
+    let members = || alignment.members.iter().map(|&member| &hits[member]);
+    let query_steps = || members().map(|hit| f64::from(hit.query_step));
+    let mean_offset = members()
+        .map(|hit| offset(hit, alignment.slope))
+        .sum::<f64>()
+        / members().count() as f64;
+    let first = &hits[alignment.members[0]];
+    Line {
+        asset: first.asset,
+        window: first.window,
+        speed: alignment.slope,
+        playback: playback(alignment.shift_bins, alignment.slope, profile),
+        offset: ladder_frames(profile, mean_offset),
+        hits: alignment.members.len() as u32,
+        first: ladder_frames(profile, query_steps().fold(f64::INFINITY, f64::min)),
+        last: ladder_frames(profile, query_steps().fold(f64::NEG_INFINITY, f64::max)),
+    }
+}
+
+/// How the line's audio was played, read from its shift of pitch. A
+/// turntable at speed `s` raises every frequency by `log2(s)` octaves;
+/// key lock changes the tempo and leaves the pitch. Key-locked when the
+/// shift is nearer none than the turntable's.
+fn playback(shift_bins: i32, slope: f64, profile: &Profile) -> Playback {
+    let shift = f64::from(shift_bins);
+    if shift.abs() < (shift - profile.bins_shifted(slope)).abs() {
+        Playback::KeyLocked
+    } else {
+        Playback::Turntable
+    }
+}
+
+/// `steps` of the invariant engine's time in the ladder engine's frames,
+/// the unit of a line and of the chains' tolerances.
+pub(super) fn ladder_frames(profile: &Profile, steps: f64) -> f64 {
+    LadderProfile::CURRENT.frames(profile.seconds(steps))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const PROFILE: Profile = Profile::Q_OF_72_BINS;
+    const SLOPES: [f64; 5] = [0.92, 0.96, 1.0, 1.04, 1.08];
+
+    /// A hit of a play at `speed` that starts `start` steps into the
+    /// reference: its anchor at `query_step`, its triplet spanning
+    /// `query_span` steps of the query.
+    fn hit(query_step: u32, query_span: u32, speed: f64, start: f64, shift_bins: i32) -> Hit {
+        Hit {
+            asset: AssetId(4),
+            window: 0,
+            query_step,
+            reference_step: (start + speed * f64::from(query_step)).round() as u32,
+            query_span,
+            reference_span: (speed * f64::from(query_span)).round() as u32,
+            shift_bins,
+        }
+    }
+
+    #[test]
+    fn hits_of_a_faster_play_form_a_line_at_its_speed_and_offset() {
+        // 4% faster on a turntable: 72 log2(1.04) = 4.07 bins up.
+        let mut hits: Vec<Hit> = [100, 250, 420, 610, 800, 1100]
+            .into_iter()
+            .map(|step| hit(step, 90, 1.04, 5000.0, 4))
+            .collect();
+
+        let lines = lines(&mut hits, &PROFILE, &SLOPES);
+
+        assert_eq!(lines.len(), 1);
+        let line = &lines[0];
+        assert_eq!(line.asset, AssetId(4));
+        assert_eq!(line.speed, 1.04);
+        assert_eq!(line.hits, 6);
+        assert_eq!(line.playback, Playback::Turntable);
+        // Two steps are one of the ladder's frames.
+        assert_eq!(line.first, 50.0);
+        assert_eq!(line.last, 550.0);
+        assert!((line.offset - 2500.0).abs() < 0.5);
+        assert!((line.reference_frame_at(550.0) - (2500.0 + 1.04 * 550.0)).abs() < 0.5);
+    }
+
+    #[test]
+    fn a_tempo_change_without_a_shift_of_pitch_is_key_locked() {
+        let mut hits: Vec<Hit> = [100, 250, 420, 610]
+            .into_iter()
+            .map(|step| hit(step, 90, 1.04, 5000.0, 0))
+            .collect();
+
+        let lines = lines(&mut hits, &PROFILE, &SLOPES);
+
+        assert_eq!(lines.len(), 1);
+        assert_eq!(lines[0].speed, 1.04);
+        assert_eq!(lines[0].playback, Playback::KeyLocked);
+    }
+
+    #[test]
+    fn two_hits_are_no_line_and_hits_off_the_line_are_left_out() {
+        let mut two: Vec<Hit> = [100, 250]
+            .into_iter()
+            .map(|step| hit(step, 90, 1.0, 5000.0, 0))
+            .collect();
+        assert!(lines(&mut two, &PROFILE, &SLOPES).is_empty());
+
+        let mut hits: Vec<Hit> = [100, 250, 420, 610]
+            .into_iter()
+            .map(|step| hit(step, 90, 1.0, 5000.0, 0))
+            .collect();
+        // Elsewhere in the reference, alone.
+        hits.push(hit(300, 90, 1.0, 9000.0, 0));
+        // On the line in time, but nine bins away in pitch.
+        hits.push(hit(500, 90, 1.0, 5000.0, 9));
+        // On the line by its anchors, but its triplet is 8% shorter in
+        // the reference, as no slope near 1 allows.
+        hits.push(Hit {
+            reference_span: 83,
+            ..hit(700, 90, 1.0, 5000.0, 0)
+        });
+
+        let found = lines(&mut hits, &PROFILE, &SLOPES);
+
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].hits, 4);
+        assert_eq!(found[0].speed, 1.0);
+    }
+
+    #[test]
+    fn a_cluster_of_scattered_shifts_does_not_hide_a_smaller_one_that_agrees() {
+        // Four hits at one offset, each with its own shift of pitch.
+        let mut hits: Vec<Hit> = [(100, 0), (250, 4), (420, 8), (610, 12)]
+            .into_iter()
+            .map(|(step, shift)| hit(step, 90, 1.0, 5000.0, shift))
+            .collect();
+        // Three at another offset that share one.
+        hits.extend(
+            [150, 300, 500]
+                .into_iter()
+                .map(|step| hit(step, 90, 1.0, 7000.0, 0)),
+        );
+
+        let found = lines(&mut hits, &PROFILE, &SLOPES);
+
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].hits, 3);
+        assert_eq!(found[0].offset, 3500.0);
+    }
+
+    #[test]
+    fn hits_one_bin_and_a_few_steps_off_still_count() {
+        let mut hits: Vec<Hit> = [100, 250, 420, 610]
+            .into_iter()
+            .map(|step| hit(step, 90, 1.0, 5000.0, 0))
+            .collect();
+        hits[1].shift_bins = 1;
+        hits[2].reference_step += 3;
+        hits[3].reference_span += 2;
+
+        let found = lines(&mut hits, &PROFILE, &SLOPES);
+
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].hits, 4);
+    }
+
+    #[test]
+    fn a_repeated_section_gives_a_line_per_offset_and_each_window_its_own() {
+        let mut hits: Vec<Hit> = [100, 250, 420, 610, 800]
+            .into_iter()
+            .map(|step| hit(step, 90, 1.0, 5000.0, 0))
+            .collect();
+        // The same section 1,000 steps later in the reference.
+        hits.extend(
+            [150, 300, 500]
+                .into_iter()
+                .map(|step| hit(step, 90, 1.0, 6000.0, 0)),
+        );
+        // And the play going on in the next window.
+        hits.extend([1300, 1500, 1700].into_iter().map(|step| Hit {
+            window: 1,
+            ..hit(step, 90, 1.0, 5000.0, 0)
+        }));
+
+        let found = lines(&mut hits, &PROFILE, &SLOPES);
+
+        let summary: Vec<(u32, u32, f64)> = found
+            .iter()
+            .map(|line| (line.window, line.hits, line.offset))
+            .collect();
+        assert_eq!(summary, [(0, 5, 2500.0), (0, 3, 3000.0), (1, 3, 2500.0)]);
+    }
+
+    #[test]
+    fn the_most_frequent_shift_wins_and_ties_go_to_the_smaller_shift() {
+        assert_eq!(most_frequent_shift([4, 4, 5, 3, 4].into_iter()), 4);
+        assert_eq!(most_frequent_shift([2, -1, 2, -1].into_iter()), -1);
+        assert_eq!(most_frequent_shift([1, -1].into_iter()), -1);
+        assert_eq!(most_frequent_shift(std::iter::empty()), 0);
+    }
+}

@@ -63,6 +63,24 @@ brief. <https://backoffice.biblio.ugent.be/download/8726851/8726856>
 - §3, figure 2: the top-1 true positive rate for 20 s queries sped up by
   10% rose from 18% (2014 version) to 83%.
 - Gunfinger: roadmap, "Evidence beyond exact pair hashes".
+- The invariant engine (ADR 0026) is written from this paper and Six &
+  Leman 2014 alone; what each specifies and leaves open is in
+  `docs/research/2026-12-05-invariant-engine-design.md`.
+
+**Brown 1991** and **Brown & Puckette 1992.** J. C. Brown, "Calculation
+of a constant Q spectral transform," J. Acoust. Soc. Am. 89(1), 1991;
+J. C. Brown and M. S. Puckette, "An efficient algorithm for the
+calculation of a constant Q transform," J. Acoust. Soc. Am. 92(5), 1992.
+Not read again in session 89: used as the method is generally known.
+
+- 1991: a transform whose bins are spaced geometrically with one Q,
+  `1 / (2^(1/b) - 1)` for `b` bins per octave, each bin a window of `Q`
+  periods of its frequency. The invariant engine's atoms and both
+  candidates for Q (`invariant/profile.rs`).
+- 1992: the same transform from one FFT per frame and a sparse spectral
+  kernel per bin. The invariant engine's transform
+  (`invariant/transform.rs`), chosen because the core's FFT crate has
+  real transforms only.
 
 **Sonnleitner & Widmer 2016** (Qfp). R. Sonnleitner and G. Widmer,
 "Robust Quad-Based Audio Fingerprinting," IEEE/ACM Transactions on

@@ -1,0 +1,1050 @@
+//! The invariant engine (ADR 0026) in the harness: its store of the
+//! library, the statistics of its index, and its runs of the sweep, of a
+//! set's scan and of the cost per query, beside the ladder's.
+
+pub mod survival;
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use gunfinger_core::decode::{Decoder, Excerpt, decode};
+use gunfinger_core::engine::Engine;
+use gunfinger_core::indexing::{
+    IndexingOptions, Outcome as Indexed, TrackLength, index_library_for, load_records_under,
+};
+use gunfinger_core::invariant::{self, FrontEnd, Index, Profile};
+use gunfinger_core::library::Library;
+use gunfinger_core::parallel::map_in_order;
+use gunfinger_core::search::Detection;
+use gunfinger_core::store::{PeakRecord, PeakStore, Stored};
+use serde::Serialize;
+
+use crate::clusters::Clusters;
+use crate::manifest::{Referable, load_set};
+use crate::rng::Rng;
+use crate::scoring::{Found, score};
+use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, SweepReport};
+use crate::titles::SameTitles;
+
+/// The profile the harness's invariant runs use: until experiment 0299
+/// decides between the two atom lengths, the longer.
+pub const PROFILE: Profile = Profile::Q_OF_72_BINS;
+
+/// What `invariant-store` did.
+#[derive(Serialize)]
+pub struct StoreBuilt {
+    pub profile: String,
+    pub files: usize,
+    pub extracted: usize,
+    pub up_to_date: usize,
+    pub failed: Vec<String>,
+    pub event_points: usize,
+    pub wall_seconds: f64,
+}
+
+/// Brings `store` up to date with the event points of every library file.
+/// `store` must hold no record of the ladder's, of any file.
+pub fn build_store(
+    library: &Library,
+    store: &PeakStore,
+    jobs: usize,
+) -> Result<StoreBuilt, String> {
+    // Whatever the files' state: a record of another engine at a file's
+    // path would be written over.
+    let foreign = store
+        .survey()
+        .map_err(|error| error.to_string())?
+        .into_iter()
+        .find_map(|stored| match stored {
+            Stored::Record { header, .. } if !header.profile.starts_with(Profile::RECORDS) => {
+                Some(header)
+            }
+            _ => None,
+        });
+    if let Some(header) = foreign {
+        return Err(format!(
+            "{} holds a record of {} that is not of event points (`{}`); the invariant engine keeps a store of its own",
+            store.dir().display(),
+            header.source.path,
+            header.profile
+        ));
+    }
+    store
+        .claim_library(&library.root)
+        .map_err(|error| error.to_string())?;
+    let engine = Engine::Invariant(FrontEnd::new(PROFILE));
+    let options = IndexingOptions {
+        jobs,
+        // Every library file, as the harness reads the ladder's store.
+        length: TrackLength {
+            min: Duration::ZERO,
+            max: Duration::from_secs(24 * 3600),
+        },
+        retry_skipped: true,
+        decoder: Decoder::default(),
+    };
+    let started = Instant::now();
+    let outcomes = index_library_for(library, store, &engine, &options, |_, _| {});
+    let mut built = StoreBuilt {
+        profile: engine.record_profile(),
+        files: library.assets.len(),
+        extracted: 0,
+        up_to_date: 0,
+        failed: Vec::new(),
+        event_points: 0,
+        wall_seconds: started.elapsed().as_secs_f64(),
+    };
+    for (asset, outcome) in library.assets.iter().zip(&outcomes) {
+        match outcome {
+            Indexed::Extracted { peaks } => {
+                built.extracted += 1;
+                built.event_points += peaks;
+            }
+            Indexed::UpToDate | Indexed::Tagged => built.up_to_date += 1,
+            Indexed::Rejected(reason) | Indexed::Remembered(reason) => {
+                built.failed.push(format!("{}: {reason}", asset.path));
+            }
+            Indexed::Failed { reason } => built.failed.push(format!("{}: {reason}", asset.path)),
+        }
+    }
+    Ok(built)
+}
+
+/// The store's records of the library, every file's: a store that lacks
+/// some would lower every count measured on it.
+pub fn records(library: &Library, store: &PeakStore) -> Result<Vec<PeakRecord>, String> {
+    let (records, problems) = load_records_under(library, store, &PROFILE.id(), &BTreeSet::new());
+    match problems.first() {
+        Some(first) => Err(format!(
+            "{} lacks current records of {} library files ({first}); run `invariant-store` first",
+            store.dir().display(),
+            problems.len()
+        )),
+        None => Ok(records),
+    }
+}
+
+/// The index of `records` and the seconds it took to build.
+fn build_index(records: &[PeakRecord]) -> Result<(Index, f64), String> {
+    let started = Instant::now();
+    let index = Index::build(records, &PROFILE).map_err(|error| error.to_string())?;
+    Ok((index, started.elapsed().as_secs_f64()))
+}
+
+/// The statistics of the store and its index (experiment 0300).
+#[derive(Serialize)]
+pub struct IndexStats {
+    pub profile: String,
+    pub design: String,
+    pub files: usize,
+    pub audio_seconds: f64,
+    pub event_points: usize,
+    pub event_points_per_second: f64,
+    pub postings: usize,
+    pub postings_per_second: f64,
+    pub index_bytes: usize,
+    pub bytes_per_posting: f64,
+    pub build_seconds: f64,
+    pub buckets: usize,
+    pub buckets_in_use: usize,
+    /// Postings per bucket in use: mean, median, 99th percentile, largest.
+    pub mean_bucket: f64,
+    pub median_bucket: usize,
+    pub p99_bucket: usize,
+    pub largest_bucket: usize,
+    /// Share of the postings in the fullest 1% of all buckets.
+    pub share_in_fullest_percent: f64,
+    /// The postings a lookup reads, averaged over lookups of the index's
+    /// own hashes: the bucket's postings within the ratio's window.
+    pub mean_postings_per_lookup: f64,
+    pub octaves: Vec<Octave>,
+}
+
+/// One octave's share of the event points and of the triplets hashed (by
+/// the anchor's bin).
+#[derive(Serialize)]
+pub struct Octave {
+    pub from_hz: f64,
+    pub event_points: usize,
+    pub triplets: usize,
+}
+
+pub fn index_stats(records: &[PeakRecord]) -> Result<IndexStats, String> {
+    let (index, build_seconds) = build_index(records)?;
+    let octave_bins = PROFILE.bins_per_octave as usize;
+    let mut octaves: Vec<Octave> = (0..PROFILE.bins.div_ceil(octave_bins))
+        .map(|octave| Octave {
+            from_hz: PROFILE.frequency((octave * octave_bins) as f64),
+            event_points: 0,
+            triplets: 0,
+        })
+        .collect();
+    for peak in records.iter().flat_map(|record| &record.peaks) {
+        octaves[peak.bin.round() as usize / octave_bins].event_points += 1;
+    }
+    let mut sizes = Vec::new();
+    let mut lookups = 0_u64;
+    for bucket in index.buckets() {
+        if bucket.is_empty() {
+            continue;
+        }
+        sizes.push(bucket.len());
+        let mut by_ratio = [0_u64; invariant::hash::RATIO_LEVELS as usize + 1];
+        for posting in bucket {
+            by_ratio[posting.ratio() as usize] += 1;
+            octaves[posting.bin() as usize / octave_bins].triplets += 1;
+        }
+        let window = invariant::index::RATIO_WINDOW as usize;
+        for (ratio, &count) in by_ratio.iter().enumerate() {
+            let from = ratio.saturating_sub(window);
+            let to = (ratio + window).min(by_ratio.len() - 1);
+            lookups += count * by_ratio[from..=to].iter().sum::<u64>();
+        }
+    }
+    sizes.sort_unstable();
+    let buckets = index.buckets().count();
+    let postings = index.posting_count();
+    let audio_seconds: f64 = records
+        .iter()
+        .map(|record| record.header.duration_seconds)
+        .sum();
+    let event_points: usize = records.iter().map(|record| record.peaks.len()).sum();
+    let percentile = |share: f64| {
+        sizes
+            .get(((sizes.len() as f64 * share) as usize).min(sizes.len().saturating_sub(1)))
+            .copied()
+            .unwrap_or(0)
+    };
+    let fullest: usize = sizes.iter().rev().take(buckets / 100).sum();
+    Ok(IndexStats {
+        profile: PROFILE.id(),
+        design: invariant::design(),
+        files: records.len(),
+        audio_seconds,
+        event_points,
+        event_points_per_second: event_points as f64 / audio_seconds,
+        postings,
+        postings_per_second: postings as f64 / audio_seconds,
+        index_bytes: index.size_bytes(),
+        bytes_per_posting: index.size_bytes() as f64 / postings.max(1) as f64,
+        build_seconds,
+        buckets,
+        buckets_in_use: sizes.len(),
+        mean_bucket: postings as f64 / sizes.len().max(1) as f64,
+        median_bucket: percentile(0.5),
+        p99_bucket: percentile(0.99),
+        largest_bucket: sizes.last().copied().unwrap_or(0),
+        share_in_fullest_percent: 100.0 * fullest as f64 / postings.max(1) as f64,
+        mean_postings_per_lookup: lookups as f64 / postings.max(1) as f64,
+        octaves,
+    })
+}
+
+pub fn print_index_stats(stats: &IndexStats) {
+    println!("{}", stats.profile);
+    println!(
+        "{} files, {:.0} s of audio; {} event points ({:.1}/s); {} postings ({:.1}/s)",
+        stats.files,
+        stats.audio_seconds,
+        stats.event_points,
+        stats.event_points_per_second,
+        stats.postings,
+        stats.postings_per_second
+    );
+    println!(
+        "index: {:.1} MB, {:.2} bytes per posting with its table, built in {:.2} s",
+        stats.index_bytes as f64 / 1e6,
+        stats.bytes_per_posting,
+        stats.build_seconds
+    );
+    println!(
+        "buckets: {} of {} in use; postings per bucket in use: mean {:.2}, median {}, 99th percentile {}, largest {}; the fullest 1% of buckets hold {:.1}% of the postings",
+        stats.buckets_in_use,
+        stats.buckets,
+        stats.mean_bucket,
+        stats.median_bucket,
+        stats.p99_bucket,
+        stats.largest_bucket,
+        stats.share_in_fullest_percent
+    );
+    println!(
+        "a lookup of one of the index's own hashes reads {:.1} postings on average",
+        stats.mean_postings_per_lookup
+    );
+    println!("{:>10} {:>14} {:>10}", "octave", "event points", "triplets");
+    for octave in &stats.octaves {
+        println!(
+            "{:>7.0} Hz {:>13.1}% {:>9.1}%",
+            octave.from_hz,
+            100.0 * octave.event_points as f64 / stats.event_points.max(1) as f64,
+            100.0 * octave.triplets as f64 / stats.postings.max(1) as f64
+        );
+    }
+}
+
+/// Event points per second of `files` library files drawn with `seed`,
+/// for each profile of `candidates` with each tile half-width of
+/// `tile_steps`: what the tile is calibrated by.
+pub fn print_density(
+    library: &Library,
+    seed: u64,
+    files: usize,
+    candidates: &[Profile],
+    tile_steps: &[usize],
+    jobs: usize,
+) -> Result<(), String> {
+    let mut drawn: Vec<&str> = library
+        .assets
+        .iter()
+        .map(|asset| asset.path.as_str())
+        .collect();
+    Rng::new(seed).shuffle(&mut drawn);
+    drawn.truncate(files);
+    let variants: Vec<FrontEnd> = candidates
+        .iter()
+        .flat_map(|candidate| {
+            tile_steps.iter().map(|&tile_steps| {
+                FrontEnd::new(Profile {
+                    tile_steps,
+                    ..*candidate
+                })
+            })
+        })
+        .collect();
+    // Per file: its seconds, and its event points under each variant.
+    let counted: Vec<Result<(f64, Vec<usize>), String>> = map_in_order(&drawn, jobs, |path| {
+        let rate = variants[0].profile().sample_rate;
+        let audio = decode(&library.root.join(path), rate, Excerpt::default())
+            .map_err(|error| error.to_string())?;
+        let counts = variants
+            .iter()
+            .map(|variant| variant.events(&audio.samples, 1).len())
+            .collect();
+        Ok((audio.samples.len() as f64 / f64::from(rate), counts))
+    });
+    let counted = counted.into_iter().collect::<Result<Vec<_>, String>>()?;
+    println!(
+        "event points per second over {} files (seed {seed}): pooled, and the least and most of one file",
+        counted.len()
+    );
+    for (number, variant) in variants.iter().enumerate() {
+        let seconds: f64 = counted.iter().map(|(seconds, _)| seconds).sum();
+        let points: usize = counted.iter().map(|(_, counts)| counts[number]).sum();
+        let per_file = counted
+            .iter()
+            .map(|(seconds, counts)| counts[number] as f64 / seconds);
+        println!(
+            "q={:>6.2} tile=+-{:<3} {:>7.1}  ({:.1} to {:.1})",
+            variant.profile().q(),
+            variant.profile().tile_steps,
+            points as f64 / seconds,
+            per_file.clone().fold(f64::INFINITY, f64::min),
+            per_file.fold(0.0, f64::max)
+        );
+    }
+    Ok(())
+}
+
+/// A query as the invariant engine answers it, with what it cost.
+struct Answer {
+    detections: Vec<Detection>,
+    fingerprints: usize,
+    analysis_seconds: f64,
+    search_seconds: f64,
+}
+
+/// Searches `samples` on `jobs` threads of analysis; hashing and the
+/// search run on one.
+fn answer(front_end: &FrontEnd, index: &Index, samples: &[f32], jobs: usize) -> Answer {
+    let started = Instant::now();
+    let events = front_end.events(samples, jobs);
+    let analysis_seconds = started.elapsed().as_secs_f64();
+    let started = Instant::now();
+    let fingerprints = invariant::fingerprints(&events, front_end.profile());
+    let detections = invariant::search(index, &fingerprints, front_end.profile());
+    Answer {
+        detections,
+        fingerprints: fingerprints.len(),
+        analysis_seconds,
+        search_seconds: started.elapsed().as_secs_f64(),
+    }
+}
+
+/// The sweep (`sweep::run`) answered by the invariant engine: the same
+/// panel, renders and scoring, with the margin of its evidence.
+#[derive(Serialize)]
+pub struct InvariantSweep {
+    pub design: String,
+    pub profile: String,
+    pub rule: String,
+    #[serde(flatten)]
+    pub sweep: SweepReport,
+    pub margin: Margin,
+    pub mean_fingerprints: f64,
+    /// Seconds per query, measured with every thread busy.
+    pub mean_analysis_seconds: f64,
+    pub mean_search_seconds: f64,
+    pub index_build_seconds: f64,
+}
+
+/// How far the right answers' evidence lies above the rest's, as
+/// `calibrate` reports it for the ladder, at each count of windows.
+#[derive(Serialize)]
+pub struct Margin {
+    /// Indexed queries with a detection of their own recording, and
+    /// without any.
+    pub with_right: usize,
+    pub without_right: usize,
+    /// By the windows a detection has hits in, fewest first.
+    pub by_windows: Vec<WindowsMargin>,
+}
+
+/// The detections with hits in `windows` windows.
+#[derive(Serialize)]
+pub struct WindowsMargin {
+    pub windows: u32,
+    /// Indexed queries whose strongest right detection is one of these,
+    /// and the weakest of those detections.
+    pub right: usize,
+    pub weakest_right: Option<Strength>,
+    /// The strongest of these detections of another recording: on an
+    /// indexed query, and on a held-out one.
+    pub strongest_wrong: Option<Strength>,
+    pub strongest_held_out: Option<Strength>,
+}
+
+#[derive(Clone, Serialize)]
+pub struct Strength {
+    pub hits: u32,
+    pub windows: u32,
+    pub query: String,
+    pub speed_percent: f64,
+    pub found: String,
+}
+
+pub struct SweepOptions<'a> {
+    pub seed: u64,
+    pub same_titles: &'a SameTitles,
+    pub panels: &'a Path,
+    pub jobs: usize,
+}
+
+pub fn run_sweep(
+    library: &Library,
+    store: &PeakStore,
+    clusters: &Clusters,
+    work: &Path,
+    options: &SweepOptions,
+) -> Result<InvariantSweep, String> {
+    let SweepOptions {
+        seed,
+        same_titles,
+        panels,
+        jobs,
+    } = *options;
+    let front_end = FrontEnd::new(PROFILE);
+    let records = records(library, store)?;
+    let Plan { held_out, draws } = Plan::for_seed(&records, clusters, seed, panels)?;
+    let indexed: Vec<PeakRecord> = records
+        .into_iter()
+        .filter(|record| !held_out.contains(&record.header.source.path))
+        .collect();
+    let (index, index_build_seconds) = build_index(&indexed)?;
+    drop(indexed);
+    let renders = sweep_renders(library, &draws, work, seed, jobs)?;
+
+    // One excerpt per thread, each analysed and searched on one thread.
+    let searched: Vec<Result<(Query, Answer), String>> =
+        map_in_order(&renders, jobs, |(draw, speed_percent, path)| {
+            let audio = decode(path, PROFILE.sample_rate, Excerpt::default())
+                .map_err(|error| error.to_string())?;
+            let own_cluster = clusters.cluster_of(&draw.asset);
+            let own_title = same_titles.credited(clusters, &own_cluster);
+            let answer = answer(&front_end, &index, &audio.samples, 1);
+            let query = Query {
+                asset: draw.asset.clone(),
+                held_out: draw.held_out,
+                start_seconds: draw.start_seconds,
+                speed_percent: *speed_percent,
+                detections: answer
+                    .detections
+                    .iter()
+                    .map(|detection| {
+                        sweep::outcome_of(
+                            &index.asset(detection.asset).path,
+                            detection,
+                            &own_cluster,
+                            &own_title,
+                            None,
+                        )
+                    })
+                    .collect(),
+                candidates: None,
+            };
+            Ok((query, answer))
+        });
+    let (queries, answers): (Vec<Query>, Vec<Answer>) = searched
+        .into_iter()
+        .collect::<Result<Vec<_>, String>>()?
+        .into_iter()
+        .unzip();
+    let mean = |of: &dyn Fn(&Answer) -> f64| {
+        answers.iter().map(of).sum::<f64>() / answers.len().max(1) as f64
+    };
+    Ok(InvariantSweep {
+        design: invariant::design(),
+        profile: PROFILE.id(),
+        rule: gunfinger_core::confidence::Pass::Invariant
+            .rule()
+            .to_string(),
+        margin: margin(&queries),
+        mean_fingerprints: mean(&|answer| answer.fingerprints as f64),
+        mean_analysis_seconds: mean(&|answer| answer.analysis_seconds),
+        mean_search_seconds: mean(&|answer| answer.search_seconds),
+        index_build_seconds,
+        sweep: SweepReport {
+            seed,
+            held_out_clusters: held_out
+                .iter()
+                .map(|asset| clusters.cluster_of(asset))
+                .collect::<BTreeSet<_>>()
+                .len(),
+            indexed_assets: index.assets().len(),
+            per_speed: SPEEDS_PERCENT
+                .iter()
+                .map(|&speed| sweep::speed_row(speed, &queries))
+                .collect(),
+            queries,
+            set_aside: None,
+            set_aside_like: None,
+        },
+    })
+}
+
+/// The sweep's renders of `draws` under `work`, made where missing.
+fn sweep_renders<'d>(
+    library: &Library,
+    draws: &'d [Draw],
+    work: &Path,
+    seed: u64,
+    jobs: usize,
+) -> Result<Vec<(&'d Draw, f64, PathBuf)>, String> {
+    let dir = work.join("sweep").join(format!("seed-{seed}"));
+    fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+    let source = |draw: &Draw| library.root.join(&draw.asset);
+    sweep::render_all(
+        source,
+        draws.iter().enumerate(),
+        &SPEEDS_PERCENT,
+        &dir,
+        jobs,
+    )
+}
+
+fn margin(queries: &[Query]) -> Margin {
+    let strength = |query: &Query, outcome: &Outcome| Strength {
+        hits: outcome.hits,
+        windows: outcome.windows,
+        query: query.asset.clone(),
+        speed_percent: query.speed_percent,
+        found: outcome.asset.clone(),
+    };
+    let mut by_windows: BTreeMap<u32, WindowsMargin> = BTreeMap::new();
+    let mut with_right = 0;
+    for query in queries {
+        // Detections are strongest first, so the first right one is the
+        // query's strongest.
+        let right = query.detections.iter().find(|outcome| outcome.is_right());
+        if let Some(outcome) = right.filter(|_| !query.held_out) {
+            with_right += 1;
+            let group = group_of(&mut by_windows, outcome.windows);
+            group.right += 1;
+            if group
+                .weakest_right
+                .as_ref()
+                .is_none_or(|weakest| outcome.hits < weakest.hits)
+            {
+                group.weakest_right = Some(strength(query, outcome));
+            }
+        }
+        for outcome in query
+            .detections
+            .iter()
+            .filter(|outcome| !outcome.is_right())
+        {
+            let group = group_of(&mut by_windows, outcome.windows);
+            let strongest = if query.held_out {
+                &mut group.strongest_held_out
+            } else {
+                &mut group.strongest_wrong
+            };
+            if strongest
+                .as_ref()
+                .is_none_or(|strongest| outcome.hits > strongest.hits)
+            {
+                *strongest = Some(strength(query, outcome));
+            }
+        }
+    }
+    Margin {
+        with_right,
+        without_right: queries.iter().filter(|query| !query.held_out).count() - with_right,
+        by_windows: by_windows.into_values().collect(),
+    }
+}
+
+/// The group of the detections with hits in `windows` windows.
+fn group_of(by_windows: &mut BTreeMap<u32, WindowsMargin>, windows: u32) -> &mut WindowsMargin {
+    by_windows.entry(windows).or_insert(WindowsMargin {
+        windows,
+        right: 0,
+        weakest_right: None,
+        strongest_wrong: None,
+        strongest_held_out: None,
+    })
+}
+
+pub fn print_sweep(report: &InvariantSweep) {
+    println!("{}", report.design);
+    println!("{}", report.profile);
+    println!("provisional acceptance: {}", report.rule);
+    sweep::print_summary(&report.sweep);
+    let held_out_confident = report
+        .sweep
+        .queries
+        .iter()
+        .filter(|query| query.held_out)
+        .filter(|query| query.detections.iter().any(|outcome| outcome.confident))
+        .count();
+    println!(
+        "held-out queries with a confident detection: {held_out_confident} of {}",
+        report
+            .sweep
+            .queries
+            .iter()
+            .filter(|query| query.held_out)
+            .count()
+    );
+    let margin = &report.margin;
+    println!(
+        "indexed queries with a detection of their recording: {}; without: {}",
+        margin.with_right, margin.without_right
+    );
+    println!(
+        "{:>7} {:>6} {:>14} {:>16} {:>18}   (hits)",
+        "windows", "right", "weakest right", "strongest other", "strongest held-out"
+    );
+    let hits = |strength: &Option<Strength>| {
+        strength
+            .as_ref()
+            .map_or_else(|| String::from("-"), |strength| strength.hits.to_string())
+    };
+    for group in &margin.by_windows {
+        println!(
+            "{:>7} {:>6} {:>14} {:>16} {:>18}",
+            group.windows,
+            group.right,
+            hits(&group.weakest_right),
+            hits(&group.strongest_wrong),
+            hits(&group.strongest_held_out)
+        );
+    }
+    println!(
+        "per query: {:.0} fingerprints; analysis {:.3} s and search {:.4} s with every thread busy; the index was built in {:.2} s",
+        report.mean_fingerprints,
+        report.mean_analysis_seconds,
+        report.mean_search_seconds,
+        report.index_build_seconds
+    );
+}
+
+/// A set scanned by the invariant engine and scored against its manifest
+/// as `scan` scores the ladder's (`scoring::score`). The possible tier is
+/// left out of the report, not counted as empty: the provisional
+/// acceptance has no measured threshold for it, and the scorer reads a
+/// play's confidence under the ladder's rules.
+#[derive(Serialize)]
+pub struct InvariantScan {
+    pub set: String,
+    pub design: String,
+    pub profile: String,
+    pub rule: String,
+    pub duration_seconds: f64,
+    pub fingerprints: usize,
+    pub analysis_seconds: f64,
+    pub search_seconds: f64,
+    pub referenced: usize,
+    pub identified: usize,
+    pub wrong: usize,
+    pub same_title: usize,
+    pub tracks: Vec<TrackResult>,
+    /// Confident detections credited to no track.
+    pub wrong_identifications: Vec<Detected>,
+    /// The strongest detections, confident or not, that match no track.
+    pub false_candidates: Vec<Detected>,
+    /// Every detection, strongest first.
+    pub detections: Vec<Detected>,
+}
+
+#[derive(Serialize)]
+pub struct TrackResult {
+    pub label: String,
+    pub referenced: bool,
+    pub identified: bool,
+    /// The strongest detection of an accepted file in the track's window,
+    /// confident or not.
+    pub strongest_candidate: Option<Detected>,
+}
+
+/// A detection of the invariant engine, its evidence counted by
+/// `Pass::Invariant`.
+#[derive(Clone, Serialize)]
+pub struct Detected {
+    pub asset: String,
+    pub start_seconds: f64,
+    pub end_seconds: f64,
+    pub speed: f64,
+    pub windows: u32,
+    pub hits: u32,
+    pub confident: bool,
+}
+
+impl From<&Found> for Detected {
+    fn from(found: &Found) -> Detected {
+        Detected {
+            asset: found.asset.clone(),
+            start_seconds: found.start_seconds,
+            end_seconds: found.end_seconds,
+            speed: found.speed,
+            windows: found.windows,
+            hits: found.hits,
+            confident: found.confident,
+        }
+    }
+}
+
+/// What a scan is scored by.
+pub struct Scoring<'a> {
+    /// The files the manifest's references may name.
+    pub referable: &'a Referable,
+    pub clusters: &'a Clusters,
+    pub same_titles: &'a SameTitles,
+}
+
+pub fn run_scan(
+    sets_dir: &Path,
+    set_name: &str,
+    library: &Library,
+    store: &PeakStore,
+    scoring: &Scoring,
+    jobs: usize,
+) -> Result<InvariantScan, String> {
+    let Scoring {
+        referable,
+        clusters,
+        same_titles,
+    } = *scoring;
+    let set = load_set(sets_dir, set_name, referable).map_err(|problems| problems.join("; "))?;
+    let front_end = FrontEnd::new(PROFILE);
+    let (index, _) = build_index(&records(library, store)?)?;
+    let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
+        .map_err(|error| error.to_string())?;
+    let answer = answer(&front_end, &index, &audio.samples, jobs);
+    // The scorer's form of a detection; it reads `confident` as given.
+    let detections: Vec<Found> = answer
+        .detections
+        .iter()
+        .map(|detection| Found {
+            asset: index.asset(detection.asset).path.clone(),
+            start_seconds: detection.start_seconds,
+            end_seconds: detection.end_seconds,
+            speed: detection.speed.0,
+            windows: detection.evidence.windows,
+            hits: detection.evidence.hits,
+            confident: detection.evidence.is_confident(),
+            fitted: false,
+            verified: None,
+        })
+        .collect();
+    let duration_seconds = audio.samples.len() as f64 / f64::from(PROFILE.sample_rate);
+    let score = score(
+        &set,
+        duration_seconds,
+        &detections,
+        &[],
+        clusters,
+        same_titles,
+    );
+    let detected = |found: &[Found]| found.iter().map(Detected::from).collect();
+    Ok(InvariantScan {
+        set: set_name.to_owned(),
+        design: invariant::design(),
+        profile: PROFILE.id(),
+        rule: gunfinger_core::confidence::Pass::Invariant
+            .rule()
+            .to_string(),
+        duration_seconds,
+        fingerprints: answer.fingerprints,
+        analysis_seconds: answer.analysis_seconds,
+        search_seconds: answer.search_seconds,
+        referenced: score.referenced,
+        identified: score.identified,
+        wrong: score.wrong,
+        same_title: score.same_title,
+        tracks: score
+            .tracks
+            .iter()
+            .map(|track| TrackResult {
+                label: track.label.clone(),
+                referenced: track.referenced,
+                identified: track.identified,
+                strongest_candidate: track.strongest_candidate.as_ref().map(Detected::from),
+            })
+            .collect(),
+        wrong_identifications: detected(&score.wrong_identifications),
+        false_candidates: detected(&score.false_candidates),
+        detections: detected(&detections),
+    })
+}
+
+pub fn print_scan(report: &InvariantScan) {
+    println!(
+        "{}: {}/{} referenced tracks identified, {} wrong identifications, {} same-title credits ({}; the possible tier is not scored)",
+        report.set,
+        report.identified,
+        report.referenced,
+        report.wrong,
+        report.same_title,
+        report.rule
+    );
+    println!(
+        "{:.0} s of audio, {} fingerprints; analysis {:.1} s, search {:.1} s",
+        report.duration_seconds,
+        report.fingerprints,
+        report.analysis_seconds,
+        report.search_seconds
+    );
+    for track in &report.tracks {
+        let mark = match (track.referenced, track.identified) {
+            (true, true) => "found",
+            (true, false) => "MISSED",
+            (false, _) => "absent",
+        };
+        let evidence = track
+            .strongest_candidate
+            .as_ref()
+            .map_or_else(String::new, |found| {
+                format!(
+                    "  best {} hits/{} windows at {:+.2}%",
+                    found.hits,
+                    found.windows,
+                    (found.speed - 1.0) * 100.0
+                )
+            });
+        println!("  {mark:<7} {}{evidence}", track.label);
+    }
+    for found in &report.wrong_identifications {
+        println!(
+            "  WRONG   {} ({} hits/{} windows at {:.0} s)",
+            found.asset, found.hits, found.windows, found.start_seconds
+        );
+    }
+    if let Some(found) = report.false_candidates.first() {
+        println!(
+            "  strongest detection that matches no track: {} hits/{} windows ({})",
+            found.hits, found.windows, found.asset
+        );
+    }
+}
+
+/// Seconds per query of the first `queries` indexed excerpts of the
+/// sweep's panel at each sweep speed, each searched alone on one thread
+/// (experiment 0303).
+#[derive(Serialize)]
+pub struct Cost {
+    pub engine: String,
+    pub queries: usize,
+    pub excerpt_seconds: f64,
+    pub mean_decode_seconds: f64,
+    /// The invariant engine: the transform and event points, then hashing
+    /// and the search. The ladder analyses the query again on every rung,
+    /// so it has one time: `mean_search_seconds`, with no analysis apart.
+    pub mean_analysis_seconds: Option<f64>,
+    pub mean_search_seconds: f64,
+    pub median_total_seconds: f64,
+    pub slowest_total_seconds: f64,
+}
+
+/// The renders of the first `queries` indexed draws, for either engine's
+/// timing.
+pub fn cost_renders<'d>(
+    library: &Library,
+    draws: &'d [Draw],
+    work: &Path,
+    seed: u64,
+    queries: usize,
+    jobs: usize,
+) -> Result<Vec<(&'d Draw, f64, PathBuf)>, String> {
+    let chosen = draws
+        .iter()
+        .enumerate()
+        .filter(|(_, draw)| !draw.held_out)
+        .take(queries);
+    let dir = work.join("sweep").join(format!("seed-{seed}"));
+    fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+    let source = |draw: &Draw| library.root.join(&draw.asset);
+    sweep::render_all(source, chosen, &SPEEDS_PERCENT, &dir, jobs)
+}
+
+/// Times `search` (which returns its analysis seconds, if it has them
+/// apart, and its remaining seconds) on each render, one at a time.
+pub fn cost(
+    engine: &str,
+    renders: &[(&Draw, f64, PathBuf)],
+    sample_rate: u32,
+    search: impl Fn(&[f32]) -> (Option<f64>, f64),
+) -> Result<Cost, String> {
+    let mut decode_seconds = 0.0;
+    let mut analysis_seconds = None;
+    let mut search_seconds = 0.0;
+    let mut totals = Vec::new();
+    for (_, _, path) in renders {
+        let started = Instant::now();
+        let audio =
+            decode(path, sample_rate, Excerpt::default()).map_err(|error| error.to_string())?;
+        decode_seconds += started.elapsed().as_secs_f64();
+        let (analysis, rest) = search(&audio.samples);
+        if let Some(analysis) = analysis {
+            *analysis_seconds.get_or_insert(0.0) += analysis;
+        }
+        search_seconds += rest;
+        totals.push(analysis.unwrap_or(0.0) + rest);
+    }
+    totals.sort_by(f64::total_cmp);
+    let count = renders.len().max(1) as f64;
+    Ok(Cost {
+        engine: engine.to_owned(),
+        queries: renders.len(),
+        excerpt_seconds: sweep::EXCERPT_SECONDS,
+        mean_decode_seconds: decode_seconds / count,
+        mean_analysis_seconds: analysis_seconds.map(|seconds| seconds / count),
+        mean_search_seconds: search_seconds / count,
+        median_total_seconds: totals.get(totals.len() / 2).copied().unwrap_or(0.0),
+        slowest_total_seconds: totals.last().copied().unwrap_or(0.0),
+    })
+}
+
+/// The invariant engine's side of `cost`: its index of the sweep's
+/// indexed records, and the search to time.
+pub fn cost_of_invariant(
+    library: &Library,
+    store: &PeakStore,
+    held_out: &BTreeSet<String>,
+    renders: &[(&Draw, f64, PathBuf)],
+) -> Result<Cost, String> {
+    let front_end = FrontEnd::new(PROFILE);
+    let indexed: Vec<PeakRecord> = records(library, store)?
+        .into_iter()
+        .filter(|record| !held_out.contains(&record.header.source.path))
+        .collect();
+    let (index, _) = build_index(&indexed)?;
+    cost("invariant", renders, PROFILE.sample_rate, |samples| {
+        let answer = answer(&front_end, &index, samples, 1);
+        (Some(answer.analysis_seconds), answer.search_seconds)
+    })
+}
+
+pub fn print_cost(cost: &Cost) {
+    let analysis = cost
+        .mean_analysis_seconds
+        .map_or_else(String::new, |seconds| format!("analysis {seconds:.4} s, "));
+    println!(
+        "{}: {} queries of {:.0} s, one at a time on one thread: {analysis}search {:.4} s (decode {:.3} s apart); total median {:.4} s, slowest {:.4} s",
+        cost.engine,
+        cost.queries,
+        cost.excerpt_seconds,
+        cost.mean_search_seconds,
+        cost.mean_decode_seconds,
+        cost.median_total_seconds,
+        cost.slowest_total_seconds
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn outcome(asset: &str, correct: bool, windows: u32, hits: u32) -> Outcome {
+        Outcome {
+            asset: asset.to_owned(),
+            correct,
+            same_title: false,
+            confident: false,
+            windows,
+            hits,
+            speed_percent: 0.0,
+            fitted: false,
+            partner: false,
+            verified: None,
+            rarity: None,
+        }
+    }
+
+    fn query(asset: &str, held_out: bool, detections: Vec<Outcome>) -> Query {
+        Query {
+            asset: asset.to_owned(),
+            held_out,
+            start_seconds: 0.0,
+            speed_percent: 0.0,
+            detections,
+            candidates: None,
+        }
+    }
+
+    #[test]
+    fn the_margin_groups_each_querys_strongest_right_and_every_other_detection_by_windows() {
+        let queries = [
+            query(
+                "a",
+                false,
+                vec![
+                    outcome("a", true, 3, 80),
+                    outcome("x", false, 3, 9),
+                    // A weaker right detection of the same query counts nowhere.
+                    outcome("a", true, 1, 5),
+                    outcome("y", false, 1, 4),
+                ],
+            ),
+            query("b", false, vec![outcome("b", true, 3, 30)]),
+            query("c", false, vec![outcome("z", false, 1, 7)]),
+            query("h", true, vec![outcome("x", false, 1, 6)]),
+        ];
+
+        let margin = margin(&queries);
+
+        assert_eq!((margin.with_right, margin.without_right), (2, 1));
+        let hits = |strength: &Option<Strength>| strength.as_ref().map(|strength| strength.hits);
+        let rows: Vec<_> = margin
+            .by_windows
+            .iter()
+            .map(|group| {
+                (
+                    group.windows,
+                    group.right,
+                    hits(&group.weakest_right),
+                    hits(&group.strongest_wrong),
+                    hits(&group.strongest_held_out),
+                )
+            })
+            .collect();
+        assert_eq!(
+            rows,
+            [
+                (1, 0, None, Some(7), Some(6)),
+                (3, 2, Some(30), Some(9), None)
+            ]
+        );
+    }
+}

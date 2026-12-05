@@ -277,3 +277,49 @@ rough.
     analyses on every rung); and the three scans' analysis and search
     times. Times taken while session 90's runs or other work load the
     machine are marked rough.
+
+## The review of version 0 (step 3)
+
+One reviewing agent, Codex `gpt-6.2-astra` at reasoning effort high,
+read-only, on the uncommitted tree (no usage limit, so no second
+reviewer). It read the diff, the design note, ADR 0026 and `AGENTS.md`,
+and ran no binary. It found nothing in the ladder's paths, the
+transform's conjugation and normalisation, frame padding, block overlap,
+hash packing, the ratio's window or the units the chains read. Its ten
+findings, all taken, fixed before the commit and before any registered
+run:
+
+1. `lines.rs`: a cluster of offsets was chosen by its hit count before
+   its hits were filtered by their shift of pitch, so four hits with
+   four different shifts could hide three that agree. Clusters are now
+   compared after the filter (a test holds the reviewer's case).
+2. 4a counted anchors up to a partner box before the end margin but
+   divided hits by the whole interior. Anchors are now counted in the
+   whole interior, as registered: the 2 s margin already holds the box.
+3. 4a counted a triplet whose partner moved onto the anchor's step as a
+   lost point. Points found and the order that makes a triplet are now
+   counted apart (`all_points_found`, `in_order`).
+4. The invariant scan passed no plays to the scorer and so reported an
+   empty possible tier. Its report now has its own types and leaves the
+   possible tier out, as registered for 0302.
+5. `invariant-store` refused only current ladder records of library
+   files. It now refuses a store holding any record that is not of
+   event points, by the stored profile identifiers.
+6. `event-density` accepted tiles under ±2 steps, which the picker
+   cannot process. The command refuses them and the front end asserts
+   it.
+7. A record with a bin outside the profile's bins would spill into the
+   next field of a hash or posting. The index refuses it by name
+   (`IndexError::NotEventPoints`) and asserts the profile's width.
+8. Two `event-survival` runs at once shared scratch file names. Each
+   run has a directory of its own now.
+9. The sweep's margin pooled window counts. It is now reported at each
+   exact count of windows, for right answers, other recordings on
+   indexed queries and detections on held-out queries.
+10. 4a summed the per-render offsets. Each file's offset is kept and
+    the range printed.
+
+Also from the review: the note said one frame size for both candidates
+(8,192 and 4,096 samples) and called the step a quarter of either
+candidate's shortest atom (it is half of the shorter candidate's); both
+corrected. An unused accessor is removed.

@@ -89,6 +89,7 @@ pub struct Trace {
 pub const WINDOW_SECONDS: f64 = lines::WINDOW_SECONDS;
 
 pub use chains::{Links, STRONG_LINE_HITS};
+pub(crate) use lines::Line;
 pub use refine::{MIN_HITS_TO_FIT, MIN_HITS_TO_REFINE};
 
 /// The two matchers (ADR 0008). Both look for candidates on the speed
@@ -540,6 +541,23 @@ impl Search<'_> {
             chained: strongest_per_moment(chained, None),
         }
     }
+}
+
+/// The detections of lines another engine found (the invariant engine,
+/// ADR 0026): chained as a single pass over the ladder chains them, the
+/// stronger of one asset's overlapping detections kept, strongest first,
+/// their evidence counted as `pass`'s. The lines are sorted by asset and
+/// window, their times in frames of `Profile::CURRENT`.
+pub(crate) fn detections_of(lines: &[Line], pass: Pass) -> Vec<Detection> {
+    let mut chained = chains::detections(lines, &Profile::CURRENT, Links::default(), false);
+    for chained in &mut chained {
+        chained.detection.evidence.pass = pass;
+    }
+    chained.sort_by_key(|chained| Reverse(chained.detection.evidence.hits));
+    strongest_per_moment(chained, None)
+        .into_iter()
+        .map(|chained| chained.detection)
+        .collect()
 }
 
 /// The detections of several searches of one query with `options`, as one

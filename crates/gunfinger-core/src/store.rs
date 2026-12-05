@@ -102,7 +102,13 @@ impl RecordHeader {
     /// A record is current when it describes this exact file (path, size and
     /// mtime) under this front-end profile.
     pub fn is_current(&self, asset: &Asset, profile: &Profile) -> bool {
-        self.source == *asset && self.profile == profile.id()
+        self.is_current_under(asset, &profile.id())
+    }
+
+    /// `is_current`, for the profile with this identifier: either engine's
+    /// (`engine::Engine::record_profile`).
+    pub fn is_current_under(&self, asset: &Asset, profile_id: &str) -> bool {
+        self.source == *asset && self.profile == profile_id
     }
 }
 
@@ -293,20 +299,34 @@ impl PeakStore {
 
     /// Whether a current record exists, reading only its header.
     pub fn has_current(&self, asset: &Asset, profile: &Profile) -> bool {
-        self.current_header(asset, profile).is_some()
+        self.has_current_under(asset, &profile.id())
+    }
+
+    /// `has_current`, for the profile with this identifier.
+    pub fn has_current_under(&self, asset: &Asset, profile_id: &str) -> bool {
+        self.current_header_under(asset, profile_id).is_some()
     }
 
     /// The header of `asset`'s current record, read without its peaks.
     pub fn current_header(&self, asset: &Asset, profile: &Profile) -> Option<RecordHeader> {
+        self.current_header_under(asset, &profile.id())
+    }
+
+    fn current_header_under(&self, asset: &Asset, profile_id: &str) -> Option<RecordHeader> {
         let file = File::open(self.record_path(&asset.path)).ok()?;
         read_header(&mut BufReader::new(file))
             .ok()
-            .filter(|header| header.is_current(asset, profile))
+            .filter(|header| header.is_current_under(asset, profile_id))
     }
 
     /// Loads the current record of `asset`.
     pub fn load(&self, asset: &Asset, profile: &Profile) -> Result<PeakRecord, StoreError> {
-        let (mut reader, header) = self.open_current(asset, profile)?;
+        self.load_under(asset, &profile.id())
+    }
+
+    /// `load`, for the profile with this identifier.
+    pub fn load_under(&self, asset: &Asset, profile_id: &str) -> Result<PeakRecord, StoreError> {
+        let (mut reader, header) = self.open_current(asset, profile_id)?;
         let corrupt = |error: io::Error| StoreError::Corrupt {
             path: self.record_path(&asset.path),
             reason: error.to_string(),
@@ -327,7 +347,8 @@ impl PeakStore {
         asset: &Asset,
         profile: &Profile,
     ) -> Result<RecordHeader, StoreError> {
-        self.open_current(asset, profile).map(|(_, header)| header)
+        self.open_current(asset, &profile.id())
+            .map(|(_, header)| header)
     }
 
     /// The record of `asset`, positioned after its header, when that header
@@ -335,7 +356,7 @@ impl PeakStore {
     fn open_current(
         &self,
         asset: &Asset,
-        profile: &Profile,
+        profile_id: &str,
     ) -> Result<(BufReader<File>, RecordHeader), StoreError> {
         let path = self.record_path(&asset.path);
         let file = match File::open(&path) {
@@ -352,7 +373,7 @@ impl PeakStore {
             path: path.clone(),
             reason: error.to_string(),
         })?;
-        if !header.is_current(asset, profile) {
+        if !header.is_current_under(asset, profile_id) {
             return Err(self.passed_over(asset).unwrap_or(StoreError::Stale {
                 asset: asset.path.clone(),
             }));

@@ -77,6 +77,11 @@ pub enum IndexError {
     TooManyPostings,
     #[error("a peak record changed while the index was being built; run the command again")]
     Changed,
+    /// The invariant engine's index only (ADR 0026).
+    #[error(
+        "the record of {path} holds a point outside the profile's bins: it is not a record of this profile's event points"
+    )]
+    NotEventPoints { path: String },
 }
 
 pub struct Index {

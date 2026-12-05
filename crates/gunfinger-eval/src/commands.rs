@@ -2,6 +2,7 @@
 
 mod clusters;
 mod evaluation;
+mod invariant;
 mod library;
 mod listening;
 mod mixes;
@@ -13,7 +14,7 @@ mod sweep;
 
 use clap::Subcommand;
 
-use crate::harness::{Harness, Ladder};
+use crate::harness::{Engine, Harness, Ladder};
 use crate::stereo::FrontEnd;
 
 #[derive(Subcommand)]
@@ -236,6 +237,25 @@ pub enum Command {
     /// inputs in the baseline's provenance). It returns success either way
     /// unless --strict is given.
     Regress(evaluation::RegressArgs),
+    /// Bring the invariant engine's store (--invariant-peaks-dir, ADR
+    /// 0026) up to date with the event points of every library file.
+    InvariantStore,
+    /// The invariant engine's index of its store: postings and bytes per
+    /// second of audio, how full the buckets are, and each octave's share
+    /// of the event points and triplets (`index-stats.json`).
+    InvariantStats,
+    /// Event points per second of a sample of library files for several
+    /// tile widths: what the invariant engine's tile is calibrated by.
+    EventDensity(invariant::EventDensityArgs),
+    /// The invariant engine's event points and hashes without a search
+    /// (experiment 0299): lossless excerpts played on a turntable and
+    /// under key lock, with the share of reference event points found
+    /// again and of query hashes that meet their reference at the true
+    /// alignment, for both atom lengths.
+    EventSurvival(invariant::EventSurvivalArgs),
+    /// Seconds per query of the engine --engine names: excerpts of the
+    /// sweep's panel searched one at a time on one thread.
+    QueryCost(invariant::QueryCostArgs),
 }
 
 /// The commands that take --other-peaks-dir, by `Command::name`.
@@ -303,6 +323,11 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
     "regress",
 ];
 
+/// The commands that run the invariant engine under `--engine invariant`
+/// (ADR 0026). The engine's own commands (`invariant-store`,
+/// `invariant-stats`, `event-density`, `event-survival`) take no engine.
+const ENGINE_COMMANDS: [&str; 3] = ["sweep", "scan", "query-cost"];
+
 /// The commands that take --other-sample.
 const OTHER_SAMPLE_COMMANDS: [&str; 7] = [
     "sweep",
@@ -360,6 +385,11 @@ impl Command {
             Command::Fullest(_) => "fullest",
             Command::SetAsideThreshold(_) => "set-aside-threshold",
             Command::Regress(_) => "regress",
+            Command::InvariantStore => "invariant-store",
+            Command::InvariantStats => "invariant-stats",
+            Command::EventDensity(_) => "event-density",
+            Command::EventSurvival(_) => "event-survival",
+            Command::QueryCost(_) => "query-cost",
         }
     }
 }
@@ -368,6 +398,19 @@ impl Command {
 /// given to a command that does not take it.
 fn check_global_options(harness: &Harness, command: &Command) -> Result<(), String> {
     let name = command.name();
+    if harness.search.engine == Engine::Invariant {
+        if !ENGINE_COMMANDS.contains(&name) {
+            return Err(format!(
+                "this command does not take --engine; {} do",
+                listed(&ENGINE_COMMANDS)
+            ));
+        }
+        if harness.has_ladder_options() {
+            return Err(String::from(
+                "--engine invariant takes none of the ladder's options (--ladder, --extra-rungs, a matching variant, --verify, --rarity) and no other library",
+            ));
+        }
+    }
     if harness.other.other_sample.is_some() && !OTHER_SAMPLE_COMMANDS.contains(&name) {
         return Err(format!(
             "this command does not take --other-sample; {} do",
@@ -481,6 +524,11 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::Fullest(args) => library::fullest(harness, args),
         Command::SetAsideThreshold(args) => library::set_aside_threshold(harness, args),
         Command::Regress(args) => evaluation::regress(harness, jobs, args),
+        Command::InvariantStore => invariant::invariant_store(harness, jobs),
+        Command::InvariantStats => invariant::invariant_stats(harness),
+        Command::EventDensity(args) => invariant::event_density(harness, jobs, args),
+        Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),
+        Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
     }
 }
 
@@ -533,6 +581,46 @@ mod tests {
         .unwrap()
         .harness;
         assert!(harness.resolve_fixed_cut().is_err());
+    }
+
+    #[test]
+    fn the_invariant_engine_goes_only_to_its_commands_and_takes_no_ladder_option() {
+        assert_eq!(checked(&["--engine", "invariant", "sweep"]), Ok(()));
+        assert_eq!(checked(&["--engine", "invariant", "scan", "set"]), Ok(()));
+        assert_eq!(checked(&["--engine", "invariant", "query-cost"]), Ok(()));
+        assert_eq!(checked(&["--engine", "ladder", "calibrate"]), Ok(()));
+        assert!(
+            checked(&["--engine", "invariant", "calibrate"])
+                .is_err_and(|message| message.contains("does not take --engine"))
+        );
+        for ladder_option in [
+            &["--ladder", "turntable"][..],
+            &["--extra-rungs", "2"],
+            &["--verify"],
+            &["--other-peaks-dir", "work/other"],
+        ] {
+            let arguments = [&["--engine", "invariant"], ladder_option, &["sweep"]].concat();
+            assert!(
+                checked(&arguments)
+                    .is_err_and(|message| message.contains("none of the ladder's options")),
+                "{ladder_option:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_engine_moves_the_reports_to_a_directory_of_its_own() {
+        let reports = |arguments: &[&str]| {
+            Cli::try_parse_from([&["gunfinger-eval"], arguments].concat())
+                .unwrap()
+                .harness
+                .reports()
+        };
+        assert_eq!(reports(&["sweep"]), std::path::Path::new("work/reports"));
+        assert_eq!(
+            reports(&["--engine", "invariant", "sweep"]),
+            std::path::Path::new("work/reports/engine-invariant")
+        );
     }
 
     #[test]

@@ -2,10 +2,12 @@
 
 pub mod confidence;
 pub mod decode;
+pub mod engine;
 pub mod gaps;
 pub mod hash;
 pub mod index;
 pub mod indexing;
+pub mod invariant;
 pub mod library;
 pub mod parallel;
 pub mod peaks;

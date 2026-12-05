@@ -121,6 +121,21 @@ range), `tags` holds the artist, title and album the store keeps for each
 file, `parallel` runs one item per worker thread, `timecode` parses and
 formats times.
 
+Beside that pipeline stands a second engine, `invariant` (ADR 0026),
+written from Six & Leman (2014) and Six (2021) and kept in the tree
+while it is measured; the product CLI does not use it.
+`invariant::profile` holds its front-end parameters, `transform` is a
+constant-Q transform (Brown & Puckette's kernels on the core's FFT),
+`events` picks event points (the maxima of tiles, refined once), `hash`
+makes triplets of an anchor and its partners and packs each into a hash
+that a change of speed leaves alone, `index` files the hashes in
+buckets with the time ratio in the posting, for near-exact lookups, and
+`lines` aligns one asset's hits in one window by trying the ladder's
+speeds as slopes. Its lines go through `search`'s `chains`, and its
+detections carry `Pass::Invariant`. Event points are kept in the peak
+store's record format, in a store of their own; `engine` names the two
+engines for `indexing`.
+
 In the CLI, `identify` searches and builds a `report` (the JSON report),
 `explain` shows the evidence at one moment of a mix, and `show`, `listen`
 and `review` read a saved report. Reports render through `output`
@@ -221,6 +236,13 @@ measurement: `set-aside-threshold` derives it from the whole index and
 writes it beside the saved index, `--set-aside-from` applies it, and
 `--replay-index`, `--replay-leave-out` re-create a prune in memory from a
 saved index (session 88; ADR 0014's share stays the default).
+`invariant` runs the second engine (ADR 0026): `invariant-store` fills
+its store, `invariant-stats` measures its index, `event-density`
+calibrates the tile, `event-survival` (`invariant::survival`) counts
+event points and hashes that survive a change of speed without a
+search, `query-cost` times a query for either engine, and the global
+`--engine invariant` makes `sweep` and `scan` search with it; its
+reports go to `reports/engine-invariant/`.
 `audition` is the listening tool (below). `platform` names the
 system, for the few programs that only macOS or only Linux has (ADR
 0020).
@@ -258,7 +280,9 @@ complexity. Minimise conceptual complexity, not line count.
 - Tests optimise for clarity, not DRY.
 - Optimise only from measurement.
 - No dead code. An experiment that loses is deleted from the tree; its result
-  lives in `docs/experiments/`.
+  lives in `docs/experiments/`. The second engine is the one exception: ADR
+  0026 keeps it in the tree, under the rules of `docs/session-rules.md`
+  ("The invariant engine").
 - Synchronous Rust only. No async runtime, database, network service, neural
   model, GPU, SIMD or `unsafe` (forbidden at workspace level).
 - Gunfinger owns its fingerprinter. No third-party fingerprinting crate and no

@@ -21,6 +21,7 @@ mod harness;
 mod hash_cost;
 mod holders;
 mod identifiability;
+mod invariant;
 mod library_map;
 mod loss;
 mod manifest;

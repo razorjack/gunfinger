@@ -1,0 +1,389 @@
+//! The invariant engine's index: for every hash, where in the library its
+//! fingerprints occur.
+//!
+//! A hash's fields above the ratio name a bucket through an offsets table.
+//! The ratio sits in the posting, and a bucket's postings are ordered by
+//! it, so the near-exact lookup of Six (2021, §2), which ignores the
+//! ratio's last bits, is one run of a bucket: the postings whose ratio
+//! lies within `RATIO_WINDOW` of the query's.
+
+use super::hash::{
+    BOX_STEPS, EventPoint, HASH_BITS, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash, triplets,
+};
+use super::profile::Profile;
+use crate::index::{AssetId, IndexError, IndexedAsset, MAX_ASSETS};
+use crate::store::PeakRecord;
+
+/// A lookup takes the postings whose ratio is at most this many levels
+/// from the query's ("the last couple of bits can be ignored"; design
+/// note, O18). One step of error in a triplet of 64 steps moves the ratio
+/// by up to two levels.
+pub const RATIO_WINDOW: u32 = 2;
+
+const SPAN_BITS: u32 = 8;
+const BIN_BITS: u32 = 9;
+const STEP_BITS: u32 = 17;
+const ASSET_BITS: u32 = 16;
+/// The steps a posting can address: 17:28 at 8 ms a step, the ladder
+/// index's limit.
+pub const MAX_STEPS: u32 = 1 << STEP_BITS;
+pub const MAX_BINS: usize = 1 << BIN_BITS;
+
+const _: () = assert!(BOX_STEPS < 1 << SPAN_BITS);
+const _: () = assert!(MAX_ASSETS == 1 << ASSET_BITS);
+const _: () = assert!(RATIO_BITS + ASSET_BITS + STEP_BITS + BIN_BITS + SPAN_BITS <= 64);
+
+/// One occurrence of a hash, in 8 bytes. From the most significant bit
+/// used, each field with what it is for (the index-size rule):
+///
+/// - the ratio (6 bits): the near-exact window; first, so that a bucket
+///   ordered by posting is ordered by ratio;
+/// - the asset (16 bits): 65,536 assets, as the ladder's posting;
+/// - `t1`, the anchor's step (17 bits): where the hit lies in the asset;
+/// - `f1`, the anchor's bin (9 bits): the hit's shift of pitch against the
+///   query's, which the alignment checks and the playback is read from;
+/// - `t3 - t1` in steps (8 bits): the hit's own time factor against the
+///   query's, which the alignment checks against a line's slope.
+///
+/// Eight bits are unused.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Posting(u64);
+
+impl Posting {
+    fn new(ratio: u32, asset: AssetId, anchor: EventPoint, span: u32) -> Posting {
+        let mut posting = u64::from(ratio);
+        posting = posting << ASSET_BITS | u64::from(asset.0);
+        posting = posting << STEP_BITS | u64::from(anchor.step);
+        posting = posting << BIN_BITS | u64::from(anchor.bin);
+        Posting(posting << SPAN_BITS | u64::from(span))
+    }
+
+    fn field(self, above: u32, bits: u32) -> u32 {
+        ((self.0 >> above) & ((1 << bits) - 1)) as u32
+    }
+
+    pub fn ratio(self) -> u32 {
+        self.field(ASSET_BITS + STEP_BITS + BIN_BITS + SPAN_BITS, RATIO_BITS)
+    }
+
+    pub fn asset(self) -> AssetId {
+        AssetId(self.field(STEP_BITS + BIN_BITS + SPAN_BITS, ASSET_BITS))
+    }
+
+    /// The anchor's time step in the asset.
+    pub fn step(self) -> u32 {
+        self.field(BIN_BITS + SPAN_BITS, STEP_BITS)
+    }
+
+    /// The anchor's bin.
+    pub fn bin(self) -> u32 {
+        self.field(SPAN_BITS, BIN_BITS)
+    }
+
+    /// The triplet's `t3 - t1` in steps.
+    pub fn span(self) -> u32 {
+        self.field(0, SPAN_BITS)
+    }
+}
+
+pub struct Index {
+    assets: Vec<IndexedAsset>,
+    /// The postings of bucket `b` are
+    /// `postings[offsets[b]..offsets[b + 1]]`, ordered by ratio.
+    offsets: Vec<u32>,
+    postings: Vec<Posting>,
+}
+
+impl Index {
+    /// Builds the index from records of event points; asset `i` is
+    /// `records[i]`.
+    pub fn build(records: &[PeakRecord], profile: &Profile) -> Result<Index, IndexError> {
+        assert!(
+            profile.bins <= MAX_BINS,
+            "a posting holds bins below {MAX_BINS}"
+        );
+        if records.len() > MAX_ASSETS {
+            return Err(IndexError::TooManyAssets);
+        }
+        let mut filed: Vec<(u32, Posting)> = Vec::new();
+        for (asset, record) in records.iter().enumerate() {
+            let points = points_of(record, profile)?;
+            for triplet in triplets(&points, profile) {
+                filed.push(file(&triplet, AssetId(asset as u32), profile));
+            }
+            if filed.len() as u64 > u64::from(u32::MAX) {
+                return Err(IndexError::TooManyPostings);
+            }
+        }
+        filed.sort_unstable();
+        let mut offsets = vec![0_u32; (1 << (HASH_BITS - RATIO_BITS)) + 1];
+        for &(bucket, _) in &filed {
+            offsets[bucket as usize + 1] += 1;
+        }
+        for bucket in 1..offsets.len() {
+            offsets[bucket] += offsets[bucket - 1];
+        }
+        Ok(Index {
+            assets: records
+                .iter()
+                .map(|record| IndexedAsset {
+                    path: record.header.source.path.clone(),
+                    duration_seconds: record.header.duration_seconds,
+                })
+                .collect(),
+            offsets,
+            postings: filed.into_iter().map(|(_, posting)| posting).collect(),
+        })
+    }
+
+    /// The postings a near-exact lookup of `hash` finds: those of its
+    /// bucket whose ratio is within `RATIO_WINDOW` of its own, in order of
+    /// ratio, then asset, then step. The window ends with the ratio's
+    /// field: it never reaches into another bucket.
+    pub fn near(&self, hash: TripletHash) -> &[Posting] {
+        let bucket = self.bucket(hash.bucket() as usize);
+        let lowest = hash.ratio().saturating_sub(RATIO_WINDOW);
+        let highest = (hash.ratio() + RATIO_WINDOW).min(RATIO_LEVELS);
+        let first = bucket.partition_point(|posting| posting.ratio() < lowest);
+        let end = bucket.partition_point(|posting| posting.ratio() <= highest);
+        &bucket[first..end]
+    }
+
+    fn bucket(&self, bucket: usize) -> &[Posting] {
+        &self.postings[self.offsets[bucket] as usize..self.offsets[bucket + 1] as usize]
+    }
+
+    pub fn asset(&self, id: AssetId) -> &IndexedAsset {
+        &self.assets[id.0 as usize]
+    }
+
+    pub fn assets(&self) -> &[IndexedAsset] {
+        &self.assets
+    }
+
+    pub fn posting_count(&self) -> usize {
+        self.postings.len()
+    }
+
+    /// The postings of every bucket, in bucket order.
+    pub fn buckets(&self) -> impl Iterator<Item = &[Posting]> {
+        (0..self.offsets.len() - 1).map(|bucket| self.bucket(bucket))
+    }
+
+    /// Bytes the index occupies: the offsets table and the postings.
+    pub fn size_bytes(&self) -> usize {
+        size_of_val(self.offsets.as_slice()) + size_of_val(self.postings.as_slice())
+    }
+}
+
+/// A record's event points, checked against the steps a posting can
+/// address and the profile's bins: a point beyond either would spill
+/// into a neighbouring field of its hash or posting. The points are in
+/// step order, so the last is the latest.
+fn points_of(record: &PeakRecord, profile: &Profile) -> Result<Vec<EventPoint>, IndexError> {
+    let path = || record.header.source.path.clone();
+    if record
+        .peaks
+        .iter()
+        .any(|peak| !(0.0..profile.bins as f32).contains(&peak.bin.round()))
+    {
+        return Err(IndexError::NotEventPoints { path: path() });
+    }
+    let points: Vec<EventPoint> = record.peaks.iter().map(EventPoint::from).collect();
+    if points.last().is_some_and(|last| last.step >= MAX_STEPS) {
+        return Err(IndexError::TooLong { path: path() });
+    }
+    Ok(points)
+}
+
+/// A triplet's bucket and its posting.
+fn file(triplet: &Triplet, asset: AssetId, profile: &Profile) -> (u32, Posting) {
+    let hash = triplet.hash(profile);
+    (
+        hash.bucket(),
+        Posting::new(hash.ratio(), asset, triplet.0[0], triplet.span()),
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::index::addressable_length;
+    use crate::invariant::events::LEVEL_ORIGIN_DB;
+    use crate::library::{Asset, Timestamp};
+    use crate::peaks::Peak;
+    use crate::store::RecordHeader;
+
+    const PROFILE: Profile = Profile::Q_OF_72_BINS;
+
+    fn record(path: &str, points: &[(u32, u16, f32)]) -> PeakRecord {
+        PeakRecord {
+            header: RecordHeader {
+                profile: PROFILE.id(),
+                source: Asset {
+                    path: path.to_owned(),
+                    size: 1,
+                    modified: Timestamp {
+                        seconds: 0,
+                        nanos: 0,
+                    },
+                },
+                duration_seconds: 60.0,
+            },
+            peaks: points
+                .iter()
+                .map(|&(step, bin, level)| Peak {
+                    frame: f64::from(step),
+                    bin: f32::from(bin),
+                    magnitude: level + LEVEL_ORIGIN_DB,
+                })
+                .collect(),
+        }
+    }
+
+    fn hash_of(points: [(u32, u16, f32); 3]) -> TripletHash {
+        Triplet(points.map(|(step, bin, level)| EventPoint { step, bin, level })).hash(&PROFILE)
+    }
+
+    #[test]
+    fn a_posting_holds_its_five_fields() {
+        let anchor = EventPoint {
+            step: 131_071,
+            bin: 359,
+            level: -3.0,
+        };
+
+        let posting = Posting::new(63, AssetId(65_535), anchor, 128);
+
+        assert_eq!(posting.ratio(), 63);
+        assert_eq!(posting.asset(), AssetId(65_535));
+        assert_eq!(posting.step(), 131_071);
+        assert_eq!(posting.bin(), 359);
+        assert_eq!(posting.span(), 128);
+        assert_eq!(size_of::<Posting>(), 8);
+        assert_eq!(posting.0 >> 56, 0);
+    }
+
+    #[test]
+    fn the_steps_a_posting_addresses_are_the_ladder_indexs_length() {
+        let seconds = PROFILE.seconds(f64::from(MAX_STEPS));
+
+        assert_eq!(seconds, addressable_length().as_secs_f64());
+    }
+
+    #[test]
+    fn a_lookup_finds_the_fingerprint_where_it_occurs() {
+        let points = [(100, 128, -20.0), (165, 170, -12.0), (175, 112, -30.0)];
+        let index = Index::build(
+            &[
+                record("other.mp3", &[(7, 20, -9.0)]),
+                record("track.mp3", &points),
+            ],
+            &PROFILE,
+        )
+        .unwrap();
+
+        let found = index.near(hash_of(points));
+
+        assert_eq!(index.posting_count(), 1);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].asset(), AssetId(1));
+        assert_eq!(found[0].step(), 100);
+        assert_eq!(found[0].bin(), 128);
+        assert_eq!(found[0].span(), 75);
+        assert_eq!(index.asset(AssetId(1)).path, "track.mp3");
+        assert_eq!(index.assets().len(), 2);
+    }
+
+    #[test]
+    fn a_lookup_reaches_two_levels_of_ratio_either_way_and_no_further() {
+        // 65 of 75 steps is level 55.
+        let points = [(100, 128, -20.0), (165, 170, -12.0), (175, 112, -30.0)];
+        let index = Index::build(&[record("track.mp3", &points)], &PROFILE).unwrap();
+        let moved = |second_step: u32| {
+            let mut moved = points;
+            moved[1].0 = second_step;
+            hash_of(moved)
+        };
+
+        assert_eq!(moved(165).ratio(), 55);
+        // 63 of 75 is level 53; 67 of 75 is level 56.
+        assert_eq!(moved(163).ratio(), 53);
+        assert_eq!(index.near(moved(163)).len(), 1);
+        assert_eq!(index.near(moved(167)).len(), 1);
+        // 61 of 75 is level 51, four away.
+        assert_eq!(moved(161).ratio(), 51);
+        assert_eq!(index.near(moved(161)).len(), 0);
+    }
+
+    #[test]
+    fn a_lookup_matches_every_other_field_exactly() {
+        let points = [(100, 128, -20.0), (165, 170, -12.0), (175, 112, -30.0)];
+        let index = Index::build(&[record("track.mp3", &points)], &PROFILE).unwrap();
+
+        // The second point four bins higher: another class of interval.
+        let other_interval = [(100, 128, -20.0), (165, 174, -12.0), (175, 112, -30.0)];
+        // The third point the loudest: another order of magnitudes.
+        let other_order = [(100, 128, -20.0), (165, 170, -12.0), (175, 112, -3.0)];
+
+        assert_eq!(index.near(hash_of(other_interval)).len(), 0);
+        assert_eq!(index.near(hash_of(other_order)).len(), 0);
+    }
+
+    #[test]
+    fn a_buckets_postings_are_in_order_of_ratio_then_asset_then_step() {
+        // The same shape at three places of two files, once stretched.
+        let shape = |start: u32, stretch: u32| {
+            [
+                (start, 128, -20.0),
+                (start + 30 * stretch, 170, -12.0),
+                (start + 40 * stretch, 112, -30.0),
+            ]
+        };
+        let first = [shape(1000, 1), shape(200, 1)].concat();
+        let mut first_sorted = first.clone();
+        first_sorted.sort_by_key(|point| point.0);
+        let index = Index::build(
+            &[
+                record("a.mp3", &first_sorted),
+                record("b.mp3", &shape(50, 2)),
+            ],
+            &PROFILE,
+        )
+        .unwrap();
+
+        let found: Vec<(u32, u32)> = index
+            .near(hash_of(shape(0, 1)))
+            .iter()
+            .map(|posting| (posting.asset().0, posting.step()))
+            .collect();
+
+        assert_eq!(found, [(0, 200), (0, 1000), (1, 50)]);
+        let sizes: Vec<usize> = index.buckets().map(<[Posting]>::len).collect();
+        assert_eq!(sizes.iter().sum::<usize>(), 3);
+        assert_eq!(sizes.len(), 1 << 19);
+        assert_eq!(index.size_bytes(), ((1 << 19) + 1) * 4 + 3 * 8);
+    }
+
+    #[test]
+    fn a_record_past_the_addressable_steps_is_refused() {
+        let long = record("long.mp3", &[(MAX_STEPS, 100, -9.0)]);
+
+        assert!(matches!(
+            Index::build(&[long], &PROFILE),
+            Err(IndexError::TooLong { path }) if path == "long.mp3"
+        ));
+    }
+
+    #[test]
+    fn a_record_with_a_point_outside_the_bins_is_refused() {
+        let foreign = record("foreign.mp3", &[(10, PROFILE.bins as u16, -9.0)]);
+
+        assert!(matches!(
+            Index::build(&[foreign], &PROFILE),
+            Err(IndexError::NotEventPoints { path }) if path == "foreign.mp3"
+        ));
+        let last_bin = record("own.mp3", &[(10, PROFILE.bins as u16 - 1, -9.0)]);
+        assert!(Index::build(&[last_bin], &PROFILE).is_ok());
+    }
+}
