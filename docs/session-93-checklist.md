@@ -31,5 +31,9 @@ for scope and rules.
 - [x] 6. The count under a condition on supported time (no change; 0342,
   measured as a minimum span: 0136's first-to-last span, since the
   reports do not save the seconds holding hits)
-- [~] 7. Experiments (0340 and up); roadmap, design note, `AGENTS.md`
-- [~] 8. Wrap-up: notes and handoff, status, final checks, commit
+- [x] 7. Experiments (0340-0345, numbers checked against the reports,
+  D13); roadmap, design note, `AGENTS.md`
+- [x] 8. Wrap-up: notes and handoff, status, final checks (both
+  regressions identical, version 0's invariant reports identical to the
+  start's, `scripts/check.sh` green, `docs/pair-verdicts.txt`
+  unchanged), commit

@@ -115,6 +115,7 @@ that holds it.
 - "Session 89" (2026-12-05): the invariant engine, version 0, beside the ladder at 262 tracks. `this file`
 - "Session 90" (2026-12-05): Panako tuned on one seed as an outside benchmark, on the Linux machine. `this file`
 - "Session 91" (2026-12-05): the invariant engine under the whole protocol, with a registered rule. `this file`
+- "Session 93" (2026-12-05): the invariant engine's first registered variants, and `query-dense` recommended as version 1. `this file`
 
 
 ## Session 70
@@ -3151,3 +3152,172 @@ answer log are at session 89's end digests
 `s91-b` (the same code as `s91-final`) and `s91-start` (byte-identical
 to `s89-final`) are deleted; the experiments name them by their
 commits. Nothing of sessions 90 and 92 was touched.
+
+## Session 93
+
+Brief `docs/brief-93.md` (the prompt, the state at the start, the
+decisions D1-D12 and the registrations R0-R3), checklist
+`docs/session-93-checklist.md`, experiments 0340-0345. The third session
+of the invariant engine: variants of its hash, each registered before its
+screening, screened without a search under speed and damage, the passing
+ones run through the whole 262-track protocol with a rule derived again
+for each, and a recommendation for version 1 by a criterion registered
+before the protocol runs. The default stays version 0
+(`Profile::VERSION_0`, `INVARIANT_RULE` unchanged), because session 92 is
+measuring version 0 at NAS scale. The ladder engine did not change:
+`regress --strict` is identical at both scales. The product binary is
+not byte-identical, because the core's `invariant/hash.rs`,
+`invariant/index.rs` and `confidence.rs` changed; no product command
+reads the invariant engine, and the product's output was not compared
+in this session. Session 92 ran at the
+same time; none of its files, builds or scratch directories was touched.
+
+### What changed
+
+- Core: `invariant::hash::Design`, a value of `Profile` outside
+  `Profile::id()` (so the store's records and identifier do not change),
+  holds version 0's choices and two opt-in values: `query_quota: false`
+  (`query-dense`: a query hashes every triplet it forms; the reference
+  keeps its quota) and `Neighbours::IntervalsAndBand` (`neighbours-band`:
+  a lookup also reads the next interval class of an interval at a class
+  edge, and the next band of an anchor within 9 bins of a band edge; flag
+  bits above the 25-bit hash, at most 8 buckets). `Index::near` returns
+  the runs of up to 8 buckets (`Near`); the builder calls
+  `reference_triplets`. `confidence::choose_invariant_rule` sets the
+  invariant rule for a process; no product command calls it. The other
+  six variants that were screened left the tree after 0344 (D12); their
+  code is in `3a53312`.
+- Harness: `--invariant-variant NAMES` (`invariant::variant`; names
+  joined by `+`, or `v0`) with reports under
+  `reports/engine-invariant/variant-NAMES/`, `--invariant-rule HITS[,POSSIBLE]`;
+  `event-survival --variants v0,NAME,...` screens variants beside
+  version 0 on the same renders, under speed and three damages
+  (high-pass 1 kHz, broadcast, an equal-level blend), with true hits and
+  postings per second; `invariant-stats` reports the postings a lookup
+  reads when a variant is chosen. Without these flags every output is
+  unchanged (version 0's reports at the end equal the start's).
+- `scripts/invariant-protocol.sh PROFILE WORK BUILD [JOBS]`: session 91's
+  whole protocol for one profile in one scratch directory below `work/`:
+  the calibration set, the rule derived by 0304's procedure
+  (`scripts/analysis/invariant_protocol.py --derive-rule`), then every
+  panel under it and the table (`WORK/table.md`). It is resumable (a
+  step whose log ends in `exit 0` is skipped) and refuses another
+  profile or build in the same directory.
+- Documents: the roadmap ("The invariant engine", active queue item 12)
+  and its history, the design note's candidate list (§4), `AGENTS.md`.
+
+### Results
+
+Screening (0340; 24 recordings, true hits per second against version
+0's): `magnitude-none` +20.6%, `magnitude-only-12` +17.4%,
+`neighbours-intervals` +22.4% (half-bin), `neighbours-band` +23.9%,
+`query-dense` +16.0% passed R1; a quota per octave (-24.4%), ranking
+within an octave (-13.2%) and a third partner (-6.0%) failed. The
+registered combination (`magnitude-none+neighbours-band+query-dense`,
++69.7%) failed bar 4 (a lookup reads 218.8 postings against 55.9) and
+ran the protocol as registered.
+
+Protocol (0341, 0343, 0345; each under its own derived rule, 0 wrong
+answers on every panel with exact truth for every profile):
+
+| Profile | Rule | Right | Related (of 419) | Right at a common 40 |
+|---|--:|--:|--:|--:|
+| version 0 | 40 | 4,950 | 149 | 4,950 |
+| `magnitude-none` | 50 | 5,027 | 166 | 5,107 |
+| `magnitude-only-12` | 50 | 4,995 | 163 | 5,082 |
+| `neighbours-intervals` | 50 | 4,950 | 139 | 5,023 |
+| `neighbours-band` | 50 | 4,981 | 141 | 5,056 |
+| `query-dense` | 50 | 5,000 | 147 | 5,077 |
+| the registered combination | 85 | 5,034 | 153 | 5,264 |
+| `neighbours-band+query-dense` (check, D11) | 65 | 4,995 | 132 | 5,153 |
+| ladder (session 91) | 240 | 5,170 | 105 | |
+
+- Every variant raises its strongest false candidate in the calibration
+  set (20 hits to 23-42), so 0304's procedure raises its rule, and most
+  of the screening's gain goes into the rule. The low-octave damages
+  move little under any variant (high-pass 19-27 of 80, the ladder 80).
+- The recommendation by R2 (0344): `query-dense`, confident at 50 hits
+  in 3 windows. It changes no event point, posting or index, so session
+  92's NAS store serves it; a query reads about twice the postings per
+  second. `neighbours-band` also meets R2.
+- The pair `neighbours-band+query-dense` names the fewest related
+  versions (132) at 4,995 right, but it was chosen after the data were
+  read (0345).
+- A minimum span of 15 s (first to last aligned hit) in place of 3
+  windows under version 0's rule
+  (0342, a count): 8 of the 14 mix plays that only the ladder finds
+  would be confident, with no new wrong answer and 12 more related
+  versions.
+
+### Questions for listening (none answered by agents)
+
+None new. The pack of session 86 still waits.
+
+### Handoff for the next session
+
+1. Build `work/bin/s93-final/` (the code of `7993740`, toolchain 1.98.0;
+   `gunfinger` `7df71114104677eb...`, `gunfinger-eval`
+   `cd39d9f7bf3372ee...`), FFmpeg 9.0.2. Baselines `session-78-linux`
+   and `session-78-linux-nas`. The ladder's stores, the NAS clusters
+   file and `docs/pair-verdicts.txt` are unchanged.
+2. The invariant store: `work/invariant/peaks-262/` (session 89's); no
+   variant needs another.
+3. To run a profile: `scripts/invariant-protocol.sh NAME work/s93/p-NAME
+   work/bin/s93-final JOBS` (NAME `v0`, `query-dense`, `neighbours-band`
+   or their pair); about 75 minutes at 12 threads on a shared machine.
+   The ladder's column reads session 91's reports (`work/s91/w`).
+   `work/s93/protocol_summary.py NAME=DIR ...` and
+   `work/s93/common_rule.py HITS NAME ...` print 0343's table and the
+   common-rule row. The protocol directories keep their reports and
+   logs; their renders are deleted, and every command renders them
+   again from its seed.
+4. To screen a hash variant: `gunfinger-eval --work DIR event-survival
+   --seed 2026 --files 24 --variants v0,NAME` and `invariant-stats
+   --invariant-variant NAME` (0340; `work/s93/screen_table.py`).
+5. Next for the engine, in this order (roadmap): adopting `query-dense`
+   as the default after session 92's branch is merged, with its rule
+   derived again at NAS scale; a minimum span or supported time in the
+   rule, with the
+   null measured (0342); event points refined below a bin (the second
+   half of variant c, a store of its own; not attempted, D2) and the
+   pair of 0345 registered and tested on a fresh panel; chains that
+   tolerate an offset jump.
+6. Not measured: a second seed of generated mixes; `shared-mixes`; the
+   validation halves; the test set; any variant at NAS scale.
+7. Reviews (Codex `gpt-6.2-sol`, high reasoning effort): the code of
+   steps 1-3 before `d6db928` (seven findings, all taken, D7); the
+   variant removal and the protocol script's setup before `7993740` (two
+   findings on the setup's failure handling, both taken). The final
+   check of the experiments' numbers (Codex, the same settings): none
+   wrong in 0341 and 0345; in 0342 the upper bound left out the 55
+   `robust` queries that neither engine finds (174, not 119), the
+   plays' range and names were corrected, and the measure is named a
+   minimum span (0136's first-to-last span); in 0343 the combination's
+   common-rule count is 5,264 (`common_rule.py` now keeps a play its own
+   rule made confident); in 0340 five variants pass, not four, and two
+   ranges were corrected; two denominators were labelled. All taken
+   (brief D13).
+
+### Times on the Linux machine (not measurements: session 92 and up to eight protocol runs shared the machine)
+
+| Run | Time |
+|---|--:|
+| `event-survival --variants`, 24 files, 9 profiles; 2; 2 | 6:27; 4:26; 7:56 |
+| `invariant-stats --invariant-variant`, one profile | 0:13-0:23 |
+| The protocol for one profile, 12 threads | about 75 minutes |
+| `regress session-78-linux --strict`; `-nas` (start; final) | 3:50, 11:51; 1:18, 5:06 |
+| `scripts/check.sh` (start; final) | 28:33; 19:00 |
+
+### Final checks
+
+With `work/bin/s93-final/` (`work/s93/final.sh`, logs
+`work/s93/logs/final-*.log`): `regress session-78-linux --strict` and
+`regress session-78-linux-nas --strict`, each under the shared lock,
+identical, every report equal to its baseline's apart from timing.
+Version 0's invariant sweep of seed 2026 and the Nocny and Stakka scans
+(`work/s93/final`) are identical to the start's (`work/s93/start`)
+apart from timings. `scripts/check.sh` green (19:00; 926 tests, the core's 274 and the
+harness's 514 among them).
+`docs/pair-verdicts.txt` is unchanged since `d175434`. The builds
+`s93-start` and `s93-a` are deleted; the experiments name their commits
+(`d175434`, `d6db928`).

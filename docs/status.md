@@ -599,3 +599,32 @@ engine, the product's output and the ladder's stores did not change.
   invariant engine") and the notes' handoff: the window condition at a
   play's ends first, then the low octaves.
 - Final checks are in the notes, section "Session 91".
+
+## 2026-12-05: session 93, the invariant engine's first registered variants
+
+Brief `docs/brief-93.md`, checklist `docs/session-93-checklist.md`,
+notes "Session 93"; experiments 0340-0345. Variants of the invariant
+engine's hash were registered, screened without a search, and run
+through the whole 262-track protocol, each under a rule derived again
+from the calibration set. The default (version 0) and the stores did
+not change, and both ladder regressions are identical.
+
+- `scripts/invariant-protocol.sh` runs the protocol for a named profile
+  and derives its rule by 0304's procedure; on version 0 it reproduces
+  session 91's numbers exactly (0341).
+- Of eight variants screened under speed and three damages, five raised
+  true hits per second by 16-24% (0340). Under the protocol each
+  variant's own calibration raised the rule from 40 to 50 hits, and the
+  gains shrank to 0-77 confident answers beyond version 0's 4,950,
+  with no confident wrong answer under any profile (0343).
+- Recommended as version 1 by the registered criterion: `query-dense`,
+  a query that hashes every triplet it forms (5,000 right, 0 wrong, 147
+  related versions; version 0 4,950, 0, 149; 0344). It needs no new
+  store. `neighbours-band` also meets the criterion; both stay as
+  opt-in values, and the losing variants left the tree.
+- Their pair, checked outside the registration, names the fewest
+  related versions (132 at 4,995 right; 0345).
+- A minimum span of 15 s in place of 3 windows would make 8 of 14 lost mix plays
+  confident under version 0's rule, with no new wrong answer (0342, a
+  count).
+- Final checks are in the notes, section "Session 93".
