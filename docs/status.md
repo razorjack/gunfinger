@@ -550,3 +550,34 @@ the product's output and the ladder's stores did not change.
   variants are ordered in the roadmap ("The invariant engine") and in
   the notes' handoff.
 - Final checks are in the notes, section "Session 89".
+
+## 2026-12-05: session 91, the invariant engine under the whole protocol
+
+Brief `docs/brief-91.md`, checklist `docs/session-91-checklist.md`,
+notes "Session 91"; experiments 0304-0309, 0320 and 0321. Version 0 of
+the invariant engine ran under the 262-track protocol with an
+acceptance rule registered from the calibration set and tested on the
+other panels, each beside the ladder on the same renders. The ladder
+engine, the product's output and the ladder's stores did not change.
+
+- The harness runs `robust`, `mixes`, `seconds`, `shared`, `scan
+  --leave-out` and `calibrate` under `--engine invariant`, and the sweep
+  at half-bin speeds and key-locked for both engines.
+- The rule, `INVARIANT_RULE`: confident at 40 hits in 3 windows,
+  possible from 35, from 84 recordings (0304; `docs/calibration.md`).
+  The engine's margin is 2.35 times, against the ladder's 6.75.
+- Under it no panel has a confident wrong answer on an unrelated
+  recording. The invariant engine finds about 96% of the ladder's
+  confident answers on the panels with exact truth (4,950 against
+  5,170): better under a pitch ride and loud noise, worse on brief
+  plays (hits in 2 windows) and where the low octaves are removed
+  (0305-0309, 0321).
+- On the shared panels, with the played file left out, it names
+  remixes, VIPs and edits confidently more often than the ladder (149
+  against 105 of 419 queries; panel 2, 46 against 6), because strong
+  relations keep up to 0.47 of the ladder's hits while its rule is a
+  sixth of the ladder's (0320).
+- The variants for session 93 are ordered in the roadmap ("The
+  invariant engine") and the notes' handoff: the window condition at a
+  play's ends first, then the low octaves.
+- Final checks are in the notes, section "Session 91".

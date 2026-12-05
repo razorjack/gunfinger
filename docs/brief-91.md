@@ -198,3 +198,24 @@ generated-mix seed; `shared-mixes`; `seconds`; the shared panel 2.
   windows, 6), since a calibrated rule is not what they test. Reviewed
   by Codex `gpt-6.2-sol`, high: no blocking findings; two comments
   clarified.
+- D10 (14:00, the time box). Two cuts, in step 3's order: `mixes` ran
+  on seed 2026 only (no fresh seed), and `shared-mixes` was not run
+  under either engine; the shared panels' development halves ran with
+  `shared` alone. The step-1 harness has no `shared-mixes --engine
+  invariant` path (`ENGINE_COMMANDS` refuses it).
+- D11 (14:25, the final checks). The comparison of the product's
+  Stakka report ran `s89-final` and then `s91-final` with an empty
+  `--config`, so with the default cache: the first run found the saved
+  product index at `~/.cache/gunfinger/indexes/peaks-f6a63326e935e0d3.index`
+  built for another track-length range and rebuilt it in place (a cache
+  of the product's, rebuilt from `corpus/library`'s peaks, which were
+  read and not written). Both reports are byte-identical, on standard
+  output and in the saved report.
+- D12 (14:30, the last review). The review of the experiment files'
+  numbers against the reports started on Codex `gpt-6.2-sol` (high),
+  which stopped at once on a usage limit; by the review rule it runs on
+  the fallback, Claude Opus 5.5 at effort high.
+  The first pass (0304-0309) found 11 mismatches in 0304-0308, the
+  second (0320, 0321 and the corrections) 7 and 2 minor in 0320-0321
+  and none in the corrections; every one was checked against the
+  reports and corrected before the commit.
