@@ -172,7 +172,7 @@ first candidate for a variant.
 
 ## 4. Candidate variants, beyond the papers
 
-Session 93 measured items 3, 4, 5, 6 and 7 (marked; experiment 0340
+Session 93 measured items 3, 4, 5, 6 and 7, session 94 item 8 (marked; experiment 0340
 screens them without a search under speed and damage, and the protocol
 experiments after it run the ones that passed).
 
@@ -207,6 +207,16 @@ experiments after it run the ones that passed).
    quantised after subtraction (item 1) were not reached.*
 8. A second pass at the fitted speed, with the ladder's pair hashes or a
    peak verifier, once the invariant search has named asset and speed.
+   *Measured (session 94, 0360-0365): the confirmation pass counts the
+   reference's event points confirmed at each line's alignment (±2 steps,
+   ±1 bin) less the median of four decoys moved ±5.0 and ±6.2 s. It
+   separates right answers from unrelated recordings by about 15 times
+   at 262 tracks (hits: 1.5-4), but a remix, VIP or the same producer's
+   track confirms its shared passages' points too, and its NAS-scale
+   sweep margin was 2.68 against a bar of 3 (hits 1.09, ladder 7.0);
+   without the 3-window condition it makes 12 of the 14 brief mix plays
+   and 71 of 80 needle skips confident with no wrong answer. Failed its
+   registration; the code left the tree (it is in `83645db`).*
 9. The transform: Q, bins per octave, 16 kHz, the band, the step; a
    cheaper computation (the non-stationary Gabor transform's).
 10. A leaner posting: without `t3 - t1`, or without `f1`.

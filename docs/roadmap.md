@@ -180,11 +180,16 @@ Each session takes the first item it can do without a pending decision.
     its own derived rule (50 hits), `query-dense` (5,000 right, 0 wrong,
     147 related; version 0 4,950, 0, 149) is recommended as version 1
     by the registered criterion; it needs no new store.
-    Next: adopting `query-dense` with its rule derived at NAS scale,
-    and a minimum span in place of 3 windows; the variants and any
-    second pass measured at NAS scale as well as at 262 tracks, since
-    the margin there is what version 0 lacks ("Matching", "The
-    invariant engine").
+    *Session 94 (0360-0365):* a second pass that counts the reference's
+    event points the query confirms at each candidate's alignment,
+    against decoys, raised the NAS sweep's margin from 1.09 to 2.68 but
+    failed its bar of 3: remixes, VIPs and the same producer's tracks
+    confirm their shared passages; the code left the tree (`83645db`).
+    Next: adopting `query-dense` with its rule derived at NAS scale;
+    then a share-of-points condition (0364) or a minimum span in place
+    of 3 windows (0342, 0363), each registered on fresh data; every
+    variant measured at NAS scale as well as at 262 tracks ("Matching",
+    "The invariant engine").
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -487,7 +492,8 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
 - **The invariant engine.** *Version 0 measured under the whole
   protocol with a provisional rule (session 91); five variants
   screened, measured under the protocol, and `query-dense` recommended
-  as version 1, not adopted (session 93).* A
+  as version 1, not adopted (session 93); a second pass over the event
+  points measured and failed at NAS scale (session 94).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -562,11 +568,30 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   `query-dense` registered and tested on panels it was not chosen on
   (0345 is a labelled check only); (4) chains that tolerate an offset
   jump (needle skips); (5) at NAS scale (session 92 measured version
-  0 there): a stricter first filter, a saved index; (6) a second pass at the
-  fitted speed, or the ladder's verifier, over the event points; (7) a
+  0 there): a stricter first filter, a saved index; (6) a second pass
+  over the event points, measured by session 94 (below); (7) a
   cheaper transform and a leaner posting; (8) the authors' documented
   configuration beside ours, once session 90's benchmark is in.
-  Evidence: 0299-0309, 0320, 0330-0335, 0340-0345; 0001, 0014, 0150.
+  *Session 94 (0360-0365):* the confirmation pass (the reference's event
+  points predicted at each line's alignment and looked for in the query
+  within ±2 steps and ±1 bin, less the median of four decoys at ±5.0 and
+  ±6.2 s; a detection's evidence the confirmed count) failed its
+  registration on one bar, the NAS sweep's margin: 2.68 against 3
+  (hits 1.09, ladder 7.0), because related recordings (a VIP, the same
+  producer's tracks, a remix) confirm their shared passages. Everything
+  else held: its rule from the calibration set (585 points in 3 windows,
+  0360) lost no answer of version 0's on the sweeps and the development
+  mixes at either size and gained 2 (0361, 0362), named a related
+  version on 94 of 419 shared-panel queries against 149 (0364), and
+  separated unrelated recordings by about 15 times at 262 tracks. Two
+  findings outlast the code (`83645db`): the share of eligible points
+  confirmed tells plays (median 0.72-0.84, 98% at 0.5 or more) from
+  related versions (median 0.33-0.35, 95% below 0.5) where counts
+  overlap (0364); and without the 3-window condition the confirmed count
+  makes 12 of the 14 brief mix plays and 71 of 80 needle skips confident
+  with no wrong answer (0363). Neither was registered.
+  Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365; 0001,
+  0014, 0150.
 
 ## Evaluation
 
