@@ -282,6 +282,26 @@ conservative option, write it down here and continue.
   after its fourth step. It was started again at 16:42 and skipped the
   four finished steps (resumable by design). No measurement is affected.
   The rewrite is reviewed with the next code.
+- **D9. The screening's outcome (16:45; `work/s93/screen`, R1).** Pass:
+  `magnitude-none`, `neighbours-intervals`, `neighbours-band`,
+  `query-dense`. Fail: `quota-octave` (bars 1 and 2), `rank-octave`
+  (1 and 2), `partners-3` (1). `magnitude-only-12` runs at 16:42
+  (`work/s93/screen2`). The passing variants' protocol runs start at
+  16:45, three at a time at 8 threads each beside version 0's at 12
+  (`work/s93/p-<name>`, tmux `s93-p-<name>`, logs
+  `work/s93/logs/p-<name>.log`); `neighbours-intervals` and the
+  combination follow.
+
+- **D10. The combination (16:47).** `magnitude-only-12` passes (+17.4%,
+  below `magnitude-none`'s +20.6%), and `neighbours-band` (+23.9%) beats
+  `neighbours-intervals` (+22.4%) for the same value, so the combination
+  is `magnitude-none+neighbours-band+query-dense`. Its screening
+  (`work/s93/screen3`) fails R1 (4): a lookup reads 218.8 postings, 3.9
+  times version 0's. As registered, it runs the protocol anyway
+  (`work/s93/p-combination`, started 16:47), as does
+  `neighbours-intervals` (6 threads). `magnitude-only-12` waits for a
+  free slot. Experiment 0340.
+
 ## Running now
 
 - 16:35: `work/s93/p-v0` (`scripts/invariant-protocol.sh v0 work/s93/p-v0
