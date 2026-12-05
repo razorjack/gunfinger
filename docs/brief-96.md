@@ -1,0 +1,126 @@
+# Session 96 brief: the invariant engine's version 1, and what sets its bar at NAS scale
+
+Written on 2026-12-06, so the plan survives context compaction. Work
+autonomously and never stop to ask. Where a decision is needed, take the
+conservative option, write it down here and continue.
+
+## Read after every compaction
+
+1. `docs/brief.md` (never edit it), `AGENTS.md` and
+   `docs/session-rules.md` ("The invariant engine" above all).
+2. This file, and `docs/session-96-checklist.md` (progress).
+3. ADR 0026; the roadmap's "The invariant engine" and active queue item
+   12; the design note `docs/research/2026-12-05-invariant-engine-design.md`;
+   experiments 0304, 0330-0335, 0340-0345, 0362, 0381; the notes
+   "Session 92" (its open questions), "Session 93" and "Session 95".
+4. "Running now" at the end of this file: what runs and where its log is.
+
+## The prompt (verbatim)
+
+Start session 96 of Gunfinger: the invariant engine's version 1, and a registered account of what sets its bar at the NAS collection's size. It is the first session of an overnight run of the invariant-engine work (ADR 0026).
+
+Where the work stands (roadmap, "The invariant engine"; notes "Session 93" to "Session 95"): version 0 answers like the ladder at 262 tracks and at NAS scale, but at NAS scale its weakest right answer holds barely more hits than the strongest other detection (47 against 43 on sweep seed 2026; 0.40 and 0.65 times on seeds 2031 and 2032; the ladder 7.0, 2.28 and 2.72). Sessions 92, 94 and 95 each noted that the detections at the top are related recordings (a VIP, a remix, the same producer's track), and that tying the pitch to the speed removes four in five chance detections but not those. Nobody has measured the two apart under a definition fixed in advance. Session 93 recommended `query-dense` as version 1 (0344); it is still an opt-in value. A second pass over the event points failed its registration twice (sessions 94 and 95) and is out of the tree; this session does not bring it back.
+
+You run unattended: the user cannot answer or listen to anything. Never stop to ask. Where a decision is needed, take the conservative option, write it down in the brief and continue. An orchestrating thread launched you and will read your final message and session notes.
+
+The machine: Fedora Linux 45, x86-64, AMD Ryzen 9 5950X (16 cores, 32 threads), 64 GB RAM. Another session (97, a public-dataset evaluation) runs at the same time in its own git worktree and uses the processor too: your timings are indicative only, so say so wherever you print one, and run no cost experiment. Leave alone its worktree, its branch `s97-unmixdb`, `work/s97/`, `work/datasets/` and every tmux session whose name starts with `s97-`.
+
+Time box: started about 00:55 on 2026-12-06. Aim to finish everything by about 04:05. The deadline is soft: scale a step down and record what you cut before you abandon a run or a step in progress. Start long runs early and write while they run.
+
+Environment (check each; session 95's handoff has the commands):
+- Rust: `export PATH="$HOME/.cargo/bin:$PATH"`; `RUSTUP_TOOLCHAIN=1.98.0` for `scripts/check.sh` and builds. FFmpeg 9.0.2, Python 3, `/usr/bin/time`. zsh does not split a command held in a variable: run queues from `sh` scripts.
+- Master at `08e1c9f`, clean; build `work/bin/s95-final/`. Baselines `session-78-linux` and `session-78-linux-nas`; run every `regress` as `flock /home/razorjack/Projects/opensource/gunfinger/work/regress.lock <the command>` (session 97 takes the same lock). `scripts/check.sh` takes 13 to 19 minutes on an idle machine, longer tonight.
+- The invariant stores: `work/invariant/peaks-262/` and `work/invariant/peaks-nas/` (40,666 records), never rewritten; `query-dense` changes no event point, posting or index, so they serve version 1. A NAS-scale index builds in about 140 s; `invariant-nas` runs sweeps and scans at that size. Session 95's reports of all three engines on sweep seeds 2031 and 2032 at both sizes are under `work/s95/w`, its panels under `work/s95/panels/` (new panel files stay out of `docs/panels/`, because `regress --strict` digests that directory).
+- tmux: join the standing server (`gunfinger-tmux.service`, session `keepalive`) with `tmux new-session -d -s s96-...`. Never kill `keepalive`, never run `tmux kill-server`; kill only sessions you started, by name.
+- The account's usage limit can pause you, and the Codex reviewer has hit its own limit several times. Before each long wait, write into the brief what is running and where its log is.
+- Never read anything under `work/panako/`; leave `work/s90/` alone. Engine code comes from papers and our own code only (ADR 0026).
+
+First:
+1. Read CLAUDE.md and follow its reading list as far as this session needs: `AGENTS.md`, `docs/session-rules.md`, ADR 0026, the roadmap's "The invariant engine", the design note, experiments 0304, 0330-0335, 0340-0345, 0362 and 0381, the notes "Session 92" (its open points), "Session 93" and "Session 95".
+2. Write `docs/brief-96.md` (this prompt verbatim, the state at the start, the plan with times, each decision as you take it) and `docs/session-96-checklist.md`; point CLAUDE.md's reading list at them. Commit. Experiments number 0390-0399.
+3. The start regressions follow docs/session-rules.md (skipped when the start build is byte-identical to `s95-final`; record the digests).
+
+Steps:
+
+1. Housekeeping, three open points from the notes of session 92 ("Session 92", near "The duplicate" and the review's open findings on session 93's code): (a) `seconds` names its output directory from the current flags; (b) plain `event-survival` prints pooled sections for conditions that did not run; (c) `invariant-other-store` and `invariant-store --sources-from` are two routes to one thing with different checks: keep one mechanism with the stricter checks. Small fixes, each with a test where one fits.
+
+2. Version 1. `query-dense` becomes the invariant engine's default profile (a query hashes every triplet it forms; the reference keeps its quota), with the rule its own calibration gave at 262 tracks (0343: confident at 50 hits in 3 windows; its possible tier as 0343 derived it). Version 0 stays selectable by name, because its results are the record's baseline; the constants, `docs/calibration.md`, the design note (a "Version 1" section: what changed and why, by which experiment) and `AGENTS.md` say which is which. Before the commit, with the option off and on as it applies: the default now reproduces 0343's `query-dense` row exactly (5,000 right, 0 wrong, 147 related; run `scripts/invariant-protocol.sh` or the parts of it that give those counts), and version 0 selected by name reproduces its own reports byte for byte apart from timings. The ladder engine and the product do not change. Review before the commit (below), together with step 1.
+
+3. What sets the bar at NAS scale: a registration, then the runs.
+   a. Define, in the brief, before any run of this step, three classes of detection of a recording other than the one played, by rules a program applies with no judgment: (i) credited (one cluster, a same-title credit: already counted right); (ii) related by record: the pair has an entry in `docs/pair-verdicts.txt` or in a shared panel, or the ladder itself holds at least a fixed number of hits on that pair for the same query at NAS scale (the ladder as an independent witness that audio is shared; fix the number from the reports already seen and say why); (iii) no known relation. The classes are bookkeeping, not verdicts: say so, and list every class (ii) pair by name for the user to hear.
+   b. On the data already seen (sweep seeds 2026, 2031 and 2032 at NAS scale; the three development mixes' scans at NAS scale), for the ladder, version 0 and version 1: the weakest right answer; the strongest detection of class (ii) and of class (iii); both margins; how the strongest class (iii) detection per query is distributed (the null), with the held-out queries apart. Then derive version 1's rule at NAS scale by 0304's procedure against class (iii) only, and say what that rule does to class (ii).
+   c. Register, before any fresh run, what must hold on two fresh sweep seeds at NAS scale (2033 and 2034; render them in your scratch directory, panels under `work/s96/panels/`) under the rule from (b), with numbers. At least: no confident detection of class (iii); at least as many right answers as version 0 under its rule on the same queries, and none of its lost; every confident class (ii) detection named, beside the ladder's hits on the same pair. Then run both seeds once, with the ladder and version 0 on the same queries, and report by the registration. Do not adjust the rule or the classes after the fresh runs.
+   d. The outcome. If the bars hold, the NAS-scale rule is recorded in `docs/calibration.md` as version 1's rule at that size, with its evidence; no product default changes. If one fails, report the failure with names and numbers; version 1 stays the default profile with its 262-track rule, and the NAS-scale rule stays open.
+
+4. Why the bar is where it is (an analysis, no bar): the hash's specificity at NAS scale, beside the ladder's. For the invariant index: how many of the 2^25 hash values are used, how full the buckets are (the distribution of postings per hash value, and the share of all postings in the fullest 1% and 10%), the entropy of the hash over the collection's postings in bits, and from the postings a query-second reads, the chance hits one (asset, window) pair should expect; compare that expectation with the measured null of step 3. For the ladder: the same numbers for its pair hash, from its saved NAS index or store, read only. One experiment, with a table: bits per hash on paper, bits in effect, postings read per query-second, expected and measured chance hits. Say what the numbers imply for the candidates in the design note (a wider hash, finer frequency, a stricter first filter).
+
+5. Experiments, at most 40 lines each, each written before the next starts, each stating how many distinct recordings it rests on.
+
+6. Documents and wrap-up: the roadmap's "The invariant engine" item and active queue item 12; `AGENTS.md`'s module map; a "Session 96" section at the end of `docs/session-notes.md` with its index line and a handoff; a short entry in `docs/status.md`; the checklist. Final checks: `scripts/check.sh` green; both `regress --strict` runs identical with the final build (`work/bin/s96-final/`), each under the `flock`; `docs/pair-verdicts.txt` and the stores unchanged; `git status` clean. Commit. Your final message: what changed in the tree, each bar with its number and whether it held, the table of step 4, every class (ii) pair by name, and what you would do next.
+
+The review (the standing rule): when a step's code is written and before it is committed, start one reviewing agent with `delegate_task` on the Codex provider, model `gpt-6.2-sol`, `reasoningEffort` `high` (call `orchestrator_capabilities` once first). Its brief: read-only; start no agents of its own; read the diff, `docs/brief-96.md` and the notes it points to; never open anything under `corpus/` or `work/panako/`; look for defects, for any path by which the ladder's or version 0's output could change, for ways the classes or the rule could have been shaped by the fresh seeds, and for breaches of the house style; report findings with file and line. If the Codex provider reports a usage limit, run the same review with Claude Opus 5.5 at `effort` `high` and say so in the notes. The order is code, review, fixes, commit, then the scored runs. A last check of the experiment files' numbers against the reports before the final commit follows the same rule.
+
+Rules for this session:
+- `docs/session-rules.md` binds as well; where it and this list differ, this list wins for this session.
+- No push. Commit on master with the configured identity. Never rewrite history. Check `git status` before every commit and never use `git add -A`. No AI attribution in any commit: no `Co-Authored-By` line and no mention of an assistant or model.
+- The ladder engine's behaviour does not change. Version 0's fingerprint, first pass and rule stay reproducible by name.
+- No new crates, no SIMD, no `unsafe`.
+- Long runs: every run that may last more than about 20 minutes starts detached under tmux with its own log, `/usr/bin/time -v` and an exit line; check the log's exit line afterwards. Start tmux session names with `s96-`.
+- The held-out test set (`ed-rush-optical-essential-mix`) is out of every step: do not open its manifest, its ledger or any report of it, do not pass it to any command, and never run test evaluation 5. Never identify, decode or index `EM_1999_02_07_-_Ed_Rush_Optical.mp3` at the NAS root. Run nothing on the candidate mixes of experiment 0065. The NAS is read, never written. The validation halves of the shared panels stay unsearched. Name every development set explicitly.
+- Agents never write verdicts or listening answers; manifests and committed panels do not change.
+- Repository text follows `AGENTS.md`'s wording rule. No em dashes (spaced en dashes in prose, ASCII in code). When you record anything the user said, paraphrase it; never quote the user's raw words.
+- Leave alone every process this session did not start (a `systemd-inhibit` the user runs among them).
+- Scratch data goes under `work/s96/`; delete renders and builds you no longer need.
+- Commit after each step that changes tracked files.
+
+## The state at the start
+
+- Master at `08e1c9f`, clean apart from the untracked log the standing
+  rules name. Build `work/bin/s95-final/` (the code of `d633ca9`).
+  Baselines `session-78-linux` and `session-78-linux-nas`.
+- The invariant engine's default is version 0 (`Profile::VERSION_0`,
+  `INVARIANT_RULE`: 40 hits in 3 windows, possible 35). `query-dense`
+  and `neighbours-band` are opt-in values of `--invariant-variant`.
+- `invariant-nas` refuses `--invariant-variant` and `--invariant-rule`
+  (`commands.rs`, `check_global_options`), and its index, census and
+  cost runs use `invariant::PROFILE` (version 0) directly; the sweep's and
+  scans' queries go through `variant::profile()`. So no variant has
+  run at NAS scale yet, and version 1 needs `invariant-nas` to take the
+  profile before step 3 can run.
+- Data already seen at NAS scale: version 0's sweep of seed 2026 and
+  three scans (`work/s92/w`), its sweeps of seeds 2031 and 2032
+  (`work/s95/w`); the ladder's sweep of seed 2026 and three scans
+  (`work/baselines/session-78-linux-nas/`), its sweeps of 2031 and 2032
+  (`work/s95/w/reports/library-nas-dnb-peaks/`). The ladder's saved NAS
+  index: `work/indexes/library-nas-dnb-peaks.index` (read only).
+- Machine: session 97 runs beside this one; every time printed in this
+  session is indicative only.
+
+## Plan with times (soft end 04:05)
+
+| Time | Work |
+|---|---|
+| 00:50-01:05 | Reading, this brief, checklist, `CLAUDE.md`; commit. Start build of master and compare with `s95-final` |
+| 01:05-01:45 | Code of steps 1, 2 and the measurements step 4 needs (one review for all): `invariant-nas` takes the profile; version 1 the default; version 0 by `--invariant-variant v0`; the hash-value statistics for both engines |
+| 01:45-02:45 | Review (Codex) in the background; meanwhile the reproduction checks (the protocol for the default, version 0 by name on the 262-track sweep and scans and at NAS scale), and step 3a's classes written from the data already seen |
+| 02:45 | Fixes, commit of steps 1, 2 and 4's code |
+| 02:45-03:10 | Step 3b: version 1 at NAS scale on seeds 2026, 2031, 2032 and the three scans; the table, the rule; 3c's registration committed |
+| 03:10-03:35 | Step 3c: render seeds 2033 and 2034; the ladder, version 0 and version 1 at NAS scale on them |
+| 03:35-04:05 | Step 4's runs and experiment; documents; final checks (`check.sh`, both `regress --strict`) started early, at about 03:30 |
+
+If time runs short, cut in this order: step 4's ladder half (record it as
+not measured), then one of the two fresh seeds (record it), never the
+final checks.
+
+## Decisions
+
+- **D1 (00:55): start regressions skipped.** The start build (master
+  `08e1c9f`, toolchain 1.98.0) is byte-identical to `s95-final`:
+  `gunfinger` `a67c1f642c11eb09...`, `gunfinger-eval`
+  `aba922d575a86bff...`. Store listings and `docs/pair-verdicts.txt`
+  digested at the start in `work/s96/digests-start.txt` (compared again
+  at the end).
+
+## Running now
+
+Nothing yet.
