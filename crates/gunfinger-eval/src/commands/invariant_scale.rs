@@ -27,8 +27,26 @@ pub struct InvariantNasArgs {
     /// --invariant-peaks-dir.
     #[arg(long, value_name = "DIR")]
     pub collection_peaks_dir: PathBuf,
+    /// Opt-in change (session 92): a line's hits must have the shift of
+    /// pitch its slope implies on a turntable, or none (key lock).
+    /// Reports go to `variant-<changes>/` below the usual directory.
+    #[arg(long, value_enum, default_value_t = Pitch::Free)]
+    pub pitch: Pitch,
+    /// Opt-in change (session 92): leave the fullest PERCENT of the
+    /// buckets in use out of every lookup, as the ladder sets aside its
+    /// fullest lists (ADR 0014). The limit in postings is read off the
+    /// index each run searches.
+    #[arg(long, value_name = "PERCENT")]
+    pub set_aside_fullest: Option<f64>,
     #[command(subcommand)]
     pub run: Run,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Pitch {
+    /// Version 0: any shift the line's hits share.
+    Free,
+    Tied,
 }
 
 #[derive(clap::Subcommand)]
@@ -65,11 +83,22 @@ pub fn invariant_nas(
     args: &InvariantNasArgs,
 ) -> Result<(), String> {
     let work = &harness.paths.work;
+    if args
+        .set_aside_fullest
+        .is_some_and(|percent| !(0.0..100.0).contains(&percent))
+    {
+        return Err(String::from(
+            "--set-aside-fullest takes a percentage from 0 up to 100",
+        ));
+    }
     let collection = Collection::open(&args.ladder_peaks_dir, &args.collection_peaks_dir, work)?;
-    let reports = work
+    let mut reports = work
         .join("reports")
         .join("engine-invariant")
         .join(format!("library-{}", collection.name));
+    if let Some(name) = changes_name(args) {
+        reports.push(format!("variant-{name}"));
+    }
     let library = harness.library()?;
     let corpus = engine::records(&library, &harness.invariant_store()?)?;
     match &args.run {
@@ -95,8 +124,10 @@ pub fn invariant_nas(
                 panels: &harness.paths.panels,
                 jobs,
             };
+            let search = search_options(args, &built.index);
             let sweep = engine::sweep_on(
                 &built.index,
+                &search,
                 built.build_seconds,
                 &plan,
                 &library,
@@ -106,8 +137,9 @@ pub fn invariant_nas(
             )?;
             let renders = engine::sweep_renders(&library, &plan.draws, work, *seed, jobs)?;
             let report = NasSweep {
+                search: Changes::of(&search),
                 sweep,
-                census: scale::sweep_census(&built.index, &renders, jobs)?,
+                census: scale::sweep_census(&built.index, &search, &renders, jobs)?,
                 missing: built.missing,
             };
             write_json(&reports.join(format!("sweep-seed-{seed}.json")), &report)?;
@@ -125,16 +157,19 @@ pub fn invariant_nas(
                 clusters: &clusters,
                 same_titles: &harness.same_titles()?,
             };
-            let scan = engine::scan_on(&harness.sets(), set, &built.index, &scoring, jobs)?;
+            let search = search_options(args, &built.index);
+            let scan =
+                engine::scan_on(&harness.sets(), set, &built.index, &search, &scoring, jobs)?;
             let audio_path = crate::manifest::load_set(&harness.sets(), set, scoring.referable)
                 .map_err(|problems| problems.join("; "))?
                 .audio;
             let audio = decode(&audio_path, PROFILE.sample_rate, Excerpt::default())
                 .map_err(|error| error.to_string())?;
             let report = NasScan {
+                search: Changes::of(&search),
                 scan,
                 index_build_seconds: built.build_seconds,
-                census: scale::census_of(&built.index, &audio.samples, jobs),
+                census: scale::census_of(&built.index, &search, &audio.samples, jobs),
                 missing: built.missing,
             };
             write_json(&reports.join(format!("scan-{set}.json")), &report)?;
@@ -150,6 +185,7 @@ pub fn invariant_nas(
             drop(corpus);
             let renders = engine::cost_renders(&library, &plan.draws, work, *seed, *queries, jobs)?;
             let front_end = FrontEnd::new(PROFILE);
+            let search = search_options(args, &built.index);
             let timed = |search_jobs: usize| {
                 engine::cost(
                     &format!("invariant, search on {search_jobs} threads"),
@@ -161,12 +197,19 @@ pub fn invariant_nas(
                         let analysis = started.elapsed().as_secs_f64();
                         let started = Instant::now();
                         let fingerprints = invariant::fingerprints(&events, &PROFILE);
-                        invariant::search(&built.index, &fingerprints, &PROFILE, search_jobs);
+                        invariant::search_with(
+                            &built.index,
+                            &fingerprints,
+                            &PROFILE,
+                            &search,
+                            search_jobs,
+                        );
                         (Some(analysis), started.elapsed().as_secs_f64())
                     },
                 )
             };
             let report = NasCost {
+                search: Changes::of(&search),
                 one_thread: timed(1)?,
                 every_job: timed(jobs)?,
                 jobs,
@@ -199,6 +242,52 @@ pub fn invariant_nas(
     Ok(())
 }
 
+/// The changes the options name, with the bucket limit read off `index`.
+fn search_options(args: &InvariantNasArgs, index: &invariant::Index) -> invariant::Options {
+    invariant::Options {
+        pitch: match args.pitch {
+            Pitch::Free => invariant::PitchRule::Free,
+            Pitch::Tied => invariant::PitchRule::Tied,
+        },
+        bucket_limit: args
+            .set_aside_fullest
+            .and_then(|percent| index.fullest_cut(percent / 100.0)),
+    }
+}
+
+/// The changes' name for the reports' directory, by the options alone:
+/// the limit in postings depends on the index, the share does not.
+fn changes_name(args: &InvariantNasArgs) -> Option<String> {
+    let mut parts = Vec::new();
+    if args.pitch == Pitch::Tied {
+        parts.push(String::from("pitch-tied"));
+    }
+    if let Some(percent) = args.set_aside_fullest {
+        parts.push(format!("set-aside-fullest-{percent:.3}"));
+    }
+    (!parts.is_empty()).then(|| parts.join("-"))
+}
+
+/// The search's changes as reports record them.
+#[derive(Serialize)]
+struct Changes {
+    pitch: &'static str,
+    /// The most postings a bucket looked up holds; `null` for every bucket.
+    bucket_limit: Option<usize>,
+}
+
+impl Changes {
+    fn of(options: &invariant::Options) -> Changes {
+        Changes {
+            pitch: match options.pitch {
+                invariant::PitchRule::Free => "free",
+                invariant::PitchRule::Tied => "tied",
+            },
+            bucket_limit: options.bucket_limit,
+        }
+    }
+}
+
 #[derive(Serialize)]
 struct Stats {
     #[serde(flatten)]
@@ -208,6 +297,7 @@ struct Stats {
 
 #[derive(Serialize)]
 struct NasSweep {
+    search: Changes,
     #[serde(flatten)]
     sweep: InvariantSweep,
     census: SweepCensus,
@@ -216,6 +306,7 @@ struct NasSweep {
 
 #[derive(Serialize)]
 struct NasScan {
+    search: Changes,
     #[serde(flatten)]
     scan: InvariantScan,
     index_build_seconds: f64,
@@ -225,6 +316,7 @@ struct NasScan {
 
 #[derive(Serialize)]
 struct NasCost {
+    search: Changes,
     one_thread: Cost,
     /// The search on `jobs` threads, one window of the query each.
     every_job: Cost,

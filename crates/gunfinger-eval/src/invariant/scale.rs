@@ -243,6 +243,7 @@ impl CensusSummary {
 /// one thread.
 pub fn sweep_census(
     index: &Index,
+    search: &invariant::Options,
     renders: &[(&Draw, f64, PathBuf)],
     jobs: usize,
 ) -> Result<SweepCensus, String> {
@@ -255,7 +256,7 @@ pub fn sweep_census(
                 invariant::fingerprints(&front_end.events(&audio.samples, 1), &PROFILE);
             Ok((
                 draw.held_out,
-                invariant::census(index, &fingerprints, &PROFILE, 1),
+                invariant::census(index, &fingerprints, &PROFILE, search, 1),
             ))
         });
     let mut indexed = (0, Census::new());
@@ -277,10 +278,18 @@ pub fn sweep_census(
 }
 
 /// The census of one whole recording, on `jobs` threads.
-pub fn census_of(index: &Index, samples: &[f32], jobs: usize) -> CensusSummary {
+pub fn census_of(
+    index: &Index,
+    search: &invariant::Options,
+    samples: &[f32],
+    jobs: usize,
+) -> CensusSummary {
     let front_end = FrontEnd::new(PROFILE);
     let fingerprints = invariant::fingerprints(&front_end.events(samples, jobs), &PROFILE);
-    CensusSummary::of(1, &invariant::census(index, &fingerprints, &PROFILE, jobs))
+    CensusSummary::of(
+        1,
+        &invariant::census(index, &fingerprints, &PROFILE, search, jobs),
+    )
 }
 
 #[cfg(test)]

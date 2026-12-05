@@ -33,6 +33,26 @@ const SHIFT_TOLERANCE_BINS: i32 = 1;
 /// few, as the ladder does.
 const MAX_LINES_PER_ASSET: usize = 3;
 
+/// With `PitchRule::Tied`, a hit's shift of pitch may differ from the
+/// slope's by this many bins: each anchor's bin is read to the bin, and a
+/// play's speed lies within half a rung (0.2%, 0.2 bins) of the nearest
+/// slope.
+const TIED_SHIFT_TOLERANCE_BINS: f64 = 1.5;
+
+/// Which shifts of pitch a line's hits may have at a slope.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum PitchRule {
+    /// Version 0: any shift, as long as the line's hits share it (Six &
+    /// Leman 2014, §2.6).
+    #[default]
+    Free,
+    /// The shift a speed implies (design note, variant list; session 92):
+    /// a turntable at speed `s` shifts every frequency by `72 log2 s`
+    /// bins, and key lock by none, so only those two shifts can belong to
+    /// a play at that slope. A chance hit's shift can be anything.
+    Tied,
+}
+
 pub(super) fn design() -> String {
     format!(
         "min-hits={MIN_LINE_HITS} line={LINE_SPAN_STEPS}st span={SPAN_TOLERANCE_STEPS}st shift={SHIFT_TOLERANCE_BINS}bin per-asset={MAX_LINES_PER_ASSET}"
@@ -59,13 +79,18 @@ pub(super) struct Hit {
 /// window, up to `MAX_LINES_PER_ASSET` lines on hits no stronger line of
 /// them took, each of `MIN_LINE_HITS` hits or more. `slopes` are the
 /// speeds tried.
-pub(super) fn lines(hits: &mut [Hit], profile: &Profile, slopes: &[f64]) -> Vec<Line> {
+pub(super) fn lines(
+    hits: &mut [Hit],
+    profile: &Profile,
+    slopes: &[f64],
+    pitch: PitchRule,
+) -> Vec<Line> {
     hits.sort_unstable();
     let mut lines = Vec::new();
     for group in hits.chunk_by(|a, b| (a.asset, a.window) == (b.asset, b.window)) {
         let mut left = group.to_vec();
         for _ in 0..MAX_LINES_PER_ASSET {
-            let Some(alignment) = best_alignment(&left, slopes) else {
+            let Some(alignment) = best_alignment(&left, slopes, pitch, profile) else {
                 break;
             };
             lines.push(line_of(&left, &alignment, profile));
@@ -89,36 +114,81 @@ struct Alignment {
     shift_bins: i32,
     /// How far apart their offsets lie, in steps.
     spread: f64,
+    /// How the hits were played, when the pitch rule decided it; otherwise
+    /// it is read from the shift.
+    playback: Option<Playback>,
+}
+
+impl Alignment {
+    /// More hits, or as many lying closer together.
+    fn is_better_than(&self, other: &Alignment) -> bool {
+        self.members.len() > other.members.len()
+            || (self.members.len() == other.members.len() && self.spread < other.spread)
+    }
 }
 
 /// The alignment with the most hits over all slopes, the tightest of
 /// equals and then the slowest, when it has `MIN_LINE_HITS` hits.
-fn best_alignment(hits: &[Hit], slopes: &[f64]) -> Option<Alignment> {
+fn best_alignment(
+    hits: &[Hit],
+    slopes: &[f64],
+    pitch: PitchRule,
+    profile: &Profile,
+) -> Option<Alignment> {
     if hits.len() < MIN_LINE_HITS {
         return None;
     }
     let mut best: Option<Alignment> = None;
     for &slope in slopes {
-        let found = alignment_at(hits, slope);
-        let better = best.as_ref().is_none_or(|best| {
-            found.members.len() > best.members.len()
-                || (found.members.len() == best.members.len() && found.spread < best.spread)
-        });
-        if better {
+        let found = alignment_at(hits, slope, pitch, profile);
+        if best.as_ref().is_none_or(|best| found.is_better_than(best)) {
             best = Some(found);
         }
     }
     best.filter(|best| best.members.len() >= MIN_LINE_HITS)
 }
 
-/// The largest set of `hits` aligned at `slope`. Of the hits whose own
-/// time factor agrees with the slope, every cluster of offsets within
-/// `LINE_SPAN_STEPS` is reduced to the hits near its most frequent shift
-/// of pitch; the cluster that keeps the most hits wins, the tightest of
-/// equals, then the one with the lowest offsets. Clusters are compared
-/// after the shift's filter: a cluster of many hits with scattered shifts
-/// must not hide a smaller one whose hits agree.
-fn alignment_at(hits: &[Hit], slope: f64) -> Alignment {
+/// The largest set of `hits` aligned at `slope`. With `PitchRule::Tied`
+/// the turntable's shift and key lock's are tried apart, each admitting
+/// only the hits near its own shift, and the case with more hits wins (the
+/// turntable of equals), so a line never mixes the two.
+fn alignment_at(hits: &[Hit], slope: f64, pitch: PitchRule, profile: &Profile) -> Alignment {
+    match pitch {
+        PitchRule::Free => alignment_among(hits, slope, |_| true, None),
+        PitchRule::Tied => {
+            let near = |expected: f64| {
+                move |shift: i32| (f64::from(shift) - expected).abs() <= TIED_SHIFT_TOLERANCE_BINS
+            };
+            let turntable = alignment_among(
+                hits,
+                slope,
+                near(profile.bins_shifted(slope)),
+                Some(Playback::Turntable),
+            );
+            let key_locked = alignment_among(hits, slope, near(0.0), Some(Playback::KeyLocked));
+            if key_locked.is_better_than(&turntable) {
+                key_locked
+            } else {
+                turntable
+            }
+        }
+    }
+}
+
+/// The largest set of `hits` aligned at `slope` among those whose shift of
+/// pitch `admits`, played as `playback` (read from the shift when `None`).
+/// Of the hits whose own time factor agrees with the slope, every cluster
+/// of offsets within `LINE_SPAN_STEPS` is reduced to the hits near its
+/// most frequent shift of pitch; the cluster that keeps the most hits
+/// wins, the tightest of equals, then the one with the lowest offsets.
+/// Clusters are compared after the shift's filter: a cluster of many hits
+/// with scattered shifts must not hide a smaller one whose hits agree.
+fn alignment_among(
+    hits: &[Hit],
+    slope: f64,
+    admits: impl Fn(i32) -> bool,
+    playback: Option<Playback>,
+) -> Alignment {
     let mut offsets: Vec<(f64, usize)> = hits
         .iter()
         .enumerate()
@@ -126,6 +196,7 @@ fn alignment_at(hits: &[Hit], slope: f64) -> Alignment {
             let scaled = slope * f64::from(hit.query_span);
             (f64::from(hit.reference_span) - scaled).abs() <= SPAN_TOLERANCE_STEPS
         })
+        .filter(|(_, hit)| admits(hit.shift_bins))
         .map(|(position, hit)| (offset(hit, slope), position))
         .collect();
     offsets.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
@@ -134,6 +205,7 @@ fn alignment_at(hits: &[Hit], slope: f64) -> Alignment {
         members: Vec::new(),
         shift_bins: 0,
         spread: 0.0,
+        playback,
     };
     let mut end = 0;
     let mut last_end = 0;
@@ -146,10 +218,8 @@ fn alignment_at(hits: &[Hit], slope: f64) -> Alignment {
             continue;
         }
         last_end = end;
-        let found = of_one_shift(hits, &offsets[start..end], slope);
-        if found.members.len() > best.members.len()
-            || (found.members.len() == best.members.len() && found.spread < best.spread)
-        {
+        let found = of_one_shift(hits, &offsets[start..end], slope, playback);
+        if found.is_better_than(&best) {
             best = found;
         }
     }
@@ -158,7 +228,12 @@ fn alignment_at(hits: &[Hit], slope: f64) -> Alignment {
 
 /// The hits of `cluster` (offsets in order, with the hits' positions)
 /// near the cluster's most frequent shift of pitch.
-fn of_one_shift(hits: &[Hit], cluster: &[(f64, usize)], slope: f64) -> Alignment {
+fn of_one_shift(
+    hits: &[Hit],
+    cluster: &[(f64, usize)],
+    slope: f64,
+    playback: Option<Playback>,
+) -> Alignment {
     let shift_bins = most_frequent_shift(cluster.iter().map(|&(_, hit)| hits[hit].shift_bins));
     let aligned: Vec<(f64, usize)> = cluster
         .iter()
@@ -168,6 +243,7 @@ fn of_one_shift(hits: &[Hit], cluster: &[(f64, usize)], slope: f64) -> Alignment
     Alignment {
         slope,
         shift_bins,
+        playback,
         spread: match (aligned.first(), aligned.last()) {
             (Some(first), Some(last)) => last.0 - first.0,
             _ => 0.0,
@@ -211,7 +287,9 @@ fn line_of(hits: &[Hit], alignment: &Alignment, profile: &Profile) -> Line {
         asset: first.asset,
         window: first.window,
         speed: alignment.slope,
-        playback: playback(alignment.shift_bins, alignment.slope, profile),
+        playback: alignment
+            .playback
+            .unwrap_or_else(|| playback(alignment.shift_bins, alignment.slope, profile)),
         offset: ladder_frames(profile, mean_offset),
         hits: alignment.members.len() as u32,
         first: ladder_frames(profile, query_steps().fold(f64::INFINITY, f64::min)),
@@ -268,7 +346,7 @@ mod tests {
             .map(|step| hit(step, 90, 1.04, 5000.0, 4))
             .collect();
 
-        let lines = lines(&mut hits, &PROFILE, &SLOPES);
+        let lines = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
 
         assert_eq!(lines.len(), 1);
         let line = &lines[0];
@@ -290,7 +368,7 @@ mod tests {
             .map(|step| hit(step, 90, 1.04, 5000.0, 0))
             .collect();
 
-        let lines = lines(&mut hits, &PROFILE, &SLOPES);
+        let lines = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
 
         assert_eq!(lines.len(), 1);
         assert_eq!(lines[0].speed, 1.04);
@@ -303,7 +381,7 @@ mod tests {
             .into_iter()
             .map(|step| hit(step, 90, 1.0, 5000.0, 0))
             .collect();
-        assert!(lines(&mut two, &PROFILE, &SLOPES).is_empty());
+        assert!(lines(&mut two, &PROFILE, &SLOPES, PitchRule::Free).is_empty());
 
         let mut hits: Vec<Hit> = [100, 250, 420, 610]
             .into_iter()
@@ -320,7 +398,7 @@ mod tests {
             ..hit(700, 90, 1.0, 5000.0, 0)
         });
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES);
+        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
 
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].hits, 4);
@@ -341,7 +419,7 @@ mod tests {
                 .map(|step| hit(step, 90, 1.0, 7000.0, 0)),
         );
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES);
+        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
 
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].hits, 3);
@@ -358,7 +436,7 @@ mod tests {
         hits[2].reference_step += 3;
         hits[3].reference_span += 2;
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES);
+        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
 
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].hits, 4);
@@ -382,13 +460,54 @@ mod tests {
             ..hit(step, 90, 1.0, 5000.0, 0)
         }));
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES);
+        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
 
         let summary: Vec<(u32, u32, f64)> = found
             .iter()
             .map(|line| (line.window, line.hits, line.offset))
             .collect();
         assert_eq!(summary, [(0, 5, 2500.0), (0, 3, 3000.0), (1, 3, 2500.0)]);
+    }
+
+    #[test]
+    fn tied_to_the_speed_a_line_takes_only_the_turntables_shift_or_none() {
+        // 4% faster: 72 log2(1.04) = 4.07 bins on a turntable.
+        let at_shift = |shift: i32| -> Vec<Hit> {
+            [100, 250, 420, 610]
+                .into_iter()
+                .map(|step| hit(step, 90, 1.04, 5000.0, shift))
+                .collect()
+        };
+
+        for (shift, free, tied) in [
+            (4, true, true),
+            (5, true, true),
+            (0, true, true),
+            (-1, true, true),
+            (2, true, false),
+            (9, true, false),
+            (-20, true, false),
+        ] {
+            let found = |rule| !lines(&mut at_shift(shift), &PROFILE, &SLOPES, rule).is_empty();
+            assert_eq!(found(PitchRule::Free), free, "shift {shift}, free");
+            assert_eq!(found(PitchRule::Tied), tied, "shift {shift}, tied");
+        }
+    }
+
+    #[test]
+    fn tied_to_the_speed_a_line_never_mixes_the_turntables_shift_and_none() {
+        // At 1.04 the turntable's shift is 4.07 bins: three hits at none
+        // and two at 4, on one line in time.
+        let mut hits: Vec<Hit> = [(100, 0), (250, 0), (420, 1), (610, 4), (800, 4)]
+            .into_iter()
+            .map(|(step, shift)| hit(step, 90, 1.04, 5000.0, shift))
+            .collect();
+
+        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Tied);
+
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].hits, 3);
+        assert_eq!(found[0].playback, Playback::KeyLocked);
     }
 
     #[test]

@@ -344,3 +344,67 @@ runs. It found no path into the ladder's matching. Its nine findings:
   `work/bin/s92-d` (the code of the next commit): the sweep of seed 2026
   and the three scans at 262 tracks give session 89's reports exactly
   (`work/s92/logs/check262-s92-d.log`).
+- **13:50-13:53. A smoke run** of `invariant-nas sweep --seed 7` (a
+  committed panel that no registered run uses) on the partial store
+  (5,643 indexed assets then), build `s92-d`, in `work/s92/smoke`:
+  it ran end to end in 2:45 at load 110; 0.76 s of search per 30 s query
+  with every thread busy; 791-872 postings read per lookup; 91.5-93.6% of
+  the pairs of an asset and a window with hits have 3 hits or more. Not
+  an experiment: its answers are not read for any decision, and no
+  parameter changed after it.
+
+## The two changes, written before 0331 (13:55)
+
+So that the review and the commit come before any scored run, both
+candidate changes are written now, opt-in and off by default; which of
+them run, and in what order, is still decided by 0331 as registered.
+
+- (c) `--pitch tied` (`PitchRule::Tied` in `invariant/lines.rs`): at each
+  slope, a hit joins a line only if its shift of pitch lies within 1.5
+  bins of the turntable's shift for that slope (72 log2 of it) or within
+  1.5 bins of none (key lock). 1.5 bins: each anchor's bin is read to the
+  bin, and a play's speed lies within half a rung (0.2 bins) of the
+  nearest slope.
+- (d) `--set-aside-fullest PERCENT` (`Options::bucket_limit`,
+  `Index::fullest_cut`): lookups skip the buckets above the cut that
+  leaves the fullest PERCENT of the buckets in use above it, read off the
+  index the run searches, after ADR 0014's 1% for the ladder's lists.
+- (b) is not written: a count threshold per asset and window cannot
+  separate a play from chance when the census's median pair holds 15-17
+  chance hits and the right answers at 262 tracks hold 47-360 hits over
+  three windows (0301); (c) is the filter that acts at chance level.
+
+## The review of the two changes (14:00)
+
+One reviewing agent, Codex `gpt-6.2-sol` at reasoning effort high,
+read-only (no usage limit). It found no path that changes version 0's
+detections with both options off, nor the ladder's output, and confirmed
+the shift's sign and that the limit applies to the whole bucket before
+the ratio's window. Its six findings:
+
+1. Taken. `fullest_cut` truncated the share's count where the ladder's
+   `kept_at_cut` rounds it; it now follows the ladder's rule (rounded,
+   ties at the cut kept, nothing set aside when the share rounds to
+   none), with fractional cases in the test.
+2. Taken. The census of a run with `--set-aside-fullest` counted the
+   lookups the search skips; it now applies the same limit (a skipped
+   lookup reads nothing, and still counts as a fingerprint).
+3. Taken. With `--pitch tied`, hits near the turntable's shift and hits
+   near none could form one line whose playback was then read from the
+   most frequent shift. The two cases are now aligned apart at each slope
+   and the one with more hits wins (the turntable of equals), carrying its
+   playback into the line; a test holds the reviewer's mixed case.
+4. Taken. The reports' directory names the percentage with three
+   decimals, so no value gives an unusable path.
+5. Taken. The reports record the changes as fields (`pitch`,
+   `bucket_limit`) instead of Rust's debug text.
+6. Taken in part. The test of the defaults asserts that they are version
+   0's (`Free`, no limit); the 262-track identity check reruns with the
+   final code. A fixture telling a limit per bucket from one per ratio
+   slice is not added: the limit reads `Index::bucket_size`, which is
+   tested.
+- **14:19. The identity check holds with both options off.** Build
+  `work/bin/s92-f` (the code of the next commit): the sweep of seed 2026
+  and the three scans at 262 tracks give session 89's reports exactly
+  (`work/s92/logs/check262-s92-f.log`). 0331 and the changes run on this
+  build.

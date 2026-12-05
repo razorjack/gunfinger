@@ -19,6 +19,7 @@ pub mod profile;
 pub mod transform;
 
 pub use index::Index;
+pub use lines::PitchRule;
 pub use profile::Profile;
 
 use std::collections::BTreeMap;
@@ -120,6 +121,18 @@ pub fn fingerprints(events: &[Peak], profile: &Profile) -> Vec<Fingerprint> {
         .collect()
 }
 
+/// Opt-in changes to version 0's search (session 92); the default is
+/// version 0.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Options {
+    pub pitch: PitchRule,
+    /// Buckets holding more postings than this are not looked up, as the
+    /// ladder sets its fullest lists aside (ADR 0014); `None` looks every
+    /// bucket up. `Index::fullest_cut` gives the limit for a share of the
+    /// buckets in use.
+    pub bucket_limit: Option<usize>,
+}
+
 /// Searches a query's fingerprints for the assets of `index`: every
 /// near-exact hit, aligned on lines per window of query time and asset,
 /// the lines chained across windows. Returns the detections strongest
@@ -136,11 +149,22 @@ pub fn search(
     profile: &Profile,
     jobs: usize,
 ) -> Vec<Detection> {
+    search_with(index, fingerprints, profile, &Options::default(), jobs)
+}
+
+/// `search` with the changes of `options`.
+pub fn search_with(
+    index: &Index,
+    fingerprints: &[Fingerprint],
+    profile: &Profile,
+    options: &Options,
+    jobs: usize,
+) -> Vec<Detection> {
     let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
     let windows = windows_of(fingerprints, profile);
     let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
-        let mut hits = hits_of(index, fingerprints, *window);
-        lines::lines(&mut hits, profile, &slopes)
+        let mut hits = hits_of(index, fingerprints, *window, options.bucket_limit);
+        lines::lines(&mut hits, profile, &slopes, options.pitch)
     })
     .into_iter()
     .flatten()
@@ -167,10 +191,19 @@ fn windows_of<'f>(
     windows.into_iter().collect()
 }
 
-/// The hits of the fingerprints of one window.
-fn hits_of(index: &Index, fingerprints: &[&Fingerprint], window: u32) -> Vec<Hit> {
+/// The hits of the fingerprints of one window, leaving out the buckets
+/// of more postings than `bucket_limit`.
+fn hits_of(
+    index: &Index,
+    fingerprints: &[&Fingerprint],
+    window: u32,
+    bucket_limit: Option<usize>,
+) -> Vec<Hit> {
     let mut hits = Vec::new();
     for fingerprint in fingerprints {
+        if is_set_aside(index, fingerprint, bucket_limit) {
+            continue;
+        }
         for posting in index.near(fingerprint.hash) {
             hits.push(Hit {
                 asset: posting.asset(),
@@ -184,6 +217,12 @@ fn hits_of(index: &Index, fingerprints: &[&Fingerprint], window: u32) -> Vec<Hit
         }
     }
     hits
+}
+
+/// Whether the bucket of `fingerprint` holds more postings than
+/// `bucket_limit`, and so is not looked up.
+fn is_set_aside(index: &Index, fingerprint: &Fingerprint, bucket_limit: Option<usize>) -> bool {
+    bucket_limit.is_some_and(|limit| index.bucket_size(fingerprint.hash) > limit)
 }
 
 /// Groups of more hits than this are counted together in a census.
@@ -232,11 +271,13 @@ impl Default for Census {
     }
 }
 
-/// The census of a query's fingerprints, on `jobs` threads.
+/// The census of a query's fingerprints, on `jobs` threads, with the
+/// lookups `options.bucket_limit` leaves out counted as reading nothing.
 pub fn census(
     index: &Index,
     fingerprints: &[Fingerprint],
     profile: &Profile,
+    options: &Options,
     jobs: usize,
 ) -> Census {
     let windows = windows_of(fingerprints, profile);
@@ -246,6 +287,9 @@ pub fn census(
         let mut assets: Vec<AssetId> = Vec::new();
         for fingerprint in fingerprints {
             census.fingerprints += 1;
+            if is_set_aside(index, fingerprint, options.bucket_limit) {
+                continue;
+            }
             assets.extend(
                 index
                     .near(fingerprint.hash)
@@ -458,10 +502,10 @@ mod tests {
         let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
         let mut every_hit: Vec<Hit> = windows_of(&fingerprints, &SMALL)
             .iter()
-            .flat_map(|(window, fingerprints)| hits_of(&index, fingerprints, *window))
+            .flat_map(|(window, fingerprints)| hits_of(&index, fingerprints, *window, None))
             .collect();
         let at_once = search::detections_of(
-            &lines::lines(&mut every_hit, &SMALL, &slopes),
+            &lines::lines(&mut every_hit, &SMALL, &slopes, PitchRule::Free),
             Pass::Invariant,
         );
 
@@ -472,13 +516,69 @@ mod tests {
     }
 
     #[test]
+    fn the_default_options_are_version_0s_search() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        let query = played(&first, 1.03, 3.0, 25.0, RATE);
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+
+        let with_defaults = search_with(&index, &fingerprints, &SMALL, &Options::default(), 2);
+
+        assert_eq!(with_defaults, search(&index, &fingerprints, &SMALL, 2));
+        assert_eq!(Options::default().pitch, PitchRule::Free);
+        assert_eq!(Options::default().bucket_limit, None);
+    }
+
+    #[test]
+    fn a_turntable_play_is_found_with_the_pitch_tied_to_its_speed() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        let query = played(&first, 0.97, 4.0, 25.0, RATE);
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+        let tied = Options {
+            pitch: PitchRule::Tied,
+            ..Options::default()
+        };
+
+        let free = search(&index, &fingerprints, &SMALL, 1);
+        let found = search_with(&index, &fingerprints, &SMALL, &tied, 1);
+
+        assert_eq!(found[0].asset, AssetId(0));
+        assert_eq!(found[0].playback, Playback::Turntable);
+        assert!((found[0].speed.0 - 0.97).abs() < 0.004);
+        assert!(found[0].evidence.hits >= free[0].evidence.hits * 9 / 10);
+    }
+
+    #[test]
+    fn buckets_above_the_limit_are_not_looked_up() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        let query = played(&first, 1.0, 2.0, 25.0, RATE);
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+        let limit = index.fullest_cut(0.5).unwrap();
+        let window = windows_of(&fingerprints, &SMALL);
+
+        let kept = hits_of(&index, &window[0].1, window[0].0, Some(limit));
+        let every = hits_of(&index, &window[0].1, window[0].0, None);
+
+        assert!(kept.len() < every.len());
+        let looked_up: usize = window[0]
+            .1
+            .iter()
+            .filter(|fingerprint| index.bucket_size(fingerprint.hash) <= limit)
+            .map(|fingerprint| index.near(fingerprint.hash).len())
+            .sum();
+        assert_eq!(kept.len(), looked_up);
+    }
+
+    #[test]
     fn a_census_counts_each_assets_hits_per_window() {
         let front_end = FrontEnd::new(SMALL);
         let (first, _, index) = two_tracks(&front_end);
         let query = played(&first, 1.0, 2.0, 25.0, RATE);
         let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
 
-        let census = census(&index, &fingerprints, &SMALL, 2);
+        let census = census(&index, &fingerprints, &SMALL, &Options::default(), 2);
 
         let read: usize = fingerprints
             .iter()

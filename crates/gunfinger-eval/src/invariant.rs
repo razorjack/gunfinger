@@ -508,13 +508,20 @@ struct Answer {
 
 /// Searches `samples` on `jobs` threads: the analysis by blocks of
 /// steps, the search by windows; hashing runs on one.
-fn answer(front_end: &FrontEnd, index: &Index, samples: &[f32], jobs: usize) -> Answer {
+fn answer(
+    front_end: &FrontEnd,
+    index: &Index,
+    search: &invariant::Options,
+    samples: &[f32],
+    jobs: usize,
+) -> Answer {
     let started = Instant::now();
     let events = front_end.events(samples, jobs);
     let analysis_seconds = started.elapsed().as_secs_f64();
     let started = Instant::now();
     let fingerprints = invariant::fingerprints(&events, front_end.profile());
-    let detections = invariant::search(index, &fingerprints, front_end.profile(), jobs);
+    let detections =
+        invariant::search_with(index, &fingerprints, front_end.profile(), search, jobs);
     Answer {
         detections,
         fingerprints: fingerprints.len(),
@@ -599,6 +606,7 @@ pub fn run_sweep(
     drop(indexed);
     sweep_on(
         &index,
+        &invariant::Options::default(),
         index_build_seconds,
         &plan,
         library,
@@ -608,10 +616,12 @@ pub fn run_sweep(
     )
 }
 
-/// The sweep of `plan` searched on `index`, which holds no held-out file
-/// and was built in `index_build_seconds`.
+/// The sweep of `plan` searched on `index` with the changes of `search`;
+/// `index` holds no held-out file and was built in `index_build_seconds`.
+#[allow(clippy::too_many_arguments)]
 pub fn sweep_on(
     index: &Index,
+    search: &invariant::Options,
     index_build_seconds: f64,
     plan: &Plan,
     library: &Library,
@@ -636,7 +646,7 @@ pub fn sweep_on(
                 .map_err(|error| error.to_string())?;
             let own_cluster = clusters.cluster_of(&draw.asset);
             let own_title = same_titles.credited(clusters, &own_cluster);
-            let answer = answer(&front_end, index, &audio.samples, 1);
+            let answer = answer(&front_end, index, search, &audio.samples, 1);
             let query = Query {
                 asset: draw.asset.clone(),
                 held_out: draw.held_out,
@@ -916,14 +926,16 @@ pub fn run_scan(
     jobs: usize,
 ) -> Result<InvariantScan, String> {
     let (index, _) = build_index(&records(library, store)?)?;
-    scan_on(sets_dir, set_name, &index, scoring, jobs)
+    let search = invariant::Options::default();
+    scan_on(sets_dir, set_name, &index, &search, scoring, jobs)
 }
 
-/// A set scanned on `index` and scored.
+/// A set scanned on `index` with the changes of `search`, and scored.
 pub fn scan_on(
     sets_dir: &Path,
     set_name: &str,
     index: &Index,
+    search: &invariant::Options,
     scoring: &Scoring,
     jobs: usize,
 ) -> Result<InvariantScan, String> {
@@ -936,7 +948,7 @@ pub fn scan_on(
     let front_end = FrontEnd::new(PROFILE);
     let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
         .map_err(|error| error.to_string())?;
-    let answer = answer(&front_end, index, &audio.samples, jobs);
+    let answer = answer(&front_end, index, search, &audio.samples, jobs);
     // The scorer's form of a detection; it reads `confident` as given.
     let detections: Vec<Found> = answer
         .detections
@@ -1136,7 +1148,13 @@ pub fn cost_of_invariant(
         .collect();
     let (index, _) = build_index(&indexed)?;
     cost("invariant", renders, PROFILE.sample_rate, |samples| {
-        let answer = answer(&front_end, &index, samples, 1);
+        let answer = answer(
+            &front_end,
+            &index,
+            &invariant::Options::default(),
+            samples,
+            1,
+        );
         (Some(answer.analysis_seconds), answer.search_seconds)
     })
 }
