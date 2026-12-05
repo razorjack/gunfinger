@@ -31,39 +31,24 @@ pub struct Profile {
     pub floor_db: f32,
 }
 
-/// Step 4a's two candidates for Q (brief 89), on the same grid of 72 bins
-/// per octave. Each has the tile's steps that come nearest 50 event
-/// points per second over 12 library files (`event-density`, seed 2026:
-/// 51.0 and 48.5), fixed before any matching result.
 impl Profile {
-    /// Atoms as long as Brown's for the grid itself: 0.94 s at 110 Hz,
-    /// 30 ms at the top.
-    pub const Q_OF_72_BINS: Profile = Profile {
-        q_of_bins_per_octave: 72,
-        tile_steps: 9,
-        ..Profile::GRID
-    };
-
-    /// Atoms half as long, Brown's for 36 bins per octave.
-    pub const Q_OF_36_BINS: Profile = Profile {
-        q_of_bins_per_octave: 36,
-        tile_steps: 11,
-        ..Profile::GRID
-    };
-
-    /// What the candidates share. 110 Hz to 3.5 kHz in five octaves: below,
-    /// a constant-Q atom lasts over a second; above lies the resampler's
-    /// transition band. A step of 8 ms is about a quarter of the longer
-    /// candidate's shortest atom (30 ms) and half of the shorter one's
-    /// (15 ms).
-    const GRID: Profile = Profile {
+    /// Version 0 (brief 89). 110 Hz to 3.5 kHz in five octaves of 72 bins:
+    /// an octave lower the atoms would last twice as long, and above lies
+    /// the resampler's transition band. The atoms' Q is Brown's for 36
+    /// bins per octave, 51.4: 0.47 s at 110 Hz, 15 ms at the top, so a
+    /// step of 8 ms is half the shortest atom. Experiment 0299 took it over
+    /// Brown's Q for the grid itself (103.4), which kept fewer hashes
+    /// under a change of speed. The tile's steps come nearest 50 event
+    /// points per second over 12 library files (`event-density`, seed
+    /// 2026: 48.5), fixed before any matching result.
+    pub const VERSION_0: Profile = Profile {
         sample_rate: 8000,
         step: 64,
         lowest_hz: 110.0,
         bins_per_octave: 72,
         bins: 360,
-        q_of_bins_per_octave: 72,
-        tile_steps: 9,
+        q_of_bins_per_octave: 36,
+        tile_steps: 11,
         tile_bins: 12,
         floor_db: -60.0,
     };
@@ -136,34 +121,32 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_candidates_keep_the_identifiers_their_records_carry() {
+    fn version_0_keeps_the_identifier_its_records_carry() {
         assert_eq!(
-            Profile::Q_OF_72_BINS.id(),
-            "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/72 tile=9x12 floor=-60 blur=3x3"
-        );
-        assert_eq!(
-            Profile::Q_OF_36_BINS.id(),
+            Profile::VERSION_0.id(),
             "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3"
         );
     }
 
     #[test]
     fn atoms_last_q_periods_of_their_frequency() {
-        let long = Profile::Q_OF_72_BINS;
-        let short = Profile::Q_OF_36_BINS;
+        let profile = Profile::VERSION_0;
+        let twice_as_long = Profile {
+            q_of_bins_per_octave: 72,
+            ..profile
+        };
 
-        assert!((long.q() - 103.37).abs() < 0.01);
-        assert!((short.q() - 51.44).abs() < 0.01);
-        // 110 Hz: 103.37 periods of 72.7 samples.
-        assert_eq!(long.atom_samples(0), 7518);
-        assert_eq!(long.atom_samples(359), 237);
-        assert_eq!(short.atom_samples(0), 3741);
-        assert_eq!(short.atom_samples(359), 118);
+        assert!((profile.q() - 51.44).abs() < 0.01);
+        assert!((twice_as_long.q() - 103.37).abs() < 0.01);
+        // 110 Hz: 51.44 periods of 72.7 samples.
+        assert_eq!(profile.atom_samples(0), 3741);
+        assert_eq!(profile.atom_samples(359), 118);
+        assert_eq!(twice_as_long.atom_samples(0), 7518);
     }
 
     #[test]
     fn bins_are_spaced_evenly_in_octaves() {
-        let profile = Profile::Q_OF_72_BINS;
+        let profile = Profile::VERSION_0;
 
         assert!((profile.frequency(72.0) - 220.0).abs() < 1e-9);
         assert!((profile.frequency(360.0) - 3520.0).abs() < 1e-9);
@@ -173,7 +156,7 @@ mod tests {
 
     #[test]
     fn a_step_is_eight_milliseconds() {
-        let profile = Profile::Q_OF_72_BINS;
+        let profile = Profile::VERSION_0;
 
         assert_eq!(profile.steps_per_second(), 125.0);
         assert_eq!(profile.seconds(125.0), 1.0);

@@ -55,7 +55,7 @@ mod tests {
         let invariant = Engine::Invariant(invariant::FrontEnd::new(invariant::Profile {
             lowest_hz: 880.0,
             bins: 72,
-            ..invariant::Profile::Q_OF_72_BINS
+            ..invariant::Profile::VERSION_0
         }));
 
         assert_eq!(ladder.record_profile(), Profile::CURRENT.id());
@@ -73,7 +73,7 @@ mod tests {
         let invariant = Engine::Invariant(invariant::FrontEnd::new(invariant::Profile {
             lowest_hz: 880.0,
             bins: 72,
-            ..invariant::Profile::Q_OF_72_BINS
+            ..invariant::Profile::VERSION_0
         }));
 
         let peaks = Engine::Ladder(Profile::CURRENT).peaks(&tone);

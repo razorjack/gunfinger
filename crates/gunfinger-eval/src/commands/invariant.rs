@@ -4,7 +4,6 @@
 use std::collections::BTreeSet;
 
 use gunfinger_core::indexing::load_records;
-use gunfinger_core::invariant::Profile;
 use gunfinger_core::profile::Profile as LadderProfile;
 
 use crate::files::write_json;
@@ -19,7 +18,7 @@ pub struct EventDensityArgs {
     /// Library files measured, drawn with the seed.
     #[arg(long, default_value_t = 12)]
     pub files: usize,
-    /// The tile's half-widths in steps to measure, with each atom length.
+    /// The tile's half-widths in steps to measure.
     #[arg(long, value_delimiter = ',', required = true)]
     pub tile_steps: Vec<usize>,
 }
@@ -42,9 +41,6 @@ pub struct QueryCostArgs {
     #[arg(long, default_value_t = 10)]
     pub queries: usize,
 }
-
-/// The two atom lengths experiment 0299 decides between.
-const CANDIDATES: [Profile; 2] = [Profile::Q_OF_72_BINS, Profile::Q_OF_36_BINS];
 
 pub fn invariant_store(harness: &Harness, jobs: usize) -> Result<(), String> {
     let built = invariant::build_store(&harness.library()?, &harness.invariant_store()?, jobs)?;
@@ -80,14 +76,7 @@ pub fn event_density(harness: &Harness, jobs: usize, args: EventDensityArgs) -> 
             "a tile reaches at least 2 steps to either side: the refinement reads the steps beside it",
         ));
     }
-    invariant::print_density(
-        &harness.library()?,
-        seed,
-        files,
-        &CANDIDATES,
-        &tile_steps,
-        jobs,
-    )
+    invariant::print_density(&harness.library()?, seed, files, &tile_steps, jobs)
 }
 
 pub fn event_survival(
@@ -116,7 +105,7 @@ pub fn event_survival(
         &survival::Options {
             seed,
             files,
-            candidates: &CANDIDATES,
+            profiles: &[invariant::PROFILE],
             jobs,
         },
     )?;

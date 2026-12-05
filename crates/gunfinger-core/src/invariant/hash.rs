@@ -277,7 +277,7 @@ fn within_quota(candidates: &[Triplet], profile: &Profile) -> Vec<Triplet> {
 mod tests {
     use super::*;
 
-    const PROFILE: Profile = Profile::Q_OF_72_BINS;
+    const PROFILE: Profile = Profile::VERSION_0;
 
     fn point(step: u32, bin: u16, level: f32) -> EventPoint {
         EventPoint { step, bin, level }

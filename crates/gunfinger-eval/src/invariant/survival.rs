@@ -72,7 +72,8 @@ pub struct ProfileSurvival {
     pub profile: String,
     pub hashes: String,
     /// The share of query hashes that meet their reference, averaged over
-    /// the turntable speeds: what the two atom lengths are compared by.
+    /// the turntable speeds: what profiles are compared by (experiment
+    /// 0299 chose the atoms' Q by it).
     pub mean_turntable_meeting_share: f64,
     pub mean_key_lock_meeting_share: f64,
     pub conditions: Vec<Condition>,
@@ -318,7 +319,8 @@ impl Interior {
 pub struct Options<'a> {
     pub seed: u64,
     pub files: usize,
-    pub candidates: &'a [Profile],
+    /// The profiles measured on the same renders, for comparing variants.
+    pub profiles: &'a [Profile],
     pub jobs: usize,
 }
 
@@ -335,7 +337,7 @@ pub fn run(
     let Options {
         seed,
         files,
-        candidates,
+        profiles,
         jobs,
     } = *options;
     let excerpts = draw(durations, clusters, seed, files);
@@ -344,7 +346,7 @@ pub fn run(
         .join("event-survival")
         .join(std::process::id().to_string());
     fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
-    let front_ends: Vec<FrontEnd> = candidates.iter().copied().map(FrontEnd::new).collect();
+    let front_ends: Vec<FrontEnd> = profiles.iter().copied().map(FrontEnd::new).collect();
     let numbered: Vec<(usize, &Excerpted)> = excerpts.iter().enumerate().collect();
     // Per file, per profile, per playback.
     let measured: Vec<Vec<Vec<Measured>>> = map_in_order(&numbered, jobs, |(number, excerpt)| {
@@ -882,7 +884,7 @@ fn print_pooled(name: &str, counts: &Counts) {
 mod tests {
     use super::*;
 
-    const PROFILE: Profile = Profile::Q_OF_72_BINS;
+    const PROFILE: Profile = Profile::VERSION_0;
 
     fn point(step: u32, bin: u16) -> EventPoint {
         EventPoint {

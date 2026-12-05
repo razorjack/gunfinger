@@ -28,9 +28,8 @@ use crate::scoring::{Found, score};
 use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, SweepReport};
 use crate::titles::SameTitles;
 
-/// The profile the harness's invariant runs use: until experiment 0299
-/// decides between the two atom lengths, the longer.
-pub const PROFILE: Profile = Profile::Q_OF_72_BINS;
+/// The profile the harness's invariant runs use.
+pub const PROFILE: Profile = Profile::VERSION_0;
 
 /// What `invariant-store` did.
 #[derive(Serialize)]
@@ -285,13 +284,12 @@ pub fn print_index_stats(stats: &IndexStats) {
 }
 
 /// Event points per second of `files` library files drawn with `seed`,
-/// for each profile of `candidates` with each tile half-width of
-/// `tile_steps`: what the tile is calibrated by.
+/// for the harness's profile with each tile half-width of `tile_steps`:
+/// what the tile is calibrated by.
 pub fn print_density(
     library: &Library,
     seed: u64,
     files: usize,
-    candidates: &[Profile],
     tile_steps: &[usize],
     jobs: usize,
 ) -> Result<(), String> {
@@ -302,14 +300,12 @@ pub fn print_density(
         .collect();
     Rng::new(seed).shuffle(&mut drawn);
     drawn.truncate(files);
-    let variants: Vec<FrontEnd> = candidates
+    let variants: Vec<FrontEnd> = tile_steps
         .iter()
-        .flat_map(|candidate| {
-            tile_steps.iter().map(|&tile_steps| {
-                FrontEnd::new(Profile {
-                    tile_steps,
-                    ..*candidate
-                })
+        .map(|&tile_steps| {
+            FrontEnd::new(Profile {
+                tile_steps,
+                ..PROFILE
             })
         })
         .collect();

@@ -208,7 +208,7 @@ mod tests {
     const SMALL: Profile = Profile {
         lowest_hz: 440.0,
         bins: 144,
-        ..Profile::Q_OF_72_BINS
+        ..Profile::VERSION_0
     };
 
     /// Short tones, each a Hann-shaped burst at a bin's frequency centred

@@ -241,7 +241,7 @@ pub(super) fn ladder_frames(profile: &Profile, steps: f64) -> f64 {
 mod tests {
     use super::*;
 
-    const PROFILE: Profile = Profile::Q_OF_72_BINS;
+    const PROFILE: Profile = Profile::VERSION_0;
     const SLOPES: [f64; 5] = [0.92, 0.96, 1.0, 1.04, 1.08];
 
     /// A hit of a play at `speed` that starts `start` steps into the

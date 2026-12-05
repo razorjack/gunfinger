@@ -23,8 +23,9 @@ for scope and rules.
 - [x] 3. The review (Codex `gpt-6.2-astra`, high; no usage limit), its
   ten findings fixed (the brief lists them), `scripts/check.sh` green,
   the commit
-- [ ] 4a. Event points and hashes without a search (0299), registered
-  first
+- [x] 4a. Event points and hashes without a search (0299), registered
+  first: Q 51.4 taken (43.3% of query hashes meet over the turntable
+  speeds, against 36.4%); the loser removed after a short review
 - [ ] 4b. The invariant store of the 262-track library and its index
   (0300)
 - [ ] 4c. Sweep seed 2026 with the invariant engine beside the ladder's

@@ -251,7 +251,7 @@ pub enum Command {
     /// (experiment 0299): lossless excerpts played on a turntable and
     /// under key lock, with the share of reference event points found
     /// again and of query hashes that meet their reference at the true
-    /// alignment, for both atom lengths.
+    /// alignment.
     EventSurvival(invariant::EventSurvivalArgs),
     /// Seconds per query of the engine --engine names: excerpts of the
     /// sweep's panel searched one at a time on one thread.

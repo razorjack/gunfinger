@@ -109,12 +109,12 @@ Version 0 is the 2021 description, with 2014 wherever 2021 is silent.
 | Point | Version 0 | Reason |
 |---|---|---|
 | O1 | 8,000 Hz, FFmpeg's mono downmix | the audio the ladder decodes, so the engines differ in the fingerprint alone |
-| O2 | 110-3,520 Hz, five octaves | below, a constant-Q atom lasts over a second; above lies the resampler's transition band |
+| O2 | 110-3,520 Hz, five octaves | chosen when Q was 103.4, whose atoms last over a second below 110 Hz (0.47 s at 110 Hz with version 0's Q); above lies the resampler's transition band |
 | O3 | 72 bins per octave (16.7 cents), 360 bins | "finer" than 2014's 36; the hash's `/4` then gives classes of 67 cents |
-| O4 | Hann atoms of length `Q fs / f`. Q is a parameter of the profile with two candidates, both Brown's `1/(2^(1/n) - 1)`: 103.4 (`n` = 72; 0.94 s at 110 Hz, 30 ms at the top, 3 dB width 1.44 bins) and 51.4 (`n` = 36; half as long, twice as wide). Step 4a decides between them by a rule registered in the brief; the loser leaves the tree | the papers are silent, and at 103.4 the atoms below about 800 Hz are longer than the ladder's 128 ms window; computed by Brown & Puckette's method (below) |
-| O5 | a step of 64 samples (8 ms, 125 per second), every bin on that grid | a quarter of the shortest atom at Q 103.4 (30 ms); half of it at Q 51.4 (15 ms) |
+| O4 | Hann atoms of length `Q fs / f`. Q is a parameter of the profile; version 0 has Brown's `1/(2^(1/n) - 1)` for `n` = 36, 51.4: 0.47 s at 110 Hz, 15 ms at the top, 3 dB width 2.9 bins. Step 4a chose it by a rule registered in the brief over 103.4 (`n` = 72; twice as long, half as wide), which kept 36.4% of hashes over the turntable speeds against 43.3% (experiment 0299) and left the tree | the papers are silent, and at 103.4 the atoms below about 800 Hz are longer than the ladder's 128 ms window; computed by Brown & Puckette's method (below) |
+| O5 | a step of 64 samples (8 ms, 125 per second), every bin on that grid | half of the shortest atom (15 ms); it was chosen as a quarter of the shortest atom at Q 103.4 |
 | O6 | a full-scale sinusoid reads 0 dB at every bin; levels kept to 0.5 dB | the usual constant-Q normalisation |
-| O7 | a tile of ±12 bins (±200 cents) by ±ΔT steps, strict maxima; ΔT fixed once, from the library's density alone, at about 50 event points per second: ±9 steps with Q 103.4, ±11 with Q 51.4 (12 library files, 51.0 and 48.5 per second) | inside 2014's range, in its upper half since 2021 stores more |
+| O7 | a tile of ±12 bins (±200 cents) by ±ΔT steps, strict maxima; ΔT fixed once, from the library's density alone, at about 50 event points per second: ±11 steps (12 library files, 48.5 per second; ±9 for the candidate with Q 103.4) | inside 2014's range, in its upper half since 2021 stores more |
 | O8 | -60 dB re full scale | the ladder's floor is about -58 dB on this scale |
 | O9 | once, on energy: the 3 × 3 mean at the point and its 8 neighbours, the point moves to the largest; integer step and bin | 2014 as written; 2021 does not withdraw it |
 | O10 | the level at the final position; equal is "not greater" | the stored value, so hashes follow from the record |
@@ -133,10 +133,9 @@ the non-stationary Gabor transform's per-band inverse transforms are out
 of reach without a new crate. Both transforms sample the same thing, the
 magnitude of the signal against constant-Q atoms; they differ in cost.
 Version 0 takes, at every step, one real FFT centred on the step (zeros
-beyond either end of the audio; 8,192 samples for Q 103.4, 4,096 for Q
-51.4: the next power of two above the longest atom) and multiplies it
-with a sparse spectral kernel per bin (about 29,000 products a step in
-all).
+beyond either end of the audio; 4,096 samples, the next power of two
+above the longest atom) and multiplies it with a sparse spectral kernel
+per bin.
 
 **Partners.** At 50 event points per second the nearest two partners lie
 about 60 ms away, 7 steps: one step of error then moves the ratio by a

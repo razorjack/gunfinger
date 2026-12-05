@@ -154,11 +154,15 @@ mod tests {
     use crate::store::{PeakRecord, PeakStore, RecordHeader, StoreError};
 
     /// Three octaves from 440 Hz, so that a test's frames are short: the
-    /// synthetic tracks' tones lie at 200-3,500 Hz.
+    /// synthetic tracks' tones lie at 200-3,500 Hz. Their bursts of pure
+    /// tones keep more hashes with atoms twice version 0's length and a
+    /// tile to match; the tests are of the search, not of the profile.
     const SMALL: Profile = Profile {
         lowest_hz: 440.0,
         bins: 216,
-        ..Profile::Q_OF_72_BINS
+        q_of_bins_per_octave: 72,
+        tile_steps: 9,
+        ..Profile::VERSION_0
     };
     const RATE: u32 = 8000;
 
@@ -243,6 +247,41 @@ mod tests {
         assert_eq!(best.evidence.windows, 3);
         assert_eq!(best.evidence.confidence(), Confidence::Confident);
         assert!(detections.iter().all(|other| other.asset == AssetId(1)));
+    }
+
+    /// The profile in use, whole, from audio to a detection: the other
+    /// tests of the search run on `SMALL`.
+    #[test]
+    fn version_0_finds_an_excerpt_at_its_own_speed_where_it_was_cut() {
+        let profile = Profile::VERSION_0;
+        let front_end = FrontEnd::new(profile);
+        let audio = track(80.0, RATE);
+        let (first, second) = audio.split_at(40 * RATE as usize);
+        let index = Index::build(
+            &[
+                record("first.mp3", first, &front_end),
+                record("second.mp3", second, &front_end),
+            ],
+            &profile,
+        )
+        .unwrap();
+        let query = played(second, 1.0, 7.0031, 25.0, RATE);
+
+        let detections = search(
+            &index,
+            &fingerprints(&front_end.events(&query, 2), &profile),
+            &profile,
+        );
+
+        let best = &detections[0];
+        assert_eq!(best.asset, AssetId(1));
+        assert!((best.speed.0 - 1.0).abs() < 0.004, "speed {}", best.speed.0);
+        assert!((best.track_start_seconds - best.start_seconds - 7.0).abs() < 0.1);
+        assert!(
+            best.evidence.confidence() >= Confidence::Possible,
+            "{:?}",
+            best.evidence
+        );
     }
 
     #[test]

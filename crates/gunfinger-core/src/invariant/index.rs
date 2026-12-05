@@ -214,7 +214,7 @@ mod tests {
     use crate::peaks::Peak;
     use crate::store::RecordHeader;
 
-    const PROFILE: Profile = Profile::Q_OF_72_BINS;
+    const PROFILE: Profile = Profile::VERSION_0;
 
     fn record(path: &str, points: &[(u32, u16, f32)]) -> PeakRecord {
         PeakRecord {

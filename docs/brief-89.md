@@ -323,3 +323,29 @@ Also from the review: the note said one frame size for both candidates
 (8,192 and 4,096 samples) and called the step a quarter of either
 candidate's shortest atom (it is half of the shorter candidate's); both
 corrected. An unused accessor is removed.
+
+## After step 4a
+
+- **12:15. Step 4a ran** (experiment 0299, commit `26812d8`; code
+  `dc75176`, build `work/bin/s89-b`). Query hashes that meet their
+  reference, averaged over the 15 turntable speeds: Q 103.4 36.41%, Q
+  51.4 43.29% (key lock 42.07% and 43.32%). By the registered rule
+  version 0 is Q 51.4 with a tile of ±11 steps. The failure line holds
+  for it (event points found again 84.5-91.1%), so 4b follows.
+- **12:19. The loser removed**: one profile, `Profile::VERSION_0`; Q
+  stays a field of the profile. The end-to-end tests of the search keep
+  a test-only profile with the longer atoms, because the synthetic
+  bursts of pure tones keep few hashes with the shorter ones; the
+  transform's tests follow the shorter atoms. This is a code change, so
+  it gets its own short review (Codex `gpt-6.2-astra`, high) before its
+  commit, and 4b to 4d run on the build made from that commit.
+- **12:22. The short review** (Codex `gpt-6.2-astra`, high; no usage
+  limit) of the removal: no stale use of the loser, the transform
+  tests' new figures confirmed by its own calculation (-1.38 and
+  -5.78 dB one and two bins off, the null at four), the covariance
+  test's 3% explained by the kernels' cut (2.10% with sparse kernels,
+  1.01% with full ones), no ladder file touched. Two findings, both
+  taken: a test of the search on version 0's own profile at the
+  unchanged speed is added, and the profile's comment and the note's
+  row O2 no longer say the atoms last over a second below 110 Hz
+  (0.47 s at 110 Hz now).

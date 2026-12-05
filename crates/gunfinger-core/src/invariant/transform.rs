@@ -174,7 +174,7 @@ mod tests {
     pub(crate) const SMALL: Profile = Profile {
         lowest_hz: 440.0,
         bins: 144,
-        ..Profile::Q_OF_72_BINS
+        ..Profile::VERSION_0
     };
 
     fn sine(frequency: f64, amplitude: f64, profile: &Profile, seconds: f64) -> Vec<f32> {
@@ -229,13 +229,15 @@ mod tests {
 
         let energies = energies_at(&samples, &SMALL, 125);
 
-        // With Brown's Q for the grid, a bin is as wide as a bin of an FFT
-        // of the atom's own length: one bin off a Hann window's response
-        // is half the amplitude, -6 dB, and two bins off its null.
-        let one_off_db = 10.0 * (energies[73] / energies[72]).log10();
-        assert!((-6.8..=-5.2).contains(&one_off_db), "{one_off_db} dB");
-        assert!(energies[74] < 0.01 * energies[72]);
-        assert!(energies[70] < 0.01 * energies[72]);
+        // With Brown's Q for half the grid's bins, two bins are as wide as
+        // a bin of an FFT of the atom's own length: two bins off, a Hann
+        // window's response is half the amplitude, -6 dB; four bins off
+        // lies its null; one bin off it has lost 1.4 dB.
+        let decibels = |bin: usize| 10.0 * (energies[bin] / energies[72]).log10();
+        assert!((-1.7..=-1.1).contains(&decibels(73)), "{} dB", decibels(73));
+        assert!((-6.8..=-5.2).contains(&decibels(74)), "{} dB", decibels(74));
+        assert!(energies[76] < 0.01 * energies[72]);
+        assert!(energies[68] < 0.01 * energies[72]);
     }
 
     /// The covariance the engine rests on: audio sped up by a whole number
@@ -261,11 +263,12 @@ mod tests {
         let faster = energies_at(&chord(speed), &SMALL, 125);
 
         // Far below a tone's level (-30 dB) the two tones' side lobes
-        // meet, and their sum depends on the tones' phases at the step.
+        // meet, and their sum depends on the tones' phases at the step;
+        // the kernels' cut at `KERNEL_FLOOR` adds to the difference there.
         for bin in 10..70 {
             let (before, after) = (original[bin], faster[bin + 7]);
             assert!(
-                (before - after).abs() <= 0.02 * before.max(1e-3),
+                (before - after).abs() <= 0.03 * before.max(1e-3),
                 "bin {bin}: {before} against {after}"
             );
         }
@@ -304,12 +307,13 @@ mod tests {
 
     #[test]
     fn a_kernel_keeps_only_its_main_lobe_and_nearest_side_lobes() {
-        let transform = Transform::new(&Profile::Q_OF_72_BINS);
+        let transform = Transform::new(&Profile::VERSION_0);
 
-        assert_eq!(transform.frame, 8192);
-        // The lowest atom fills the frame: its spectrum is a few bins wide.
+        // The lowest atom lasts 3,741 samples.
+        assert_eq!(transform.frame, 4096);
+        // It nearly fills the frame: its spectrum is a few bins wide.
         assert!(transform.kernels[0].weights.len() < 16);
-        // The highest is 35 times shorter and as much wider.
+        // The highest is 32 times shorter and as much wider.
         assert!(transform.kernels[359].weights.len() > 150);
         let products: usize = transform
             .kernels
