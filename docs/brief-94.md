@@ -223,6 +223,61 @@ pass runs, every report keeps its bytes and directory, and the ladder
 engine is untouched (both regressions and version 0's reports compared at
 the end).
 
+## The registration (step 3), committed before any scored run with the pass
+
+Build `work/bin/s94-a` (commit `83645db`), store
+`work/invariant/peaks-262` and `work/invariant/peaks-nas`, FFmpeg 9.0.2.
+
+- **R0, the statistic.** A detection's confirmed evidence (the design
+  above): confirmed reference event points less the chance count its
+  decoys give, summed over its chain's lines, with its first-pass windows.
+  Detections of fewer than 10 first-pass hits are left out.
+- **R1, the rule, by experiment 0304's procedure applied without
+  judgment** to the confirmed evidence of the calibration set (Stakka's
+  leave-outs 3 and 11 of seed 2026, the Stakka scan, sweep seed 2026;
+  `calibrate --engine invariant --invariant-confirm`; 84 distinct
+  recordings, as 0304): confident at twice the strongest false
+  candidate's evidence, rounded up to a multiple of 5, in 3 windows,
+  provided it lies below the weakest identifying detection; possible
+  from twice the strongest false candidate without a documented
+  relation, rounded up likewise. If twice the strongest false is not
+  below the weakest identifying, the procedure fails and R1 fails. The
+  rule is computed by `scripts/analysis/invariant_protocol.py
+  --derive-rule` from the margin report, as session 93 did.
+- **R2, the main bar (NAS scale, sweep seed 2026 under `invariant-nas`):
+  the weakest right answer's evidence over the strongest other
+  detection's evidence (indexed and held-out queries, any windows; the
+  remix pair that both engines name, Cool Rock Stuff in Cool Rock Shook
+  Ones, aside, as in 0331) is at least 3.** Version 0's hit count gives
+  1.09 (47 against 43), the ladder about 7. My expectation: about 10 or
+  more (a right answer of 30 s confirms several hundred points; an
+  unrelated alignment a few above chance), unless the strongest other
+  detection is a related recording that shares audio, which the bar does
+  not set aside: then 3-5.
+- **R3, nothing lost.** Every indexed sweep query and every referenced
+  development-mix track that version 0 makes confident under 0304's rule
+  is confident under R1's rule with the pass, on the calibration set,
+  sweep seeds 2027-2029, the half-bin speeds, and at NAS scale on the
+  sweep of seed 2026 and the three development mixes. Any loss fails R3.
+  Expectation: no loss on the sweeps; at most a few at half-bin speeds,
+  which would fail R3.
+- **R4, related versions.** On the shared panels' development halves
+  with the played file left out, the queries that name a related version
+  confidently number at most version 0's 149 of 419. Expectation: about
+  120; a related version that shares a passage confirms the passage's
+  points, so the count falls less than chance detections do.
+- **R5, no confident wrong answer** on an unrelated recording on any
+  panel with exact truth (sweeps, scans, generated mixes, `robust`).
+- Described, without a bar: the margin at 262 tracks; the share of
+  eligible points confirmed for related versions against true plays
+  (4c), as distributions; how many brief mix plays and `robust` queries
+  that only the ladder finds a rule on the evidence without the 3-window
+  condition would make confident, and its wrong answers (4d, by script
+  from the reports, with the confident threshold of R1 and windows 2 or
+  more); the cost.
+- The pass meets its registration when R1-R5 all hold. If it fails, the
+  code leaves the tree and the result stays (the house rule).
+
 ## Decisions
 
 - D1 (19:20). The start checks run in the background in tmux while
