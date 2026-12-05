@@ -117,3 +117,42 @@ commit that relies on it.
   active queue changes only to say what moved. The text up to session 75,
   with each item's history, is in `docs/roadmap-history.md`.
 - Open decisions: `docs/decisions-queue.md`.
+
+## The invariant engine (ADR 0026, from session 89)
+
+These rules bind every session that works on the second engine or on
+Panako as an outside benchmark.
+
+- **From the papers only.** Engine code is written from Six & Leman
+  (2014), Six (2021), the constant-Q literature and textbooks (the two
+  papers are in `work/papers/`). Never open the source code of a
+  fingerprinting implementation (Panako, Olaf, Gaborator, JGaborator,
+  audfprint, Qfp or any other), in a clone, on the web or through a
+  search. A session that runs Panako unmodified as a benchmark may read
+  what it needs to run it and to read its output; it writes no engine
+  code, and nothing of Panako is committed.
+- **The name.** The engine is `invariant`. "Panako" names the authors'
+  software only.
+- **The ladder stays identical.** Every session ends with `regress
+  --strict` identical on both baselines for the ladder engine. No session
+  writes the ladder's peak stores, saved indexes or clusters. The
+  invariant engine's stores have their own directories, named in each
+  handoff; a session may build its store of the NAS collection without
+  asking (the NAS is read, never written).
+- **A review before code is committed.** When a step's code is written
+  and before it is committed, the session starts one reviewing agent,
+  read-only, of the model its prompt names, and tells it to start no
+  agents of its own. If that model's usage limit stops the review, the
+  session uses the fallback its prompt names for that review, and tries
+  the first model again at the next one. The order is: code, review,
+  fixes, commit, then the scored runs, so that no fix follows a scored
+  run. Commits that change documents only need no such review. The
+  session notes name the model that reviewed each commit. The reviewer
+  reads code and documents, never `corpus/`.
+- **Variants.** A failed bar ends a variant, not the work. Where the
+  papers leave a detail open, record the choice made and why.
+- **Downloads** are allowed under `work/` only: the papers, Panako's
+  clone with its build's dependencies, and public datasets
+  (`work/datasets/`). Nothing is installed, and nothing is written to
+  the home directory outside `work/` (Java's preferences are redirected
+  with `-Djava.util.prefs.userRoot`).
