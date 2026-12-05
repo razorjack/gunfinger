@@ -148,3 +148,132 @@ rough.
   `work/panako/`). If the orchestrator relays documented values for the
   open points before the code is written, version 0 takes them where the
   note says so, and this brief records which.
+
+## The orchestrator's message on the design note (11:10, verbatim)
+
+> The orchestrator's message on the design note (`ee210b8`). The note is accepted: continue with step 2 and the rest of the prompt. Record this message in the brief. Five points, in the order of your questions, then two additions to step 4a.
+>
+> 1. Bins per octave and Q (O3, O4): keep 72 bins per octave, but do not fix Q by argument. Make Q a parameter of the profile and let step 4a decide between two values that are equally faithful, since the papers are silent: Brown's Q for 72 bins per octave (103.4) and Brown's Q for 36 bins per octave (about 51.4) on the same 72-bin grid, whose atoms are half as long. My concern with 103.4 is time resolution: below about 800 Hz its atoms are longer than the ladder's 128 ms window, and this music's energy sits there, at about 170 beats per minute. Register the rule before the run: version 0 takes the Q with the larger share of query hashes meeting their reference at the true alignment, averaged over the turntable speeds; report key lock beside it without letting it decide. Record the loser's numbers in the experiment. Do not take the software's documented values now (and do not use the ones you recalled from memory): they stay variant 11. Session 90's documents will hold the documented configuration after the merge, and 8 kHz keeps both engines on the same decoded audio.
+>
+> 2. Partners (O11): the two loudest in the box is accepted for version 0, and your reasoning for it belongs in the note as it is. Make the number of partners per anchor a parameter with the value 2, so that the first variant costs nothing to try. One thing the note does not address: the brief's §6.2 warns that this music is bass-heavy and that one band must not monopolise the peaks. Loudest-in-box and the quota by summed energy both rank by level, and the levels are highest where the atoms are longest. Tiles spread the event points, but nothing spreads the triplets. So in 4a and 4b report, per octave, the share of event points, of triplets after the quota, and of the hashes that meet at the true alignment. If the lowest octave or two hold most triplets, say so plainly and put a ranking by level relative to the band (or a quota per band) first on the variant list; do not change version 0 for it today.
+>
+> 3. Ratio width and window (O15, O18): accepted. In 4a report how far the ratio moved for triplets whose three points were all found again (the histogram in levels), so the window's width can be judged from data.
+>
+> 4. Alignment (O20-O23): accepted, and I agree that trying the slopes on one asset's hits in one window is the robust form of the regression. Note for the provisional acceptance: at NAS scale a window holds many chance hits per asset, so "at least 3 hits" will not filter there; that is for a later session, but say it in the handoff. For today's sweep, besides the registered acceptance, report the margin as `calibrate` does: the weakest right answer and the strongest wrong one, held-out queries included, so that the next session can register a rule from the distribution and test it on other seeds.
+>
+> 5. The faithful but fragile parts (magnitude bits, the band, the symmetric quota): keep them in version 0, as you propose. In 4a's breakdown of which field broke, count each of them apart, since that table orders the variant list.
+>
+> Two additions to step 4a:
+>
+> - Speeds at half-bin shifts. With 72 bins per octave one bin is 0.97% of speed, so the sweep's speeds fall close to whole bins on the fast side (+1%, +3%, +5%, +8% shift by 1.03, 3.07, 5.07 and 7.99 bins) and off them on the slow side (-3%, -5%, -8%: 3.16, 5.33 and 8.66). Six & Leman's figure 3 shows recall dipping at odd multiples of half a bin. Add to 4a a few speeds placed exactly on half-bin shifts (for example 0.5, 3.5 and 7.5 bins, both signs), so the worst case is measured and the sweep's nine speeds are not read as the whole picture. Say in the experiment which speeds sit near whole bins.
+> - State for each 4a number how many distinct recordings it rests on (the session rules).
+>
+> Time: it is about 11:10, well ahead of the plan. Use the slack for 4a's breakdowns and for the three development mixes in 4c, not for extra variants: variants are the next sessions' work.
+
+## Decisions after the message
+
+- **11:12. Q is a parameter of the profile**, with two candidates on the
+  72-bin grid: 103.4 (Brown's for 72 bins per octave) and 51.4 (Brown's
+  for 36). Each gets its own ΔT, fixed from the library's density at
+  about 50 event points per second before any matching result. Step 4a
+  decides (its registration is written below before its run); the loser
+  is then deleted from the tree, its numbers kept in experiment 0299.
+  That deletion is a code commit, so it gets a short review of its own.
+- **11:12. The number of partners per anchor is a parameter** with the
+  value 2; with K partners an anchor gives every pair of them.
+- **11:12. The provisional acceptance, registered now** because its
+  numbers are constants of the code under review: an answer is a
+  detection with at least 12 hits on one chain in at least 3 windows;
+  "possible" from 6 hits. Three windows as the ladder (a 30 s excerpt
+  spans three); 12 is four hits per window, the upper of the 2014
+  paper's "three or four" per identifier. It is not a product rule. The
+  sweep's report also gives the weakest right answer and the strongest
+  wrong one, held-out queries included, at every count of windows, so
+  that a rule can be registered from the distribution and tested on
+  other seeds.
+- **11:44. The tiles' ΔT fixed** from the library's density, before any
+  matching result: `event-density` over 12 library files (seed 2026)
+  gives 51.0 event points per second at ±9 steps with Q 103.4 (47.4 at
+  ±10) and 48.5 at ±11 steps with Q 51.4 (52.0 at ±10). The candidates
+  are Q 103.4 with ±9 and Q 51.4 with ±11.
+- **11:45. Step 4a registered (experiment 0299)**, before any run of it.
+  - Method: `event-survival --seed 2026 --files 24`. One 30 s excerpt of
+    each of 24 library files, every file a different recording by the
+    corpus clusters, drawn with the seed among the files of 132 s or
+    more; each starts between 15% and 85% of its file, at no chosen
+    place on the step grid. Each is rendered lossless from the file's
+    indexed timeline at 15 turntable speeds and 9 key-lock tempos and
+    analysed as a query by both candidates. The turntable speeds are
+    the sweep's nine (-8, -5, -3, -1, 0, +1, +3, +5, +8%) and six that
+    shift the spectrum by exactly ±0.5, ±3.5 and ±7.5 bins (-6.97,
+    -3.31, -0.48, +0.48, +3.43, +7.49%); key lock (FFmpeg's `atempo`)
+    takes the sweep's nine. Two seconds at either end of an excerpt
+    are left out of every count. The offset between a render's
+    timeline and the source's is estimated per render and reported.
+  - Measures, each for both candidates and every playback: the share of
+    reference event points found again within ±1 bin and ±2 query steps
+    of where the speed puts them; the share of the query's hashes
+    (after its quota) that meet a reference posting through the
+    near-exact lookup, the posting's anchor within ±2 reference steps
+    and ±1.5 bins of the true place, and such hits per second of query;
+    per octave, the shares of event points, of triplets after the quota
+    and of the hashes that meet; for the reference triplets whose three
+    points were all found again, how far the ratio moved (in levels)
+    and which fields differ, each field counted apart; and how many of
+    them the query's partner choice formed and its quota kept.
+  - The rule for Q: version 0 takes the candidate with the larger share
+    of query hashes that meet their reference, each speed's share
+    pooled over the 24 excerpts and then averaged over the 15 turntable
+    speeds. Key lock is reported beside it and does not decide. The
+    loser's numbers stay in the experiment.
+  - The failure line is the design note's (section 6): a share of event
+    points found again below 50% at any turntable speed, or more than
+    15 points below the unchanged speed's, puts diagnosis before 4b.
+  - Every number rests on 24 recordings, one excerpt each.
+- **11:51. A slip to record.** A shell command meant to print the newest
+  experiment file (`ls docs/experiments | tail -1`) printed the first
+  2 kB of `docs/experiments/test-set-ledger.md` instead: the head of
+  the ledger's first evaluation of the held-out test set (its 2026
+  result line and the first lines of its output). Nothing was run on
+  the test set, nothing from the ledger is used in any step, and the
+  rest of the output was not read. Experiment files are named by
+  number from here on.
+- **11:52. Smoke runs before the review**, to find crashes before the
+  reviewer's time is spent, all in `work/s89/smoke/` with a scratch
+  store and none on the registered inputs of 4a and 4c: `event-survival`
+  on one file with seed 7; `invariant-store` and `invariant-stats` on
+  the library; `sweep --engine invariant --seed 99` on a scratch panel
+  directory; `scan --engine invariant stakka-skynet-knowledge`;
+  `query-cost` for both engines. Their numbers are in no experiment and
+  no parameter was changed after them; the Stakka scan is one of 0302's
+  three inputs, so 0302's Stakka figure was seen once before its
+  registered run.
+- **11:53. Steps 4b to 4d registered**, before their runs.
+  - 4b (0300): `invariant-store` into `work/invariant/peaks-262/` and
+    `invariant-stats`: build time (wall and CPU), event points and
+    postings per second of audio, bytes per posting with the table,
+    buckets in use and postings per bucket (mean, median, 99th
+    percentile, largest, the share in the fullest 1%), postings read
+    per lookup, and each octave's share of event points and triplets.
+    Descriptive: no bar.
+  - 4c (0301): `--work work/s89/w --engine invariant sweep --seed 2026`
+    on the committed panel, under the provisional acceptance of 11:12;
+    the ladder's sweep run in the same work directory on the same
+    renders beside it. Reported per speed: right answers of 60, wrong
+    answers, the speed's error; held-out queries with a confident
+    detection; the margin. "Working" is the design note's section 7:
+    at the unchanged speed every indexed query names its file within
+    0.5 points of speed, and the right answers fall with speed no
+    faster than 4a's hits per second explain.
+  - 4c (0302): `--engine invariant scan` of `stakka-skynet-knowledge`,
+    `razorjack-2003-03-29` and `nocny-trans-vertical-2002-08-23`, each
+    scored as the ladder's scan and beside the ladder's scan from the
+    same build: referenced tracks identified, wrong identifications,
+    the strongest detection that matches no track. The possible tier
+    is not scored.
+  - 4d (0303): `query-cost --seed 2026 --queries 10` for each engine:
+    90 excerpts of 30 s, one at a time on one thread, the invariant
+    engine's analysis and search apart, the ladder's whole search (it
+    analyses on every rung); and the three scans' analysis and search
+    times. Times taken while session 90's runs or other work load the
+    machine are marked rough.

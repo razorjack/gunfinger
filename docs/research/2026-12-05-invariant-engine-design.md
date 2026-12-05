@@ -111,14 +111,14 @@ Version 0 is the 2021 description, with 2014 wherever 2021 is silent.
 | O1 | 8,000 Hz, FFmpeg's mono downmix | the audio the ladder decodes, so the engines differ in the fingerprint alone |
 | O2 | 110-3,520 Hz, five octaves | below, a constant-Q atom lasts over a second; above lies the resampler's transition band |
 | O3 | 72 bins per octave (16.7 cents), 360 bins | "finer" than 2014's 36; the hash's `/4` then gives classes of 67 cents |
-| O4 | Hann atoms of length `Q fs / f`, `Q = 1/(2^(1/72) - 1) = 103.4` (Brown): 0.94 s at 110 Hz, 30 ms at the top, 3 dB width 1.44 bins | bin spacing a quarter of the main lobe, as an STFT with a Hann window; computed by Brown & Puckette's method (below) |
+| O4 | Hann atoms of length `Q fs / f`. Q is a parameter of the profile with two candidates, both Brown's `1/(2^(1/n) - 1)`: 103.4 (`n` = 72; 0.94 s at 110 Hz, 30 ms at the top, 3 dB width 1.44 bins) and 51.4 (`n` = 36; half as long, twice as wide). Step 4a decides between them by a rule registered in the brief; the loser leaves the tree | the papers are silent, and at 103.4 the atoms below about 800 Hz are longer than the ladder's 128 ms window; computed by Brown & Puckette's method (below) |
 | O5 | a step of 64 samples (8 ms, 125 per second), every bin on that grid | a quarter of the shortest atom |
 | O6 | a full-scale sinusoid reads 0 dB at every bin; levels kept to 0.5 dB | the usual constant-Q normalisation |
-| O7 | a tile of ±12 bins (±200 cents) by ±ΔT steps, strict maxima; ΔT fixed once, from the library's density alone, at about 50 event points per second | inside 2014's range, in its upper half since 2021 stores more |
+| O7 | a tile of ±12 bins (±200 cents) by ±ΔT steps, strict maxima; ΔT fixed once, from the library's density alone, at about 50 event points per second: ±9 steps with Q 103.4, ±11 with Q 51.4 (12 library files, 51.0 and 48.5 per second) | inside 2014's range, in its upper half since 2021 stores more |
 | O8 | -60 dB re full scale | the ladder's floor is about -58 dB on this scale |
 | O9 | once, on energy: the 3 × 3 mean at the point and its 8 neighbours, the point moves to the largest; integer step and bin | 2014 as written; 2021 does not withdraw it |
 | O10 | the level at the final position; equal is "not greater" | the stored value, so hashes follow from the record |
-| O11 | anchor: every event point. Box: 1-128 steps later (1.02 s), within ±63 bins. Partners: the two loudest points of the box, as `e2`, `e3` in order of time; `t3 - t1` at least 16 steps | see "Partners" below |
+| O11 | anchor: every event point. Box: 1-128 steps later (1.02 s), within ±63 bins. Partners: the two loudest points of the box (the number is a parameter; with more, every pair of them), as `e2`, `e3` in order of time; `t3 - t1` at least 16 steps | see "Partners" below |
 | O12 | 20 per whole second of anchor time, by the sum of the three energies (linear), the same for reference and query | 2014's upper end; its rule as written |
 | O13-O17 | the 25-bit layout of section 5; eight bands of 45 bins; ratio as `round(63 r)`; `/4` truncates | 2014's band count; the widths follow from the box |
 | O18 | a window of ±2 of the ratio's 64 levels, never past the field | "a couple of bits", symmetric so that a value near a block's edge still meets its neighbour |
@@ -193,12 +193,13 @@ first candidate for a variant.
 
 ## 5. Architecture in the core
 
-**Selection.** `engine.rs` holds `enum Engine { Ladder, Invariant }`, no
-trait. `indexing` asks it for the identifier its records carry, the
-sample rate and the extraction when it fills a store; the harness's
-global `--engine` builds the index and runs the search of the engine
-chosen. The product CLI stays as it is, and with `Ladder` every path is
-the one of today.
+**Selection.** `engine.rs` holds `enum Engine { Ladder(Profile),
+Invariant(FrontEnd) }`, each engine with its front end, and no trait.
+`indexing` asks it for the identifier its records carry, the sample rate
+and the extraction when it fills a store; the harness's global
+`--engine` builds the index and runs the search of the engine chosen.
+The product CLI stays as it is, and with `Ladder` every path is the one
+of today.
 
 **Modules.** `invariant/profile.rs` (the parameters and their
 identifier), `transform.rs` (kernels, one frame at a time), `events.rs`
@@ -288,16 +289,18 @@ key lock nothing is covariant (frequencies stay, envelopes shorten), so
 we expect less there.
 
 The first measurement (step 4a, experiment 0299) shows it directly, on
-30 s lossless excerpts of six library files, at the sweep's nine speeds,
-turntable and key-locked, cut off the step grid:
+30 s lossless excerpts of 24 recordings, cut off the step grid, at the
+sweep's nine speeds and six speeds that shift the spectrum by an odd
+number of half bins on a turntable, and at the sweep's nine under key
+lock (the brief holds the registration):
 
-- the share of reference event points found again within 1 bin and 1
-  step of where the true speed puts them, and the query's points that
-  have no reference;
+- the share of reference event points found again within 1 bin and 2
+  steps of where the true speed puts them;
 - the share of query hashes that meet a reference posting near-exactly
   at the true alignment, and the count of such hits per second;
-- where time allows, which hash field broke for triplets whose three
-  points were all found again.
+- per octave, the shares of event points, triplets and meeting hashes;
+- for triplets whose three points were all found again, how far the
+  ratio moved and which hash fields differ, each counted apart.
 
 A share of event points below 50% at any turntable speed, or 15 points
 below speed 1's, is a failure of the front end to be diagnosed before
