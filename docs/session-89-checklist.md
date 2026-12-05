@@ -10,11 +10,11 @@ for scope and rules.
   pipeline, the harness's `sweep`, `survival` and `hash_cost`
 - [x] Digest of `docs/pair-verdicts.txt` in
   `work/s89/pair-verdicts-start.txt`
-- [~] Brief, checklist and `CLAUDE.md` committed
+- [x] Brief, checklist and `CLAUDE.md` committed (`3ad0934`)
 
 ## Steps
 
-- [ ] 1. The design note committed before any engine code; the turn ends
+- [x] 1. The design note committed before any engine code; the turn ends
   with a summary and the points for a second opinion
 - [ ] 2. Version 0 in `gunfinger-core` (front end, event points and their
   store, triplet hashes, index, matcher), tested; `--engine` in the

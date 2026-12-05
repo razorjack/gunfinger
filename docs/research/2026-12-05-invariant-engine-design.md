@@ -1,0 +1,326 @@
+# The invariant engine: the papers, their open points, version 0
+
+Session 89, 2026-12-05, written before any engine code (ADR 0026). Sources:
+Six & Leman 2014 and Six 2021 (`work/papers/`), read in full; Brown 1991
+and Brown & Puckette 1992 for the transform, as generally known (not read
+again today). No source code of any fingerprinting implementation was
+read, and nothing under `work/panako/`.
+
+## 1. What the papers specify
+
+**Six & Leman 2014.**
+
+- *Transform* (§2, §2.3, §3): a constant-Q transform after Brown &
+  Puckette, with the same number of bins in every octave. §3 gives one
+  number: a bin spans 33 cents (36 bins per octave).
+- *Peak picking* (§2.1): the local maxima of each analysis frame are
+  found; each is put at the centre of a tile of ΔT × ΔF and kept if it is
+  the maximum of the tile, so a tile holds one point. ΔT and ΔF are
+  "chosen so that there are between 24 and 60 event points every second".
+  *Refinement*: an event point's energy is mixed with that of its
+  surrounding bins, the same is done for the surrounding bins, and the
+  point moves if a new maximum is found: "effectively" a 3 × 3 rectangular
+  blur at the point and its neighbours.
+- *Triplets* (§2.1, §2.2): each event point is combined with two nearby
+  event points; a point may be part of several fingerprints. Between 8
+  and 20 fingerprints are kept per second; those whose event points have
+  the least cumulative energy are discarded.
+- *Hash* (§2.2-2.5): `f1 - f2; f2 - f3; f̃1; f̃3; (t2 - t1)/(t3 - t1)`,
+  packed into 32 bits. The ratio lies in ]0, 1] and is "scaled and
+  rounded". `f̃` is the index of the band a frequency falls in when the
+  spectrum is cut into eight bands; the bands limit the pitch shift a
+  hash survives.
+- *Stored with a hash* (§2.5): `t1` (32 bits), `f1` and `t3 - t1`
+  together (32 bits), the identifier (32 bits): 128 bits per fingerprint.
+- *Matching* (§2.6): (1-2) the query's fingerprints and hashes; (3) every
+  exact match; (4) matches counted per identifier; (5) identifiers below a
+  threshold dropped ("three or four suffices"); (6) the rest checked for
+  alignment: `f1' - f1` constant, and the offset
+  `t_o = t1 - t1' × (t3 - t1)/(t3' - t1')` constant; (7) identifiers
+  ordered by aligned fingerprints. The time factor is
+  `(t3 - t1)/(t3' - t1')`, the pitch factor follows from `f1' - f1`.
+- *Results* (§3): recall dips where a pitch shift is an odd multiple of
+  half a bin, and falls past 8% of time-scale change; extraction runs at
+  25 times real time on one core.
+
+**Six 2021.**
+
+- *Transform* (§2): a constant-Q non-stationary Gabor transform
+  (Holighaus et al. 2012) from a C++ library, "more efficient", with "a
+  finer frequency resolution at equal computational cost".
+- *Near-exact hashing* (§2): a peak has `f`, `t` and a magnitude `m`;
+  off-by-one errors in time and frequency are expected. The hash, most
+  significant first: `|f3 - f2|/4; |f2 - f1|/4; f̃1; |t3 - t2| > |t2 - t1|;
+  m3 > m2; m3 > m1; m1 > m2; f3 > f1; f3 > f2; f1 > f2;
+  (t2 - t1)/(t3 - t1)`. With the ratio last, "the last couple of bits can
+  be ignored" in a range query over ordered hashes.
+- *Acceptance* (§2, figure 1): the difference in time between reference
+  and query is constant or changes linearly along a true match; "a linear
+  regression from the first matches to the last" with "some small margin"
+  accepts matches.
+- *Storage* (§2): hashes in key order in a B-tree, which "facilitates
+  storing more fingerprints per second of audio".
+- *Evaluation* (§3): the text describes the software at one commit, so
+  every parameter it does not state is the software's.
+
+## 2. What the papers leave open
+
+Transform: (O1) the sample rate; (O2) the frequency range; (O3) the bins
+per octave of 2021; (O4) the window, and how bandwidth relates to bin
+spacing (Q); (O5) the time step, and how bands of different natural rates
+reach one time grid; (O6) how magnitudes are scaled across bins.
+
+Peaks: (O7) ΔT and ΔF (only the density is given), and whether ties
+count; (O8) a floor for silence; (O9) the refinement's details (energy or
+magnitude, how far a point may move, whether 2021 keeps it); (O10) which
+magnitude the hash's comparisons use.
+
+Triplets: (O11) "nearby": the extent in time and frequency, how many
+combinations a point gets, the order of the three points, a minimum
+span; (O12) how the quota per second is applied (which second, linear or
+logarithmic energy, the count in 2021).
+
+Hash: (O13) every bit width (2014: 32 bits in all; 2021: none); (O14)
+the number of bands in 2021 and their edges; (O15) the ratio's scaling;
+(O16) ties (`t2 = t3`, equal magnitudes or frequencies); (O17) whether
+`/4` rounds or truncates; (O18) how many low bits a query ignores, and
+whether as a mask or as a window around the value.
+
+Stored: (O19) what 2021 stores besides the identifier.
+
+Matching: (O20) 2014's tolerances for "constant", and that `t_o` uses
+each hit's own span ratio, whose rounding error grows with `t1'`; (O21)
+which matches are "the first" and "the last", how outliers among them are
+kept out of the regression, the margin, the minimum count or duration,
+and whether 2021 still checks frequency; (O22) a query longer than a
+fragment, with several tracks; (O23) a recording that matches at several
+offsets; (O24) the acceptance at a given library size; (O25) that a
+speed change ties the pitch factor to the time factor, which neither
+paper uses; (O26) several files of one recording.
+
+The software's documented configuration is a permitted source (ADR 0026,
+decision 3) that this session did not open; session 90 reads it for its
+benchmark. Its values for these points can become a variant, or version
+0's values if they reach this session before the code is written.
+
+## 3. Version 0
+
+Version 0 is the 2021 description, with 2014 wherever 2021 is silent.
+
+| Point | Version 0 | Reason |
+|---|---|---|
+| O1 | 8,000 Hz, FFmpeg's mono downmix | the audio the ladder decodes, so the engines differ in the fingerprint alone |
+| O2 | 110-3,520 Hz, five octaves | below, a constant-Q atom lasts over a second; above lies the resampler's transition band |
+| O3 | 72 bins per octave (16.7 cents), 360 bins | "finer" than 2014's 36; the hash's `/4` then gives classes of 67 cents |
+| O4 | Hann atoms of length `Q fs / f`, `Q = 1/(2^(1/72) - 1) = 103.4` (Brown): 0.94 s at 110 Hz, 30 ms at the top, 3 dB width 1.44 bins | bin spacing a quarter of the main lobe, as an STFT with a Hann window; computed by Brown & Puckette's method (below) |
+| O5 | a step of 64 samples (8 ms, 125 per second), every bin on that grid | a quarter of the shortest atom |
+| O6 | a full-scale sinusoid reads 0 dB at every bin; levels kept to 0.5 dB | the usual constant-Q normalisation |
+| O7 | a tile of ±12 bins (±200 cents) by ±ΔT steps, strict maxima; ΔT fixed once, from the library's density alone, at about 50 event points per second | inside 2014's range, in its upper half since 2021 stores more |
+| O8 | -60 dB re full scale | the ladder's floor is about -58 dB on this scale |
+| O9 | once, on energy: the 3 × 3 mean at the point and its 8 neighbours, the point moves to the largest; integer step and bin | 2014 as written; 2021 does not withdraw it |
+| O10 | the level at the final position; equal is "not greater" | the stored value, so hashes follow from the record |
+| O11 | anchor: every event point. Box: 1-128 steps later (1.02 s), within ±63 bins. Partners: the two loudest points of the box, as `e2`, `e3` in order of time; `t3 - t1` at least 16 steps | see "Partners" below |
+| O12 | 20 per whole second of anchor time, by the sum of the three energies (linear), the same for reference and query | 2014's upper end; its rule as written |
+| O13-O17 | the 25-bit layout of section 5; eight bands of 45 bins; ratio as `round(63 r)`; `/4` truncates | 2014's band count; the widths follow from the box |
+| O18 | a window of ±2 of the ratio's 64 levels, never past the field | "a couple of bits", symmetric so that a value near a block's edge still meets its neighbour |
+| O19 | `t1`, `f1`, `t3 - t1` and the asset, as 2014 | each is used (section 5) |
+| O20-O23 | per 10 s window of query time, per asset: at least 3 hits, then alignment on a line; lines chained across windows | below |
+| O24 | provisional, registered in the brief before the sweep | the rule comes later (`docs/calibration.md`) |
+| O25 | not used; a line is labelled key-locked when its pitch shift is nearer zero than its slope's | the papers treat the factors apart |
+| O26 | the harness's clusters, as for the ladder | ADR 0004 |
+
+**The transform.** `realfft` gives real-to-complex transforms only, so
+the non-stationary Gabor transform's per-band inverse transforms are out
+of reach without a new crate. Both transforms sample the same thing, the
+magnitude of the signal against constant-Q atoms; they differ in cost.
+Version 0 takes, at every step, one real FFT of 8,192 samples centred on
+the step (zeros beyond either end of the audio) and multiplies it with a
+sparse spectral kernel per bin (about 29,000 products a step in all).
+
+**Partners.** At 50 event points per second the nearest two partners lie
+about 60 ms away, 7 steps: one step of error then moves the ratio by a
+tenth, far past the window of O18. A minimum gap before the first partner
+makes spans longer, but a change of speed moves points across a fixed gap
+and changes which partner is "first". The papers' own rule for what
+survives is energy, so version 0 applies it per anchor: the two loudest
+points in a box of one second. Their spans are long (`t3 - t1` is 85
+steps on average), and a change of speed alters the choice only when one
+of the two crosses the box's far edge. This is our reading of "nearby", and the
+first candidate for a variant.
+
+**Matching.**
+
+1. The query's event points and fingerprints, by the reference's rules.
+2. Each hash is looked up near-exactly (O18); every posting found is a
+   hit: asset, `t1`, `f1`, `t3 - t1`, beside the query's own three.
+3. Per window of 10 s of query time and per asset, fewer than 3 hits are
+   dropped (2014, steps 4-5).
+4. Alignment (2014 step 6 with 2021's margin). For each of the ladder's
+   41 speeds as slope `s`: the hits whose own span agrees
+   (`|(t3 - t1) - s (t3' - t1')|` at most 2 steps) and whose offsets
+   `t1 - s t1'` lie within 4 steps (32 ms, the ladder's line span) form a
+   cluster; of it, the hits whose `f1' - f1` is within 1 bin of the
+   cluster's most frequent value count. The slope with the most hits
+   gives the line (ties: the tighter offsets); up to 3 lines per asset
+   and window, on disjoint hits. Trying 41 slopes is the robust form of
+   2021's regression: a hit off the line cannot pull it.
+5. Lines of successive windows are chained by the ladder's `chains`; the
+   chain's fit through its lines is the regression "from the first
+   matches to the last", and its link tolerance (4 frames + 0.4%) the
+   margin. Overlapping detections of one asset: the stronger stays.
+6. Evidence is windows and hits (`Pass::Invariant`).
+
+## 4. Candidate variants, beyond the papers
+
+1. Event points refined below one bin and one step (the ladder's
+   parabolic refinement), with differences quantised after subtraction.
+2. The turntable's constraint: pitch and tempo move together, so a true
+   hit's `f1' - f1` must equal `72 log2(s)`; key lock is a time factor
+   with no shift. As a filter on hits, and as a second label.
+3. A denser query than reference (no quota on the query side; Sonnleitner
+   & Widmer 2016, §IV-B): a lookup costs little here.
+4. The magnitude bits left out or looked up both ways (EQ moves them).
+5. `f̃1` looked up in the neighbouring band near an edge, or left out:
+   8% of speed moves `f1` by 8 bins, across an edge for 18% of anchors.
+6. Other partners: nearest beyond a gap, three partners per anchor,
+   another box; other densities; a quota per band.
+7. Near-exact frequency: the classes next to `|f| / 4` looked up too.
+8. A second pass at the fitted speed, with the ladder's pair hashes or a
+   peak verifier, once the invariant search has named asset and speed.
+9. The transform: Q, bins per octave, 16 kHz, the band, the step; a
+   cheaper computation (the non-stationary Gabor transform's).
+10. A leaner posting: without `t3 - t1`, or without `f1`.
+11. The authors' configured values where the papers are silent.
+
+## 5. Architecture in the core
+
+**Selection.** `engine.rs` holds `enum Engine { Ladder, Invariant }`, no
+trait. `indexing` asks it for the identifier its records carry, the
+sample rate and the extraction when it fills a store; the harness's
+global `--engine` builds the index and runs the search of the engine
+chosen. The product CLI stays as it is, and with `Ladder` every path is
+the one of today.
+
+**Modules.** `invariant/profile.rs` (the parameters and their
+identifier), `transform.rs` (kernels, one frame at a time), `events.rs`
+(tile maxima, the refinement), `hash.rs` (partners, the quota, packing),
+`index.rs` (buckets and postings), `lines.rs` (hits to lines), and
+`invariant.rs` (a query's fingerprints; the search).
+
+**Profile and store.** A store of its own, in the ladder's record format
+(`GUNFPEAK`, version 2), so skip notes, tags and `library.txt` work
+unchanged; today's is `work/invariant/peaks-262/`. A record's peak is an
+event point: the step in `frame` (no fraction), the bin in `bin`, the
+level plus 100 dB in `magnitude`. The identifier names every parameter
+of O1-O9 (`events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360
+...`), so no ladder record is ever current for it, nor the reverse. Event
+points are the source of truth (ADR 0003): partners, quota and hash are
+derived, under a design tag of their own (`triplets-v0 ...`).
+
+**Hash**, 25 bits of a `u32`, most significant first (2021's order):
+
+| Bits | Field |
+|---|---|
+| 24-20 | `floor(abs(f3 - f2) / 4)`, 0-31 (both partners within 63 bins of `f1`) |
+| 19-16 | `floor(abs(f2 - f1) / 4)`, 0-15 |
+| 15-13 | `f̃1 = floor(f1 / 45)`, 0-7 |
+| 12 | `t3 - t2 > t2 - t1` |
+| 11-9 | `m3 > m2`, `m3 > m1`, `m1 > m2` |
+| 8-6 | `f3 > f1`, `f3 > f2`, `f1 > f2` |
+| 5-0 | `round(63 (t2 - t1)/(t3 - t1))` |
+
+**Index.** Bits 24-6 name one of 524,288 buckets through an offsets
+table (`u32`, 2.1 MB at any size). The ratio sits in the posting, a
+bucket's postings are ordered by it, and a near-exact lookup is the run
+of a bucket whose ratio lies within ±2 of the query's: one binary search.
+
+**Posting**, 8 bytes, a `u64` compared as a number:
+
+| Bits | Field | What it is for |
+|---|---|---|
+| 55-50 | ratio (6) | the near-exact window; first, so that a bucket is in ratio order |
+| 49-34 | asset (16) | 65,536 assets, as the ladder (ADR 0010) |
+| 33-17 | `t1` (17) | the hit's reference time: 131,072 steps are 17:28, the ladder's limit |
+| 16-8 | `f1` (9) | the pitch shift `f1' - f1`: the frequency check and the playback label |
+| 7-0 | `t3 - t1` (8) | the hit's own time factor, checked against the line's slope |
+
+Eight bits are unused. At 20 fingerprints per second that is 160 bytes
+per second of audio beside the table (the ladder: 377; 2014: 16 bytes a
+fingerprint). Variant 10 tests the last two fields.
+
+**Shared with the ladder engine:** `decode`; `library`, `indexing`'s
+handling of files, lengths and skip notes; `store`'s format and its
+atomic writes; `parallel`; `search::lines::Line` and `search::chains`
+(a line's times are in the ladder's frames of 16 ms, two steps, so the
+chains' tolerances apply as they are); `Detection`, `Evidence`, the
+overlap suppression; `plays`, `gaps`; the list of the ladder's speeds,
+as slopes; in the harness, manifests, panels, clusters, renders, the
+sweep's and the scans' scoring and reports.
+
+**Not shared:** `spectrogram`, `peaks` and `profile` (linear bins, a
+fixed window); `hash` (pairs with absolute frequency); `index` and
+`index::saved` (the posting, the offsets by pair hash); `speed`'s
+analysis per rung; the grouping of a window's hits in `lines` (built on
+the ladder's posting); `search::refine`; the thresholds in `confidence`;
+`residual`, `repeats`; the harness's diagnostics on pair hashes.
+
+**The option weighed.** Sorting each hit into a rung by its own estimate
+of speed fails on the estimate's precision: a span of 85 steps read to
+the step gives the time factor to 1.2%, three rungs. The hits of one
+asset in one window are few, though, so step 4 tries every rung on them
+instead: one analysis of the query, the ladder's rungs as slopes, the
+ladder's lines and chains after that.
+
+## 6. The known risk, measured first
+
+Experiment 0001: at speed 0.92, pair hashes from peaks picked on the
+query's own STFT grid and then transformed met their reference for 39%
+of hashes, against 79% when the analysis itself was rescaled. On an STFT
+a change of speed `s` changes three things in the music's terms: the
+window (`s` times longer, `1/s` as wide), the picker's neighbourhood in
+frequency, and its neighbourhood in time. A constant-Q analysis is
+covariant instead: `X'(t, f) = X(s t, f/s)`, since every atom shortens
+with its frequency, and a tile's extent in log frequency does not depend
+on `s`. Of the three, version 0 keeps one, the tile's ΔT (8% more or
+less music at ±8%), and adds integer coordinates, where 0001's peaks
+were refined. We expect a share of event points found again well above
+what 0001's transformed peaks imply (about 63% per peak, the square root
+of 39%), falling gently with distance from speed 1, and no cliff. Under
+key lock nothing is covariant (frequencies stay, envelopes shorten), so
+we expect less there.
+
+The first measurement (step 4a, experiment 0299) shows it directly, on
+30 s lossless excerpts of six library files, at the sweep's nine speeds,
+turntable and key-locked, cut off the step grid:
+
+- the share of reference event points found again within 1 bin and 1
+  step of where the true speed puts them, and the query's points that
+  have no reference;
+- the share of query hashes that meet a reference posting near-exactly
+  at the true alignment, and the count of such hits per second;
+- where time allows, which hash field broke for triplets whose three
+  points were all found again.
+
+A share of event points below 50% at any turntable speed, or 15 points
+below speed 1's, is a failure of the front end to be diagnosed before
+step 4b.
+
+## 7. Today's measurements, and what counts as working
+
+4a as above (0299). 4b: the store of the 262-track library and its
+index: time, event points and postings per second, bytes per posting,
+bucket occupancy, the share of event points and fingerprints per octave
+(0300). 4c: sweep seed 2026 in a scratch work directory, under a
+provisional acceptance registered before the run, beside the ladder on
+the same renders and the baseline's figures; then the three development
+mixes if time allows (0301, 0302). 4d: analysis and search time per
+query, beside the ladder's (0303).
+
+Version 0 works when it is correct end to end, which is not a product
+bar: a file searched against itself returns its own fingerprints; the
+synthetic changes of speed, pitch and both leave the hash unchanged; at
+speed 0 the sweep's indexed queries are answered with the right file
+and a speed within 0.5 points; and recall falls with speed no faster
+than 4a's hits per second explain. For scale, the authors' software at
+its defaults answered 59% of these sweeps' queries (experiment 0150).
+What version 0 answers beyond that is the result, as it falls.
