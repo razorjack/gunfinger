@@ -22,11 +22,11 @@ Wrong: 0150's `018--8` (Phoenix as Kemal "Mechanizm", 12) and `038-+0` (SKC
 13, as 0150's, and every count is the same at S*; all 59 recordings recalled.
 
 **Why they differ.** (1) The queries are other files, rendered by another
-FFmpeg. (2) Answers vary between runs: the 262 and 265 runs differ by 3 files no
+FFmpeg. (2) The index changes answers: the 262 and 265 runs differ by 3 files no
 query or answer names, yet 7 queries are lost, 4 gained, and 240 right answers
-change score. Later repeats (0313) gave both of these answer sets for one and
-the same index, so the variation is the run's, not the 3 files'. 3 of 540 is
-within it: reproduced.
+change score. Repeats (0313) gave each run's set again, but one repeat on files
+rendered again changed sets, cause unknown; a single run's recall is uncertain
+by a few queries. 3 of 540 is within that: reproduced.
 
 | Cost, defaults, one processor (1-minute load) | here | 0150, the Mac |
 |---|---|---|

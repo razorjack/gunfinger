@@ -17,7 +17,8 @@ The brief is `docs/brief-90.md`. Tick each item when it is done.
       side) in the brief and, in short, in the experiment files;
       committed before any tuned count (`d5f0a14`)
 - [x] 4b. Tuning on seed 2026: group A (12 runs), then group B (4 runs,
-      no combination); T frozen (`89e4599`)
+      no combination); T frozen (`89e4599`); after D11 group A's
+      registered path and group B again, T' frozen (`4654ad2`)
 - [x] 4c. Confirmation, settings frozen: seeds 2027, 2028 (and 2029,
       added: D10), the three development mixes (`monitor`), seed 2026's 16
       generated mixes; defaults, S* and tuned side by side; Gunfinger's
@@ -25,13 +26,15 @@ The brief is `docs/brief-90.md`. Tick each item when it is done.
 - [x] 5. Formats: WAV, MP3 192k, MP3 128k, WAV delayed; defaults and tuned
       (0312)
 - [x] 6. Cost: fingerprinting per second of audio on one processor, index
-      size, a sweep's wall, CPU and memory, with the load (0310, 0311)
+      size, a sweep's wall, CPU and memory, with the load (0310; T's in
+      the brief)
 - [x] 7. Experiment files 0310-0313 (at most 40 lines; recordings beside
       queries); 0313 exploratory
 - [x] 8. First review of the code (Codex `gpt-6.2-sol`, high): 5 findings
       fixed; commit `07e32cc`
-- [ ] 8b. Final review of the code (`misses`), the experiment files and
-      the shared entries (Codex `gpt-6.2-sol`, high); fixes; commit
+- [x] 8b. Final review of the code (`misses`), the experiment files and
+      the shared entries (Codex `gpt-6.2-sol`, high; the second on Claude
+      Opus 5.5, high, after Codex's usage limit); fixes; commits
 - [x] 9a. `docs/session-90-shared-entries.md`; run scripts in the brief's
       appendix
 - [ ] 9b. Home directory checked (`~/.panako`, `~/.gradle`, `~/.m2`,

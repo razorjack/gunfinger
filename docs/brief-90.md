@@ -430,9 +430,11 @@ printed answer's recall and wrong answers beside):
 
 - A1's choice: A1.5 and A1.7 tie at 356; both change one key, and the
   divider's change (5 to 3, 40%) is smaller than the share's (0.2 to 0,
-  100%), so A1.5. A2's order: A1.7 (356), then A1.8 and A1.3 (336 each;
-  A1.8's change, 3 to 1, 67%, is smaller than A1.3's, 2 to 4, 100%).
-- **Group A's choice: A2.3**, `PANAKO_HIT_PART_DIVIDER=3`,
+  100%), so A1.5. A2's order (superseded, D11: A1.4 was scored partial):
+  A1.7 (356), then A1.8 and A1.3 (336 each; A1.8's change, 3 to 1, 67%,
+  is smaller than A1.3's, 2 to 4, 100%).
+- (Superseded, D11: group A's corrected choice is A2.1.) **Group A's
+  choice: A2.3**, `PANAKO_HIT_PART_DIVIDER=3`,
   `PANAKO_MIN_SEC_WITH_MATCH=0`, `PANAKO_QUERY_RANGE=4`: 378 of 540 at S* =
   12 (defaults: 333 at 13); 355 in position; all 59 recordings. These are
   frozen for group B.
@@ -477,7 +479,8 @@ building).
 - **T, frozen**: Panako's defaults with `PANAKO_HIT_PART_DIVIDER=3`,
   `PANAKO_MIN_SEC_WITH_MATCH=0`, `PANAKO_QUERY_RANGE=4`, the default
   extraction (so the default index and cache serve T), at **S*_T = 12**.
-  Nothing below changes it.
+  Nothing below changes it. (Superseded, D11: T' replaces T as the
+  registered result; T is reported beside it.)
 - The confirmation runs at the defaults and at T, all with a 2 GB heap
   (no effect on matching; the defaults' monitor runs fit in 256 MB in
   0150 but one heap for all is simpler). Sweeps on 8 processors (checked
@@ -500,7 +503,8 @@ building).
 - **D9, 12:36, answers depend on the batch.** M128 (the same samples as the
   sweep's renders) gave other answers than the sweep's renders. Repeat runs
   showed that Panako's answer to a query depends on the index's other files
-  and on the other queries in the same run, deterministically (0313). I
+  and on the other queries in the same run, deterministically (0313; D12
+  qualifies this). I
   did not trace the cause in Panako's code (that would describe its
   internals); the measured size, about 3 of 540, is stated beside every
   comparison.
@@ -568,14 +572,21 @@ building).
   0 wrong. The format renders, deleted at 13:00 to save space, were made
   again by the same script (13:20); T''s formats at 13: W 395 (1 wrong,
   score 14), M192 379, M128 374, WD 393. Every run exit 0, no exception.
-- **D12, 14:07, runs are not repeatable.** The defaults' M128 run on the
-  new renders printed the answer set of the 720-render sweep against 265
-  files (333), where the first M128 run at 12:09 had printed the set of the
-  262-file sweep (336); the new renders decode to the same samples. So D9's
-  "deterministic for a given index and batch" was wrong: runs give one of
-  (at least) two answer sets, unpredictably from their inputs, 3 recalls
-  apart net (0313). 0310 and 0313 now say so. A2.3' took A2.2's earlier
-  count (371) without a rerun; a rerun could differ by a few queries.
+- **D12, 14:07, one repeat changed answer sets.** The defaults' M128 run
+  on the new renders printed the answer set of the 720-render sweep
+  against 265 files (A, 333), where the first M128 run at 12:09 had
+  printed the set of the 262-file sweep (C, 336). The new renders decode
+  to the sweep's samples, as the first did; the two were not compared
+  byte for byte (the first were deleted). Every other repeat with
+  identical inputs gave its set again (the 720 renders against 265 files
+  three times, against 262 twice, draw 000 alone against 265 twice), and
+  the index and the batch change the set reproducibly (0313). So D9's
+  "deterministic for a given index and batch" holds for every repeat but
+  this one; its cause is unknown, and a single run's recall is uncertain
+  by a few queries. (An earlier wording here, "unpredictably from their
+  inputs", went beyond these counts; the second final review corrected
+  it.) A2.3' took A2.2's earlier count (371) without a rerun; a rerun
+  could differ by a few queries.
 - The final review's other findings were applied: `misses` validates query
   names and reports ties apart; the documents name settings and measured
   counts only (the scorer's docstring no longer explains Panako's time
@@ -583,6 +594,39 @@ building).
   files); 0310's loads per run and memory in MB (from KiB); 0311 says "212
   inputs, 206 stored" for group B; the generated mixes' columns name their
   thresholds; recordings per seed are 57-60.
+
+## The second final review (15:05)
+
+Codex `gpt-6.2-sol` reported a usage limit (until about 15:57) on the
+second final review, so the same review ran on Claude Opus 5.5 at
+effort high, as the prompt provides (a first attempt hit a rate limit;
+the retry completed). It found 18 problems, all applied:
+
+- 0312's conclusion: 0150's lost matches at 128 kbit/s and after 4 ms
+  were both draw 000 at 0%, which scores 507 in set A and gets no match
+  in set C, so they fit the run-to-run variation, not a weak match.
+- The variation's wording (0310, 0313, D12, the shared entries) now
+  gives the repeat counts instead of "not predictable from the inputs".
+- **T's cost on one processor** (`sweep-T1-2026`, 12:45-12:53, load
+  5.7-29.3, so rough): 483 s wall, 406 s user, 42 s system, 934 MB
+  (911,760 KiB). The registered "the same for the tuned configuration"
+  was run for T only; T' has no one-processor cost run (its matching
+  differs from T's by one key, its extraction is the default's).
+- 0311 and 0312 give the tuned configuration's counts at every printed
+  answer, as registered; 0311 says that A2.3' reused the 11:32 A2.2 run
+  and names nocny's Anthrax among T''s wrong answers; group B's
+  settings are described as lowering recall; 0313's conclusion names the
+  opened settings as those under its Method.
+- `panako_compare.py`: `answers` refuses an output whose result indices
+  do not cover 1..Total (an empty output is allowed: an index with no
+  print); `misses` reports the right answers' scores per class; the
+  docstring names `misses`; seed 2029 is one of `LINUX_SEEDS`, so
+  Gunfinger's 2029 column (540, 0 wrong) comes from the scorer. Every
+  saved output passes the check; a cut copy is refused.
+- The superseded A2 order, "Group A's choice: A2.3" and "T, frozen" are
+  marked; checklist item 4b names T' (`4654ad2`); the shared entries
+  credit this review to Opus 5.5 and correct three figures (13-18% of
+  the misses at 128 kbit/s; the lossless lows; the index line).
 
 ## Appendix: the run scripts (in `work/s90/scripts/`, not committed; verbatim)
 

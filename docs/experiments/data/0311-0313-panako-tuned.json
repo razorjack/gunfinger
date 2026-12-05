@@ -5084,9 +5084,18 @@
     "right_tied_or_outranked": 1
    },
    "no_answer_at_all_in_loose": 2,
-   "median_right_score": 10.5,
-   "right_scores_at_least_min_score": 15,
-   "max_right_score": 29,
+   "right_scores": {
+    "right_strongest": {
+     "median": 11,
+     "at_least_min_score": 15,
+     "max": 29
+    },
+    "right_tied_or_outranked": {
+     "median": 3,
+     "at_least_min_score": 0,
+     "max": 3
+    }
+   },
    "queries": {
     "no_right_answer": [
      "000-+8",
@@ -5279,9 +5288,18 @@
     "right_tied_or_outranked": 5
    },
    "no_answer_at_all_in_loose": 1,
-   "median_right_score": 10,
-   "right_scores_at_least_min_score": 12,
-   "max_right_score": 25,
+   "right_scores": {
+    "right_strongest": {
+     "median": 11.0,
+     "at_least_min_score": 12,
+     "max": 25
+    },
+    "right_tied_or_outranked": {
+     "median": 3,
+     "at_least_min_score": 0,
+     "max": 5
+    }
+   },
    "queries": {
     "no_right_answer": [
      "000-+8",

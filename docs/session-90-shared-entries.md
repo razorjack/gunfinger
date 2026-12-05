@@ -12,7 +12,7 @@ documented settings and measured behaviour only (ADR 0026).
 
 ### Index line
 
-- "Session 90" (2026-12-05): Panako tuned on one seed as an outside benchmark, on the Linux machine. `docs/session-notes.md`
+- "Session 90" (2026-12-05): Panako tuned on one seed as an outside benchmark, on the Linux machine. `this file`
 
 ### Section
 
@@ -28,8 +28,10 @@ its own S*) and `misses` (an exploratory classification). Experiments
 `docs/session-90-checklist.md`. UnmixDB is downloaded, unextracted, in
 `work/datasets/unmixdb/` (brief, "Step 1"); nothing was evaluated on it.
 Reviews: Codex `gpt-6.2-sol` (high) reviewed the scorer before its
-first commit and the code, experiments and these entries before the
-last commits.
+first commit, and the code, experiments and these entries once before
+the last commits. The second final review ran on Claude Opus 5.5
+(high), because Codex reported a usage limit (brief, "The second final
+review").
 
 ### What Panako is and how it ran here
 
@@ -66,23 +68,31 @@ was confirmed too: 338, 317 and 388 with 1, 1 and 5 wrong answers
 
 - **Reproduced** (0310): seed 2026 at the defaults gives 333-336 of 540
   against 0150's 339, S* = 13 again.
-- **Panako's answers vary between runs** (0313): repeated runs of the
-  same queries against the same index printed one of two answer sets,
-  3 recalls apart net (254 of 540 queries print other lines), with no
-  way to tell from the inputs which. Differences of a few queries
-  between single runs are not readable.
+- **Panako's answers vary between runs** (0313): eight default runs of
+  seed 2026 printed one of two answer sets, 3 recalls apart net (254 of
+  540 queries print other lines). Repeats with identical inputs gave
+  their set again; the index and the batch of queries change the set
+  reproducibly; one repeat on re-rendered files changed sets, cause
+  unknown. Differences of a few queries between single runs are not
+  readable. 0150's lost matches at 128 kbit/s and after a 4 ms delay
+  were both draw 000 at 0%, the query that scores 507 in one set and
+  gets no match in the other (0312).
 - **Settings explain little** (0311): T' gains 8, 18 and 21 queries on
   the unseen seeds (3-11% of the gap to Gunfinger) and 2 generated-mix
   plays at the same threshold; the development mixes gain nothing. Its
-  threshold, chosen on one seed, lets 1 wrong answer through on seed
-  2029. Settings that store more prints (`PANAKO_TIME_MAX_FILTER_SIZE`
-  15, `PANAKO_FREQ_MAX_FILTER_SIZE` 51, `PANAKO_TRANSF_TIME_RESOLUTION`
-  64) raised the strongest wrong score more than the recall;
-  `PANAKO_TIME_MAX_FILTER_SIZE=10` stores no print at all, silently.
+  threshold, chosen on one seed, lets through 1 wrong answer on seed
+  2029 and one on the development mixes (nocny's Anthrax, its own
+  recording 11 s past its track's window). The extraction settings
+  `PANAKO_TIME_MAX_FILTER_SIZE` 15, `PANAKO_FREQ_MAX_FILTER_SIZE` 51 and
+  `PANAKO_TRANSF_TIME_RESOLUTION` 64 stored 2-12 times the prints,
+  raised the strongest wrong score from 12 to 38-130, and lowered recall
+  at each run's S* to 211-350 (371); `PANAKO_TIME_MAX_FILTER_SIZE=10`
+  stores no print at all, silently.
 - **The format** (0312): lossless queries add 37 recalls at the
   defaults and 21 at T'; MP3 at 192 kbit/s lies between; most misses
   remain with no encoding (167 and 145). Every form recalls most at 0%
-  (lossless at T': 55 of 60) and least at -8, -5 or +8% (36-38 of 60).
+  and least at -8, -5 or +8%; lossless at T' recalls 55 of 60 at 0% and
+  38 and 36 at -8% and +8%.
   A 4 ms delay costs 16 at the defaults and 2 at T'.
 - **What is missed** (0313, exploratory): of T''s 169 misses on seed
   2026, 124 get no printed answer naming the right file even with the
@@ -145,7 +155,7 @@ did not change.
   unseen seeds' queries (defaults 58%, 51%, 65%; Gunfinger 100%), with
   1 wrong answer at its frozen threshold (0311). Its answers vary
   between runs by a few queries (0313).
-- Lossless queries recover an eighth to a fifth of its misses;
+- Lossless queries recover 13-18% of its misses at 128 kbit/s;
   recall is highest at 0% and lowest at the outer speeds in every form
   (0312).
 - UnmixDB is downloaded into `work/datasets/unmixdb/`, unextracted.
