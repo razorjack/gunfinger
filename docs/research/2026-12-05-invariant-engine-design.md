@@ -172,19 +172,39 @@ first candidate for a variant.
 
 ## 4. Candidate variants, beyond the papers
 
+Session 93 measured items 3, 4, 5, 6 and 7 (marked; experiment 0340
+screens them without a search under speed and damage, and the protocol
+experiments after it run the ones that passed).
+
 1. Event points refined below one bin and one step (the ladder's
    parabolic refinement), with differences quantised after subtraction.
 2. The turntable's constraint: pitch and tempo move together, so a true
    hit's `f1' - f1` must equal `72 log2(s)`; key lock is a time factor
    with no shift. As a filter on hits, and as a second label.
 3. A denser query than reference (no quota on the query side; Sonnleitner
-   & Widmer 2016, §IV-B): a lookup costs little here.
+   & Widmer 2016, §IV-B): a lookup costs little here. *Measured
+   (`query-dense`, 0340): 2.5 times the query hashes, 11-31% more true
+   hits per second; passed the screening.*
 4. The magnitude bits left out or looked up both ways (EQ moves them).
+   *Measured (0340): left out (`magnitude-none`, +7% to +47% true hits
+   per second, most under broadcast; 2.3 times the postings a lookup
+   reads) and reduced to `m1 > m2`, the steadiest (`magnitude-only-12`,
+   +17% on average); both passed the screening.*
 5. `f̃1` looked up in the neighbouring band near an edge, or left out:
    8% of speed moves `f1` by 8 bins, across an edge for 18% of anchors.
+   *Measured with item 7 (`neighbours-band`, 0340: within 9 bins of an
+   edge; +15% at whole-bin speeds, +33% at half-bin ones; passed).*
 6. Other partners: nearest beyond a gap, three partners per anchor,
-   another box; other densities; a quota per band.
+   another box; other densities; a quota per band. *Measured (0340):
+   three partners (`partners-3`), a quota per octave (`quota-octave`)
+   and partners ranked against their octave's level (`rank-octave`) all
+   failed the screening, the last two by 15-40% fewer true hits on clean
+   audio; removed from the tree.*
 7. Near-exact frequency: the classes next to `|f| / 4` looked up too.
+   *Measured (`neighbours-intervals`, 0340: the next class of an interval
+   at a class's edge; +22% at half-bin speeds for 1.5 times the postings
+   read; passed). Event points refined below a bin with the differences
+   quantised after subtraction (item 1) were not reached.*
 8. A second pass at the fitted speed, with the ladder's pair hashes or a
    peak verifier, once the invariant search has named asset and speed.
 9. The transform: Q, bins per octave, 16 kHz, the band, the step; a
