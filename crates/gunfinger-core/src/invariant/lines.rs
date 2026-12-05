@@ -316,6 +316,12 @@ pub(super) fn ladder_frames(profile: &Profile, steps: f64) -> f64 {
     LadderProfile::CURRENT.frames(profile.seconds(steps))
 }
 
+/// `frames` of the ladder engine's time in the invariant engine's steps:
+/// the inverse of `ladder_frames`.
+pub(super) fn invariant_steps(profile: &Profile, frames: f64) -> f64 {
+    profile.steps(LadderProfile::CURRENT.seconds(frames))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

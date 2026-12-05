@@ -354,6 +354,10 @@ const ENGINE_COMMANDS: [&str; 8] = [
 /// The commands that take --invariant-variant without --engine invariant.
 const VARIANT_COMMANDS: [&str; 1] = ["invariant-stats"];
 
+/// The commands that take --invariant-confirm with --engine invariant;
+/// invariant-nas takes it alone.
+const CONFIRM_COMMANDS: [&str; 6] = ["sweep", "scan", "calibrate", "robust", "mixes", "shared"];
+
 /// The commands that take --other-peaks-dir with `--engine invariant`:
 /// the invariant engine has records of a few of its files only.
 const ENGINE_OTHER_LIBRARY_COMMANDS: [&str; 1] = ["shared"];
@@ -431,11 +435,27 @@ impl Command {
 fn check_global_options(harness: &Harness, command: &Command) -> Result<(), String> {
     let name = command.name();
     let invariant = harness.search.engine == Engine::Invariant;
-    if matches!(command, Command::InvariantNas(_))
-        && (harness.search.invariant_variant.is_some() || harness.search.invariant_rule.is_some())
+    let nas = matches!(command, Command::InvariantNas(_));
+    if nas
+        && (harness.search.invariant_variant.is_some()
+            || (harness.search.invariant_rule.is_some() && !harness.search.invariant_confirm))
     {
         return Err(String::from(
-            "invariant-nas runs version 0 under experiment 0304's rule; it takes neither --invariant-variant nor --invariant-rule",
+            "invariant-nas runs version 0 under experiment 0304's rule; it takes no --invariant-variant, and --invariant-rule only with --invariant-confirm",
+        ));
+    }
+    if harness.search.invariant_confirm && !(nas || (invariant && CONFIRM_COMMANDS.contains(&name)))
+    {
+        return Err(format!(
+            "--invariant-confirm needs --engine invariant and one of {}, or invariant-nas",
+            listed(&CONFIRM_COMMANDS)
+        ));
+    }
+    if harness.search.invariant_confirm
+        && matches!(command, Command::InvariantNas(args) if matches!(args.run, invariant_scale::Run::Stats))
+    {
+        return Err(String::from(
+            "invariant-nas stats searches nothing: it takes no --invariant-confirm",
         ));
     }
     if harness.search.invariant_variant.is_some()
@@ -446,7 +466,7 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             listed(&VARIANT_COMMANDS)
         ));
     }
-    if harness.search.invariant_rule.is_some() && !invariant {
+    if harness.search.invariant_rule.is_some() && !invariant && !nas {
         return Err(String::from("--invariant-rule needs --engine invariant"));
     }
     if harness.search.engine == Engine::Invariant {
@@ -538,7 +558,11 @@ fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
         Some(text) => Some(crate::invariant::variant::rule(text)?),
         None => None,
     };
-    crate::invariant::variant::choose(design, rule)
+    crate::invariant::variant::choose(design, rule)?;
+    if harness.search.invariant_confirm {
+        crate::invariant::confirm::choose();
+    }
+    Ok(())
 }
 
 /// `a, b and c`.
@@ -656,6 +680,47 @@ mod tests {
                 "{option:?}"
             );
         }
+    }
+
+    #[test]
+    fn the_confirmation_pass_needs_the_invariant_engine_or_invariant_nas() {
+        let confirm = ["--invariant-confirm"];
+        let engine = ["--engine", "invariant"];
+        for command in CONFIRM_COMMANDS {
+            let arguments: &[&str] = match command {
+                "scan" => &["scan", "stakka-skynet-knowledge"],
+                "robust" => &["robust", "--seed", "2026"],
+                "mixes" => &["mixes", "--seed", "2026"],
+                "shared" => &["shared", "panel.toml"],
+                "sweep" => &["sweep", "--seed", "2026"],
+                _ => &["calibrate"],
+            };
+            assert!(
+                checked(&[&confirm[..], arguments].concat()).is_err(),
+                "{command}"
+            );
+            assert_eq!(
+                checked(&[&confirm[..], &engine, arguments].concat()),
+                Ok(()),
+                "{command}"
+            );
+        }
+        assert!(checked(&[&confirm[..], &engine, &["query-cost"]].concat()).is_err());
+        let nas = [
+            "invariant-nas",
+            "--ladder-peaks-dir",
+            "ladder",
+            "--collection-peaks-dir",
+            "collection",
+            "sweep",
+        ];
+        assert_eq!(checked(&[&confirm[..], &nas].concat()), Ok(()));
+        assert_eq!(
+            checked(&[&confirm[..], &["--invariant-rule", "300"], &nas].concat()),
+            Ok(())
+        );
+        let stats = [&nas[..5], &["stats"]].concat();
+        assert!(checked(&[&confirm[..], &stats].concat()).is_err());
     }
 
     #[test]

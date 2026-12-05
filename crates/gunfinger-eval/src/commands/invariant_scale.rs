@@ -10,9 +10,11 @@ use serde::Serialize;
 
 use crate::files::write_json;
 use crate::harness::Harness;
+use crate::invariant::confirm;
 use crate::invariant::scale::{self, Collection, SweepCensus};
 use crate::invariant::{self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE};
 use crate::manifest::load_set;
+use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::sweep::{Plan, Speeds};
 
 #[derive(clap::Args)]
@@ -100,8 +102,22 @@ pub fn invariant_nas(
     if let Some(name) = changes_name(args) {
         reports.push(format!("variant-{name}"));
     }
+    if confirm::chosen() {
+        reports.push("confirmed");
+    }
     let library = harness.library()?;
     let corpus = engine::records(&library, &harness.invariant_store()?)?;
+    if confirm::chosen() {
+        confirm::provide(|| {
+            Ok(confirm::Sources::new(&reports)?
+                .with_records(&corpus)
+                .with_store(
+                    engine::existing_store(&args.collection_peaks_dir)?,
+                    OTHER_LIBRARY_PREFIX,
+                    collection.indexed(),
+                ))
+        })?;
+    }
     match &args.run {
         Run::Stats => {
             let built = scale::build(&corpus, &collection, &Default::default(), jobs)?;
@@ -206,14 +222,27 @@ pub fn invariant_nas(
                         let analysis = started.elapsed().as_secs_f64();
                         let started = Instant::now();
                         let fingerprints = invariant::fingerprints(&events, &PROFILE);
-                        invariant::search_with(
-                            &built.index,
-                            &fingerprints,
-                            &PROFILE,
-                            &search,
-                            search_jobs,
-                        );
-                        (Some(analysis), started.elapsed().as_secs_f64())
+                        if confirm::chosen() {
+                            confirm::search(
+                                &built.index,
+                                &events,
+                                invariant::transform::step_count(samples.len(), &PROFILE),
+                                &fingerprints,
+                                &PROFILE,
+                                &search,
+                                "",
+                                search_jobs,
+                            )?;
+                        } else {
+                            invariant::search_with(
+                                &built.index,
+                                &fingerprints,
+                                &PROFILE,
+                                &search,
+                                search_jobs,
+                            );
+                        }
+                        Ok((Some(analysis), started.elapsed().as_secs_f64()))
                     },
                 )
             };
@@ -247,6 +276,12 @@ pub fn invariant_nas(
             );
             print_missing(&report.missing);
         }
+    }
+    if confirm::chosen() {
+        println!(
+            "the confirmation pass read {} records from the collection's store",
+            confirm::reads()
+        );
     }
     Ok(())
 }

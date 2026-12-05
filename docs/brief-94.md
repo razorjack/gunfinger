@@ -185,7 +185,9 @@ reported as an open question, not used. Each decoy's eligible points
 and confirmed points are counted as the alignment's are. The chance
 rate of a line is the mean of the decoys' shares (confirmed over
 eligible, decoys with no eligible point left out), and its expected
-chance count is that rate times the line's eligible points.
+chance count is that rate times the line's eligible points. (Changed
+before any scored run, D6: the median of the decoys' shares, not the
+mean.)
 
 **The statistic.** Confirmed evidence, per detection: the sum over the
 chain's lines of `confirmed - expected chance`, rounded down to an
@@ -226,7 +228,11 @@ the end).
 - D1 (19:20). The start checks run in the background in tmux while
   reading and designing; `scripts/check.sh` runs in the main checkout on
   `2d99e9c` (session 92's failure was the worktree's longer path).
-- D2. Start checks: outcome recorded when they end.
+- D2 (21:00). Start checks all pass: `scripts/check.sh` green (16:26,
+  under the start regressions' load); `regress session-78-linux --strict`
+  (2:52) and `-nas` (6:17) identical; version 0's sweep 2026 and the
+  Nocny and Stakka scans identical to session 93's start reports apart
+  from timings (`work/s94/same_reports.py`).
 - D3 (19:55). Naming: `--invariant-confirm`, module
   `invariant::confirm`, report directory `confirmed/`, to keep the
   ladder verifier's `--verify` and `verified/` apart.
@@ -238,6 +244,35 @@ the end).
   detail goes to `confirmations.jsonl`. `invariant-nas` takes
   `--invariant-rule` together with `--invariant-confirm` (it refuses the
   rule alone, as before).
+
+- D4 revised (21:20). The sweep's outcomes get no `confirmed` field
+  either: `confirmations.jsonl` holds every check, and each run appends
+  to it a line with its command line and the pass's design, so runs that
+  share a report directory (leave-out scans, seeds) do not overwrite each
+  other's lines (review finding 2).
+- D5 (21:05). The plumbing was smoke-tested on sweep seed 2030 and one
+  mix of seed 2030 (no panel of this session uses that seed) with the
+  development build; only exit codes and that the log fills were looked
+  at, no number (`work/s94/smoke`, deleted later).
+- D6 (21:20). The review (Codex `gpt-6.2-sol`, high) found: (1) a decoy
+  can line up with a loop at some tempos (5 s is 14 beats at 168 BPM;
+  shifts are in reference time, so a play's speed moves the tempos that
+  line up); taken: a line's chance is now the **median** of its decoys'
+  shares, not their mean, so one decoy on a repeat moves it little; the
+  shifts stay 0054's. (2) the log was replaced by each run; taken
+  (D4 revised). (3) the in-place commands (`mixes`, `robust`,
+  `shared`) log no query name, so their lines are joined to the reports
+  by asset, span and evidence; recorded as a limit. (4)
+  `--invariant-rule` keeps 3 windows; a rule without the window
+  condition is computed from the reports by script (step 4d), as
+  planned. (5) one-to-one counting holds within a line; a reference
+  point predicted by two neighbouring lines at a window's edge can count
+  once in each (a few points at most); recorded as a limit. (6)
+  `invariant-nas stats` accepted the option; taken: refused. (7) a
+  comment's arithmetic and an unused `confirm::design()`; taken (the
+  design is now written in each run's log line). No finding in the
+  prediction's arithmetic (slope, offset units, pitch sign, windows) or
+  in any path with the option off.
 
 ## Running now
 
