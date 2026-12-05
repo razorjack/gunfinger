@@ -665,3 +665,36 @@ keepalive server, both on build `s92-h`:
   the 262-track identity check, then both `regress --strict` under the
   lock, then `scripts/check.sh`. A second Codex review reads the merge
   for semantic conflicts.
+
+## The review of the second merge (18:05)
+
+Codex `gpt-6.2-sol` (high), read-only, read both sides of `e15c043`. It
+found no supported path in `invariant-nas` that mixes hash designs, and
+no change to version 0's detections or the ladder's matching. Its five
+findings:
+
+1. Taken. `Options::bucket_limit` tests a hash's own bucket, while
+   session 93's designs with neighbouring lookups make `Index::near`
+   read other buckets too. Fix: `Options::check` refuses the combination
+   in `search_with` and `census` (a panic, with a test); `invariant-nas`
+   uses version 0's design, which reads one bucket. Applying the limit
+   per bucket would change `index.rs`, which session 93 owns.
+2. Not session 92's code: `seconds` names its output directory from the
+   current flags, not from the saved mixes report's variant and rule
+   (session 93's `--invariant-variant`). Passed to the orchestrator and
+   the handoff.
+3. Not session 92's code: `event-survival`'s `kept_and_met` identifies a
+   posting by anchor step, anchor bin and span, which two triplets of
+   `partners-3` can share. Passed on.
+4. Taken. `invariant-nas` given `--invariant-variant` or
+   `--invariant-rule` suggested `--engine invariant`, which it also
+   refuses; it now says that it runs version 0 under 0304's rule (test
+   added).
+5. Not session 92's code: plain `event-survival` prints pooled damage
+   sections for conditions it did not run. Passed on.
+
+Checks on `s92-final` (`e15c043`): the 262-track identity check holds
+(the reports equal `s91-final`'s, timing left out; the detections equal
+session 89's); `regress session-78-linux --strict` identical (17:55).
+The fixes for 1 and 4 are under review before their commit; the final
+build is then rebuilt and the final checks run on it.

@@ -127,6 +127,17 @@ index (40,563 assets in the sweep, 40,688 in the scans).
   `invariant-store --sources-from` (every file a ladder store holds
   records of, re-checked after decoding) do the same job by two
   routes. Joining them was left for lack of time.
+- Three findings of the review of session 92's merge of master
+  concern session 93's code (brief 92, "The review of the second
+  merge"): `seconds` names its output directory from the current flags
+  rather than from the saved report's variant and rule; `event-survival`'s
+  `kept_and_met` can credit another triplet of `partners-3` that shares
+  the anchor and the span; plain `event-survival` prints pooled damage
+  sections for conditions it did not run.
+- `Options::bucket_limit` applies only to hash designs that read one
+  bucket per lookup; the search refuses it with session 93's
+  neighbouring lookups. A per-bucket limit would belong in
+  `Index::near`.
 - `scripts/check.sh` fails one CLI test in this worktree:
   `catalog::fallback_tests::a_partial_library_scan_never_falls_back_to_all_records`
   asserts a phrase that the error renders across a line break when the
