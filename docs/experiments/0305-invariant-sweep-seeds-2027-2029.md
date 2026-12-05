@@ -5,14 +5,14 @@
 
 | Seed | Invariant: right of 540 | wrong | held-out confident (of 180) | max speed error (points) | weakest confident right | strongest other (windows) | Ladder: right | wrong | max error | weakest right | strongest other |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 2027 | 539 | 0 | 0 | 0.025 | 45 | 11 (2) | 540 | 0 | 0.026 | 675 | 30 |
+| 2027 | 539 | 0 | 0 | 0.024 | 45 | 11 (2) | 540 | 0 | 0.026 | 675 | 30 |
 | 2028 | 537 | 0 | 0 | 0.031 | 70 | 15 (2); 13 in 3 windows | 540 | 0 | 0.015 | 687 | 21 |
 | 2029 | 539 | 0 | 0 | 0.032 | 41 | 28 (2) | 540 | 0 | 0.019 | 736 | 61 |
 | All | 1,615 of 1,620 | 0 | 0 of 540 | | 41 | 28 | 1,620 | 0 | | 675 | 61 |
 
 - **The five misses**, each found by the ladder with 3 windows and 1,000 hits or more. Four lack a third window, not hits: Cause 4 Concern - Relentless at +3% (179 hits in 2 windows; 224 and 259 in 3 at +1% and +5%), Spy - Z Plane at -8% and -3% (45 and 76 in 2), the UDFR014 Synthesis VIP at -8% (148 in 2). One is short of hits: Bad Company - The Fear at -8%, 34 hits in 3 windows (110 at -3%). A 30 s excerpt fills its third window only if its last 10 s hold a line of 3 hits. A probable cause, not measured: a triplet needs partners up to 1 s after its anchor, so the excerpt's last second yields few anchors, and a sparse end leaves 2 windows.
 - **Wrong and held-out.** No wrong answer and no confident detection of a held-out query for either engine. The invariant engine's strongest other detection is 28 hits in 2 windows (David Carbone - Innocence, Cause 4 Concern remix, at +5%, naming Aquasky - Structure; no documented relation), above 0304's strongest unrelated 16 and below the possible tier's 35. One other detection reached 3 windows (13 hits, seed 2028): the window condition no longer separates every false candidate, the hit count does (13 against 40).
-- **Margin.** The weakest confident right answer is 41 hits (seed 2029), 1.46 times the strongest other (28); the ladder's 675 against 61, 11.1 times (61: Aphrodite - Fanfare naming its Dubstyle, a version). Right answers fall with speed as in 0301: medians 161-234 at ±8% and 357 at 0 (seed 2027) against the ladder's 1,060-1,095 at every speed.
+- **Margin.** The weakest confident right answer is 41 hits (seed 2029), 1.46 times the strongest other (28); the ladder's 675 against 61, 11.1 times (61: Aphrodite - Fanfare naming its Dubstyle, a version). Right answers fall with speed as in 0301: medians 161-234 at ±8% and 357 at 0 (seed 2027) against the ladder's 1,043-1,095 at every speed.
 - **Speed error** at most 0.032 points against the ladder's 0.026 (seed 2027's ladder) or less.
 
 **Conclusion.** On 165 recordings the rule holds its precision: 0 wrong answers in 1,620 indexed queries and 0 confident held-out ones, as the ladder. Recall is 99.7% against 100%: of five misses four are a third window lost at the end of a 30 s excerpt with up to 179 hits, one a fast speed's 34 hits. The margin narrows from 2.35 (0304) to 1.46 times, because the strongest other detection rises from 20 to 28 hits on new recordings: the possible tier (35) sits 1.25 times above it, the confident rule 1.43 times. Limits: 30 s excerpts only, so the window losses are an excerpt effect as much as an engine effect; one library.
