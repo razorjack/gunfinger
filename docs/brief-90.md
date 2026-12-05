@@ -355,3 +355,23 @@ and the score are checked first); the list of other positions now carries
 the frequency factor beside the time factor. It found nothing wrong in the
 WAV truth keys, the denominators, the clusters, held-out wrong answers or
 the Linux paths (the scratch sweep reports did not exist yet).
+
+## Progress and decisions after the review
+
+- **11:21, step 3 done**: experiment 0310 (seed 2026 at the defaults: 336
+  of 540 at 262 files, 333 at 265, 2 wrong, S* = 13; 0150: 339, 1, 13).
+  The 1- and 8-processor sweeps print identical answers, so tuning runs on
+  8 processors (the pre-registered check). A fix to `run.sh`: its timing
+  function reused the caller's variable `name`, so the first `stats` runs
+  read empty folders; they were run again.
+- **D7, 11:23-11:26, Gunfinger's sweeps 2027 and 2028 (D4).** The first
+  run rendered 189 of the 1,440 queries again (21 draws): for them the
+  panel's start has one more digit than the harness's recipe prints, so
+  the rewritten receipts did not match. Those 189 files were replaced by
+  the original renders under the recipe the harness itself had written
+  (`work/s90/scripts/receipts_fix.py`), and both sweeps ran again: nothing
+  rendered (no file newer than the stamp), all 1,440 files byte-identical
+  to the main checkout's. Seeds 2027 and 2028: 60 of 60 at every speed, 0
+  wrong (`work/s90/gf/reports/`); the first run's report of 2027 is
+  identical to the second's (`report_identity.py`). The saved Gunfinger
+  columns are `work/s90/gunfinger-columns.json`.
