@@ -34,7 +34,7 @@ of T, seed 2026 on one processor (rough): 483 s wall, 406 s user, 912 MB (defaul
 304 s, 508 MB; 0310).
 
 **Conclusion.** Settings explain little of the gap: on the registered unseen seeds T recalls
-27 and 39 more (58% to 63%, 52% to 59%), 12% and 15% of the gap to Gunfinger's 540 (2029:
+27 and 39 more (58% to 63%, 51% to 59%), 12% and 15% of the gap to Gunfinger's 540 (2029:
 39, 20%), and 4 of 16 missed plays; the development mixes gain nothing. S* chosen on one
 seed lets 1, 1 and 5 wrong answers through on the others. Denser extraction adds wrong
 answers faster than right ones (0312, 0313).

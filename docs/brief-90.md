@@ -518,3 +518,441 @@ building).
   Panako at the defaults 349 (6 wrong, none at 13), at T 388 at S*_T = 12
   with 5 wrong answers scoring 13-15 (S* on 2029 itself would be 16:
   385). Added to 0311 as its own row.
+
+## Appendix: the run scripts (in `work/s90/scripts/`, not committed; verbatim)
+
+Group A's stage A2 ran by hand, one command each (13 runs in all, brief "Group A's result"): `sh work/s90/scripts/run.sh sweep A2.N seed-2026-265 2026 AVAILABLE_PROCESSORS=8` with the keys of that row. The exploratory runs of 0313 used `run.sh query` and `run.sh sweep` the same way (`x-*` outputs).
+
+`work/s90/scripts/run.sh`:
+
+```sh
+#!/bin/sh
+# Session 90: Panako's runs on the Linux machine, one stage at a time
+# (docs/brief-90.md). Not committed (work/).
+# usage: work/s90/scripts/run.sh STAGE ARG... [KEY=VALUE...]
+#   install                      jar, configuration and launcher into work/panako/run/
+#   smoke                        three library files stored, one render queried
+#   store NAME LIST CACHE [KV]   store the files of LIST into db/NAME, prints cached in db/CACHE
+#   query NAME DB OUT FILES... -- [KV]  query FILES against db/DB, output to OUT
+#   sweep NAME DB SEED [KV]      seed SEED's 720 renders against db/DB
+#   monitor NAME DB SET [KV]     a development mix, whole, with monitor
+#   mixes NAME DB [KV]           seed 2026's 12 generated mixes with monitor
+#   stats DB                     stats of db/DB
+set -u
+M=/home/razorjack/Projects/opensource/gunfinger
+P=$M/work/panako
+SRC=$P/src-clone/Panako
+RUN=$P/run
+DB=$P/db
+LOGS=$P/logs
+OUT=$M/work/s90/out
+J11=/usr/lib/jvm/temurin-11-jdk
+mkdir -p "$LOGS" "$OUT" "$DB" "$P/prefs/user" "$P/prefs/system" "$P/tmp"
+
+load() { cut -d' ' -f1-3 /proc/loadavg; }
+
+# One timed run at nice 10, with the load average before and after.
+timed() {
+  t_name=$1; shift
+  t_log=$LOGS/$t_name.log
+  echo "start $(date '+%F %T') load $(load)" > "$t_log"
+  echo "args $*" >> "$t_log"
+  (cd "$RUN" && nice -n 10 /usr/bin/time -v "$@") > "$OUT/$t_name.out" 2>> "$t_log"
+  echo "exit $? end $(date '+%F %T') load $(load)" >> "$t_log"
+}
+
+panako=$RUN/panako
+
+case $1 in
+  install)
+    mkdir -p "$RUN"
+    cp "$SRC/build/libs/panako-2.1-all.jar" "$RUN/panako.jar"
+    sed -e "s|^STRATEGY=.*|STRATEGY=PANAKO|" \
+        -e "s|^PANAKO_LMDB_FOLDER=.*|PANAKO_LMDB_FOLDER=$DB/unused|" \
+        -e "s|^PANAKO_CACHE_FOLDER=.*|PANAKO_CACHE_FOLDER=$DB/cache-unused|" \
+        -e "s|^OLAF_LMDB_FOLDER=.*|OLAF_LMDB_FOLDER=$DB/olaf_db|" \
+        -e "s|^OLAF_CACHE_FOLDER=.*|OLAF_CACHE_FOLDER=$DB/olaf_cache|" \
+        "$SRC/resources/defaults/config.properties" > "$RUN/config.properties"
+    cat > "$RUN/panako" <<SCRIPT
+#!/bin/sh
+exec "$J11/bin/java" --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED \\
+  -server -Xms256m -Xmx\${PANAKO_HEAP:-256m} -XX:+ExitOnOutOfMemoryError \\
+  -Djava.util.prefs.userRoot=$P/prefs/user -Djava.util.prefs.systemRoot=$P/prefs/system \\
+  -Djava.io.tmpdir=$P/tmp -jar "$RUN/panako.jar" "\$@"
+SCRIPT
+    chmod +x "$RUN/panako"
+    cat "$RUN/panako"
+    diff "$SRC/resources/defaults/config.properties" "$RUN/config.properties" ;;
+  smoke)
+    timed smoke-store "$panako" store "$P/lists/smoke-files.txt" PANAKO_LMDB_FOLDER=$DB/smoke PANAKO_CACHE_FOLDER=$DB/cache-smoke
+    timed smoke-query "$panako" query "$M/work/sweep/seed-2026/000-+3.mp3" PANAKO_LMDB_FOLDER=$DB/smoke PANAKO_CACHE_FOLDER=$DB/cache-smoke
+    timed smoke-stats "$panako" stats PANAKO_LMDB_FOLDER=$DB/smoke PANAKO_CACHE_FOLDER=$DB/cache-smoke ;;
+  store)
+    name=$2 list=$3 cache=$4; shift 4
+    timed "store-$name" "$panako" store "$list" PANAKO_LMDB_FOLDER=$DB/$name PANAKO_CACHE_FOLDER=$DB/$cache "$@"
+    timed "stats-$name" "$panako" stats PANAKO_LMDB_FOLDER=$DB/$name PANAKO_CACHE_FOLDER=$DB/$cache ;;
+  sweep)
+    name=$2 db=$3 seed=$4; shift 4
+    timed "sweep-$name" "$panako" query "$M"/work/sweep/seed-"$seed"/*.mp3 PANAKO_LMDB_FOLDER=$DB/$db PANAKO_CACHE_FOLDER=$DB/cache-queries "$@" ;;
+  query)
+    name=$2 db=$3; shift 3
+    files=""
+    while [ $# -gt 0 ] && [ "$1" != "--" ]; do files="$files $1"; shift; done
+    [ $# -gt 0 ] && shift
+    # shellcheck disable=SC2086
+    timed "query-$name" "$panako" query $files PANAKO_LMDB_FOLDER=$DB/$db PANAKO_CACHE_FOLDER=$DB/cache-queries "$@" ;;
+  monitor)
+    name=$2 db=$3 set=$4; shift 4
+    case $set in stakka-skynet-knowledge|razorjack-2003-03-29|nocny-trans-vertical-2002-08-23) ;; *) echo "not a development set"; exit 1 ;; esac
+    audio=$(ls "$M/corpus/sets/$set"/*.mp3 "$M/corpus/sets/$set"/*.m4a 2>/dev/null | head -n 1)
+    timed "monitor-$name-$set" "$panako" monitor "$audio" PANAKO_LMDB_FOLDER=$DB/$db PANAKO_CACHE_FOLDER=$DB/cache-queries "$@" ;;
+  mixes)
+    name=$2 db=$3; shift 3
+    for n in ${MIXES:-00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15}; do
+      timed "mix-$name-mix-$n" "$panako" monitor "$M/work/mixes/seed-2026/mix-$n.mp3" PANAKO_LMDB_FOLDER=$DB/$db PANAKO_CACHE_FOLDER=$DB/cache-queries "$@"
+    done ;;
+  stats)
+    timed "stats-$2" "$panako" stats PANAKO_LMDB_FOLDER=$DB/$2 PANAKO_CACHE_FOLDER=$DB/cache-unused ;;
+  *)
+    echo "unknown stage $1"; exit 1 ;;
+esac
+```
+
+`work/s90/scripts/download_unmixdb.sh`:
+
+```sh
+#!/bin/sh
+# Downloads UnmixDB (Zenodo record 1422385) into work/datasets/unmixdb/,
+# each file in its own new directory, and checks size and md5 against Zenodo.
+M=/home/razorjack/Projects/opensource/gunfinger
+DEST=$M/work/datasets/unmixdb
+LIST=$M/work/s90/zenodo-1422385.json
+python3 -I -c "
+import json,sys
+d=json.load(open(sys.argv[1]))
+for f in d['files']: print(f['key'], f['size'], f['checksum'].split(':')[1])" "$LIST" |
+while read name size md5; do
+  dir=$DEST/${name%.*}
+  mkdir -p "$dir"
+  echo "$(date +%T) start $name"
+  curl -sS -L --retry 5 --retry-delay 10 -C - -o "$dir/$name" "https://zenodo.org/api/records/1422385/files/$name/content"
+  got=$(stat -c %s "$dir/$name"); sum=$(md5sum "$dir/$name" | cut -d' ' -f1)
+  if [ "$got" = "$size" ] && [ "$sum" = "$md5" ]; then ok=OK; else ok=MISMATCH; fi
+  echo "$(date +%T) $ok $name size=$got expected=$size md5=$sum expected=$md5"
+done
+echo "exit: done $(date +%T)"
+```
+
+`work/s90/scripts/q1.sh`:
+
+```sh
+#!/bin/sh
+# Session 90, step 3: seed 2026's indexes at 265 and 262, the default sweeps.
+R=/home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh
+while [ ! -f /home/razorjack/Projects/opensource/gunfinger/work/s90/idx.done ]; do sleep 20; done
+sh $R store seed-2026-265 /home/razorjack/Projects/opensource/gunfinger/work/panako/lists/265/index-seed-2026.txt cache-default
+sh $R store seed-2026-262 /home/razorjack/Projects/opensource/gunfinger/work/panako/lists/262/index-seed-2026.txt cache-default
+sh $R sweep d1-265-2026 seed-2026-265 2026
+sh $R sweep d1-262-2026 seed-2026-262 2026
+sh $R sweep d8-265-2026 seed-2026-265 2026 AVAILABLE_PROCESSORS=8
+echo "exit q1 $(date '+%F %T')" > /home/razorjack/Projects/opensource/gunfinger/work/s90/q1.done
+```
+
+`work/s90/scripts/qA1.sh`:
+
+```sh
+#!/bin/sh
+# Session 90, group A, stage A1 (docs/brief-90.md): one key at a time from the defaults.
+R=/home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh
+S="sh $R sweep"
+$S A1.1 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_QUERY_RANGE=1
+$S A1.2 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_QUERY_RANGE=3
+$S A1.3 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_QUERY_RANGE=4
+$S A1.4 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_QUERY_RANGE=6
+$S A1.5 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_HIT_PART_DIVIDER=3
+$S A1.6 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_HIT_PART_DIVIDER=10
+$S A1.7 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_MIN_SEC_WITH_MATCH=0
+$S A1.8 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_MIN_MATCH_DURATION=1
+$S A1.9 seed-2026-265 2026 AVAILABLE_PROCESSORS=8 PANAKO_MIN_HITS_UNFILTERED=5 PANAKO_MIN_HITS_FILTERED=2
+echo "exit qA1 $(date '+%F %T')" > /home/razorjack/Projects/opensource/gunfinger/work/s90/qA1.done
+```
+
+`work/s90/scripts/qB1.sh`:
+
+```sh
+#!/bin/sh
+# Session 90, group B, stage B1 (docs/brief-90.md): one extraction key at a time, group A's matching frozen.
+R=/home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh
+export PANAKO_HEAP=2g
+A="PANAKO_HIT_PART_DIVIDER=3 PANAKO_MIN_SEC_WITH_MATCH=0 PANAKO_QUERY_RANGE=4"
+b() { run=$1; shift
+  sh $R store seed-2026-$run /home/razorjack/Projects/opensource/gunfinger/work/panako/lists/265/index-seed-2026.txt cache-$run AVAILABLE_PROCESSORS=8 "$@"
+  sh $R sweep $run seed-2026-$run 2026 AVAILABLE_PROCESSORS=8 $A "$@"
+}
+b B1.1 PANAKO_TIME_MAX_FILTER_SIZE=15
+b B1.2 PANAKO_TIME_MAX_FILTER_SIZE=10
+b B1.3 PANAKO_FREQ_MAX_FILTER_SIZE=51
+b B1.4 PANAKO_TRANSF_TIME_RESOLUTION=64
+echo "exit qB1 $(date '+%F %T')" > /home/razorjack/Projects/opensource/gunfinger/work/s90/qB1.done
+```
+
+`work/s90/scripts/qC.sh`:
+
+```sh
+#!/bin/sh
+# Session 90: the confirmation and the formats, T frozen (docs/brief-90.md).
+R=/home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh
+export PANAKO_HEAP=2g
+T="PANAKO_HIT_PART_DIVIDER=3 PANAKO_MIN_SEC_WITH_MATCH=0 PANAKO_QUERY_RANGE=4"
+sh $R store seed-2027-265 /home/razorjack/Projects/opensource/gunfinger/work/panako/lists/265/index-seed-2027.txt cache-default
+sh $R store seed-2028-265 /home/razorjack/Projects/opensource/gunfinger/work/panako/lists/265/index-seed-2028.txt cache-default
+for seed in 2027 2028; do
+  sh $R sweep d-$seed seed-$seed-265 $seed AVAILABLE_PROCESSORS=8
+  sh $R sweep T-$seed seed-$seed-265 $seed AVAILABLE_PROCESSORS=8 $T
+done
+for form in W M192 M128 WD; do
+  sh $R query fmt-d-$form seed-2026-265 /home/razorjack/Projects/opensource/gunfinger/work/s90/formats/$form/* -- AVAILABLE_PROCESSORS=8
+  sh $R query fmt-T-$form seed-2026-265 /home/razorjack/Projects/opensource/gunfinger/work/s90/formats/$form/* -- AVAILABLE_PROCESSORS=8 $T
+done
+for set in stakka-skynet-knowledge razorjack-2003-03-29 nocny-trans-vertical-2002-08-23; do
+  sh $R monitor d all-265 $set
+  sh $R monitor T all-265 $set $T
+done
+sh $R mixes d seed-2026-265
+sh $R mixes T seed-2026-265 $T
+echo "exit qC $(date '+%F %T')" > /home/razorjack/Projects/opensource/gunfinger/work/s90/qC.done
+```
+
+`work/s90/scripts/q_mix_rest.sh`:
+
+```sh
+#!/bin/sh
+# Session 90: seed 2026's generated mixes 12-15 (run.sh's loop first covered 00-11).
+export PANAKO_HEAP=2g MIXES="12 13 14 15"
+sh /home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh mixes d seed-2026-265
+sh /home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh mixes T seed-2026-265 PANAKO_HIT_PART_DIVIDER=3 PANAKO_MIN_SEC_WITH_MATCH=0 PANAKO_QUERY_RANGE=4
+```
+
+`work/s90/scripts/q2029.sh`:
+
+```sh
+#!/bin/sh
+# Session 90, D10: seed 2029 rendered by the harness in work/s90/gf, then Panako at the defaults and at T.
+cd /home/razorjack/Projects/opensource/gunfinger
+log=/home/razorjack/Projects/opensource/gunfinger/work/s90/gf/logs/sweep-2029.log
+echo "start $(date '+%F %T') load $(cut -d' ' -f1-3 /proc/loadavg)" > $log
+nice -n 10 /usr/bin/time -v work/bin/s88-final/gunfinger-eval --corpus corpus --work work/s90/gf --peaks-dir work/s90/gf/peaks   --panels /home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4/docs/panels --verdicts /home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4/docs/pair-verdicts.txt --same-titles /home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4/docs/same-titles.txt sweep --seed 2029 >> $log 2>&1
+echo "exit $? end $(date '+%F %T') load $(cut -d' ' -f1-3 /proc/loadavg)" >> $log
+R=/home/razorjack/Projects/opensource/gunfinger/work/s90/scripts/run.sh
+export PANAKO_HEAP=2g
+sh $R store seed-2029-265 /home/razorjack/Projects/opensource/gunfinger/work/panako/lists/265/index-seed-2029.txt cache-default
+sh $R query d-2029 seed-2029-265 /home/razorjack/Projects/opensource/gunfinger/work/s90/gf/sweep/seed-2029/*.mp3 -- AVAILABLE_PROCESSORS=8
+sh $R query T-2029 seed-2029-265 /home/razorjack/Projects/opensource/gunfinger/work/s90/gf/sweep/seed-2029/*.mp3 -- AVAILABLE_PROCESSORS=8 PANAKO_HIT_PART_DIVIDER=3 PANAKO_MIN_SEC_WITH_MATCH=0 PANAKO_QUERY_RANGE=4
+echo "exit q2029 $(date '+%F %T')" > /home/razorjack/Projects/opensource/gunfinger/work/s90/q2029.done
+```
+
+`work/s90/scripts/gf.sh`:
+
+```sh
+#!/bin/sh
+# Session 90: Gunfinger's sweeps 2027 and 2028 in the scratch work directory (D4).
+cd /home/razorjack/Projects/opensource/gunfinger
+for seed in 2027 2028; do
+  log=/home/razorjack/Projects/opensource/gunfinger/work/s90/gf/logs/sweep-$seed.log
+  echo "start $(date '+%F %T') load $(cut -d' ' -f1-3 /proc/loadavg)" > $log
+  nice -n 10 /usr/bin/time -v work/bin/s88-final/gunfinger-eval --corpus corpus --work work/s90/gf --peaks-dir work/s90/gf/peaks     --panels /home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4/docs/panels --verdicts /home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4/docs/pair-verdicts.txt --same-titles /home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4/docs/same-titles.txt sweep --seed $seed >> $log 2>&1
+  echo "exit $? end $(date '+%F %T') load $(cut -d' ' -f1-3 /proc/loadavg)" >> $log
+done
+```
+
+`work/s90/scripts/receipts.py`:
+
+```python
+"""Session 90: write new-style receipts for copies of old sweep renders
+(receipts holding only the byte count), so that gunfinger-eval searches
+the copies instead of rendering again. Scratch only (work/s90/gf).
+usage: python3 -I receipts.py MAIN WORKTREE COPY_DIR SEED"""
+import json, os, subprocess, sys
+main, worktree, folder, seed = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+lines = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True).stdout.splitlines()
+libs = ["; ".join([" ".join(l.split()) for l in lines[1:] if l.startswith("lib")])]
+renderer = f"gunfinger-eval renders 1; {lines[0]}; {libs[0]}"
+panel = json.load(open(f"{worktree}/docs/panels/sweep-seed-{seed}.json"))
+written = 0
+for number, draw in enumerate(panel["draws"]):
+    for percent in (-8, -5, -3, -1, 0, 1, 3, 5, 8):
+        render = os.path.join(folder, f"{number:03}-{percent:+d}.mp3")
+        if not os.path.exists(render):
+            continue
+        old = open(render + ".complete").read().strip()
+        size = os.path.getsize(render)
+        assert old == str(size), (render, old, size)
+        source = f"corpus/library/{draw['asset']}"
+        st = os.stat(os.path.join(main, source))
+        speed = 1 + percent / 100
+        recipe = {"renderer": renderer,
+                  "sources": [{"bytes": st.st_size, "modified_nanos": st.st_mtime_ns, "path": source}],
+                  "steps": f"render_excerpt from {draw['start_seconds']!r} s for 30.0 s at speed {speed!r}, Mp3(128)"}
+        open(render + ".complete", "w").write(json.dumps({"bytes": size, "recipe": recipe}, separators=(",", ":"), sort_keys=True))
+        written += 1
+print(renderer); print("written", written)
+```
+
+`work/s90/scripts/receipts_fix.py`:
+
+```python
+"""Session 90: renders the harness made again (receipt mismatch in the
+start's last digit) replaced by the original renders, under the recipe the
+harness itself wrote. usage: python3 -I receipts_fix.py MAIN STAMP_FILE"""
+import json, os, shutil, sys
+main, stamp = sys.argv[1], sys.argv[2]
+since = os.path.getmtime(stamp)
+fixed = 0
+for seed in (2027, 2028):
+    folder = f"{main}/work/s90/gf/sweep/seed-{seed}"
+    for name in sorted(os.listdir(folder)):
+        path = os.path.join(folder, name)
+        if not name.endswith(".mp3") or os.path.getmtime(path) <= since:
+            continue
+        recipe = json.load(open(path + ".complete"))["recipe"]
+        original = f"{main}/work/sweep/seed-{seed}/{name}"
+        shutil.copy2(original, path)
+        open(path + ".complete", "w").write(json.dumps(
+            {"bytes": os.path.getsize(path), "recipe": recipe}, separators=(",", ":"), sort_keys=True))
+        fixed += 1
+print("fixed", fixed)
+```
+
+`work/s90/scripts/render_formats.py`:
+
+```python
+"""Session 90, step 5: seed 2026's indexed sweep queries rendered again in
+other forms, as render::render_excerpt makes them (docs/brief-90.md,
+"The formats"). Writes work/s90/formats/<form>/NNN-+S.<ext>.
+usage: python3 -I render_formats.py MAIN WORKTREE JOBS"""
+import json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+main, worktree, jobs = sys.argv[1], sys.argv[2], int(sys.argv[3])
+panel = json.load(open(f"{worktree}/docs/panels/sweep-seed-2026.json"))
+FORMS = {
+    "W": ([], ["-c:a", "pcm_s16le"], "wav"),
+    "M192": ([], ["-c:a", "libmp3lame", "-b:a", "192k"], "mp3"),
+    "M128": ([], ["-c:a", "libmp3lame", "-b:a", "128k"], "mp3"),
+    "WD": ([",adelay=4:all=1"], ["-c:a", "pcm_s16le"], "wav"),
+}
+tasks = []
+for number, draw in enumerate(panel["draws"]):
+    if draw["held_out"]:
+        continue
+    for percent in (-8, -5, -3, -1, 0, 1, 3, 5, 8):
+        speed = 1 + percent / 100
+        for form, (extra, codec, ext) in FORMS.items():
+            out = f"{main}/work/s90/formats/{form}/{number:03}-{percent:+d}.{ext}"
+            filt = f"aresample=44100,asetrate={round(44100 * speed)},aresample=44100" + "".join(extra)
+            tasks.append((out, ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{draw['start_seconds']:.3f}",
+                                "-i", f"{main}/corpus/library/{draw['asset']}", "-map", "0:a:0", "-ac", "2",
+                                "-af", filt, "-t", "30.000", *codec, out]))
+for form in FORMS:
+    os.makedirs(f"{main}/work/s90/formats/{form}", exist_ok=True)
+def run(task):
+    out, command = task
+    if os.path.exists(out) and os.path.getsize(out) > 0:
+        return 0
+    return subprocess.run(command).returncode
+with ThreadPoolExecutor(jobs) as pool:
+    codes = list(pool.map(run, tasks))
+print("renders", len(tasks), "failed", sum(1 for c in codes if c))
+```
+
+`work/s90/scripts/score.sh`:
+
+```sh
+#!/bin/sh
+# Session 90: summary of sweep outputs. usage: score.sh SEED RUN... (RUN = output stem after "sweep-")
+M=/home/razorjack/Projects/opensource/gunfinger
+WT=/home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4
+seed=$1; shift
+mkdir -p $M/work/s90/scores
+for run in "$@"; do
+  python3 -I $WT/scripts/analysis/panako_compare.py summary $M $seed $M/work/s90/out/sweep-$run.out > $M/work/s90/scores/summary-$run.json
+  python3 -I -c "
+import json,sys; d=json.load(open(sys.argv[1])); e=d['every_answer']; s=d['at_s_star']
+print(f\"{sys.argv[2]:14} every {e['recalled']:3} wrong {e['wrong']:2} maxwrong {max([w['score'] for w in e['wrong_answers']] or [0]):3} | S* {d['s_star']:3} recalled {s['recalled']:3} inpos {s['recalled_in_position']:3} per speed {s['recalled_per_speed']} rec {s['recordings_recalled']}/{d['recordings_indexed']}\")
+" $M/work/s90/scores/summary-$run.json $run
+done
+```
+
+`work/s90/scripts/score_scans.sh`:
+
+```sh
+#!/bin/sh
+# Session 90: the development mixes and generated mixes scored at each threshold.
+M=/home/razorjack/Projects/opensource/gunfinger
+WT=/home/razorjack/.t3/worktrees/gunfinger/s90-panako-a059a1e5610df5e4
+S=$M/work/s90/scores
+for name in stakka-skynet-knowledge razorjack-2003-03-29 nocny-trans-vertical-2002-08-23; do
+  for cfg in d:1 d:13 T:1 T:12; do
+    c=${cfg%:*}; t=${cfg#*:}
+    python3 -I $WT/scripts/analysis/panako_compare.py --min-score $t scan $M $name $M/work/s90/out/monitor-$c-$name.out > $S/scan-$c-$t-$name.json
+    python3 -I -c "
+import json,sys; d=json.load(open(sys.argv[1]))
+print(f\"{sys.argv[2]:34} {d['identified']}/{d['referenced']} wrong {len(d['wrong'])} missed {d['missed']} bounds {[ (b['position'], round(b['error_seconds'])) for b in d['boundaries']]}\")
+for w in d['wrong']: print('    wrong', w)
+" $S/scan-$c-$t-$name.json "$name $c >=$t"
+  done
+done
+for cfg in d:1 d:13 T:1 T:12; do
+  c=${cfg%:*}; t=${cfg#*:}
+  python3 -I $WT/scripts/analysis/panako_compare.py --min-score $t mixes $M $M/work/s90/out/mix-$c-mix-*.out > $S/mixes-$c-$t.json
+  python3 -I -c "
+import json,sys,statistics; d=json.load(open(sys.argv[1]))
+f=sum(m['found'] for m in d); ip=sum(m['indexed_plays'] for m in d); w=sum(len(m['wrong']) for m in d)
+f12=sum(m['found'] for m in d[:12]); ip12=sum(m['indexed_plays'] for m in d[:12]); w12=sum(len(m['wrong']) for m in d[:12])
+pe=[abs(x) for m in d for x in m['position_errors_seconds']]
+print(f\"mixes {sys.argv[2]:6} found {f}/{ip} wrong {w} | first 12: {f12}/{ip12} wrong {w12} | pos err median {statistics.median(pe):.2f} max {max(pe):.1f}\")
+for m in d:
+    for a in m['wrong']: print('    wrong', m['mix'], a)
+" $S/mixes-$c-$t.json "$c>=$t"
+done
+```
+
+`work/s90/scripts/data_file.py`:
+
+```python
+"""Session 90: the counts behind experiments 0310-0313 from work/s90/scores,
+as JSON with file names only (AGENTS.md). usage: python3 -I data_file.py MAIN OUT"""
+import json, os, sys
+main, out = sys.argv[1], sys.argv[2]
+S = f"{main}/work/s90/scores"
+def name(path): return os.path.basename(path)
+def part(e):
+    return {k: e[k] for k in ("threshold", "recalled", "recalled_in_position", "recalled_per_speed", "wrong",
+                              "wrong_from_held_out", "recordings_recalled")} | {
+        "wrong_answers": [{"query": w["query"], "truth": name(w["truth"]), "answer": name(w["asset"]),
+                           "score": w["score"], "held_out": w["held_out"]} for w in e["wrong_answers"]]}
+def brief(e):
+    short = part(e)
+    short["strongest_wrong_score"] = max((w["score"] for w in e["wrong_answers"]), default=None)
+    del short["wrong_answers"]
+    return short
+data = {"sweeps": {}, "scans": {}, "mixes": {}}
+for f in sorted(os.listdir(S)):
+    d = json.load(open(os.path.join(S, f)))
+    stem = f[:-5]
+    if f.startswith("summary-"):
+        data["sweeps"][stem[8:]] = {"seed": d["seed"], "s_star": d["s_star"], "indexed_queries": d["indexed_queries"],
+                                    "recordings_indexed": d["recordings_indexed"],
+                                    "every_answer": brief(d["every_answer"]), "at_min_score": part(d["at_min_score"]) if d["at_min_score"]["threshold"] > 1 else brief(d["at_min_score"]),
+                                    "at_s_star": part(d["at_s_star"])}
+    elif f.startswith("scan-"):
+        data["scans"][stem[5:]] = {"identified": d["identified"], "referenced": d["referenced"], "missed": d["missed"],
+                                   "wrong": [{"answer": name(w["asset"]), "start_seconds": w["start_seconds"]} for w in d["wrong"]],
+                                   "boundaries": d["boundaries"]}
+    elif f.startswith("misses-"):
+        data.setdefault("misses", {})[stem[7:]] = d
+    elif f.startswith("mixes-"):
+        data["mixes"][stem[6:]] = [{"mix": m["mix"], "indexed_plays": m["indexed_plays"], "found": m["found"],
+                                    "missed": [name(a) for a in m["missed"]], "wrong": [name(a) for a in m["wrong"]]} for m in d]
+json.dump(data, open(out, "w"), indent=1)
+print(len(data["sweeps"]), len(data["scans"]), len(data["mixes"]))
+```
