@@ -31,7 +31,7 @@ use crate::peaks::Peak;
 use crate::search::{self, Detection, Line, WINDOW_SECONDS};
 use crate::speed;
 use events::extract_events_in;
-use hash::{EventPoint, TripletHash, triplets};
+use hash::{EventPoint, Neighbours, TripletHash, triplets};
 use lines::Hit;
 use transform::{Transform, step_count};
 
@@ -129,8 +129,22 @@ pub struct Options {
     /// Buckets holding more postings than this are not looked up, as the
     /// ladder sets its fullest lists aside (ADR 0014); `None` looks every
     /// bucket up. `Index::fullest_cut` gives the limit for a share of the
-    /// buckets in use.
+    /// buckets in use. The limit is tested on a hash's own bucket, so it
+    /// applies only to a design whose lookup reads that bucket alone
+    /// (`Neighbours::None`); the search refuses any other.
     pub bucket_limit: Option<usize>,
+}
+
+impl Options {
+    /// Panics when the bucket limit is combined with a hash design whose
+    /// lookup also reads neighbouring buckets: the limit would test one
+    /// bucket and read others.
+    fn check(&self, profile: &Profile) {
+        assert!(
+            self.bucket_limit.is_none() || profile.hash.neighbours == Neighbours::None,
+            "a bucket limit applies only to a hash design without neighbouring lookups"
+        );
+    }
 }
 
 /// Searches a query's fingerprints for the assets of `index`: every
@@ -152,7 +166,9 @@ pub fn search(
     search_with(index, fingerprints, profile, &Options::default(), jobs)
 }
 
-/// `search` with the changes of `options`.
+/// `search` with the changes of `options`. The index and the fingerprints
+/// must come from `profile`. Panics when `options` sets a bucket limit and
+/// `profile`'s hash design also reads neighbouring buckets.
 pub fn search_with(
     index: &Index,
     fingerprints: &[Fingerprint],
@@ -160,6 +176,7 @@ pub fn search_with(
     options: &Options,
     jobs: usize,
 ) -> Vec<Detection> {
+    options.check(profile);
     let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
     let windows = windows_of(fingerprints, profile);
     let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
@@ -273,6 +290,8 @@ impl Default for Census {
 
 /// The census of a query's fingerprints, on `jobs` threads, with the
 /// lookups `options.bucket_limit` leaves out counted as reading nothing.
+/// The index and the fingerprints must come from `profile`; panics as
+/// `search_with` does.
 pub fn census(
     index: &Index,
     fingerprints: &[Fingerprint],
@@ -280,6 +299,7 @@ pub fn census(
     options: &Options,
     jobs: usize,
 ) -> Census {
+    options.check(profile);
     let windows = windows_of(fingerprints, profile);
     let mut total = Census::new();
     for counted in map_in_order(&windows, jobs, |(_, fingerprints)| {
@@ -564,6 +584,48 @@ mod tests {
             .map(|fingerprint| index.near(fingerprint.hash).len())
             .sum();
         assert_eq!(kept.len(), looked_up);
+    }
+
+    #[test]
+    #[should_panic(expected = "without neighbouring lookups")]
+    fn a_bucket_limit_with_neighbouring_lookups_is_refused() {
+        let neighbours = Profile {
+            hash: hash::Design {
+                neighbours: Neighbours::Intervals,
+                ..hash::Design::VERSION_0
+            },
+            ..SMALL
+        };
+        let options = Options {
+            bucket_limit: Some(10),
+            ..Options::default()
+        };
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        let query = played(&first, 1.0, 2.0, 25.0, RATE);
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+
+        search_with(&index, &fingerprints, &neighbours, &options, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "without neighbouring lookups")]
+    fn a_census_refuses_a_bucket_limit_with_neighbouring_lookups() {
+        let neighbours = Profile {
+            hash: hash::Design {
+                neighbours: Neighbours::Intervals,
+                ..hash::Design::VERSION_0
+            },
+            ..SMALL
+        };
+        let options = Options {
+            bucket_limit: Some(10),
+            ..Options::default()
+        };
+        let front_end = FrontEnd::new(SMALL);
+        let (_, _, index) = two_tracks(&front_end);
+
+        census(&index, &[], &neighbours, &options, 1);
     }
 
     #[test]

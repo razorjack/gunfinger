@@ -431,6 +431,13 @@ impl Command {
 fn check_global_options(harness: &Harness, command: &Command) -> Result<(), String> {
     let name = command.name();
     let invariant = harness.search.engine == Engine::Invariant;
+    if matches!(command, Command::InvariantNas(_))
+        && (harness.search.invariant_variant.is_some() || harness.search.invariant_rule.is_some())
+    {
+        return Err(String::from(
+            "invariant-nas runs version 0 under experiment 0304's rule; it takes neither --invariant-variant nor --invariant-rule",
+        ));
+    }
     if harness.search.invariant_variant.is_some()
         && !(invariant || VARIANT_COMMANDS.contains(&name))
     {
@@ -625,6 +632,29 @@ mod tests {
         assert!(checked(&[&variant[..], &["invariant-stats"]].concat()).is_ok());
         assert!(checked(&["--invariant-rule", "45", "sweep"]).is_err());
         assert!(checked(&["--engine", "invariant", "--invariant-rule", "45", "sweep"]).is_ok());
+    }
+
+    #[test]
+    fn invariant_nas_takes_neither_a_variant_nor_a_rule() {
+        let nas = [
+            "invariant-nas",
+            "--ladder-peaks-dir",
+            "ladder",
+            "--collection-peaks-dir",
+            "collection",
+            "stats",
+        ];
+        assert_eq!(checked(&nas), Ok(()));
+        for option in [
+            &["--invariant-variant", "partners-3"][..],
+            &["--invariant-rule", "45"],
+        ] {
+            assert!(
+                checked(&[option, &nas[..]].concat())
+                    .is_err_and(|message| message.starts_with("invariant-nas runs version 0")),
+                "{option:?}"
+            );
+        }
     }
 
     #[test]
