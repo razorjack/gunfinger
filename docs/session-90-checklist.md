@@ -37,5 +37,5 @@ The brief is `docs/brief-90.md`. Tick each item when it is done.
       Opus 5.5, high, after Codex's usage limit); fixes; commits
 - [x] 9a. `docs/session-90-shared-entries.md`; run scripts in the brief's
       appendix
-- [ ] 9b. Home directory checked (`~/.panako`, `~/.gradle`, `~/.m2`,
+- [x] 9b. Home directory checked (`~/.panako`, `~/.gradle`, `~/.m2`,
       `~/.java`); no Panako process; scratch trimmed; final commit

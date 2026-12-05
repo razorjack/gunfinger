@@ -628,6 +628,19 @@ the retry completed). It found 18 problems, all applied:
   credit this review to Opus 5.5 and correct three figures (13-18% of
   the misses at 128 kbit/s; the lossless lows; the index line).
 
+## Wrap-up (15:50)
+
+- `~/.panako`, `~/.gradle`, `~/.m2` and `~/.java` do not exist; no
+  Panako or Gradle process runs; no session-90 tmux session is left;
+  `work/panako/tmp` is empty.
+- Scratch trimmed: the format renders (`work/s90/formats`, 6.0 GB; made
+  again by `render_formats.py`) and group B's databases and caches
+  (`work/panako/db/*-B1.*r`, about 4.6 GB; made again by `qB1r.sh`) were
+  deleted. Kept: the library's index and cache, the seed indexes
+  (2026 at 262 and 265 files, 2027-2029 at 265), every output, log copy
+  and score, Gunfinger's scratch runs, UnmixDB (4.0 GB).
+- The run scripts in the appendix match the files in `work/s90/scripts/`.
+
 ## Appendix: the run scripts (in `work/s90/scripts/`, not committed; verbatim)
 
 Group A's stage A2 ran by hand, one command each (9 A1 runs from `qA1.sh`, then A2.1-A2.3 and, after D11, A2.2'): `sh work/s90/scripts/run.sh sweep A2.N seed-2026-265 2026 AVAILABLE_PROCESSORS=8` with the keys of that row. The exploratory runs of 0313 used `run.sh query` and `run.sh sweep` the same way (`x-*` outputs), and T's one-processor cost run was `run.sh sweep T1-2026 seed-2026-265 2026` with T's keys and a 2 GB heap.
