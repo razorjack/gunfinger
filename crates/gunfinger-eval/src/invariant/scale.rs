@@ -78,11 +78,6 @@ impl Collection {
         Clusters::load(&reports_of(work, &self.name).join("duplicate-clusters.json"))
     }
 
-    /// The collection's files the index holds, by their own paths.
-    pub fn indexed(&self) -> &[Asset] {
-        &self.indexed
-    }
-
     /// The files a manifest may name: the corpus library's and the
     /// collection's.
     pub fn referable(&self, library: &Library) -> Referable {
