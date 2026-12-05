@@ -699,7 +699,7 @@ session 89's); `regress session-78-linux --strict` identical (17:55).
 The fixes for 1 and 4 are under review before their commit; the final
 build is then rebuilt and the final checks run on it.
 
-## The review of the experiments' numbers (18:20)
+## The review of the experiments' numbers (18:07)
 
 Codex `gpt-6.2-sol` (high), read-only, checked 0330-0335 and the shared
 entries against the reports. The headline counts held (540 and 40 for
@@ -739,3 +739,67 @@ done:
   0334 names the merged builds, whose confidence differs by 0304's rule.
 - No action: the earlier registration's stale scan counts were already
   corrected in this brief (16:00).
+
+## The final checks and the third merge (18:37)
+
+- 18:05-18:30, build `s92-final` at `18875cb`: the 262-track identity
+  check holds; both `regress --strict` identical (1:25 and 5:53);
+  `check.sh` stops at the known path-length test, and its steps run
+  without failing fast are otherwise clean (fmt, both clippy runs, all
+  other tests, the page's and the scripts' tests). Digests at the end
+  equal those at the start.
+- Master had moved meanwhile (session 93 to `b62c8c5`: experiments
+  0343-0344, version 1's candidate, its losing variants removed from
+  the tree). Merged again: `29b4fdb`, no textual conflict, but
+  `Neighbours::Intervals` is gone, so session 92's two refusal tests no
+  longer compiled; `1532233` uses `Neighbours::IntervalsAndBand`. The
+  merge commit itself does not compile its tests; history is not
+  rewritten.
+- Running: tmux `s92-verify3` (`work/s92/verify-final3.sh`, log
+  `work/s92/logs/verify-final3.log`), every final check again on
+  `s92-final` rebuilt at `1532233`; a Codex review of the third merge.
+
+## The review of the third merge, and the store's destination (18:49)
+
+Codex `gpt-6.2-sol` (high) read `29b4fdb` and `1532233`: `Options::check`
+covers the remaining design with neighbouring lookups, `invariant-nas`
+uses version 0, and nothing changes version 0's default or the
+ladder's behaviour. Two findings, both taken:
+
+1. The `invariant-nas` option test named a variant session 93 removed;
+   it uses `query-dense` and `neighbours-band`.
+2. `invariant-store --sources-from` opened (and so created) its
+   destination before checking that it lies outside the ladder's store
+   and the library. It now checks first. Because the destination may not
+   exist yet, `refuse_inside` resolves it through its nearest existing
+   ancestor. A review of that fix found two escapes (a `..` after a
+   missing directory; a library root that is a dangling link), both
+   closed: a `..` in the missing part is refused, and a protected path
+   must be an existing directory (tests for each). Its re-review
+   confirmed both closed and found three more: a path swapped for a
+   link between the check and the creation, a bind mount of a protected
+   directory, and a regular file as the library root. The last is taken
+   (the protected path must be a directory, with a test). The first two
+   are not: the guard is against configuration mistakes in a local,
+   single-user harness command, not against another process changing
+   the filesystem meanwhile, and the ladder's own stores have no such
+   guard either. Master's `invariant-other-store` keeps its weaker check
+   (a destination equal to the ladder store only): the duplicate, in
+   the handoff.
+
+Committed as `16dd0a1`. The third run of the final checks was stopped
+(its `check.sh` steps compiled a tree that changed meanwhile). tmux
+`s92-verify4` (`work/s92/verify-final4.sh`, log
+`work/s92/logs/verify-final4.log`) runs every final check on
+`s92-final` rebuilt at `16dd0a1`.
+
+## The last checks (19:09)
+
+On `s92-final` at `16dd0a1`, 18:49-19:09: the 262-track identity check
+holds; both `regress --strict` identical (1:09 and 4:44); `check.sh`
+stops at the known path-length test, and its steps without failing
+fast are otherwise clean (the core 276, the harness 518, the CLI 102 of
+103, its end-to-end tests 18; fmt, both clippy runs, the page's and the
+scripts' tests). Master then held three more commits of session 93,
+documents only (`be95844` to `4403994`); they are merged with no code
+change, so the checks stand.

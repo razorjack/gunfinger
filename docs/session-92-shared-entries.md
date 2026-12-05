@@ -133,14 +133,19 @@ has 80 draws of 79 distinct recordings (60 indexed, 20 held out).
   files of the other library for `shared`) and this session's
   `invariant-store --sources-from` (every file a ladder store holds
   records of, re-checked after decoding) do the same job by two
-  routes. Joining them was left for lack of time.
+  routes, with different checks: `--sources-from` refuses a
+  destination inside the ladder's store or the library before creating
+  it, `invariant-other-store` only a destination equal to the ladder's
+  store. Joining them was left for lack of time.
 - Three findings of the review of session 92's merge of master
   concern session 93's code (brief 92, "The review of the second
   merge"): `seconds` names its output directory from the current flags
   rather than from the saved report's variant and rule; `event-survival`'s
   `kept_and_met` can credit another triplet of `partners-3` that shares
   the anchor and the span; plain `event-survival` prints pooled damage
-  sections for conditions it did not run.
+  sections for conditions it did not run. They were found at
+  `e15c043`; session 93 has since removed its losing variants, so some
+  may no longer apply.
 - `Options::bucket_limit` applies only to hash designs that read one
   bucket per lookup; the search refuses it with session 93's
   neighbouring lookups. A per-bucket limit would belong in
@@ -176,25 +181,30 @@ has 80 draws of 79 distinct recordings (60 indexed, 20 held out).
 
 ### Final checks
 
-With build `work/bin/s92-final` (commit `18875cb`, the branch after
+With build `work/bin/s92-final` at commit `18875cb` (the branch after
 the second merge of master, `e15c043`, and the two fixes its review
-asked for), 18:05-18:30, load 35-45 (session 93 running):
+asked for), 18:05-18:30, load 35-45 (session 93 running), and again at
+commit `16dd0a1` (the third merge, `29b4fdb`, of master at `b62c8c5`;
+a test fix after session 93's removal of variants; the destination
+check of `invariant-store --sources-from`), 18:49-19:09, load 23-60:
 
 - The 262-track identity check: version 0's sweep of seed 2026 and
   three scans equal session 91's final build's reports (timing left
   out), and their detections equal session 89's.
-- `regress session-78-linux --strict` (1:25) and `regress
-  session-78-linux-nas --strict` (5:53), each under the lock: every
-  report equal to its baseline's apart from timing.
+- `regress session-78-linux --strict` (1:25, then 1:09) and `regress
+  session-78-linux-nas --strict` (5:53, then 4:44), each under the
+  lock: every report equal to its baseline's apart from timing.
 - `scripts/check.sh` stops at one CLI test,
   `catalog::fallback_tests::a_partial_library_scan_never_falls_back_to_all_records`,
   which fails in this worktree because the error wraps at 80 columns
   and the worktree's path is longer than the main checkout's (brief 92,
   "Early final checks"). Its steps run again without failing fast: fmt,
   clippy and clippy for the other platform clean; tests: the CLI 102 of
-  103 (that one), its end-to-end tests 18, the core 280, its codec and
-  stall tests 15 and 2, the harness 515; the page's and the scripts'
-  tests pass.
+  103 (that one), its end-to-end tests 18, the core 280 then 276 (after
+  session 93 removed its variants' tests), its codec and stall tests 15
+  and 2, the harness 515 then 518; the page's and the scripts' tests
+  pass. Master's last commits (`be95844` to `4403994`, documents only)
+  were merged after these checks; the code is that of `16dd0a1`.
 - Digests at the end equal those at the start: `docs/pair-verdicts.txt`,
   the NAS clusters, the ladder NAS store's listing and `work/peaks`'s
   listing (`work/s92/digests-start.txt`, `digests-end.txt`).
