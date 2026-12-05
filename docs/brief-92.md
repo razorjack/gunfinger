@@ -609,3 +609,20 @@ from session 91's runs); second run 15:33:32 to 16:52:12 (19,404 records
 in 1:18:40, 81,793 s user and 13,215 s system CPU, 20 threads busy on
 average, peak 1.2 GB; idle machine at first, session 93's runs from
 16:00). Neither time is a product timing.
+
+## Running work (17:25)
+
+Experiment 0331 is committed (`80fd775`). Two tmux sessions run on the
+keepalive server, both on build `s92-h`:
+
+- `s92-v0b`: the one-thread scan of `stakka-skynet-knowledge` in
+  `work/s92/w1` (from 17:20; log `work/s92/logs/v0-one-thread.log`),
+  for 0330's search time per hour of mix on one thread.
+- `s92-changes2`: (c) `--pitch tied` sweep and scans, then (d)
+  `--set-aside-fullest 1` sweep, scans and cost, in `work/s92/w` (from
+  17:24; logs `pitch-tied.log` and `fullest.log`). Decision: they were
+  queued to start after the one-thread scan, which builds its index on
+  one thread and may take an hour; to keep the deadline they start beside
+  it (memory 47 GB free). The one-thread scan's time therefore shares
+  the machine with them as well as with session 93; it was rough anyway.
+  The old queue `s92-changesb` (still waiting) was stopped.
