@@ -12,13 +12,13 @@
 | Misses (no right detection in 3 windows), of 2,700 | 2 | 1 | 0 (of 2,160) |
 | Null, indexed: median; 99th percentile | 6-7; 28-32 | 7-8; 30-49 | 7-8; 31-54 |
 | Postings per second; NAS index (estimate) | 19.86; 302.6 M, 2.42 GB | 39.24; 598 M, 4.8 GB | 48.67; 742 M, 5.9 GB |
-| Postings read per query-second (R2.3: at most 618,750) | 239,766 | 485,953 | 621,812 |
-| Search per 30 s query on 16 jobs; index build (indicative only) | 3.7-5.3 s; 42-69 s | 8.1-11.8 s; 84-153 s | 12.1-15.4 s; 121-176 s |
+| Postings read per query-second (R2.3: at most 618,750) | 239,766 | 485,953 | 610,794 |
+| Search per 30 s query on 16 jobs; index build (indicative only) | 3.7-5.3 s; 42-69 s | 8.1-11.8 s; 84-153 s | 11.9-15.4 s; 121-176 s |
 
 - **The weakest right answer rises 2.0-3.6 times; class (iii) rises less.** The top of class (iii) is the same pairs as under version 1 (Bad Company - Bullet Time (Maldini VIP) [CUT] on The Nine at +3% of seed 2031: 77 to 105 and 111 hits; Aphrodite - Hazey Bass on Karma Sutra: 56 to 76), related by name; they grow about as shared audio would. The null's median does not move and its 99th percentile grows by up to 1.7 times. So the margin over class (iii) at least doubles on every seed.
 - **One class (iii) detection in 3 windows**: Ed Rush & Optical - Funktion (Marky & Bungle Remix) [CUT] on Funktion at +1% of seed 2034, 62 hits (version 1: 41), the remix 0393 named.
 - **Class (ii) stays above some right answers.** The Nine's Evol Intent VIP on The Nine's queries reaches 328 hits (quota 40), above the weakest right answers; a remix or VIP gains as fast as a right answer does.
-- **The miss**: DJ Hidden - Skektics at -8% of seed 2034 (223 hits in 2 windows under quota 40). Version 1's two (Subwave - Digital Symphony at -8% of 2026; Skektics at -8% of 2034) were also 2-window detections.
+- **The miss**: DJ Hidden - Skektics at -8% of seed 2034 (223 hits in 2 windows under quota 40; version 1 151 in 2). Version 1's other, Subwave - Digital Symphony at -8% of 2026 (122 in 2), has 3 windows under both quotas.
 - **Density is the lever**, by the registered test: at 60 the screening's true hits rise by 104% and the smallest margin is 1.99, far above 1.10.
 
-**Conclusion.** Quota 40 meets R2.1 (2.10; above version 1 on every seed; 1 miss) and R2.3 (39.24 postings per second, 485,953 read per query-second); with 0411 it meets R2 and is the candidate for the confirmation (0413). Quota 60 meets R2.1 on four seeds but fails R2.3 on both counts. The cost is about twice version 1's index and reading, and twice its search time on this shared machine. Limits: five seeds of overlapping panels; no scans; quota 60 on four seeds; the classes are bookkeeping.
+**Conclusion.** Quota 40 meets R2.1 (2.10; above version 1 on every seed; 1 miss) and R2.3 (39.24 postings per second, 485,953 read per query-second); with 0411 it meets R2 and is the candidate for the confirmation (0413). Quota 60 meets R2.1 on four seeds and the cap on reading (610,794), but fails R2.3's cap of 47 postings per second (48.67). The cost is about twice version 1's index and reading, and twice its search time on this shared machine. Limits: five seeds of overlapping panels; no scans; quota 60 on four seeds; the classes are bookkeeping.
