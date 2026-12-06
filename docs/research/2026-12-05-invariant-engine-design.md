@@ -471,3 +471,43 @@ queries past 8% answered, 1.21 times the search at 262 tracks and 1.44
 at NAS scale (the ladder: 3.81 times on 302 rungs). Quota 40 failed at
 NAS scale (one related detection, 1.90 times the search). The option
 stays opt-in (decisions queue item 13).
+
+## 11. One statement of the rule (session 102)
+
+The papers state no acceptance rule in a form that carries across
+libraries: Six & Leman (2014, §2.6) drop identifiers below a count of
+matches ("three or four suffices") and order the rest by aligned
+fingerprints, and Six (2021, §2) accepts matches along a regression line
+"with some small margin"; neither gives a threshold for a confident
+answer. Here the rule has been
+a count of hits on one chain in 3 windows, derived by experiment 0304's
+procedure (twice the strongest false detection, the geometric mean on a
+collision) for each profile and library size: 50 and 67 hits for
+version 1, 100 and 128 for quota 40. Session 102 asked whether a
+statistic the search already knows lets one threshold serve all four.
+
+**Candidates** (brief 102). Raw hits with one threshold; hits times 20
+over the reference's quota; hits over the strongest detection of
+another cluster in the same query, with a floor and with a second floor
+in scaled hits. Hits as a share of the query's triplets, hits against
+0392's chance expectation and a count required in each window need
+fields no report holds (triplets and hits per window, postings read per
+query), and were left for a later session.
+
+**Outcome** (experiments 0450-0453). The quota's ratio removes the
+density: in scaled hits the derived rules are 50 and 50 at 262 tracks,
+67 and 64 at NAS scale. One threshold, 58 scaled, set by the hardest
+configuration (version 1 at NAS scale), met its registration on fresh
+sweeps at both sizes and fresh mixes, and costs 61-78 seen answers at
+262 tracks, mostly damaged ones. It does not carry over to UnmixDB,
+where a denser reference adds fewer hits (1.52 times against 1.74 on
+drum and bass), so quota 40 still finds fewer plays than version 1. The
+ratio to the runner-up compares a track in a mix with its neighbour
+across the transition and fails there. Every pooled derivation collided
+on a detection of no known relation with hits in 2 windows (77 hits;
+41 in 3 windows): 0304's procedure doubles the strongest false
+detection whatever its windows, so the window condition, which
+separates the classes, never enters the threshold. A count required in
+each of 3 windows is the candidate this leaves open; it needs hits per
+window beside the reports. A58 is recorded in `docs/calibration.md` as
+a candidate statement; no default changed.

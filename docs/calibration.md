@@ -69,6 +69,30 @@ no known relation, no right answer of version 1 lost (0413). Both rest
 on this library; adopting the profile would take one of them as its
 constant (decisions queue item 12).
 
+### One rule in quota-scaled hits (session 102, a candidate)
+
+A candidate statement of the rule for version 1 and the quota of 40 at
+every size, not a constant in the code: a detection is confident when
+its hits on one chain times 20 over the reference's quota reach **58**
+in 3 windows or more (version 1 58 hits, quota 40 116). It was derived
+by 0304's procedure pooled over both profiles at 262 tracks and at NAS
+scale on seen data (a collision: version 1's strongest detection of no
+known relation at NAS scale, 77 hits in 2 windows, above its weakest
+right answer, 43; 0450). In quota-scaled hits the four rules derived one
+by one are 50 and 50 at 262 tracks and 67 and 64 at NAS scale: the
+quota's ratio removes the density, and the size remains. Registered and
+met on fresh sweep seeds 2042 and 2043 at both sizes and fresh mixes of
+seed 2044: no confident detection of no known relation, no sweep answer
+lost against any configuration's own rule, 1 and 2 of 168 mix plays
+lost, no wrong entry (0451). Its costs: on the seen 262-track protocol
+it loses 61 and 78 answers against 50 and 100 (mostly damaged `robust`
+queries; 0450), and it does not carry over to UnmixDB's open half, where
+quota 40 still finds fewer whole plays than version 1 (2,567 against
+2,734, no wrong entry), because a denser reference gives 1.52 times the
+hits there against 1.74 on drum and bass (0452). Adopting it would need
+the engine to compute the scaled count (`INVARIANT_RULE` per quota) and
+an ADR if the product ever used this engine; no default changed (0453).
+
 ### Version 0's rule (session 91)
 
 Version 0 (`--invariant-variant v0`) keeps its provisional rule,

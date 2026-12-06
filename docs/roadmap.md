@@ -214,10 +214,18 @@ Each session takes the first item it can do without a pending decision.
     UnmixDB 57 of 208 plays past 8% against Panako's 40-42) and failed
     it for quota 40 at NAS scale by one related detection and 1.90
     times the search (0435).
+    *Session 102 (0450-0453):* one threshold of quota-scaled hits
+    (58 in 3 windows: 58 hits for version 1, 116 for quota 40) met its
+    registration on fresh seeds at 262 tracks and NAS scale (no
+    detection of no known relation confident, no sweep answer lost)
+    but costs 61-78 seen 262-track answers and fails on UnmixDB (quota
+    40 2,567 whole plays against version 1's 2,734); a candidate
+    statement in `docs/calibration.md`. The ratio to the runner-up
+    failed on seen data.
     Next: the user's decision on quota 40 and on the wider range
-    (decisions queue items 12 and 13); then a rule that weighs
-    windows or a minimum span, registered on fresh seeds at NAS
-    scale ("The invariant engine").
+    (decisions queue items 12 and 13); then hits per window beside the
+    reports and a rule on the count in each of 3 windows, registered on
+    fresh seeds at NAS scale ("The invariant engine").
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
