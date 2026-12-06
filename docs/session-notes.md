@@ -3803,8 +3803,10 @@ worktree) on the same machine: every time below is indicative only.
   variant names and checks the calibration sweep's recorded profile.
 - Documents: the design note's §8 "Version 1", `docs/calibration.md`,
   `AGENTS.md`, the roadmap.
-- Review (Codex `gpt-6.2-sol`, high): the code of steps 1, 2 and 4 before
-  `5339230`, eight findings, all taken or answered (brief D7).
+- Reviews (Codex `gpt-6.2-sol`, high): the code of steps 1, 2 and 4 before
+  `5339230`, eight findings, all taken or answered (brief D7); the
+  experiments' numbers against the reports before the final commit, the
+  headline results reproduced and every correction taken (brief D12).
 
 ### Results
 
@@ -3820,8 +3822,10 @@ worktree) on the same machine: every time below is indicative only.
 - The classes (bookkeeping, not verdicts): (ii) a verdict line, a shared
   panel's family, or the ladder at 60 hits or more on the same pair and
   query; (iii) none of these. At NAS scale the invariant engine's top
-  detections of another recording are class (ii); class (iii) stays at or
-  below the weakest right answers, and above 40 hits only in 2 windows.
+  detections of another recording are class (ii); class (iii) reaches
+  about the weakest right answers (version 0 on seed 2031: 66 against
+  64), above 40 hits only in 2 windows on the seen data, and once in 3
+  windows on the fresh seeds (41 hits, a remix of Funktion by name).
 - Version 1's NAS rule by 0304's procedure against class (iii): 67 in 3
   windows (a collision; the geometric mean of 77 and 58). Registered R1
   (no confident class iii) held on both fresh seeds; R2 (none of version
@@ -3832,7 +3836,9 @@ worktree) on the same machine: every time below is indicative only.
 ### Questions for listening (none answered by agents)
 
 Every class (ii) pair the invariant engine detected in this session's
-runs, strongest first (version 1's hits; the ladder's on the same pair):
+runs, strongest first (version 1's strongest hits on the pair; the
+ladder's strongest on the same pair in any query of these runs, not
+always the same query):
 - Bad Company - The Nine (three rips) and Bad Company - The Nine (Evol
   Intent VIP) (202; 314; confident under version 1 on 33 queries of
   seeds 2031-2034, at 50 on the seen seeds and 67 on the fresh, the
@@ -3860,7 +3866,8 @@ runs, strongest first (version 1's hits; the ladder's on the same pair):
   Bass, two rips (12; 17); Aphrodite - Stalker and its album version (8;
   53).
 - Also asked: Aphrodite - Karma Sutra and Aphrodite - Hazey Bass (class
-  iii here: 46-56 hits in 2 windows; the ladder 59-61), and Absolute Zero
+  iii here: 46-56 hits in 2 windows; the ladder 25 on seed 2033's query,
+  59-61 on seed 2026's), and Absolute Zero
   & Subphonics - The Code against its Usual Suspects remix (42, class
   iii).
 
@@ -3884,14 +3891,24 @@ runs, strongest first (version 1's hits; the ladder's on the same pair):
    `nas-v1.sh`, `fresh.sh`, `final.sh`. Renders deleted.
 4. Seeds 2033 and 2034 are now seen by both versions at NAS scale; the
    next fresh sweep seeds are 2035 and up.
-5. Next for the engine: a rule that weighs windows at NAS scale (class
-   iii above 40 hits had 2 windows in every run), registered on fresh
+5. Next for the engine: a rule that weighs windows at NAS scale (on the
+   seen data class iii above 40 hits had 2 windows; on the fresh seeds one
+   reached 41 in 3), registered on fresh
    seeds; listening to the class (ii) pairs above; then more true aligned
    hits per right answer (0392's conclusion).
 
 ### Final checks
 
-FINAL_CHECKS
+With `work/bin/s96-final/` (`work/s96/final.sh`, logs
+`work/s96/logs/final-*.log`): `scripts/check.sh` green (21:42, 940
+tests); `regress session-78-linux --strict` (1:56) and `regress
+session-78-linux-nas --strict` (5:02), each under the shared lock,
+identical: every report equal to its baseline's apart from timing (the
+provenance names the new build). `docs/pair-verdicts.txt`, both invariant
+stores, `work/peaks`, the ladder's NAS store and the NAS clusters equal
+their start digests (`work/s96/digests-start.txt`, `digests-end.txt`).
+Version 0 by name reproduces its reports (0390). `git status` clean
+after the final commit.
 
 ### Times on the Linux machine (indicative only: session 97 shared the machine)
 
@@ -3900,5 +3917,5 @@ FINAL_CHECKS
 | The protocol of version 1, 16-24 threads | 41 minutes |
 | `invariant-nas` sweep, version 1 (2026, 2031, 2032); a scan | 4:42, 3:28, 5:28; 1:32-1:47 |
 | `invariant-nas specificity` with the ladder's index | 1:10 |
-| Fresh seed: ladder 262; ladder NAS; version 0; version 1 | about 2, 6, 2, 4 minutes |
+| Fresh seeds 2033; 2034: ladder 262; ladder NAS; version 0; version 1 | 2:04, 5:54, 2:05, 3:26; 1:08, 3:23, 2:17, 3:53 |
 | `scripts/check.sh` (final) | 21:42 |

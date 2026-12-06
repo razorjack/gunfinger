@@ -719,10 +719,11 @@ change; both `regress --strict` runs are identical.
 - At NAS scale, with detections of other recordings sorted by rules fixed
   in advance, the invariant engine's strongest are related by record (The
   Nine's Evol Intent VIP, the Cool Rock remix), above its weakest right
-  answers; those with no known relation stay at or below them and have 2
-  windows (0391). The rule derived against the latter (67) failed its
-  registration on fresh seeds by one query (R2) while no unrelated
-  recording was confident (R1); the NAS-scale rule stays open (0393).
+  answers; those with no known relation reach about them, above 40 hits
+  in 2 windows on the seen data (0391). The rule derived against the
+  latter (67) failed its registration on fresh seeds by one query (R2)
+  while no detection of a recording with no known relation was confident
+  (R1); the NAS-scale rule stays open (0393).
 - The invariant hash keeps 15.9 of its 25 bits per lookup at NAS scale
   (the ladder's 17.3 of 21); chance hits match the postings' spread, and
   the margin is set by the right answers' evidence (0392).

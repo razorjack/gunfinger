@@ -26,4 +26,5 @@ for scope and rules.
 - [x] 3d. The outcome: R1 holds, R2 fails by one query; the NAS rule stays open (D10; 0393)
 - [x] 4. The hash's specificity at NAS scale, both engines (0392)
 - [x] 5. Experiments 0390-0393; numbers check (Codex)
-- [~] 6. Roadmap, `AGENTS.md`, notes, status; final checks; commit
+- [x] 6. Roadmap, `AGENTS.md`, notes, status; final checks (`check.sh`
+  green, both `regress --strict` identical, digests unchanged); commit

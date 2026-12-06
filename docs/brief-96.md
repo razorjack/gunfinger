@@ -246,7 +246,27 @@ final checks.
   0393 the fresh seeds' outcome, so that each experiment was written
   before the next one's runs began.
 
-## Step 3a: the classes, fixed before any run of step 3 (01:22)
+- **D12 (02:20): the numbers check** (Codex `gpt-6.2-sol`, high
+  reasoning effort, read-only) of 0390-0393, the notes and the status
+  entry against the reports. It reproduced the headline results (5,000,
+  0, 147; R1 holds, R2 fails by one query; the chronology of the classes
+  and the registration before the runs). Corrections, all taken: 0390's
+  identity excludes the four first calibration reports (run under 50, 45
+  where session 93 ran them under 40, 35; one flag differs); class (iii)
+  reaches about the weakest right answers (version 0 seed 2031: 66
+  against 64), not below them, and on the fresh seeds one reached 41
+  hits in 3 windows; 0391's 3-window figures (28 in exactly 3, 35 and 37
+  in 4, Nocny), the same Bullet Time pair's other queries (67, 64) and
+  twice 77 (154); 0392's census comparison restated (the census mean
+  shares its total with the expectation, so it shows only that 99.5% of
+  all pairs have a hit; the pass rates are among pairs with hits), its
+  rounded reads (247,500, 536,400) and the ladder's figures labelled
+  estimates, not bounds; 0393's asset count (40,555) and the weakest
+  confident answers (77, 71; 62 is the lost detection); the notes'
+  ladder figures are the strongest on the pair in any query; the fresh
+  runs' times; these two headings' times (the commits' times).
+
+## Step 3a: the classes, fixed before any run of step 3 (committed 01:07)
 
 Written before any run of step 3: version 1 has not run at NAS scale,
 and sweep seeds 2033 and 2034 have not been drawn, rendered or searched.
@@ -326,7 +346,7 @@ the geometric mean of the two, rounded, and the collision noted
 below. Then what it does to class (ii): which class (ii) detections it
 makes confident. The script is `work/s96/classes.py`.
 
-## Step 3b's rule and step 3c's registration (01:45), before any fresh run
+## Step 3b's rule and step 3c's registration (committed 01:38), before any fresh run
 
 Sweep seeds 2033 and 2034 have not been drawn, rendered or searched.
 Version 1's runs on the seen data (`work/s96/nas`, build `s96-b`; table
@@ -381,7 +401,5 @@ open. The rule and the classes do not change after the fresh runs.
 
 ## Running now
 
-- tmux `s96-final`: `work/s96/final.sh` (`scripts/check.sh` passed;
-  both `regress --strict` runs under the lock), log
-  `work/s96/logs/queue.log`.
-- The numbers check of experiments 0390-0393 (Codex).
+Nothing: every run of the session has ended (its tmux sessions exited on
+their own).

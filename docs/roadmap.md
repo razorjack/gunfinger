@@ -196,10 +196,10 @@ Each session takes the first item it can do without a pending decision.
     *Session 96 (0390-0393):* `query-dense` is version 1, the default,
     under its 262-track rule (50), reproducing 0343 exactly. At NAS scale
     its strongest detections of other recordings are related by record;
-    those without a known relation stay at or below the weakest right
-    answers and in 2 windows; the rule derived against them (67) failed
-    its registration on fresh seeds by one lost answer, with no unrelated
-    recording confident; the NAS-scale rule stays open.
+    those without a known relation reach about the weakest right answers,
+    mostly in 2 windows; the rule derived against them (67) failed its
+    registration on fresh seeds by one lost answer, with no detection of
+    no known relation confident; the NAS-scale rule stays open.
     Next: a rule that weighs windows, or a minimum span in place of 3
     windows (0342, 0363, 0383, 0391), registered on fresh seeds at NAS
     scale without the share; every variant measured at NAS scale as well
@@ -632,11 +632,11 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   shared panel, the ladder at 60 hits on the same query) and no known
   relation, the invariant engine's top is related (The Nine's Evol Intent
   VIP, the Cool Rock remix: right over it 0.53-0.67, ladder 2.1-2.7), and
-  unrelated detections stay at or below the weakest right answers, above
-  40 hits only in 2 windows (0391). The rule 0304's procedure gives
+  detections with no known relation reach about the weakest right
+  answers, above 40 hits only in 2 windows on the seen data (0391). The rule 0304's procedure gives
   against the latter, 67, failed its registration on seeds 2033 and 2034
   by one query (Bad Company - The Fear at -8%, 62 hits) while no
-  unrelated recording was confident (0393). The hash keeps 15.9 of 25
+  detection with no known relation was confident (0393). The hash keeps 15.9 of 25
   bits per lookup (the ladder 17.3 of 21), chance hits match the
   postings' spread, and the margin is set by the right answers' evidence
   (0392).
