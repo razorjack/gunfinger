@@ -542,13 +542,13 @@ as the range of speeds moves an anchor (`band-reach-L-U`, 28 bins below
 and 24 above for 0.80..1.30), and every band read (`band-any`). Without
 a search, both recover every true hit the band field cost within
 0.80-1.30 (1.50 times the base's beyond 8%; 0.80 keeps 0.33 of the
-native hits, 1.30 0.50); under key lock they change nothing. The reach
+native hits, 1.30 0.50); under key lock they add 0.3%. The reach
 reads 1.77 times the postings per lookup, every band 5.5 times. On
 fresh sweeps with the rule fixed at 50 hits, the reach answers 476 of
 480 turntable queries past 8% at 262 tracks (base 459) and 478 at NAS
 scale (463), and over 0.75-1.35 234 of 240 (152). But each candidate
 loses one key-locked query and one query inside 0.92-1.08 at 262
-tracks (at NAS scale the same key-locked one and two inside), the right
+tracks (`band-reach-28-24` at NAS scale the same key-locked one and two inside; `band-any`'s NAS runs past the turntable sweep were cut), the right
 detection falling from 3 windows to 2; at NAS scale the strongest
 detection without a known relation stays at 54 hits over the three
 registered runs but rises from 37 to 42 on the turntable run; and the

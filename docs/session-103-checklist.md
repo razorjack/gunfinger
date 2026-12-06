@@ -24,12 +24,12 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 4. UnmixDB's open half for `band-reach-28-24`
 - [x] 5. The outcome: both candidates fail; the code left the tree,
   reviewed (Codex, no findings), `272c17a` (D7)
-- [~] 6. Experiments 0460 (registration and screening), 0461 (sweeps),
+- [x] 6. Experiments 0460 (registration and screening), 0461 (sweeps),
   0462 (outcome), each written before the next
-- [~] 7. Roadmap, design note section 12, decisions queue item 13, notes
+- [x] 7. Roadmap, design note section 12, decisions queue item 13, notes
   "Session 103", status, this checklist (`AGENTS.md` back to its
   state before the session)
-- [~] Final checks: `scripts/check.sh`; both `regress --strict` under
+- [x] Final checks: `scripts/check.sh`; both `regress --strict` under
   the lock with `s103-final`; the default's reports identical to session
   100's; stores and `docs/pair-verdicts.txt` unchanged; numbers check
   (Codex); `git status` clean; commit

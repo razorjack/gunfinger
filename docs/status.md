@@ -840,7 +840,8 @@ notes "Session 103"; experiments 0460-0462. On master beside session
 - On fresh sweeps both candidates answer more turntable queries past
   8% (476 of 480 at 262 tracks against 459, 478 at NAS scale against
   463; 234 of 240 over 0.75-1.35 against 152), but lose answers the
-  base gives under key lock and inside the old range, at both sizes,
+  base gives under key lock and inside the old range (at 262 tracks;
+  for `band-reach-28-24` at NAS scale too),
   and take 1.9 and 7.4 times the search: both failed their
   registration and were removed (0461, 0462). The strongest detection
   without a known relation at NAS scale held over the registered runs

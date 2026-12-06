@@ -6,7 +6,7 @@
 
 | Turntable speed (bins moved) | base: hits/s (share) | C1 `neighbours-band` | C2 `band-reach-28-24` | C2 `band-reach-35-38` | C3 `band-any` |
 |---|--:|--:|--:|--:|--:|
-| 0.70 (-37.1) | 0.75 (0.05) | 1.42 (0.10) | 2.67 (0.19) | 3.62 (0.25) | 3.62 (0.25) |
+| 0.70 (-37.0) | 0.75 (0.05) | 1.42 (0.10) | 2.67 (0.19) | 3.62 (0.25) | 3.62 (0.25) |
 | 0.75 (-29.9) | 1.51 (0.11) | 2.74 (0.19) | 3.80 (0.27) | 4.36 (0.31) | 4.36 (0.31) |
 | 0.80 (-23.2) | 2.53 (0.18) | 3.87 (0.27) | 4.75 (0.33) | 4.75 (0.33) | 4.75 (0.33) |
 | 0.84 | 4.08 (0.29) | 5.54 (0.38) | 6.34 (0.45) | 6.34 (0.45) | 6.34 (0.45) |
@@ -28,6 +28,6 @@
 - **The band field is no longer the turntable's bound.** With it read across its edges the share at 0.80 rises from 0.18 to 0.33 and at 1.30 from 0.20 to 0.50; at 0.70 and 1.40 every band gives 0.25 and 0.49 (base 0.05 and 0.12). What remains is the partner box (0430: it forms 45-58% of the found triplets at the ends) and points found again. The fast side gains more (1.30: 2.4 times the base's hits; 0.80: 1.9 times), where the shift is larger (27.3 bins against 23.2).
 - **The interval classes matter near native speed.** C1 reads the next interval class too and leads at 0.92-1.08 (0.92: 8.87 against 7.47; key lock 1.10 times); past 1.12 and below 0.88 the band's reach leads. The two changes are separable; combining them was not registered.
 - **Cost.** C2 reads 1.77 times the base's postings per lookup (`band-reach-35-38` 2.04), C3 5.5 times, not 8: a query's own band holds more postings than the average band.
-- **The wider range runs** (brief D5): C2 and C3 keep 0.31 and 0.48 of the native hits at 0.75 and 1.35, over the registered 0.18, so 0.75..1.35 is swept at 262 tracks with `band-reach-32-30` (0461).
+- **The wider range runs** (brief D5): `band-reach-35-38` and C3 keep 0.31 and 0.48 of the native hits at 0.75 and 1.35 (`band-reach-28-24` 0.27 and 0.44), over the registered 0.18, so 0.75..1.35 is swept at 262 tracks with `band-reach-32-30` (0461).
 
-**Conclusion.** Reading the neighbouring band as far as the speed range moves an anchor recovers every true hit the band field cost within 0.80-1.30 (1.50 times the base's beyond 8%), at 1.77 times the postings per lookup; leaving the band out gives the same hits at 5.5 times. Under key lock neither changes the true hits. Limits: 24 recordings, one excerpt each, lossless; hits at the true alignment, not lines found; a lookup's cost measured on the library's own fingerprints.
+**Conclusion.** Reading the neighbouring band as far as the speed range moves an anchor recovers every true hit the band field cost within 0.80-1.30 (1.50 times the base's beyond 8%), at 1.77 times the postings per lookup; leaving the band out gives the same hits at 5.5 times. Under key lock both add 0.3% (83,520 to 83,776 hits pooled). Limits: 24 recordings, one excerpt each, lossless; hits at the true alignment, not lines found; a lookup's cost measured on the library's own fingerprints.

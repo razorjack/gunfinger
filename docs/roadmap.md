@@ -230,10 +230,10 @@ Each session takes the first item it can do without a pending decision.
     480 fresh turntable queries past 8% at 262 tracks (base 459), 478
     at NAS scale (463), 234 of 240 over 0.75-1.35 (152); both failed
     their registration: answers lost under key lock and inside the old
-    range at both sizes (3 windows to 2), 1.9 and 7.4 times the search;
+    range at 262 tracks, and for the reach at NAS scale too (3 windows to 2), 1.9 and 7.4 times the search;
     the null held at NAS scale (strongest without a known relation 54
     against 54), though it rose from 37 to 42 on the turntable run;
-    removed (`971b29e`).
+    built in `971b29e`, removed in `272c17a`.
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); `refined` registered again with
     its rule fixed before the run, on fresh data, then at NAS scale (a

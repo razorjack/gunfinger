@@ -234,7 +234,7 @@ then not recommended.
   the same true hits at every speed within 0.80-1.30 (pooled beyond 8%
   1.499 times the base's), `neighbours-band` 1.407 times, so the two
   with the most go to the sweeps and `neighbours-band` stops at the
-  screening. The best candidates keep 0.31 and 0.48 of their native
+  screening. `band-reach-35-38` and `band-any` keep 0.31 and 0.48 of their native
   turntable hits at 0.75 and 1.35, so the wider range runs; of the two,
   which tie on S, it runs with C2 (`band-reach-32-30`), as the
   registration names, since C2 reads fewer postings. The base's
@@ -265,7 +265,7 @@ then not recommended.
   NAS scale), and the tmux session `s103-nasany` is killed as soon as
   that run ends. The outcome no longer depends on them (D7), and
   `band-any` searches 7.4 times as long as the base (B6). UnmixDB
-  (step 4) ran, for `band-reach-28-24`, at 2 minutes.
+  (step 4) ran, for `band-reach-28-24`, in 4:28 elapsed (indicative).
 - **D9 (09:55): the outcome and the numbers check.** Both candidates
   fail B2, B3 and B6 (0462). B5, registered over the three NAS runs
   pooled, holds for C2 (54 against 54; 99th percentile 9), though the
@@ -274,9 +274,21 @@ then not recommended.
   NAS turntable run ended at 09:52 (1:05:55); its other two NAS runs
   were cut as D8 set out. UnmixDB ran for C2 (0462). The numbers check
   of 0460-0462 and the notes by Codex `gpt-6.2-sol` (high) started
-  09:56.
+  09:56 and reported after the documents' commit `e3f2060`; every
+  finding was taken in the final commit (D10).
+- **D10 (10:05): the numbers check's findings, all taken.** The
+  screening's shares at 0.75 and 1.35 are `band-reach-35-38`'s and
+  `band-any`'s (`band-reach-28-24`: 0.27, 0.44); key lock gains 0.3%
+  of true hits, not none; 139 is the distinct source files of seeds
+  2060 and 2061 (180 with seed 2062, 172 after duplicate clusters);
+  C2's search 0.1325 s; the six losses are C2's, of four distinct
+  queries; the four UnmixDB plays found outside 0.80-1.30 are effect
+  variants of one recording at 0.79268; both lost UnmixDB plays keep
+  more than 50 hits; the bar tables show B3's and W1's second
+  conditions and which candidate each verdict covers; UnmixDB took
+  4:28; the 0.70 shift is -37.0 bins.
 
 ## Running now
 
-- Nothing of this session's runs is left; tmux sessions `s103-*` ended
-  or were killed by name. 09:56: the numbers check (Codex).
+- Nothing: every run ended, and tmux sessions `s103-*` ended or were
+  killed by name.

@@ -4476,12 +4476,15 @@ indicative only.
 | 262, 0.75..1.35, seed 2062, of 240 | 152 | 234 (`band-reach-32-30`) | |
 | UnmixDB open half: past 8% in 0.80-1.30, of 86; outside, of 122; within 8% lost | 57; 0 | 60; 4; 2 lost, 8 gained | |
 
-- Both candidates failed: B2 and B3 (answers lost at 262 tracks and at
-  NAS scale) and B6; B1, B4 and B5 (pooled) held, and W1 over
-  0.75-1.35. The lost answers fall from 3 windows to 2 with as
+- Both candidates failed B2 and B3 at 262 tracks and B6; for
+  `band-reach-28-24` B2 and B3 failed at NAS scale too, and B1, B4, B5
+  (pooled) and W1 (over 0.75-1.35, as `band-reach-32-30`) held. For
+  `band-any` B1 and B4 held on the runs made; its other NAS runs were
+  cut (D8). The lost answers fall from 3 windows to 2 with as
   many hits or more.
 - The band field sets the turntable's reach: read across its edges,
-  0.70-1.40 keeps 0.19-0.50 of the native hits; the partner box is the
+  `band-reach-28-24` keeps 0.19 at 0.70 and 0.41 at 1.40, every band
+  0.25 and 0.49; the partner box is the
   next bound (0430, 0460).
 
 ### Questions for listening (none answered by agents)
