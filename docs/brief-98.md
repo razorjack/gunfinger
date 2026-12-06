@@ -376,6 +376,17 @@ it leaves the tree with a review.
   default does not change. No code changes after `8f63147`, so the
   final build `s98-final` is `s98-b` copied.
 
+- **D9 (05:00): the numbers check** (Codex `gpt-6.2-sol`, high, child
+  thread "Numbers check: session 98 experiments"). No total was wrong;
+  corrections taken: quota 60's half-bin gain (+122%), labels of the
+  postings figures (0340's 19.89 against this build's 19.86; the NAS
+  estimate's formula; reading as a mean over seeds), the job counts
+  behind the timings, the gains stated per seed (2.15-3.59 times under
+  quota 40) instead of a general claim about shared audio, quota 60's
+  four seeds against R2.1's five, the fresh runs' asset counts (40,550
+  and 40,555), and version 1's class (ii) detections on seed 2036 (14 of
+  The Nine's VIP, 6 of Cool Rock Shook Ones).
+
 ## Running now
 
 - 03:12: the protocols for quotas 40 and 60 (`work/s98/proto.sh 40 10`,
