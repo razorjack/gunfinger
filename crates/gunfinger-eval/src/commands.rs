@@ -266,17 +266,11 @@ pub enum Command {
     /// of the corpus and the collection, the sweep, a set's scan and the
     /// cost of a query, beside the ladder's NAS-scale runs (session 92).
     InvariantNas(invariant_scale::InvariantNasArgs),
-    /// The invariant engine's records of every file of the other
-    /// library's store (--other-peaks-dir), at most 1,000 (a panel's
-    /// extra files), written to --invariant-other-peaks-dir; the files are
-    /// read from that library, never written.
-    InvariantOtherStore,
 }
 
 /// The commands that take --other-peaks-dir, by `Command::name`.
-const OTHER_LIBRARY_COMMANDS: [&str; 33] = [
+const OTHER_LIBRARY_COMMANDS: [&str; 32] = [
     "validate",
-    "invariant-other-store",
     "second-records",
     "map-library",
     "clusters --from-peaks",
@@ -342,7 +336,7 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
 /// The commands that run the invariant engine under `--engine invariant`
 /// (ADR 0026; `seconds` reads the reports it wrote). The engine's own
 /// commands (`invariant-store`, `invariant-stats`, `event-density`,
-/// `event-survival`, `invariant-other-store`, `invariant-nas`) take no
+/// `event-survival`, `invariant-nas`) take no
 /// engine.
 const ENGINE_COMMANDS: [&str; 9] = [
     "sweep",
@@ -357,7 +351,7 @@ const ENGINE_COMMANDS: [&str; 9] = [
 ];
 
 /// The commands that take --invariant-variant without --engine invariant.
-const VARIANT_COMMANDS: [&str; 1] = ["invariant-stats"];
+const VARIANT_COMMANDS: [&str; 2] = ["invariant-stats", "invariant-nas"];
 
 /// The commands that take --other-peaks-dir with `--engine invariant`:
 /// the invariant engine has records of a few of its files only.
@@ -427,7 +421,6 @@ impl Command {
             Command::EventSurvival(_) => "event-survival",
             Command::QueryCost(_) => "query-cost",
             Command::InvariantNas(_) => "invariant-nas",
-            Command::InvariantOtherStore => "invariant-other-store",
         }
     }
 }
@@ -437,13 +430,6 @@ impl Command {
 fn check_global_options(harness: &Harness, command: &Command) -> Result<(), String> {
     let name = command.name();
     let invariant = harness.search.engine == Engine::Invariant;
-    if matches!(command, Command::InvariantNas(_))
-        && (harness.search.invariant_variant.is_some() || harness.search.invariant_rule.is_some())
-    {
-        return Err(String::from(
-            "invariant-nas runs version 0 under experiment 0304's rule; it takes neither --invariant-variant nor --invariant-rule",
-        ));
-    }
     if harness.search.invariant_variant.is_some()
         && !(invariant || VARIANT_COMMANDS.contains(&name))
     {
@@ -452,8 +438,10 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             listed(&VARIANT_COMMANDS)
         ));
     }
-    if harness.search.invariant_rule.is_some() && !invariant {
-        return Err(String::from("--invariant-rule needs --engine invariant"));
+    if harness.search.invariant_rule.is_some() && !(invariant || name == "invariant-nas") {
+        return Err(String::from(
+            "--invariant-rule needs --engine invariant, or invariant-nas",
+        ));
     }
     if harness.search.engine == Engine::Invariant {
         if !ENGINE_COMMANDS.contains(&name) {
@@ -607,7 +595,6 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
-        Command::InvariantOtherStore => shared::invariant_other_store(harness, jobs),
     }
 }
 
@@ -642,7 +629,7 @@ mod tests {
     }
 
     #[test]
-    fn invariant_nas_takes_neither_a_variant_nor_a_rule() {
+    fn invariant_nas_takes_a_variant_and_a_rule() {
         let nas = [
             "invariant-nas",
             "--ladder-peaks-dir",
@@ -653,15 +640,11 @@ mod tests {
         ];
         assert_eq!(checked(&nas), Ok(()));
         for option in [
-            &["--invariant-variant", "query-dense"][..],
+            &["--invariant-variant", "v0"][..],
             &["--invariant-variant", "neighbours-band"],
             &["--invariant-rule", "45"],
         ] {
-            assert!(
-                checked(&[option, &nas[..]].concat())
-                    .is_err_and(|message| message.starts_with("invariant-nas runs version 0")),
-                "{option:?}"
-            );
+            assert_eq!(checked(&[option, &nas[..]].concat()), Ok(()), "{option:?}");
         }
     }
 

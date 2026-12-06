@@ -5,7 +5,8 @@
 #
 #   scripts/invariant-protocol.sh PROFILE WORK BUILD [JOBS]
 #
-# PROFILE is `v0` or variant names joined by `+` (`--invariant-variant`);
+# PROFILE is `v1` (version 1, the default, no option), `v0` (version 0)
+# or variant names joined by `+` (`--invariant-variant`);
 # WORK a scratch directory under work/ (never the regress directory);
 # BUILD a directory holding `gunfinger-eval`; JOBS the threads each run
 # uses (default: every thread).
@@ -132,7 +133,7 @@ step() {
 
 setup || exit 1
 F="--engine invariant"
-[ "$PROFILE" != v0 ] && F="$F --invariant-variant $PROFILE"
+[ "$PROFILE" != v1 ] && F="$F --invariant-variant $PROFILE"
 [ -n "$JOBS" ] && F="$F --jobs $JOBS"
 G="--work $W $F"
 S=stakka-skynet-knowledge
@@ -149,6 +150,8 @@ calibration() {
 }
 
 calibration cal "$W/cal"
+# A build from before session 96 runs version 0 where `v1` passes no option.
+python3 -B scripts/analysis/invariant_protocol.py --check-profile "$W/cal" "$PROFILE" || exit 1
 step cal-margin "$E" --work "$W/cal" $F calibrate --set $S || exit 1
 RULE=$(python3 -B scripts/analysis/invariant_protocol.py --derive-rule "$L/cal-margin.log") || exit 1
 identity rule.txt "$RULE"

@@ -31,12 +31,33 @@ ADR 0021, experiment 0179; a ladder with another step moves it, so
 measure it again with `--apart-in-speed`), the 90 s gap between segments
 of a play, and the 90 s scoring tolerance.
 
-## The invariant engine's provisional rule (session 91)
+## The invariant engine's rules (sessions 91 and 96)
 
-The second engine (`--engine invariant` in the harness, ADR 0026) has a
-rule of its own, `confidence.rs` `INVARIANT_RULE`: confident at 40 hits
-in 3 windows, possible from 35 hits. The rule is provisional, and the
-product does not use the engine. It was registered in experiment 0304
+The second engine (`--engine invariant` in the harness, ADR 0026) has
+rules of its own, and the product does not use the engine. Its default
+profile is version 1 (session 96; design note §8), whose rule is
+`confidence.rs` `INVARIANT_RULE`: confident at 50 hits in 3 windows,
+possible from 45. It was derived by experiment 0304's procedure (below)
+from version 1's own calibration set at 262 tracks, the same queries as
+0304's (84 recordings), in experiment 0343: weakest identifying detection
+58 hits, strongest false 25 (the Stakka remix of Clockwork, a documented
+relation), so twice the strongest false is 50, below 58; the possible
+tier is 5 hits below the rule, set mechanically, not by 0304's judgment
+of documented relations. Under it, at 262 tracks, version 1 gave 5,000
+right answers on the panels with exact truth, 0 wrong, and 147 of 419
+shared-panel queries naming a related version (0343). At the NAS
+collection's size the rule is open: session 96 derived 67 hits in 3
+windows (possible 62) by the same procedure against detections of
+recordings with no known relation (0391), and it failed its registration
+on fresh sweep seeds by one query, a right answer of 62 hits that version
+0's rule keeps (0393), while no detection without a known relation was
+confident under it or under 50.
+
+### Version 0's rule (session 91)
+
+Version 0 (`--invariant-variant v0`) keeps its provisional rule,
+`INVARIANT_RULE_VERSION_0`: confident at 40 hits
+in 3 windows, possible from 35 hits. It was registered in experiment 0304
 from sweep seed 2026, the Stakka scan and Stakka's two leave-outs, by
 the procedure above and ADR 0013: 84 distinct recordings (the sweep
 panel's 79 and Stakka's 11, 6 of them in both). Weakest identifying

@@ -705,6 +705,29 @@ ladder engine, version 0 and the stores did not change.
   tracks (0382, 0383).
 - The code left the tree again; the candidate is in `7020743`.
 
+## 2026-12-06: session 96, the invariant engine's version 1, and what sets its bar at NAS scale
+
+Brief `docs/brief-96.md`, checklist `docs/session-96-checklist.md`,
+notes "Session 96"; experiments 0390-0393. The ladder engine did not
+change; both `regress --strict` runs are identical.
+
+- Version 1 (`query-dense`: a query hashes every triplet it forms) is the
+  invariant engine's default, under its 262-track rule (50 hits in 3
+  windows, possible 45); it reproduces 0343's row exactly (5,000 right, 0
+  wrong, 147 related), and version 0 stays reproducible with
+  `--invariant-variant v0` (0390). `invariant-nas` takes the profile.
+- At NAS scale, with detections of other recordings sorted by rules fixed
+  in advance, the invariant engine's strongest are related by record (The
+  Nine's Evol Intent VIP, the Cool Rock remix), above its weakest right
+  answers; those with no known relation reach about them, above 40 hits
+  in 2 windows on the seen data (0391). The rule derived against the
+  latter (67) failed its registration on fresh seeds by one query (R2)
+  while no detection of a recording with no known relation was confident
+  (R1); the NAS-scale rule stays open (0393).
+- The invariant hash keeps 15.9 of its 25 bits per lookup at NAS scale
+  (the ladder's 17.3 of 21); chance hits match the postings' spread, and
+  the margin is set by the right answers' evidence (0392).
+
 ## 2026-12-06: session 97, UnmixDB's open half: the first scores a reader can reproduce
 
 Brief `docs/brief-97.md`, checklist `docs/session-97-checklist.md`,

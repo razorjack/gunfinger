@@ -8,9 +8,8 @@ use gunfinger_core::store::PeakStore;
 
 use crate::files::{read_json, stem_or, write_json};
 use crate::harness::{Engine, Harness, Ladder, UNCHANGED_INDEX};
-use crate::invariant::in_place;
 use crate::library_map::LibraryMap;
-use crate::padding::{OTHER_LIBRARY_PREFIX, current_sources};
+use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::{break_search, holders, identifiability, pair, shared, shared_mixes, versions};
 
 #[derive(clap::Args)]
@@ -306,49 +305,6 @@ impl PanelHalf {
             PanelHalf::Development => "development",
             PanelHalf::Validation => "validation",
         }
-    }
-}
-
-/// `invariant-other-store`: the invariant engine's records of every file
-/// of the other library's ladder store (--other-peaks-dir), decoded from
-/// that library's root (read only) into --invariant-other-peaks-dir.
-pub fn invariant_other_store(harness: &Harness, jobs: usize) -> Result<(), String> {
-    let other = harness
-        .other_store()?
-        .ok_or("invariant-other-store analyses the files of --other-peaks-dir's store")?;
-    let root = other_library_root(Some(&other))?.ok_or("no other library")?;
-    let dir = harness
-        .paths
-        .invariant_other_peaks_dir
-        .as_ref()
-        .ok_or("invariant-other-store writes to --invariant-other-peaks-dir")?;
-    if same_directory(dir, other.dir()) {
-        return Err(format!(
-            "{} is the other library's ladder store; the invariant engine's records go to a store of their own",
-            dir.display()
-        ));
-    }
-    let store = PeakStore::open(dir).map_err(|error| error.to_string())?;
-    let assets = current_sources(&other, jobs)?;
-    let built = in_place::build_other_store(&root, &assets, &store, jobs)?;
-    println!(
-        "{}",
-        serde_json::to_string(&built).map_err(|error| error.to_string())?
-    );
-    match built.failed.first() {
-        Some(first) => Err(format!(
-            "{} files have no record, such as {first}",
-            built.failed.len()
-        )),
-        None => Ok(()),
-    }
-}
-
-/// Whether two paths name one directory.
-fn same_directory(a: &std::path::Path, b: &std::path::Path) -> bool {
-    match (a.canonicalize(), b.canonicalize()) {
-        (Ok(a), Ok(b)) => a == b,
-        _ => a == b,
     }
 }
 

@@ -129,9 +129,11 @@ constant-Q transform (Brown & Puckette's kernels on the core's FFT),
 `events` picks event points (the maxima of tiles, refined once), `hash`
 makes triplets of an anchor and its partners and packs each into a hash
 that a change of speed leaves alone (its `Design`, a value of the
-profile outside the records' identifier, holds version 0's choices and
-the two opt-in variants that brief 93 kept, a lookup of neighbouring
-classes and bands and a query without its quota), `index` files the hashes in
+profile outside the records' identifier, holds version 0's choices,
+version 1's (`Design::VERSION_1`, a query without its quota; the
+engine's default since session 96, under `INVARIANT_RULE`, while version 0
+keeps `INVARIANT_RULE_VERSION_0`) and brief 93's opt-in lookup of
+neighbouring classes and bands), `index` files the hashes in
 buckets with the time ratio in the posting, for near-exact lookups, and
 `lines` aligns one asset's hits in one window by trying the ladder's
 speeds as slopes. `index::Builder` builds the index in batches of records, so a
@@ -257,19 +259,27 @@ reports go to `reports/engine-invariant/`. `invariant::in_place` lets
 `robust`, `mixes` and `shared` search with it too: each builds the
 ladder's index as before and an invariant index of the same assets in
 the same order beside it, so the command scores both alike (`seconds`
-reads the invariant mixes reports); `invariant-other-store` gives a few
-files of the other library invariant records for `shared`.
+reads the invariant mixes reports written with the same options);
+`invariant-store --sources-from` with `--invariant-peaks-dir` set to
+`--invariant-other-peaks-dir`'s directory gives the other library's
+files invariant records for `shared`.
 `invariant-nas` (`commands/invariant_scale.rs`, `invariant::scale`)
 runs the invariant engine at the size of the other library by the
-padding protocol (ADR 0014): `stats`, `sweep`, `scan` and `cost`.
+padding protocol (ADR 0014): `stats`, `sweep`, `scan`, `cost` and
+`specificity` (`invariant::specificity`: how many values of the hash
+the postings use, how they crowd, its entropy, beside the ladder's pair
+hash from its saved index; brief 96).
 `invariant::margin` is `calibrate --engine invariant`. `sweep --speeds
 half-bin|key-lock` plays the panel at the half-bin speeds or key-locked,
-for either engine (brief 91). `invariant::variant` names the hash's
-variants: the global `--invariant-variant NAMES` measures one (reports
-under `reports/engine-invariant/variant-NAMES/`), `--invariant-rule`
+for either engine (brief 91). `invariant::variant` names the engine's
+profiles: without options, version 1; the global `--invariant-variant
+NAMES` measures version 0 (`v0`) or a variant (reports under
+`reports/engine-invariant/variant-NAMES/`), under version 0's rule
+unless the design is version 1's, `--invariant-rule`
 sets the rule it is measured under, and `event-survival --variants`
 screens several beside version 0, under speed and under three damages
-(brief 93). `scripts/invariant-protocol.sh PROFILE WORK BUILD` runs the
+(brief 93). `scripts/invariant-protocol.sh PROFILE WORK BUILD` (PROFILE
+`v1`, `v0` or variant names) runs the
 engine's whole 262-track protocol for one profile in a scratch
 directory, derives its rule from the calibration set, and writes the
 table of `scripts/analysis/invariant_protocol.py` beside version 0's and

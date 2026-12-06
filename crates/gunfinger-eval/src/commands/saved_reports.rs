@@ -21,6 +21,7 @@ use crate::families::{self, Families, Joins};
 use crate::files::{read_json, write_json};
 use crate::harness::{Engine, Harness};
 use crate::invariant::in_place::INVARIANT;
+use crate::invariant::variant::Made;
 use crate::library_map::LibraryMap;
 use crate::manifest::Referable;
 use crate::matching::Matching;
@@ -246,16 +247,10 @@ pub fn seconds(harness: &Harness, args: SecondsArgs) -> Result<(), String> {
     let rules: Vec<seconds::Rule> = std::iter::once(seconds::Rule::Windows)
         .chain(min_spans.iter().map(|&span| seconds::Rule::MinSpan(span)))
         .collect();
-    if harness.search.engine == Engine::Invariant {
-        for path in &reports {
-            let report: serde_json::Value = read_json(path)?;
-            if report.get("ladder").and_then(serde_json::Value::as_str) != Some(INVARIANT) {
-                return Err(format!(
-                    "{} is not a report of `mixes --engine invariant`, the only one `seconds --engine invariant` reads",
-                    path.display()
-                ));
-            }
-        }
+    for path in &reports {
+        let report: serde_json::Value = read_json(path)?;
+        made_as_now(&report, harness.search.engine, &Made::now())
+            .map_err(|problem| format!("{}: {problem}", path.display()))?;
     }
     let clusters = harness.clusters()?;
     for (path, kind, judged) in judged_reports(harness, &reports, &clusters, margin)? {
@@ -542,6 +537,38 @@ fn judged(
             "{} is neither a mixes nor a scan report",
             path.display()
         )),
+    }
+}
+
+/// Whether `seconds`, under `engine` and this process's invariant profile
+/// and rule (`now`), scores `report`'s detections as they were made: it
+/// levels them under its own rule, so an invariant mixes report must
+/// record the profile and rule it was made under and they must be these.
+fn made_as_now(report: &serde_json::Value, engine: Engine, now: &Made) -> Result<(), String> {
+    let invariant = report.get("ladder").and_then(serde_json::Value::as_str) == Some(INVARIANT);
+    match (engine, invariant) {
+        (Engine::Ladder, false) => Ok(()),
+        (Engine::Ladder, true) => Err(String::from(
+            "a report of the invariant engine: give --engine invariant with the profile and rule it was made under",
+        )),
+        (Engine::Invariant, false) => Err(String::from(
+            "not a report of `mixes --engine invariant`, the only one `seconds --engine invariant` reads",
+        )),
+        (Engine::Invariant, true) => {
+            let made: Option<Made> = report
+                .get("invariant")
+                .and_then(|made| serde_json::from_value(made.clone()).ok());
+            match made {
+                Some(made) if &made == now => Ok(()),
+                Some(made) => Err(format!(
+                    "made under {} with {}, and these options give {} with {}: give the --invariant-variant and --invariant-rule it was made with",
+                    made.profile, made.rule, now.profile, now.rule
+                )),
+                None => Err(String::from(
+                    "it records no profile or rule (a report from before session 96), so it cannot be levelled as it was made",
+                )),
+            }
+        }
     }
 }
 
@@ -864,5 +891,32 @@ mod tests {
             serde_json::to_value(&tracks).ok(),
             Some(serde_json::json!({ "low": 1, "high": 3, "method": "repeats-within-length" }))
         );
+    }
+
+    #[test]
+    fn seconds_levels_an_invariant_report_only_under_its_own_profile_and_rule() {
+        let made = |profile: &str, rule: &str| Made {
+            profile: profile.to_owned(),
+            rule: rule.to_owned(),
+        };
+        let now = made("version 1", "50 hits");
+        let invariant = |recorded: Option<&Made>| {
+            let mut report = serde_json::json!({ "ladder": INVARIANT, "mixes": [] });
+            if let Some(recorded) = recorded {
+                report["invariant"] = serde_json::to_value(recorded).unwrap();
+            }
+            report
+        };
+        let ladder = serde_json::json!({ "ladder": "both", "mixes": [] });
+
+        assert!(made_as_now(&invariant(Some(&now)), Engine::Invariant, &now).is_ok());
+        assert!(made_as_now(&ladder, Engine::Ladder, &now).is_ok());
+        let other_rule = made("version 1", "40 hits");
+        assert!(made_as_now(&invariant(Some(&other_rule)), Engine::Invariant, &now).is_err());
+        let other_profile = made("version 0", "50 hits");
+        assert!(made_as_now(&invariant(Some(&other_profile)), Engine::Invariant, &now).is_err());
+        assert!(made_as_now(&invariant(None), Engine::Invariant, &now).is_err());
+        assert!(made_as_now(&invariant(Some(&now)), Engine::Ladder, &now).is_err());
+        assert!(made_as_now(&ladder, Engine::Invariant, &now).is_err());
     }
 }

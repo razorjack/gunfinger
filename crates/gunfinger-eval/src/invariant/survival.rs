@@ -972,27 +972,42 @@ pub fn print(report: &SurvivalReport) {
             100.0 * profile.mean_turntable_meeting_share,
             100.0 * profile.mean_key_lock_meeting_share
         );
-        let kinds = [(false, None), (true, None)]
-            .into_iter()
-            .chain(Damage::MEASURED.map(|damage| (false, damage.name())));
-        for (key_lock, damage) in kinds {
+        for (name, pooled) in pooled_kinds(profile) {
+            print_pooled(name, &pooled);
+        }
+    }
+}
+
+/// Each kind of playback that ran (turntable, key lock, each damage) with
+/// its speeds' counts pooled; a kind with no render is left out, as the
+/// damages are without `--variants`.
+fn pooled_kinds(profile: &ProfileSurvival) -> Vec<(&'static str, Counts)> {
+    let kinds = [(false, None), (true, None)]
+        .into_iter()
+        .chain(Damage::MEASURED.map(|damage| (false, damage.name())));
+    kinds
+        .filter_map(|(key_lock, damage)| {
+            let ran: Vec<&Condition> = profile
+                .conditions
+                .iter()
+                .filter(|condition| condition.key_lock == key_lock && condition.damage == damage)
+                .collect();
+            let first = ran.first()?;
             let mut pooled = Counts {
-                octaves: vec![OctaveCounts::default(); profile.conditions[0].counts.octaves.len()],
+                octaves: vec![OctaveCounts::default(); first.counts.octaves.len()],
                 ..Counts::default()
             };
-            for condition in &profile.conditions {
-                if condition.key_lock == key_lock && condition.damage == damage {
-                    pooled.add(&condition.counts);
-                }
+            for condition in ran {
+                pooled.add(&condition.counts);
             }
             let name = match (key_lock, damage) {
                 (_, Some(damage)) => damage,
                 (true, None) => "key lock",
                 (false, None) => "turntable",
             };
-            print_pooled(name, &pooled);
-        }
-    }
+            Some((name, pooled))
+        })
+        .collect()
 }
 
 /// The breakdowns of one kind of playback, its speeds pooled.
@@ -1071,6 +1086,50 @@ mod tests {
             bin,
             level: -20.0,
         }
+    }
+
+    #[test]
+    fn only_the_kinds_of_playback_that_ran_are_pooled() {
+        let condition = |key_lock: bool, damage: Option<&'static str>, points: u64| Condition {
+            key_lock,
+            damage,
+            speed_percent: 0.0,
+            bins_shifted: 0.0,
+            counts: Counts {
+                reference_points: points,
+                octaves: vec![OctaveCounts::default(); 5],
+                ..Counts::default()
+            },
+            meeting_share_per_file: Vec::new(),
+            offset_steps_per_file: Vec::new(),
+        };
+        let survival = |conditions: Vec<Condition>| ProfileSurvival {
+            profile: String::new(),
+            hashes: String::new(),
+            mean_turntable_meeting_share: 0.0,
+            mean_key_lock_meeting_share: 0.0,
+            conditions,
+        };
+
+        let plain = survival(vec![
+            condition(false, None, 10),
+            condition(false, None, 5),
+            condition(true, None, 7),
+        ]);
+        let pooled = pooled_kinds(&plain);
+        let names: Vec<&str> = pooled.iter().map(|(name, _)| *name).collect();
+        assert_eq!(names, ["turntable", "key lock"]);
+        assert_eq!(pooled[0].1.reference_points, 15);
+
+        let damaged = survival(vec![
+            condition(false, None, 10),
+            condition(false, Some("broadcast"), 3),
+        ]);
+        let names: Vec<&str> = pooled_kinds(&damaged)
+            .iter()
+            .map(|(name, _)| *name)
+            .collect();
+        assert_eq!(names, ["turntable", "broadcast"]);
     }
 
     #[test]

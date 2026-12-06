@@ -63,8 +63,9 @@ pub struct Paths {
     #[arg(long, default_value = "work/invariant/peaks-262")]
     pub invariant_peaks_dir: PathBuf,
     /// The invariant engine's records of the other library's files that
-    /// `shared` indexes beside the corpus (`invariant-other-store` writes
-    /// them; brief 91): with --engine invariant and --other-peaks-dir.
+    /// `shared` indexes beside the corpus (brief 91), as `invariant-store
+    /// --sources-from` writes them when --invariant-peaks-dir names this
+    /// directory: with --engine invariant and --other-peaks-dir.
     #[arg(long)]
     pub invariant_other_peaks_dir: Option<PathBuf>,
 }
@@ -78,13 +79,16 @@ pub struct SearchOptions {
     /// `reports/engine-invariant/`.
     #[arg(long, global = true, value_enum, default_value_t = Engine::Ladder)]
     pub engine: Engine,
-    /// With --engine invariant, or with invariant-stats: values of the
-    /// invariant engine's hash design other than version 0's, by name,
-    /// joined by `+` (brief 93; `invariant/variant.rs` lists the names).
-    /// Reports go to `reports/engine-invariant/variant-<NAMES>/`.
+    /// With --engine invariant, invariant-stats or invariant-nas: a profile
+    /// of the invariant engine other than version 1, its default: `v0`
+    /// (version 0), or changes of version 0's hash design by name, joined
+    /// by `+` (brief 93; `invariant/variant.rs` lists the names). Each is
+    /// measured under version 0's rule unless --invariant-rule is given
+    /// (`query-dense`, version 1's design, under version 1's). Reports go
+    /// to `reports/engine-invariant/variant-<NAMES>/`.
     #[arg(long, global = true, value_name = "NAMES")]
     pub invariant_variant: Option<String>,
-    /// With --engine invariant: measure under this rule (`HITS` or
+    /// With --engine invariant or invariant-nas: measure under this rule (`HITS` or
     /// `HITS,POSSIBLE`, in 3 windows) in place of the registered one, as
     /// a variant's rule derived again from the calibration set. Reports
     /// go to the usual names, so run it in a scratch `--work` directory.
@@ -455,7 +459,7 @@ impl Harness {
             .paths
             .invariant_other_peaks_dir
             .as_ref()
-            .ok_or("--engine invariant with --other-peaks-dir needs --invariant-other-peaks-dir, the invariant engine's records of the other library's files (`invariant-other-store`)")?;
+            .ok_or("--engine invariant with --other-peaks-dir needs --invariant-other-peaks-dir, the invariant engine's records of the other library's files (`--invariant-peaks-dir DIR invariant-store --sources-from` the other library's ladder store)")?;
         let other = PeakStore::open(dir).map_err(|error| error.to_string())?;
         let library_of = |store: &PeakStore| store.library().map_err(|error| error.to_string());
         if library_of(&other)? != library_of(&ladder_store)? {

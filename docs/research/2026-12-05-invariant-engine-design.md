@@ -353,3 +353,42 @@ speed 0 the sweep's indexed queries name the right file at a speed
 within 0.5 points; and recall falls with speed no faster than 4a's hits
 per second explain. For scale, the authors' software at its defaults
 answered 59% of these sweeps' queries (experiment 0150).
+
+## 8. Version 1 (session 96)
+
+Version 1 is version 0 with one change, on the query side: a query
+hashes every triplet it forms, where version 0 keeps the quota of 20
+per second of anchor time for the query as for the reference (§4, item
+3; `hash::Design::VERSION_1`, `invariant::Profile::VERSION_1`). The
+reference keeps its quota, so the event points, the postings and the
+index are version 0's, and the stores `work/invariant/peaks-262/` and
+`work/invariant/peaks-nas/` serve both.
+
+Why: experiment 0340 screened it without a search (16% more true hits
+per second of query, a lookup reading 44 postings against 56 at 262
+tracks); under the whole 262-track protocol with the rule its own
+calibration set derived (0343), it answered 5,000 queries with exact
+truth against version 0's 4,950, with no confident wrong answer and 147
+related versions named against 149; by the criterion registered in
+brief 93 it was the recommendation (0344). A query of version 1 reads
+about twice the postings per second of version 0's.
+
+Its rule (`confidence::INVARIANT_RULE`; `docs/calibration.md`): confident
+at 50 hits on one chain in 3 windows, possible from 45, derived by
+0304's procedure from version 1's calibration set (strongest false
+candidate 25 hits, weakest identifying 58). Version 0's rule (40, possible
+35; 0304) is `INVARIANT_RULE_VERSION_0`.
+
+Which is which in the harness: without `--invariant-variant` every
+invariant search runs version 1 under its rule, `invariant-nas`
+included (plain `event-survival`, a measure of the front end since
+experiment 0299, still counts version 0's hashes); `--invariant-variant v0` runs version 0 under version 0's rule,
+its reports under `variant-v0/`; the names of brief 93 change version 0's
+design, so `query-dense` alone names version 1's design and
+`neighbours-band` version 0 with the neighbouring lookups (under version
+0's rule unless `--invariant-rule` is given). Reports of version 1 carry
+the design text that `query-dense`'s carried (`... query-quota=none`).
+Before session 96, `reports/engine-invariant/` held version 0's reports;
+since then it holds version 1's. Since then, too, an invariant `mixes`
+report records the profile and rule it was made under, and `seconds
+--engine invariant` scores only a report made under its own options.

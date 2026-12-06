@@ -84,8 +84,21 @@ pub const FITTED_RULE: Rule = Rule {
     min_possible_hits: MIN_POSSIBLE_HITS,
 };
 
-/// The invariant engine's rule (brief 91, experiment 0304), registered
-/// for the harness's measurements and not a product rule. Set by the
+/// The invariant engine's rule for version 1, its default (session 96),
+/// for the harness's measurements and not a product rule. Derived by
+/// experiment 0304's procedure from version 1's own calibration set at 262
+/// tracks (experiment 0343): twice its strongest false candidate (25 hits,
+/// the passage the Stakka remix of Clockwork shares with the original),
+/// below its weakest identifying detection (58 hits); three windows; the
+/// possible tier 5 hits below, set mechanically.
+pub const INVARIANT_RULE: Rule = Rule {
+    min_hits: 50,
+    min_windows: MIN_WINDOWS,
+    min_possible_hits: 45,
+};
+
+/// The invariant engine's rule for version 0 (brief 91, experiment 0304),
+/// registered for the harness's measurements and not a product rule. Set by the
 /// procedure of `docs/calibration.md` on sweep seed 2026, the development
 /// scan and its leave-outs (84 recordings): about twice the strongest
 /// false candidate (20 hits, the passage the Stakka remix of Clockwork
@@ -94,15 +107,15 @@ pub const FITTED_RULE: Rule = Rule {
 /// The possible tier is about twice the strongest false candidate without
 /// a documented remix or version relation to the played recording (16
 /// hits).
-pub const INVARIANT_RULE: Rule = Rule {
+pub const INVARIANT_RULE_VERSION_0: Rule = Rule {
     min_hits: 40,
     min_windows: MIN_WINDOWS,
     min_possible_hits: 35,
 };
 
 /// A rule the harness measures the invariant engine under in place of
-/// `INVARIANT_RULE`: a variant's rule, derived again from the calibration
-/// set (brief 93). Nothing in the product sets it.
+/// `INVARIANT_RULE`: version 0's, or a variant's, derived again from the
+/// calibration set (brief 93). Nothing in the product sets it.
 static CHOSEN_INVARIANT_RULE: OnceLock<Rule> = OnceLock::new();
 
 /// Makes `rule` the invariant engine's for the rest of the process. Fails,

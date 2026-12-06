@@ -193,11 +193,17 @@ Each session takes the first item it can do without a pending decision.
     at mix edges and under damage (9 mix plays, 224 `robust` queries);
     the 2-window form gained 11 mix plays and 60 of 80 needle skips with
     no wrong answer. The code left the tree again (`7020743`).
-    Next: adopting `query-dense` with its rule derived at NAS scale;
-    then a minimum span in place of 3 windows (0342, 0363, 0383),
-    registered on fresh data without the share; every
-    variant measured at NAS scale as well as at 262 tracks ("Matching",
-    "The invariant engine").
+    *Session 96 (0390-0393):* `query-dense` is version 1, the default,
+    under its 262-track rule (50), reproducing 0343 exactly. At NAS scale
+    its strongest detections of other recordings are related by record;
+    those without a known relation reach about the weakest right answers,
+    mostly in 2 windows; the rule derived against them (67) failed its
+    registration on fresh seeds by one lost answer, with no detection of
+    no known relation confident; the NAS-scale rule stays open.
+    Next: a rule that weighs windows, or a minimum span in place of 3
+    windows (0342, 0363, 0383, 0391), registered on fresh seeds at NAS
+    scale without the share; every variant measured at NAS scale as well
+    as at 262 tracks ("Matching", "The invariant engine").
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -500,9 +506,11 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
 - **The invariant engine.** *Version 0 measured under the whole
   protocol with a provisional rule (session 91); five variants
   screened, measured under the protocol, and `query-dense` recommended
-  as version 1, not adopted (session 93); a second pass over the event
+  as version 1 (session 93); a second pass over the event
   points measured and failed at NAS scale (session 94), and failed
-  again as a revised candidate with a share condition (session 95).* A
+  again as a revised candidate with a share condition (session 95);
+  version 1 (`query-dense`) the default under its 262-track rule, and its
+  NAS-scale rule registered and failed by one query (session 96).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -617,8 +625,26 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   against 0 and the ladder's 28, no wrong answer) remains the finding
   worth a registration of its own. The code left the tree again; the
   candidate is in `7020743` (0383).
-  Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383; 0001,
-  0014, 0150.
+  *Session 96 (0390-0393):* version 1 is the default (50 hits in 3
+  windows, possible 45), reproducing 0343 exactly; version 0 runs with
+  `--invariant-variant v0` (0390). At NAS scale, with detections of other
+  recordings sorted in advance into related by record (a verdict, a
+  shared panel, the ladder at 60 hits on the same query) and no known
+  relation, the invariant engine's top is related (The Nine's Evol Intent
+  VIP, the Cool Rock remix: right over it 0.53-0.67, ladder 2.1-2.7), and
+  detections with no known relation reach about the weakest right
+  answers, above 40 hits only in 2 windows on the seen data (0391). The rule 0304's procedure gives
+  against the latter, 67, failed its registration on seeds 2033 and 2034
+  by one query (Bad Company - The Fear at -8%, 62 hits) while no
+  detection with no known relation was confident (0393). The hash keeps 15.9 of 25
+  bits per lookup (the ladder 17.3 of 21), chance hits match the
+  postings' spread, and the margin is set by the right answers' evidence
+  (0392).
+  Next: a NAS-scale rule that weighs windows (or a minimum span),
+  registered on fresh seeds (2035 up); more true aligned hits per right
+  answer (event points refined below a bin, denser reference triplets).
+  Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383,
+  0390-0393; 0001, 0014, 0150.
 
 ## Evaluation
 

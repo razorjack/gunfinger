@@ -5,6 +5,7 @@
 pub mod in_place;
 pub mod margin;
 pub mod scale;
+pub mod specificity;
 pub mod survival;
 pub mod variant;
 
@@ -34,7 +35,9 @@ use crate::scoring::{Found, score, unmatched};
 use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, Speeds, SweepReport};
 use crate::titles::SameTitles;
 
-/// The profile the harness's invariant runs use.
+/// The front end of the harness's invariant records: version 0's event
+/// points, which every hash design reads. What a command searches with is
+/// `variant::profile()`: version 1 unless another is named.
 pub const PROFILE: Profile = Profile::VERSION_0;
 
 /// What `invariant-store` did.
