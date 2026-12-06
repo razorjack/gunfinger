@@ -281,11 +281,11 @@ its review (engine code identical to `08e1c9f`).
   registration's amendments came after the first run; they are in
   `fdaa111` (01:24), before S1 started (01:25).
 
-## Running (01:45)
+## Running (01:55)
 
-- The numbers check of the documents (Codex `gpt-6.2-sol`, high),
-  read-only.
-- tmux `s97-check`: `scripts/check.sh` early, before the merge (log
-  `work/s97/logs/check-early.log`).
-- Then: wait for session 96 (`work/bin/s96-final/` and a "Session 96"
-  section on master), merge master, final checks (`work/s97/scripts/final.sh`).
+- The early `scripts/check.sh` passed its CLI tests (103 of 103; the
+  path-length failure of session 92's worktree did not occur here).
+- Waiting for session 96 (its `s96-final` build exists; master holds no
+  "Session 96" section yet). Then the merge and
+  `work/s97/scripts/final.sh` under tmux `s97-final` (logs
+  `work/s97/logs/final-*.log`).

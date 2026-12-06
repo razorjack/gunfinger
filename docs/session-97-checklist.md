@@ -25,6 +25,6 @@ for scope and rules.
 - [x] 5b. The 262-track collection as distractors (0403)
 - [x] 6. Lists and the plain truth table under `work/s97/lists/`
 - [x] 7. Reproduction note `docs/research/2026-12-06-unmixdb-reproduction.md`
-- [~] 8. Roadmap, notes, status, decisions queue item 9 (done); numbers
-  check (Codex, running)
+- [x] 8. Roadmap, notes, status, decisions queue item 9; numbers check
+  (Codex; D7)
 - [ ] 9. Merge of master after session 96; final checks; `READY-TO-MERGE`
