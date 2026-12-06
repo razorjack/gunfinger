@@ -343,6 +343,27 @@ it leaves the tree with a review.
   run first; the logs of the killed runs (`nas-quota-60-sweep-2026`,
   `nas-quota-40-sweep-2031`) were overwritten by their reruns.
 
+- **D7 (04:40): the choice by R2, and the confirmation's rule.** Read at
+  04:30-04:38, after both protocols and every required NAS run had
+  ended (`work/s98/p-quota-N/table.md`, `work/s98/margins-seen.txt`,
+  `work/s98/costs.py`). Quota 40 meets R2: (1) smallest NAS margin over
+  class (iii) 2.10 (seeds 2026 / 2031 / 2032 / 2033 / 2034: 4.43 / 2.10 /
+  3.38 / 2.61 / 2.50, each above version 1's 1.26 / 1.00 / 1.68 / 1.38 /
+  1.48), 1 miss (DJ Hidden - Skektics at -8% of seed 2034, 223 hits in 2
+  windows); (2) 5,018 right, 0 wrong, 87 related; (3) 39.24 postings per
+  second, 485,953 postings read per query-second. Quota 60 meets (1)
+  (1.99 on four seeds) and (2) (5,051; 0; 91) and fails (3): 48.67
+  postings per second, 621,812 read per query-second (two seeds). So
+  **quota 40 is the candidate for R3**. Its NAS rule by 0391's procedure
+  from its five seen sweeps (the scans were cut, D5): twice the strongest
+  class (iii) detection (105, Bad Company - Bullet Time (Maldini VIP)
+  [CUT] on The Nine at +3% of seed 2031) is 210, above the weakest right
+  answer (155, Ryme Tyme - Payback Pt. 1 at -8% of seed 2034), so the
+  geometric mean: **confident at 128 hits in 3 windows, possible 123**.
+  Quota 60's optional sweep of seed 2034 was stopped at 04:39 to free a
+  NAS slot for the confirmation (the final NAS regression holds the
+  other); quota 60 has four seeds.
+
 ## Running now
 
 - 03:12: the protocols for quotas 40 and 60 (`work/s98/proto.sh 40 10`,
