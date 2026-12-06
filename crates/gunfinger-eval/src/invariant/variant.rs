@@ -1,4 +1,5 @@
-//! The invariant engine's profiles by name (brief 93, sessions 96 and 98).
+//! The invariant engine's profiles by name (brief 93, sessions 96, 98 and
+//! 103).
 //! Without `--invariant-variant` the commands run version 1, the default
 //! (`Profile::VERSION_1`), under `INVARIANT_RULE`. `--invariant-variant`
 //! names version 0 (`v0`) or values of the hash's design
@@ -14,9 +15,17 @@ use gunfinger_core::invariant::hash::{Design, Neighbours};
 use gunfinger_core::invariant::{Options, Profile, SpeedGrid, SpeedRange};
 
 /// Each name with what it changes of version 0's design, in the order
-/// briefs 93 and 98 register them; `query-dense` alone is version 1's
-/// design. `quota-N` stands for any whole number `N` from 1.
-pub const NAMES: [&str; 3] = ["neighbours-band", "query-dense", "quota-N"];
+/// briefs 93, 98 and 103 register them; `query-dense` alone is version 1's
+/// design. `quota-N` stands for any whole number `N` from 1, and
+/// `band-reach-L-U` for the bins `L` and `U` of `Neighbours::BandReach`,
+/// each a whole number from 1 to 44 (under a band of 45 bins).
+pub const NAMES: [&str; 5] = [
+    "neighbours-band",
+    "query-dense",
+    "quota-N",
+    "band-reach-L-U",
+    "band-any",
+];
 
 /// The design of `names`, values of version 0's changed one name at a
 /// time. Two names that set one value are refused, as is a name twice.
@@ -39,6 +48,15 @@ pub fn design(names: &str) -> Result<Design, String> {
             "query-dense" => {
                 design.query_quota = false;
                 "query quota"
+            }
+            "band-any" => {
+                design.neighbours = Neighbours::AnyBand;
+                "neighbours"
+            }
+            _ if name.starts_with("band-reach-") => {
+                let (below, above) = band_reach(name)?;
+                design.neighbours = Neighbours::BandReach { below, above };
+                "neighbours"
             }
             _ if name.starts_with("quota-") => {
                 design.quota = quota(name)?;
@@ -69,6 +87,24 @@ fn quota(name: &str) -> Result<usize, String> {
             "`{name}`: a quota is `quota-N` with N a whole number from 1"
         )),
     }
+}
+
+/// The `L` and `U` of `band-reach-L-U`: whole numbers from 1 to 44,
+/// written without a sign or leading zeros.
+fn band_reach(name: &str) -> Result<(u16, u16), String> {
+    let refused = || {
+        format!(
+            "`{name}`: a band's reach is `band-reach-L-U` with L and U whole numbers from 1 to 44"
+        )
+    };
+    let bins = |digits: &str| match digits.parse::<u16>() {
+        Ok(bins) if (1..=44).contains(&bins) && digits == bins.to_string() => Ok(bins),
+        _ => Err(refused()),
+    };
+    let (below, above) = name["band-reach-".len()..]
+        .split_once('-')
+        .ok_or_else(refused)?;
+    Ok((bins(below)?, bins(above)?))
 }
 
 /// A rule given as `HITS` (possible from 5 hits fewer, version 0's tier
@@ -234,7 +270,7 @@ mod tests {
         assert!(design("magnitude-none").is_err());
         assert!(design("query-dense+query-dense").is_err());
         assert!(design("louder").is_err());
-        for name in NAMES.map(|name| name.replace("-N", "-40")) {
+        for name in NAMES.map(|name| name.replace("-N", "-40").replace("-L-U", "-28-24")) {
             assert_ne!(design(&name).unwrap(), Design::VERSION_0, "{name}");
         }
         assert_eq!(design("v0").unwrap(), Design::VERSION_0);
@@ -266,6 +302,36 @@ mod tests {
                 .id()
                 .contains(" quota=40/s ")
         );
+    }
+
+    #[test]
+    fn a_bands_reach_is_named_by_its_two_numbers() {
+        assert_eq!(
+            design("band-reach-28-24+query-dense").unwrap(),
+            Design {
+                neighbours: Neighbours::BandReach {
+                    below: 28,
+                    above: 24
+                },
+                ..Design::VERSION_1
+            }
+        );
+        assert_eq!(
+            design("band-any+query-dense").unwrap().neighbours,
+            Neighbours::AnyBand
+        );
+        for refused in [
+            "band-reach-28",
+            "band-reach-0-24",
+            "band-reach-28-45",
+            "band-reach-028-24",
+            "band-reach-28-24-1",
+            "band-reach-+28-24",
+            "band-reach-28-24+neighbours-band",
+            "band-any+band-reach-28-24",
+        ] {
+            assert!(design(refused).is_err(), "{refused}");
+        }
     }
 
     #[test]

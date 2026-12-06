@@ -76,8 +76,10 @@ Rules for this session:
 - Master `5064dfc`, clean. Toolchain 1.98.0, FFmpeg 9.0.2. Load average
   over 100 at 08:22 (session 102's final checks were running), so every
   time this session prints is indicative only.
-- The start build `work/bin/s103-start/` is being built from `5064dfc`
-  (log `work/s103/logs/build-s103-start.log`); its digests go in D1.
+- The start build `work/bin/s103-start/` (from `5064dfc`): `gunfinger`
+  `028097a1cf65...` (equal to `s100-final`'s), `gunfinger-eval`
+  `d59235f978c6...`; it is not byte-identical to `s101-final`, so the
+  start regressions run (D1).
 - What the code does now (`invariant/hash.rs`): the hash's band field is
   `f̃1 = floor(8 f1 / 360)`, bands of 45 bins over 110-3,520 Hz at 72
   bins per octave. A turntable at speed `s` moves every bin by
@@ -197,7 +199,37 @@ then not recommended.
 
 ## Decisions
 
+- **D1 (08:26): start regressions run.** `s101-final` was built in
+  session 101's worktree (`fff92f5c12a0...`, `baa4afd4c467...`), so its
+  binaries embed another path and differ from `s103-start`'s although
+  the code of `8cff221` equals `5064dfc`'s. The rule's condition for a
+  skip does not hold, so both start regressions run under the lock
+  (`work/s103/start-regress.sh`); the store digests go to
+  `work/s103/digests-start.txt`.
+- **D2 (08:35): the code.** `hash::Neighbours` gains `BandReach { below,
+  above }` and `AnyBand`; `band_flags` takes the reach, and
+  `IntervalsAndBand` keeps 9 and 9 through it; `AnyBand` sets one flag,
+  bit 31, and `TripletHash::buckets` then reads the own band first and
+  the other seven in ascending order. Harness names `band-reach-L-U`
+  (L and U from 1 to 44) and `band-any`, each setting the same value as
+  `neighbours-band`, so they do not combine with it. `sweep --speeds
+  wider` (-25, -22, +32, +35%) for the conditional wider range. Build
+  `s103-a`; review by Codex `gpt-6.2-sol` (high) started 08:37.
+- **D3 (08:45): the review's findings, all taken.** (1, medium) `sweep
+  --speeds wider` was accepted by the ladder engine: now refused there.
+  (2, low) a hash built by hand with `BAND_ALL` and another band flag
+  could read a bucket twice and lose one past `NEAR_BUCKETS`: under
+  `BAND_ALL` the other band flags are now ignored, with a test. (3, low)
+  the speed example in the band-reach test floored where
+  `EventPoint::from` rounds: rewritten with rounded places and
+  `Profile::bins_shifted`; `band_flags`' comment now explains the edge
+  convention. The reviewer checked all 360 anchor bins against the
+  three registered reaches and found them correct.
+- **D4 (08:46): start regressions equal.** Both ended "every report
+  equal to its baseline's apart from timing" (262: 08:26-08:32; NAS:
+  08:32-08:39).
+
 ## Running now
 
-- 08:23: `s103-build` builds `5064dfc` into `work/bin/s103-start/` (log
-  `work/s103/logs/build-s103-start.log`).
+- Queues written, not started: `work/s103/screen.sh`, `q262.sh`
+  (`CANDS=...`), `qnas.sh` (`PROFILES=...`), all with build `s103-b`.

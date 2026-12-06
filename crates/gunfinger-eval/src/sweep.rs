@@ -50,6 +50,9 @@ pub const HALF_BIN_SPEEDS_PERCENT: [f64; 6] = [-6.97, -3.31, -0.48, 0.48, 3.43, 
 /// invariant engine's hashes keep about a fifth of their native count
 /// (brief 100, experiment 0430).
 pub const WIDE_SPEEDS_PERCENT: [f64; 8] = [-20.0, -15.0, -10.0, 10.0, 15.0, 20.0, 25.0, 30.0];
+/// Speeds past 0.80-1.30 within 0.75-1.35, where a band field looked up
+/// across its edges may still find a turntable play (brief 103).
+pub const WIDER_SPEEDS_PERCENT: [f64; 4] = [-25.0, -22.0, 32.0, 35.0];
 const HELD_OUT_SHARE: f64 = 0.2;
 const INDEXED_EXCERPTS: usize = 60;
 const HELD_OUT_EXCERPTS: usize = 20;
@@ -316,6 +319,8 @@ pub enum Speeds {
     Wide,
     /// The same as tempos under key lock.
     WideKeyLock,
+    /// Past 0.80-1.30 (`WIDER_SPEEDS_PERCENT`), on a turntable.
+    Wider,
 }
 
 impl Speeds {
@@ -325,6 +330,7 @@ impl Speeds {
             Speeds::Edge => &EDGE_SPEEDS_PERCENT,
             Speeds::HalfBin => &HALF_BIN_SPEEDS_PERCENT,
             Speeds::Wide | Speeds::WideKeyLock => &WIDE_SPEEDS_PERCENT,
+            Speeds::Wider => &WIDER_SPEEDS_PERCENT,
         }
     }
 
@@ -337,6 +343,7 @@ impl Speeds {
             Speeds::KeyLock => "-key-lock",
             Speeds::Wide => "-wide",
             Speeds::WideKeyLock => "-wide-key-lock",
+            Speeds::Wider => "-wider",
         }
     }
 }
