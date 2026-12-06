@@ -1,0 +1,18 @@
+# 0410: a denser reference for the invariant engine, registered
+
+**Question** (brief 98, step 2; registered in `ab2eeef` before any run with another quota). 0392 found that at the NAS collection's size aligned chance hits are of the same order for both engines, while a right answer of version 1 gathers 58-77 aligned hits against the ladder's 527-704, and named more true aligned hits per right answer as what would widen the margin. The reference keeps version 0's quota of 20 triplets per second of anchor time (design note, O12), chosen in session 89 and never varied. Does a denser reference (quotas of 30, 40 and 60, each with version 1's query, which keeps no quota) widen the margin over detections with no known relation, at what cost, and without loss at 262 tracks?
+**Change** (step 1, `8f63147`, reviewed by Codex `gpt-6.2-sol`, brief 98 D2-D3). `hash::Design::quota` holds the value (20 for versions 0 and 1), `Design::id()` writes it (`quota=N/s`), `invariant::Index` records the quota it was built under and the search and census refuse a profile with another, and `invariant-nas` builds its index under the chosen profile (before, always under version 0's design, which gave the same postings for every design until now). The harness names it `--invariant-variant query-dense+quota-N`. How a second's quota is applied is version 0's (the anchor's whole second, linear energy, the earlier of equals); a larger quota only adds triplets.
+**Version 1's numbers, already seen** (`work/s98/margins.py`, session 96's classes unchanged), NAS sweep seeds 2026 / 2031 / 2032 / 2033 / 2034: weakest right answer (per indexed query its strongest right detection in 3 windows or more, whatever the rule) 58 / 77 / 74 / 77 / 62; strongest detection with no known relation (class iii) 46 / 77 / 44 / 56 / 42; margin 1.26 / 1.00 / 1.68 / 1.38 / 1.48. At 262 tracks 5,000 right, 0 wrong, 147 related (0390); 19.89 postings per second of audio; 247,500 postings read per query-second at NAS scale (0392).
+
+| Registered | Bar |
+|---|---|
+| R2.1 NAS margin, five seen seeds | smallest weakest-right over strongest class (iii) at least 1.25 (version 1: 1.00); no seed below version 1's; misses at most 2 |
+| R2.2 262 tracks, own derived rule | right at least 4,990 (version 1: 5,000); wrong 0; related at most 152 (147) |
+| R2.3 Cost | at most 47 postings per second of audio (the ladder's 377 bytes per second); postings read per query-second at most 618,750 (2.5 times version 1's) |
+| Density not the lever | at 60: screening's true hits/s up by half or more but smallest margin below 1.10; or true hits/s up by less than a fifth |
+| R3 confirmation, seeds 2035, 2036 | rule by 0391's procedure from the candidate's seen runs; C1 no confident class (iii); C2 at least version 1's right answers (50 hits) on the same queries, none lost; C3 every confident class (ii) named beside the ladder and version 1 |
+
+- **Cuts, registered (R1).** All three quotas are screened; the protocol and the NAS runs go to 40 and 60, and to 30 only if both finish by 04:50; protocols and NAS runs share the machine at once; the NAS scans run after the sweeps and `stats`, and are cut first; the confirmation's ladder and version 1 runs start early and are read only after the candidate's.
+- Rests on: the screening's 24 recordings (0340's draw), the protocol's at least 224 recordings and the shared panels' 22 in 9 families (0343), the five seen NAS sweep panels (79, 79, 78, 78, 77 recordings per seed; 167 over seeds 2026-2032, 129 over 2033-2034) and the three mixes' 40 tracks.
+
+**Conclusion.** Registered before any run with another quota; results in 0411-0413.
