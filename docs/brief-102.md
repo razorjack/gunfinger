@@ -325,12 +325,10 @@ Reported beside them: each profile's whole plays under A58 against B.
 
 ## Running now
 
-- From 07:20: `tmux` sessions `s102-f262` (`work/s102/fresh-262.sh`:
-  the ladder's 262-track sweeps 2042 and 2043 drawing the panels, then
-  version 1 and quota 40 at 262 tracks, then mixes 2044 for both) and
-  `s102-fnas` (`fresh-nas.sh`: after the panels, the ladder, version 1
-  and quota 40 at NAS scale on 2042 and 2043). Logs
-  `work/s102/logs/*.log`, progress `work/s102/logs/queue.log`.
-- From 07:22: the second review (Codex `gpt-6.2-sol`, high) of the mixes
-  and UnmixDB scoring code (`work/s102/review-step3.diff` and the
-  functions written while answering the first review).
+- 08:00: the fresh runs finished (07:20-07:55, every log `exit 0`);
+  0450-0453 and the documents are committed. Running: the numbers check
+  (Codex `gpt-6.2-sol`, high). Waiting for master to hold "Session 101"
+  (a background watch); then merge, build `work/bin/s102-final/`, and
+  `work/s102/final.sh` (regressions, identity, digests; logs
+  `work/s102/logs/`) with `final-check.sh` (`scripts/check.sh` in the
+  worktree).
