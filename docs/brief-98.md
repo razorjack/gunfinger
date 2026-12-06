@@ -354,3 +354,7 @@ it leaves the tree with a review.
   `work/s98/logs/fresh-*.log`; not read until the candidate's fresh runs
   finish). Queue log `work/s98/logs/queue.log`. The screening finished
   at 03:11 (`work/s98/screen_table.py`).
+- 03:56: the confirmation's ladder and version 1 runs ended; a second
+  NAS queue (`work/s98/nasB.sh`, tmux `s98-nasB`: quota 40 on seeds 2034
+  and 2033) runs beside `nas3.sh`, so that two NAS indexes are in memory
+  at once (D6).
