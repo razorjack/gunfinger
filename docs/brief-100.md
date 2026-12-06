@@ -308,6 +308,19 @@ and 2035; R3 on 2037; R4), UnmixDB (R5). Scripts `work/s100/q262.sh`,
   and the NAS identity run after it. Both regressions take the shared
   lock.
 
+- **D9 (06:16): the NAS regression started early** in its own `tmux`
+  session (`work/s100/regress-nas.sh`, the same log name, under the
+  shared lock), beside the NAS queue; `final.sh` passes over it.
+- **D10 (06:25): quota 40 fails R1(b) at NAS scale** (seed 2031): with
+  the option, The Nine's Evol Intent VIP (class ii, verdict `different`)
+  reaches 128 hits on The Nine at -8%, exactly the NAS rule, against
+  118 without. The VIP's line runs 0.4% slower than the query's on
+  every speed of that query (-8.39% at -8%), so at -8% it lies past the
+  ladder's end and only the wider grid reaches it; on the same query it
+  is confident at the other eight speeds with and without the option.
+  The bar is as registered and is reported as failed; the remaining
+  runs go on as registered.
+
 ## Running now
 
 - 05:28: `tmux` sessions `s100-q262` (`work/s100/q262.sh`, then
