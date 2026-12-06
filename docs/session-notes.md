@@ -4112,3 +4112,26 @@ below is indicative only.
 5. Next: the user's decision on quota 40 (decisions queue item 12); a
    NAS rule that weighs windows on the denser reference; the scans at
    NAS scale for quota 40 (cut tonight, D5).
+
+### Final checks
+
+With `work/bin/s98-final/` (`work/s98/final.sh`, `identity.sh`; logs
+`work/s98/logs/final-*.log`, `id-*.log`): `regress session-78-linux
+--strict` and `regress session-78-linux-nas --strict`, each under the
+shared lock, identical (every report equal to its baseline's apart from
+timing); `scripts/check.sh` green (18:18, exit 0); the default (version
+1) at 262 tracks (sweep 2026, Stakka scan) and at NAS scale (sweep 2031,
+whose index is now built under the chosen profile), and version 0 by
+name (sweep 2026, Stakka scan), equal to session 96's reports apart from
+timings (`work/s98/identity.txt`). `docs/pair-verdicts.txt`, both
+invariant stores, `work/peaks` and the ladder's NAS store equal their
+start digests. `git status` clean after the final commit.
+
+### Times on the Linux machine (indicative only: session 99 shared the machine, load up to 83)
+
+| Run | Time |
+|---|--:|
+| The screening (`event-survival`, five profiles) | 3:38 |
+| The protocol, quotas 40 and 60 at once, 10 threads each | 77 and 76 minutes |
+| `invariant-nas` sweep, quota 40; quota 60 (16 jobs) | 9:52-13:49; 12:31-16:51 |
+| `scripts/check.sh` (final) | 18:18 |

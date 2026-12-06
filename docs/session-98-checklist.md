@@ -27,7 +27,7 @@ for scope and rules.
 - [-] Quota 30's protocol and NAS runs: not run (R1.2, D5: the time box)
 - [x] 6. Experiments 0410-0413, each written before the next; numbers
   check (Codex)
-- [~] 7. Roadmap (item and queue item 12), design note §9,
+- [x] 7. Roadmap (item and queue item 12), design note §9,
   `AGENTS.md`, `docs/calibration.md`, decisions queue, notes "Session
   98", status; final checks (`check.sh`, both `regress --strict`
   identical with `s98-final`, the default's reports equal to session
