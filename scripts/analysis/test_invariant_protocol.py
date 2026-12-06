@@ -80,24 +80,6 @@ class LabelMatches(unittest.TestCase):
         self.assertFalse(label_matches(v1, 'query-dense+quota-40'))
         self.assertFalse(label_matches('events-v0 rate=8000 step=64', 'quota-40'))
 
-    def test_a_report_of_another_refinement_is_refused(self):
-        events = 'events-v0 rate=8000 step=64 blur=3x3'
-        design = ' triplets-v0 partners=2/loudest box=128x63 quota=40/s ratio=6bit query-quota=none'
-        whole = events + design
-        refined = events + ' refine=parabola' + design
-        self.assertTrue(label_matches(whole, 'query-dense+quota-40'))
-        self.assertFalse(label_matches(refined, 'query-dense+quota-40'))
-        self.assertTrue(label_matches(refined, 'refined+query-dense+quota-40'))
-        self.assertFalse(label_matches(whole, 'refined+query-dense+quota-40'))
-
-    def test_a_report_of_partners_chosen_by_place_is_refused(self):
-        design = 'events-v0 rate=8000 step=64 triplets-v0 partners=2/loudest box=128x63 span>=16'
-        base = design + ' quota=40/s intervals=/4 bands=8 ratio=6bit query-quota=none'
-        nearest = base.replace('partners=2/loudest', 'partners=2/nearest>=32')
-        self.assertTrue(label_matches(base, 'query-dense+quota-40'))
-        self.assertFalse(label_matches(nearest, 'query-dense+quota-40'))
-        self.assertTrue(label_matches('events-v0 rate=8000 step=64', 'v0'))
-
 
 if __name__ == '__main__':
     unittest.main()

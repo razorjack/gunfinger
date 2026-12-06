@@ -134,7 +134,7 @@ pub fn build(
         .iter()
         .filter(|asset| !excluded.contains(&prefixed(&asset.path)))
         .collect();
-    let profile_id = variant::profile().id();
+    let profile_id = PROFILE.id();
     let mut missing = Vec::new();
     for batch in wanted.chunks(RECORDS_AT_ONCE) {
         let loaded = map_in_order(batch, jobs, |asset| {

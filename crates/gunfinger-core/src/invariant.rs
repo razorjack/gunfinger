@@ -30,7 +30,7 @@ use crate::parallel::map_in_order;
 use crate::peaks::Peak;
 use crate::search::{self, Detection, Line, WINDOW_SECONDS};
 use crate::speed;
-use events::{by_whole_place, extract_events_in};
+use events::extract_events_in;
 use hash::{EventPoint, Neighbours, TripletHash, triplets};
 use lines::Hit;
 use transform::{Transform, step_count};
@@ -59,14 +59,9 @@ pub struct FrontEnd {
 
 impl FrontEnd {
     /// The tile must reach two steps or more to either side: the
-    /// refinement reads the step on each side of a tile's neighbours, and
-    /// the refinement below the grid one step further.
+    /// refinement reads the step on each side of a tile's neighbours.
     pub fn new(profile: Profile) -> FrontEnd {
         assert!(profile.tile_steps >= 2, "a tile of at least +-2 steps");
-        assert!(
-            profile.refinement == profile::Refinement::Whole || profile.tile_steps >= 3,
-            "a refined profile needs a tile of at least +-3 steps"
-        );
         FrontEnd {
             transform: Transform::new(&profile),
             profile,
@@ -96,7 +91,7 @@ impl FrontEnd {
         .collect();
         // The refinement moves a point by a step at most, so across a
         // block's edge two points may come out of order.
-        events.sort_by(by_whole_place);
+        events.sort_by(|a, b| a.frame.total_cmp(&b.frame).then(a.bin.total_cmp(&b.bin)));
         events
     }
 }
@@ -154,21 +149,14 @@ impl Options {
     }
 }
 
-/// Panics when `index` was built under another profile than `profile` in
-/// any value that shapes its postings or hashes: the quota or the
-/// refinement. Its postings are then not those
-/// `profile`'s design makes, and reports would name a design the search
-/// did not use.
+/// Panics when `index` was built under another quota than `profile`'s: its
+/// postings are not those `profile`'s design makes, and reports would name
+/// a design the search did not use.
 fn check_quota(index: &Index, profile: &Profile) {
     assert_eq!(
         index.quota(),
         profile.hash.quota,
         "an index built under one quota is searched under another"
-    );
-    assert_eq!(
-        index.refinement(),
-        profile.refinement,
-        "an index of one refinement is searched under another"
     );
 }
 
@@ -698,20 +686,6 @@ mod tests {
         let fingerprints = fingerprints(&front_end.events(&first, 2), &denser);
 
         search(&index, &fingerprints, &denser, 1);
-    }
-
-    #[test]
-    #[should_panic(expected = "an index of one refinement is searched under another")]
-    fn a_search_refuses_an_index_of_another_refinement() {
-        let front_end = FrontEnd::new(SMALL);
-        let (first, _, index) = two_tracks(&front_end);
-        let refined = Profile {
-            refinement: profile::Refinement::Parabola,
-            ..SMALL
-        };
-        let fingerprints = fingerprints(&FrontEnd::new(refined).events(&first, 2), &refined);
-
-        search(&index, &fingerprints, &refined, 1);
     }
 
     #[test]

@@ -1096,7 +1096,11 @@ mod tests {
     const PROFILE: Profile = Profile::VERSION_0;
 
     fn point(step: u32, bin: u16) -> EventPoint {
-        EventPoint::whole(step, bin, -20.0)
+        EventPoint {
+            step,
+            bin,
+            level: -20.0,
+        }
     }
 
     #[test]
@@ -1128,6 +1132,21 @@ mod tests {
                 "bass-boost-12db",
                 "clipping-12db",
                 "clipping-12db",
+            ]
+        );
+        let damaged = &all[undamaged.len()..];
+        for (render, speed) in damaged.iter().zip(BASE_SPEEDS.iter().cycle()) {
+            assert!(matches!(render.playback, Playback::Turntable(s) if s == *speed));
+        }
+        let filters: Vec<Option<&str>> = Damage::MEASURED.iter().map(|d| d.filter()).collect();
+        assert_eq!(
+            filters,
+            [
+                Some(HIGH_PASS_1K),
+                Some(BROADCAST),
+                None,
+                Some(BASS_BOOST),
+                None
             ]
         );
     }

@@ -311,6 +311,17 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   26 MB, and `work/s101/invariant-other-refined`) are kept for that
   registration; they need `21e4a7a`'s code to be read.
 
+- **D11 (06:35). `refined`'s removal reviewed** (Codex `gpt-6.2-sol`,
+  high): against `06dc3f0` the branch's code holds only the two damages,
+  their test and `robust`'s shared definitions; no path changes a
+  search's output. Two findings. Taken: the damages' test also checks
+  each damage's filter and speeds. Answered, not taken: the protocol
+  script's profile check, now master's again, would accept a report of
+  a removed variant copied into the base's directory; no build of this
+  branch writes such labels any more, the removed variants' reports sit
+  under their own `variant-*` directories, and keeping the script equal
+  to master's avoids a conflict with session 100.
+
 ## Running now
 
 - 06:27: the review of `refined`'s removal (Codex). `refined`'s protocol
