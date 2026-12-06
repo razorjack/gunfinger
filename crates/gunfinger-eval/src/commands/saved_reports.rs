@@ -30,9 +30,9 @@ use crate::{gaps, manifest, mixes, rescore, scan, seconds, shared_mixes};
 
 #[derive(clap::Args)]
 pub struct SecondsArgs {
-    /// Reports written by `mixes`, `shared-mixes` (each rendered mix
-    /// under each index) or `scan` (a scan of the larger library with
-    /// --other-peaks-dir).
+    /// Reports written by `mixes`, `external-mixes`, `shared-mixes`
+    /// (each rendered mix under each index) or `scan` (a scan of the
+    /// larger library with --other-peaks-dir).
     #[arg(required = true)]
     pub reports: Vec<PathBuf>,
     /// Seconds either side of each manifest border in which both
@@ -465,6 +465,29 @@ fn judged(
             })
             .collect();
         return Ok((ReportKind::Rendered, judged));
+    }
+    if report.get("truth").is_some() {
+        let report: mixes::external::ExternalMixesReport =
+            serde_json::from_value(report).map_err(parse)?;
+        let judged = report
+            .mixes
+            .iter()
+            .map(|result| Judged {
+                name: result.mix.name.clone(),
+                index: None,
+                truth: seconds::mix_truth(&result.mix, clusters),
+                segments: result
+                    .detections
+                    .iter()
+                    .map(seconds::Segment::from)
+                    .collect(),
+                duration_seconds: result.mix.seconds,
+                margin: 0.0,
+                // The report keeps the truth's plays, not the audio's path.
+                audio: None,
+            })
+            .collect();
+        return Ok((ReportKind::Mixes, judged));
     }
     match (report.get("mixes").is_some(), referable) {
         (true, _) => {

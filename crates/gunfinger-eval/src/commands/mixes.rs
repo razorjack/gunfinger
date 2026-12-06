@@ -473,3 +473,52 @@ fn ride_draw(
     }
     Ok(draw)
 }
+
+#[derive(clap::Args)]
+pub struct ExternalMixesArgs {
+    /// The truth file: JSON with `mixes`, each the mix's `audio` (a path)
+    /// and `mix`, its plays as the generated mixes' truth holds them
+    /// (`scripts/analysis/unmixdb_truth.py` writes one). The report is
+    /// `external-mixes-<file stem>.json`.
+    #[arg(long)]
+    pub truth: PathBuf,
+}
+
+pub fn external_mixes(
+    harness: &Harness,
+    jobs: usize,
+    args: ExternalMixesArgs,
+) -> Result<(), String> {
+    let ExternalMixesArgs { truth } = args;
+    if harness.search.verify {
+        return Err(String::from("external-mixes does not take --verify"));
+    }
+    let stem = truth
+        .file_stem()
+        .ok_or("--truth names a file")?
+        .to_string_lossy()
+        .into_owned();
+    let report = mixes::external::run(
+        &harness.library()?,
+        &harness.store()?,
+        &harness.clusters()?,
+        &truth,
+        &mixes::external::Options {
+            same_titles: &harness.same_titles()?,
+            ladder_name: harness.engine_name(harness.search.ladder),
+            ladder: &harness.rungs(),
+            matching: &harness.search.matching,
+            padding: &harness.padding(&UNCHANGED_INDEX)?,
+            invariant: harness.invariant_records()?.as_ref(),
+            jobs,
+        },
+    )?;
+    write_json(
+        &harness
+            .reports()
+            .join(format!("external-mixes-{stem}.json")),
+        &report,
+    )?;
+    mixes::external::print_summary(&report);
+    Ok(())
+}

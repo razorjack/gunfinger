@@ -40,6 +40,7 @@ use crate::titles::SameTitles;
 use crate::verifier::{Verification, Verifier};
 
 pub mod drops;
+pub mod external;
 pub mod residual;
 
 /// Plays per generated mix, and the length of each, fades included.
@@ -1895,15 +1896,26 @@ pub fn search_mix(
     titles: &SameTitles,
     searcher: &Searcher,
 ) -> Result<MixResult, String> {
+    render_once(mix, roots, searcher.fault, path)?;
+    search_rendered(mix, path, clusters, titles, searcher)
+}
+
+/// Searches the audio of `mix` at `path` on one thread and scores it.
+pub fn search_rendered(
+    mix: &PlannedMix,
+    path: &Path,
+    clusters: &Clusters,
+    titles: &SameTitles,
+    searcher: &Searcher,
+) -> Result<MixResult, String> {
     let Searcher {
         index,
         ladder,
         matching,
         in_place,
         verifier,
-        fault,
+        fault: _,
     } = *searcher;
-    render_once(mix, roots, fault, path)?;
     let profile = matching.profile();
     let audio = matching.decode_query(path)?;
     let detections: Vec<MixFound> = search_either(in_place, &audio, 1, || {

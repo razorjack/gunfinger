@@ -225,3 +225,40 @@ its review (engine code identical to `08e1c9f`).
 - **If time allows** (labelled as not reproducible by others): S1 and S3
   again with the 262-track collection's files added to the library as
   distractors, from stores of their own.
+
+- **D5, the review of the step-3 code (01:25; Codex `gpt-6.2-sol`,
+  high).** Taken: the tables accept a run over part of the truth (S2)
+  and print each system's own denominators, checking that every scored
+  play is in the truth once; the window condition requires exactly 2
+  windows and holds a detection of the ladder's second pass to that
+  pass's 240 hits; a table by timescale and the speed's reach gives E3's
+  totals; the speed error's median is signed, its 95th percentile,
+  maximum and count over 1% absolute; `external-mixes` fails when the
+  index lacks any library file (an option such as `--replay-leave-out`
+  would otherwise drop unplayed files silently); `seconds` reads
+  `external-mixes` reports (without the audio's path, so `self-match`
+  passes over them); the converter refuses a folder whose resolved name
+  is a kept set's, checks each excerpt table's file name, writes no fade
+  where the audio cuts a play, marks the `stretch` plays `key_locked`
+  (both only describe the truth; neither changes play scoring) and
+  writes `truth-stretch.json`. Not taken: a check in the harness that a
+  truth file names no file of the kept half; the harness stays free of
+  dataset-specific logic, the converter is the only writer of truth
+  files and refuses the kept sets, and the runs read only its output.
+  The scoring's clusters are the runs' singleton files (D2), copied by
+  `work/s97/scripts/runs.sh`.
+- **Amendments to the registration (01:25, before any scored run),**
+  from D5: the ladder's frozen rule is 200 hits in 3 windows for the
+  first pass and 240 for a detection of the second pass; the speed
+  error's median is signed, the rest absolute; and `seconds` scores
+  each report second by second (indexed seconds labelled correctly),
+  reported without an expectation.
+
+## Running (01:12)
+
+- The Codex review of the step-3 code (`gpt-6.2-sol`, high), read-only.
+- tmux `s97-storesd`: the distractor library's stores
+  (`work/s97/scripts/stores-d.sh`; logs `work/s97/logs/store-*-d.log`).
+- Next: fixes, commit, build `work/bin/s97-b`, then
+  `work/s97/scripts/runs.sh` under tmux `s97-runs` (logs
+  `work/s97/logs/run-*.log`).

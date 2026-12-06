@@ -141,6 +141,10 @@ pub enum Command {
     /// With --other-peaks-dir the index also holds the other library, less
     /// the held-out clusters' files there.
     Mixes(mixes::MixesArgs),
+    /// Search mixes made elsewhere, such as a public dataset's generated
+    /// mixes, with the index of the whole library, and score them against
+    /// the truth file as generated mixes are scored (brief 97).
+    ExternalMixes(mixes::ExternalMixesArgs),
     /// Search small generated mixes under transformations sampled within
     /// fixed realistic bounds (speed, a pitch ride, a bass kill, a blend,
     /// a channel fault), and minimize each true play lost, gap of 30 s or
@@ -340,13 +344,14 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
 /// commands (`invariant-store`, `invariant-stats`, `event-density`,
 /// `event-survival`, `invariant-other-store`, `invariant-nas`) take no
 /// engine.
-const ENGINE_COMMANDS: [&str; 8] = [
+const ENGINE_COMMANDS: [&str; 9] = [
     "sweep",
     "scan",
     "query-cost",
     "calibrate",
     "robust",
     "mixes",
+    "external-mixes",
     "seconds",
     "shared",
 ];
@@ -401,6 +406,7 @@ impl Command {
             Command::VariantStore(_) => "variant-store",
             Command::SecondRecords(_) => "second-records",
             Command::Mixes(_) => "mixes",
+            Command::ExternalMixes(_) => "external-mixes",
             Command::Counterexamples(_) => "counterexamples",
             Command::Passages(_) => "passages",
             Command::Grid(_) => "grid",
@@ -580,6 +586,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::VariantStore(args) => library::variant_store(harness, jobs, args),
         Command::SecondRecords(args) => evaluation::second_records(harness, jobs, args),
         Command::Mixes(args) => mixes::mixes(harness, jobs, args),
+        Command::ExternalMixes(args) => mixes::external_mixes(harness, jobs, args),
         Command::Counterexamples(args) => mixes::counterexamples(harness, jobs, args),
         Command::Passages(args) => mixes::passages(harness, jobs, args),
         Command::Grid(args) => mixes::grid(harness, jobs, args),

@@ -222,7 +222,10 @@ of short mixes past the ladder's end or key-locked.
 `scan --leave-out-slots` leaves runs of named manifest slots out of the
 index, so that each run leaves a gap of known tracks.
 `mixes` generates mixes of library tracks with exact truth (`mixes
---kind drops` for double drops) and `render` renders test audio with
+--kind drops` for double drops); `external-mixes` (`mixes::external`)
+searches mixes made elsewhere with the index of the whole library and
+scores them against a truth file as `mixes` scores its own (UnmixDB,
+whose truth `scripts/analysis/unmixdb_truth.py` writes; brief 97); and `render` renders test audio with
 FFmpeg (excerpts at another speed, turntable or key-locked, filtered
 and encoded) under the core's stall timeout, and reuses a render only
 when its receipt holds the same recipe (sources, steps, renderer);
