@@ -316,3 +316,14 @@ and R3 stays as an opt-in value, recommended, with what adopting it
 would need; the default does not change. If none meets R2, the option
 stays only if a value is worth keeping for a later registration, else
 it leaves the tree with a review.
+
+## Running now
+
+- 03:07: the screening (`work/s98/screen.sh`, tmux `s98-screen`, logs
+  `work/s98/logs/screen-*.log`) and the confirmation's ladder and
+  version 1 runs on seeds 2035 and 2036 (`work/s98/fresh-base.sh`, tmux
+  `s98-fbase`, logs `work/s98/logs/fresh-*.log`; not read until the
+  candidate's fresh runs finish). Queue log `work/s98/logs/queue.log`.
+- Next, after the screening: `work/s98/proto.sh 40 10` and
+  `work/s98/proto.sh 60 10` (tmux `s98-p40`, `s98-p60`), and
+  `work/s98/nas.sh` (tmux `s98-nas`, one NAS index at a time).
