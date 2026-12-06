@@ -24,5 +24,7 @@ for scope and rules.
   invariant engine)
 - [x] 5. Reproduction note extended
 - [x] 6. Roadmap, notes "Session 99", status
-- [ ] 6. Numbers check (Codex); `scripts/check.sh`; `git status` clean;
-  `WORK-DONE`
+- [x] 6. Numbers check (Codex `gpt-6.2-sol`, high; D6); `scripts/check.sh`
+  green with `NO_GRAPHICS=1` (one test of the crates fails on this
+  worktree's long path without it: notes "Final checks"); `git status`
+  clean; `WORK-DONE`

@@ -765,3 +765,4 @@ UnmixDB; no engine changed.
   of its misses get no line naming the right excerpt (0422).
 - Stores of the same files differ between runs, and processes sharing
   one LMDB store fail (0420); repeats move single plays, not counts.
+- Final checks are in the notes, section "Session 99".

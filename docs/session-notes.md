@@ -4090,6 +4090,23 @@ variants, with a printed time factor of 0.83).
 3. `scripts/check.sh`: see "Final checks". No crate changed, so no
    regression was needed.
 
+### Final checks
+
+- `scripts/check.sh` failed one test in this worktree,
+  `catalog::fallback_tests::a_partial_library_scan_never_falls_back_to_all_records`
+  (log `work/s99/logs/check.log`): miette's graphical report wraps
+  the error at 80 columns, and this worktree's path (75 characters,
+  against session 97's 68) moves the break into the phrase the test
+  looks for. This is the defect of the test that session 92 met; it
+  does not depend on this session's changes, and this session writes
+  no code in `crates/`. With `NO_GRAPHICS=1` (miette's plain handler)
+  the test passes, and the whole `scripts/check.sh` is green (every
+  Rust test, 115 Python tests; `work/s99/logs/check-no-graphics.log`).
+  The test should be made independent of the path's length in a
+  session that may change the crates.
+- No crate changed, so no regression was run. `~/.panako` does not
+  exist; nothing was written to the home directory.
+
 ### Open questions
 
 - Why two stores of the same files differ, and why some windows of an
