@@ -19,11 +19,15 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   path-length test fixed; tests; review (Codex, D6); commit
 - [x] 3. The registration committed before any scored run; experiment
   0431
-- [ ] 4. Runs: 262 tracks and NAS scale inside and outside the old
+- [x] 4. Runs: 262 tracks and NAS scale inside and outside the old
   range, the null, the cost; UnmixDB's open half (seen); the outcome
-- [ ] 5. Experiments 0432 and up, each written before the next; numbers
-  check (review)
-- [ ] 6. Roadmap (item and queue item 12), design note, `AGENTS.md`,
-  notes "Session 100", status; final checks (`check.sh`, both `regress
-  --strict` identical with `s100-final`, the default's reports equal to
-  session 98's, digests unchanged); commit
+  (version 1 meets its registration, quota 40 fails R1(b) and C1 at NAS
+  scale; brief D10, D12)
+- [x] 5. Experiments 0432-0435, each written before the next; numbers
+  check (Codex, D11), corrections applied; the NAS cost repeats cut
+  (D7, D8)
+- [x] 6. Roadmap (item and queue item 12), decisions queue item 13,
+  design note section 10, `AGENTS.md`, notes "Session 100", status;
+  final checks (`check.sh`, both `regress --strict` identical with
+  `s100-final`, the default's reports equal to session 96's and 98's,
+  digests unchanged); commit

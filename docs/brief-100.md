@@ -320,13 +320,31 @@ and 2035; R3 on 2037; R4), UnmixDB (R5). Scripts `work/s100/q262.sh`,
   is confident at the other eight speeds with and without the option.
   The bar is as registered and is reported as failed; the remaining
   runs go on as registered.
+- **D11 (07:00): the numbers check** (Codex `gpt-6.2-sol`, high,
+  read only) compared experiments 0430-0435, the notes, the roadmap,
+  the decisions queue and the status entry with the saved reports. The
+  registered results R1-R3 and UnmixDB's counts reproduced. Corrected:
+  the ladder's key-lock counts per speed in 0432 (the total, 386, was
+  right); shares in 0430 (0.27 or more from 0.84 to 1.25, 0.18 or more
+  over 0.80-1.30, so "a fifth or more" became "0.18 or more"); the
+  352-hit median is version 0's under key lock (63-92 hits at the
+  ends); seed 2035 holds 80 recordings; quota 40's strongest class
+  (iii) on seed 2037 is 34 hits; the VIP of D10 is also found without
+  the option, at -8.37% with 118 hits, so the text no longer says only
+  the wider grid reaches it; the ladder's cost over exactly 0.80-1.30 is
+  given from the measured cost per rung; claims of causes that a run
+  does not isolate were weakened. The registration above stays as
+  committed; two of its descriptive figures were wrong, which changes
+  no bar: the 262-track R1 runs hold 4,080 queries per profile (not
+  2,160) of 76-79 recordings per seed, and key lock keeps 0.18 and 0.21
+  at 0.75 and 1.35.
+- **D12 (07:35): the NAS cost.** One A B pair per profile (D8), one
+  thread, 90 queries of seed 2031: version 1 2.06 s without the option,
+  2.97 s with it (1.44 times, C1 holds against 1.5); quota 40 4.19 s and
+  7.97 s (1.90 times, C1 fails). Quota 40 thus fails two bars (R1(b),
+  C1). Times are indicative: the machine was shared.
 
 ## Running now
 
-- 05:28: `tmux` sessions `s100-q262` (`work/s100/q262.sh`, then
-  `qunmix.sh`) and `s100-qnas` (`work/s100/qnas.sh`), 12 jobs each,
-  build `s100-b`; logs `work/s100/logs/<run>.log`, progress in
-  `work/s100/logs/queue.log` (a run whose log ends in `exit 0` is
-  skipped on a restart). Reports: `work/s100/w262/reports/`,
-  `work/s100/nas/reports/`, `work/s100/unmix/`, cost copies
-  `work/s100/cost/`. Seed 2037's panel: `work/s100/panels/`.
+- Nothing (07:45): every `s100-` run has ended and its `tmux` session
+  is closed. Logs stay in `work/s100/logs/`.

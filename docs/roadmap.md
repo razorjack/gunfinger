@@ -206,8 +206,17 @@ Each session takes the first item it can do without a pending decision.
     fresh ones under a NAS rule of 128 hits, with no loss at 262 tracks
     (5,018 right, 0 wrong, 87 related), at twice the index; recommended
     (decisions queue item 12).
-    Next: the user's decision on quota 40; then a rule that weighs
-    windows or a minimum span on it, registered on fresh seeds at NAS
+    *Session 100 (0430-0435):* the hashes keep 0.18 or more of their native hits from 0.80 to 1.30 on a turntable and under key lock
+    (0430); an opt-in search over 0.80-1.30 (`--invariant-speeds`,
+    the hits' own time factors choose the slopes) met its registration
+    for version 1 (fresh seed 2037 past 8%: 450 and 414 of 480 at 262
+    tracks, no answer lost inside, the strongest detection without a known relation unchanged, 1.21 times the search at 262 tracks and 1.44 at NAS scale;
+    UnmixDB 57 of 208 plays past 8% against Panako's 40-42) and failed
+    it for quota 40 at NAS scale by one related detection and 1.90
+    times the search (0435).
+    Next: the user's decision on quota 40 and on the wider range
+    (decisions queue items 12 and 13); then a rule that weighs
+    windows or a minimum span, registered on fresh seeds at NAS
     scale ("The invariant engine").
 
 Demoted until new evidence addresses their recorded failures: another
@@ -517,7 +526,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   version 1 (`query-dense`) the default under its 262-track rule, and its
   NAS-scale rule registered and failed by one query (session 96); a
   reference quota of 40 measured, confirmed on fresh seeds at NAS scale
-  and recommended, opt-in (session 98).* A
+  and recommended, opt-in (session 98); the reach past 8% measured and
+  a search over 0.80-1.30 registered, met for version 1, opt-in
+  (session 100).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -662,10 +673,28 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   cost cap (48.67 postings per second). Quota 40 is recommended as the
   next version (decisions queue item 12); The Nine's Evol Intent VIP
   stays confident under every profile.
-  Next: the user's decision on quota 40 (decisions queue item 12); then
-  a NAS-scale rule that weighs windows or a minimum span on the denser
-  reference, registered on fresh seeds (2037 up); event points refined
-  below a bin.
+  *Session 100 (0430-0435):* without a search, 0.18 or more of the native true hits survive from 0.80 to 1.30 for both playbacks and both
+  profiles; a turntable's reach is set by the band field `f̃1`, then the
+  partner box, key lock's by the event points found again and the box
+  (0430). `--invariant-speeds 0.80..1.30` (opt-in) fits lines on the
+  ladder's grid over the range at the slopes the hits' own time factors
+  admit, the same lines as every slope. Version 1 met every registered
+  bar: inside the old range no confident answer lost or added (4,080 queries at 262
+  tracks, 1,440 at NAS scale), the strongest class (iii) detection unchanged (77 with and without), past 8% on fresh seed 2037 450 and 414 of 480
+  (turntable, key lock) at 262 tracks and 455 and 417 at NAS scale with no
+  confident detection without a known relation, 1.21 times the search at 262 tracks and 1.44 at NAS scale;
+  the ladder at 0.70-1.30 finds 480 and 386 at 3.8 times its search.
+  Quota 40 failed R1(b) at NAS scale by one detection (The Nine's Evol
+  Intent VIP at -8%, 128 hits, past the ladder's end) and C1 (1.90
+  times the search). On UnmixDB's
+  open half (seen) version 1 finds 57 of the 208 plays past 8% (14
+  before; Panako 40-42), loses none within 8%, makes no wrong entry
+  (0434). The option stays, opt-in (decisions queue item 13).
+  Next: the user's decisions on quota 40 and the wider range (decisions
+  queue items 12 and 13); then a NAS-scale rule that weighs windows or
+  a minimum span, registered on fresh seeds (2038 up); event points
+  refined below a bin; for reach past 0.80-1.30, the band field `f̃1`
+  (0430).
   Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383,
   0390-0393, 0410-0413; 0001, 0014, 0150.
 
@@ -765,7 +794,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   16-17 minutes per run. It does not replace real positive controls.
 - **Public DJ-mix datasets and per-second scoring.** *UnmixDB's open
   half measured (session 97, 0400-0403) and Panako run on it (session
-  99, 0420-0422); its kept half waits for the user's decision
+  99, 0420-0422) and with the invariant engine's search over 0.80-1.30
+  (session 100, 0434: version 1 2,832 whole plays, 57 of the 208 past
+  8%); its kept half waits for the user's decision
   (decisions queue item 9); Mixotic not downloaded.*
   Split by set (brief 97, D1): sets 044, 222, 281 open, 123, 230, 275
   kept unextracted. `gunfinger-eval external-mixes` scores the open

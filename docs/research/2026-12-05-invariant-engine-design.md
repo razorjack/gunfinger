@@ -438,8 +438,8 @@ hash's time parameters (§3-4); Six (2021) fits a regression and shows
 queries modified by 84% to 116% (figure 2). The 0.8-1.2 factor range of
 the authors' software is its documented configuration (session 99).
 
-**What bounds the hashes** (experiment 0430, no search). A fifth or
-more of the native true hits survive from 0.80 to 1.30, for turntable
+**What bounds the hashes** (experiment 0430, no search). A share of
+0.18 or more of the native true hits survives from 0.80 to 1.30, for turntable
 and key lock, version 1 and quota 40 alike. On a turntable the band
 field `f̃1` sets the reach (a shift of `72 log2 s` bins against bands of
 45 bins changes it for half the triplets at 0.80 and 1.25), then the
@@ -450,7 +450,7 @@ not a bound (at most 4% of triplets leave it).
 
 **The option** (`invariant::SpeedRange::Wider(SpeedGrid)`, harness
 `--invariant-speeds SLOWEST..FASTEST`; off by default). The ladder's grid,
-0.4% apart, extended over the range; its speeds within 0.92-1.08 are the
+0.4 percentage points apart, extended over the range; its speeds within 0.92-1.08 are the
 ladder's bit for bit. A hit already carries its own time factor, the
 triplet's span in the reference over its span in the query (2014,
 §2.6, step 6), read to a step at each end, so good to 1-2% at the usual
@@ -463,3 +463,11 @@ order, so the lines are exactly those of trying every slope of the
 grid; the acceptance rule, the tolerances and the chains are
 unchanged. With the option off every slope of the ladder is tried as
 before.
+
+**Outcome** (experiments 0431-0435). Over 0.80-1.30 version 1 met its
+registration: the same confident answers inside the old range, the
+strongest detection without a known relation unchanged, most fresh
+queries past 8% answered, 1.21 times the search at 262 tracks and 1.44
+at NAS scale (the ladder: 3.81 times on 302 rungs). Quota 40 failed at
+NAS scale (one related detection, 1.90 times the search). The option
+stays opt-in (decisions queue item 13).
