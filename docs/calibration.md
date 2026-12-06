@@ -79,8 +79,9 @@ by 0304's procedure pooled over both profiles at 262 tracks and at NAS
 scale on seen data (a collision: version 1's strongest detection of no
 known relation at NAS scale, 77 hits in 2 windows, above its weakest
 right answer, 43; 0450). In quota-scaled hits the four rules derived one
-by one are 50 and 50 at 262 tracks and 67 and 64 at NAS scale: the
-quota's ratio removes the density, and the size remains. Registered and
+by one are 50 and 50 at 262 tracks and 67 and 64 at NAS scale: on
+these configurations the quota's ratio brings the profiles' rules
+close, and the size remains. Registered and
 met on fresh sweep seeds 2042 and 2043 at both sizes and fresh mixes of
 seed 2044: no confident detection of no known relation, no sweep answer
 lost against any configuration's own rule, 1 and 2 of 168 mix plays
@@ -88,8 +89,9 @@ lost, no wrong entry (0451). Its costs: on the seen 262-track protocol
 it loses 61 and 78 answers against 50 and 100 (mostly damaged `robust`
 queries; 0450), and it does not carry over to UnmixDB's open half, where
 quota 40 still finds fewer whole plays than version 1 (2,567 against
-2,734, no wrong entry), because a denser reference gives 1.52 times the
-hits there against 1.74 on drum and bass (0452). Adopting it would need
+2,734, no wrong entry), where a denser reference gives a median 1.52 times
+the hits against 1.74 on the fresh drum and bass sweeps (0452, the
+cause not isolated). Adopting it would need
 the engine to compute the scaled count (`INVARIANT_RULE` per quota) and
 an ADR if the product ever used this engine; no default changed (0453).
 

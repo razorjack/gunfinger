@@ -229,7 +229,7 @@ Bars, for each profile:
   per seed against 50, the rule it keeps.
 - **F3**: at 262 tracks, at most 5 right answers lost against the own
   rule (50; 100) over both seeds' 1,080 indexed queries (stage one: 5
-  and 2 of 3,240 indexed sweep queries).
+  and 2 of 3,060 indexed sweep queries).
 - **F4**: on the mixes of seed 2044, plays confident under A58 at least
   those under the own rule minus 3, and no wrong entry (a confident
   detection overlapping no play of its cluster).
@@ -322,6 +322,27 @@ Reported beside them: each profile's whole plays under A58 against B.
   same-title file overlapping a play as a wrong entry, as registered,
   where the harness's scorer would credit it; any such entry is named.
   Stage one's numbers are unchanged by the fixes.
+
+- **D6 (08:07): a panel file written into the main checkout.** The
+  generated-mix runs of seed 2044 (07:24) were started without
+  `--panels`, so the harness wrote their held-out draw to the main
+  checkout's `docs/panels/sweep-seed-2044.json` (untracked). `regress
+  --strict` digests that directory, and session 101's two final
+  regressions (07:59, 08:05) failed on it ("provenance (panels)
+  incomparable", every detection identical). Found in session 100's
+  notes during the numbers check; the file (SHA-256 `b4109193b0e9...`)
+  was moved to `work/s102/panels/` at 08:07 and session 101 was told by
+  message. The mixes' reports do not depend on where the panel lies.
+- **D7 (08:10): the numbers check (Codex `gpt-6.2-sol`, high)**
+  reproduced every table and the ad-hoc figures; corrections taken: the
+  collision's evidence named per candidate (0450), two wrong scan
+  entries under D (one under DA), the related counts named as queries,
+  the quota-40 figure in 3 windows as 62 hits (31 scaled), the NAS
+  comparison against 50 (one seen answer), the registration times as
+  commit and run times, the ratio analysis labelled as not isolating its
+  cause, "removes the density" replaced by "brings the rules close",
+  F3's seen denominator 3,060, the handoff's seed 2044 seen by the two
+  invariant profiles only.
 
 ## Running now
 

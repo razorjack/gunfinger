@@ -494,8 +494,8 @@ in scaled hits. Hits as a share of the query's triplets, hits against
 fields no report holds (triplets and hits per window, postings read per
 query), and were left for a later session.
 
-**Outcome** (experiments 0450-0453). The quota's ratio removes the
-density: in scaled hits the derived rules are 50 and 50 at 262 tracks,
+**Outcome** (experiments 0450-0453). The quota's ratio brings the
+profiles' rules close: in scaled hits the derived rules are 50 and 50 at 262 tracks,
 67 and 64 at NAS scale. One threshold, 58 scaled, set by the hardest
 configuration (version 1 at NAS scale), met its registration on fresh
 sweeps at both sizes and fresh mixes, and costs 61-78 seen answers at
@@ -505,7 +505,7 @@ drum and bass), so quota 40 still finds fewer plays than version 1. The
 ratio to the runner-up compares a track in a mix with its neighbour
 across the transition and fails there. Every pooled derivation collided
 on a detection of no known relation with hits in 2 windows (77 hits;
-41 in 3 windows): 0304's procedure doubles the strongest false
+41 in 3 windows, 31 scaled under quota 40): 0304's procedure doubles the strongest false
 detection whatever its windows, so the window condition, which
 separates the classes, never enters the threshold. A count required in
 each of 3 windows is the candidate this leaves open; it needs hits per

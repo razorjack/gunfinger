@@ -4359,7 +4359,7 @@ only.
 | | v1 262 | q40 262 | v1 NAS | q40 NAS |
 |---|--:|--:|--:|--:|
 | Own rule, hits (scaled) | 50 (50) | 100 (50) | 67 (67) | 128 (64) |
-| Seen, A58: right lost; wrong or class iii; related (0450) | 61; 0; 120 (147) | 78; 0; 65 (87) | 0; 0; 69 (59) | 0; 0; 65 (61) |
+| Seen, A58: right lost; wrong or class iii; queries naming a related version (0450) | 61; 0; 120 (147) | 78; 0; 65 (87) | 0; 0; 69 (59) | 0; 0; 65 (61) |
 | Fresh 2042-2043, A58: lost; class iii (0451) | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
 | Fresh mixes 2044, A58: plays (own); wrong | 155 (156); 0 | 156 (158); 0 | | |
 | UnmixDB (seen), A58: whole plays (own); wrong (0452) | 2,734 (2,789); 0 | 2,567 (2,644); 0 | | |
@@ -4367,11 +4367,20 @@ only.
 - Every pooled derivation collided on version 1 at NAS scale: Bad
   Company - Bullet Time (Maldini VIP) [CUT] on The Nine, 77 hits in 2
   windows, against the weakest right answer, 43 (seed 2036). In 3
-  windows the strongest detection of no known relation is 41 (31
-  under quota 40).
+  windows the strongest detection of no known relation is 41 (quota
+  40: 62 hits, 31 scaled).
 - The ratio to the runner-up compares a track in a mix with its
-  neighbour across the transition: as defined it fails on mixes and
-  scans, not on sweeps.
+  neighbour across the transition, so as defined it fails on mixes and
+  scans; in version 1's NAS sweeps it also made 4 detections of no
+  known relation confident.
+
+- A panel file in the main checkout (brief D6): the generated-mix runs
+  of seed 2044 were started without `--panels`, so the harness wrote
+  `docs/panels/sweep-seed-2044.json` there (untracked); session 101's
+  two final `regress --strict` runs failed on it ("provenance (panels)
+  incomparable", every detection identical). It was moved to
+  `work/s102/panels/` at 08:07 and session 101 was told. Any harness
+  run that draws panels needs `--panels` outside `docs/panels/`.
 
 ### Handoff for the next session
 
@@ -4387,8 +4396,8 @@ only.
    `fresh.json`, `fresh.txt`; `unmixdb.json`, `unmixdb.txt`; panels
    `work/s102/panels/`; queues `fresh-262.sh`, `fresh-nas.sh`; logs
    `work/s102/logs/`.
-4. Seeds 2042 and 2043 (sweeps) and 2044 (generated mixes) are now seen
-   by the ladder, version 1 and quota 40; the next unused sweep seeds are
+4. Seeds 2042 and 2043 (sweeps) are now seen by the ladder, version 1
+   and quota 40, and generated-mix seed 2044 by version 1 and quota 40; the next unused sweep seeds are
    2045 and up (2036-2041 had panels drawn in session 65).
 5. Next: write hits per window (and the query's triplets per window)
    beside the invariant reports behind an opt-in flag, and register a
