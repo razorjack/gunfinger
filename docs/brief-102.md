@@ -198,7 +198,7 @@ and 0411 (`work/s96/p-v1`, `work/s98/p-quota-40`), counted as
 `work/s101/at_rule.py` counts it; at NAS scale the seen sweeps and
 version 1's scans.
 
-## The registration (step 3; frozen at 07:55, before any fresh render)
+## The registration (step 3; frozen at 07:19, before any fresh render)
 
 Stage one (0450): no candidate with one threshold did as well as the
 rules per configuration; A came closest (no wrong answer and no class
@@ -238,6 +238,28 @@ A58 holds as a candidate statement of the rule if F1-F4 hold for both
 profiles. Reported beside the bars, not bars: right answers gained,
 confident class (ii) detections, related versions named.
 
+## UnmixDB's open half (step 4; registered at 07:30, before its reports are read)
+
+Seen data: both profiles have searched sets 044, 222 and 281 (0401,
+0434), and no rule was ever set on them; nothing in stage one or in
+A58's derivation read them. No new search: A58 is applied to the saved
+hits and windows of version 1's report of 0401
+(`work/s97/runs/dense`, made under 50) and quota 40's of 0434 without
+the wider range (`work/s100/unmix/q40-off`, made under 100), beside each
+under its own 262-track rule (B), by `rule_candidates.py table
+work/s102/unmixdb.json A=58`: a whole play (unmixdb_tables's truth) is
+found when a detection of its file overlapping it passes; a wrong entry
+is a detection that passes and overlaps no play of its file. Before
+A58 is applied, B must reproduce 0401's and 0434's counts (2,789 and
+2,644 whole plays, 0 wrong); otherwise the counting is fixed first and
+said so.
+
+What counts as carrying over (both):
+- **U1**: under A58 quota 40 finds at least as many whole plays as
+  version 1 (B: 2,644 against 2,789).
+- **U2**: no wrong entry under A58 for either profile.
+Reported beside them: each profile's whole plays under A58 against B.
+
 ## Plan with times
 
 | Time | Step |
@@ -267,7 +289,7 @@ confident class (ii) detections, related versions named.
   is 67**, the rule derived and registered for that size (0391), with
   50, the rule version 1 kept, reported beside it.
 
-- **D4 (07:40): step 1's review (Codex `gpt-6.2-sol`, high), nine
+- **D4 (07:17): step 1's review (Codex `gpt-6.2-sol`, high), nine
   findings, before the commit; none of the candidates had been scored.**
   Taken: the shared panels' runner-up now uses the other library's
   clusters (defect 1); the 262-track scans' wrong answers are the
