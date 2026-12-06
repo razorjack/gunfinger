@@ -198,6 +198,46 @@ and 0411 (`work/s96/p-v1`, `work/s98/p-quota-40`), counted as
 `work/s101/at_rule.py` counts it; at NAS scale the seen sweeps and
 version 1's scans.
 
+## The registration (step 3; frozen at 07:55, before any fresh render)
+
+Stage one (0450): no candidate with one threshold did as well as the
+rules per configuration; A came closest (no wrong answer and no class
+(iii) detection confident in any configuration; 61 and 78 answers lost
+at 262 tracks, none at NAS scale). D and DA failed on seen data (a wrong
+scan entry at 262 tracks, 4 class iii detections at NAS scale under D,
+16-18 mix plays lost), so A is frozen alone.
+
+**Frozen rule A58**: a detection is confident when its hits on one chain
+times 20 over the reference's quota reach **58** and it has hits in 3
+windows or more: version 1 (quota 20) 58 hits, quota 40 116 hits. One
+threshold for both profiles and both sizes.
+
+Fresh data, each run once (D2): sweep seeds 2042 and 2043 at 262 tracks
+and at NAS scale, panels drawn by the ladder's 262-track sweep
+(`work/s102/fresh-262.sh`, `fresh-nas.sh`); generated mixes of seed 2044
+(16 mixes) at 262 tracks. Version 1 runs under 50 at 262 tracks and at
+NAS scale, quota 40 under 100 and 128; A58 is applied to the saved hits
+and windows by `rule_candidates.py table work/s102/fresh.json A=58`
+(a configuration marked fresh, so no threshold can be derived from it).
+Classes: session 96's, with the fresh ladder reports as witness.
+
+Bars, for each profile:
+- **F1**: no confident class (iii) detection under A58 on either fresh
+  sweep seed, at 262 tracks or at NAS scale.
+- **F2**: at NAS scale, no right answer lost against the profile's own
+  NAS rule (67; 128) on either seed, and for version 1 at most 2 lost
+  per seed against 50, the rule it keeps.
+- **F3**: at 262 tracks, at most 5 right answers lost against the own
+  rule (50; 100) over both seeds' 1,080 indexed queries (stage one: 5
+  and 2 of 3,240 indexed sweep queries).
+- **F4**: on the mixes of seed 2044, plays confident under A58 at least
+  those under the own rule minus 3, and no wrong entry (a confident
+  detection overlapping no play of its cluster).
+
+A58 holds as a candidate statement of the rule if F1-F4 hold for both
+profiles. Reported beside the bars, not bars: right answers gained,
+confident class (ii) detections, related versions named.
+
 ## Plan with times
 
 | Time | Step |
