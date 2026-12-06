@@ -10,18 +10,19 @@ for scope and rules.
   session rules, ADR 0026, brief 90 and notes "Session 90", experiments
   0310-0313 and 0400-0403, notes "Session 97", the reproduction note)
 - [x] The run folder, both stores, the self-check on 3 references (D1-D3)
-- [~] Brief, checklist, `CLAUDE.md`'s item 17 extended; commit
+- [x] Brief, checklist, `CLAUDE.md`'s item 17 extended; commit
 
 ## Steps
 
-- [~] 1. The registration, committed before any mix is queried
-- [ ] 2. The runs: defaults and T' over the 1,212 mixes; R1 and R2 on
-  the fixed sample
-- [ ] 3. The scoring script and its test; review (Codex `gpt-6.2-sol`,
-  high); fixes; commit
-- [ ] 4. Experiments 0420 (registration and setup), 0421 (the table by
+- [x] 1. The registration, committed before any mix is queried (`74b10fe`)
+- [x] 2. The runs: defaults and T' over the 1,212 mixes; R1 and R2 on
+  the fixed sample (D4: one store copy per worker)
+- [x] 3. The scoring script and its test; review (Codex `gpt-6.2-sol`,
+  high); fixes; commit (`a142d88`, D5)
+- [x] 4. Experiments 0420 (registration and setup), 0421 (the table by
   setting and variant), 0422 (misses and the differences from the
   invariant engine)
-- [ ] 5. Reproduction note extended
-- [ ] 6. Roadmap, notes "Session 99", status; numbers check (Codex);
-  `scripts/check.sh`; `git status` clean; `WORK-DONE`
+- [x] 5. Reproduction note extended
+- [x] 6. Roadmap, notes "Session 99", status
+- [ ] 6. Numbers check (Codex); `scripts/check.sh`; `git status` clean;
+  `WORK-DONE`

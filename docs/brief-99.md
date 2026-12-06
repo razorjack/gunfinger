@@ -335,3 +335,16 @@ to 8%, at 0% 55 of 60 lossless queries; 138 of 154 generated-mix plays,
   `s99-runs` (log `work/s99/logs/main.log`; about 45 mixes a minute per
   setting under a load average of 20-40, so the main runs end near
   03:32 and R1 and R2 a few minutes later).
+- **04:06.** The queue ended (`exit 0`; main runs 03:04-03:59, R1 and R2
+  to 04:06, under a load average of 20-70). Every call ended `exit 0`
+  with all its windows; the store copies were unchanged and the query
+  cache empty afterwards. Scored after `a142d88`.
+
+## Outcome
+
+Experiments 0420 (registration and setup), 0421 (the table by setting
+and variant beside 0401's columns; the variation between runs) and
+0422 (misses, and the counts beside the invariant engine's). Defaults
+2,505 and T' 2,543 of 3,573 whole plays at 13, no wrong entry; ladder
+2,368, v0 2,796. P1-P4, P7 and P8 hold; P5 fails narrowly and P6 fails
+twice (0421). Nothing was cut from the plan.

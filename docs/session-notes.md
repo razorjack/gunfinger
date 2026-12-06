@@ -121,6 +121,7 @@ that holds it.
 - "Session 95" (2026-12-05): the confirmation pass as a revised candidate with a share condition and 2 windows, failed on fresh panels and removed. `this file`
 - "Session 96" (2026-12-06): the invariant engine's version 1, and what sets its bar at NAS scale. `this file`
 - "Session 97" (2026-12-06): UnmixDB's open half, the first scores a reader can reproduce. `this file`
+- "Session 99" (2026-12-06): Panako 2.1 on UnmixDB's open half, beside the two engines. `this file`
 
 
 ## Session 70
@@ -4026,3 +4027,73 @@ unchanged. Timings shared the machine with session 96.
   as resampled ones was not traced; the hash's design note
   (`docs/research/2026-12-05-invariant-engine-design.md`) is where to
   start.
+
+## Session 99
+
+Brief `docs/brief-99.md` (the prompt, D1-D5, the registration),
+checklist `docs/session-99-checklist.md`, experiments 0420-0422, the
+reproduction note's section "Panako 2.1 beside the engines". Branch
+`s99-panako-unmixdb`, beside session 98 on master. A benchmark session
+under ADR 0026: Panako `f1248f7` unmodified, nothing of it committed.
+
+### What changed
+
+- `scripts/analysis/panako_unmixdb.py` (Panako's `monitor` output and
+  `truth.tsv` scored as 0401 counts, with named differences; refuses
+  incomplete runs and the kept sets) and `test_panako_unmixdb.py`.
+  No Rust code, store, rule or baseline changed.
+- Reviews: Codex `gpt-6.2-sol` (high) before `a142d88` (D5); the
+  numbers check of the documents (below).
+
+### Results (0421, 0422; 3,573 whole plays of 117 recordings)
+
+| | ladder | v0 | Panako D | Panako T' |
+|---|--:|--:|--:|--:|
+| Whole plays found (at 13 for Panako) | 2,368 | 2,796 | 2,505 | 2,543 |
+| Without distortion, of 2,664 | 2,236 | 2,400 | 2,214 | 2,238 |
+| Wrong entries | 0 | 0 | 0 (8 below 13) | 0 (7 below 13) |
+
+Every wrong entry below 13 names Andreas Florin's "Anxious" for its
+Steve Pain remix or the reverse. Panako finds fewer plays than v0 in
+every effect, timescale and speed class within 8%, and more past 8%
+(36-42 of 78 within its factor range 0.8-1.2, against 14). Surprises:
+P5 (bass costs 5.3-6.9 points on the native timescale) and P6 (plays
+8-20% off native found at 46%, and 4 plays at 0.793, outside the
+documented range).
+
+### Findings no experiment holds in full
+
+- Two stores of the same 141 files under the same settings differ (4%
+  of prints, 5 files' durations), and both record about 5% less audio
+  than FFprobe gives (0420, D2). Panako's variation between runs starts
+  at the store; its cause was not traced.
+- Processes sharing one LMDB store fail with `ReadersFullException`
+  (D4); one copy of the store per worker avoids it.
+- Repeats on 122 mixes moved 1 play each way (same store) and none
+  (other store), while 48-51 mixes printed other rows (0421).
+
+### Handoff
+
+1. Scratch `work/s99/` (main checkout): `run/` (the jar, its
+   configuration, the launcher), `db/` (`refs-defaults`,
+   `refs-tprime`, the worker copies `-w0`..`-w5`, caches), `out/` and
+   `logs/` per run (`defaults`, `tprime`, `r1-defaults`,
+   `r2-defaults-store2`, `selfcheck-monitor`), `scripts/` (`run.sh`,
+   `main.sh`), `lists/` (shards and the sample), `scores/`
+   (`tables.md`, `tables.json`, `compare-defaults.json`),
+   `failed-readers/` (D4's stopped run, unscored).
+2. The kept half (sets 123, 230, 275) is still unextracted; a
+   confirmation there, with Panako beside the engines, is the user's
+   decision (decisions queue item 9).
+3. `scripts/check.sh`: see "Final checks". No crate changed, so no
+   regression was needed.
+
+### Open questions
+
+- Why two stores of the same files differ, and why some windows of an
+  excerpt fail to match the excerpt itself (D3), would need Panako's
+  code, which ADR 0026 keeps out of these sessions.
+- Panako misses 887 plays (D) with no line naming the right excerpt,
+  339 of them at native speed; whether the 7 s of prints per 10 s window
+  (`monitor`'s defaults) limit it was not tested, since that would tune
+  on UnmixDB.

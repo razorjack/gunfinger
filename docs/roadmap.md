@@ -588,7 +588,10 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   0 there): a stricter first filter, a saved index; (6) a second pass
   over the event points, measured by session 94 (below); (7) a
   cheaper transform and a leaner posting; (8) the authors' documented
-  configuration beside ours, once session 90's benchmark is in.
+  configuration beside ours, once session 90's benchmark is in. On
+  UnmixDB (session 99, 0421-0422) Panako finds 2,505-2,543 whole plays
+  against version 0's 2,796: fewer in every effect and timescale within
+  8%, more past 8% (36-42 against 14, within its factor range 0.8-1.2).
   *Session 94 (0360-0365):* the confirmation pass (the reference's event
   points predicted at each line's alignment and looked for in the query
   within ±2 steps and ±1 bin, less the median of four decoys at ±5.0 and
@@ -741,8 +744,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   plays, the fault's placement) and fades on the blend. Cost: about
   16-17 minutes per run. It does not replace real positive controls.
 - **Public DJ-mix datasets and per-second scoring.** *UnmixDB's open
-  half measured (session 97, 0400-0403); its kept half waits for the
-  user's decision (decisions queue item 9); Mixotic not downloaded.*
+  half measured (session 97, 0400-0403) and Panako run on it (session
+  99, 0420-0422); its kept half waits for the user's decision
+  (decisions queue item 9); Mixotic not downloaded.*
   Split by set (brief 97, D1): sets 044, 222, 281 open, 123, 230, 275
   kept unextracted. `gunfinger-eval external-mixes` scores the open
   half's 3,573 whole plays (117 recordings): no confident wrong entry
@@ -750,9 +754,11 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   `query-dense` 2,789; per second 64.3%, 70.7%, 71.7% correct. Misses:
   speeds past 8% (208 plays), distortion, and for the ladder hit counts
   short of its rule (800 possible, most of them distorted); 31 plays are silent
-  renders (D6). Reproduction: `docs/research/2026-12-06-unmixdb-reproduction.md`.
-  Next: Panako on `work/s97/lists/`, then, if
-  the user decides, one registered confirmation on the kept half.
+  renders (D6). Panako 2.1, untuned (0421): defaults 2,505 (70%),
+  session 90's T' 2,543 (71%), no wrong entry at a score of 13.
+  Reproduction: `docs/research/2026-12-06-unmixdb-reproduction.md`.
+  Next: if the user decides, one registered confirmation on the kept
+  half, Panako included.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds
@@ -815,6 +821,8 @@ One line per finished or closed item; the history is in
   (0130, 0131, 0150) and tuned in session 90 on the Linux machine
   (0310-0313): tuned on one seed it recalls 55-69% of the other seeds'
   queries (defaults 51-65%; Gunfinger 100%); lossless queries add a
-  little, and recall falls away from 0% speed. A large Panako run stays
+  little, and recall falls away from 0% speed. On UnmixDB's open half
+  (session 99, 0420-0422) it finds 70-71% of whole plays (ladder 66%,
+  invariant engine 78%), with no wrong entry at 13. A large Panako run stays
   demoted. An engine of our own after the same papers is "The invariant
   engine" under "Matching" (ADR 0026).
