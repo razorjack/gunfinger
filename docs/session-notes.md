@@ -4001,6 +4001,22 @@ invariant engine (window condition 2.1-2.4%).
    (decisions queue item 9), with the systems frozen and a registration
    written first.
 
+### Final checks
+
+After merging master at `5f31356` (session 96's last commit; only
+`docs/session-notes.md` and `docs/status.md` conflicted, both kept),
+with `work/bin/s97-final/` (`work/s97/scripts/final.sh`, logs
+`work/s97/logs/final-*.log`): `regress session-78-linux --strict` (1:04)
+and `regress session-78-linux-nas --strict` (5:27), each under the
+shared lock, identical; `scripts/check.sh` green (13:12; its CLI test of
+session 92's worktree passed here); the merged build's version 0
+(`--invariant-variant v0`) and default (`query-dense`, version 1) give
+reports equal to S3's and S4's, detection for detection
+(`work/s97/identity/`); the listings of `work/peaks`,
+`work/invariant/peaks-262`, `work/invariant/peaks-nas` and the ladder's
+NAS store unchanged (`work/s97/digests-*.txt`); `docs/pair-verdicts.txt`
+unchanged. Timings shared the machine with session 96.
+
 ### Open questions
 
 - Brandon Plank - The Architect reaches 163 hits in 2 windows during

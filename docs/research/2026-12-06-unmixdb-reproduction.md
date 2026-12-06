@@ -2,9 +2,12 @@
 
 Session 97 scored both engines on the open half of UnmixDB (brief 97,
 experiments 0400-0403). Everything below uses public data and this
-repository at commit `fdaa111` (the build of the scored runs; the
-invariant engine's default profile and rule may change after it);
-nothing reads our private collection. Run the commands in `sh`.
+repository at commit `fdaa111` (the build of the scored runs);
+nothing reads our private collection. Run the commands in `sh`. From
+session 96 on, `--engine invariant` searches version 1 (`query-dense`)
+by default and version 0 is `--invariant-variant v0`, each under its
+own rule; at a later commit, give S3 as `--engine invariant
+--invariant-variant v0` and S4 as `--engine invariant`.
 Times depend on the machine.
 
 ## Data

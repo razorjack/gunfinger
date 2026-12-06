@@ -27,4 +27,5 @@ for scope and rules.
 - [x] 7. Reproduction note `docs/research/2026-12-06-unmixdb-reproduction.md`
 - [x] 8. Roadmap, notes, status, decisions queue item 9; numbers check
   (Codex; D7)
-- [ ] 9. Merge of master after session 96; final checks; `READY-TO-MERGE`
+- [x] 9. Merge of master after session 96 (`5f31356`); final checks;
+  `READY-TO-MERGE`

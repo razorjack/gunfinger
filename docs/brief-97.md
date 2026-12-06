@@ -281,11 +281,12 @@ its review (engine code identical to `08e1c9f`).
   registration's amendments came after the first run; they are in
   `fdaa111` (01:24), before S1 started (01:25).
 
-## Running (01:55)
+## The merge and the final checks (02:28-02:48)
 
-- The early `scripts/check.sh` passed its CLI tests (103 of 103; the
-  path-length failure of session 92's worktree did not occur here).
-- Waiting for session 96 (its `s96-final` build exists; master holds no
-  "Session 96" section yet). Then the merge and
-  `work/s97/scripts/final.sh` under tmux `s97-final` (logs
-  `work/s97/logs/final-*.log`).
+Session 96 finished at `5f31356` (its `s96-final` build, its notes
+section, a clean checkout). Master merged into the branch: only
+`docs/session-notes.md` and `docs/status.md` conflicted, resolved with
+session 96's text first; the code merged without conflict, so no
+review of the merge. Final checks: the session notes, "Session 97",
+"Final checks". Older final builds in `work/bin/` (`s92-final` to
+`s95-final`) are other sessions' and were left in place.
