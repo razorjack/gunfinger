@@ -823,5 +823,6 @@ beside session 100.
   141 of 419 queries named a related version against a bar of 92 under
   their lower derived rule (85); removed, the store kept (0443, 0444).
 - The screening gained two damages, a bass boost and clipping; nothing
-  else of the code changed.
+  else of the code changed. Master (session 100) merged; final checks
+  in the notes.
 

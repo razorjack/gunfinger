@@ -357,11 +357,21 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   (`a_window_whose_decode_writes_nothing_fails_after_the_stall_timeout`,
   a 5 s limit; load average about 30 with the review's build beside it),
   which neither session touched and which passed three times alone.
+  Committed as `8cff221`. Master then gained session 100's final checks
+  (`29fc7c8`, the session notes alone), merged as `467a6c0` with that
+  text before this session's section. The final build `s101-final` is
+  `8cff221`'s, whose code equals `467a6c0`'s.
+
+- **D14 (08:12). The final regressions run again.** The first runs of
+  both `regress --strict` (07:56-08:05) changed no detection but failed
+  on provenance: `docs/panels` held an untracked `sweep-seed-2044.json`
+  that session 102's `mixes --seed 2044` wrote at 07:24 without
+  `--panels` (session 102 told this session so and moved the file to
+  `work/s102/panels/` at about 08:07). Their logs are kept as
+  `final-regress-262.panels.log` and `final-regress-nas.panels.log`, and
+  both regressions run again under the lock.
 
 ## Running now
 
-- 07:48: the merge of master (D13): its review (Codex) and the
-  workspace tests of the merged tree. Then the merge commit, the final
-  build `work/bin/s101-final`, `work/s101/final.sh` (both regressions,
-  the identity checks, digests) and `scripts/check.sh` in tmux
-  `s101-final` and `s101-check`, logs in `work/s101/logs/`.
+- Nothing (08:20). The final checks passed (the notes, "Session 101",
+  "Final checks"); `work/s101/READY-TO-MERGE` names the head commit.

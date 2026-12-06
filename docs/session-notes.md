@@ -4330,7 +4330,7 @@ All with build `s100-final`; times indicative (shared machine).
 ## Session 101
 
 Brief `docs/brief-101.md` (the prompt, the registration R0-R4,
-decisions D1-D12), checklist `docs/session-101-checklist.md`,
+decisions D1-D13), checklist `docs/session-101-checklist.md`,
 experiments 0440-0444. The sixth session of the night's invariant-engine
 run, on branch `s101-partners` beside session 100 on master: every time
 below is indicative only.
@@ -4345,11 +4345,17 @@ below is indicative only.
 - Nothing else: the four partners candidates (`e2f80cb`) and `refined`
   (`21e4a7a`) were built, reviewed, measured and removed (D9, D10), so
   the branch's code differs from master's `06dc3f0` by the damages alone.
+- Master merged twice (`8cff221`, session 100's final state; `467a6c0`,
+  its final checks, documents only): the damages test passes
+  `Speeds::Sweep` to session 100's `renders`, and `event-survival
+  --help` names five damages (D13).
 - Reviews (Codex `gpt-6.2-sol`, high): step 2's code before `e2f80cb`
   (three findings, two taken; D3); step 3's before `21e4a7a` (seven:
   four taken, one already met by D4, two recorded as risks; D6); the partners' removal before
   `c37114c` (one, taken; D9); `refined`'s removal before `df3aa09` (two, one taken; D11); the
-  numbers check before the final commit (below).
+  numbers check before the final commit (23 findings, all taken; D12);
+  the merge of master's code interaction before `8cff221` (one low
+  finding, taken; D13).
 
 ### Results (0441-0444)
 
@@ -4377,7 +4383,8 @@ None new.
 
 ### Handoff for the next session
 
-1. Build `work/bin/s101-final/` (FINAL). Baselines `session-78-linux`
+1. Build `work/bin/s101-final/` (`8cff221`, whose code equals the
+   head's; `gunfinger` `fff92f5c12a0`, `gunfinger-eval` `baa4afd4c467`). Baselines `session-78-linux`
    and `session-78-linux-nas`. Builds `s101-a` (`e2f80cb`) and `s101-b`
    (`21e4a7a`) deleted; the experiments name their commits.
 2. Stores: `work/invariant/peaks-262`, `peaks-nas`, `work/peaks`, the
@@ -4414,5 +4421,22 @@ None new.
 
 ### Final checks
 
-FINALCHECKS
+All with build `s101-final`; times indicative (shared machine).
+
+- `scripts/check.sh` green (07:56-08:12: fmt, clippy for both targets,
+  `cargo test --workspace`, the JavaScript and analysis tests, all
+  passing). Only documents changed afterwards.
+- `regress session-78-linux --strict` and `regress session-78-linux-nas
+  --strict` under `work/regress.lock` (08:12-08:18): every report equal
+  to its baseline's apart from timing. The first runs (07:56-08:05)
+  changed no detection but failed on the panels' provenance, because
+  session 102 had left an untracked panel in `docs/panels`; their logs
+  are kept as `*.panels.log` (D14).
+- The reports equal to session 98's (`work/s101/identity.txt`): version
+  1 sweep 2026 and Stakka, version 0 sweep 2026, and
+  `query-dense+quota-40` sweep 2026 under the rule 100,95.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s101/digests-start.txt` equals `digests-end.txt`).
+- Reviews: Codex `gpt-6.2-sol` (high) throughout (D3, D6, D9, D11, D12,
+  D13); no fallback was needed.
 

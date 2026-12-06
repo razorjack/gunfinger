@@ -21,10 +21,11 @@ for scope and rules.
   (0442, passes); the protocol (0443: fails P3)
 - [x] 4. The outcome by the registration (0444); the partners out of the
   tree (`c37114c`, reviewed), `refined` out (reviewed, D10)
-- [~] 5. Experiments 0440-0444, each written before the next; numbers
-  check (review)
+- [x] 5. Experiments 0440-0444, each written before the next; numbers
+  check (review, D12)
 - [x] 6. Roadmap, design note (§4, §11), `AGENTS.md`, notes "Session
   101", status
-- [ ] 7. The merge of master after session 100; final checks
+- [x] 7. The merge of master after session 100 (`8cff221`, `467a6c0`;
+  D13); final checks
   (`check.sh`, both `regress --strict`, the default's reports, digests);
   `READY-TO-MERGE`
