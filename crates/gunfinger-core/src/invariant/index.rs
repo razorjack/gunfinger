@@ -8,7 +8,7 @@
 //! lies within `RATIO_WINDOW` of the query's.
 
 use super::hash::{
-    BOX_STEPS, EventPoint, HASH_BITS, Partners, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash,
+    BOX_STEPS, EventPoint, HASH_BITS, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash,
     reference_triplets,
 };
 use super::profile::{Profile, Refinement};
@@ -124,9 +124,6 @@ pub struct Index {
     /// a search under another quota would read postings its own design
     /// does not make.
     quota: usize,
-    /// The partners of the design the postings were made under, for the
-    /// same reason.
-    partners: Partners,
     /// Whether the hashes were made of refined places, for the same reason.
     refinement: Refinement,
     assets: Vec<IndexedAsset>,
@@ -200,12 +197,6 @@ impl Index {
     /// (`Design::quota`) when the postings were made.
     pub fn quota(&self) -> usize {
         self.quota
-    }
-
-    /// The partners an anchor took (`Design::partners`) when the postings
-    /// were made.
-    pub fn partners(&self) -> Partners {
-        self.partners
     }
 
     /// The refinement of the event points the hashes were made of
@@ -314,7 +305,6 @@ impl Builder {
         }
         Index {
             quota: profile.hash.quota,
-            partners: profile.hash.partners,
             refinement: profile.refinement,
             assets,
             offsets,

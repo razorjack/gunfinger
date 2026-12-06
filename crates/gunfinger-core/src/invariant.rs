@@ -155,8 +155,8 @@ impl Options {
 }
 
 /// Panics when `index` was built under another profile than `profile` in
-/// any value that shapes its postings or hashes: the quota, the choice of
-/// partners or the refinement. Its postings are then not those
+/// any value that shapes its postings or hashes: the quota or the
+/// refinement. Its postings are then not those
 /// `profile`'s design makes, and reports would name a design the search
 /// did not use.
 fn check_quota(index: &Index, profile: &Profile) {
@@ -164,11 +164,6 @@ fn check_quota(index: &Index, profile: &Profile) {
         index.quota(),
         profile.hash.quota,
         "an index built under one quota is searched under another"
-    );
-    assert_eq!(
-        index.partners(),
-        profile.hash.partners,
-        "an index built under one choice of partners is searched under another"
     );
     assert_eq!(
         index.refinement(),
@@ -703,40 +698,6 @@ mod tests {
         let fingerprints = fingerprints(&front_end.events(&first, 2), &denser);
 
         search(&index, &fingerprints, &denser, 1);
-    }
-
-    #[test]
-    #[should_panic(expected = "built under one choice of partners is searched under another")]
-    fn a_search_refuses_an_index_built_under_other_partners() {
-        let front_end = FrontEnd::new(SMALL);
-        let (first, _, index) = two_tracks(&front_end);
-        let nearest = Profile {
-            hash: hash::Design {
-                partners: hash::Partners::Nearest,
-                ..SMALL.hash
-            },
-            ..SMALL
-        };
-        let fingerprints = fingerprints(&front_end.events(&first, 2), &nearest);
-
-        assert_eq!(index.partners(), hash::Partners::Loudest);
-        search(&index, &fingerprints, &nearest, 1);
-    }
-
-    #[test]
-    #[should_panic(expected = "built under one choice of partners is searched under another")]
-    fn a_census_refuses_an_index_built_under_other_partners() {
-        let front_end = FrontEnd::new(SMALL);
-        let (_, _, index) = two_tracks(&front_end);
-        let halves = Profile {
-            hash: hash::Design {
-                partners: hash::Partners::LoudestPerHalf,
-                ..SMALL.hash
-            },
-            ..SMALL
-        };
-
-        census(&index, &[], &halves, &Options::default(), 1);
     }
 
     #[test]

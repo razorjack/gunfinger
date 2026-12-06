@@ -272,8 +272,33 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   refuses a store holding another front end's points, and no two builds
   share a directory tonight.
 
+- **D7 (05:31). A stale build stopped.** The first start of
+  `refined.sh` (05:30) ran a `s101-b` copied before step 3's review fixes
+  were built (the build command had failed to find `cargo`). It was
+  stopped after 85 s, during the store's first build; the partial
+  `work/invariant/peaks-262-refined` was deleted and its log kept as
+  `store-262-refined.stopped.log`; `s101-b` was rebuilt from `21e4a7a`
+  (`gunfinger-eval` `6b086238ddeb43b6...`) and the run started again at
+  05:31. No scored output came from the stale build.
+- **D8 (05:38). `refined` to the protocol.** It met S5 (0442: half-bin
+  +28.4%, worst clean -1.0%, postings +0.0%, lookups 0.89 times);
+  `work/s101/invariant-protocol-refined.sh refined+query-dense+quota-40
+  work/s101/p-refined work/bin/s101-b 16` started at 05:38 in tmux
+  `s101-proto-refined`. Its derived rule: 85 hits (weakest identifying
+  255, strongest false 42, the Stakka remix of Clockwork in 2 windows).
+- **D9 (05:50). The partners candidates leave the tree** (R4, step 4):
+  `hash::Partners`, the index's partners and the search's check, the
+  `partners-*` names and the protocol script's mapping. The two damages
+  of D2 stay (they are the screening's, not a candidate). Review (Codex
+  `gpt-6.2-sol`, high): version 0's partners and design text are
+  byte-identical to `06dc3f0`'s, `refined` and the damages intact; one
+  finding, taken: the profile check now refuses a report whose partners
+  are not `2/loudest`, so a report of a removed choice is never taken for
+  the base's.
+
 ## Running now
 
-- 05:27: the review of step 3 (Codex). Next: `work/s101/refined.sh` in
-  tmux `s101-refined` (the refined stores, then the screening; logs
-  `work/s101/logs/`).
+- 05:38: `refined`'s protocol, tmux `s101-proto-refined`; its whole
+  log `work/s101/logs/proto-refined.log` (ends in an exit line), each
+  step's in `work/s101/p-refined/logs/` (`queue.log`), the table
+  `work/s101/p-refined/table.md` at the end.
