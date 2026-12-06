@@ -591,7 +591,8 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   configuration beside ours, once session 90's benchmark is in. On
   UnmixDB (session 99, 0421-0422) Panako finds 2,505-2,543 whole plays
   against version 0's 2,796: fewer in every effect and timescale within
-  8%, more past 8% (36-42 against 14, within its factor range 0.8-1.2).
+  8%, more past 8% (40-42 of 208 against 14; 36-38 of the 78 within its
+  factor range 0.8-1.2).
   *Session 94 (0360-0365):* the confirmation pass (the reference's event
   points predicted at each line's alignment and looked for in the query
   within ±2 steps and ±1 bin, less the median of four decoys at ±5.0 and

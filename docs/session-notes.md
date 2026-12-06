@@ -4056,21 +4056,23 @@ under ADR 0026: Panako `f1248f7` unmodified, nothing of it committed.
 Every wrong entry below 13 names Andreas Florin's "Anxious" for its
 Steve Pain remix or the reverse. Panako finds fewer plays than v0 in
 every effect, timescale and speed class within 8%, and more past 8%
-(36-42 of 78 within its factor range 0.8-1.2, against 14). Surprises:
-P5 (bass costs 5.3-6.9 points on the native timescale) and P6 (plays
-8-20% off native found at 46%, and 4 plays at 0.793, outside the
-documented range).
+(40-42 of 208 against 14; 36-38 of the 78 within its factor range
+0.8-1.2). Surprises: P5 (bass costs 5.8-6.3 points over all
+timescales) and P6 (plays 8-20% off native found at 46-49% against
+66-67% within 8%, and one play whose truth speed is 0.793 found in 4
+variants, with a printed time factor of 0.83).
 
 ### Findings no experiment holds in full
 
-- Two stores of the same 141 files under the same settings differ (4%
+- Two stores of the same 141 files under the same extraction settings differ (4%
   of prints, 5 files' durations), and both record about 5% less audio
   than FFprobe gives (0420, D2). Panako's variation between runs starts
   at the store; its cause was not traced.
 - Processes sharing one LMDB store fail with `ReadersFullException`
   (D4); one copy of the store per worker avoids it.
-- Repeats on 122 mixes moved 1 play each way (same store) and none
-  (other store), while 48-51 mixes printed other rows (0421).
+- Repeats on 122 mixes moved 1 play each way (R1, the same store) and
+  none (R2, the other store and a repeated query, so R2 does not
+  isolate the store), while 48-51 mixes printed other rows (0421).
 
 ### Handoff
 
@@ -4094,6 +4096,6 @@ documented range).
   excerpt fail to match the excerpt itself (D3), would need Panako's
   code, which ADR 0026 keeps out of these sessions.
 - Panako misses 887 plays (D) with no line naming the right excerpt,
-  339 of them at native speed; whether the 7 s of prints per 10 s window
-  (`monitor`'s defaults) limit it was not tested, since that would tune
+  339 of them at native speed; whether `monitor`'s 10 s windows (matched
+  spans median 6.4 s) limit it was not tested, since that would tune
   on UnmixDB.

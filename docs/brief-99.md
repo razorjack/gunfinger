@@ -91,7 +91,7 @@ The orchestrating thread's prompt, as received:
 - The machine: load average 0.9 at 02:54, rising to 22-31 by 02:57
   while session 98 ran (tmux `s98-start`); 47 GB of memory available.
 
-## Plan, with times (written at 03:05)
+## Plan, with times (written at 03:00)
 
 | Step | What | Planned end |
 |---|---|--:|
@@ -122,7 +122,7 @@ The orchestrating thread's prompt, as received:
   references were stored twice, once per setting, at the same time
   (`db/refs-defaults` with the defaults; `db/refs-tprime` with T''s
   keys on the command line, which change no extraction key), each on
-  one processor, while the load average was 22-31. Both hold 141
+  one processor, while the load average rose from 1.2 to 22-31. Both hold 141
   files, but they differ: 127,796 prints and 6,187.9 s of audio
   against 122,634 prints and 6,177.5 s, and 5 files report other
   durations (one 43 s in one store and 36 s in the other). FFprobe
@@ -154,10 +154,11 @@ The orchestrating thread's prompt, as received:
 
 - **D4, one copy of the store per worker (03:02-03:04).** The first
   start of the main runs (03:02, 6 workers per setting sharing one
-  LMDB folder per setting) failed: 439 of the first 470 `monitor` calls
+  LMDB folder per setting) failed: 439 of the 471 `monitor` calls it started
   ended with LMDB's `ReadersFullException` ("Environment maxreaders
   reached"), so concurrent processes on one store exhaust its table of
-  readers. The run was stopped after 4 minutes and its outputs set
+  readers (20 ended `exit 0`, 12 were cut short). The run was stopped
+  after about 90 s (03:02:26-03:03:57) and its outputs set
   aside unscored (`work/s99/failed-readers/`). Each worker now reads
   its own copy of its setting's store (`db/refs-defaults-wK`,
   `db/refs-tprime-wK`, K = 0-5: `data.mdb` copied, SHA-256 equal to the
@@ -169,7 +170,7 @@ The orchestrating thread's prompt, as received:
   same copies); per-mix logs `work/s99/logs/<run>/`, outputs
   `work/s99/out/<run>/`.
 
-## The registration (written 03:05, committed before any mix is queried)
+## The registration (written 02:58-03:02, committed at 03:02:16, before any mix is queried)
 
 Nothing is tuned on UnmixDB. Each setting queries the 1,212 mixes
 once; the scoring script is reviewed and committed before the scored
@@ -328,9 +329,9 @@ to 8%, at 0% 55 of 60 lossless queries; 138 of 154 generated-mix plays,
   exactly 1, the bins at their limits, a play touched but not
   overlapped, a missing last window, a failed call and a no-match row
   that differs. **A difference added to the registration's list**:
-  (6) on a tie of scores the best detection is the earliest; 0401's
-  harness takes the last of equal hits, so a tie can give another
-  speed and position error.
+  (6) the registration already took the earliest detection on a tie of
+  scores; 0401's harness takes the last of equal hits, so a tie can give
+  another speed and position error.
 - **03:13.** The scorer committed (`a142d88`). Waiting for tmux
   `s99-runs` (log `work/s99/logs/main.log`; about 45 mixes a minute per
   setting under a load average of 20-40, so the main runs end near
@@ -348,3 +349,23 @@ and variant beside 0401's columns; the variation between runs) and
 2,505 and T' 2,543 of 3,573 whole plays at 13, no wrong entry; ladder
 2,368, v0 2,796. P1-P4, P7 and P8 hold; P5 fails narrowly and P6 fails
 twice (0421). Nothing was cut from the plan.
+
+## The numbers check (04:12-04:20; Codex `gpt-6.2-sol`, high)
+
+- **D6.** The check recomputed the three score files from the raw
+  output and found them exact. Its corrections, all taken: the stopped
+  run's 471 calls and 90 s (D4, 0420); the two never-found recordings'
+  plays are 20 native and 15 not (0421); the stretched plays' frequency
+  factor is 1.000 in median, not in every play; the plays past 8% are
+  40-42 of 208 in all and 36-38 of the 78 within 0.8-1.2, and the play
+  at a truth speed of 0.793 printed time factors of 0.826-0.830; P5 and
+  P6 for both settings over all timescales; R2 does not isolate the
+  store; the reproduction note's commands (a quote that broke `sh`, one
+  folder per setting, the scorer's commit); sizes in MiB, the JDK
+  11.0.33.1, the load during the stores, the times in this brief's
+  headings. One correction to the registration's text, left as
+  committed: P3 cites session 90's T' as gaining "2-21 on every panel
+  but the development mixes"; 0311 gives 8, 18 and 21 on the unseen
+  seeds, 38 on the tuning seed, 2 on the generated mixes, and one lost
+  on the development mixes. P3's test (T' at least as many as the
+  defaults) is unchanged.
