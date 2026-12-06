@@ -22,9 +22,11 @@ pub struct SweepArgs {
     pub other_rips: bool,
     /// The speeds played: the sweep's own, within the ladder; `edge`,
     /// ±8.4% to ±12% (session 51); `half-bin`, the six speeds that move
-    /// the invariant engine's spectrum by half a bin; or `key-lock`, the
-    /// sweep's own as tempos under key lock (brief 91). Each but the
-    /// sweep's own adds `-<speeds>` to the report's name.
+    /// the invariant engine's spectrum by half a bin; `key-lock`, the
+    /// sweep's own as tempos under key lock (brief 91); or `wide` and
+    /// `wide-key-lock`, -20% to +30% past the ladder's ends on a turntable
+    /// and under key lock (brief 100). Each but the sweep's own adds
+    /// `-<speeds>` to the report's name.
     #[arg(long, value_enum, default_value_t = sweep::Speeds::Sweep)]
     pub speeds: sweep::Speeds,
     #[command(flatten)]

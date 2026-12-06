@@ -9,6 +9,14 @@
 //! margin counted: a hit off the line cannot pull it, as it would pull a
 //! regression. The lines are the ladder engine's (`search::lines::Line`),
 //! so its chains join them across windows.
+//!
+//! A hit carries its own time factor, the triplet's span in the reference
+//! over its span in the query (Six & Leman 2014, §2.6, step 6), read to a
+//! step at each end. With `Fit::AdmittedSlopes` a group's hits are tried
+//! only at the slopes that the time factors of `MIN_LINE_HITS` hits or
+//! more admit: no other slope can hold a line, so the lines are those of
+//! trying every slope, and a wide range of slopes costs little more than
+//! the ladder's (brief 100).
 
 use super::profile::Profile;
 use crate::index::AssetId;
@@ -38,6 +46,16 @@ const MAX_LINES_PER_ASSET: usize = 3;
 /// play's speed lies within half a rung (0.2%, 0.2 bins) of the nearest
 /// slope.
 const TIED_SHIFT_TOLERANCE_BINS: f64 = 1.5;
+
+/// Which of the slopes a group of hits is tried at.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Fit {
+    /// Every slope (versions 0 and 1, on the ladder's 41 speeds).
+    EverySlope,
+    /// The slopes at which `MIN_LINE_HITS` hits or more have spans that
+    /// agree (`spans_agree`); the same lines, fewer slopes tried.
+    AdmittedSlopes,
+}
 
 /// Which shifts of pitch a line's hits may have at a slope.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -78,11 +96,12 @@ pub(super) struct Hit {
 /// The lines of `hits`, sorted by asset and window: for each asset and
 /// window, up to `MAX_LINES_PER_ASSET` lines on hits no stronger line of
 /// them took, each of `MIN_LINE_HITS` hits or more. `slopes` are the
-/// speeds tried.
+/// speeds tried, slowest first, as `fit` selects them.
 pub(super) fn lines(
     hits: &mut [Hit],
     profile: &Profile,
     slopes: &[f64],
+    fit: Fit,
     pitch: PitchRule,
 ) -> Vec<Line> {
     hits.sort_unstable();
@@ -90,7 +109,16 @@ pub(super) fn lines(
     for group in hits.chunk_by(|a, b| (a.asset, a.window) == (b.asset, b.window)) {
         let mut left = group.to_vec();
         for _ in 0..MAX_LINES_PER_ASSET {
-            let Some(alignment) = best_alignment(&left, slopes, pitch, profile) else {
+            // Fewer hits hold no line, at any slope.
+            if left.len() < MIN_LINE_HITS {
+                break;
+            }
+            let tried = match fit {
+                Fit::EverySlope => None,
+                Fit::AdmittedSlopes => Some(admitted_slopes(&left, slopes)),
+            };
+            let tried = tried.as_deref().unwrap_or(slopes);
+            let Some(alignment) = best_alignment(&left, tried, pitch, profile) else {
                 break;
             };
             lines.push(line_of(&left, &alignment, profile));
@@ -148,6 +176,47 @@ fn best_alignment(
     best.filter(|best| best.members.len() >= MIN_LINE_HITS)
 }
 
+/// The slopes of `slopes` (slowest first) at which the spans of
+/// `MIN_LINE_HITS` of `hits` or more agree. A slope that fewer admit
+/// cannot hold a line (`alignment_among` keeps only hits whose spans
+/// agree), so trying only these finds the same best alignment: every
+/// slope left out has fewer hits than any line, and the order of the rest
+/// is kept for the ties.
+fn admitted_slopes(hits: &[Hit], slopes: &[f64]) -> Vec<f64> {
+    let mut admitting = vec![0_usize; slopes.len()];
+    for hit in hits {
+        let query_span = f64::from(hit.query_span);
+        let reference_span = f64::from(hit.reference_span);
+        // The slopes `spans_agree` admits lie within the tolerance's
+        // interval; a step more on each side keeps rounding from leaving
+        // one out, and `spans_agree` decides each slope inside.
+        let widest = SPAN_TOLERANCE_STEPS + 1.0;
+        let slowest = (reference_span - widest) / query_span;
+        let fastest = (reference_span + widest) / query_span;
+        let from = slopes.partition_point(|&slope| slope < slowest);
+        let to = slopes.partition_point(|&slope| slope <= fastest).max(from);
+        for (slope, count) in slopes[from..to].iter().zip(&mut admitting[from..to]) {
+            if spans_agree(hit, *slope) {
+                *count += 1;
+            }
+        }
+    }
+    slopes
+        .iter()
+        .zip(admitting)
+        .filter(|&(_, count)| count >= MIN_LINE_HITS)
+        .map(|(&slope, _)| slope)
+        .collect()
+}
+
+/// Whether a hit's own time factor agrees with `slope`: its span in the
+/// reference lies within `SPAN_TOLERANCE_STEPS` of its span in the query
+/// times the slope.
+fn spans_agree(hit: &Hit, slope: f64) -> bool {
+    let scaled = slope * f64::from(hit.query_span);
+    (f64::from(hit.reference_span) - scaled).abs() <= SPAN_TOLERANCE_STEPS
+}
+
 /// The largest set of `hits` aligned at `slope`. With `PitchRule::Tied`
 /// the turntable's shift and key lock's are tried apart, each admitting
 /// only the hits near its own shift, and the case with more hits wins (the
@@ -192,10 +261,7 @@ fn alignment_among(
     let mut offsets: Vec<(f64, usize)> = hits
         .iter()
         .enumerate()
-        .filter(|(_, hit)| {
-            let scaled = slope * f64::from(hit.query_span);
-            (f64::from(hit.reference_span) - scaled).abs() <= SPAN_TOLERANCE_STEPS
-        })
+        .filter(|(_, hit)| spans_agree(hit, slope))
         .filter(|(_, hit)| admits(hit.shift_bins))
         .map(|(position, hit)| (offset(hit, slope), position))
         .collect();
@@ -346,7 +412,13 @@ mod tests {
             .map(|step| hit(step, 90, 1.04, 5000.0, 4))
             .collect();
 
-        let lines = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
+        let lines = lines(
+            &mut hits,
+            &PROFILE,
+            &SLOPES,
+            Fit::EverySlope,
+            PitchRule::Free,
+        );
 
         assert_eq!(lines.len(), 1);
         let line = &lines[0];
@@ -368,7 +440,13 @@ mod tests {
             .map(|step| hit(step, 90, 1.04, 5000.0, 0))
             .collect();
 
-        let lines = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
+        let lines = lines(
+            &mut hits,
+            &PROFILE,
+            &SLOPES,
+            Fit::EverySlope,
+            PitchRule::Free,
+        );
 
         assert_eq!(lines.len(), 1);
         assert_eq!(lines[0].speed, 1.04);
@@ -381,7 +459,16 @@ mod tests {
             .into_iter()
             .map(|step| hit(step, 90, 1.0, 5000.0, 0))
             .collect();
-        assert!(lines(&mut two, &PROFILE, &SLOPES, PitchRule::Free).is_empty());
+        assert!(
+            lines(
+                &mut two,
+                &PROFILE,
+                &SLOPES,
+                Fit::EverySlope,
+                PitchRule::Free
+            )
+            .is_empty()
+        );
 
         let mut hits: Vec<Hit> = [100, 250, 420, 610]
             .into_iter()
@@ -398,7 +485,13 @@ mod tests {
             ..hit(700, 90, 1.0, 5000.0, 0)
         });
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
+        let found = lines(
+            &mut hits,
+            &PROFILE,
+            &SLOPES,
+            Fit::EverySlope,
+            PitchRule::Free,
+        );
 
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].hits, 4);
@@ -419,7 +512,13 @@ mod tests {
                 .map(|step| hit(step, 90, 1.0, 7000.0, 0)),
         );
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
+        let found = lines(
+            &mut hits,
+            &PROFILE,
+            &SLOPES,
+            Fit::EverySlope,
+            PitchRule::Free,
+        );
 
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].hits, 3);
@@ -436,7 +535,13 @@ mod tests {
         hits[2].reference_step += 3;
         hits[3].reference_span += 2;
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
+        let found = lines(
+            &mut hits,
+            &PROFILE,
+            &SLOPES,
+            Fit::EverySlope,
+            PitchRule::Free,
+        );
 
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].hits, 4);
@@ -460,7 +565,13 @@ mod tests {
             ..hit(step, 90, 1.0, 5000.0, 0)
         }));
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Free);
+        let found = lines(
+            &mut hits,
+            &PROFILE,
+            &SLOPES,
+            Fit::EverySlope,
+            PitchRule::Free,
+        );
 
         let summary: Vec<(u32, u32, f64)> = found
             .iter()
@@ -488,7 +599,16 @@ mod tests {
             (9, true, false),
             (-20, true, false),
         ] {
-            let found = |rule| !lines(&mut at_shift(shift), &PROFILE, &SLOPES, rule).is_empty();
+            let found = |rule| {
+                !lines(
+                    &mut at_shift(shift),
+                    &PROFILE,
+                    &SLOPES,
+                    Fit::EverySlope,
+                    rule,
+                )
+                .is_empty()
+            };
             assert_eq!(found(PitchRule::Free), free, "shift {shift}, free");
             assert_eq!(found(PitchRule::Tied), tied, "shift {shift}, tied");
         }
@@ -503,11 +623,181 @@ mod tests {
             .map(|(step, shift)| hit(step, 90, 1.04, 5000.0, shift))
             .collect();
 
-        let found = lines(&mut hits, &PROFILE, &SLOPES, PitchRule::Tied);
+        let found = lines(
+            &mut hits,
+            &PROFILE,
+            &SLOPES,
+            Fit::EverySlope,
+            PitchRule::Tied,
+        );
 
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].hits, 3);
         assert_eq!(found[0].playback, Playback::KeyLocked);
+    }
+
+    /// The ladder's grid, 0.4% apart, from 0.70 to 1.40.
+    fn wide_slopes() -> Vec<f64> {
+        (-55..=120)
+            .map(|rung| 0.92 + f64::from(rung) * 0.004)
+            .collect()
+    }
+
+    #[test]
+    fn a_play_past_the_ladder_forms_a_line_on_a_wider_grid_of_admitted_slopes() {
+        // 20% faster on a turntable: 72 log2(1.2) = 18.9 bins up.
+        let play = || -> Vec<Hit> {
+            [100, 250, 420, 610, 800]
+                .into_iter()
+                .map(|step| hit(step, 90, 1.2, 5000.0, 19))
+                .collect()
+        };
+
+        assert!(
+            lines(
+                &mut play(),
+                &PROFILE,
+                &SLOPES,
+                Fit::EverySlope,
+                PitchRule::Free
+            )
+            .is_empty()
+        );
+        let found = lines(
+            &mut play(),
+            &PROFILE,
+            &wide_slopes(),
+            Fit::AdmittedSlopes,
+            PitchRule::Free,
+        );
+
+        assert_eq!(found.len(), 1);
+        assert!((found[0].speed - 1.2).abs() < 1e-9);
+        assert_eq!(found[0].hits, 5);
+        assert_eq!(found[0].playback, Playback::Turntable);
+    }
+
+    #[test]
+    fn a_slope_is_admitted_when_three_hits_spans_agree_with_it() {
+        // Spans of 90 steps in the query and 108 in the reference agree
+        // with slopes from 106/90 to 110/90, 1.178 to 1.222.
+        let at = |reference_span: u32| Hit {
+            reference_span,
+            ..hit(100, 90, 1.0, 5000.0, 0)
+        };
+        let slopes = wide_slopes();
+
+        let admitted = admitted_slopes(&[at(108), at(108), at(108)], &slopes);
+        assert!(!admitted.is_empty());
+        assert!(
+            admitted
+                .iter()
+                .all(|&slope| (106.0 / 90.0..=110.0 / 90.0).contains(&slope))
+        );
+        let every: Vec<f64> = slopes
+            .iter()
+            .copied()
+            .filter(|&slope| (108.0 - slope * 90.0).abs() <= 2.0)
+            .collect();
+        assert_eq!(admitted, every);
+
+        assert!(admitted_slopes(&[at(108), at(108)], &slopes).is_empty());
+        // Two spans of 108 and one of 120 (from 1.311): no slope has three.
+        assert!(admitted_slopes(&[at(108), at(108), at(120)], &slopes).is_empty());
+    }
+
+    #[test]
+    fn admitted_slopes_keep_the_slowest_of_tied_slopes_and_a_second_line() {
+        // Four hits at one query step: their offsets agree at any slope,
+        // and spans of 90 against 92 steps agree from 1.0 to 1.044, so
+        // every slope there ties; the slowest of the grid's wins.
+        let mut hits: Vec<Hit> = (0..4)
+            .map(|_| Hit {
+                reference_span: 92,
+                ..hit(600, 90, 1.0, 5000.0, 0)
+            })
+            .collect();
+        // A second line, of a play at 1.2 at another offset.
+        hits.extend(
+            [100, 250, 420]
+                .into_iter()
+                .map(|step| hit(step, 90, 1.2, 9000.0, 0)),
+        );
+        let slopes = wide_slopes();
+
+        let every = lines(
+            &mut hits.clone(),
+            &PROFILE,
+            &slopes,
+            Fit::EverySlope,
+            PitchRule::Free,
+        );
+        let admitted = lines(
+            &mut hits,
+            &PROFILE,
+            &slopes,
+            Fit::AdmittedSlopes,
+            PitchRule::Free,
+        );
+
+        assert_eq!(admitted, every);
+        assert_eq!(admitted.len(), 2);
+        assert_eq!((admitted[0].hits, admitted[1].hits), (4, 3));
+        assert!((admitted[0].speed - 1.0).abs() < 1e-9);
+        assert!((admitted[1].speed - 1.2).abs() < 1e-9);
+    }
+
+    #[test]
+    fn admitted_slopes_find_the_lines_every_slope_finds() {
+        // Two plays at speeds between rungs and chance hits around them,
+        // in several assets and windows, from a fixed sequence.
+        let mut state: u64 = 2037;
+        let mut next = |below: u32| {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            ((state >> 33) % u64::from(below)) as u32
+        };
+        let mut hits = Vec::new();
+        for asset in 0..6 {
+            for window in 0..3 {
+                let speed = 0.75 + 0.6 * f64::from(next(1000)) / 1000.0;
+                for _ in 0..(3 + next(12)) {
+                    let query_step = window * 1250 + next(1250);
+                    let query_span = 16 + next(110);
+                    hits.push(Hit {
+                        asset: AssetId(asset),
+                        window,
+                        ..hit(query_step, query_span, speed, 4000.0, 0)
+                    });
+                }
+                for _ in 0..next(25) {
+                    hits.push(Hit {
+                        asset: AssetId(asset),
+                        window,
+                        query_step: window * 1250 + next(1250),
+                        reference_step: next(30_000),
+                        query_span: 16 + next(110),
+                        reference_span: 16 + next(110),
+                        shift_bins: next(9) as i32 - 4,
+                    });
+                }
+            }
+        }
+        let slopes = wide_slopes();
+
+        for pitch in [PitchRule::Free, PitchRule::Tied] {
+            let every = lines(&mut hits.clone(), &PROFILE, &slopes, Fit::EverySlope, pitch);
+            let admitted = lines(
+                &mut hits.clone(),
+                &PROFILE,
+                &slopes,
+                Fit::AdmittedSlopes,
+                pitch,
+            );
+            assert!(every.len() >= 10, "{pitch:?}: {} lines", every.len());
+            assert_eq!(every, admitted, "{pitch:?}");
+        }
     }
 
     #[test]

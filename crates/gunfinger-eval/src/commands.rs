@@ -443,6 +443,11 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             "--invariant-rule needs --engine invariant, or invariant-nas",
         ));
     }
+    if harness.search.invariant_speeds.is_some() && !(invariant || name == "invariant-nas") {
+        return Err(String::from(
+            "--invariant-speeds needs --engine invariant, or invariant-nas",
+        ));
+    }
     if harness.search.engine == Engine::Invariant {
         if !ENGINE_COMMANDS.contains(&name) {
             return Err(format!(
@@ -532,6 +537,9 @@ fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
         Some(text) => Some(crate::invariant::variant::rule(text)?),
         None => None,
     };
+    if let Some(text) = &harness.search.invariant_speeds {
+        crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
+    }
     crate::invariant::variant::choose(design, rule)
 }
 
@@ -626,6 +634,9 @@ mod tests {
         assert!(checked(&[&variant[..], &["invariant-stats"]].concat()).is_ok());
         assert!(checked(&["--invariant-rule", "45", "sweep"]).is_err());
         assert!(checked(&["--engine", "invariant", "--invariant-rule", "45", "sweep"]).is_ok());
+        let speeds = ["--invariant-speeds", "0.80..1.30"];
+        assert!(checked(&[&speeds[..], &["sweep"]].concat()).is_err());
+        assert!(checked(&[&speeds[..], &["--engine", "invariant", "sweep"]].concat()).is_ok());
     }
 
     #[test]
@@ -643,6 +654,7 @@ mod tests {
             &["--invariant-variant", "v0"][..],
             &["--invariant-variant", "neighbours-band"],
             &["--invariant-rule", "45"],
+            &["--invariant-speeds", "0.80..1.30"],
         ] {
             assert_eq!(checked(&[option, &nas[..]].concat()), Ok(()), "{option:?}");
         }

@@ -10,8 +10,8 @@
 use std::sync::OnceLock;
 
 use gunfinger_core::confidence::{self, INVARIANT_RULE_VERSION_0, MIN_WINDOWS, Rule};
-use gunfinger_core::invariant::Profile;
 use gunfinger_core::invariant::hash::{Design, Neighbours};
+use gunfinger_core::invariant::{Options, Profile, SpeedGrid, SpeedRange};
 
 /// Each name with what it changes of version 0's design, in the order
 /// briefs 93 and 98 register them; `query-dense` alone is version 1's
@@ -98,6 +98,49 @@ pub fn rule(text: &str) -> Result<Rule, String> {
     })
 }
 
+/// The range of `--invariant-speeds`, `SLOWEST..FASTEST` (brief 100): the
+/// ladder's grid of speeds from SLOWEST to FASTEST (`SpeedGrid::new`
+/// refuses speeds outside 0.5 to 2.0, the wrong order and a range that
+/// holds none of the grid's speeds).
+pub fn speeds(text: &str) -> Result<SpeedRange, String> {
+    let refused =
+        |why: String| format!("`{text}` is no range of speeds for --invariant-speeds: {why}");
+    let (slowest, fastest) = text
+        .split_once("..")
+        .ok_or_else(|| refused(String::from("give SLOWEST..FASTEST, such as 0.80..1.30")))?;
+    let number = |part: &str| {
+        part.trim()
+            .parse::<f64>()
+            .map_err(|_| refused(format!("`{part}` is no number")))
+    };
+    let grid = SpeedGrid::new(number(slowest)?, number(fastest)?).map_err(refused)?;
+    Ok(SpeedRange::Wider(grid))
+}
+
+/// The reports' directory of a range given as `text`: `speeds-0.80-1.25`
+/// for `0.80..1.25`.
+pub fn speeds_directory(text: &str) -> String {
+    format!("speeds-{}", text.trim().replace("..", "-"))
+}
+
+static CHOSEN_SPEEDS: OnceLock<SpeedRange> = OnceLock::new();
+
+/// Makes `range` the speeds this process's invariant searches fit lines at.
+pub fn choose_speeds(range: SpeedRange) -> Result<(), String> {
+    CHOSEN_SPEEDS
+        .set(range)
+        .map_err(|_| String::from("a range of speeds was chosen already"))
+}
+
+/// The search's options: version 0's search, with the chosen range of
+/// speeds when one was chosen (the ladder's otherwise).
+pub fn search_options() -> Options {
+    Options {
+        speeds: CHOSEN_SPEEDS.get().copied().unwrap_or_default(),
+        ..Options::default()
+    }
+}
+
 static CHOSEN: OnceLock<Profile> = OnceLock::new();
 
 /// Makes the profile with `design`, when given, the one this process's
@@ -140,9 +183,13 @@ pub fn profile() -> Profile {
 }
 
 /// The matching settings as reports record them, with the profile's hash
-/// design.
+/// design and, when one was chosen, the range of speeds.
 pub fn design_label() -> String {
-    gunfinger_core::invariant::design(&profile().hash)
+    let design = gunfinger_core::invariant::design(&profile().hash);
+    match search_options().speeds.design() {
+        Some(speeds) => format!("{design} {speeds}"),
+        None => design,
+    }
 }
 
 /// The profile and rule a report of the invariant engine was made under,
@@ -219,6 +266,33 @@ mod tests {
                 .id()
                 .contains(" quota=40/s ")
         );
+    }
+
+    #[test]
+    fn a_range_of_speeds_is_two_speeds_in_order() {
+        assert_eq!(
+            speeds("0.80..1.25"),
+            Ok(SpeedRange::Wider(SpeedGrid::new(0.8, 1.25).unwrap()))
+        );
+        for refused in [
+            "0.801..0.803",
+            "1.25..0.80",
+            "0.80",
+            "0.80-1.25",
+            "0.4..1.25",
+            "0.8..2.5",
+            "a..b",
+            "1..1",
+        ] {
+            assert!(speeds(refused).is_err(), "{refused}");
+        }
+        assert_eq!(speeds_directory("0.80..1.25"), "speeds-0.80-1.25");
+    }
+
+    #[test]
+    fn without_a_range_the_search_is_version_0s() {
+        // No test chooses a range: the process-wide choice stays empty.
+        assert_eq!(search_options(), Options::default());
     }
 
     #[test]

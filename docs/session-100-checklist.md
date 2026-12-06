@@ -13,11 +13,11 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 
 ## Steps
 
-- [ ] 1. The reach of the hashes without a search (version 1 and quota
+- [x] 1. The reach of the hashes without a search (version 1 and quota
   40, turntable and key lock, 0.70-1.40); experiment 0430
-- [ ] 2. The search over a wider range (opt-in, off by default); the
-  path-length test fixed; tests; review (Codex); commit
-- [ ] 3. The registration committed before any scored run; experiment
+- [x] 2. The search over a wider range (opt-in, off by default); the
+  path-length test fixed; tests; review (Codex, D6); commit
+- [x] 3. The registration committed before any scored run; experiment
   0431
 - [ ] 4. Runs: 262 tracks and NAS scale inside and outside the old
   range, the null, the cost; UnmixDB's open half (seen); the outcome

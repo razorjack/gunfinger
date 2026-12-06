@@ -130,6 +130,165 @@ Rules for this session:
   byte-identical to `s98-final` and the store digests are unchanged
   (above).
 
+- **D2 (05:08): step 1's code and run.** `event-survival --speeds wide`
+  plays `WIDE_SPEEDS` (0.70, 0.75, 0.80, 0.84, 0.88, 0.90-1.10 two
+  points apart, 1.12, 1.16, 1.20, 1.25, 1.30, 1.35, 1.40) on a turntable
+  and under key lock; with the sweep's speeds the draw is unchanged
+  (`source_needed` keeps 1.1 excerpt lengths; 1.42 for the wide list).
+  Run on the working tree's build `s100-a` (seed 2026, 24 files,
+  `--variants query-dense,query-dense+quota-40`; `work/s100/reach.sh`,
+  log `work/s100/logs/reach-survival.log`). It is a measurement, not a
+  scored run; if the review changes `survival.rs`, it runs again.
+
+- **D3 (05:15): how the candidate speeds come about.** A grid of slopes
+  over the run's range, pruned per asset and window by each hit's own
+  time factor. The grid is the ladder's (0.4% apart, generated as
+  `speed::ladder_with_extra_rungs` generates it, so that its speeds
+  within 0.92-1.08 are the ladder's bit for bit), cut to the range
+  (`invariant::SpeedRange::Wider`). Each hit's posting stores the
+  triplet's span `t3 - t1`, so the hit implies a time factor
+  (reference span over query span, as Six & Leman 2014 §2.6 step 6
+  derive it), read to a step at each end; `alignment_among` already
+  admits a hit at a slope only when the spans agree within 2 steps.
+  Per group, `lines::admitted_slopes` counts for each slope of the
+  grid the hits whose spans agree with it (the same predicate,
+  `spans_agree`) and the group is tried only at slopes that 3 hits or
+  more admit (`Fit::AdmittedSlopes`). A slope fewer admit cannot hold
+  a line of 3 hits, and the order of the slopes kept is the grid's, so
+  the lines are exactly those of trying every slope of the grid (a
+  test checks it on random hits, and the range 0.92..1.08 with the
+  pruning gives version 1's detections). Why not each hit's factor
+  alone: read to a step on spans of about 85 steps it is good to 1-2%
+  (design note §5, "The option weighed"), several rungs; it selects
+  slopes but cannot fit them. Why not a regression (Six 2021): one
+  chance hit pulls it, as version 0's design note said. The
+  acceptance rule, the 3-hit floor, the tolerances, the chains and the
+  default path (`SpeedRange::Ladder`, every one of the 41 slopes tried,
+  `Fit::EverySlope`) do not change. The papers state no search range:
+  2014 evaluates -16% to +16% and reports a severe drop past 8% of
+  time-scale change; 2021's figure 2 shows 84% to 116%.
+- **D4 (05:16): the harness.** A global `--invariant-speeds
+  SLOWEST..FASTEST` (with `--engine invariant` or `invariant-nas`)
+  chooses the range for every invariant search of the process
+  (`invariant::variant::search_options`), adds `speeds=... fit=admitted`
+  to the design text and puts reports under `speeds-<SLOWEST>-<FASTEST>/`
+  below the profile's directory; `invariant-nas` records it in its
+  `search` field only when set. `sweep --speeds wide|wide-key-lock`
+  (and `invariant-nas sweep --speeds`) play `WIDE_SPEEDS_PERCENT`
+  (-20, -15, -10, +10, +15, +20, +25, +30%). `in_place` (robust,
+  mixes, shared, external-mixes) searches with the chosen options too.
+- **D5 (05:17): the path-length test.** It now checks the error's
+  message (`error.to_string()`, the outermost context) instead of
+  miette's rendered report, which wraps at 80 columns.
+
+- **D6 (05:25): the review (Codex `gpt-6.2-sol`, high) and the
+  fixes.** Six findings; the pruning found exact (interval, bounds, tie
+  order, `PitchRule::Tied`, repeated pruning), no change with the option
+  off, the ladder untouched. Taken: (1, 2, 4) a range is now a
+  `SpeedGrid` built by `SpeedGrid::new`, which refuses speeds outside
+  0.5-2.0, the wrong order and a range holding none of the grid's
+  speeds, and selects the grid's rungs by their nominal values (a
+  margin of 1e-9 rung for the division only), so `0.801..0.803` is
+  refused and `0.9200000005..0.924` holds 0.924 alone; (3) a group with
+  fewer than 3 hits left skips the slope count; (6) a test of a tie
+  among slopes and a second line. Declined: (5) range metadata inside
+  `external-mixes` reports. The reports of a range already sit in their
+  own directory (`speeds-.../`), as a variant's do, and the in-place
+  reports record neither the variant nor the design text today; adding
+  a field for one option alone would make them unlike the rest. The
+  survival code did not change, so 0430 stands on `s100-a`. Build
+  `s100-b` (`gunfinger` `028097a1cf65...`, `gunfinger-eval`
+  `7bf6d413ed49...`) runs every scored run.
+
+## The registration (05:30, before any scored run with the wider range)
+
+Written after step 1 (0430) and the review, committed before the runs.
+The bars do not move after a run.
+
+**The range: one, 0.80..1.30** (`--invariant-speeds 0.80..1.30`: the
+grid's 126 speeds from 0.800 to 1.300). Why: 0430 gives a fifth or more
+of the native hits there for both playbacks and both profiles (0.18-0.26
+at the ends), about 63-105 aligned hits for a median right answer
+against a rule of 50; beyond it the share falls under 0.15 (0.75, 1.35).
+It covers Panako's documented 0.8-1.2.
+
+**Profiles and rules**, each under its own rule, levelled from each
+detection's hits and windows (3 windows): version 1 (`query-dense`, the
+default) at 50 hits everywhere; quota 40 (`query-dense+quota-40`) at 100
+hits at 262 tracks and on UnmixDB, 128 at NAS scale (0413). "Right": a
+confident detection of the query's cluster, or a same-title credit;
+"another recording": any other confident detection. "Without": the
+reports already made with the same code (version 1: `work/s96/p-v1`,
+`work/s96/nas`, `work/s98/fresh`; quota 40: `work/s98/p-quota-40`,
+`work/s98/nas`, `work/s98/fresh`), checked by the final identity runs;
+where none exists, run here with `s100-b` without the option.
+
+**R1, inside 0.92-1.08 nothing is lost** (seen sweeps). At 262 tracks:
+seeds 2026-2029 (sweep speeds) and seed 2026 at half-bin speeds and
+under key lock (2,160 queries, 79-84 recordings per seed). At NAS
+scale: seeds 2031 and 2035 (1,440 queries). For each profile and size:
+(a) every indexed query answered right without the option is answered
+right with it; (b) no confident detection of another recording appears
+with the option that is not confident without it, on indexed or
+held-out queries.
+
+**R2, the null does not rise** (NAS scale, seeds 2031 and 2035, both
+profiles; session 96's classes unchanged, `work/s96/classes.py`, with
+the ladder's NAS reports of the same seeds as witnesses). Per query,
+the strongest class (iii) detection (no known relation) with the option
+against without: (N1) no class (iii) detection confident with the
+option; (N2) the strongest class (iii) detection over both seeds' queries
+with the option is at most 1.10 times the strongest without (rounded
+up); (N3) over the queries, the median of the per-query difference
+(with minus without) is at most 1 hit and its 99th percentile at most
+10 hits.
+
+**R3, outside 0.92-1.08 the option works** (fresh seed 2037, panel
+drawn into `work/s100/panels/`; 60 indexed and 20 held-out excerpts of
+30 s; speeds fixed in the code before rendering: -20, -15, -10, +10,
++15, +20, +25, +30% on a turntable, `--speeds wide`, and the same tempos
+under key lock, `--speeds wide-key-lock`; 640 queries per playback), at
+262 tracks and at NAS scale, each profile under its rule: (O1) no wrong
+answer: at 262 tracks no confident detection of another recording, on
+indexed or held-out queries; at NAS scale no confident class (iii)
+detection, and every confident detection of another recording named
+with its class; (O2) at least 240 of the 480 indexed queries right, for
+each playback; (O3) at 0.90 and 1.10, at least 54 of 60 indexed queries
+right, for each playback. Expected from 0430, not a bar: 70-85% right
+over the eight speeds, the fewest at 0.80 and 1.30. Beside it, version
+1 without the option on the same queries.
+
+**R4, the cost.** Search time per 30 s query on one thread, with the
+option against without, back to back under the same load: at 262 tracks
+`query-cost --seed 2026 --queries 10` (90 queries), order A B B A, both
+profiles; at NAS scale `invariant-nas cost --seed 2031`, A B B A for
+version 1 and A B for quota 40. (C1) at NAS scale the mean search time
+with the option is at most 1.5 times without, for each profile. The
+ladder: `query-cost` with both ladders at `--extra-rungs 55` (0.70-1.30,
+the harness's extra rungs are symmetric) against 0, A B at 262 tracks
+(measured), and for exactly 0.80-1.30 computed from the measured cost
+per rung (126 rungs per ladder against 41; labelled as computed). Times
+are indicative: session 101 shares the machine.
+
+**R5, UnmixDB's open half** (seen by both engines; labelled as such):
+`external-mixes` with the option for version 1 (rule 50) and for quota
+40 (rule 100), and quota 40 without it (0401 ran version 1 without).
+(U1) every whole play within 8% of native speed found without the option
+is found with it, per profile; (U2) no confident wrong entry. Reported
+beside 0401 and 0421: the 208 plays past 8%, by speed band, and the
+plays within 8%.
+
+**Outcome.** For each profile, the option meets its registration when
+R1 (a, b), R2 (N1-N3), R3 (O1-O3 at both sizes), R4 (C1) and R5 (U1,
+U2) hold; it then stays, opt-in, with what making it the default would
+need. If it fails for both profiles, it leaves the tree (reviewed),
+with what the failure shows.
+
+**The runs** (build `s100-b`), in this order: 262 tracks (R1, R3 with
+the ladder at extra rungs, R4's 262 cost), NAS scale (R1 and R2 on 2031
+and 2035; R3 on 2037; R4), UnmixDB (R5). Scripts `work/s100/q262.sh`,
+`qnas.sh`, `qunmix.sh`, logs `work/s100/logs/`.
+
 ## Running now
 
-Nothing yet.
+Nothing.

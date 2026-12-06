@@ -56,6 +56,17 @@ pub struct EventSurvivalArgs {
     /// `event-survival-seed-<SEED>-variants.json`.
     #[arg(long, value_delimiter = ',')]
     pub variants: Vec<String>,
+    /// The speeds played: the sweep's and the half-bin speeds (`sweep`),
+    /// or 0.70 to 1.40 for turntable and key lock alike (`wide`, brief
+    /// 100; the report's name then ends in `-wide`).
+    #[arg(long, value_enum, default_value_t = SurvivalSpeeds::Sweep)]
+    pub speeds: SurvivalSpeeds,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum SurvivalSpeeds {
+    Sweep,
+    Wide,
 }
 
 #[derive(Clone, Copy, clap::Args)]
@@ -157,6 +168,7 @@ pub fn event_survival(
         seed,
         files,
         variants,
+        speeds,
     } = args;
     let profiles: Vec<Profile> = if variants.is_empty() {
         vec![invariant::PROFILE]
@@ -194,14 +206,19 @@ pub fn event_survival(
             files,
             profiles: &profiles,
             damages: !variants.is_empty(),
+            speeds: match speeds {
+                SurvivalSpeeds::Sweep => survival::Speeds::Sweep,
+                SurvivalSpeeds::Wide => survival::Speeds::Wide,
+            },
             jobs,
         },
     )?;
-    let name = if variants.is_empty() {
-        format!("event-survival-seed-{seed}.json")
-    } else {
-        format!("event-survival-seed-{seed}-variants.json")
+    let variants_part = if variants.is_empty() { "" } else { "-variants" };
+    let speeds_part = match speeds {
+        SurvivalSpeeds::Sweep => "",
+        SurvivalSpeeds::Wide => "-wide",
     };
+    let name = format!("event-survival-seed-{seed}{variants_part}{speeds_part}.json");
     write_json(&reports(harness).join(name), &report)?;
     survival::print(&report);
     Ok(())
