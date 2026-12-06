@@ -221,6 +221,23 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   change. Plain `event-survival` (no `--variants`) renders no damage and
   is unchanged.
 
+- **D3 (05:40). Step 2's review** (Codex `gpt-6.2-sol`, high), three
+  findings. (1) The protocol script, run from the main checkout, would
+  read the main checkout's `invariant_protocol.py`, whose profile check
+  ignores the partners: taken; the copy `work/s101/invariant-protocol.sh`
+  calls this worktree's script by absolute path (D1 amended). (2) The
+  core's search and census check the index against the profile, but the
+  fingerprints carry no design, so a caller could pass fingerprints made
+  under other partners (or, with a capped query, another quota): a risk,
+  not taken. No harness path does it (the reviewer found none), the same
+  holds for the quota since session 98, and a check would change the
+  search's signature, which session 100 changes tonight. (3) `Partners`'
+  comment said the choices compare at one density; they share the
+  quota's ceiling but may form fewer triplets in sparse seconds: the
+  comment now says so (S3 measures it), and a comment that repeated the
+  code was removed. No defect in the choices, the quota, version 0's
+  partners or the existing survival conditions.
+
 ## Running now
 
 Nothing yet.

@@ -8,7 +8,7 @@
 //! lies within `RATIO_WINDOW` of the query's.
 
 use super::hash::{
-    BOX_STEPS, EventPoint, HASH_BITS, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash,
+    BOX_STEPS, EventPoint, HASH_BITS, Partners, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash,
     reference_triplets,
 };
 use super::profile::Profile;
@@ -124,6 +124,9 @@ pub struct Index {
     /// a search under another quota would read postings its own design
     /// does not make.
     quota: usize,
+    /// The partners of the design the postings were made under, for the
+    /// same reason.
+    partners: Partners,
     assets: Vec<IndexedAsset>,
     /// The postings of bucket `b` are
     /// `postings[offsets[b]..offsets[b + 1]]`, ordered by ratio.
@@ -195,6 +198,12 @@ impl Index {
     /// (`Design::quota`) when the postings were made.
     pub fn quota(&self) -> usize {
         self.quota
+    }
+
+    /// The partners an anchor took (`Design::partners`) when the postings
+    /// were made.
+    pub fn partners(&self) -> Partners {
+        self.partners
     }
 
     pub fn assets(&self) -> &[IndexedAsset] {
@@ -297,6 +306,7 @@ impl Builder {
         }
         Index {
             quota: profile.hash.quota,
+            partners: profile.hash.partners,
             assets,
             offsets,
             postings: filed.into_iter().map(|(_, posting)| posting).collect(),

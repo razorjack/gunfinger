@@ -11,7 +11,8 @@
 //!
 //! Brief 93 adds three damages as `robust` makes them, each on a turntable
 //! render at `robust`'s two speeds: a high-pass at 1 kHz, the broadcast
-//! processing, and an equal-level blend with the next excerpt drawn. And
+//! processing, and an equal-level blend with the next excerpt drawn; brief
+//! 101 two more, a bass boost of 12 dB and 12 dB of hard clipping. And
 //! beside the true hits per second of query, the postings per second of
 //! reference, so that a hash design that only stores more does not look
 //! better than it is.
@@ -34,7 +35,7 @@ use serde::Serialize;
 use crate::clusters::Clusters;
 use crate::render::{Encoding, Playback, RENDER_RATE, encode, limited, render_samples_as_indexed};
 use crate::rng::Rng;
-use crate::robust::{BASE_SPEEDS, BROADCAST, HIGH_PASS_1K, mixed};
+use crate::robust::{BASE_SPEEDS, BASS_BOOST, BROADCAST, HIGH_PASS_1K, clipped, mixed};
 use crate::sweep::SPEEDS_PERCENT;
 
 const EXCERPT_SECONDS: f64 = 30.0;
@@ -289,10 +290,20 @@ enum Damage {
     /// The next excerpt drawn, at the same playback, mixed in at the same
     /// RMS level.
     Blend,
+    BassBoost,
+    Clipping,
 }
 
 impl Damage {
-    const MEASURED: [Damage; 3] = [Damage::HighPass1k, Damage::Broadcast, Damage::Blend];
+    /// In the order they are rendered: brief 101's two after brief 93's
+    /// three, so that the earlier renders do not change.
+    const MEASURED: [Damage; 5] = [
+        Damage::HighPass1k,
+        Damage::Broadcast,
+        Damage::Blend,
+        Damage::BassBoost,
+        Damage::Clipping,
+    ];
 
     /// `robust`'s name of the condition.
     fn name(self) -> Option<&'static str> {
@@ -301,6 +312,8 @@ impl Damage {
             Damage::HighPass1k => Some("high-pass-1khz"),
             Damage::Broadcast => Some("broadcast"),
             Damage::Blend => Some("blend-0db"),
+            Damage::BassBoost => Some("bass-boost-12db"),
+            Damage::Clipping => Some("clipping-12db"),
         }
     }
 
@@ -308,7 +321,8 @@ impl Damage {
         match self {
             Damage::HighPass1k => Some(HIGH_PASS_1K),
             Damage::Broadcast => Some(BROADCAST),
-            Damage::None | Damage::Blend => None,
+            Damage::BassBoost => Some(BASS_BOOST),
+            Damage::None | Damage::Blend | Damage::Clipping => None,
         }
     }
 }
@@ -610,7 +624,8 @@ fn measure(
         )?;
         let samples = match render.damage {
             Damage::None => samples,
-            Damage::HighPass1k | Damage::Broadcast => limited(samples),
+            Damage::HighPass1k | Damage::Broadcast | Damage::BassBoost => limited(samples),
+            Damage::Clipping => limited(clipped(&samples)),
             Damage::Blend => {
                 let other = render_samples_as_indexed(
                     &library.root.join(&partner.asset),
@@ -735,7 +750,7 @@ fn count(
 
     // The reference's triplets, each with the query points found for it.
     let key = |triplet: &Triplet| triplet.0.map(|point| (point.step, point.bin));
-    let formed: HashSet<_> = candidates(query).iter().map(key).collect();
+    let formed: HashSet<_> = candidates(query, profile).iter().map(key).collect();
     let kept: HashSet<_> = query_triplets.iter().map(key).collect();
     for triplet in &reference.triplets {
         let anchor = triplet.0[0];
@@ -1086,6 +1101,39 @@ mod tests {
             bin,
             level: -20.0,
         }
+    }
+
+    #[test]
+    fn the_damages_follow_the_playbacks_in_the_order_they_were_registered() {
+        let undamaged = renders(&PROFILE, false);
+        let all = renders(&PROFILE, true);
+        let names: Vec<&str> = all
+            .iter()
+            .filter_map(|render| render.damage.name())
+            .collect();
+
+        assert!(undamaged.iter().all(|render| render.damage == Damage::None));
+        assert_eq!(all.len(), undamaged.len() + 10);
+        assert!(
+            all[..undamaged.len()]
+                .iter()
+                .all(|render| render.damage == Damage::None)
+        );
+        assert_eq!(
+            names,
+            [
+                "high-pass-1khz",
+                "high-pass-1khz",
+                "broadcast",
+                "broadcast",
+                "blend-0db",
+                "blend-0db",
+                "bass-boost-12db",
+                "bass-boost-12db",
+                "clipping-12db",
+                "clipping-12db",
+            ]
+        );
     }
 
     #[test]

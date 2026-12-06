@@ -57,20 +57,34 @@ def profile_dir(base, profile):
     return named
 
 
+# The design text's choice of partners for each `partners-*` name (brief
+# 101); without one, version 0's `loudest`.
+PARTNERS = {
+    'partners-nearest': 'nearest>=32',
+    'partners-loudest-nearest': 'loudest+nearest>=32',
+    'partners-loudest-of-8': 'loudest-of-8-nearest>=16',
+    'partners-halves': 'loudest-per-half=16-63,64-128',
+}
+
+
 def label_matches(label, profile):
     """Whether a report's profile label (`events-v0 ...`, with the hash
     design's text after it when that is not version 0's) is that of PROFILE.
     A label without the design's text is version 0's, whose quota is 20
-    (`quota-N` names another; brief 98)."""
+    (`quota-N` names another; brief 98) and whose partners are the loudest
+    (`partners-*` names another; brief 101)."""
     names = set(profile.split('+'))
     quota_none = profile == 'v1' or 'query-dense' in names
     neighbours = 'neighbours-band' in names
     quota = next((name[len('quota-'):] for name in names if name.startswith('quota-')), '20')
+    partners = next((PARTNERS[name] for name in names if name in PARTNERS), 'loudest')
     found = re.search(r' quota=(\d+)/s', label)
+    found_partners = re.search(r' partners=\d+/(\S+)', label)
     return (
         ('query-quota=none' in label) == quota_none
         and ('neighbours=' in label) == neighbours
         and (found.group(1) if found else '20') == quota
+        and (found_partners.group(1) if found_partners else 'loudest') == partners
     )
 
 

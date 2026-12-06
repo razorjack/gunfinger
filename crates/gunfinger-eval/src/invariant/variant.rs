@@ -11,17 +11,27 @@ use std::sync::OnceLock;
 
 use gunfinger_core::confidence::{self, INVARIANT_RULE_VERSION_0, MIN_WINDOWS, Rule};
 use gunfinger_core::invariant::Profile;
-use gunfinger_core::invariant::hash::{Design, Neighbours};
+use gunfinger_core::invariant::hash::{Design, Neighbours, Partners};
 
 /// Each name with what it changes of version 0's design, in the order
-/// briefs 93 and 98 register them; `query-dense` alone is version 1's
-/// design. `quota-N` stands for any whole number `N` from 1.
-pub const NAMES: [&str; 3] = ["neighbours-band", "query-dense", "quota-N"];
+/// briefs 93, 98 and 101 register them; `query-dense` alone is version
+/// 1's design. `quota-N` stands for any whole number `N` from 1.
+pub const NAMES: [&str; 7] = [
+    "neighbours-band",
+    "query-dense",
+    "quota-N",
+    "partners-nearest",
+    "partners-loudest-nearest",
+    "partners-loudest-of-8",
+    "partners-halves",
+];
 
 /// The design of `names`, values of version 0's changed one name at a
 /// time. Two names that set one value are refused, as is a name twice.
 /// `quota-N` keeps `N` fingerprints per second in the reference (and in a
 /// query that keeps its quota), where versions 0 and 1 keep 20 (brief 98).
+/// `partners-*` choose an anchor's partners by place (brief 101;
+/// `Partners`).
 pub fn design(names: &str) -> Result<Design, String> {
     // Version 0's design named as a variant, so that its measures go
     // where a variant's do.
@@ -39,6 +49,22 @@ pub fn design(names: &str) -> Result<Design, String> {
             "query-dense" => {
                 design.query_quota = false;
                 "query quota"
+            }
+            "partners-nearest" => {
+                design.partners = Partners::Nearest;
+                "partners"
+            }
+            "partners-loudest-nearest" => {
+                design.partners = Partners::LoudestAndNearest;
+                "partners"
+            }
+            "partners-loudest-of-8" => {
+                design.partners = Partners::LoudestOfNearest;
+                "partners"
+            }
+            "partners-halves" => {
+                design.partners = Partners::LoudestPerHalf;
+                "partners"
             }
             _ if name.starts_with("quota-") => {
                 design.quota = quota(name)?;
@@ -219,6 +245,29 @@ mod tests {
                 .id()
                 .contains(" quota=40/s ")
         );
+    }
+
+    #[test]
+    fn partners_are_named_one_choice_at_a_time() {
+        let nearest = design("partners-nearest+query-dense+quota-40").unwrap();
+        assert_eq!(nearest.partners, Partners::Nearest);
+        assert_eq!(nearest.quota, 40);
+        assert!(!nearest.query_quota);
+        assert_eq!(
+            design("partners-loudest-nearest").unwrap().partners,
+            Partners::LoudestAndNearest
+        );
+        assert_eq!(
+            design("partners-loudest-of-8").unwrap().partners,
+            Partners::LoudestOfNearest
+        );
+        assert_eq!(
+            design("partners-halves").unwrap().partners,
+            Partners::LoudestPerHalf
+        );
+        assert!(design("partners-nearest+partners-halves").is_err());
+        assert!(design("partners-loudest").is_err());
+        assert_eq!(Design::VERSION_1.partners, Partners::Loudest);
     }
 
     #[test]

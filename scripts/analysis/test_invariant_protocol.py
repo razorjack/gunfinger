@@ -80,6 +80,18 @@ class LabelMatches(unittest.TestCase):
         self.assertFalse(label_matches(v1, 'query-dense+quota-40'))
         self.assertFalse(label_matches('events-v0 rate=8000 step=64', 'quota-40'))
 
+    def test_a_report_of_other_partners_is_refused(self):
+        design = 'events-v0 rate=8000 step=64 triplets-v0 partners=2/loudest box=128x63 span>=16'
+        base = design + ' quota=40/s intervals=/4 bands=8 ratio=6bit query-quota=none'
+        nearest = base.replace('partners=2/loudest', 'partners=2/nearest>=32')
+        halves = base.replace('partners=2/loudest', 'partners=2/loudest-per-half=16-63,64-128')
+        self.assertTrue(label_matches(base, 'query-dense+quota-40'))
+        self.assertFalse(label_matches(nearest, 'query-dense+quota-40'))
+        self.assertTrue(label_matches(nearest, 'partners-nearest+query-dense+quota-40'))
+        self.assertFalse(label_matches(base, 'partners-nearest+query-dense+quota-40'))
+        self.assertTrue(label_matches(halves, 'partners-halves+query-dense+quota-40'))
+        self.assertFalse(label_matches(halves, 'partners-loudest-nearest+query-dense+quota-40'))
+
 
 if __name__ == '__main__':
     unittest.main()

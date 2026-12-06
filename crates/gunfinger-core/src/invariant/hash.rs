@@ -17,8 +17,8 @@ use super::events::LEVEL_ORIGIN_DB;
 use super::profile::Profile;
 use crate::peaks::Peak;
 
-/// Partners per anchor in version 0. With more than two, an anchor gives
-/// a fingerprint for every pair of them.
+/// Partners per anchor. With more than two, an anchor would give a
+/// fingerprint for every pair of them.
 pub const PARTNERS: usize = 2;
 /// The box an anchor's partners lie in: this many steps after it at most
 /// (1.02 s), and this many bins above or below it at most.
@@ -27,6 +27,17 @@ pub const BOX_BINS: u16 = 63;
 /// A triplet spanning fewer steps is not hashed: one step of error would
 /// move its ratio by more than the lookup's window.
 pub const MIN_SPAN_STEPS: u32 = 16;
+/// Under `Partners::Nearest` and `Partners::LoudestAndNearest`, a partner
+/// chosen by its place lies at least this many steps after the anchor
+/// (0.26 s), so that `t3 - t1` stays long enough for one step of error to
+/// keep the ratio within the lookup's window.
+const NEAREST_GAP_STEPS: u32 = 32;
+/// Under `Partners::LoudestOfNearest`, the partners are the loudest of
+/// this many earliest points of the box.
+const NEAREST_POOL: usize = 8;
+/// Under `Partners::LoudestPerHalf`, the box's second half starts this
+/// many steps after the anchor.
+const SECOND_HALF_STEPS: u32 = BOX_STEPS / 2;
 /// Fingerprints kept per whole second of anchor time in versions 0 and 1,
 /// the upper end of the 2014 paper's range (`Design::quota`).
 pub const FINGERPRINTS_PER_SECOND: usize = 20;
@@ -76,6 +87,10 @@ const _: () = assert!(BANDS <= 1 << BAND_BITS);
 /// changes an event point, so a store of version 0's serves each.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Design {
+    /// Which points of its box an anchor takes as partners. It changes the
+    /// postings, so an index records the value it was built with
+    /// (`Index::partners`).
+    pub partners: Partners,
     /// Fingerprints the reference keeps per whole second of anchor time
     /// (O12), and a query too under `query_quota`. It changes the
     /// postings, so an index records the value it was built with
@@ -85,6 +100,53 @@ pub struct Design {
     /// does; without it a query hashes every triplet it forms.
     pub query_quota: bool,
     pub neighbours: Neighbours,
+}
+
+/// Which later points of its box an anchor takes as partners (O11): at
+/// most `PARTNERS` under every value, so an anchor forms one triplet at
+/// most and every choice meets the same quota (brief 101). A choice may
+/// still form fewer triplets than another where a second holds fewer than
+/// the quota, so the postings per second are measured, not assumed. "In
+/// the box" is later than the anchor's step, at most `BOX_STEPS` later
+/// and within `BOX_BINS`; "earliest" orders by step, then by distance in
+/// bins from the anchor, then by bin.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Partners {
+    /// Version 0's: the loudest points of the box, the earlier then the
+    /// lower of equals.
+    Loudest,
+    /// The earliest points of the box at least `NEAREST_GAP_STEPS` after
+    /// the anchor.
+    Nearest,
+    /// The loudest point of the box, and the earliest point at least
+    /// `NEAREST_GAP_STEPS` after the anchor other than it.
+    LoudestAndNearest,
+    /// The loudest of the `NEAREST_POOL` earliest points of the box at
+    /// least `MIN_SPAN_STEPS` after the anchor.
+    LoudestOfNearest,
+    /// The loudest point of each half of the box: from `MIN_SPAN_STEPS`
+    /// to before `SECOND_HALF_STEPS` after the anchor, and from
+    /// `SECOND_HALF_STEPS` to `BOX_STEPS`. An anchor with a half empty
+    /// takes none.
+    LoudestPerHalf,
+}
+
+impl Partners {
+    /// The choice as the design text names it; version 0's is `loudest`.
+    fn label(self) -> String {
+        match self {
+            Partners::Loudest => String::from("loudest"),
+            Partners::Nearest => format!("nearest>={NEAREST_GAP_STEPS}"),
+            Partners::LoudestAndNearest => format!("loudest+nearest>={NEAREST_GAP_STEPS}"),
+            Partners::LoudestOfNearest => {
+                format!("loudest-of-{NEAREST_POOL}-nearest>={MIN_SPAN_STEPS}")
+            }
+            Partners::LoudestPerHalf => format!(
+                "loudest-per-half={MIN_SPAN_STEPS}-{},{SECOND_HALF_STEPS}-{BOX_STEPS}",
+                SECOND_HALF_STEPS - 1
+            ),
+        }
+    }
 }
 
 /// Which neighbouring values of the frequency fields a lookup reads too.
@@ -99,6 +161,7 @@ pub enum Neighbours {
 
 impl Design {
     pub const VERSION_0: Design = Design {
+        partners: Partners::Loudest,
         quota: FINGERPRINTS_PER_SECOND,
         query_quota: true,
         neighbours: Neighbours::None,
@@ -117,7 +180,8 @@ impl Design {
     /// that differs from version 0's.
     pub fn id(&self) -> String {
         let mut id = format!(
-            "triplets-v0 partners={PARTNERS}/loudest box={BOX_STEPS}x{BOX_BINS} span>={MIN_SPAN_STEPS} quota={}/s intervals=/{INTERVAL_CLASS_BINS} bands={BANDS} ratio={RATIO_BITS}bit",
+            "triplets-v0 partners={PARTNERS}/{} box={BOX_STEPS}x{BOX_BINS} span>={MIN_SPAN_STEPS} quota={}/s intervals=/{INTERVAL_CLASS_BINS} bands={BANDS} ratio={RATIO_BITS}bit",
+            self.partners.label(),
             self.quota
         );
         if !self.query_quota {
@@ -361,7 +425,7 @@ impl TripletHash {
 /// in the order of their anchors: the reference's (`reference_triplets`),
 /// or every candidate when the design keeps no quota on the query side.
 pub fn triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
-    let candidates = scored_candidates(points);
+    let candidates = scored_candidates(points, profile.hash.partners);
     if profile.hash.query_quota {
         within_quota(&candidates, profile)
     } else {
@@ -373,23 +437,23 @@ pub fn triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
 /// in the order of their anchors: every anchor's, less those a second's
 /// quota leaves out.
 pub fn reference_triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
-    within_quota(&scored_candidates(points), profile)
+    within_quota(&scored_candidates(points, profile.hash.partners), profile)
 }
 
-/// Every anchor with each pair of its partners, when the three span
-/// enough steps.
-pub fn candidates(points: &[EventPoint]) -> Vec<Triplet> {
-    scored_candidates(points)
+/// Every anchor with each pair of its partners under the profile's
+/// design, when the three span enough steps.
+pub fn candidates(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
+    scored_candidates(points, profile.hash.partners)
         .into_iter()
         .map(|(triplet, _)| triplet)
         .collect()
 }
 
 /// `candidates`, each with the energy the quota ranks it by.
-fn scored_candidates(points: &[EventPoint]) -> Vec<(Triplet, f64)> {
+fn scored_candidates(points: &[EventPoint], choice: Partners) -> Vec<(Triplet, f64)> {
     let mut triplets = Vec::new();
     for anchor in 0..points.len() {
-        let partners = partners(points, anchor);
+        let partners = partners(points, anchor, choice);
         for (position, &second) in partners.iter().enumerate() {
             for &third in &partners[position + 1..] {
                 let triplet = Triplet([points[anchor], second, third]);
@@ -403,27 +467,88 @@ fn scored_candidates(points: &[EventPoint]) -> Vec<(Triplet, f64)> {
     triplets
 }
 
-/// The loudest `PARTNERS` points in the box after `points[anchor]`, in
-/// order of time (then bin). Of equally loud points the earlier, then the
-/// lower, is taken. A change of speed alters the choice only where a
-/// partner crosses the box's far end.
-fn partners(points: &[EventPoint], anchor: usize) -> Vec<EventPoint> {
+/// The partners of `points[anchor]` by `choice`, in order of time (then
+/// bin). Under `Partners::Loudest` a change of
+/// speed alters the choice only where a partner crosses the box's far end;
+/// a choice by place changes where a point crosses a gap.
+fn partners(points: &[EventPoint], anchor: usize, choice: Partners) -> Vec<EventPoint> {
     let from = points[anchor];
-    let mut inside: Vec<EventPoint> = points[anchor + 1..]
-        .iter()
-        .take_while(|point| point.step - from.step <= BOX_STEPS)
-        .filter(|point| point.step > from.step && point.bin.abs_diff(from.bin) <= BOX_BINS)
-        .copied()
+    let inside: Vec<usize> = (anchor + 1..points.len())
+        .take_while(|&place| points[place].step - from.step <= BOX_STEPS)
+        .filter(|&place| {
+            let point = points[place];
+            point.step > from.step && point.bin.abs_diff(from.bin) <= BOX_BINS
+        })
         .collect();
-    inside.sort_by(|a, b| {
-        b.level
-            .total_cmp(&a.level)
-            .then(a.step.cmp(&b.step))
-            .then(a.bin.cmp(&b.bin))
+    let after = |gap: u32, before: u32| -> Vec<usize> {
+        inside
+            .iter()
+            .copied()
+            .filter(|&place| (gap..before).contains(&(points[place].step - from.step)))
+            .collect()
+    };
+    let whole_box = BOX_STEPS + 1;
+    let mut chosen = match choice {
+        Partners::Loudest => loudest(points, inside.clone(), PARTNERS),
+        Partners::Nearest => earliest(points, from, after(NEAREST_GAP_STEPS, whole_box), PARTNERS),
+        Partners::LoudestAndNearest => {
+            let first = loudest(points, inside.clone(), 1);
+            let others = after(NEAREST_GAP_STEPS, whole_box)
+                .into_iter()
+                .filter(|place| !first.contains(place))
+                .collect();
+            [first, earliest(points, from, others, 1)].concat()
+        }
+        Partners::LoudestOfNearest => {
+            let pool = earliest(points, from, after(MIN_SPAN_STEPS, whole_box), NEAREST_POOL);
+            loudest(points, pool, PARTNERS)
+        }
+        Partners::LoudestPerHalf => {
+            let first = loudest(points, after(MIN_SPAN_STEPS, SECOND_HALF_STEPS), 1);
+            let second = loudest(points, after(SECOND_HALF_STEPS, whole_box), 1);
+            if first.is_empty() || second.is_empty() {
+                Vec::new()
+            } else {
+                [first, second].concat()
+            }
+        }
+    };
+    // Stable, so that equal places keep the order of the choice, as
+    // version 0's partners did.
+    chosen.sort_by_key(|&place| (points[place].step, points[place].bin));
+    chosen.into_iter().map(|place| points[place]).collect()
+}
+
+/// The `count` loudest of `places` in `points`: of equally loud points the
+/// earlier, then the lower, then the first in `points`.
+fn loudest(points: &[EventPoint], mut places: Vec<usize>, count: usize) -> Vec<usize> {
+    places.sort_by(|&a, &b| {
+        let (a_point, b_point) = (points[a], points[b]);
+        b_point
+            .level
+            .total_cmp(&a_point.level)
+            .then(a_point.step.cmp(&b_point.step))
+            .then(a_point.bin.cmp(&b_point.bin))
+            .then(a.cmp(&b))
     });
-    inside.truncate(PARTNERS);
-    inside.sort_by_key(|point| (point.step, point.bin));
-    inside
+    places.truncate(count);
+    places
+}
+
+/// The `count` earliest of `places` in `points`: by step, then by distance
+/// in bins from `from`, then by bin, then the first in `points`.
+fn earliest(
+    points: &[EventPoint],
+    from: EventPoint,
+    mut places: Vec<usize>,
+    count: usize,
+) -> Vec<usize> {
+    places.sort_by_key(|&place| {
+        let point = points[place];
+        (point.step, point.bin.abs_diff(from.bin), point.bin, place)
+    });
+    places.truncate(count);
+    places
 }
 
 /// `candidates` (in anchor order) less those their second's quota leaves
@@ -611,12 +736,148 @@ mod tests {
         let mut sorted = points;
         sorted.sort_by_key(|point| (point.step, point.bin));
 
-        let of_first: Vec<Triplet> = candidates(&sorted)
+        let of_first: Vec<Triplet> = candidates(&sorted, &PROFILE)
             .into_iter()
             .filter(|triplet| triplet.0[0] == points[0])
             .collect();
 
         assert_eq!(of_first, [Triplet([points[0], points[2], points[3]])]);
+    }
+
+    /// An anchor at step 0 and the points of its box, with one louder
+    /// point beyond the box.
+    fn a_box() -> Vec<EventPoint> {
+        let mut points = vec![
+            point(0, 100, -20.0),
+            // Within 16 steps: loud.
+            point(5, 100, -10.0),
+            point(20, 110, -30.0),
+            point(30, 90, -35.0),
+            // At least 32 steps after the anchor: these two first.
+            point(33, 105, -40.0),
+            point(40, 95, -38.0),
+            point(45, 101, -50.0),
+            point(50, 99, -50.0),
+            // The loudest of the first half (16-63 steps).
+            point(60, 100, -25.0),
+            point(70, 120, -12.0),
+            // The loudest of the box, in its second half.
+            point(100, 80, -5.0),
+            // Beyond the box: louder still.
+            point(129, 100, 0.0),
+        ];
+        points.sort_by_key(|point| (point.step, point.bin));
+        points
+    }
+
+    fn partners_of_first(points: &[EventPoint], choice: Partners) -> Vec<(u32, u16)> {
+        let profile = with(Design {
+            partners: choice,
+            ..Design::VERSION_1
+        });
+        let of_first: Vec<Triplet> = candidates(points, &profile)
+            .into_iter()
+            .filter(|triplet| triplet.0[0] == points[0])
+            .collect();
+        assert!(of_first.len() <= 1);
+        of_first
+            .iter()
+            .flat_map(|triplet| triplet.0[1..].iter().map(|point| (point.step, point.bin)))
+            .collect()
+    }
+
+    #[test]
+    fn each_choice_of_partners_takes_the_points_it_names() {
+        let points = a_box();
+
+        assert_eq!(
+            partners_of_first(&points, Partners::Loudest),
+            [(5, 100), (100, 80)]
+        );
+        assert_eq!(
+            partners_of_first(&points, Partners::Nearest),
+            [(33, 105), (40, 95)]
+        );
+        assert_eq!(
+            partners_of_first(&points, Partners::LoudestAndNearest),
+            [(33, 105), (100, 80)]
+        );
+        // The 8 earliest from step 16 end at step 70, so step 100 is not
+        // among them.
+        assert_eq!(
+            partners_of_first(&points, Partners::LoudestOfNearest),
+            [(60, 100), (70, 120)]
+        );
+        assert_eq!(
+            partners_of_first(&points, Partners::LoudestPerHalf),
+            [(60, 100), (100, 80)]
+        );
+    }
+
+    #[test]
+    fn the_earliest_of_one_step_is_the_nearest_in_bins_and_the_loudest_is_not_taken_twice() {
+        let points = [
+            point(0, 100, -20.0),
+            point(40, 130, -30.0),
+            point(40, 90, -30.0),
+            point(40, 104, -5.0),
+            point(50, 100, -40.0),
+        ];
+
+        // Bin 104 is the nearest of step 40, then bin 90.
+        assert_eq!(
+            partners_of_first(&points, Partners::Nearest),
+            [(40, 90), (40, 104)]
+        );
+        // Bin 104 is also the loudest: the nearest other than it is bin 90.
+        assert_eq!(
+            partners_of_first(&points, Partners::LoudestAndNearest),
+            [(40, 90), (40, 104)]
+        );
+    }
+
+    #[test]
+    fn an_anchor_with_half_its_box_empty_takes_no_partners_by_halves() {
+        let points = [
+            point(0, 100, -20.0),
+            point(20, 100, -10.0),
+            point(40, 100, -10.0),
+        ];
+
+        assert_eq!(partners_of_first(&points, Partners::LoudestPerHalf), []);
+        assert_eq!(partners_of_first(&points, Partners::Loudest).len(), 2);
+        // Nothing at 32 steps or more but one point: no pair.
+        assert_eq!(partners_of_first(&points, Partners::Nearest), []);
+    }
+
+    #[test]
+    fn every_choice_of_partners_forms_one_triplet_per_anchor_at_most() {
+        let points: Vec<EventPoint> = (0..200)
+            .map(|n| {
+                point(
+                    n * 7,
+                    60 + (n * 37 % 120) as u16,
+                    -10.0 - (n * 13 % 40) as f32,
+                )
+            })
+            .collect();
+        for choice in [
+            Partners::Loudest,
+            Partners::Nearest,
+            Partners::LoudestAndNearest,
+            Partners::LoudestOfNearest,
+            Partners::LoudestPerHalf,
+        ] {
+            let profile = with(Design {
+                partners: choice,
+                ..Design::VERSION_1
+            });
+            let formed = candidates(&points, &profile);
+            let anchors: std::collections::BTreeSet<u32> =
+                formed.iter().map(|triplet| triplet.0[0].step).collect();
+            assert_eq!(anchors.len(), formed.len(), "{choice:?}");
+            assert!(formed.len() > 100, "{choice:?}");
+        }
     }
 
     #[test]
@@ -629,7 +890,7 @@ mod tests {
         ];
         // Each of the first two takes the two later points.
         assert_eq!(
-            candidates(&same_step),
+            candidates(&same_step, &PROFILE),
             [
                 Triplet([same_step[0], same_step[2], same_step[3]]),
                 Triplet([same_step[1], same_step[2], same_step[3]]),
@@ -641,13 +902,13 @@ mod tests {
             point(15, 110, -9.0),
             point(25, 120, -9.0),
         ];
-        assert_eq!(candidates(&short), []);
+        assert_eq!(candidates(&short, &PROFILE), []);
         let long_enough = [
             point(10, 100, -20.0),
             point(15, 110, -9.0),
             point(26, 120, -9.0),
         ];
-        assert_eq!(candidates(&long_enough).len(), 1);
+        assert_eq!(candidates(&long_enough, &PROFILE).len(), 1);
     }
 
     #[test]
@@ -664,7 +925,7 @@ mod tests {
 
         // The partners' own triplets do not exist (one point follows the
         // first, none the second), so the anchors' are all there is.
-        assert_eq!(candidates(&points).len(), 30);
+        assert_eq!(candidates(&points, &PROFILE).len(), 30);
         assert_eq!(kept.len(), FINGERPRINTS_PER_SECOND);
         let anchors: Vec<u32> = kept.iter().map(|triplet| triplet.0[0].step).collect();
         let loudest_twenty: Vec<u32> = (10..30).map(|anchor| anchor * 2).collect();
@@ -693,7 +954,7 @@ mod tests {
         assert_eq!(twenty, reference_triplets(&points, &PROFILE));
         assert_eq!(twenty_five.len(), 25);
         assert!(twenty.iter().all(|triplet| twenty_five.contains(triplet)));
-        assert_eq!(quota(40), candidates(&points));
+        assert_eq!(quota(40), candidates(&points, &PROFILE));
         assert_eq!(quota(60), quota(40));
     }
 
@@ -716,7 +977,7 @@ mod tests {
             triplets.iter().map(|triplet| triplet.0[0].step).collect()
         };
 
-        assert_eq!(candidates(&points).len(), 4);
+        assert_eq!(candidates(&points, &PROFILE).len(), 4);
         assert_eq!(anchors(reference_triplets(&points, &capped)), [122, 125]);
         assert_eq!(anchors(triplets(&points, &capped)), [122, 125]);
         assert_eq!(anchors(reference_triplets(&points, &dense)), [122, 125]);
@@ -780,6 +1041,24 @@ mod tests {
                 version_0.replace("quota=20/s", "quota=40/s")
             )
         );
+        let partners = |partners| {
+            Design {
+                partners,
+                ..Design::VERSION_0
+            }
+            .id()
+        };
+        for (choice, label) in [
+            (Partners::Nearest, "nearest>=32"),
+            (Partners::LoudestAndNearest, "loudest+nearest>=32"),
+            (Partners::LoudestOfNearest, "loudest-of-8-nearest>=16"),
+            (Partners::LoudestPerHalf, "loudest-per-half=16-63,64-128"),
+        ] {
+            assert_eq!(
+                partners(choice),
+                version_0.replace("partners=2/loudest", &format!("partners=2/{label}"))
+            );
+        }
         let mut variant = Design::VERSION_0;
         variant.query_quota = false;
         variant.neighbours = Neighbours::IntervalsAndBand;
