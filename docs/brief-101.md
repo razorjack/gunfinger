@@ -324,7 +324,11 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
 
 ## Running now
 
-- 06:27: the review of `refined`'s removal (Codex). `refined`'s protocol
-  finished (exit 0, 44 minutes; `work/s101/logs/proto-refined.log`).
-  Next: commit the removal, the documents, then wait for session 100 and
-  merge master.
+- 06:33: the numbers check of the documents (Codex). A background watch
+  waits for master's "Session 100" section; then the merge (D12 will
+  record it). The trial merge (scratch worktree, 06:30) found conflicts
+  only in `AGENTS.md`, `CLAUDE.md` and the design note (session 100 also
+  adds a §10, so this session's becomes §11), and one interaction in
+  code: session 100 gave `survival::renders` a `Speeds` argument, so this
+  session's damages test needs `Speeds::Sweep` (tested in the scratch
+  merge: builds, 11 survival tests pass, clippy clean).
