@@ -289,6 +289,25 @@ the ladder at extra rungs, R4's 262 cost), NAS scale (R1 and R2 on 2031
 and 2035; R3 on 2037; R4), UnmixDB (R5). Scripts `work/s100/q262.sh`,
 `qnas.sh`, `qunmix.sh`, logs `work/s100/logs/`.
 
+- **D7 (05:52): a cut for the time box.** The NAS queue ran at about 9
+  minutes per sweep of version 1 beside session 101 and the 262 queue,
+  so as written it would end near 08:05. Version 1 without the option on
+  seed 2037 at NAS scale (both playbacks, "beside it" in R3, not a bar)
+  is cut: its logs were written as skipped so that `run` passes over
+  them. At 262 tracks the same queries without the option found 0 of
+  960. If the queue still runs late, the NAS cost's repeats (B2, A2)
+  are cut next, leaving A B for each profile.
+
+- **D8 (06:15): the NAS cost's repeats cut, the final checks started
+  early.** The q40 NAS sweeps run at about 15 minutes each, so the NAS
+  cost keeps A B for each profile (B2, A2 of version 1 logged as
+  skipped, as D7 allowed). No code changed after the review, so
+  `s100-final` is `s100-b` byte for byte; `work/s100/final.sh`
+  (`tmux` `s100-final`) runs the 262-track regression, the identity runs
+  and `scripts/check.sh` beside the NAS queue, then the NAS regression
+  and the NAS identity run after it. Both regressions take the shared
+  lock.
+
 ## Running now
 
 - 05:28: `tmux` sessions `s100-q262` (`work/s100/q262.sh`, then
