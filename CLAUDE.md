@@ -75,8 +75,9 @@ anything else:
    the candidate variants); the two papers in `work/papers/` (Six &
    Leman 2014, Six 2021); session 89's experiments (0299-0303), session 91's (0304-0309,
    0320, 0321), session 93's (0340-0345), session 94's (0360-0365),
-   session 95's (0380-0383), session 96's (0390-0393) and session
-   98's (0410 and up);
+   session 95's (0380-0383), session 96's (0390-0393), session
+   98's (0410-0413) and session 101's (0440 and up; `docs/brief-101.md`,
+   `docs/session-101-checklist.md`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

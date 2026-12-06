@@ -1,0 +1,226 @@
+# Session 101 brief: the invariant engine's partners and finer event points
+
+Written on 2026-12-06, so the plan survives context compaction. Work
+autonomously and never stop to ask. Where a decision is needed, take the
+conservative option, write it down here and continue.
+
+## Read after every compaction
+
+1. `docs/brief.md` (never edit it), `AGENTS.md` and
+   `docs/session-rules.md` ("The invariant engine" above all).
+2. This file, and `docs/session-101-checklist.md` (progress).
+3. ADR 0026; the roadmap's "The invariant engine"; the design note
+   `docs/research/2026-12-05-invariant-engine-design.md` (O11, O12, §4
+   items 1, 6 and 7, §8, §9); experiments 0340, 0343, 0392, 0410-0413;
+   the notes "Session 93" and "Session 98".
+4. "Running now" at the end of this file: what runs and where its log is.
+
+## The prompt (verbatim)
+
+Start session 101 of Gunfinger: more true aligned hits per right answer for the invariant engine, by the choice of partners and by event points read finer than a bin. It is the sixth session of tonight's run of the invariant-engine work (ADR 0026).
+
+Where the work stands (roadmap, "The invariant engine"; notes "Session 96" and "Session 98"): session 96 measured that the engine's thin bar at the NAS collection's size comes from how few aligned hits a right answer gathers (58-77 against the ladder's 527-704), not from more chance hits (0392). Session 98 then showed that density is a lever: a reference quota of 40 triplets per second in place of 20 raised clean true hits per second by 81% and the NAS-scale margin over detections with no known relation from about 1 to 2.1 on seen seeds and 3.3 on fresh ones, at twice the postings (0410-0413); it is recommended, opt-in (`--invariant-variant query-dense+quota-40`; rules of 100 hits at 262 tracks and 128 at NAS scale), and the default is still version 1 (`query-dense`, quota 20). Two things that decide how many of a reference's triplets a query forms again have not been measured. (a) Which partners an anchor takes: version 0 takes the 2 loudest later event points in its box (128 steps, ±63 bins), a choice the papers leave open; loudness moves under EQ, bass boost and distortion, which is where the engine loses most (0307, 0401-0402); session 93 tried a third partner and rankings by octave, which lost at a fixed quota (0340), and never tried a choice by position. (b) Event points sit on whole bins and steps, with differences quantised after that: the design note's first candidate, the ladder's refinement below a bin with differences quantised after subtraction, was never built; session 93's `neighbours-intervals` worked around the same loss by extra lookups (+22% at half-bin speeds).
+
+You run unattended: the user cannot answer or listen to anything. Never stop to ask. Where a decision is needed, take the conservative option, write it down in the brief and continue. An orchestrating thread launched you and will read your final message and session notes.
+
+Where you work: a git worktree on branch `s101-partners`, made from master at `06dc3f0`. Session 100 works on master in the main checkout at the same time: it widens the range of speeds in which the search fits lines, and it changes the search, not the event points, the hash or the index format. Keep your changes out of the search and the lines, so that the two merge cleanly. Never write a tracked file of the main checkout and never commit on master. Untracked data lives in the main checkout only: use absolute paths under `/home/razorjack/Projects/opensource/gunfinger/` for `work/` and `corpus/` (the notes of sessions 92 and 97, which worked the same way, say how they pointed the harness at them). Your scratch directory is `/home/razorjack/Projects/opensource/gunfinger/work/s101/`; builds go to your worktree's own `target/` and to `work/bin/s101-*/` there. Leave alone `work/s100/` and every tmux session whose name starts with `s100-`.
+
+The machine: Fedora Linux 45, x86-64, AMD Ryzen 9 5950X (16 cores, 32 threads), 64 GB RAM. Session 100 uses the processor and memory too (NAS-scale indexes of 2.4 to 4.8 GB): your timings are indicative only, so say so wherever you print one. Session 98 needed 76 minutes for one run of the 262-track protocol at 10 threads beside other work: plan the protocol runs first and run few of them.
+
+Time box: started about 05:10 on 2026-12-06. Aim to have every run finished and written up by about 07:40, and the branch ready to merge by about 08:10 (below). The deadline is soft: scale a step down and record what you cut before you abandon a run or a step in progress; step 3 (finer frequency) is the one to cut back first, to its screening. Start long runs early and write while they run.
+
+Environment (check each; session 98's handoff has the commands):
+- Rust: `export PATH="$HOME/.cargo/bin:$PATH"`; `RUSTUP_TOOLCHAIN=1.98.0` for `scripts/check.sh` and builds. FFmpeg 9.0.2, Python 3, `/usr/bin/time`. zsh does not split a command held in a variable: run queues from `sh` scripts.
+- Baselines `session-78-linux` and `session-78-linux-nas`; run every `regress` as `flock /home/razorjack/Projects/opensource/gunfinger/work/regress.lock <the command>` (session 100 takes the same lock).
+- `scripts/check.sh` fails one test in a worktree, `catalog::fallback_tests::a_partial_library_scan_never_falls_back_to_all_records`, because an error message wraps at 80 columns and the worktree's path is longer; it passes with `NO_GRAPHICS=1`. Session 100 fixes that test on master tonight: do not fix it yourself (it would conflict); run the check with `NO_GRAPHICS=1` until you have merged master, and plainly afterwards.
+- The invariant stores: `work/invariant/peaks-262/` (265 records) and `work/invariant/peaks-nas/` (40,666 records), never rewritten. The partners and the quota are applied when an index is built, so these stores serve any choice of partners. Finer frequency changes the event points, so it needs stores of its own: build one of the 262-track collection under `work/invariant/peaks-262-<name>/`; do not build one of the NAS collection tonight (it takes hours): if the 262-track results justify it, leave the exact command in the handoff.
+- Session 93's tools: `event-survival --variants` (true hits per second under speed and damage, with no search) and `scripts/invariant-protocol.sh` (the whole 262-track protocol for a named profile, with its rule derived by 0304's procedure). Session 98's data on the quota: `work/s98/`.
+- tmux: join the standing server (`gunfinger-tmux.service`, session `keepalive`) with `tmux new-session -d -s s101-...`. Never kill `keepalive`, never run `tmux kill-server`; kill only sessions you started, by name.
+- The account's usage limit can pause you, and the Codex reviewer has hit its own limit several times. Before each long wait, write into the brief what is running and where its log is.
+- Never read anything under `work/panako/`; leave `work/s90/` and `work/s99/` alone. Engine code comes from papers and our own code only (ADR 0026); Sonnleitner and Widmer (2016), which the design note cites, is a paper and may be consulted from memory or the design note, never from an implementation.
+
+First:
+1. Read CLAUDE.md and follow its reading list as far as this session needs: `AGENTS.md`, `docs/session-rules.md`, ADR 0026, the roadmap's "The invariant engine", the design note (what the papers say and leave open on partners; version 0's choices; the candidates, items 1, 6 and 7; §8 and §9), experiments 0299-0303, 0340, 0343, 0392, 0410-0413, the notes "Session 93" and "Session 98".
+2. Write `docs/brief-101.md` (this prompt verbatim, the state at the start, the plan with times, each decision as you take it) and `docs/session-101-checklist.md`. In CLAUDE.md, do not edit the sentence that names the current session (session 100 edits it): add your documents to item 16's list of sessions instead. Commit on your branch. Experiments number 0440-0449.
+
+Steps:
+
+1. The registration, in the brief and committed before any run of a candidate. The base every candidate is measured on is `query-dense+quota-40`, named in every command, with version 1 beside it where a table needs the default. For the partners, three or four candidates by position, defined exactly (for example: the 2 nearest later points beyond a minimum gap; the loudest and the nearest; the 2 loudest among the k nearest), each forming the same number of triplets per second as the base so that density is not what is compared. For finer frequency, one candidate: event points refined below a bin (and below a step if the same refinement gives it), the differences quantised after subtraction, the hash's layout unchanged. What is measured for each: clean true hits per second; their survival under speed (whole-bin and half-bin speeds) and under the damages `event-survival` has, with EQ, bass or high-pass and clipping or distortion among them; then, for those that pass the screening, the 262-track protocol under the candidate's own derived rule. The criteria, with numbers: what a candidate must gain in the screening to go on (name the conditions that count most: the damaged ones, where the base loses), what it may not lose on clean audio, and at the protocol what it must gain in right answers and may not lose in wrong answers or related versions named, against the base's row from 0411. Say what result would show that the choice of partners does not matter at a fixed density.
+
+2. The partners: the code (a value of the hash design, named in the design text that names an index, so that an index built under one choice is never read under another; the default unchanged and byte-identical), tests, the review (below), the commit; then the screening of every candidate and the protocol of the best one or two.
+
+3. Finer frequency: the code (a profile value with its own store; nothing changes for the existing stores), tests, the review, the commit; the 262-track store; the screening; the protocol if it passes and time allows.
+
+4. The outcome by the registration. A candidate that meets its criteria stays as an opt-in value, recommended, with what a NAS-scale test of it needs (for finer frequency: the store's command and its likely time). Candidates that fail leave the tree (reviewed) and are reported with their numbers and what they rule out.
+
+5. Experiments, at most 40 lines each, each written before the next starts, each stating how many distinct recordings it rests on: the registration; the partners' screening and protocol; finer frequency; the outcome.
+
+6. Documents: the roadmap's "The invariant engine" item; the design note (the candidates' list and what was learnt about the open points); `AGENTS.md` if the module map changes; a "Session 101" section at the end of `docs/session-notes.md` with its index line and a handoff; a short entry in `docs/status.md`; the checklist.
+
+7. The merge. When your work is committed, wait until session 100 has finished (its build `work/bin/s100-final/` exists in the main checkout and master's `docs/session-notes.md` holds a "Session 100" section; it is asked to finish at about 07:45). Then merge master into your branch. Conflicts in the documents both sessions append to (`docs/session-notes.md`, `docs/status.md`, the roadmap, CLAUDE.md, `AGENTS.md`, the design note) are resolved by keeping both, session 100's text first; a conflict in code goes to the reviewer before the merge is committed, with both sessions' briefs. After the merge, on your branch: `scripts/check.sh` green without `NO_GRAPHICS`; both `regress --strict` runs identical with the merged build (`work/bin/s101-final/`), each under the `flock`; the default profile's reports identical to session 98's apart from timings; session 100's option still gives its reports where you can check one cheaply; the stores of the private collections and `docs/pair-verdicts.txt` unchanged; `git status` clean. Then write the file `/home/razorjack/Projects/opensource/gunfinger/work/s101/READY-TO-MERGE` holding your branch's head commit, and end with your final message. The orchestrating thread fast-forwards master. If session 100 has not finished by 08:20, merge what master holds then, do the same checks, write the file and say so.
+
+Your final message: the candidates' table (screening and protocol, gains and losses), each criterion with its number and whether it held, what stays in the tree, and what you would do next.
+
+The review (the standing rule): when a step's code is written and before it is committed, start one reviewing agent with `delegate_task` on the Codex provider, model `gpt-6.2-sol`, `reasoningEffort` `high` (call `orchestrator_capabilities` once first). Its brief: read-only; start no agents of its own; read the diff, `docs/brief-101.md` and the notes it points to; never open anything under `corpus/` or `work/panako/`; look for defects in how partners are chosen and counted against the quota, in the refinement's arithmetic and the quantising after subtraction, for any way an index or store made under one choice could be read under another, for any path by which the ladder's or the default profile's output could change, and for breaches of the house style; report findings with file and line. If the Codex provider reports a usage limit, run the same review with Claude Opus 5.5 at `effort` `high` and say so in the notes. The order is code, review, fixes, commit, then the scored runs. A last check of the experiment files' numbers against the reports before the final commit follows the same rule.
+
+Rules for this session:
+- `docs/session-rules.md` binds as well; where it and this list differ, this list wins for this session.
+- No push. Commit on your branch with the configured identity. Never rewrite history. Check `git status` before every commit and never use `git add -A`. No AI attribution in any commit: no `Co-Authored-By` line and no mention of an assistant or model.
+- The ladder engine's behaviour does not change. Versions 0 and 1 stay reproducible by name; the default profile and its rule do not change.
+- No new crates, no SIMD, no `unsafe`.
+- Long runs: every run that may last more than about 20 minutes starts detached under tmux with its own log, `/usr/bin/time -v` and an exit line; check the log's exit line afterwards. Start tmux session names with `s101-`.
+- The held-out test set (`ed-rush-optical-essential-mix`) is out of every step: do not open its manifest, its ledger or any report of it, do not pass it to any command, and never run test evaluation 5. Never identify, decode or index `EM_1999_02_07_-_Ed_Rush_Optical.mp3` at the NAS root. Run nothing on the candidate mixes of experiment 0065. The NAS is read, never written. The validation halves of the shared panels stay unsearched, and so does UnmixDB's kept half (sets 123, 230 and 275). Name every development set explicitly.
+- Agents never write verdicts or listening answers; manifests and committed panels do not change.
+- Repository text follows `AGENTS.md`'s wording rule. No em dashes (spaced en dashes in prose, ASCII in code). When you record anything the user said, paraphrase it; never quote the user's raw words.
+- Leave alone every process this session did not start (a `systemd-inhibit` the user runs among them).
+- Delete renders, indexes and builds you no longer need.
+- Commit after each step that changes tracked files.
+
+## State at the start
+
+- Branch `s101-partners` at `06dc3f0` (master: session 99 merged), clean.
+  Session 100 works on master in the main checkout at the same time.
+- The base: `query-dense+quota-40` (0411: whole-bin, half-bin and key
+  lock 1.81-1.85 times version 1's 10.86, 7.89 and 9.68 true hits per
+  second; high-pass, broadcast and blend 1.89, 1.71 and 1.42 times
+  version 1's 1.80, 2.06 and 2.37; 39.24 postings per second at 262
+  tracks; 88.4 postings per query lookup; protocol under its rule of
+  100 hits: 5,018 right, 0 wrong, 77 + 10 = 87 related of 419).
+- How the harness reaches the data (as sessions 92, 97 and 98 did): every
+  `gunfinger-eval` command runs with the main checkout
+  (`/home/razorjack/Projects/opensource/gunfinger/`) as its working
+  directory and this worktree's build, so that `work/`, `corpus/`,
+  `docs/panels/` and the verdicts are the main checkout's (read only;
+  the panels and verdicts are equal to this branch's). The protocol
+  script changes to the directory above its own, so it runs from a copy
+  at `work/s101/invariant-protocol.sh` whose `cd` names the main
+  checkout (D1).
+
+## Plan, with times (indicative)
+
+| Time | Work |
+|---|---|
+| 05:10-05:35 | reading; this brief, the checklist, the registration (R0-R4); commit |
+| 05:35-06:05 | step 2's code: `hash::Partners` and two damages added to `event-survival`; tests; review (Codex) |
+| 06:05-06:30 | step 3's code written in a second worktree while step 2 is reviewed; step 2 committed |
+| 06:20-06:35 | the partners' screening (one `event-survival` run, base, version 1 and the four candidates) |
+| 06:35-07:50 | the protocol of the best one or two partners candidates (tmux, 10-12 threads each) |
+| 06:35-07:05 | step 3: review, commit, the 262-track store, the screening |
+| 07:05-07:40 | experiments 0441-0443, the documents; finer frequency's protocol only if it passes and starts by 07:00 |
+| 07:40-08:20 | removal of failed candidates (reviewed), the merge, the final checks, `READY-TO-MERGE` |
+
+## The registration (step 1; committed before any run of a candidate)
+
+**R0. What is compared.** The base is `query-dense+quota-40`, named in
+every command. Version 1 (no option) runs beside it in the screening for
+the default's row. Every candidate keeps the base's quota (40 per whole
+second of anchor time, the reference only) and its dense query.
+
+**R1. The partners candidates.** Each changes one value of the hash's
+design, the partners an anchor takes; the box (1-128 steps later,
+within ±63 bins of the anchor), `t3 - t1` of at least 16 steps, the
+quota and the hash are the base's. Each takes at most two partners, so
+an anchor forms at most one triplet, as under the base, and the quota
+keeps at most 40 per second: density is the base's by construction. "In
+the box" is as today: later than the anchor's step, at most 128 steps
+later, within 63 bins. "Earliest" orders by step, then by distance in
+bins from the anchor, then by bin.
+
+- `partners-nearest`: the two earliest points of the box at least 32
+  steps (0.26 s) after the anchor. The gap keeps `t3 - t1` long enough
+  for one step of error to stay within the ratio's window (about 46
+  steps on average at 50 points per second, against 7 for the nearest).
+- `partners-loudest-nearest`: the loudest point of the box (the base's
+  first choice, the earlier then the lower of equals) and the earliest
+  point of the box at least 32 steps after the anchor other than it.
+- `partners-loudest-of-8`: the two loudest of the 8 earliest points of
+  the box at least 16 steps after the anchor (fewer when the box holds
+  fewer).
+- `partners-halves`: the loudest point of each half of the box: 16-63
+  steps after the anchor, and 64-128 steps after it. An anchor with
+  either half empty forms no triplet.
+
+**R2. Finer frequency, one candidate (`refined`).** A value of the
+front-end profile, written in its identifier (` refine=parabola`), so
+its records go to a store of their own
+(`work/invariant/peaks-262-refined/`) and no record of version 0's is
+current for it, nor the reverse. Tile maxima and the 3 x 3 move are
+version 0's; then the point's place is refined below a bin and below a
+step by the vertex of the parabola through the logarithms of the 3 x 3
+sums (the quantity the move maximises) at the point and its two
+neighbours in bins, and in steps, as the ladder refines its peaks
+(`peaks::vertex_offset`), each offset clamped within ±31/64 and stored
+to 1/64 as the store keeps every peak. A point's whole step and bin
+(rounding the stored place) are then version 0's, so the partners, the
+quota, the postings' fields (`t1`, `f1`, `t3 - t1`) and the alignment
+are unchanged. The hash's fields are computed from the refined places
+and quantised after subtraction: `floor(|f3 - f2| / 4)`,
+`floor(|f2 - f1| / 4)`, the band `floor(8 f1 / 360)`, `t3 - t2 > t2 - t1`,
+`f3 > f1`, `f3 > f2`, `f1 > f2` and `round(63 (t2 - t1)/(t3 - t1))`
+(clamped to 0-63), all on the refined values; the magnitudes as today.
+The layout of the hash and the posting is unchanged. It runs on the base
+(`refined+query-dense+quota-40`).
+
+**R3. What is measured.** The screening: `event-survival --seed 2026
+--files 24 --variants v0,query-dense,query-dense+quota-40,...` (0340's
+24 recordings and renders): true hits per second of query (query hashes
+meeting their reference at the true alignment) at the sweep's 9
+turntable speeds (whole-bin), the 6 half-bin speeds and the 9 key-locked
+tempos, and under damage at 0.95 and 1.03: high-pass 1 kHz, broadcast,
+the equal-level blend, and two damages added for this session as
+`robust` makes them, bass boost (`bass=g=12:f=100`, the shelving EQ) and
+12 dB of hard clipping (the distortion). `invariant-stats
+--invariant-variant NAME`: postings per second of reference and the
+postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
+(copy, D1) for the candidates that pass, each under its own rule by
+0304's procedure.
+
+**R4. Criteria.**
+
+| | Bar |
+|---|---|
+| S1 gain where the base loses | the mean of the relative gains in true hits per second over the five damaged groups at least +10% |
+| S2 no loss on clean audio | no clean group (whole-bin, half-bin, key lock) more than 5% below the base |
+| S3 density | postings per second of reference at 262 tracks within ±5% of the base's; outside it, every gain is divided by the candidate's postings over the base's before S1 and S2 |
+| S4 specificity | the postings a lookup reads at most 1.5 times the base's |
+| S5 finer frequency | S2-S4, and the half-bin group at least +10% (where whole bins lose most: 0340, 0.72 of the whole-bin rate) or S1 |
+| Protocol: P1 right | at least 5,038 (the base 5,018 plus 20) |
+| P2 wrong | 0 |
+| P3 related | at most 92 of 419 (the base 87 plus 5) |
+
+- To the protocol go at most the two partners candidates with the
+  largest S1 gain among those passing S1-S4 (ties: the larger mean clean
+  gain), and `refined` if it passes S5 and its protocol can start by
+  07:00. A candidate meeting P1-P3 is recommended over the base, opt-in;
+  if two do, the one with more right answers, then fewer related.
+- **Partners do not matter at a fixed density** if every partners
+  candidate's true hits per second lie within ±5% of the base's in each
+  of the eight groups. Position loses to loudness if no candidate passes
+  S1 and at least one loses more than 5% in a clean group.
+- **Cuts, registered.** The protocol of a second partners candidate is
+  cut first, then `refined`'s protocol; the screening of every candidate
+  is not cut. If a protocol cannot finish by 07:50 it is stopped and
+  reported as incomplete, its finished panels named.
+
+## Decisions
+
+- **D1 (05:20). Where commands run.** Every `gunfinger-eval` command runs
+  in the main checkout's directory with this worktree's build
+  (`work/bin/s101-*`); the protocol script runs from a copy,
+  `work/s101/invariant-protocol.sh`, identical to this branch's but for
+  its `cd` line, which names the main checkout. The script reads
+  `scripts/analysis/invariant_protocol.py` from the main checkout, equal
+  to this branch's at the start; if session 100 changes it, the copy is
+  pointed at this worktree's.
+- **D2 (05:20). The two damages.** `event-survival` had three damages
+  (high-pass, broadcast, blend), none of them a bass boost or a
+  distortion; the prompt asks for both among the conditions. Two of
+  `robust`'s conditions are added to the screening, rendered as `robust`
+  renders them (`bass-boost-12db`, `clipping-12db`), after the three
+  existing ones, so the existing conditions' renders and numbers do not
+  change. Plain `event-survival` (no `--variants`) renders no damage and
+  is unchanged.
+
+## Running now
+
+Nothing yet.
