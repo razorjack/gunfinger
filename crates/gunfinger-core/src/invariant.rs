@@ -38,11 +38,13 @@ use transform::{Transform, step_count};
 /// Steps analysed by one worker at a time: 16 s.
 const BLOCK_STEPS: usize = 2000;
 
-/// The matching settings as reports record them.
-pub fn design() -> String {
+/// The matching settings with the hash design `hash` as reports record
+/// them: results made under another design are not comparable. The text
+/// starts as version 0's did, so version 0's reports keep it.
+pub fn design(hash: &hash::Design) -> String {
     format!(
         "invariant-v0 {} window=+-{} {} slopes={}",
-        hash::design(),
+        hash.id(),
         index::RATIO_WINDOW,
         lines::design(),
         speed::design()

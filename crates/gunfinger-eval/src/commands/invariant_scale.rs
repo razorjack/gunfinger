@@ -5,13 +5,18 @@ use std::path::PathBuf;
 use std::time::Instant;
 
 use gunfinger_core::decode::{Excerpt, decode};
+use gunfinger_core::index::saved;
+use gunfinger_core::invariant::hash::Neighbours;
 use gunfinger_core::invariant::{self, FrontEnd};
 use serde::Serialize;
 
 use crate::files::write_json;
 use crate::harness::Harness;
 use crate::invariant::scale::{self, Collection, SweepCensus};
-use crate::invariant::{self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE};
+use crate::invariant::specificity;
+use crate::invariant::{
+    self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE, variant,
+};
 use crate::manifest::load_set;
 use crate::sweep::{Plan, Speeds};
 
@@ -66,6 +71,14 @@ pub enum Run {
     /// A set's mix searched on the whole index and scored against its
     /// manifest, with the census of its hits.
     Scan { set: String },
+    /// How specific the hash is over the index's postings: the values
+    /// used, how full the fullest are, the entropy in bits
+    /// (`hash-specificity.json`; brief 96). With --ladder-index, the same
+    /// for the ladder's pair hash, from its saved index, only read.
+    Specificity {
+        #[arg(long, value_name = "FILE")]
+        ladder_index: Option<PathBuf>,
+    },
     /// Seconds per 30 s query, one query at a time: the analysis on one
     /// thread, the search on one thread and on every job.
     Cost {
@@ -92,10 +105,14 @@ pub fn invariant_nas(
             "--set-aside-fullest takes a percentage from 0 up to 100",
         ));
     }
+    if args.set_aside_fullest.is_some() && variant::profile().hash.neighbours != Neighbours::None {
+        return Err(String::from(
+            "--set-aside-fullest limits the one bucket a lookup reads; a design with neighbouring lookups reads several: leave out one or the other",
+        ));
+    }
     let collection = Collection::open(&args.ladder_peaks_dir, &args.collection_peaks_dir, work)?;
-    let mut reports = work
-        .join("reports")
-        .join("engine-invariant")
+    let mut reports = harness
+        .invariant_reports()
         .join(format!("library-{}", collection.name));
     if let Some(name) = changes_name(args) {
         reports.push(format!("variant-{name}"));
@@ -112,6 +129,39 @@ pub fn invariant_nas(
             write_json(&reports.join("index-stats.json"), &stats)?;
             engine::print_index_stats(&stats.stats);
             print_missing(&stats.missing);
+        }
+        Run::Specificity { ladder_index } => {
+            let built = scale::build(&corpus, &collection, &Default::default(), jobs)?;
+            drop(corpus);
+            let invariant = specificity::of_invariant(&built.index);
+            let invariant_assets = built.index.assets().len();
+            let missing = built.missing;
+            drop(built.index);
+            let ladder = match ladder_index {
+                Some(path) => {
+                    let provenance = saved::provenance(path).map_err(|error| error.to_string())?;
+                    let index =
+                        saved::load(path, &provenance).map_err(|error| error.to_string())?;
+                    Some(LadderSpecificity {
+                        index: path.display().to_string(),
+                        assets: index.assets().len(),
+                        specificity: specificity::of_ladder(&index),
+                    })
+                }
+                None => None,
+            };
+            let report = HashSpecificity {
+                profile: variant::profile_label(),
+                invariant_assets,
+                invariant,
+                missing,
+                ladder,
+            };
+            write_json(&reports.join("hash-specificity.json"), &report)?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&report).map_err(|error| error.to_string())?
+            );
         }
         Run::Sweep { seed } => {
             check_panel(harness, *seed)?;
@@ -193,7 +243,8 @@ pub fn invariant_nas(
             let built = scale::build(&corpus, &collection, &plan.held_out, jobs)?;
             drop(corpus);
             let renders = engine::cost_renders(&library, &plan.draws, work, *seed, *queries, jobs)?;
-            let front_end = FrontEnd::new(PROFILE);
+            let profile = variant::profile();
+            let front_end = FrontEnd::new(profile);
             let search = search_options(args, &built.index);
             let timed = |search_jobs: usize| {
                 engine::cost(
@@ -205,11 +256,11 @@ pub fn invariant_nas(
                         let events = front_end.events(samples, 1);
                         let analysis = started.elapsed().as_secs_f64();
                         let started = Instant::now();
-                        let fingerprints = invariant::fingerprints(&events, &PROFILE);
+                        let fingerprints = invariant::fingerprints(&events, &profile);
                         invariant::search_with(
                             &built.index,
                             &fingerprints,
-                            &PROFILE,
+                            &profile,
                             &search,
                             search_jobs,
                         );
@@ -295,6 +346,27 @@ impl Changes {
             bucket_limit: options.bucket_limit,
         }
     }
+}
+
+#[derive(Serialize)]
+struct HashSpecificity {
+    profile: String,
+    invariant_assets: usize,
+    invariant: specificity::Specificity,
+    /// The collection's indexed files without an invariant record.
+    missing: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    ladder: Option<LadderSpecificity>,
+}
+
+/// The ladder's saved index named, so that its assets can be checked
+/// against the invariant index's.
+#[derive(Serialize)]
+struct LadderSpecificity {
+    index: String,
+    assets: usize,
+    #[serde(flatten)]
+    specificity: specificity::Specificity,
 }
 
 #[derive(Serialize)]

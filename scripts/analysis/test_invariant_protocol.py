@@ -1,6 +1,8 @@
+import os
+import tempfile
 import unittest
 
-from invariant_protocol import derive_rule, headline
+from invariant_protocol import derive_rule, headline, label_matches, reports_dir
 
 
 MARGIN = """rule: hits >= 40 and windows >= 3
@@ -39,6 +41,33 @@ class Headline(unittest.TestCase):
         panels = dict(sweep_2026=part, sweeps=[part, None, part], half_bin=part, key_lock=part,
                       robust=part, mixes=part, scans=[None, None, None], shared=[None, None])
         self.assertEqual(headline(panels), dict(right=None, wrong=None, related=None, related_of=None))
+
+
+class ReportsDir(unittest.TestCase):
+    def test_version_1_writes_to_the_base_and_version_0_below_it_since_session_96(self):
+        with tempfile.TemporaryDirectory() as work:
+            base = os.path.join(work, 'reports', 'engine-invariant')
+            self.assertEqual(reports_dir(work, 'v1'), base)
+            self.assertEqual(reports_dir(work, 'neighbours-band'),
+                             os.path.join(base, 'variant-neighbours-band'))
+            # A protocol of version 0 from before session 96 wrote to the base.
+            self.assertEqual(reports_dir(work, 'v0'), base)
+            os.makedirs(os.path.join(base, 'variant-v0'))
+            self.assertEqual(reports_dir(work, 'v0'), os.path.join(base, 'variant-v0'))
+
+
+class LabelMatches(unittest.TestCase):
+    def test_each_profile_has_its_design_text(self):
+        v0 = 'events-v0 rate=8000 step=64'
+        v1 = v0 + ' triplets-v0 partners=2/loudest query-quota=none'
+        band = v0 + ' triplets-v0 partners=2/loudest neighbours=intervals,band+-9'
+        self.assertTrue(label_matches(v0, 'v0'))
+        self.assertFalse(label_matches(v0, 'v1'))
+        self.assertTrue(label_matches(v1, 'v1'))
+        self.assertTrue(label_matches(v1, 'query-dense'))
+        self.assertFalse(label_matches(v1, 'v0'))
+        self.assertTrue(label_matches(band, 'neighbours-band'))
+        self.assertFalse(label_matches(band, 'neighbours-band+query-dense'))
 
 
 if __name__ == '__main__':

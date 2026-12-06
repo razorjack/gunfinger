@@ -1352,6 +1352,10 @@ pub struct MixesReport {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub playing: Option<String>,
     pub ladder: String,
+    /// Under `--engine invariant`, the profile and rule the detections were
+    /// made under (session 96).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub invariant: Option<crate::invariant::variant::Made>,
     pub indexed_assets: usize,
     pub mixes: Vec<MixResult>,
     /// With `Options::residual`: the cases of proposal 4's pilot.
@@ -1828,6 +1832,8 @@ pub fn run(
         stereo_fault: options.kind.stereo_fault().map(Fault::name),
         playing: playing.label().map(str::to_owned),
         ladder: options.ladder_name.to_owned(),
+        invariant: (options.ladder_name == crate::invariant::in_place::INVARIANT)
+            .then(crate::invariant::variant::Made::now),
         indexed_assets: index.assets().len(),
         mixes: results,
         residual,

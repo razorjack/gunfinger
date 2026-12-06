@@ -11,6 +11,8 @@
         --engine invariant`'s output, as `HITS,POSSIBLE`.
     invariant_protocol.py --reports WORK PROFILE
         The directory the invariant engine's reports of PROFILE go to.
+    invariant_protocol.py --check-profile WORK PROFILE
+        Fails when WORK's sweep of seed 2026 was made under another profile.
 
 Standard library only. Reads reports; writes nothing.
 """
@@ -43,14 +45,45 @@ def derive_rule(text):
     return hits, max(hits - 5, 0), note
 
 
+def profile_dir(base, profile):
+    """Version 1, the default since session 96, writes to `base`; any other
+    profile to `variant-PROFILE`, except a protocol of version 0 run before
+    session 96, when version 0 was the default and wrote to `base`."""
+    if profile == 'v1':
+        return base
+    named = os.path.join(base, f'variant-{profile}')
+    if profile == 'v0' and not os.path.isdir(named):
+        return base
+    return named
+
+
+def label_matches(label, profile):
+    """Whether a report's profile label (`events-v0 ...`, with the hash
+    design's text after it when that is not version 0's) is that of PROFILE."""
+    names = set(profile.split('+'))
+    quota_none = profile == 'v1' or 'query-dense' in names
+    neighbours = 'neighbours-band' in names
+    return ('query-quota=none' in label) == quota_none and ('neighbours=' in label) == neighbours
+
+
+def check_profile(work, profile):
+    """Fails when the sweep of seed 2026 in WORK was made under another
+    profile than PROFILE: a build from before session 96 runs version 0
+    where `v1` passes no option."""
+    path = os.path.join(reports_dir(work, profile), 'sweep-seed-2026.json')
+    report = load(path)
+    if report is None:
+        return
+    if not label_matches(report.get('profile', ''), profile):
+        raise SystemExit(f"{path} was made under `{report.get('profile')}`, not profile {profile}")
+
+
 def reports_dir(work, profile):
-    base = os.path.join(work, 'reports', 'engine-invariant')
-    return base if profile == 'v0' else os.path.join(base, f'variant-{profile}')
+    return profile_dir(os.path.join(work, 'reports', 'engine-invariant'), profile)
 
 
 def seconds_dir(work, profile):
-    base = os.path.join(work, 'seconds', 'engine-invariant')
-    return base if profile == 'v0' else os.path.join(base, f'variant-{profile}')
+    return profile_dir(os.path.join(work, 'seconds', 'engine-invariant'), profile)
 
 
 def load(path):
@@ -248,6 +281,9 @@ def table(work, v0, ladder, regress):
     rule = open(os.path.join(work, 'rule.txt')).read().strip() if os.path.exists(os.path.join(work, 'rule.txt')) else '-'
     build = open(os.path.join(work, 'build.txt')).read().split()[0][:12] if os.path.exists(os.path.join(work, 'build.txt')) else '-'
     v0_rule = open(os.path.join(v0, 'rule.txt')).read().strip() if os.path.exists(os.path.join(v0, 'rule.txt')) else '-'
+    check_profile(work, profile)
+    if os.path.isdir(v0):
+        check_profile(v0, 'v0')
     columns = [(f'{profile} (rule {rule}; build {build})', rows(invariant_panels(work, profile))),
                (f'version 0 (rule {v0_rule}; {v0})', rows(invariant_panels(v0, 'v0')) if os.path.isdir(v0) else None),
                ('ladder (session 91; rule 240)', rows(ladder_panels(ladder, regress)))]
@@ -268,6 +304,9 @@ def main(argv):
         if note:
             print(note, file=sys.stderr)
         print(f'{hits},{possible}')
+        return 0
+    if argv[:1] == ['--check-profile']:
+        check_profile(argv[1], argv[2])
         return 0
     if argv[:1] == ['--reports']:
         print(reports_dir(argv[1], argv[2]))

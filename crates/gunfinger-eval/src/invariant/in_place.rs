@@ -8,24 +8,16 @@
 //! assets, and with `--engine` not given nothing here runs.
 
 use std::collections::BTreeMap;
-use std::path::Path;
 
-use gunfinger_core::decode::{Excerpt, decode};
 use gunfinger_core::index::Index;
 use gunfinger_core::invariant::{self, FrontEnd};
 use gunfinger_core::library::{Asset, Library};
-use gunfinger_core::parallel::map_in_order;
 use gunfinger_core::search::Detection;
-use gunfinger_core::store::{PeakRecord, PeakStore, RecordHeader, Stored};
+use gunfinger_core::store::{PeakRecord, PeakStore};
 
 use super::{PROFILE, records, variant};
 use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::stereo::QueryAudio;
-
-/// The most files of another library this harness analyses for the
-/// invariant engine: the shared panels' extra files, not a whole library
-/// (the NAS collection's store is session 92's).
-pub const MOST_OTHER_FILES: usize = 1_000;
 
 /// The invariant engine's records of every file a command may index, by
 /// the path the ladder's index gives it, and its front end.
@@ -69,7 +61,7 @@ impl Records {
             .map(|asset| {
                 self.by_path.get(&asset.path).cloned().ok_or_else(|| {
                     format!(
-                        "the invariant engine has no record of {}; run `invariant-store` (or `invariant-other-store` for another library's files)",
+                        "the invariant engine has no record of {}; run `invariant-store` (with --sources-from for another library's files)",
                         asset.path
                     )
                 })
@@ -156,125 +148,11 @@ impl OtherRecords<'_> {
     }
 }
 
-/// Fails when `store` holds a record that is not of event points: a
-/// ladder record at a file's path would be written over.
-fn refuse_foreign_records(store: &PeakStore) -> Result<(), String> {
-    let foreign = store
-        .survey()
-        .map_err(|error| error.to_string())?
-        .into_iter()
-        .find_map(|stored| match stored {
-            Stored::Record { header, .. }
-                if !header.profile.starts_with(invariant::Profile::RECORDS) =>
-            {
-                Some(header)
-            }
-            _ => None,
-        });
-    match foreign {
-        Some(header) => Err(format!(
-            "{} holds a record of {} that is not of event points (`{}`); the invariant engine keeps a store of its own",
-            store.dir().display(),
-            header.source.path,
-            header.profile
-        )),
-        None => Ok(()),
-    }
-}
-
-/// Whether the file at `path` still has the size and modification time
-/// `asset` records.
-fn described_by(path: &Path, asset: &Asset) -> bool {
-    let Ok(metadata) = std::fs::metadata(path) else {
-        return false;
-    };
-    let modified = metadata
-        .modified()
-        .ok()
-        .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok());
-    metadata.len() == asset.size
-        && modified.is_some_and(|after| {
-            i64::try_from(after.as_secs()) == Ok(asset.modified.seconds)
-                && after.subsec_nanos() == asset.modified.nanos
-        })
-}
-
-/// What `invariant-other-store` did.
-#[derive(serde::Serialize)]
-pub struct OtherStoreBuilt {
-    pub files: usize,
-    pub extracted: usize,
-    pub up_to_date: usize,
-    pub failed: Vec<String>,
-}
-
-/// Brings `store` up to date with the event points of `assets`, files of
-/// the library at `root` (read only), each record under the asset's own
-/// path, size and time, as `gunfinger index` describes them in the
-/// ladder's store of that library.
-pub fn build_other_store(
-    root: &Path,
-    assets: &[Asset],
-    store: &PeakStore,
-    jobs: usize,
-) -> Result<OtherStoreBuilt, String> {
-    if assets.len() > MOST_OTHER_FILES {
-        return Err(format!(
-            "{} files of the other library: this command analyses at most {MOST_OTHER_FILES}, a panel's extra files",
-            assets.len()
-        ));
-    }
-    refuse_foreign_records(store)?;
-    store
-        .claim_library(root)
-        .map_err(|error| error.to_string())?;
-    let front_end = FrontEnd::new(PROFILE);
-    let profile = PROFILE.id();
-    let wanted: Vec<&Asset> = assets
-        .iter()
-        .filter(|asset| !store.has_current_under(asset, &profile))
-        .collect();
-    let failures: Vec<Option<String>> = map_in_order(&wanted, jobs, |asset| {
-        if !described_by(&root.join(&asset.path), asset) {
-            return Some(format!(
-                "{}: the file's size or time is no longer the one its ladder record describes",
-                asset.path
-            ));
-        }
-        let saved = decode(
-            &root.join(&asset.path),
-            PROFILE.sample_rate,
-            Excerpt::default(),
-        )
-        .map_err(|error| error.to_string())
-        .and_then(|audio| {
-            store
-                .save(&PeakRecord {
-                    header: RecordHeader {
-                        profile: profile.clone(),
-                        source: (*asset).clone(),
-                        duration_seconds: audio.samples.len() as f64
-                            / f64::from(PROFILE.sample_rate),
-                    },
-                    peaks: front_end.events(&audio.samples, 1),
-                })
-                .map_err(|error| error.to_string())
-        });
-        saved.err().map(|error| format!("{}: {error}", asset.path))
-    });
-    let failed: Vec<String> = failures.into_iter().flatten().collect();
-    Ok(OtherStoreBuilt {
-        files: assets.len(),
-        extracted: wanted.len() - failed.len(),
-        up_to_date: assets.len() - wanted.len(),
-        failed,
-    })
-}
-
 #[cfg(test)]
 mod tests {
     use gunfinger_core::library::Timestamp;
     use gunfinger_core::peaks::Peak;
+    use gunfinger_core::store::RecordHeader;
 
     use super::*;
 
@@ -330,25 +208,6 @@ mod tests {
             assets.iter().map(|asset| asset.path.clone()).collect()
         };
         assert_eq!(paths(in_place.index.assets()), paths(ladder.assets()));
-    }
-
-    #[test]
-    fn a_store_that_holds_a_ladder_record_is_not_written() {
-        let dir = std::env::temp_dir().join(format!("gunfinger-in-place-{}", std::process::id()));
-        let store = PeakStore::open(&dir).unwrap();
-        let mut ladder = record("a.mp3", &[10.0]);
-        ladder.header.profile = gunfinger_core::profile::Profile::CURRENT.id();
-        store.save(&ladder).unwrap();
-
-        let refused = build_other_store(&dir, &[ladder.header.source.clone()], &store, 1).err();
-        let kept = store.load(
-            &ladder.header.source,
-            &gunfinger_core::profile::Profile::CURRENT,
-        );
-        std::fs::remove_dir_all(&dir).unwrap();
-
-        assert!(refused.is_some_and(|message| message.contains("not of event points")));
-        assert_eq!(kept.unwrap(), ladder);
     }
 
     #[test]

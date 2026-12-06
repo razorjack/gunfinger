@@ -13,15 +13,17 @@ for scope and rules.
 
 ## Steps
 
-- [ ] 1. Housekeeping: (a) `seconds`' output directory; (b) plain
+- [x] 1. Housekeeping: (a) `seconds` scores an invariant report only
+  under the profile and rule it records (D2, D7); (b) plain
   `event-survival`'s pooled sections; (c) one route for the other
-  library's invariant records
-- [ ] 2. Version 1 the default; version 0 by name; reproduction checks
-  (0343's `query-dense` row; version 0's reports); review; commit
-- [ ] 3a. The classes, defined in the brief before any run of step 3
-- [ ] 3b. The data already seen, three engines; version 1's NAS rule
-- [ ] 3c. The registration committed; seeds 2033 and 2034 at NAS scale
+  library's invariant records (`invariant-store --sources-from`)
+- [x] 2. Version 1 the default; version 0 by name; reproduction checks
+  (0343's `query-dense` row exactly; version 0's reports; D8); review
+  (Codex, D7); commit; experiment 0390
+- [x] 3a. The classes, defined in the brief before any run of step 3
+- [~] 3b. The data already seen, three engines; version 1's NAS rule (67)
+- [~] 3c. The registration committed (R1-R3); seeds 2033 and 2034 at NAS scale
 - [ ] 3d. The outcome
-- [ ] 4. The hash's specificity at NAS scale, both engines
+- [~] 4. The hash's specificity at NAS scale, both engines (code committed with step 2)
 - [ ] 5. Experiments 0390 and up
 - [ ] 6. Roadmap, `AGENTS.md`, notes, status; final checks; commit

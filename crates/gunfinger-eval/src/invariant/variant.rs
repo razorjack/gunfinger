@@ -1,17 +1,20 @@
-//! The invariant engine's variants by name (brief 93): `--invariant-variant`
-//! names values of the hash's design (`hash::Design`), joined by `+` (or
-//! `v0`, version 0's design itself), and
-//! `--invariant-rule` the rule a variant is measured under once it has been
-//! derived again from the calibration set. Without either, every path is
-//! version 0's under `INVARIANT_RULE`.
+//! The invariant engine's profiles by name (brief 93, session 96).
+//! Without `--invariant-variant` the commands run version 1, the default
+//! (`Profile::VERSION_1`), under `INVARIANT_RULE`. `--invariant-variant`
+//! names version 0 (`v0`) or values of the hash's design
+//! (`hash::Design`), each a change of version 0's, joined by `+`; such a
+//! profile is measured under version 0's rule (`INVARIANT_RULE_VERSION_0`)
+//! unless it is version 1's design or `--invariant-rule` gives the rule it
+//! derived again from the calibration set.
 
 use std::sync::OnceLock;
 
-use gunfinger_core::confidence::{self, MIN_WINDOWS, Rule};
+use gunfinger_core::confidence::{self, INVARIANT_RULE_VERSION_0, MIN_WINDOWS, Rule};
 use gunfinger_core::invariant::Profile;
 use gunfinger_core::invariant::hash::{Design, Neighbours};
 
-/// Each name with what it sets, in the order the brief registers them.
+/// Each name with what it changes of version 0's design, in the order
+/// brief 93 registers them; `query-dense` alone is version 1's design.
 pub const NAMES: [&str; 2] = ["neighbours-band", "query-dense"];
 
 /// The design of `names`, values of version 0's changed one name at a
@@ -79,9 +82,12 @@ pub fn rule(text: &str) -> Result<Rule, String> {
 static CHOSEN: OnceLock<Profile> = OnceLock::new();
 
 /// Makes the profile with `design`, when given, the one this process's
-/// invariant commands use, and `rule`, when given, the invariant engine's
-/// rule.
+/// invariant commands use, and `rule` the invariant engine's rule: when
+/// none is given, version 0's for any design but version 1's, so that
+/// version 0 and the variants of brief 93 keep the rule they were measured
+/// under.
 pub fn choose(design: Option<Design>, rule: Option<Rule>) -> Result<(), String> {
+    let rule = rule.or_else(|| rule_of_design(design?));
     if let Some(design) = design {
         CHOSEN
             .set(Profile {
@@ -97,26 +103,45 @@ pub fn choose(design: Option<Design>, rule: Option<Rule>) -> Result<(), String> 
     Ok(())
 }
 
+/// The rule a named design is measured under without `--invariant-rule`:
+/// none to choose for version 1's design, whose rule is the default.
+fn rule_of_design(design: Design) -> Option<Rule> {
+    (design != Design::VERSION_1).then_some(INVARIANT_RULE_VERSION_0)
+}
+
 /// Whether a variant (`v0` among them) was chosen for this process.
 pub fn chosen() -> bool {
     CHOSEN.get().is_some()
 }
 
-/// The profile the invariant commands use: version 0's unless a variant
+/// The profile the invariant commands use: version 1's unless a variant
 /// was chosen.
 pub fn profile() -> Profile {
-    CHOSEN.get().copied().unwrap_or(Profile::VERSION_0)
+    CHOSEN.get().copied().unwrap_or(Profile::VERSION_1)
 }
 
-/// The matching settings as reports record them: version 0's text with
-/// the chosen design's in place of version 0's hash design.
+/// The matching settings as reports record them, with the profile's hash
+/// design.
 pub fn design_label() -> String {
-    let design = gunfinger_core::invariant::design();
-    let chosen = profile().hash;
-    if chosen == Design::VERSION_0 {
-        design
-    } else {
-        design.replace(&Design::VERSION_0.id(), &chosen.id())
+    gunfinger_core::invariant::design(&profile().hash)
+}
+
+/// The profile and rule a report of the invariant engine was made under,
+/// for a report that records neither otherwise (`mixes`; session 96), so
+/// that `seconds` levels its detections as they were made.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Made {
+    pub profile: String,
+    pub rule: String,
+}
+
+impl Made {
+    /// This process's profile and rule.
+    pub fn now() -> Made {
+        Made {
+            profile: profile_label(),
+            rule: confidence::Pass::Invariant.rule().to_string(),
+        }
     }
 }
 
@@ -148,6 +173,32 @@ mod tests {
         }
         assert_eq!(design("v0").unwrap(), Design::VERSION_0);
         assert!(design("v0+query-dense").is_err());
+    }
+
+    #[test]
+    fn a_named_design_keeps_the_rule_it_was_measured_under() {
+        assert_eq!(
+            rule_of_design(Design::VERSION_0),
+            Some(INVARIANT_RULE_VERSION_0)
+        );
+        assert_eq!(
+            rule_of_design(design("neighbours-band").unwrap()),
+            Some(INVARIANT_RULE_VERSION_0)
+        );
+        assert_eq!(design("query-dense").unwrap(), Design::VERSION_1);
+        assert_eq!(rule_of_design(Design::VERSION_1), None);
+    }
+
+    #[test]
+    fn version_1_is_labelled_as_query_dense_was() {
+        let version_0 = gunfinger_core::invariant::design(&Design::VERSION_0);
+        let version_1 = gunfinger_core::invariant::design(&Design::VERSION_1);
+        assert!(version_0.starts_with("invariant-v0 triplets-v0 "));
+        assert_eq!(
+            version_1,
+            version_0.replace(&Design::VERSION_0.id(), &Design::VERSION_1.id())
+        );
+        assert!(Design::VERSION_1.id().ends_with(" query-quota=none"));
     }
 
     #[test]

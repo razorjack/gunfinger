@@ -61,6 +61,14 @@ impl Profile {
         hash: Design::VERSION_0,
     };
 
+    /// Version 1 (session 96): version 0's event points, postings and index,
+    /// with a query that hashes every triplet it forms (`Design::VERSION_1`).
+    /// The invariant engine's default; version 0 stays for its results.
+    pub const VERSION_1: Profile = Profile {
+        hash: Design::VERSION_1,
+        ..Profile::VERSION_0
+    };
+
     /// How the identifier of every record of event points starts, and no
     /// ladder profile's.
     pub const RECORDS: &str = "events-";
@@ -133,6 +141,19 @@ mod tests {
         assert_eq!(
             Profile::VERSION_0.id(),
             "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3"
+        );
+    }
+
+    #[test]
+    fn version_1_reads_the_records_of_version_0() {
+        assert_eq!(Profile::VERSION_1.id(), Profile::VERSION_0.id());
+        assert_ne!(
+            Profile::VERSION_1.hash.query_quota,
+            Profile::VERSION_0.hash.query_quota
+        );
+        assert_eq!(
+            Profile::VERSION_1.hash.neighbours,
+            Profile::VERSION_0.hash.neighbours
         );
     }
 

@@ -70,16 +70,10 @@ const _: () = assert!(BOX_BINS / INTERVAL_CLASS_BINS < 1 << LOWER_INTERVAL_BITS)
 const _: () = assert!(2 * BOX_BINS / INTERVAL_CLASS_BINS < 1 << UPPER_INTERVAL_BITS);
 const _: () = assert!(BANDS <= 1 << BAND_BITS);
 
-/// Version 0's hash design as reports record it: results made under
-/// another design are not comparable.
-pub fn design() -> String {
-    Design::VERSION_0.id()
-}
-
 /// How triplets are formed, kept, hashed and looked up. Version 0 is the
-/// design note's (O11-O18); every other value is an opt-in variant (brief
-/// 93), which changes no event point, so a store of version 0's serves
-/// it.
+/// design note's (O11-O18); version 1 (session 96) differs in the query
+/// alone; every other value is an opt-in variant (brief 93). None changes
+/// an event point, so a store of version 0's serves each.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Design {
     /// Whether a query keeps only its quota's triplets, as the reference
@@ -102,6 +96,15 @@ impl Design {
     pub const VERSION_0: Design = Design {
         query_quota: true,
         neighbours: Neighbours::None,
+    };
+
+    /// Version 1: version 0 with a query that hashes every triplet it
+    /// forms (`query-dense`), recommended by experiment 0344 from the
+    /// protocol of 0343. The reference keeps its quota, so the postings
+    /// and the index are version 0's.
+    pub const VERSION_1: Design = Design {
+        query_quota: false,
+        ..Design::VERSION_0
     };
 
     /// The design as reports record it: version 0's text, then each value
@@ -697,16 +700,21 @@ mod tests {
 
     #[test]
     fn version_0s_design_keeps_its_text() {
+        let version_0 = Design::VERSION_0.id();
         assert_eq!(
-            design(),
+            version_0,
             "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit"
+        );
+        assert_eq!(
+            Design::VERSION_1.id(),
+            format!("{version_0} query-quota=none")
         );
         let mut variant = Design::VERSION_0;
         variant.query_quota = false;
         variant.neighbours = Neighbours::IntervalsAndBand;
         assert_eq!(
             variant.id(),
-            format!("{} query-quota=none neighbours=intervals,band+-9", design())
+            format!("{version_0} query-quota=none neighbours=intervals,band+-9")
         );
     }
 

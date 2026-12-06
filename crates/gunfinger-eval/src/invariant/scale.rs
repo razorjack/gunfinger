@@ -17,7 +17,7 @@ use gunfinger_core::parallel::map_in_order;
 use gunfinger_core::store::{PeakRecord, PeakStore};
 use serde::Serialize;
 
-use super::{PROFILE, RecordSums};
+use super::{PROFILE, RecordSums, variant};
 use crate::clusters::Clusters;
 use crate::library_map::LibraryMap;
 use crate::manifest::Referable;
@@ -247,16 +247,17 @@ pub fn sweep_census(
     renders: &[(&Draw, f64, PathBuf)],
     jobs: usize,
 ) -> Result<SweepCensus, String> {
-    let front_end = FrontEnd::new(PROFILE);
+    let profile = variant::profile();
+    let front_end = FrontEnd::new(profile);
     let counted: Vec<Result<(bool, Census), String>> =
         map_in_order(renders, jobs, |(draw, _, path)| {
             let audio = decode(path, PROFILE.sample_rate, Excerpt::default())
                 .map_err(|error| error.to_string())?;
             let fingerprints =
-                invariant::fingerprints(&front_end.events(&audio.samples, 1), &PROFILE);
+                invariant::fingerprints(&front_end.events(&audio.samples, 1), &profile);
             Ok((
                 draw.held_out,
-                invariant::census(index, &fingerprints, &PROFILE, search, 1),
+                invariant::census(index, &fingerprints, &profile, search, 1),
             ))
         });
     let mut indexed = (0, Census::new());
@@ -284,11 +285,12 @@ pub fn census_of(
     samples: &[f32],
     jobs: usize,
 ) -> CensusSummary {
-    let front_end = FrontEnd::new(PROFILE);
-    let fingerprints = invariant::fingerprints(&front_end.events(samples, jobs), &PROFILE);
+    let profile = variant::profile();
+    let front_end = FrontEnd::new(profile);
+    let fingerprints = invariant::fingerprints(&front_end.events(samples, jobs), &profile);
     CensusSummary::of(
         1,
-        &invariant::census(index, &fingerprints, &PROFILE, search, jobs),
+        &invariant::census(index, &fingerprints, &profile, search, jobs),
     )
 }
 
