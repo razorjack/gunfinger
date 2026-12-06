@@ -182,6 +182,54 @@ final checks.
   2031 against session 95's report). If a review fix changes any output
   path, they run again.
 
+- **D7 (01:12): the review of steps 1, 2 and 4's code** (Codex
+  `gpt-6.2-sol`, high reasoning effort, read-only), eight findings:
+  1. `invariant-nas` with a design of neighbouring lookups and
+  `--set-aside-fullest` reached the core's assertion: now refused before
+  the index is built. 2. `seconds` could level an old version 0 mixes
+  report (in `reports/engine-invariant/`, now version 1's place) or one
+  made under another `--invariant-rule` under the current rule, and the
+  ladder's `seconds` read invariant reports: the directory check is
+  replaced by a record, `mixes --engine invariant` now writes the profile
+  and rule it was made under (`invariant`: `variant::Made`), `seconds
+  --engine invariant` scores only a report whose record equals its own
+  options' (a report from before session 96 is refused), and the ladder's
+  `seconds` refuses an invariant report. Version 0's mixes reports
+  therefore gain this one field; their detections and scores are
+  unchanged. 3. `calibrate` reads every sweep report in its directory:
+  step 3 derives nothing with `calibrate`; `work/s96/classes.py` takes
+  its inputs by name, and the fresh seeds' reports go to a directory of
+  their own (`work/s96/fresh`). 4. The protocol labelled a run of an old
+  build `v1`: the script now checks the calibration sweep's recorded
+  profile against PROFILE (`invariant_protocol.py --check-profile`), and
+  the table checks both columns. 5. The specificity report now names the
+  ladder's index file and both indexes' asset counts, and lists the
+  collection's files without an invariant record. 6. The empty mean is 0,
+  and the quantiles take the nearest rank (documented, tested). 7.
+  `invariant-stats --invariant-variant v0` adds the postings a query
+  lookup reads, as it did before this session: kept (it is the named
+  variant's measure). 8. Two misplaced doc comments and the design note's
+  claim about `event-survival`: fixed.
+- **D8 (01:13): the reproduction checks.** The protocol for the default
+  ran on `s96-a` (the code before the review's fixes, which change no
+  detection, posting or rule). Version 0 by name on `s96-a`: the
+  262-track sweep of seed 2026 and the Stakka and Nocny scans equal session
+  95's final reports (`work/s95/final`), the 2003 scan equals session 93's
+  (`work/s93/p-v0`), and the NAS sweep of seed 2031 equals session 95's
+  (`work/s95/w`), each apart from timings (`work/s96/same.py`). With
+  `s96-b` (after the fixes): `work/s96/b-check.sh`.
+
+- **D9 (01:17): two slips and an order.** The protocol stopped after
+  key lock because `scripts/invariant-protocol.sh` was edited (the
+  profile check of D7) while `sh` read it, as in brief 93's D8; it was
+  started again on the same build, the finished steps skipped. Its nine
+  finished reports already equal session 93's `query-dense` reports
+  (`work/s93/p-query-dense`) apart from timings. Step 3b's runs of
+  version 1 at NAS scale (`work/s96/nas-v1.sh`, build `s96-b`, the code to
+  be committed) start before the commit, while the protocol finishes:
+  they derive the rule and score nothing against a registration, and they
+  run again if the protocol's remaining reports call for a fix.
+
 ## Step 3a: the classes, fixed before any run of step 3 (01:22)
 
 Written before any run of step 3: version 1 has not run at NAS scale,
@@ -262,9 +310,62 @@ the geometric mean of the two, rounded, and the collision noted
 below. Then what it does to class (ii): which class (ii) detections it
 makes confident. The script is `work/s96/classes.py`.
 
+## Step 3b's rule and step 3c's registration (01:45), before any fresh run
+
+Sweep seeds 2033 and 2034 have not been drawn, rendered or searched.
+Version 1's runs on the seen data (`work/s96/nas`, build `s96-b`; table
+`work/s96/seen-table.txt` from `work/s96/classes.py table
+work/s96/seen.json`) give, against class (iii) only by 0304's procedure:
+strongest class (iii) detection **77 hits in 2 windows** (the query of
+`extra/A-Bad_Company-The_Nine-dmz.mp3` at +3%, seed 2031, naming
+`Bad Company - Bullet Time (Maldini VIP) [CUT]`, which the ladder holds
+at 64 hits on the same file's query at 0% but below 60 on this one);
+weakest right answer **58 hits** (Cause 4 Concern - Abduction at +8%,
+seed 2026, as at 262 tracks). Twice 77 reaches 58, so the procedure takes
+the geometric mean: **version 1's rule at NAS scale, as registered:
+confident at 67 hits in 3 windows, possible from 62**
+(`work/s96/nas-rule.txt`). On the seen data every class (iii) detection
+of 44 hits or more has 2 windows (in 3 windows the strongest is 37, the
+Nocny scan), so the 262-track rule (50) already admits none of them; the
+procedure ignores windows and so sets the rule by a 2-window detection.
+
+**The registration (R1-R3)**, for sweep seeds 2033 and 2034 at NAS scale
+(each 720 queries, 540 indexed at nine speeds and 180 held out; panels
+drawn by the ladder's 262-track sweep into `work/s96/panels/`; all three
+engines on the same renders in `work/s96/fresh`, `work/s96/fresh.sh`),
+version 1 under 67 hits in 3 windows, classes as fixed in step 3a:
+
+- **R1.** No confident class (iii) detection on either seed (indexed or
+  held-out queries): 0.
+- **R2.** On each seed's indexed queries, version 1's confident right
+  answers are at least version 0's under its rule (40 hits in 3 windows)
+  on the same queries, and no indexed query that version 0 answers
+  confidently right is left without a confident right answer by version
+  1 (0 lost).
+- **R3** (named, no number). Every confident class (ii) detection of
+  version 1 on either seed, with its hits and windows, beside the
+  ladder's hits on the same pair for the same query and version 0's.
+
+Expected from the seen data, stated before the runs: R1 holds on all six
+seen runs; R2 holds on seeds 2031 and 2032 but would fail on seed 2026,
+where 67 loses 3 of version 0's answers (Subwave - Digital Symphony at
+-8%, 2 windows; Cause 4 Concern - Synergy at +8%, 64 hits; Cause 4
+Concern - Abduction at +8%, 58 hits); the rule sits above the weakest
+right answers, so R2 is at risk on fresh seeds. Reported beside the
+registration, not registered: the same counts under the 262-track rule
+(50), the margins and the null as in 3b, and the ladder's and version 0's
+confident detections of another recording.
+
+**The outcome (3d)**, fixed now: if R1 and R2 hold on both seeds, 67 in
+3 windows is recorded in `docs/calibration.md` as version 1's rule at the
+NAS collection's size, with this evidence; no default changes. If either
+fails, the failure is reported with names and numbers, version 1 stays
+the default profile under its 262-track rule, and the NAS-scale rule stays
+open. The rule and the classes do not change after the fresh runs.
+
 ## Running now
 
-- tmux `s96-proto`: the protocol for version 1, log
-  `work/s96/p-v1/logs/queue.log`, out `work/s96/logs/proto-v1.out`.
-- tmux `s96-v0check`: `work/s96/v0-check.sh`, log `work/s96/logs/queue.log`.
-- The review of steps 1, 2 and 4's code (Codex).
+- tmux `s96-proto2`: the protocol for version 1, log
+  `work/s96/p-v1/logs/queue.log`, out `work/s96/logs/proto-v1-2.out`.
+- tmux `s96-nasv1`: `work/s96/nas-v1.sh` (step 3b and step 4's
+  specificity), log `work/s96/logs/queue.log`.
