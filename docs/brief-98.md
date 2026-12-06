@@ -317,6 +317,26 @@ would need; the default does not change. If none meets R2, the option
 stays only if a value is worth keeping for a later registration, else
 it leaves the tree with a review.
 
+- **D5 (03:26): the NAS queue scaled down.** The first NAS-scale sweep
+  of quota 40 took 13:17 (index 134 s, 11.8 s of search per query, 14 GB
+  resident) with both protocols and session 99 beside it (load 81). At
+  that pace the queue (10 sweeps, 2 `stats`, 6 scans) would end after
+  07:00. Cuts, in R1's order and decided before any NAS result of a
+  candidate was read: (1) the scans are cut; (2) the NAS `stats` runs are
+  cut: the index's postings and bytes at NAS scale are estimated from
+  each candidate's postings per second at 262 tracks (screening) times
+  version 1's NAS index (302.6 million postings, 19.73 per second;
+  `work/s92/w`), labelled as estimates; R2.3's bars read postings per
+  second and postings read per query-second, which do not need them;
+  (3) seeds 2026, 2031 and 2032 run for both candidates; 2033 and 2034
+  run for quota 40 first, since quota 60 already exceeds R2.3's cap of
+  47 postings per second at 262 tracks (48.67, screening) and so cannot
+  be recommended whatever its margin; quota 60 runs them only if time
+  allows. R2.1 for quota 40 keeps its five seeds; for quota 60 the
+  margin is reported on the seeds it ran, beside version 1's on the same
+  seeds. Quota 30 runs no protocol and no NAS run (R1.2: both protocols
+  will not finish by 04:50).
+
 ## Running now
 
 - 03:12: the protocols for quotas 40 and 60 (`work/s98/proto.sh 40 10`,
