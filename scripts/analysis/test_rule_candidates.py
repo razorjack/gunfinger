@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 
-from rule_candidates import Clusters, derive, passes, runner_up, statistic
+from rule_candidates import Clusters, derive, eval_mixes, mix_queries, passes, runner_up, statistic
 
 
 def det(hits, windows=3, R=0):
@@ -71,6 +71,24 @@ class RunnerUp(unittest.TestCase):
             self.assertEqual(c.key('a'), c.key('c'))
             self.assertNotEqual(c.key('a'), c.key('x'))
             self.assertEqual(c.key('z'), 'z')
+
+
+class Mixes(unittest.TestCase):
+    def test_plays_by_cluster_and_overlap_and_wrong_entries(self):
+        def d(asset, start, end, hits, windows=3):
+            return dict(asset=asset, start_seconds=start, end_seconds=end, hits=hits, windows=windows)
+        report = {'mixes': [{
+            'mix': {'name': 'm'},
+            'detections': [d('a', 0, 40, 120), d('a', 100, 120, 90), d('b', 30, 70, 30)],
+            'score': {'plays': [{'truth': dict(asset='a', start_seconds=0, end_seconds=50, held_out=False)},
+                                {'truth': dict(asset='c', start_seconds=45, end_seconds=90, held_out=False)}],
+                      'false_candidates': [d('b', 30, 70, 30)]}}]}
+        queries = mix_queries(report, Clusters([]))
+        self.assertEqual([len(q['dets']) for q in queries], [1, 0, 2])
+        # at 58 (quota 20): play a found, play c not; a's second detection, outside its play, is wrong
+        r = eval_mixes('A', 58, queries, 20, 50)
+        self.assertEqual((r['right'], r['wrong']), (1, 1))
+        self.assertEqual(queries[0]['dets'][0]['R'], 30)
 
 
 if __name__ == '__main__':

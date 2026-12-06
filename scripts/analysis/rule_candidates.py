@@ -6,6 +6,11 @@ rule, computed from saved reports (docs/brief-102.md, "The candidates").
     rule_candidates.py table CONFIG.json [RULES]   counts per configuration
     rule_candidates.py baseline CONFIG.json        B alone (reproduction)
 
+A configuration's evaluation is the 262-track protocol (`protocol`), sweeps
+and scans with classes (`sweeps`, `scans`), generated-mix reports
+(`mixes`) or one UnmixDB report with its truth (`external`, `truth`). A
+CONFIG marked `"fresh": true` is evaluated only under frozen thresholds.
+
 CONFIG names, per configuration, its quota, its own rule (hits), its
 calibration runs and its evaluation runs (see work/s102/stage1.json).
 RULES is `NAME=T,...` to evaluate frozen thresholds instead of deriving
@@ -154,7 +159,8 @@ def classed_sweep(rel, path, ladder, clusters):
             w = max((x['hits'] for x in lq[k]['detections'] if rel.key(x['asset']) == key), default=0)
             det['cls'] = c.classify(rel, 'invariant', [q['asset']], d['asset'], w)[0]
             others.append(det)
-        out.append(dict(kind='sweep', held_out=q['held_out'], rights=rights, others=others))
+        out.append(dict(kind='sweep', run=os.path.basename(path), held_out=q['held_out'],
+                        rights=rights, others=others))
     return out
 
 
@@ -223,6 +229,7 @@ def calibrate(cand, configs, data):
 
 def eval_classed(cand, t, queries, quota, own):
     right = lost = gained = iii = ii = 0
+    by_run = {}
     for query in queries:
         if query['kind'] == 'sweep':
             if not query['held_out']:
@@ -231,6 +238,11 @@ def eval_classed(cand, t, queries, quota, own):
                 right += a
                 lost += b and not a
                 gained += a and not b
+                run = by_run.setdefault(query['run'], dict(right=0, lost=0, gained=0, iii=0))
+                run['right'] += a
+                run['lost'] += b and not a
+                run['gained'] += a and not b
+                run['iii'] += sum(1 for d in query['others'] if d['cls'] == 'iii' and passes(cand, t, d, quota, own))
         else:
             for d in query['tracks']:
                 if d is None:
@@ -246,7 +258,7 @@ def eval_classed(cand, t, queries, quota, own):
                     iii += 1
                 else:
                     ii += 1
-    return dict(right=right, kept=right - gained, lost=lost, gained=gained, iii=iii, ii=ii)
+    return dict(right=right, kept=right - gained, lost=lost, gained=gained, iii=iii, ii=ii, by_run=by_run)
 
 
 def mix_queries(report, clusters):
@@ -257,7 +269,8 @@ def mix_queries(report, clusters):
     candidates (a shortlist) joined in."""
     out = []
     for mm in report['mixes']:
-        pool = {(d['asset'], d['start_seconds']): d for d in mm['detections'] + mm['score']['false_candidates']}
+        pool = {(d['asset'], d['start_seconds'], d['end_seconds'], d['hits'], d['windows']): d
+                for d in mm['detections'] + mm['score']['false_candidates']}
         pool = list(pool.values())
         truths = [p['truth'] for p in mm['score']['plays']]
         for position, t in enumerate(truths, 1):
@@ -266,13 +279,36 @@ def mix_queries(report, clusters):
                          R=runner_up(d, pool, clusters, True))
                     for d in pool if clusters.key(d['asset']) == k and overlaps(d, t)]
             out.append(dict(panel='mixes', held_out=t['held_out'], dets=dets,
-                            mix=mm['mix']['name'], position=position))
+                            mix=mm['mix']['name'], position=position, asset=t['asset']))
         wrong = [dict(hits=d['hits'], windows=d['windows'], right=False,
                       R=runner_up(d, pool, clusters, True))
                  for d in pool
                  if not any(clusters.key(t['asset']) == clusters.key(d['asset']) and overlaps(d, t)
                             for t in truths)]
         out.append(dict(panel='mixes-wrong', held_out=True, dets=wrong, mix=mm['mix']['name'], position=None))
+    return out
+
+
+def external_queries(report, truth_path):
+    """UnmixDB's `external-mixes` report: whole plays only, by
+    unmixdb_tables's truth, every file its own cluster (brief 97, D2);
+    every wrong-entry list kept."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import unmixdb_tables
+    truth = unmixdb_tables.load_truth(truth_path if os.path.isabs(truth_path) else os.path.join(ROOT, truth_path))
+    out, seen = [], set()
+    for q in mix_queries(load(report), Clusters([])):
+        if q['position'] is not None:
+            key = (q['mix'], q['position'])
+            if key not in truth or truth[key]['asset'] != q['asset'] or key in seen:
+                sys.exit(f'{key}: not in the truth, of another file, or twice in the report')
+            seen.add(key)
+            if not truth[key]['whole']:
+                continue
+        out.append(q)
+    mixes = {m for m, _ in seen}
+    if seen != {k for k in truth if k[0] in mixes}:
+        sys.exit('the report scores a mix without all of its plays')
     return out
 
 
@@ -395,6 +431,8 @@ def build(config):
         elif 'mixes' in ev:
             clusters = Clusters(ev['clusters'])
             data[name]['mixes'] = [q for p in ev['mixes'] for q in mix_queries(load(p), clusters)]
+        elif 'external' in ev:
+            data[name]['mixes'] = external_queries(ev['external'], ev['truth'])
         else:
             data[name]['classed'] = classed_runs(rel, ev)
     return c, configs, data
@@ -420,8 +458,8 @@ def table(configs, data, ts):
         for name, cfg in configs.items():
             q = cfg['quota']
             rules = [(cand, cfg['own_rule'])]
-            if cand == 'B':
-                rules += [(f'B@{r}', r) for r in cfg.get('other_rules', [])]
+            label = 'B@{}' if cand == 'B' else cand + ' against {}'
+            rules += [(label.format(r), r) for r in cfg.get('other_rules', [])]
             for label, own in rules:
                 if 'protocol' in data[name]:
                     r = eval_protocol(cand, info['threshold'], data[name]['protocol'], q, own)
@@ -443,10 +481,14 @@ def main():
     if cmd == 'baseline':
         ts = {'B': dict(threshold=None, note='own rule per configuration')}
         cmd = 'table'
-    elif c.get('fresh') and not frozen:
-        sys.exit('a configuration marked fresh is evaluated only under frozen thresholds (RULES)')
+    elif c.get('fresh') and frozen != c.get('registered'):
+        sys.exit(f"a configuration marked fresh is evaluated only under its registered thresholds {c.get('registered')}")
     else:
         ts = thresholds(configs, data, frozen)
+    for name, expected in c.get('baseline_expected', {}).items():
+        got = table({name: configs[name]}, {name: data[name]}, {'B': dict(threshold=None)})[0]
+        if any(got[k] != v for k, v in expected.items()):
+            sys.exit(f'{name}: the own rule gives {got}, not the expected {expected}; fix the counting first')
     for cand, info in ts.items():
         print(f'{cand}: {json.dumps(info)}')
     if cmd == 'table':

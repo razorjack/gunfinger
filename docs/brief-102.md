@@ -307,11 +307,30 @@ Reported beside them: each profile's whole plays under A58 against B.
   identifying detection is that one under every candidate. The baseline
   still reproduces 5,000, 0, 147 and 5,018, 0, 87.
 
+- **D5 (07:45): the second review (Codex `gpt-6.2-sol`, high) of the
+  mixes and UnmixDB scoring, seven findings, before any fresh report or
+  UnmixDB report was read.** Taken: per-seed counts of right, lost,
+  gained and class (iii), and rows of each candidate against the other
+  rule (50) a configuration names, so F2 is judged per seed; the UnmixDB
+  configuration names the expected baseline (2,789 and 2,644, 0 wrong)
+  and the script stops before any A58 row if B does not reproduce it;
+  the whole-play join checks each play's file and that every play of a
+  scored mix is present, as `unmixdb_tables.py` does; a configuration
+  marked fresh is evaluated only under the thresholds it registers
+  (`A=58`); mix detections are joined on asset, span, hits and windows.
+  Answered: F4 counts a confident detection of another cluster's
+  same-title file overlapping a play as a wrong entry, as registered,
+  where the harness's scorer would credit it; any such entry is named.
+  Stage one's numbers are unchanged by the fixes.
+
 ## Running now
 
-- 07:15: the review of step 1's code (Codex `gpt-6.2-sol`, high; diff
-  `work/s102/review-step1.diff`). Build `work/bin/s102-a/` (the code of
-  `4466a07`; `gunfinger` `c6bccbdbf12e...`, `gunfinger-eval`
-  `2f6aaeb194ef...`). The fresh queues `work/s102/fresh-262.sh` and
-  `fresh-nas.sh` are written and not started; they start only after the
-  freeze is committed.
+- From 07:20: `tmux` sessions `s102-f262` (`work/s102/fresh-262.sh`:
+  the ladder's 262-track sweeps 2042 and 2043 drawing the panels, then
+  version 1 and quota 40 at 262 tracks, then mixes 2044 for both) and
+  `s102-fnas` (`fresh-nas.sh`: after the panels, the ladder, version 1
+  and quota 40 at NAS scale on 2042 and 2043). Logs
+  `work/s102/logs/*.log`, progress `work/s102/logs/queue.log`.
+- From 07:31: the second review (Codex `gpt-6.2-sol`, high) of the mixes
+  and UnmixDB scoring code (`work/s102/review-step3.diff` and the
+  functions written while answering the first review).
