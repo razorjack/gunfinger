@@ -319,11 +319,12 @@ it leaves the tree with a review.
 
 ## Running now
 
-- 03:07: the screening (`work/s98/screen.sh`, tmux `s98-screen`, logs
-  `work/s98/logs/screen-*.log`) and the confirmation's ladder and
-  version 1 runs on seeds 2035 and 2036 (`work/s98/fresh-base.sh`, tmux
-  `s98-fbase`, logs `work/s98/logs/fresh-*.log`; not read until the
-  candidate's fresh runs finish). Queue log `work/s98/logs/queue.log`.
-- Next, after the screening: `work/s98/proto.sh 40 10` and
-  `work/s98/proto.sh 60 10` (tmux `s98-p40`, `s98-p60`), and
-  `work/s98/nas.sh` (tmux `s98-nas`, one NAS index at a time).
+- 03:12: the protocols for quotas 40 and 60 (`work/s98/proto.sh 40 10`,
+  `proto.sh 60 10`; tmux `s98-p40`, `s98-p60`; logs
+  `work/s98/p-quota-N/logs/` and `work/s98/logs/proto-quota-N.log`), the
+  NAS queue (`work/s98/nas.sh`, tmux `s98-nas`, logs
+  `work/s98/logs/nas-*.log`), and the confirmation's ladder and version 1
+  runs (`work/s98/fresh-base.sh`, tmux `s98-fbase`, logs
+  `work/s98/logs/fresh-*.log`; not read until the candidate's fresh runs
+  finish). Queue log `work/s98/logs/queue.log`. The screening finished
+  at 03:11 (`work/s98/screen_table.py`).
