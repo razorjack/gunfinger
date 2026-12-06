@@ -281,13 +281,11 @@ unless the design is version 1's, `--invariant-rule`
 sets the rule it is measured under, and `event-survival --variants`
 screens several beside version 0, under speed and under five damages
 (briefs 93 and 101); `quota-N` sets the reference's quota per second (brief 98),
-which an invariant index records and its search checks; `band-reach-L-U`
-and `band-any` read the band field's neighbours as far as a range of
-speeds moves a bin, or every band (brief 103); the global
+which an invariant index records and its search checks; the global
 `--invariant-speeds SLOWEST..FASTEST` fits lines over a wider range
 (brief 100; reports under `speeds-SLOWEST-FASTEST/`), and `sweep
---speeds wide|wide-key-lock|wider` and `event-survival --speeds wide` play
-past the ladder's 8% (`wider`: past 0.80-1.30, brief 103). `scripts/invariant-protocol.sh PROFILE WORK BUILD` (PROFILE
+--speeds wide|wide-key-lock` and `event-survival --speeds wide` play
+past the ladder's 8%. `scripts/invariant-protocol.sh PROFILE WORK BUILD` (PROFILE
 `v1`, `v0` or variant names) runs the
 engine's whole 262-track protocol for one profile in a scratch
 directory, derives its rule from the calibration set, and writes the

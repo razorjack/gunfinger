@@ -82,7 +82,7 @@ pub struct SearchOptions {
     /// With --engine invariant, invariant-stats or invariant-nas: a profile
     /// of the invariant engine other than version 1, its default: `v0`
     /// (version 0), or changes of version 0's hash design by name, joined
-    /// by `+` (briefs 93, 98 and 103; `invariant/variant.rs` lists the names). Each is
+    /// by `+` (brief 93; `invariant/variant.rs` lists the names). Each is
     /// measured under version 0's rule unless --invariant-rule is given
     /// (`query-dense`, version 1's design, under version 1's). Reports go
     /// to `reports/engine-invariant/variant-<NAMES>/`.

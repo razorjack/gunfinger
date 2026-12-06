@@ -244,6 +244,20 @@ then not recommended.
   shell variable `name` that `q262.sh`'s `sweeps` and `cost` also used,
   so the base's key-lock and 2061 logs were misnamed (renamed by hand;
   the reports went to the right paths). `run` now uses `_n`.
+- **D7 (08:58): both candidates fail at 262 tracks; the code leaves
+  the tree.** On seed 2060 past 8% each answers 476 of 480 turntable
+  queries against the base's 459 (B1 holds, +17), but under key lock
+  each loses one query the base answers (B2) and inside the old range
+  (seed 2061) one more (B3); the same two queries for both, each with
+  the right recording's detection falling from 3 windows to 2 (104 to
+  77 hits; 84 to 64). A candidate meets the registration only when
+  every bar holds at both sizes, so neither can. The NAS sweeps, the
+  cost and the wider range keep running, for the report. The
+  candidates' code and `sweep --speeds wider` are removed by restoring
+  the five source files and `AGENTS.md` from `5123664`; the code is in
+  `971b29e`. Review of the removal: Codex `gpt-6.2-sol` (high), no
+  findings. `work/bin/s103-final/` is byte-identical to `s103-start`
+  (`028097a1cf65...`, `d59235f978c6...`).
 
 ## Running now
 
@@ -252,3 +266,6 @@ then not recommended.
   `s103-nasany` (`qnas.sh` with `PROFILES=base`, `band-reach-28-24`,
   `band-any`), three NAS indexes at once (about 7 GB each). Logs in
   `work/s103/logs/`, one per run, with `queue.log`.
+- From 08:59: tmux `s103-final` (`work/s103/final.sh`: both regressions
+  under the lock, the identity runs, `scripts/check.sh`, the NAS
+  identity sweep, digests; build `s103-final`).

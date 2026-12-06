@@ -25,9 +25,8 @@ pub struct SweepArgs {
     /// the invariant engine's spectrum by half a bin; `key-lock`, the
     /// sweep's own as tempos under key lock (brief 91); or `wide` and
     /// `wide-key-lock`, -20% to +30% past the ladder's ends on a turntable
-    /// and under key lock (brief 100); `wider`, -25% to +35% past 0.80-1.30
-    /// on a turntable, for the invariant engine only (brief 103). Each but
-    /// the sweep's own adds `-<speeds>` to the report's name.
+    /// and under key lock (brief 100). Each but the sweep's own adds
+    /// `-<speeds>` to the report's name.
     #[arg(long, value_enum, default_value_t = sweep::Speeds::Sweep)]
     pub speeds: sweep::Speeds,
     #[command(flatten)]
@@ -48,11 +47,6 @@ pub fn sweep(harness: &Harness, jobs: usize, args: SweepArgs) -> Result<(), Stri
             ));
         }
         return super::invariant::sweep(harness, seed, speeds, jobs);
-    }
-    if speeds == sweep::Speeds::Wider {
-        return Err(String::from(
-            "sweep --speeds wider is for --engine invariant only",
-        ));
     }
     run_sweep(harness, seed, other_rips, speeds, &filter, jobs)
 }

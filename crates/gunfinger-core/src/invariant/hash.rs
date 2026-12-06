@@ -58,13 +58,11 @@ const UPPER_DOWN: u32 = 1 << (HASH_BITS + 2);
 const UPPER_UP: u32 = 1 << (HASH_BITS + 3);
 const BAND_DOWN: u32 = 1 << (HASH_BITS + 4);
 const BAND_UP: u32 = 1 << (HASH_BITS + 5);
-/// Under `Neighbours::AnyBand`: every band's bucket is read.
-const BAND_ALL: u32 = 1 << (HASH_BITS + 6);
-const _: () = assert!(HASH_BITS + 7 <= 32);
+const _: () = assert!(HASH_BITS + 6 <= 32);
 /// Under `Neighbours::IntervalsAndBand`, an anchor this close to its
 /// band's edge, in bins, is looked up in the neighbouring band too: the
 /// most a turntable within 8% moves a frequency (8.66 bins), rounded up.
-const BAND_EDGE_BINS: u16 = 9;
+const BAND_EDGE_BINS: usize = 9;
 
 // Both partners lie within `BOX_BINS` of the anchor, so they are at most
 // twice that apart.
@@ -97,21 +95,6 @@ pub enum Neighbours {
     /// edge, where one bin of error crosses it, and the next band of an
     /// anchor within `BAND_EDGE_BINS` of its band's edge.
     IntervalsAndBand,
-    /// The next band of an anchor as far from its band's edge as a range
-    /// of speeds moves a frequency (session 103): the band below when the
-    /// anchor lies fewer than `below` bins above its band's first bin, the
-    /// band above when the next band's first bin lies at most `above` bins
-    /// above the anchor. A turntable at speed `s` moves a bin by
-    /// `bins_per_octave * log2(s)`, so `below` covers the fastest speed and
-    /// `above` the slowest. Both are under a band's width, so a lookup
-    /// never needs a band two away.
-    BandReach {
-        below: u16,
-        above: u16,
-    },
-    /// Every band (session 103): the band field left out of the lookup,
-    /// though the postings keep it.
-    AnyBand,
 }
 
 impl Design {
@@ -145,10 +128,6 @@ impl Design {
             Neighbours::IntervalsAndBand => {
                 id.push_str(&format!(" neighbours=intervals,band+-{BAND_EDGE_BINS}"));
             }
-            Neighbours::BandReach { below, above } => {
-                id.push_str(&format!(" neighbours=band-{below}+{above}"));
-            }
-            Neighbours::AnyBand => id.push_str(" neighbours=band-any"),
         }
         id
     }
@@ -235,23 +214,14 @@ impl Triplet {
         TripletHash(packed | self.neighbour_flags(profile))
     }
 
-    /// Which neighbouring classes and bands a lookup of this triplet reads
-    /// too.
+    /// Which neighbouring classes a lookup of this triplet reads too. An
+    /// interval of exact bins `4c` may read `4c - 1` (class `c - 1`) after
+    /// one bin of error, and `4c + 3` may read `4c + 4` (class `c + 1`); a
+    /// class beyond its field's range is never flagged.
     fn neighbour_flags(&self, profile: &Profile) -> u32 {
-        match profile.hash.neighbours {
-            Neighbours::None => 0,
-            Neighbours::IntervalsAndBand => {
-                self.interval_flags() | self.band_flags(BAND_EDGE_BINS, BAND_EDGE_BINS, profile)
-            }
-            Neighbours::BandReach { below, above } => self.band_flags(below, above, profile),
-            Neighbours::AnyBand => BAND_ALL,
+        if profile.hash.neighbours == Neighbours::None {
+            return 0;
         }
-    }
-
-    /// An interval of exact bins `4c` may read `4c - 1` (class `c - 1`)
-    /// after one bin of error, and `4c + 3` may read `4c + 4` (class
-    /// `c + 1`); a class beyond its field's range is never flagged.
-    fn interval_flags(&self) -> u32 {
         let [first, second, third] = self.0;
         let interval = |difference: u16, bits: u32, down: u32, up: u32| {
             let class = difference / INTERVAL_CLASS_BINS;
@@ -266,7 +236,7 @@ impl Triplet {
             }
             flags
         };
-        interval(
+        let mut flags = interval(
             second.bin.abs_diff(first.bin),
             LOWER_INTERVAL_BITS,
             LOWER_DOWN,
@@ -276,22 +246,13 @@ impl Triplet {
             UPPER_INTERVAL_BITS,
             UPPER_DOWN,
             UPPER_UP,
-        )
-    }
-
-    /// The neighbouring bands of `Neighbours::BandReach`, none beyond the
-    /// spectrum's. The anchor's own band begins `bin - start` bins below
-    /// it and the next one `end - bin` above, at least 1, so `<` below and
-    /// `<=` above read the same number of bins, `neighbours-band`'s
-    /// convention.
-    fn band_flags(&self, below: u16, above: u16, profile: &Profile) -> u32 {
-        let band = band_of(self.0[0].bin, profile) as usize;
-        let bin = usize::from(self.0[0].bin);
-        let mut flags = 0;
-        if band > 0 && bin - band_start(band, profile) < usize::from(below) {
+        );
+        let band = band_of(first.bin, profile) as usize;
+        let bin = usize::from(first.bin);
+        if band > 0 && bin - band_start(band, profile) < BAND_EDGE_BINS {
             flags |= BAND_DOWN;
         }
-        if band + 1 < BANDS && band_start(band + 1, profile) - bin <= usize::from(above) {
+        if band + 1 < BANDS && band_start(band + 1, profile) - bin <= BAND_EDGE_BINS {
             flags |= BAND_UP;
         }
         flags
@@ -342,9 +303,7 @@ impl TripletHash {
     }
 
     /// The buckets a lookup reads: its own, then those its flags name, each
-    /// combination of the flagged fields' values once (at most 8). Under
-    /// `BAND_ALL` the other bands follow the own one in ascending order,
-    /// and the band's other flags are ignored.
+    /// combination of the flagged fields' values once (at most 8).
     pub fn buckets(self) -> impl Iterator<Item = u32> {
         let (fields, flags) = (self.fields(), self.0);
         let values = move |field: u32, down: u32, up: u32| {
@@ -352,15 +311,9 @@ impl TripletHash {
             let above = (flags & up != 0).then(|| field + 1);
             [Some(field), below, above].into_iter().flatten()
         };
-        let all = flags & BAND_ALL != 0;
-        let (down, up) = if all { (0, 0) } else { (BAND_DOWN, BAND_UP) };
-        let bands = move |band: u32| {
-            let others = (0..BANDS as u32).filter(move |&other| all && other != band);
-            values(band, down, up).chain(others)
-        };
         values(fields.upper_interval, UPPER_DOWN, UPPER_UP).flat_map(move |upper_interval| {
             values(fields.lower_interval, LOWER_DOWN, LOWER_UP).flat_map(move |lower_interval| {
-                bands(fields.band).map(move |band| {
+                values(fields.band, BAND_DOWN, BAND_UP).map(move |band| {
                     Fields {
                         upper_interval,
                         lower_interval,
@@ -834,19 +787,6 @@ mod tests {
             variant.id(),
             format!("{version_0} query-quota=none neighbours=intervals,band+-9")
         );
-        variant.neighbours = Neighbours::BandReach {
-            below: 28,
-            above: 24,
-        };
-        assert_eq!(
-            variant.id(),
-            format!("{version_0} query-quota=none neighbours=band-28+24")
-        );
-        variant.neighbours = Neighbours::AnyBand;
-        assert_eq!(
-            variant.id(),
-            format!("{version_0} query-quota=none neighbours=band-any")
-        );
     }
 
     #[test]
@@ -930,91 +870,6 @@ mod tests {
         assert_eq!(bands(anchored(12)), [0]);
         assert_eq!(bands(anchored(355)), [7]);
         assert_eq!(bands(anchored(318)), [7, 6]);
-    }
-
-    /// The bands each anchor bin's lookup reads under `profile`, for
-    /// anchors whose intervals lie inside their classes.
-    fn bands_read(profile: &Profile, bin: u16) -> Vec<u32> {
-        triplet([
-            (100, bin, -20.0),
-            (150, bin - 5, -12.0),
-            (175, bin - 10, -30.0),
-        ])
-        .hash(profile)
-        .buckets()
-        .map(|bucket| TripletHash(bucket << RATIO_BITS).fields().band)
-        .collect()
-    }
-
-    #[test]
-    fn a_band_reach_reads_the_next_band_as_far_as_its_bins() {
-        let reach = with(Design {
-            neighbours: Neighbours::BandReach {
-                below: 28,
-                above: 24,
-            },
-            ..Design::VERSION_1
-        });
-        // Band 1 spans bins 45-89, band 2 starts at 90. Bin 72 is 27 bins
-        // above band 1's first and 18 below band 2's first.
-        assert_eq!(bands_read(&reach, 72), [1, 0, 2]);
-        assert_eq!(bands_read(&reach, 73), [1, 2]);
-        assert_eq!(bands_read(&reach, 65), [1, 0]);
-        assert_eq!(bands_read(&reach, 66), [1, 0, 2]);
-        assert_eq!(bands_read(&reach, 21), [0, 1]);
-        assert_eq!(bands_read(&reach, 20), [0]);
-        assert_eq!(bands_read(&reach, 16), [0]);
-        assert_eq!(bands_read(&reach, 340), [7, 6]);
-        // A turntable at 1.30 moves a bin up by 27.25 bins and at 0.80 down
-        // by 23.18. Reference points at bins 44.4 (band 0) and 89.6 (band
-        // 2) are found at 71.65 and 66.42, rounded as `EventPoint::from`
-        // rounds; each lookup reads the reference's band.
-        for (reference, speed) in [(44.4, 1.30), (89.6, 0.80)] {
-            let found = |bin: f64| bin.round() as u16;
-            let band = u32::from(found(reference)) * 8 / 360;
-            let query = found(reference + PROFILE.bins_shifted(speed));
-            assert!(bands_read(&reach, query).contains(&band), "{speed}");
-            assert!(!bands_read(&PROFILE, query).contains(&band), "{speed}");
-        }
-        // The intervals' classes are not read.
-        let edges = triplet([(100, 72, -20.0), (150, 112, -12.0), (175, 155, -30.0)]);
-        assert_eq!(edges.hash(&reach).buckets().count(), 3);
-    }
-
-    #[test]
-    fn any_band_reads_every_band_once_from_its_own() {
-        let any = with(Design {
-            neighbours: Neighbours::AnyBand,
-            ..Design::VERSION_1
-        });
-
-        assert_eq!(bands_read(&any, 72), [1, 0, 2, 3, 4, 5, 6, 7]);
-        assert_eq!(bands_read(&any, 355), [7, 0, 1, 2, 3, 4, 5, 6]);
-        // Another band flag beside `BAND_ALL` reads nothing twice.
-        let mixed = TripletHash(triplet(EXAMPLE).hash(&any).0 | BAND_UP | BAND_DOWN);
-        assert_eq!(mixed.buckets().count(), BANDS);
-        let hash = triplet(EXAMPLE).hash(&any);
-        let read: Vec<u32> = hash.buckets().collect();
-        assert_eq!(read[0], hash.bucket());
-        let mut distinct = read.clone();
-        distinct.sort_unstable();
-        distinct.dedup();
-        assert_eq!(distinct.len(), BANDS);
-        // Apart from the band, every bucket is the query's.
-        for bucket in read {
-            let fields = TripletHash(bucket << RATIO_BITS).fields();
-            assert_eq!(
-                Fields {
-                    band: hash.fields().band,
-                    ratio: 0,
-                    ..fields
-                },
-                Fields {
-                    ratio: 0,
-                    ..hash.fields()
-                }
-            );
-        }
     }
 
     #[test]
