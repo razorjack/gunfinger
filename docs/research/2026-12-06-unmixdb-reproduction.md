@@ -2,7 +2,9 @@
 
 Session 97 scored both engines on the open half of UnmixDB (brief 97,
 experiments 0400-0403). Everything below uses public data and this
-repository at the session's commit; nothing reads our private collection.
+repository at commit `fdaa111` (the build of the scored runs; the
+invariant engine's default profile and rule may change after it);
+nothing reads our private collection. Run the commands in `sh`.
 Times depend on the machine.
 
 ## Data
@@ -65,6 +67,9 @@ python3 -I scripts/analysis/unmixdb_tables.py W/truth/truth.json \
 ```
 
 `truth-stretch.json`, which the script writes too, holds the mixes of
-the `stretch` timescale only. `$G --work W/ladder seconds REPORT` scores a
-report second by second. The tables should equal experiments 0401 and
+the `stretch` timescale only. `$G --work W/<run> seconds REPORT`, in
+each run's own work folder (the scores are named after the report),
+scores a report second by second. The tables of 0402 beyond the
+registered ones (peak thirds, the engines compared play by play,
+silence) need further steps described there. The tables should equal experiments 0401 and
 0402; search is deterministic for a given FFmpeg build.

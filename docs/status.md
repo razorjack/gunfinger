@@ -719,9 +719,9 @@ Neither engine changed; the harness gained `external-mixes`.
   audio, and 72 broken `resample-compressor` renders (0400, D3, D6).
 - On 3,573 whole plays of 117 recordings, no system made a confident
   wrong entry. The ladder found 2,368, the invariant engine 2,796
-  (version 0) and 2,789 (`query-dense`); every found play is placed at
-  the labelled speed within a fraction of a second (0401). The ladder
-  stops at possible on 800 plays of sparse house and techno excerpts;
+  (version 0) and 2,789 (`query-dense`); nearly every found play is
+  placed within 1 s at the labelled speed (0401). The ladder stops at
+  possible on 800 plays, most of them distorted;
   distortion and speeds past 8% cost every system (0402). The
-  262-track collection as distractors changes nothing that counts
-  (0403, not reproducible by others).
+  262-track collection as distractors adds no wrong entry (0403, not
+  reproducible by others).

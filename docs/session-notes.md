@@ -3775,21 +3775,22 @@ the session.
 Brief `docs/brief-97.md` (the prompt, the split D1, the decisions
 D2-D6, the registration), checklist `docs/session-97-checklist.md`,
 experiments 0400-0403, reproduction note
-`docs/research/2026-12-06-unmixdb-reproduction.md`. Worked in the
-worktree of branch `s97-unmixdb` beside session 96 on master.
+`docs/research/2026-12-06-unmixdb-reproduction.md`. Branch
+`s97-unmixdb`, beside session 96 on master.
 
 ### What changed
 
 - `gunfinger-eval external-mixes --truth FILE` (`mixes::external`):
   searches mixes made elsewhere with the index of the whole library
-  (refusing a run whose index lacks a library file) and scores them with
+  (refusing a run whose index holds fewer files than the library) and scores them with
   `mixes::score`; `search_mix` now renders and calls `search_rendered`.
   `seconds` reads its reports. Neither engine changed.
 - `scripts/analysis/unmixdb_truth.py` (UnmixDB's labels as truth, the
   library of hard links, the plain lists; refuses the kept sets) with
   `test_unmixdb_truth.py`, and `unmixdb_tables.py` (the registered
   tables).
-- Review: Codex `gpt-6.2-sol` (high) before `fdaa111` (D5).
+- Reviews: Codex `gpt-6.2-sol` (high) before `fdaa111` (D5), and the
+  numbers check of the documents (D7).
 
 ### UnmixDB
 
@@ -3807,8 +3808,8 @@ worktree of branch `s97-unmixdb` beside session 96 on master.
   sets 123, 230 and 275, still zipped; only their listings were read
   (`work/s97/listings/`), never their labels or audio.
 - Data defects: 252 labels files without audio; 41 `resample-compressor`
-  mixes shorter than their labels (22 of them silent after track 1) and
-  31 more with track 2 silent (D3, D6; `work/s97/silent-plays.json`).
+  mixes shorter than their labels (22 of them below -70 dBFS after track 1) and
+  31 more with track 2 below -70 dBFS (D3, D6; `work/s97/silent-plays.json`).
   The clustering of ADR 0004 is unfit for 45 s excerpts (D2).
 
 ### Results (0401-0403)
@@ -3820,9 +3821,9 @@ worktree of branch `s97-unmixdb` beside session 96 on master.
 | Confident wrong entries, 1,212 mixes | 0 | 0 | 0 |
 | Indexed seconds correct | 64.3% | 70.7% | 71.7% |
 
-The key-lock option alone equals both playbacks on stretched mixes (745
-against 744). Surprises against E1-E7: E1 and E4 fail for the ladder
-(bass and distortion), E3 fails for the invariant engine (stretched
+The key-lock option alone finds every stretched play both playbacks
+find and one more (745 against 744). Surprises against E1-E7: E1 fails for every system and E4 for
+the ladder (bass and distortion), E3 fails for the invariant engine (stretched
 plays found at least as often as resampled), E7 fails narrowly for the
 invariant engine (window condition 2.1-2.4%).
 
@@ -3837,11 +3838,11 @@ invariant engine (window condition 2.1-2.4%).
    copy of the collection's 265 files in `corpus-d/library/collection/`).
    Clusters: `clusters-singletons.json` (used), `clusters-protocol.json`.
 3. Truth: `work/s97/truth/truth.json`, `truth-stretch.json`. For the
-   next session (the authors' software, no harness code):
+   next session (Panako, which reads no harness code):
    `work/s97/lists/` (`references.txt`, `mixes.txt`, `truth.tsv`,
    `README.txt` on the columns).
 4. Runs: `work/s97/runs/{ladder,keylock,v0,dense,d-ladder,d-v0}/`
-   (reports and `seconds/`), logs `work/s97/logs/`, scripts
+   (reports; `seconds/` for the four registered runs), logs `work/s97/logs/`, scripts
    `work/s97/scripts/` (`g.sh`, `gd.sh`, `runs.sh`, `runs-d.sh`), tables
    `work/s97/tables-registered.md`, `tables-distractors.md`.
 5. Next: Panako on the lists (the same plays, its own tracklists scored

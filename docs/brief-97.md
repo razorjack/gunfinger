@@ -105,7 +105,7 @@ The orchestrating thread's prompt, as received:
 
 ## Decisions
 
-- **D1, the split (01:05, written before any archive was extracted).**
+- **D1, the split (00:50, written before any archive was extracted).**
   From the archives' listings only (`unzip -l`, kept in
   `work/s97/listings/`): the mixes with audio per set are 044: 528,
   123: 444, 222: 48, 230: 492, 275: 312, 281: 636 (2,460 in all); the
@@ -122,7 +122,7 @@ The orchestrating thread's prompt, as received:
   and counts; its labels files are not opened). Whether a recording
   occurs in both halves under two file names cannot be told without
   decoding the kept half; the file names differ.
-- **D2, every file its own cluster (01:00).** The clustering of ADR
+- **D2, every file its own cluster (00:56).** The clustering of ADR
   0004 (`gunfinger-eval clusters`, the ladder's self-match, empty
   verdicts and same-title files of the session's own), run on the open
   half's 141 excerpts, joined four pairs of different file names
@@ -138,26 +138,26 @@ The orchestrating thread's prompt, as received:
   output is kept as `work/s97/clusters-protocol.json`). The stricter
   choice: a confident detection of the other file of such a pair counts
   as a wrong entry.
-- **D3, mixes whose audio ends early (01:10).** In 41 mixes, all of the
+- **D3, mixes whose audio ends early (01:05).** In 41 mixes, all of the
   `resample-compressor` variant (044: 18 of 44, 222: 3 of 4, 281: 20 of
   53), the MP3 ends before the labels' last fade-out (for example at
-  64.9 s of 104.3 s). Every other mix ends 0.03-0.06 s after its last
+  64.9 s of 104.0 s). Every other mix ends 0.03-0.06 s after its last
   fade-out, which confirms that a play is audible until its fade-out
   ends. The truth clips each play to the audio and keeps the labels' end
   (`labelled_end_seconds`). A play is *whole* when the audio holds its
   whole labelled span (within 0.5 s): 3,573 of the 3,636 plays; the 63
   clipped plays are scored apart. The 41 mixes are searched like the
   others, and their wrong entries count.
-- **D4, a smoke test before the registration (01:15).** The command was
+- **D4, a smoke test before the registration (01:05).** The command was
   tried on two mixes of set 222 (`none-none-06`, `stretch-none-07`; 6
   plays) with the ladder and version 0, to check that it runs and that
   the truth places the plays: the best detections' speeds equal the
-  labels' to within 0.01% and their positions within 0.03 s. The ladder
+  labels' to within 0.02% and their positions within 0.03 s. The ladder
   found 5 confidently and 1 as possible, version 0 all 6. These 6 plays
   are part of the registered runs; the expectations below were written
   after seeing them.
 
-## The registration (written at 01:20, before the first scored run)
+## The registration (committed at 01:06, before the first scored run)
 
 Nothing is tuned. Each system runs once over the open half; the build
 is `work/bin/s97-b/`, made from the commit that adds the command after
@@ -226,7 +226,7 @@ its review (engine code identical to `08e1c9f`).
   again with the 262-track collection's files added to the library as
   distractors, from stores of their own.
 
-- **D5, the review of the step-3 code (01:25; Codex `gpt-6.2-sol`,
+- **D5, the review of the step-3 code (01:20; Codex `gpt-6.2-sol`,
   high).** Taken: the tables accept a run over part of the truth (S2)
   and print each system's own denominators, checking that every scored
   play is in the truth once; the window condition requires exactly 2
@@ -234,11 +234,11 @@ its review (engine code identical to `08e1c9f`).
   pass's 240 hits; a table by timescale and the speed's reach gives E3's
   totals; the speed error's median is signed, its 95th percentile,
   maximum and count over 1% absolute; `external-mixes` fails when the
-  index lacks any library file (an option such as `--replay-leave-out`
+  index holds fewer files than the library (an option such as `--replay-leave-out`
   would otherwise drop unplayed files silently); `seconds` reads
   `external-mixes` reports (without the audio's path, so `self-match`
   passes over them); the converter refuses a folder whose resolved name
-  is a kept set's, checks each excerpt table's file name, writes no fade
+  is a kept set's, checks each excerpt table's file name, writes no fade-out
   where the audio cuts a play, marks the `stretch` plays `key_locked`
   (both only describe the truth; neither changes play scoring) and
   writes `truth-stretch.json`. Not taken: a check in the harness that a
@@ -247,22 +247,39 @@ its review (engine code identical to `08e1c9f`).
   files and refuses the kept sets, and the runs read only its output.
   The scoring's clusters are the runs' singleton files (D2), copied by
   `work/s97/scripts/runs.sh`.
-- **Amendments to the registration (01:25, before any scored run),**
+- **Amendments to the registration (committed in `fdaa111` at 01:24, before any scored run),**
   from D5: the ladder's frozen rule is 200 hits in 3 windows for the
   first pass and 240 for a detection of the second pass; the speed
   error's median is signed, the rest absolute; and `seconds` scores
   each report second by second (indexed seconds labelled correctly),
   reported without an expectation.
 
-- **D6, silent renders (01:50, after the scored runs).** Looking into
+- **D6, silent renders (01:40, after the scored runs).** Looking into
   why no clipped play is found: in 22 of the 41 short mixes (D3) the
-  audio is digital silence after the first track's fade-out, and in 31
+  audio stays below -70 dBFS after the first track's fade-out, and in 31
   more `resample-compressor` mixes of full length track 2's span is
   silent for at least half its length (FFmpeg `silencedetect`, -70 dBFS
   for 2 s; list in `work/s97/silent-plays.json`). The registered
   headline stays as registered (3,573 whole plays); 0402 gives the 31
   silent whole plays and the counts without them beside it. No system
   found or held as possible any of them.
+
+- **D7, the numbers check (02:00; Codex `gpt-6.2-sol`, high).** The
+  headline counts, the zero wrong entries and both saved tables were
+  reproduced. Taken: the speed bins named as non-native within 8% (with
+  native plays given too); E1 fails for every system, not the ladder
+  alone; placement errors reach 1.8 s (ladder) and 7.6 s (invariant
+  engine) in a few plays, so "within a fraction of a second" became
+  "nearly every play within 1 s"; the 163-hit candidate is a detection
+  of the second pass (rule 240), so 68% of its rule; the ladder's
+  possible plays overlap distortion (547 of 782) and 134 of them have
+  200-239 hits; the peak density is a correlate, not a shown cause; the
+  distractors move the ladder's plays by 9 and 7 (net 2); "digital
+  silence" became "below -70 dBFS"; fades 5-17 s; the decisions' times
+  set to their commits; the reproduction note names `fdaa111`, `sh` and
+  separate work folders for `seconds`. Not taken: the claim that the
+  registration's amendments came after the first run; they are in
+  `fdaa111` (01:24), before S1 started (01:25).
 
 ## Running (01:45)
 

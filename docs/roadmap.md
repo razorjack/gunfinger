@@ -723,9 +723,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   for any engine; ladder 2,368 (66%), invariant version 0 2,796 (78%),
   `query-dense` 2,789; per second 64.3%, 70.7%, 71.7% correct. Misses:
   speeds past 8% (208 plays), distortion, and for the ladder hit counts
-  short of 200 on sparse excerpts (800 possible); 31 plays are silent
+  short of its rule (800 possible, most of them distorted); 31 plays are silent
   renders (D6). Reproduction: `docs/research/2026-12-06-unmixdb-reproduction.md`.
-  Next: the authors' software (Panako) on `work/s97/lists/`, then, if
+  Next: Panako on `work/s97/lists/`, then, if
   the user decides, one registered confirmation on the kept half.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
