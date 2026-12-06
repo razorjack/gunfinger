@@ -4518,3 +4518,21 @@ only.
    rule on the count in each of 3 windows; a quota factor from the
    measured gain in true hits; register later variants (session 101's
    refined event points among them) with the rule fixed in advance.
+
+### Final checks
+
+An early run on the merge of master at `5064dfc` (`6b66d82`, sessions
+100 and 101), build `work/bin/s102-final/` (`gunfinger` `c6bccbdbf12e...`,
+unchanged from `s102-a`; `gunfinger-eval` `9101e9d20d97...`), by
+`work/s102/final.sh` and `final-check.sh` (logs
+`work/s102/logs/final-*.log`, `id-*.log`), 08:20-08:44:
+`regress session-78-linux --strict` (1:13) and `regress
+session-78-linux-nas --strict` (8:23), each under the shared lock,
+identical (every report equal to its baseline's apart from timing);
+`scripts/check.sh` green without `NO_GRAPHICS` (23:46, exit 0); the
+default (version 1) sweep 2026 and Stakka scan, version 0 by name on
+the same, and version 1's NAS sweep 2031 equal to session 98's identity
+reports apart from timings (`work/s102/identity.txt`); stores and
+`docs/pair-verdicts.txt` unchanged (`digests-start.txt` equals
+`digests-end.txt`). The checks run again after session 103's merge
+(brief D8).
