@@ -254,11 +254,11 @@ its review (engine code identical to `08e1c9f`).
   each report second by second (indexed seconds labelled correctly),
   reported without an expectation.
 
-## Running (01:12)
+## Running (01:30)
 
-- The Codex review of the step-3 code (`gpt-6.2-sol`, high), read-only.
-- tmux `s97-storesd`: the distractor library's stores
-  (`work/s97/scripts/stores-d.sh`; logs `work/s97/logs/store-*-d.log`).
-- Next: fixes, commit, build `work/bin/s97-b`, then
-  `work/s97/scripts/runs.sh` under tmux `s97-runs` (logs
-  `work/s97/logs/run-*.log`).
+- tmux `s97-runs`: `work/s97/scripts/runs.sh s97-b` (the four registered
+  runs, in order S1, S2, S3, S4; logs `work/s97/logs/run-*.log`, reports
+  in `work/s97/runs/<system>/reports/`).
+- tmux `s97-runsd`: waits for the runs, then `work/s97/scripts/runs-d.sh`
+  (S1 and S3 on the library with the 262-track collection added; logs
+  `work/s97/logs/run-d-*.log`).
