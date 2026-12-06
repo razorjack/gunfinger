@@ -238,7 +238,7 @@ A58 holds as a candidate statement of the rule if F1-F4 hold for both
 profiles. Reported beside the bars, not bars: right answers gained,
 confident class (ii) detections, related versions named.
 
-## UnmixDB's open half (step 4; registered at 07:30, before its reports are read)
+## UnmixDB's open half (step 4; registered at 07:21, before its reports are read)
 
 Seen data: both profiles have searched sets 044, 222 and 281 (0401,
 0434), and no rule was ever set on them; nothing in stage one or in
@@ -307,7 +307,7 @@ Reported beside them: each profile's whole plays under A58 against B.
   identifying detection is that one under every candidate. The baseline
   still reproduces 5,000, 0, 147 and 5,018, 0, 87.
 
-- **D5 (07:45): the second review (Codex `gpt-6.2-sol`, high) of the
+- **D5 (07:24): the second review (Codex `gpt-6.2-sol`, high) of the
   mixes and UnmixDB scoring, seven findings, before any fresh report or
   UnmixDB report was read.** Taken: per-seed counts of right, lost,
   gained and class (iii), and rows of each candidate against the other
@@ -331,6 +331,6 @@ Reported beside them: each profile's whole plays under A58 against B.
   `s102-fnas` (`fresh-nas.sh`: after the panels, the ladder, version 1
   and quota 40 at NAS scale on 2042 and 2043). Logs
   `work/s102/logs/*.log`, progress `work/s102/logs/queue.log`.
-- From 07:31: the second review (Codex `gpt-6.2-sol`, high) of the mixes
+- From 07:22: the second review (Codex `gpt-6.2-sol`, high) of the mixes
   and UnmixDB scoring code (`work/s102/review-step3.diff` and the
   functions written while answering the first review).
