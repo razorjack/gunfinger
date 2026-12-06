@@ -22,8 +22,8 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 4. UnmixDB's open half (seen, labelled): registration, run;
   experiment 0452
 - [x] 5. The outcome; experiment 0453; `docs/calibration.md`
-- [~] 6. Documents: roadmap, design note, notes "Session 102", status;
+- [x] 6. Documents: roadmap, design note, notes "Session 102", status;
   numbers check (review)
-- [~] 7. Merge master (sessions 100 and 101); `check.sh`; both `regress
+- [x] 7. Merge master (sessions 100, 101 and 103, D8); `check.sh`; both `regress
   --strict`; the default's reports against session 98's; digests;
   READY-TO-MERGE

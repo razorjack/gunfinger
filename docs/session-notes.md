@@ -4500,8 +4500,9 @@ only.
 ### Handoff for the next session
 
 1. Build `work/bin/s102-a/` (the code of `4466a07`; `gunfinger`
-   `c6bccbdbf12e...`, `gunfinger-eval` `2f6aaeb194ef...`) ran every fresh
-   run. The final build is in "Final checks".
+   `c6bccbdbf12e...`, `gunfinger-eval` `2f6aaeb194ef...`, since deleted)
+   ran every fresh run. The final build is `work/bin/s102-final/` ("Final
+   checks").
 2. Stores unchanged: `work/s102/digests-start.txt` (taken at 08:00,
    equal to sessions 98's and 101's start digests) and `digests-end.txt`.
 3. Data: `work/s102/stage1.json` (the seen configurations) and
@@ -4535,8 +4536,18 @@ default (version 1) sweep 2026 and Stakka scan, version 0 by name on
 the same, and version 1's NAS sweep 2031 equal to session 98's identity
 reports apart from timings (`work/s102/identity.txt`); stores and
 `docs/pair-verdicts.txt` unchanged (`digests-start.txt` equals
-`digests-end.txt`). The checks run again after session 103's merge
-(brief D8).
+`digests-end.txt`). Those logs are in `work/s102/logs/early/`.
+
+After the merge of master at `e3f2060` (`3f3eed6`, session 103; no
+code changed in it, and the rebuilt binaries are byte-identical to
+`work/bin/s102-final/`), the same checks again, 09:54-10:11: both
+`regress --strict` runs identical (3:49 and 5:25, each under the
+lock), `scripts/check.sh` green without `NO_GRAPHICS` (16:30, 531 tests
+in the harness), the five identity reports equal to session 98's apart
+from timings, stores and `docs/pair-verdicts.txt` unchanged. Builds:
+`work/bin/s102-final/` kept, `s102-a` deleted (`gunfinger` equal to
+`s102-final`'s). Reviews: Codex `gpt-6.2-sol` (high) for all three; no
+fallback was needed.
 
 
 ## Session 103

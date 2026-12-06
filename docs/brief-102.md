@@ -358,8 +358,6 @@ Reported beside them: each profile's whole plays under A58 against B.
 
 ## Running now
 
-- 08:46: the early final checks passed (notes, "Final checks"). A
-  background watch waits for master's "Session 103" section and
-  `work/bin/s103-final/` (or 10:40); then merge, rebuild
-  `work/bin/s102-final/`, rerun `work/s102/final.sh` and
-  `final-check.sh`, write `work/s102/READY-TO-MERGE`.
+Nothing. 10:12: master (`e3f2060`, session 103) merged in `3f3eed6`; the
+checks of step 8 passed on it (notes, "Final checks");
+`work/s102/READY-TO-MERGE` written.
