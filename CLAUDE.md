@@ -76,8 +76,10 @@ anything else:
    Leman 2014, Six 2021); session 89's experiments (0299-0303), session 91's (0304-0309,
    0320, 0321), session 93's (0340-0345), session 94's (0360-0365),
    session 95's (0380-0383), session 96's (0390-0393), session
-   98's (0410-0413) and session 100's (0430 and up: the reach beyond
-   8% of speed);
+   98's (0410-0413), session 100's (0430 and up: the reach beyond
+   8% of speed) and session 102's (`docs/brief-102.md`,
+   `docs/session-102-checklist.md`, experiments 0450 and up: one
+   statement of the acceptance rule);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
