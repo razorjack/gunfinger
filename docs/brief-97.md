@@ -122,3 +122,106 @@ The orchestrating thread's prompt, as received:
   and counts; its labels files are not opened). Whether a recording
   occurs in both halves under two file names cannot be told without
   decoding the kept half; the file names differ.
+- **D2, every file its own cluster (01:00).** The clustering of ADR
+  0004 (`gunfinger-eval clusters`, the ladder's self-match, empty
+  verdicts and same-title files of the session's own), run on the open
+  half's 141 excerpts, joined four pairs of different file names
+  (044's Demir - Brother For Real and 281's Rabitza - Gruums; 222's
+  Niedermeier & Whitehead - She Is (Landschall Rmx) and 281's Mr.Dee -
+  Evil Angel (Kirill Kinky Remix); 281's Brandon Plank - The Architect
+  and Nico Grubert - Stereogarden; 281's Coda013 Seven Years and
+  Excizen - Someone One) on 6-8 hits at speeds 0.93-1.04: the 80%
+  coverage rule, made for whole tracks, is met by a sparse alignment
+  across a 45 s excerpt. The labels name the one file each play is of,
+  so the scoring uses singleton clusters (`work/s97/clusters-singletons.json`
+  copied to each run's `reports/duplicate-clusters.json`; the protocol's
+  output is kept as `work/s97/clusters-protocol.json`). The stricter
+  choice: a confident detection of the other file of such a pair counts
+  as a wrong entry.
+- **D3, mixes whose audio ends early (01:10).** In 41 mixes, all of the
+  `resample-compressor` variant (044: 18 of 44, 222: 3 of 4, 281: 20 of
+  53), the MP3 ends before the labels' last fade-out (for example at
+  64.9 s of 104.3 s). Every other mix ends 0.03-0.06 s after its last
+  fade-out, which confirms that a play is audible until its fade-out
+  ends. The truth clips each play to the audio and keeps the labels' end
+  (`labelled_end_seconds`). A play is *whole* when the audio holds its
+  whole labelled span (within 0.5 s): 3,573 of the 3,636 plays; the 63
+  clipped plays are scored apart. The 41 mixes are searched like the
+  others, and their wrong entries count.
+- **D4, a smoke test before the registration (01:15).** The command was
+  tried on two mixes of set 222 (`none-none-06`, `stretch-none-07`; 6
+  plays) with the ladder and version 0, to check that it runs and that
+  the truth places the plays: the best detections' speeds equal the
+  labels' to within 0.01% and their positions within 0.03 s. The ladder
+  found 5 confidently and 1 as possible, version 0 all 6. These 6 plays
+  are part of the registered runs; the expectations below were written
+  after seeing them.
+
+## The registration (written at 01:20, before the first scored run)
+
+Nothing is tuned. Each system runs once over the open half; the build
+is `work/bin/s97-b/`, made from the commit that adds the command after
+its review (engine code identical to `08e1c9f`).
+
+- **Systems.** S1 `ladder`: the product's defaults, both playbacks
+  (turntable and key-locked rungs, `--ladder both`, the harness's
+  default), the frozen rule (200 hits in 3 windows, possible from 60),
+  over all 1,212 mixes. S2 `ladder key-lock`: the key-lock option
+  (`--ladder key-lock`, the CLI's `--playback key-lock`) over the 404
+  mixes of the `stretch` timescale only, the variant that changes tempo
+  without pitch. S3 `v0`: `--engine invariant`, version 0 under
+  `INVARIANT_RULE` (40 hits in 3 windows, possible from 35), all mixes.
+  S4 `query-dense`: `--engine invariant --invariant-variant query-dense
+  --invariant-rule 50` (possible from 45; experiment 0343), all mixes.
+- **The library.** The open half's 141 reference excerpts (sets 044,
+  222, 281), 117 of which play in a mix with audio; the ladder's store
+  `work/s97/stores/ladder` (`gunfinger index` with an empty
+  configuration file) and the invariant store `work/s97/stores/invariant`
+  (`invariant-store`). Nothing else is indexed.
+- **The unit.** A play: one track's audible stretch in one mix, by the
+  labels (fade-in start to fade-out end, D3). The headline counts the
+  3,573 whole plays (117 files, 1,212 mixes); the 63 clipped plays are
+  counted apart.
+- **Found.** A play is found when a confident detection of its file
+  overlaps its audible span (`mixes::score`, every file its own cluster,
+  D2). Possible plays are reported in brackets and never count as found.
+- **A wrong entry.** A confident detection that matches no play of its
+  mix (another file, or the right file outside its span), counted over
+  every mix, with the number of mixes and of distinct files.
+- **Breakdown.** By timescale and effect (the 12 variants), by set, by
+  position in the playlist, by audible length (under 30 s, 30-45 s, 45 s
+  or more) and by the labels' speed (native 1.0, within 8%, past 8%: both
+  engines search the ladder's speeds, 0.92-1.08).
+- **Speed and position.** For each whole play found confidently, the
+  best matching detection's speed over the labels' speed, minus 1
+  (median, 95th percentile, maximum, count over 1%), and its position
+  error in the track (median, count over 2 s).
+- **Misses**, counted by the strongest evidence matching them: a
+  detection with 2 windows and at least the rule's hits (the window
+  condition), possible, weak, or nothing; crossed with the timescale and
+  the speed's reach. No listening claims.
+- **The tables** come from `scripts/analysis/unmixdb_tables.py`.
+- **What would be a surprise**, stated in advance (there is no bar):
+  - E1: on the `none` timescale (native speed) every system finds at
+    least 95% of whole plays; below that for the ladder is a surprise.
+  - E2: plays past 8% (208 whole plays, resample and stretch) are lost
+    by every system; any system finding more than a quarter of them is
+    a surprise.
+  - E3: within 8%, the ladder (both playbacks) finds stretched plays
+    about as often as resampled ones (within 5 points); the invariant
+    engine, whose hashes assume that time and frequency scale together,
+    finds stretched plays less often than resampled ones. The opposite
+    for either is a surprise.
+  - E4: distortion costs most of the four effects; any other effect
+    costing the ladder more than 5 points against `none` is a surprise.
+  - E5: the ladder makes no wrong entry; the invariant engine makes
+    wrong entries in at most 1% of mixes. Either broken is a surprise.
+  - E6: the ladder's median speed error is under 0.1% and the median
+    position error under 0.5 s; more would point to a misreading of the
+    labels and is a surprise.
+  - E7: plays are about 40 s long with 7 s fades, so the window
+    condition loses under 2% of whole plays for each system; more is a
+    surprise.
+- **If time allows** (labelled as not reproducible by others): S1 and S3
+  again with the 262-track collection's files added to the library as
+  distractors, from stores of their own.
