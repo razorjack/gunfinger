@@ -72,7 +72,8 @@ def label_matches(label, profile):
     design's text after it when that is not version 0's) is that of PROFILE.
     A label without the design's text is version 0's, whose quota is 20
     (`quota-N` names another; brief 98) and whose partners are the loudest
-    (`partners-*` names another; brief 101)."""
+    (`partners-*` names another; brief 101); its event points are refined
+    only under `refined` (brief 101)."""
     names = set(profile.split('+'))
     quota_none = profile == 'v1' or 'query-dense' in names
     neighbours = 'neighbours-band' in names
@@ -85,6 +86,7 @@ def label_matches(label, profile):
         and ('neighbours=' in label) == neighbours
         and (found.group(1) if found else '20') == quota
         and (found_partners.group(1) if found_partners else 'loudest') == partners
+        and (' refine=parabola' in label) == ('refined' in names)
     )
 
 

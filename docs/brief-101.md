@@ -253,6 +253,25 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
 - **D5 (05:25). Start digests.** The stores and the verdicts
   (`work/s101/digests-start.txt`) equal session 98's end digests.
 
+- **D6 (05:40). Step 3's review** (Codex `gpt-6.2-sol`, high), seven
+  findings. Taken: (1) points were sorted by refined time, so two points
+  of one whole step could swap and a quota's tie could keep another
+  triplet than version 0's; points are now ordered by whole step, then
+  whole bin, then refined place (`events::by_whole_place`), so the
+  partners, the quota and the postings are version 0's exactly (R2);
+  (3) where the parabola through the three log sums is not concave (the
+  3 x 3 move stopped beside a larger sum), the offset along that axis is
+  0, not a step toward lower energy; (4) `invariant-nas` refuses
+  `refined` (no NAS store of refined points exists, so every NAS record
+  would be left out); (7) `check_quota`'s comment names every value it
+  checks. Answered: (2) the protocol needs both refined stores, which
+  D4's copy names; (5) `invariant::Index::build` trusts the profile it
+  is given over the records' headers, and (6) two store builds into one
+  empty directory at once could interleave: risks, not taken; every
+  harness loader matches the whole profile identifier, `invariant-store`
+  refuses a store holding another front end's points, and no two builds
+  share a directory tonight.
+
 ## Running now
 
 - 05:27: the review of step 3 (Codex). Next: `work/s101/refined.sh` in

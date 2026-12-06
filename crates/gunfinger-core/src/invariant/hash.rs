@@ -14,7 +14,7 @@
 //! fingerprints with the most energy.
 
 use super::events::LEVEL_ORIGIN_DB;
-use super::profile::Profile;
+use super::profile::{Profile, Refinement};
 use crate::peaks::Peak;
 
 /// Partners per anchor. With more than two, an anchor would give a
@@ -200,21 +200,51 @@ impl Design {
 /// An event point as hashing reads it.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct EventPoint {
-    /// Time in steps.
+    /// Time in whole steps: where the partners, the quota and the posting
+    /// place the point.
     pub step: u32,
-    /// Frequency in bins.
+    /// Frequency in whole bins, for the same.
     pub bin: u16,
     /// Level in dB against a full-scale sinusoid, as stored (0.5 dB).
     pub level: f32,
+    /// The stored place less the whole step and bin: 0 for version 0's
+    /// points, within `profile::MAX_OFFSET` for refined ones. Only the
+    /// hash of a refined profile reads them (`Refinement::Parabola`).
+    pub step_offset: f32,
+    pub bin_offset: f32,
 }
 
 impl From<&Peak> for EventPoint {
     fn from(peak: &Peak) -> EventPoint {
+        let (step, bin) = (peak.frame.round(), peak.bin.round());
         EventPoint {
-            step: peak.frame.round() as u32,
-            bin: peak.bin.round() as u16,
+            step: step as u32,
+            bin: bin as u16,
             level: peak.magnitude - LEVEL_ORIGIN_DB,
+            step_offset: (peak.frame - step) as f32,
+            bin_offset: peak.bin - bin,
         }
+    }
+}
+
+impl EventPoint {
+    /// A point on the grid, as version 0 keeps it.
+    pub fn whole(step: u32, bin: u16, level: f32) -> EventPoint {
+        EventPoint {
+            step,
+            bin,
+            level,
+            step_offset: 0.0,
+            bin_offset: 0.0,
+        }
+    }
+
+    fn refined_step(&self) -> f64 {
+        f64::from(self.step) + f64::from(self.step_offset)
+    }
+
+    fn refined_bin(&self) -> f64 {
+        f64::from(self.bin) + f64::from(self.bin_offset)
     }
 }
 
@@ -254,6 +284,9 @@ impl Triplet {
     }
 
     pub fn fields(&self, profile: &Profile) -> Fields {
+        if profile.refinement == Refinement::Parabola {
+            return self.refined_fields(profile);
+        }
         let [first, second, third] = self.0;
         let (f1, f2, f3) = (first.bin, second.bin, third.bin);
         let (t1, t2, t3) = (first.step, second.step, third.step);
@@ -268,6 +301,43 @@ impl Triplet {
             magnitude_order: order(m3 > m2, m3 > m1, m1 > m2),
             frequency_order: order(f3 > f1, f3 > f2, f1 > f2),
             ratio: ratio_level(t2 - t1, t3 - t1),
+        }
+    }
+
+    /// The fields of a refined profile's triplet: each difference is taken
+    /// between refined places and quantised after the subtraction, as the
+    /// whole fields are of whole places. The magnitudes are compared as for
+    /// whole places. Each field is clamped to its range: a refined
+    /// difference may exceed its whole one by less than a bin or a step.
+    fn refined_fields(&self, profile: &Profile) -> Fields {
+        let [first, second, third] = self.0;
+        let (f1, f2, f3) = (
+            first.refined_bin(),
+            second.refined_bin(),
+            third.refined_bin(),
+        );
+        let (t1, t2, t3) = (
+            first.refined_step(),
+            second.refined_step(),
+            third.refined_step(),
+        );
+        let (m1, m2, m3) = (first.level, second.level, third.level);
+        let order =
+            |a: bool, b: bool, c: bool| u32::from(a) << 2 | u32::from(b) << 1 | u32::from(c);
+        let class = |difference: f64, bits: u32| {
+            ((difference.abs() / f64::from(INTERVAL_CLASS_BINS)).floor() as u32)
+                .min((1 << bits) - 1)
+        };
+        let band = (f1 * BANDS as f64 / profile.bins as f64).floor().max(0.0) as u32;
+        let ratio = (f64::from(RATIO_LEVELS) * (t2 - t1) / (t3 - t1) + 0.5).floor();
+        Fields {
+            upper_interval: class(f3 - f2, UPPER_INTERVAL_BITS),
+            lower_interval: class(f2 - f1, LOWER_INTERVAL_BITS),
+            band: band.min(BANDS as u32 - 1),
+            later_gap_longer: t3 - t2 > t2 - t1,
+            magnitude_order: order(m3 > m2, m3 > m1, m1 > m2),
+            frequency_order: order(f3 > f1, f3 > f2, f1 > f2),
+            ratio: ratio.clamp(0.0, f64::from(RATIO_LEVELS)) as u32,
         }
     }
 
@@ -581,7 +651,7 @@ mod tests {
     const PROFILE: Profile = Profile::VERSION_0;
 
     fn point(step: u32, bin: u16, level: f32) -> EventPoint {
-        EventPoint { step, bin, level }
+        EventPoint::whole(step, bin, level)
     }
 
     fn triplet(points: [(u32, u16, f32); 3]) -> Triplet {
@@ -599,6 +669,98 @@ mod tests {
     }
 
     const EXAMPLE: [(u32, u16, f32); 3] = [(100, 128, -20.0), (165, 170, -12.0), (175, 112, -30.0)];
+
+    fn refined() -> Profile {
+        Profile {
+            refinement: Refinement::Parabola,
+            ..PROFILE
+        }
+    }
+
+    /// A point at a refined place: `step + step_offset`, `bin + bin_offset`.
+    fn between(step: u32, step_offset: f32, bin: u16, bin_offset: f32, level: f32) -> EventPoint {
+        EventPoint {
+            step_offset,
+            bin_offset,
+            ..point(step, bin, level)
+        }
+    }
+
+    #[test]
+    fn refined_fields_of_whole_places_are_the_whole_fields() {
+        let example = triplet(EXAMPLE);
+        let other = triplet([(0, 100, -30.0), (20, 90, -40.0), (60, 130, -10.0)]);
+
+        assert_eq!(example.fields(&refined()), example.fields(&PROFILE));
+        assert_eq!(other.fields(&refined()), other.fields(&PROFILE));
+    }
+
+    #[test]
+    fn refined_differences_are_quantised_after_the_subtraction() {
+        // Bins 100.4 and 103.6 lie 3.2 apart, class 0, but their whole
+        // bins 100 and 104 lie 4 apart, class 1. Half a bin higher the
+        // whole bins are 101 and 104, class 0; the refined difference stays
+        // 3.2.
+        let played = |shift: f32| {
+            let place = |bin: f32| {
+                let whole = bin.round();
+                (whole as u16, bin - whole)
+            };
+            let (b1, o1) = place(100.4 + shift);
+            let (b2, o2) = place(103.6 + shift);
+            let (b3, o3) = place(140.2 + shift);
+            Triplet([
+                between(100, 0.0, b1, o1, -20.0),
+                between(150, 0.0, b2, o2, -12.0),
+                between(175, 0.0, b3, o3, -30.0),
+            ])
+        };
+        let (here, higher) = (played(0.0), played(0.5));
+
+        assert_eq!(here.fields(&refined()).lower_interval, 0);
+        assert_eq!(here.hash(&refined()), higher.hash(&refined()));
+        assert_eq!(here.fields(&PROFILE).lower_interval, 1);
+        assert_eq!(higher.fields(&PROFILE).lower_interval, 0);
+    }
+
+    #[test]
+    fn a_refined_ratio_and_gap_read_the_refined_steps() {
+        // Steps 100.4, 140.0 and 180.3: the gaps 39.6 and 40.3, the ratio
+        // 39.6 / 79.9 of 63 = 31.2, so 31; the whole steps give 40 / 80, 32.
+        let refined_steps = Triplet([
+            between(100, 0.4, 100, 0.0, -20.0),
+            between(140, 0.0, 110, 0.0, -12.0),
+            between(180, 0.3, 120, 0.0, -30.0),
+        ]);
+
+        let fields = refined_steps.fields(&refined());
+        assert_eq!(fields.ratio, 31);
+        assert!(fields.later_gap_longer);
+        assert_eq!(refined_steps.fields(&PROFILE).ratio, 32);
+        assert!(!refined_steps.fields(&PROFILE).later_gap_longer);
+        // Two partners of one whole step: the later may lie before the
+        // other once refined, and the ratio stays within its levels.
+        let crossed = Triplet([
+            between(100, 0.0, 100, 0.0, -20.0),
+            between(140, 0.4, 110, 0.0, -12.0),
+            between(140, -0.4, 120, 0.0, -30.0),
+        ]);
+        assert_eq!(crossed.fields(&refined()).ratio, RATIO_LEVELS);
+    }
+
+    #[test]
+    fn a_refined_interval_stays_within_its_field() {
+        // Whole bins 63 apart, refined 63.9; and 126 apart, refined 126.9.
+        let widest = Triplet([
+            between(100, 0.0, 100, -0.45, -20.0),
+            between(150, 0.0, 163, 0.45, -12.0),
+            between(175, 0.0, 37, -0.45, -30.0),
+        ]);
+
+        let fields = widest.fields(&refined());
+        assert_eq!(fields.lower_interval, 15);
+        assert_eq!(fields.upper_interval, 31);
+    }
 
     #[test]
     fn a_hash_holds_its_fields_in_the_papers_order() {

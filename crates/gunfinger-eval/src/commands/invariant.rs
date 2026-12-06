@@ -163,13 +163,7 @@ pub fn event_survival(
     } else {
         variants
             .iter()
-            .map(|names| match names.as_str() {
-                "v0" => Ok(invariant::PROFILE),
-                names => invariant::variant::design(names).map(|hash| Profile {
-                    hash,
-                    ..invariant::PROFILE
-                }),
-            })
+            .map(|names| invariant::variant::profile_of(names))
             .collect::<Result<_, _>>()?
     };
     let library = harness.library()?;

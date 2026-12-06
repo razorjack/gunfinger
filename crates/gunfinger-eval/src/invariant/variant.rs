@@ -5,18 +5,23 @@
 //! (`hash::Design`), each a change of version 0's, joined by `+`; such a
 //! profile is measured under version 0's rule (`INVARIANT_RULE_VERSION_0`)
 //! unless it is version 1's design or `--invariant-rule` gives the rule it
-//! derived again from the calibration set.
+//! derived again from the calibration set. `refined` changes the front
+//! end instead (brief 101): its records are a store of their own.
 
 use std::sync::OnceLock;
 
 use gunfinger_core::confidence::{self, INVARIANT_RULE_VERSION_0, MIN_WINDOWS, Rule};
 use gunfinger_core::invariant::Profile;
 use gunfinger_core::invariant::hash::{Design, Neighbours, Partners};
+use gunfinger_core::invariant::profile::Refinement;
 
 /// Each name with what it changes of version 0's design, in the order
 /// briefs 93, 98 and 101 register them; `query-dense` alone is version
 /// 1's design. `quota-N` stands for any whole number `N` from 1.
-pub const NAMES: [&str; 7] = [
+/// `refined` refines the event points below a bin and a step
+/// (`Refinement::Parabola`).
+pub const NAMES: [&str; 8] = [
+    "refined",
     "neighbours-band",
     "query-dense",
     "quota-N",
@@ -25,6 +30,44 @@ pub const NAMES: [&str; 7] = [
     "partners-loudest-of-8",
     "partners-halves",
 ];
+
+/// The profile of `names`: version 0's front end, refined when `refined`
+/// is among them, with the design of the other names (`design`).
+/// Session 93's neighbouring lookups read whole bins, so they are refused
+/// with `refined`.
+pub fn profile_of(names: &str) -> Result<Profile, String> {
+    let refined = names.split('+').filter(|&name| name == "refined").count();
+    if refined > 1 {
+        return Err(format!("`{names}` sets the refinement twice"));
+    }
+    if refined == 0 {
+        return design(names).map(|hash| Profile {
+            hash,
+            ..Profile::VERSION_0
+        });
+    }
+    let others: Vec<&str> = names.split('+').filter(|&name| name != "refined").collect();
+    let hash = if others.is_empty() {
+        Design::VERSION_0
+    } else {
+        design(&others.join("+"))?
+    };
+    if names == "refined" || others.contains(&"v0") {
+        return Err(format!(
+            "`{names}`: name `refined` with the design it refines, as `refined+query-dense+quota-40`"
+        ));
+    }
+    if hash.neighbours != Neighbours::None {
+        return Err(format!(
+            "`{names}`: the neighbouring lookups read whole bins and are not made for refined event points"
+        ));
+    }
+    Ok(Profile {
+        refinement: Refinement::Parabola,
+        hash,
+        ..Profile::VERSION_0
+    })
+}
 
 /// The design of `names`, values of version 0's changed one name at a
 /// time. Two names that set one value are refused, as is a name twice.
@@ -126,19 +169,15 @@ pub fn rule(text: &str) -> Result<Rule, String> {
 
 static CHOSEN: OnceLock<Profile> = OnceLock::new();
 
-/// Makes the profile with `design`, when given, the one this process's
-/// invariant commands use, and `rule` the invariant engine's rule: when
-/// none is given, version 0's for any design but version 1's, so that
-/// version 0 and the variants of brief 93 keep the rule they were measured
-/// under.
-pub fn choose(design: Option<Design>, rule: Option<Rule>) -> Result<(), String> {
-    let rule = rule.or_else(|| rule_of_design(design?));
-    if let Some(design) = design {
+/// Makes `profile`, when given, the one this process's invariant commands
+/// use, and `rule` the invariant engine's rule: when none is given,
+/// version 0's for any design but version 1's, so that version 0 and the
+/// variants of brief 93 keep the rule they were measured under.
+pub fn choose(profile: Option<Profile>, rule: Option<Rule>) -> Result<(), String> {
+    let rule = rule.or_else(|| rule_of_design(profile?.hash));
+    if let Some(profile) = profile {
         CHOSEN
-            .set(Profile {
-                hash: design,
-                ..Profile::VERSION_0
-            })
+            .set(profile)
             .map_err(|_| String::from("an invariant variant was chosen already"))?;
     }
     if let Some(rule) = rule {
@@ -214,6 +253,9 @@ mod tests {
         assert!(design("query-dense+query-dense").is_err());
         assert!(design("louder").is_err());
         for name in NAMES.map(|name| name.replace("-N", "-40")) {
+            if name == "refined" {
+                continue;
+            }
             assert_ne!(design(&name).unwrap(), Design::VERSION_0, "{name}");
         }
         assert_eq!(design("v0").unwrap(), Design::VERSION_0);
@@ -268,6 +310,28 @@ mod tests {
         assert!(design("partners-nearest+partners-halves").is_err());
         assert!(design("partners-loudest").is_err());
         assert_eq!(Design::VERSION_1.partners, Partners::Loudest);
+    }
+
+    #[test]
+    fn refined_changes_the_front_end_and_keeps_the_design_it_refines() {
+        let refined = profile_of("refined+query-dense+quota-40").unwrap();
+        assert_eq!(refined.refinement, Refinement::Parabola);
+        assert_eq!(refined.hash, design("query-dense+quota-40").unwrap());
+        assert_eq!(profile_of("query-dense+refined+quota-40").unwrap(), refined);
+        assert_ne!(refined.id(), Profile::VERSION_0.id());
+        let whole = profile_of("query-dense+quota-40").unwrap();
+        assert_eq!(whole.refinement, Refinement::Whole);
+        assert_eq!(whole.id(), Profile::VERSION_0.id());
+        assert_eq!(profile_of("v0").unwrap(), Profile::VERSION_0);
+        for refused in [
+            "refined",
+            "refined+refined+query-dense",
+            "refined+v0",
+            "refined+neighbours-band",
+        ] {
+            assert!(profile_of(refused).is_err(), "{refused}");
+        }
+        assert!(design("refined+query-dense").is_err());
     }
 
     #[test]

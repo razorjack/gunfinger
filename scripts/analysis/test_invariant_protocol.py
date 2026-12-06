@@ -92,6 +92,16 @@ class LabelMatches(unittest.TestCase):
         self.assertTrue(label_matches(halves, 'partners-halves+query-dense+quota-40'))
         self.assertFalse(label_matches(halves, 'partners-loudest-nearest+query-dense+quota-40'))
 
+    def test_a_report_of_another_refinement_is_refused(self):
+        events = 'events-v0 rate=8000 step=64 blur=3x3'
+        design = ' triplets-v0 partners=2/loudest box=128x63 quota=40/s ratio=6bit query-quota=none'
+        whole = events + design
+        refined = events + ' refine=parabola' + design
+        self.assertTrue(label_matches(whole, 'query-dense+quota-40'))
+        self.assertFalse(label_matches(refined, 'query-dense+quota-40'))
+        self.assertTrue(label_matches(refined, 'refined+query-dense+quota-40'))
+        self.assertFalse(label_matches(whole, 'refined+query-dense+quota-40'))
+
 
 if __name__ == '__main__':
     unittest.main()

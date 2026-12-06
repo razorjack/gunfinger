@@ -97,6 +97,11 @@ pub fn invariant_nas(
     args: &InvariantNasArgs,
 ) -> Result<(), String> {
     let work = &harness.paths.work;
+    if variant::profile().refinement != invariant::profile::Refinement::Whole {
+        return Err(String::from(
+            "the NAS collection has no store of refined event points; `refined` runs at 262 tracks only",
+        ));
+    }
     if args
         .set_aside_fullest
         .is_some_and(|percent| !(0.0..100.0).contains(&percent))
