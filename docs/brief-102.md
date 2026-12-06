@@ -358,7 +358,8 @@ Reported beside them: each profile's whole plays under A58 against B.
 
 ## Running now
 
-- From 08:20: `tmux` `s102-final` (`work/s102/final.sh`: both
-  regressions under the lock, the identity runs, digests) and
-  `s102-check` (`final-check.sh`); logs `work/s102/logs/`. Then waiting
-  for session 103 on master (D8).
+- 08:46: the early final checks passed (notes, "Final checks"). A
+  background watch waits for master's "Session 103" section and
+  `work/bin/s103-final/` (or 10:40); then merge, rebuild
+  `work/bin/s102-final/`, rerun `work/s102/final.sh` and
+  `final-check.sh`, write `work/s102/READY-TO-MERGE`.
