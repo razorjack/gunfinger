@@ -183,3 +183,136 @@ The plan overruns the soft end; the cuts are registered in step 2
   the second's boundary (steps 124 and 125), of equal energies and of
   the query side at a quota of 1, capped and dense. (5) taken: a comment
   removed.
+
+- **D4 (03:12): start regressions identical.** `regress
+  session-78-linux --strict` (1:08) and `regress session-78-linux-nas
+  --strict` (5:15) with `s98-start`, each under the lock: every report
+  equal to its baseline's apart from timing.
+
+## The registration (step 2; committed before any run with another quota)
+
+Written at 03:20, before any run with a quota other than 20. Version 1's
+numbers below are from session 96's reports, already seen, recomputed by
+`work/s98/margins.py` (session 96's classes, `work/s96/classes.py`,
+imported unchanged).
+
+**R0. Candidates and what each run measures.** Quotas of 30, 40 and 60
+fingerprints per second of anchor time in the reference, each with
+version 1's query side: `--invariant-variant query-dense+quota-N`.
+Version 1 (quota 20) is the baseline; its runs are session 96's (the
+protocol `work/s96/p-v1`; NAS scale `work/s96/nas`, `work/s96/fresh`),
+since the default's code path is unchanged (the final checks compare
+its reports with session 96's).
+
+1. *Screening*: `event-survival --seed 2026 --files 24 --variants
+   query-dense,query-dense+quota-30,query-dense+quota-40,query-dense+quota-60`
+   (0340's draw, speeds and damages; version 0 beside, as the command
+   does) in `work/s98/screen`: true hits per second of query by group,
+   and the survival shares. `invariant-stats --invariant-variant NAME`
+   for each in `work/s98/stats-NAME`: postings per second of audio,
+   index bytes at 262 tracks, the postings a query's lookup reads.
+2. *262 tracks*: `scripts/invariant-protocol.sh query-dense+quota-N
+   work/s98/p-quota-N work/bin/s98-b JOBS`: the rule from the
+   candidate's own calibration set by 0304's procedure, then every panel
+   under it; right, wrong and related as 0343 counts them.
+3. *NAS scale* (`invariant-nas`, the candidate's index built under its
+   quota, `--invariant-rule 50,45` so that the reports' flags use
+   version 1's rule; the margins below do not read the flags) on the seen
+   sweep seeds 2026, 2031, 2032, 2033, 2034 (panels `work/s96/panels/`),
+   then `invariant-nas stats`, then the scans of
+   `stakka-skynet-knowledge`, `razorjack-2003-03-29` and
+   `nocny-trans-vertical-2002-08-23`, in `work/s98/nas`. Per run, by
+   `margins.py`: the weakest right answer (per indexed sweep query the
+   strongest right detection in 3 windows or more, whatever the rule;
+   the weakest over queries; queries without one are misses; scans per
+   referenced track), the strongest class (ii) and class (iii) detection
+   (session 96's classes, any windows), both margins (weakest right over
+   each), the null. Costs: postings per second of audio and index bytes
+   (`stats`), postings read per query-second (the census: fingerprints
+   per second times postings per lookup), search seconds per query
+   (indicative only: session 99 shares the machine).
+
+Version 1 at NAS scale (quota 20), seen seeds 2026 / 2031 / 2032 / 2033
+/ 2034: weakest right 58 / 77 / 74 / 77 / 62 (misses 1, 0, 0, 0, 1);
+strongest class (iii) 46 / 77 / 44 / 56 / 42; **margin over class (iii)
+1.26 / 1.00 / 1.68 / 1.38 / 1.48, smallest 1.00**; over class (ii) 0.38
+to 0.58. Scans: weakest right 742, 521, 66; class (iii) 28, 25, 37. At
+262 tracks (0390): 5,000 right, 0 wrong, 147 related of 419. Costs:
+19.89 postings per second of audio, 160 bytes per second; at NAS scale
+302.6 million postings, 247,500 postings read per query-second (0392).
+
+**R1. Cuts, registered before the runs (the time box).** The full chain
+for three candidates does not fit before 05:30: a protocol takes about
+40 minutes of the machine and a NAS-scale run about 4-8, with session 99
+beside. So: (1) all three candidates are screened; (2) the protocol and
+the NAS runs go to 40 and 60 first, which bracket the range (60 keeps
+nearly every triplet that forms, 40 about four in five), and to 30 only
+if both of theirs have finished by 04:50; a larger quota only adds
+triplets (D2), so 30's reference lies between 20's and 40's; (3) after
+the screening, the protocols and the NAS runs run at the same time, not
+one after the other; no result of one is read before the choice, and
+nothing is changed between them; (4) at NAS scale the scans run after
+every sweep and `stats`, and are cut first if time runs short; (5) the
+confirmation's ladder and version 1 runs on seeds 2035 and 2036 start
+once this registration is committed, since they do not depend on the
+candidate, and are not read until the candidate's own fresh runs have
+finished.
+
+**R2. The criterion for a candidate to be recommended over 20.** All of:
+
+1. *NAS margin.* Over the five seen sweep seeds, the smallest margin of
+   the weakest right answer over the strongest class (iii) detection is
+   at least 1.25 (version 1: 1.00), and on no seed is the margin below
+   version 1's on that seed; and no more misses in all than version 1's
+   (2). A gain of a quarter is what 0393's failure needed: its rule (67)
+   sat 8% above a right answer of 62, and a quarter clears that with
+   room.
+2. *262 tracks, under the candidate's own derived rule.* At least 4,990
+   confident right answers on the panels with exact truth (version 1:
+   5,000; at most 0.2% lost), no confident wrong answer, and at most 152
+   shared-panel queries naming a related version confidently with the
+   played file left out (version 1: 147; five more at most).
+3. *Cost.* At most 47 postings per second of audio (376 bytes per
+   second: the ladder's index is 377 bytes per second, and the second
+   engine may not need a larger one), and at most 2.5 times version 1's
+   postings read per query-second at NAS scale (618,750). Search time is
+   reported, not a bar.
+
+Of several that meet all three, the one with the largest smallest
+margin; at equal margins (to 0.05), the cheaper. If none meets them, the
+candidate with the largest smallest margin is "the best by the margin"
+for R3, labelled as not recommended.
+
+**What would show that density is not the lever 0392 names.** If the
+densest candidate (60) raises the screening's true hits per second by a
+half or more over quota 20 but its smallest NAS margin over class (iii)
+rises by less than a tenth (below 1.10), then chance aligned hits and
+true ones grow together and density is not the lever. If the screening's
+true hits rise by less than a fifth at 60, the reference already holds
+most surviving triplets and density has no room to act.
+
+**R3. The confirmation on fresh data** (step 4), for the candidate R2
+names (or the best by the margin, labelled as such). Its NAS rule by
+0391's procedure from its seen runs (`margins.py`'s last line: twice the
+strongest class (iii) detection over the seen sweeps and scans, rounded
+up to a multiple of 5, in 3 windows; when that reaches the weakest right
+answer, the geometric mean of the two, rounded; possible 5 hits below).
+Sweep seeds 2035 and 2036, panels drawn by the ladder's 262-track sweep
+into `work/s98/panels/`, in `work/s98/fresh`: the ladder at NAS scale
+(default matcher), version 1 (no option; its rule, 50), and the
+candidate under its NAS rule (`--invariant-rule`), all on the same
+renders. Bars, by `work/s98/confirm.py` (written before the candidate's
+fresh runs; it applies each rule to hits and windows):
+- C1: no confident class (iii) detection of the candidate on either seed;
+- C2: on each seed, at least version 1's confident right answers on the
+  same indexed queries, and none of version 1's lost;
+- C3: every confident class (ii) detection of the candidate named, with
+  the ladder's and version 1's hits on the same pair and query.
+The confirmation holds when C1 and C2 hold on both seeds. Nothing is
+changed after the fresh runs.
+
+**R4. The outcome** follows the prompt's step 5: a candidate meeting R2
+and R3 stays as an opt-in value, recommended, with what adopting it
+would need; the default does not change. If none meets R2, the option
+stays only if a value is worth keeping for a later registration, else
+it leaves the tree with a review.
