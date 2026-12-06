@@ -365,7 +365,6 @@ open. The rule and the classes do not change after the fresh runs.
 
 ## Running now
 
-- tmux `s96-proto2`: the protocol for version 1, log
-  `work/s96/p-v1/logs/queue.log`, out `work/s96/logs/proto-v1-2.out`.
-- tmux `s96-nasv1`: `work/s96/nas-v1.sh` (step 3b and step 4's
-  specificity), log `work/s96/logs/queue.log`.
+- tmux `s96-fresh` (from 01:48): `work/s96/fresh.sh`, step 3c's runs
+  on seeds 2033 and 2034 (build `s96-b`, the code of `5339230`), log
+  `work/s96/logs/queue.log`.
