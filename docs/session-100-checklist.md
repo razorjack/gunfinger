@@ -1,0 +1,29 @@
+# Session 100 checklist
+
+Updated as work completes. `[x]` done and committed, `[~]` in progress,
+`[ ]` not started, `[-]` not done (with the reason). See
+`docs/brief-100.md` for scope and rules.
+
+## First
+
+- [x] Reading (CLAUDE.md's list as far as this session needs)
+- [x] Brief, checklist and `CLAUDE.md` committed
+- [x] Start regressions skipped: the start build is byte-identical to
+  `s98-final`, the store digests unchanged (D1)
+
+## Steps
+
+- [ ] 1. The reach of the hashes without a search (version 1 and quota
+  40, turntable and key lock, 0.70-1.40); experiment 0430
+- [ ] 2. The search over a wider range (opt-in, off by default); the
+  path-length test fixed; tests; review (Codex); commit
+- [ ] 3. The registration committed before any scored run; experiment
+  0431
+- [ ] 4. Runs: 262 tracks and NAS scale inside and outside the old
+  range, the null, the cost; UnmixDB's open half (seen); the outcome
+- [ ] 5. Experiments 0432 and up, each written before the next; numbers
+  check (review)
+- [ ] 6. Roadmap (item and queue item 12), design note, `AGENTS.md`,
+  notes "Session 100", status; final checks (`check.sh`, both `regress
+  --strict` identical with `s100-final`, the default's reports equal to
+  session 98's, digests unchanged); commit
