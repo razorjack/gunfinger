@@ -207,13 +207,14 @@ Each session takes the first item it can do without a pending decision.
     (5,018 right, 0 wrong, 87 related), at twice the index; recommended
     (decisions queue item 12).
     *Session 101 (0440-0444):* at quota 40, four choices of partners by
-    place lost to the loudest two (8-26% fewer true hits on clean audio,
-    or a tie) and left the tree; event points refined below a bin and a
-    step (`refined`, a store of its own) gave 28% more true hits at
-    half-bin speeds and 5,100 right answers under their own rule (85),
-    but 141 related versions named against a bar of 92, and left the tree
-    (`21e4a7a`); at the base's rule of 100 they would give 5,044 and 92
-    (an analysis).
+    place failed the screening against the loudest two (three lost 8-26%
+    of true hits on clean audio, the halves came close but gained too
+    little under damage) and left the tree; event points refined below a
+    bin and a step (`refined`, a store of its own) gave 28% more true
+    hits at half-bin speeds and 5,100 confident right answers under their
+    own rule (85), but 141 of 419 queries named a related version
+    against a bar of 92, and left the tree (`21e4a7a`); at the base's
+    rule of 100 the saved detections give 5,044 and 92 (an analysis).
     Next: the user's decision on quota 40; `refined` registered again
     with its rule fixed before the run, on fresh data, then at NAS scale
     (a refined NAS store); a rule that weighs windows or a minimum span,

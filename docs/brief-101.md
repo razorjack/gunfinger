@@ -204,7 +204,7 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
 
 ## Decisions
 
-- **D1 (05:20). Where commands run.** Every `gunfinger-eval` command runs
+- **D1 (05:08; amended in D3). Where commands run.** Every `gunfinger-eval` command runs
   in the main checkout's directory with this worktree's build
   (`work/bin/s101-*`); the protocol script runs from a copy,
   `work/s101/invariant-protocol.sh`, identical to this branch's but for
@@ -212,16 +212,17 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   `scripts/analysis/invariant_protocol.py` from the main checkout, equal
   to this branch's at the start; if session 100 changes it, the copy is
   pointed at this worktree's.
-- **D2 (05:20). The two damages.** `event-survival` had three damages
+- **D2 (05:08). The two damages.** `event-survival` had three damages
   (high-pass, broadcast, blend), none of them a bass boost or a
   distortion; the prompt asks for both among the conditions. Two of
-  `robust`'s conditions are added to the screening, rendered as `robust`
-  renders them (`bass-boost-12db`, `clipping-12db`), after the three
+  `robust`'s conditions are added to the screening, with `robust`'s
+  filter and clipping applied to the screening's own lossless renders
+  (`bass-boost-12db`, `clipping-12db`), after the three
   existing ones, so the existing conditions' renders and numbers do not
   change. Plain `event-survival` (no `--variants`) renders no damage and
   is unchanged.
 
-- **D3 (05:40). Step 2's review** (Codex `gpt-6.2-sol`, high), three
+- **D3 (05:16). Step 2's review** (Codex `gpt-6.2-sol`, high), three
   findings. (1) The protocol script, run from the main checkout, would
   read the main checkout's `invariant_protocol.py`, whose profile check
   ignores the partners: taken; the copy `work/s101/invariant-protocol.sh`
@@ -238,8 +239,8 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   code was removed. No defect in the choices, the quota, version 0's
   partners or the existing survival conditions.
 
-- **D4 (05:25). No partners protocol; `refined`'s protocol moves up.**
-  The screening (0441, 05:17-05:20, 2.5 minutes) put no partners
+- **D4 (05:24). No partners protocol; `refined`'s protocol moves up.**
+  The screening (0441, 05:17-05:20, 3:12 with the index statistics) put no partners
   candidate through S1 (best `partners-halves`, +2.1% over the damages),
   so by R4 none runs the protocol. The registered cut said `refined`'s
   protocol runs if it passes S5 and can start by 07:00; with no partners
@@ -250,10 +251,10 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   work/s101/invariant-other-refined` (the other library's 109 files that
   the shared panels add, built by `invariant-store --sources-from
   work/s85/stores/other` under `refined`, read from the NAS).
-- **D5 (05:25). Start digests.** The stores and the verdicts
+- **D5 (05:24). Start digests.** The stores and the verdicts
   (`work/s101/digests-start.txt`) equal session 98's end digests.
 
-- **D6 (05:40). Step 3's review** (Codex `gpt-6.2-sol`, high), seven
+- **D6 (05:29). Step 3's review** (Codex `gpt-6.2-sol`, high), seven
   findings. Taken: (1) points were sorted by refined time, so two points
   of one whole step could swap and a quota's tie could keep another
   triplet than version 0's; points are now ordered by whole step, then
@@ -275,7 +276,7 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
 - **D7 (05:31). A stale build stopped.** The first start of
   `refined.sh` (05:30) ran a `s101-b` copied before step 3's review fixes
   were built (the build command had failed to find `cargo`). It was
-  stopped after 85 s, during the store's first build; the partial
+  stopped after 82 s, during the store's first build; the partial
   `work/invariant/peaks-262-refined` was deleted and its log kept as
   `store-262-refined.stopped.log`; `s101-b` was rebuilt from `21e4a7a`
   (`gunfinger-eval` `6b086238ddeb43b6...`) and the run started again at
@@ -286,7 +287,7 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   work/s101/p-refined work/bin/s101-b 16` started at 05:38 in tmux
   `s101-proto-refined`. Its derived rule: 85 hits (weakest identifying
   255, strongest false 42, the Stakka remix of Clockwork in 2 windows).
-- **D9 (05:50). The partners candidates leave the tree** (R4, step 4):
+- **D9 (05:40). The partners candidates leave the tree** (R4, step 4):
   `hash::Partners`, the index's partners and the search's check, the
   `partners-*` names and the protocol script's mapping. The two damages
   of D2 stay (they are the screening's, not a candidate). Review (Codex
@@ -296,9 +297,9 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   are not `2/loudest`, so a report of a removed choice is never taken for
   the base's.
 
-- **D10 (06:25). `refined` fails P3 and leaves the tree.** Its protocol
-  (0443, 05:38-06:22) gave 5,100 right (P1 holds), 0 wrong (P2 holds) and
-  141 of 419 related versions named (P3, at most 92: fails), under its
+- **D10 (06:26). `refined` fails P3 and leaves the tree.** Its protocol
+  (0443, 05:38-06:22) gave 5,100 confident right answers (P1 holds), 0 wrong (P2 holds) and
+  141 of 419 queries naming a related version (P3, at most 92: fails), under its
   derived rule of 85. By R4 it is not recommended, and the prompt's step 4
   removes a failed candidate (reviewed). An analysis after the data were
   read, labelled as such (`work/s101/at_rule.py`): at the base's rule of
@@ -311,7 +312,7 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   26 MB, and `work/s101/invariant-other-refined`) are kept for that
   registration; they need `21e4a7a`'s code to be read.
 
-- **D11 (06:35). `refined`'s removal reviewed** (Codex `gpt-6.2-sol`,
+- **D11 (06:28). `refined`'s removal reviewed** (Codex `gpt-6.2-sol`,
   high): against `06dc3f0` the branch's code holds only the two damages,
   their test and `robust`'s shared definitions; no path changes a
   search's output. Two findings. Taken: the damages' test also checks
@@ -322,9 +323,20 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   under their own `variant-*` directories, and keeping the script equal
   to master's avoids a conflict with session 100.
 
+- **D12 (06:45). The numbers check** (Codex `gpt-6.2-sol`, high), 23
+  findings, all taken: one wrong figure (the common-rule rows at 110 and
+  120 counted every scan track; `at_rule.py` now counts the scan tracks
+  at the rule: 4,966 and 5,004, 4,928 and 4,968), and wording where the
+  documents said more than the data (pooled groups named, inferences
+  marked, units of P1 and P3, the rule's fall put down to the strongest
+  false candidate, the refined NAS store's time labelled an estimate,
+  the screening renders described as the screening's own), and decision
+  times corrected to the commits'. The decision times before D12 are
+  those of the commits that recorded them.
+
 ## Running now
 
-- 06:33: the numbers check of the documents (Codex). A background watch
+- 06:33: the numbers check of the documents (Codex; D12). A background watch
   waits for master's "Session 100" section; then the merge (D12 will
   record it). The trial merge (scratch worktree, 06:30) found conflicts
   only in `AGENTS.md`, `CLAUDE.md` and the design note (session 100 also

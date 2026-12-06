@@ -173,16 +173,16 @@ first candidate for a variant.
 ## 4. Candidate variants, beyond the papers
 
 Session 93 measured items 3, 4, 5, 6 and 7, session 94 item 8, session
-101 items 1 and 6 again (marked; experiments 0340 and 0441-0442 screen
+101 item 1 for the first time and item 6 again (marked; experiments 0340 and 0441-0442 screen
 them without a search under speed and damage, and the protocol
 experiments after them run the ones that passed).
 
 1. Event points refined below one bin and one step (the ladder's
    parabolic refinement), with differences quantised after subtraction.
    *Measured (`refined`, session 101, 0442-0443, §10): +28% true hits
-   at half-bin speeds, 5,100 right under its own rule of 85 but 141
-   related versions named; failed its registration on that, left the
-   tree (`21e4a7a`).*
+   at half-bin speeds, 5,100 confident right answers under its own rule
+   of 85 but 141 of 419 queries naming a related version; failed its
+   registration on that, left the tree (`21e4a7a`).*
 2. The turntable's constraint: pitch and tempo move together, so a true
    hit's `f1' - f1` must equal `72 log2(s)`; key lock is a time factor
    with no shift. As a filter on hits, and as a second label.
@@ -208,7 +208,8 @@ experiments after them run the ones that passed).
    place at quota 40: the two nearest beyond 32 steps, the loudest and
    the nearest, the two loudest of the 8 nearest, the loudest of each
    half of the box; all failed the screening (the first three lost
-   8-26% of true hits on clean audio, the halves tied the loudest), and
+   8-26% of true hits on clean audio, the halves came close to the
+   loudest on clean audio but gained 2% under damage, against +10%), and
    left the tree (`c37114c`; the code is in `e2f80cb`).*
 7. Near-exact frequency: the classes next to `|f| / 4` looked up too.
    *Measured (`neighbours-intervals`, 0340: the next class of an interval
@@ -444,10 +445,11 @@ how far a point's place is refined (O9: 2014's 3 x 3 move gives a whole
 step and bin). Session 101 measured both at quota 40 (§9), at a fixed
 density.
 
-**Partners.** The loudest two points of the box, version 0's reading of
-the papers' energy rule, beat four choices by place (0441). The more of
-the choice is by place, the more it loses, and it loses most under the
-blend and clipping: by inference, a choice by place changes whenever an
+**Partners.** No choice by place beat the loudest two points of the box,
+version 0's reading of the papers' energy rule (0441; the halves of the
+box came close on clean audio). On clean audio, the more of the choice
+is by place, the more it loses; the two nearest lose most under the
+blend and clipping. By inference, a choice by place changes whenever an
 earlier point of the box is lost or added, while the loudest points
 survive damage best. O11 is answered for this front end: per-anchor
 energy, as version 0 has it.
@@ -457,21 +459,25 @@ energy, as version 0 has it.
 logarithms of the 3 x 3 sums at the point and its two neighbours (the
 ladder's `vertex_offset`), 0 where that parabola is not concave, within
 ±31/64, stored to 1/64. The whole step and bin are version 0's, and so
-are the partners, the quota, the postings and the alignment; only the
-hash's fields are computed from refined places, quantised after the
-subtraction. It needs a store of its own (the identifier gains
+are the partners, the quota, the number of postings, their whole
+coordinates and the alignment; the hash's interval, band, gap,
+frequency-order and ratio fields are computed from refined places,
+quantised after the subtraction (so a posting's bucket and ratio may
+change). It needs a store of its own (the identifier gains
 ` refine=parabola`); the index records the refinement and the search
-checks it. Screened (0442): 28% more true hits at the half-bin speeds,
-5-12% more under every turntable speed and damage, key lock unchanged,
-the same postings, lookups reading 0.89 times as many. Under the
-262-track protocol (0443) its calibration margin was the widest of any
-profile (weakest identifying 255 hits, strongest false 42), so 0304's
-procedure derived a lower rule (85 against the base's 100); it answered
-5,100 queries (base 5,018) with no wrong answer, but named a related
-version on 141 of 419 queries (base 87; bar 92) and failed its
+checks it. Screened (0442), pooled by group: 28% more true hits at the
+half-bin speeds, 5.4% at the whole-bin ones, 5.5-11.6% under each
+damage, key lock -1.0%, the same number of postings, lookups reading
+0.89 times as many. Under the 262-track protocol (0443) its calibration
+margin was the widest of any profile (weakest identifying 255 hits,
+strongest false 42); the strongest false candidate's fall from 48 to 42
+lowered 0304's rule to 85 (the base's: 100). It gave 5,100 confident
+right answers (base 5,018) with no wrong answer, but 141 of 419 queries
+named a related version (base 87; bar 92), and it failed its
 registration (0444). The code left the tree; it is in `21e4a7a`, with
 the refined store `work/invariant/peaks-262-refined` kept. At the base's
-rule it would answer 5,044 with 92 related (an analysis after the data
-were read), so what failed is the rule's derivation from the strongest
-false candidate alone. O9 is partly answered: a refined place pays in
-the hash, and the rule must be registered with it.
+rule its saved detections give 5,044 right with 92 related (an analysis
+after the data were read); that the rule's derivation failed rather than
+the change is an inference. O9 is partly answered: refined places raise
+the true hits, and a profile with them needs its rule registered with
+it.

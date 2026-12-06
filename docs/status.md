@@ -792,13 +792,13 @@ notes "Session 101"; experiments 0440-0444. Branch `s101-partners`
 beside session 100.
 
 - Four choices of an anchor's partners by place, at quota 40's fixed
-  density, lost to the loudest two (0441): none goes to the protocol;
-  removed.
+  density, failed the screening against the loudest two (0441): none
+  goes to the protocol; removed.
 - Event points refined below a bin and a step (`refined`, a store of its
-  own) gained 28% true hits at half-bin speeds (0442) and answered 5,100
-  queries under the protocol with no wrong answer, but named 141 related
-  versions against a bar of 92 under their lower derived rule (85);
-  removed, the store kept (0443, 0444).
+  own) gained 28% true hits at half-bin speeds (0442) and gave 5,100
+  confident right answers under the protocol with no wrong answer, but
+  141 of 419 queries named a related version against a bar of 92 under
+  their lower derived rule (85); removed, the store kept (0443, 0444).
 - The screening gained two damages, a bass boost and clipping; nothing
   else of the code changed.
 
