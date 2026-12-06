@@ -291,4 +291,10 @@ and 2035; R3 on 2037; R4), UnmixDB (R5). Scripts `work/s100/q262.sh`,
 
 ## Running now
 
-Nothing.
+- 05:28: `tmux` sessions `s100-q262` (`work/s100/q262.sh`, then
+  `qunmix.sh`) and `s100-qnas` (`work/s100/qnas.sh`), 12 jobs each,
+  build `s100-b`; logs `work/s100/logs/<run>.log`, progress in
+  `work/s100/logs/queue.log` (a run whose log ends in `exit 0` is
+  skipped on a restart). Reports: `work/s100/w262/reports/`,
+  `work/s100/nas/reports/`, `work/s100/unmix/`, cost copies
+  `work/s100/cost/`. Seed 2037's panel: `work/s100/panels/`.
