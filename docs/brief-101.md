@@ -238,6 +238,23 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   code was removed. No defect in the choices, the quota, version 0's
   partners or the existing survival conditions.
 
+- **D4 (05:25). No partners protocol; `refined`'s protocol moves up.**
+  The screening (0441, 05:17-05:20, 2.5 minutes) put no partners
+  candidate through S1 (best `partners-halves`, +2.1% over the damages),
+  so by R4 none runs the protocol. The registered cut said `refined`'s
+  protocol runs if it passes S5 and can start by 07:00; with no partners
+  protocol it can, at 16 threads. For it the protocol copy
+  `work/s101/invariant-protocol-refined.sh` differs from D1's copy only
+  in naming the refined stores: `--invariant-peaks-dir
+  work/invariant/peaks-262-refined` and `--invariant-other-peaks-dir
+  work/s101/invariant-other-refined` (the other library's 109 files that
+  the shared panels add, built by `invariant-store --sources-from
+  work/s85/stores/other` under `refined`, read from the NAS).
+- **D5 (05:25). Start digests.** The stores and the verdicts
+  (`work/s101/digests-start.txt`) equal session 98's end digests.
+
 ## Running now
 
-Nothing yet.
+- 05:27: the review of step 3 (Codex). Next: `work/s101/refined.sh` in
+  tmux `s101-refined` (the refined stores, then the screening; logs
+  `work/s101/logs/`).
