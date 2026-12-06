@@ -152,6 +152,23 @@ The orchestrating thread's prompt, as received:
   matched in all 8). A no-match window prints a line with `null` and
   score -1.
 
+- **D4, one copy of the store per worker (03:02-03:04).** The first
+  start of the main runs (03:02, 6 workers per setting sharing one
+  LMDB folder per setting) failed: 439 of the first 470 `monitor` calls
+  ended with LMDB's `ReadersFullException` ("Environment maxreaders
+  reached"), so concurrent processes on one store exhaust its table of
+  readers. The run was stopped after 4 minutes and its outputs set
+  aside unscored (`work/s99/failed-readers/`). Each worker now reads
+  its own copy of its setting's store (`db/refs-defaults-wK`,
+  `db/refs-tprime-wK`, K = 0-5: `data.mdb` copied, SHA-256 equal to the
+  original's, `panako stats` of a copy equal to the original's), and
+  calls within a worker run one after another, as session 90's did.
+  This changes no setting and no input. Restarted at 03:04 in tmux
+  `s99-runs`, log `work/s99/logs/main.log` (the queue
+  `work/s99/scripts/main.sh`: the main runs, then R1 and R2 against the
+  same copies); per-mix logs `work/s99/logs/<run>/`, outputs
+  `work/s99/out/<run>/`.
+
 ## The registration (written 03:05, committed before any mix is queried)
 
 Nothing is tuned on UnmixDB. Each setting queries the 1,212 mixes
@@ -282,3 +299,11 @@ to 8%, at 0% 55 of 60 lossless queries; 138 of 154 generated-mix plays,
 - P8: between runs, found whole plays on the sample differ by at most
   2% of the sample's whole plays (session 90: a few queries of 540);
   more is a surprise.
+
+## Progress
+
+- **03:10.** Running: tmux `s99-runs` (log `work/s99/logs/main.log`):
+  both settings over the 1,212 mixes, then R1 and R2. The scoring script
+  `scripts/analysis/panako_unmixdb.py` and its test are written,
+  uncommitted; the review (Codex `gpt-6.2-sol`, high) started at 03:10.
+  No mix output has been scored.
