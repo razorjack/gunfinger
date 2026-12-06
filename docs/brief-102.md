@@ -344,12 +344,21 @@ Reported beside them: each profile's whole plays under A58 against B.
   F3's seen denominator 3,060, the handoff's seed 2044 seen by the two
   invariant profiles only.
 
+- **D8 (08:22): the merge waits for session 103.** The orchestrating
+  thread changed step 8: master (`5064dfc`, sessions 100 and 101) was
+  merged at 08:19 (`6b66d82`; documents only in conflict, kept in the
+  order of the session numbers; no code conflict), but the final merge
+  waits until master's notes hold a "Session 103" section and
+  `work/bin/s103-final/` exists (session 103 works on master, scratch
+  `work/s103/`, tmux `s103-`, left alone); if not by 10:40, master as it
+  then stands is merged and that is said. The checks of step 8 then run
+  on that merge, and `work/s102/READY-TO-MERGE` follows. The checks
+  started at 08:20 on `6b66d82` (build `work/bin/s102-final/`) are an
+  early run and are repeated after the last merge.
+
 ## Running now
 
-- 08:00: the fresh runs finished (07:20-07:55, every log `exit 0`);
-  0450-0453 and the documents are committed. Running: the numbers check
-  (Codex `gpt-6.2-sol`, high). Waiting for master to hold "Session 101"
-  (a background watch); then merge, build `work/bin/s102-final/`, and
-  `work/s102/final.sh` (regressions, identity, digests; logs
-  `work/s102/logs/`) with `final-check.sh` (`scripts/check.sh` in the
-  worktree).
+- From 08:20: `tmux` `s102-final` (`work/s102/final.sh`: both
+  regressions under the lock, the identity runs, digests) and
+  `s102-check` (`final-check.sh`); logs `work/s102/logs/`. Then waiting
+  for session 103 on master (D8).
