@@ -200,10 +200,15 @@ Each session takes the first item it can do without a pending decision.
     mostly in 2 windows; the rule derived against them (67) failed its
     registration on fresh seeds by one lost answer, with no detection of
     no known relation confident; the NAS-scale rule stays open.
-    Next: a rule that weighs windows, or a minimum span in place of 3
-    windows (0342, 0363, 0383, 0391), registered on fresh seeds at NAS
-    scale without the share; every variant measured at NAS scale as well
-    as at 262 tracks ("Matching", "The invariant engine").
+    *Session 98 (0410-0413):* a reference quota of 40 (opt-in,
+    `query-dense+quota-40`) widens the NAS margin over detections with
+    no known relation from 1.00 to 2.10 on the seen seeds and to 3.25 on
+    fresh ones under a NAS rule of 128 hits, with no loss at 262 tracks
+    (5,018 right, 0 wrong, 87 related), at twice the index; recommended
+    (decisions queue item 12).
+    Next: the user's decision on quota 40; then a rule that weighs
+    windows or a minimum span on it, registered on fresh seeds at NAS
+    scale ("The invariant engine").
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -510,7 +515,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   points measured and failed at NAS scale (session 94), and failed
   again as a revised candidate with a share condition (session 95);
   version 1 (`query-dense`) the default under its 262-track rule, and its
-  NAS-scale rule registered and failed by one query (session 96).* A
+  NAS-scale rule registered and failed by one query (session 96); a
+  reference quota of 40 measured, confirmed on fresh seeds at NAS scale
+  and recommended, opt-in (session 98).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -640,11 +647,23 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   bits per lookup (the ladder 17.3 of 21), chance hits match the
   postings' spread, and the margin is set by the right answers' evidence
   (0392).
-  Next: a NAS-scale rule that weighs windows (or a minimum span),
-  registered on fresh seeds (2035 up); more true aligned hits per right
-  answer (event points refined below a bin, denser reference triplets).
+  *Session 98 (0410-0413):* the reference's quota is a value of the
+  design (`quota-N`; the index records it). With version 1's query,
+  quota 40 doubles the postings and nearly doubles the true hits; at
+  NAS scale the margin over detections with no known relation goes from
+  1.00 to 2.10 (smallest of five seen seeds) and 3.25-3.34 on fresh seeds
+  2035 and 2036 under a NAS rule of 128 hits (no confident detection
+  without a known relation, no answer of version 1 lost); at 262 tracks
+  5,018 right, 0 wrong, 87 related named (rule 100). Quota 60 exceeds the
+  cost cap (48.67 postings per second). Quota 40 is recommended as the
+  next version (decisions queue item 12); The Nine's Evol Intent VIP
+  stays confident under every profile.
+  Next: the user's decision on quota 40 (decisions queue item 12); then
+  a NAS-scale rule that weighs windows or a minimum span on the denser
+  reference, registered on fresh seeds (2037 up); event points refined
+  below a bin.
   Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383,
-  0390-0393; 0001, 0014, 0150.
+  0390-0393, 0410-0413; 0001, 0014, 0150.
 
 ## Evaluation
 

@@ -121,6 +121,7 @@ that holds it.
 - "Session 95" (2026-12-05): the confirmation pass as a revised candidate with a share condition and 2 windows, failed on fresh panels and removed. `this file`
 - "Session 96" (2026-12-06): the invariant engine's version 1, and what sets its bar at NAS scale. `this file`
 - "Session 97" (2026-12-06): UnmixDB's open half, the first scores a reader can reproduce. `this file`
+- "Session 98" (2026-12-06): a denser reference for the invariant engine; quota 40 confirmed at NAS scale and recommended, opt-in. `this file`
 
 
 ## Session 70
@@ -4026,3 +4027,87 @@ unchanged. Timings shared the machine with session 96.
   as resampled ones was not traced; the hash's design note
   (`docs/research/2026-12-05-invariant-engine-design.md`) is where to
   start.
+
+## Session 98
+
+Brief `docs/brief-98.md` (the prompt, the state at the start, the
+registration R0-R4, decisions D1-D8), checklist
+`docs/session-98-checklist.md`, experiments 0410-0413. The third
+session of the night's invariant-engine run, beside session 99 (the
+authors' software on a public dataset) on the same machine: every time
+below is indicative only.
+
+### What changed
+
+- Core: `hash::Design::quota` (fingerprints the reference keeps per
+  whole second of anchor time; 20 for versions 0 and 1), written by
+  `Design::id()` as `quota=N/s`; `invariant::Index::quota` records the
+  value an index was built under, and `invariant::search_with` and
+  `census` panic on a profile with another. Application unchanged (the
+  anchor's whole second, linear energy, the earlier of equals).
+- Harness: `--invariant-variant ...+quota-N`; `invariant-nas` builds its
+  index under the chosen profile (before: always version 0's design,
+  which gave the same postings for every earlier design).
+  `invariant_protocol.py --check-profile` compares the quota.
+- Documents: the design note's §9, `docs/calibration.md` (quota 40's
+  rules, opt-in), decisions queue item 12, the roadmap, `AGENTS.md`.
+- Reviews (Codex `gpt-6.2-sol`, high): step 1's code before `8f63147`,
+  five findings, one defect (the protocol script's profile check) and a
+  test taken, two risks answered (brief D3); the experiments' numbers
+  before the final commit (below).
+
+### Results
+
+| | Version 1 (quota 20) | Quota 40 | Quota 60 |
+|---|--:|--:|--:|
+| Screening: clean true hits per second; postings per second | 10.86; 19.86 | +81%; 39.24 | +116%; 48.67 |
+| 262 tracks, own rule: rule; right; wrong; related of 419 | 50; 5,000; 0; 147 | 100; 5,018; 0; 87 | 105; 5,051; 0; 91 |
+| NAS, seen seeds: smallest margin over class (iii) | 1.00 | 2.10 | 1.99 (four seeds) |
+| NAS: postings read per query-second | 239,766 | 485,953 | 610,794 |
+| Fresh seeds 2035, 2036: right of 540; margin over class (iii) | 532, 539; 1.28, 1.00 | 539, 540; 3.34, 3.25 | not run |
+
+- Quota 40 met R2 and the confirmation (rule 128 at NAS scale: no
+  confident class iii detection, no answer of version 1 lost); quota 60
+  failed R2.3's cap of 47 postings per second; quota 30 was screened
+  only (D5).
+- Density is the lever 0392 named: the weakest right answer rose 2.0-3.6
+  times, the top of class (iii) about as shared audio does, the null's
+  median not at all.
+- Every confident detection of another recording on the fresh seeds
+  under quota 40 is The Nine's Evol Intent VIP (verdict `different`) on
+  The Nine's queries (8 and 14; version 1 9 and 20; the ladder 0, with
+  177-239 hits below its rule).
+
+### Questions for listening (none answered by agents)
+
+- Bad Company - The Nine and its Evol Intent VIP (verdict `different`):
+  confident under every invariant profile at NAS scale; under quota 40
+  up to 328 hits, as many as the ladder's. Is the shared passage long
+  enough that naming the VIP is acceptable as related material?
+- Bad Company - Bullet Time (Maldini VIP) [CUT] on The Nine (105-111
+  hits in 2 windows under the denser reference) and Aphrodite - Hazey
+  Bass on Karma Sutra (76): shared material or chance?
+
+### Handoff for the next session
+
+1. Build `work/bin/s98-final/` (the code of `8f63147`, equal to
+   `s98-b`; `gunfinger` `e0091d25d912...`, `gunfinger-eval`
+   `34b6d9958bda...`), FFmpeg 9.0.2. Baselines `session-78-linux` and
+   `session-78-linux-nas`. Builds `s98-start`, `s98-a` and `s98-b`
+   deleted.
+2. Stores unchanged (`work/s98/digests-start.txt`, `digests-end.txt`).
+3. Data: `work/s98/screen` (the screening), `work/s98/p-quota-40`,
+   `p-quota-60` (the protocols), `work/s98/nas` (quotas 40 and 60 at NAS
+   scale, seen seeds), `work/s98/fresh` (seeds 2035 and 2036: the ladder,
+   version 1, quota 40), `work/s98/panels/` (sweep panels 2035 and
+   2036, out of `docs/panels/`), `work/s98/identity` (the final identity
+   checks). Scripts: `margins.py` (margins with session 96's classes),
+   `costs.py`, `confirm.py`, `screen_table.py`, the queues `screen.sh`,
+   `proto.sh`, `nas3.sh`, `nasB.sh`, `nasC.sh`, `fresh-base.sh`,
+   `fresh-cand.sh`, `identity.sh`, `final.sh`; configs `seen-all.json`,
+   `fresh.json`. Renders deleted.
+4. Seeds 2035 and 2036 are now seen at NAS scale by the ladder, version
+   1 and quota 40; the next fresh sweep seeds are 2037 and up.
+5. Next: the user's decision on quota 40 (decisions queue item 12); a
+   NAS rule that weighs windows on the denser reference; the scans at
+   NAS scale for quota 40 (cut tonight, D5).

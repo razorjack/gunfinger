@@ -392,3 +392,37 @@ Before session 96, `reports/engine-invariant/` held version 0's reports;
 since then it holds version 1's. Since then, too, an invariant `mixes`
 report records the profile and rule it was made under, and `seconds
 --engine invariant` scores only a report made under its own options.
+
+## 9. The reference's quota (session 98)
+
+The quota of O12 was 20 per second for reference and query alike, from
+the top of 2014's range, and version 1 dropped it on the query side
+only. Session 98 made it a value of the hash's design (`Design::quota`,
+`--invariant-variant query-dense+quota-N`; the design text carries it as
+`quota=N/s`). An invariant index is built in memory from the event
+points, so the stores serve any value; the index records the quota it
+was built under and the search refuses a profile with another. How a
+second's quota is applied stays as O12 (the anchor's whole second,
+linear energy, the earlier of equals); a larger quota only adds
+triplets, and about 50 form per second, so 60 drops triplets only in
+crowded seconds.
+
+Why it was varied: at NAS scale aligned chance hits are of the same
+order for both engines, while a right answer of version 1 gathered a
+tenth of the ladder's aligned hits (0392). What was measured (0410-0413):
+true hits per second of query grow nearly with the reference's postings
+(quota 40: 1.98 times the postings, 1.8 times the clean true hits); the
+weakest right answer at NAS scale grows 2.0-3.6 times while the top of
+class (iii) grows about as shared audio does, so the margin over class
+(iii) goes from 1.00 to 2.10 at 40 (0412); at 262 tracks the derived rule
+doubles (100 hits), every right answer is kept or gained, and fewer
+related versions are named (87 of 419 against 147; 0411). The cost is
+twice the index (39.24 postings per second, 314 bytes per second of
+audio, under the ladder's 377) and twice the postings a query reads.
+Quota 60 adds less for more (48.67 postings per second). Quota 40, under
+a NAS rule of 128 hits derived from the seen seeds, met its registration
+on fresh seeds 2035 and 2036 (0413) and is recommended as the next
+version, opt-in until the user decides (decisions queue item 12); its
+rules are in `docs/calibration.md`. The papers' range (8-20 per second)
+is not where this engine works best at the NAS collection's size, a
+finding of its own.

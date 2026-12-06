@@ -53,6 +53,22 @@ on fresh sweep seeds by one query, a right answer of 62 hits that version
 0's rule keeps (0393), while no detection without a known relation was
 confident under it or under 50.
 
+### Quota 40's rules (session 98, opt-in)
+
+`--invariant-variant query-dense+quota-40` (version 1 with a reference
+quota of 40 triplets per second; design note §9) is measured under rules
+of its own, given with `--invariant-rule`; none is a constant in the
+code. At 262 tracks, 0304's procedure on its own calibration set gives
+100 hits in 3 windows, possible 95 (weakest identifying 208, strongest
+false 48, the Stakka remix of Clockwork; 0411). At NAS scale, 0391's
+procedure on its five seen sweep seeds gives 128, possible 123 (the
+geometric mean of the weakest right answer 155 and the strongest
+detection with no known relation 105; brief 98 D7), and it met its
+registration on fresh seeds 2035 and 2036: no confident detection with
+no known relation, no right answer of version 1 lost (0413). Both rest
+on this library; adopting the profile would take one of them as its
+constant (decisions queue item 12).
+
 ### Version 0's rule (session 91)
 
 Version 0 (`--invariant-variant v0`) keeps its provisional rule,

@@ -748,3 +748,21 @@ Neither engine changed; the harness gained `external-mixes`.
   distortion and speeds past 8% cost every system (0402). The
   262-track collection as distractors adds no wrong entry (0403, not
   reproducible by others).
+
+## 2026-12-06: session 98, a denser reference for the invariant engine
+
+Brief `docs/brief-98.md`, checklist `docs/session-98-checklist.md`,
+notes "Session 98"; experiments 0410-0413. The reference's quota of
+triplets per second is a value of the invariant engine's design
+(`--invariant-variant query-dense+quota-N`); the default (version 1,
+quota 20) and the ladder are unchanged.
+
+- Quota 40 doubles the index and nearly doubles the true hits. At NAS
+  scale the weakest right answer over the strongest detection with no
+  known relation goes from 1.00 to 2.10 on the seen seeds (0412) and to
+  3.25-3.34 on fresh seeds under a NAS rule of 128 hits, with no
+  confident detection without a known relation and no answer of version
+  1 lost (0413). At 262 tracks: 5,018 right, 0 wrong, 87 related named
+  (version 1: 5,000; 0; 147; 0411).
+- Quota 40 is recommended as the next version, opt-in until the user
+  decides (decisions queue item 12); quota 60 exceeds the cost cap.

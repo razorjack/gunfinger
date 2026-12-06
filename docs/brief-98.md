@@ -366,6 +366,16 @@ it leaves the tree with a review.
   NAS slot for the confirmation (the final NAS regression holds the
   other); quota 60 has four seeds.
 
+- **D8 (04:52): the confirmation and the outcome.** Read after both
+  fresh candidate runs ended (`work/s98/confirm.txt`): C1 holds (no
+  confident class (iii) detection of quota 40 on either seed), C2 holds
+  (539 and 540 right against version 1's 532 and 539, none lost), C3:
+  8 and 14 confident class (ii) detections, all The Nine's Evol Intent
+  VIP on The Nine's queries. By R4, quota 40 stays as an opt-in value,
+  recommended (decisions queue item 12); the option `quota-N` stays; the
+  default does not change. No code changes after `8f63147`, so the
+  final build `s98-final` is `s98-b` copied.
+
 ## Running now
 
 - 03:12: the protocols for quotas 40 and 60 (`work/s98/proto.sh 40 10`,

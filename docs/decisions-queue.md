@@ -323,6 +323,35 @@ external review (`docs/research/2026-11-05-external-review.md`).
   already has a one-step check that attributes the moves. Keep ADR
   0014's rule unless prunes or their checks become a routine cost.
 
+### 12. The invariant engine's reference quota (since 2026-12-06)
+
+- **Question.** Whether quota 40 (`--invariant-variant
+  query-dense+quota-40`: version 1 with 40 reference triplets per second
+  of anchor time instead of 20) becomes the invariant engine's next
+  version and default. The ladder and the product are not affected.
+- **Evidence.** Experiments 0410-0413 (session 98). At NAS scale the
+  weakest right answer over the strongest detection with no known
+  relation rises from 1.00-1.68 to 2.10-4.43 on five seen seeds, and to
+  3.25-3.34 on two fresh ones under a NAS rule of 128 hits, with no
+  confident detection without a known relation and no right answer of
+  version 1 lost. At 262 tracks, under its own rule (100 hits): 5,018
+  right, 0 wrong, 87 of 419 related versions named (version 1: 5,000; 0;
+  147). Cost: twice the index (39.24 postings per second; about 4.8 GB
+  at NAS scale against 2.42 GB) and twice the postings a query reads;
+  search about twice as slow on a shared machine.
+- **What adoption would need.** A new constant pair for the profile
+  (`Design::VERSION_2` or a changed `VERSION_1`, a decision in itself:
+  version 1's results stay reproducible by name), its 262-track rule
+  (100, 95) as the default rule and a choice of which rule applies at NAS
+  scale (128 met one registration on two fresh seeds); `docs/calibration.md`,
+  the design note and the reports' directories. The stores do not
+  change: the index is built from the same event points.
+- **Recommendation.** Adopt quota 40 as the invariant engine's next
+  version, under its 262-track rule, with the NAS-scale rule kept as a
+  measured, opt-in value until a second registration on fresh seeds
+  confirms it. Quota 60 adds little over 40 for 24% more postings and
+  exceeds the registered cost cap.
+
 ## Decided
 
 (none yet)
