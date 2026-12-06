@@ -277,8 +277,8 @@ NAMES` measures version 0 (`v0`) or a variant (reports under
 `reports/engine-invariant/variant-NAMES/`), under version 0's rule
 unless the design is version 1's, `--invariant-rule`
 sets the rule it is measured under, and `event-survival --variants`
-screens several beside version 0, under speed and under three damages
-(brief 93); `quota-N` sets the reference's quota per second (brief 98),
+screens several beside version 0, under speed and under five damages
+(briefs 93 and 101); `quota-N` sets the reference's quota per second (brief 98),
 which an invariant index records and its search checks. `scripts/invariant-protocol.sh PROFILE WORK BUILD` (PROFILE
 `v1`, `v0` or variant names) runs the
 engine's whole 262-track protocol for one profile in a scratch

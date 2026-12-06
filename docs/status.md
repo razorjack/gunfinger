@@ -784,3 +784,21 @@ UnmixDB; no engine changed.
 - Stores of the same files differ between runs, and processes sharing
   one LMDB store fail (0420); repeats move single plays, not counts.
 - Final checks are in the notes, section "Session 99".
+
+## 2026-12-06: session 101, the invariant engine's partners and finer event points
+
+Brief `docs/brief-101.md`, checklist `docs/session-101-checklist.md`,
+notes "Session 101"; experiments 0440-0444. Branch `s101-partners`
+beside session 100.
+
+- Four choices of an anchor's partners by place, at quota 40's fixed
+  density, lost to the loudest two (0441): none goes to the protocol;
+  removed.
+- Event points refined below a bin and a step (`refined`, a store of its
+  own) gained 28% true hits at half-bin speeds (0442) and answered 5,100
+  queries under the protocol with no wrong answer, but named 141 related
+  versions against a bar of 92 under their lower derived rule (85);
+  removed, the store kept (0443, 0444).
+- The screening gained two damages, a bass boost and clipping; nothing
+  else of the code changed.
+

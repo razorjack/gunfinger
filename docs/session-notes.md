@@ -123,6 +123,7 @@ that holds it.
 - "Session 97" (2026-12-06): UnmixDB's open half, the first scores a reader can reproduce. `this file`
 - "Session 98" (2026-12-06): a denser reference for the invariant engine; quota 40 confirmed at NAS scale and recommended, opt-in. `this file`
 - "Session 99" (2026-12-06): Panako 2.1 on UnmixDB's open half, beside the two engines. `this file`
+- "Session 101" (2026-12-06): the invariant engine's partners by place and event points refined below a bin, both failed and removed. `this file`
 
 
 ## Session 70
@@ -4225,3 +4226,91 @@ variants, with a printed time factor of 0.83).
   339 of them at native speed; whether `monitor`'s 10 s windows (matched
   spans median 6.4 s) limit it was not tested, since that would tune
   on UnmixDB.
+
+## Session 101
+
+Brief `docs/brief-101.md` (the prompt, the registration R0-R4,
+decisions D1-D10), checklist `docs/session-101-checklist.md`,
+experiments 0440-0444. The sixth session of the night's invariant-engine
+run, on branch `s101-partners` beside session 100 on master: every time
+below is indicative only.
+
+### What changed
+
+- `event-survival --variants` renders two more damages after its three,
+  as `robust` renders them: `bass-boost-12db` and `clipping-12db`
+  (`robust::BASS_BOOST`, `robust::clipped`; D2). Earlier conditions'
+  renders and numbers are unchanged (version 0's and version 1's rows
+  equal 0340's and 0411's). Plain `event-survival` is unchanged.
+- Nothing else: the four partners candidates (`e2f80cb`) and `refined`
+  (`21e4a7a`) were built, reviewed, measured and removed (D9, D10), so
+  the branch's code differs from master's `06dc3f0` by the damages alone.
+- Reviews (Codex `gpt-6.2-sol`, high): step 2's code before `e2f80cb`
+  (three findings, two taken; D3); step 3's before `21e4a7a` (seven,
+  four taken, three recorded as risks; D6); the partners' removal before
+  `c37114c` (one, taken; D9); `refined`'s removal before `df3aa09` (two, one taken; D11); the
+  numbers check before the final commit (below).
+
+### Results (0441-0444)
+
+| Against the base `query-dense+quota-40` | S1 damaged | S2 worst clean | half-bin | protocol right; wrong; related |
+|---|--:|--:|--:|--:|
+| `partners-nearest` | -26.2% | -25.7% | -22.2% | |
+| `partners-loudest-nearest` | -17.2% | -18.8% | -15.3% | |
+| `partners-loudest-of-8` | -16.0% | -12.1% | -9.1% | |
+| `partners-halves` | +2.1% | -1.6% | +0.8% | |
+| `refined` (rule 85) | +8.5% | -1.0% | +28.4% | 5,100; 0; 141 |
+| base (0411, rule 100) | | | | 5,018; 0; 87 |
+
+- The loudest two partners beat every choice by place at a fixed
+  density; position loses to loudness as registered.
+- `refined` passed its screening and P1-P2 and failed P3 (bar 92). Its
+  calibration margin was the widest so far (255 against 42 hits), so its
+  derived rule fell to 85, and the related versions rose with it; at the
+  base's rule of 100 it would answer 5,044 with 92 related (an analysis,
+  `work/s101/at_rule.py`).
+
+### Questions for listening (none answered by agents)
+
+None new.
+
+### Handoff for the next session
+
+1. Build `work/bin/s101-final/` (FINAL). Baselines `session-78-linux`
+   and `session-78-linux-nas`. Builds `s101-a` (`e2f80cb`) and `s101-b`
+   (`21e4a7a`) deleted; the experiments name their commits.
+2. Stores: `work/invariant/peaks-262`, `peaks-nas`, `work/peaks`, the
+   ladder's NAS store and `docs/pair-verdicts.txt` equal their start
+   digests (`work/s101/digests-start.txt`, `digests-end.txt`). Kept for a
+   new registration of `refined`: `work/invariant/peaks-262-refined`
+   (265 records, 5,266,788 event points, as many as version 0's; 1:37 at
+   16 jobs) and `work/s101/invariant-other-refined` (109 files for
+   `shared`). Both need `21e4a7a`'s code (`git revert` of the removal
+   commit, or a cherry-pick of `21e4a7a` onto the then master).
+3. Data: `work/s101/screen` (the partners' screening),
+   `work/s101/screen-refined`, `work/s101/p-refined` (the protocol),
+   the tables `screen_table.md`, `screen_refined_table.md`, and the
+   scripts `screen_table.py`, `at_rule.py`, `run.sh`, `screen.sh`,
+   `refined.sh`, `invariant-protocol.sh` and
+   `invariant-protocol-refined.sh` (the protocol script run from the main
+   checkout; D1, D4). Renders deleted.
+4. A NAS store of refined event points does not exist. Once `21e4a7a`'s
+   code is back: `gunfinger-eval --jobs 32 --invariant-peaks-dir
+   work/invariant/peaks-nas-refined --invariant-variant
+   refined+query-dense+quota-40 invariant-store --sources-from
+   ~/.local/share/gunfinger/nas-dnb-peaks`, run from the main checkout;
+   about 3 hours on 32 jobs (session 92: about 80 minutes per 20,000
+   records for version 0's; the refinement adds little), 3.8 GB. Then
+   lift `invariant-nas`'s refusal of `refined` (`commands/invariant_scale.rs`
+   in `21e4a7a`), which guards against a whole-grid NAS store, and pass
+   `--collection-peaks-dir work/invariant/peaks-nas-refined`.
+5. Next, in order: `refined` registered again with its rule fixed before
+   the run (100) on fresh 262-track data, then at NAS scale; the user's
+   decision on quota 40 (decisions queue item 12); a rule that weighs
+   related versions or windows, since 0304's procedure keys on the
+   strongest false candidate alone.
+
+### Final checks
+
+FINALCHECKS
+
