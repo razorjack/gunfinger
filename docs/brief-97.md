@@ -254,6 +254,16 @@ its review (engine code identical to `08e1c9f`).
   each report second by second (indexed seconds labelled correctly),
   reported without an expectation.
 
+- **D6, silent renders (01:50, after the scored runs).** Looking into
+  why no clipped play is found: in 22 of the 41 short mixes (D3) the
+  audio is digital silence after the first track's fade-out, and in 31
+  more `resample-compressor` mixes of full length track 2's span is
+  silent for at least half its length (FFmpeg `silencedetect`, -70 dBFS
+  for 2 s; list in `work/s97/silent-plays.json`). The registered
+  headline stays as registered (3,573 whole plays); 0402 gives the 31
+  silent whole plays and the counts without them beside it. No system
+  found or held as possible any of them.
+
 ## Running (01:30)
 
 - tmux `s97-runs`: `work/s97/scripts/runs.sh s97-b` (the four registered
