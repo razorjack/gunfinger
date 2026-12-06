@@ -1,0 +1,1654 @@
+{
+ "experiment": "0460",
+ "build": "s103-b (971b29e)",
+ "command": "event-survival --seed 2026 --files 24 --speeds wide --variants query-dense,neighbours-band+query-dense,band-reach-28-24+query-dense,band-reach-35-38+query-dense,band-any+query-dense",
+ "lookup_reads_postings": {
+  "query-dense": 44.4,
+  "neighbours-band+query-dense": 92.2,
+  "band-reach-28-24+query-dense": 78.4,
+  "band-reach-35-38+query-dense": 90.7,
+  "band-any+query-dense": 244.0
+ },
+ "profiles": [
+  {
+   "variant": "query-dense",
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit query-quota=none",
+   "conditions": [
+    {
+     "speed": 0.7,
+     "key_lock": false,
+     "query_hashes_meeting": 467,
+     "query_seconds": 624.0,
+     "query_hashes": 31998
+    },
+    {
+     "speed": 0.75,
+     "key_lock": false,
+     "query_hashes_meeting": 943,
+     "query_seconds": 624.0,
+     "query_hashes": 32028
+    },
+    {
+     "speed": 0.8,
+     "key_lock": false,
+     "query_hashes_meeting": 1579,
+     "query_seconds": 624.0,
+     "query_hashes": 32011
+    },
+    {
+     "speed": 0.84,
+     "key_lock": false,
+     "query_hashes_meeting": 2548,
+     "query_seconds": 624.0,
+     "query_hashes": 31632
+    },
+    {
+     "speed": 0.88,
+     "key_lock": false,
+     "query_hashes_meeting": 3054,
+     "query_seconds": 624.0,
+     "query_hashes": 31409
+    },
+    {
+     "speed": 0.9,
+     "key_lock": false,
+     "query_hashes_meeting": 4571,
+     "query_seconds": 624.0,
+     "query_hashes": 31425
+    },
+    {
+     "speed": 0.92,
+     "key_lock": false,
+     "query_hashes_meeting": 3819,
+     "query_seconds": 624.0,
+     "query_hashes": 31396
+    },
+    {
+     "speed": 0.94,
+     "key_lock": false,
+     "query_hashes_meeting": 4026,
+     "query_seconds": 624.0,
+     "query_hashes": 31321
+    },
+    {
+     "speed": 0.96,
+     "key_lock": false,
+     "query_hashes_meeting": 5189,
+     "query_seconds": 624.0,
+     "query_hashes": 31265
+    },
+    {
+     "speed": 0.98,
+     "key_lock": false,
+     "query_hashes_meeting": 6907,
+     "query_seconds": 624.0,
+     "query_hashes": 31346
+    },
+    {
+     "speed": 1.0,
+     "key_lock": false,
+     "query_hashes_meeting": 8873,
+     "query_seconds": 624.0,
+     "query_hashes": 31362
+    },
+    {
+     "speed": 1.02,
+     "key_lock": false,
+     "query_hashes_meeting": 7659,
+     "query_seconds": 624.0,
+     "query_hashes": 31555
+    },
+    {
+     "speed": 1.04,
+     "key_lock": false,
+     "query_hashes_meeting": 6911,
+     "query_seconds": 624.0,
+     "query_hashes": 31672
+    },
+    {
+     "speed": 1.06,
+     "key_lock": false,
+     "query_hashes_meeting": 6591,
+     "query_seconds": 624.0,
+     "query_hashes": 31694
+    },
+    {
+     "speed": 1.08,
+     "key_lock": false,
+     "query_hashes_meeting": 6500,
+     "query_seconds": 624.0,
+     "query_hashes": 31854
+    },
+    {
+     "speed": 1.1,
+     "key_lock": false,
+     "query_hashes_meeting": 5322,
+     "query_seconds": 624.0,
+     "query_hashes": 31954
+    },
+    {
+     "speed": 1.12,
+     "key_lock": false,
+     "query_hashes_meeting": 4256,
+     "query_seconds": 624.0,
+     "query_hashes": 32140
+    },
+    {
+     "speed": 1.16,
+     "key_lock": false,
+     "query_hashes_meeting": 3312,
+     "query_seconds": 624.0,
+     "query_hashes": 32472
+    },
+    {
+     "speed": 1.2,
+     "key_lock": false,
+     "query_hashes_meeting": 3754,
+     "query_seconds": 624.0,
+     "query_hashes": 32651
+    },
+    {
+     "speed": 1.25,
+     "key_lock": false,
+     "query_hashes_meeting": 2647,
+     "query_seconds": 624.0,
+     "query_hashes": 32813
+    },
+    {
+     "speed": 1.3,
+     "key_lock": false,
+     "query_hashes_meeting": 1807,
+     "query_seconds": 624.0,
+     "query_hashes": 32930
+    },
+    {
+     "speed": 1.35,
+     "key_lock": false,
+     "query_hashes_meeting": 1288,
+     "query_seconds": 624.0,
+     "query_hashes": 33079
+    },
+    {
+     "speed": 1.4,
+     "key_lock": false,
+     "query_hashes_meeting": 1070,
+     "query_seconds": 624.0,
+     "query_hashes": 33217
+    },
+    {
+     "speed": 0.7,
+     "key_lock": true,
+     "query_hashes_meeting": 1090,
+     "query_seconds": 624.0,
+     "query_hashes": 30569
+    },
+    {
+     "speed": 0.75,
+     "key_lock": true,
+     "query_hashes_meeting": 1387,
+     "query_seconds": 624.0,
+     "query_hashes": 30838
+    },
+    {
+     "speed": 0.8,
+     "key_lock": true,
+     "query_hashes_meeting": 1734,
+     "query_seconds": 624.0,
+     "query_hashes": 30968
+    },
+    {
+     "speed": 0.84,
+     "key_lock": true,
+     "query_hashes_meeting": 2203,
+     "query_seconds": 624.0,
+     "query_hashes": 30967
+    },
+    {
+     "speed": 0.88,
+     "key_lock": true,
+     "query_hashes_meeting": 2949,
+     "query_seconds": 624.0,
+     "query_hashes": 30982
+    },
+    {
+     "speed": 0.9,
+     "key_lock": true,
+     "query_hashes_meeting": 3124,
+     "query_seconds": 624.0,
+     "query_hashes": 31023
+    },
+    {
+     "speed": 0.92,
+     "key_lock": true,
+     "query_hashes_meeting": 3562,
+     "query_seconds": 624.0,
+     "query_hashes": 31103
+    },
+    {
+     "speed": 0.94,
+     "key_lock": true,
+     "query_hashes_meeting": 4238,
+     "query_seconds": 624.0,
+     "query_hashes": 30972
+    },
+    {
+     "speed": 0.96,
+     "key_lock": true,
+     "query_hashes_meeting": 4960,
+     "query_seconds": 624.0,
+     "query_hashes": 31323
+    },
+    {
+     "speed": 0.98,
+     "key_lock": true,
+     "query_hashes_meeting": 5834,
+     "query_seconds": 624.0,
+     "query_hashes": 31338
+    },
+    {
+     "speed": 1.0,
+     "key_lock": true,
+     "query_hashes_meeting": 8072,
+     "query_seconds": 624.0,
+     "query_hashes": 31397
+    },
+    {
+     "speed": 1.02,
+     "key_lock": true,
+     "query_hashes_meeting": 6846,
+     "query_seconds": 624.0,
+     "query_hashes": 31568
+    },
+    {
+     "speed": 1.04,
+     "key_lock": true,
+     "query_hashes_meeting": 5855,
+     "query_seconds": 624.0,
+     "query_hashes": 31613
+    },
+    {
+     "speed": 1.06,
+     "key_lock": true,
+     "query_hashes_meeting": 5226,
+     "query_seconds": 624.0,
+     "query_hashes": 31844
+    },
+    {
+     "speed": 1.08,
+     "key_lock": true,
+     "query_hashes_meeting": 4657,
+     "query_seconds": 624.0,
+     "query_hashes": 31910
+    },
+    {
+     "speed": 1.1,
+     "key_lock": true,
+     "query_hashes_meeting": 4243,
+     "query_seconds": 624.0,
+     "query_hashes": 31999
+    },
+    {
+     "speed": 1.12,
+     "key_lock": true,
+     "query_hashes_meeting": 3715,
+     "query_seconds": 624.0,
+     "query_hashes": 32132
+    },
+    {
+     "speed": 1.16,
+     "key_lock": true,
+     "query_hashes_meeting": 3262,
+     "query_seconds": 624.0,
+     "query_hashes": 32367
+    },
+    {
+     "speed": 1.2,
+     "key_lock": true,
+     "query_hashes_meeting": 2767,
+     "query_seconds": 624.0,
+     "query_hashes": 32610
+    },
+    {
+     "speed": 1.25,
+     "key_lock": true,
+     "query_hashes_meeting": 2495,
+     "query_seconds": 624.0,
+     "query_hashes": 32945
+    },
+    {
+     "speed": 1.3,
+     "key_lock": true,
+     "query_hashes_meeting": 2135,
+     "query_seconds": 624.0,
+     "query_hashes": 33119
+    },
+    {
+     "speed": 1.35,
+     "key_lock": true,
+     "query_hashes_meeting": 1709,
+     "query_seconds": 624.0,
+     "query_hashes": 33209
+    },
+    {
+     "speed": 1.4,
+     "key_lock": true,
+     "query_hashes_meeting": 1457,
+     "query_seconds": 624.0,
+     "query_hashes": 33204
+    }
+   ]
+  },
+  {
+   "variant": "neighbours-band+query-dense",
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit query-quota=none neighbours=intervals,band+-9",
+   "conditions": [
+    {
+     "speed": 0.7,
+     "key_lock": false,
+     "query_hashes_meeting": 889,
+     "query_seconds": 624.0,
+     "query_hashes": 31998
+    },
+    {
+     "speed": 0.75,
+     "key_lock": false,
+     "query_hashes_meeting": 1709,
+     "query_seconds": 624.0,
+     "query_hashes": 32028
+    },
+    {
+     "speed": 0.8,
+     "key_lock": false,
+     "query_hashes_meeting": 2416,
+     "query_seconds": 624.0,
+     "query_hashes": 32011
+    },
+    {
+     "speed": 0.84,
+     "key_lock": false,
+     "query_hashes_meeting": 3459,
+     "query_seconds": 624.0,
+     "query_hashes": 31632
+    },
+    {
+     "speed": 0.88,
+     "key_lock": false,
+     "query_hashes_meeting": 4336,
+     "query_seconds": 624.0,
+     "query_hashes": 31409
+    },
+    {
+     "speed": 0.9,
+     "key_lock": false,
+     "query_hashes_meeting": 5879,
+     "query_seconds": 624.0,
+     "query_hashes": 31425
+    },
+    {
+     "speed": 0.92,
+     "key_lock": false,
+     "query_hashes_meeting": 5534,
+     "query_seconds": 624.0,
+     "query_hashes": 31396
+    },
+    {
+     "speed": 0.94,
+     "key_lock": false,
+     "query_hashes_meeting": 5695,
+     "query_seconds": 624.0,
+     "query_hashes": 31321
+    },
+    {
+     "speed": 0.96,
+     "key_lock": false,
+     "query_hashes_meeting": 6594,
+     "query_seconds": 624.0,
+     "query_hashes": 31265
+    },
+    {
+     "speed": 0.98,
+     "key_lock": false,
+     "query_hashes_meeting": 7770,
+     "query_seconds": 624.0,
+     "query_hashes": 31346
+    },
+    {
+     "speed": 1.0,
+     "key_lock": false,
+     "query_hashes_meeting": 9070,
+     "query_seconds": 624.0,
+     "query_hashes": 31362
+    },
+    {
+     "speed": 1.02,
+     "key_lock": false,
+     "query_hashes_meeting": 8327,
+     "query_seconds": 624.0,
+     "query_hashes": 31555
+    },
+    {
+     "speed": 1.04,
+     "key_lock": false,
+     "query_hashes_meeting": 7916,
+     "query_seconds": 624.0,
+     "query_hashes": 31672
+    },
+    {
+     "speed": 1.06,
+     "key_lock": false,
+     "query_hashes_meeting": 7767,
+     "query_seconds": 624.0,
+     "query_hashes": 31694
+    },
+    {
+     "speed": 1.08,
+     "key_lock": false,
+     "query_hashes_meeting": 7844,
+     "query_seconds": 624.0,
+     "query_hashes": 31854
+    },
+    {
+     "speed": 1.1,
+     "key_lock": false,
+     "query_hashes_meeting": 6868,
+     "query_seconds": 624.0,
+     "query_hashes": 31954
+    },
+    {
+     "speed": 1.12,
+     "key_lock": false,
+     "query_hashes_meeting": 5861,
+     "query_seconds": 624.0,
+     "query_hashes": 32140
+    },
+    {
+     "speed": 1.16,
+     "key_lock": false,
+     "query_hashes_meeting": 4960,
+     "query_seconds": 624.0,
+     "query_hashes": 32472
+    },
+    {
+     "speed": 1.2,
+     "key_lock": false,
+     "query_hashes_meeting": 5102,
+     "query_seconds": 624.0,
+     "query_hashes": 32651
+    },
+    {
+     "speed": 1.25,
+     "key_lock": false,
+     "query_hashes_meeting": 4111,
+     "query_seconds": 624.0,
+     "query_hashes": 32813
+    },
+    {
+     "speed": 1.3,
+     "key_lock": false,
+     "query_hashes_meeting": 3234,
+     "query_seconds": 624.0,
+     "query_hashes": 32930
+    },
+    {
+     "speed": 1.35,
+     "key_lock": false,
+     "query_hashes_meeting": 2458,
+     "query_seconds": 624.0,
+     "query_hashes": 33079
+    },
+    {
+     "speed": 1.4,
+     "key_lock": false,
+     "query_hashes_meeting": 1953,
+     "query_seconds": 624.0,
+     "query_hashes": 33217
+    },
+    {
+     "speed": 0.7,
+     "key_lock": true,
+     "query_hashes_meeting": 1274,
+     "query_seconds": 624.0,
+     "query_hashes": 30569
+    },
+    {
+     "speed": 0.75,
+     "key_lock": true,
+     "query_hashes_meeting": 1627,
+     "query_seconds": 624.0,
+     "query_hashes": 30838
+    },
+    {
+     "speed": 0.8,
+     "key_lock": true,
+     "query_hashes_meeting": 2022,
+     "query_seconds": 624.0,
+     "query_hashes": 30968
+    },
+    {
+     "speed": 0.84,
+     "key_lock": true,
+     "query_hashes_meeting": 2554,
+     "query_seconds": 624.0,
+     "query_hashes": 30967
+    },
+    {
+     "speed": 0.88,
+     "key_lock": true,
+     "query_hashes_meeting": 3342,
+     "query_seconds": 624.0,
+     "query_hashes": 30982
+    },
+    {
+     "speed": 0.9,
+     "key_lock": true,
+     "query_hashes_meeting": 3523,
+     "query_seconds": 624.0,
+     "query_hashes": 31023
+    },
+    {
+     "speed": 0.92,
+     "key_lock": true,
+     "query_hashes_meeting": 3980,
+     "query_seconds": 624.0,
+     "query_hashes": 31103
+    },
+    {
+     "speed": 0.94,
+     "key_lock": true,
+     "query_hashes_meeting": 4696,
+     "query_seconds": 624.0,
+     "query_hashes": 30972
+    },
+    {
+     "speed": 0.96,
+     "key_lock": true,
+     "query_hashes_meeting": 5382,
+     "query_seconds": 624.0,
+     "query_hashes": 31323
+    },
+    {
+     "speed": 0.98,
+     "key_lock": true,
+     "query_hashes_meeting": 6298,
+     "query_seconds": 624.0,
+     "query_hashes": 31338
+    },
+    {
+     "speed": 1.0,
+     "key_lock": true,
+     "query_hashes_meeting": 8346,
+     "query_seconds": 624.0,
+     "query_hashes": 31397
+    },
+    {
+     "speed": 1.02,
+     "key_lock": true,
+     "query_hashes_meeting": 7262,
+     "query_seconds": 624.0,
+     "query_hashes": 31568
+    },
+    {
+     "speed": 1.04,
+     "key_lock": true,
+     "query_hashes_meeting": 6260,
+     "query_seconds": 624.0,
+     "query_hashes": 31613
+    },
+    {
+     "speed": 1.06,
+     "key_lock": true,
+     "query_hashes_meeting": 5622,
+     "query_seconds": 624.0,
+     "query_hashes": 31844
+    },
+    {
+     "speed": 1.08,
+     "key_lock": true,
+     "query_hashes_meeting": 5098,
+     "query_seconds": 624.0,
+     "query_hashes": 31910
+    },
+    {
+     "speed": 1.1,
+     "key_lock": true,
+     "query_hashes_meeting": 4664,
+     "query_seconds": 624.0,
+     "query_hashes": 31999
+    },
+    {
+     "speed": 1.12,
+     "key_lock": true,
+     "query_hashes_meeting": 4122,
+     "query_seconds": 624.0,
+     "query_hashes": 32132
+    },
+    {
+     "speed": 1.16,
+     "key_lock": true,
+     "query_hashes_meeting": 3673,
+     "query_seconds": 624.0,
+     "query_hashes": 32367
+    },
+    {
+     "speed": 1.2,
+     "key_lock": true,
+     "query_hashes_meeting": 3092,
+     "query_seconds": 624.0,
+     "query_hashes": 32610
+    },
+    {
+     "speed": 1.25,
+     "key_lock": true,
+     "query_hashes_meeting": 2825,
+     "query_seconds": 624.0,
+     "query_hashes": 32945
+    },
+    {
+     "speed": 1.3,
+     "key_lock": true,
+     "query_hashes_meeting": 2436,
+     "query_seconds": 624.0,
+     "query_hashes": 33119
+    },
+    {
+     "speed": 1.35,
+     "key_lock": true,
+     "query_hashes_meeting": 1968,
+     "query_seconds": 624.0,
+     "query_hashes": 33209
+    },
+    {
+     "speed": 1.4,
+     "key_lock": true,
+     "query_hashes_meeting": 1671,
+     "query_seconds": 624.0,
+     "query_hashes": 33204
+    }
+   ]
+  },
+  {
+   "variant": "band-reach-28-24+query-dense",
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit query-quota=none neighbours=band-28+24",
+   "conditions": [
+    {
+     "speed": 0.7,
+     "key_lock": false,
+     "query_hashes_meeting": 1666,
+     "query_seconds": 624.0,
+     "query_hashes": 31998
+    },
+    {
+     "speed": 0.75,
+     "key_lock": false,
+     "query_hashes_meeting": 2373,
+     "query_seconds": 624.0,
+     "query_hashes": 32028
+    },
+    {
+     "speed": 0.8,
+     "key_lock": false,
+     "query_hashes_meeting": 2962,
+     "query_seconds": 624.0,
+     "query_hashes": 32011
+    },
+    {
+     "speed": 0.84,
+     "key_lock": false,
+     "query_hashes_meeting": 3956,
+     "query_seconds": 624.0,
+     "query_hashes": 31632
+    },
+    {
+     "speed": 0.88,
+     "key_lock": false,
+     "query_hashes_meeting": 4125,
+     "query_seconds": 624.0,
+     "query_hashes": 31409
+    },
+    {
+     "speed": 0.9,
+     "key_lock": false,
+     "query_hashes_meeting": 5919,
+     "query_seconds": 624.0,
+     "query_hashes": 31425
+    },
+    {
+     "speed": 0.92,
+     "key_lock": false,
+     "query_hashes_meeting": 4662,
+     "query_seconds": 624.0,
+     "query_hashes": 31396
+    },
+    {
+     "speed": 0.94,
+     "key_lock": false,
+     "query_hashes_meeting": 4646,
+     "query_seconds": 624.0,
+     "query_hashes": 31321
+    },
+    {
+     "speed": 0.96,
+     "key_lock": false,
+     "query_hashes_meeting": 5742,
+     "query_seconds": 624.0,
+     "query_hashes": 31265
+    },
+    {
+     "speed": 0.98,
+     "key_lock": false,
+     "query_hashes_meeting": 7320,
+     "query_seconds": 624.0,
+     "query_hashes": 31346
+    },
+    {
+     "speed": 1.0,
+     "key_lock": false,
+     "query_hashes_meeting": 8878,
+     "query_seconds": 624.0,
+     "query_hashes": 31362
+    },
+    {
+     "speed": 1.02,
+     "key_lock": false,
+     "query_hashes_meeting": 7973,
+     "query_seconds": 624.0,
+     "query_hashes": 31555
+    },
+    {
+     "speed": 1.04,
+     "key_lock": false,
+     "query_hashes_meeting": 7542,
+     "query_seconds": 624.0,
+     "query_hashes": 31672
+    },
+    {
+     "speed": 1.06,
+     "key_lock": false,
+     "query_hashes_meeting": 7444,
+     "query_seconds": 624.0,
+     "query_hashes": 31694
+    },
+    {
+     "speed": 1.08,
+     "key_lock": false,
+     "query_hashes_meeting": 7653,
+     "query_seconds": 624.0,
+     "query_hashes": 31854
+    },
+    {
+     "speed": 1.1,
+     "key_lock": false,
+     "query_hashes_meeting": 6550,
+     "query_seconds": 624.0,
+     "query_hashes": 31954
+    },
+    {
+     "speed": 1.12,
+     "key_lock": false,
+     "query_hashes_meeting": 5479,
+     "query_seconds": 624.0,
+     "query_hashes": 32140
+    },
+    {
+     "speed": 1.16,
+     "key_lock": false,
+     "query_hashes_meeting": 4651,
+     "query_seconds": 624.0,
+     "query_hashes": 32472
+    },
+    {
+     "speed": 1.2,
+     "key_lock": false,
+     "query_hashes_meeting": 6073,
+     "query_seconds": 624.0,
+     "query_hashes": 32651
+    },
+    {
+     "speed": 1.25,
+     "key_lock": false,
+     "query_hashes_meeting": 5089,
+     "query_seconds": 624.0,
+     "query_hashes": 32813
+    },
+    {
+     "speed": 1.3,
+     "key_lock": false,
+     "query_hashes_meeting": 4429,
+     "query_seconds": 624.0,
+     "query_hashes": 32930
+    },
+    {
+     "speed": 1.35,
+     "key_lock": false,
+     "query_hashes_meeting": 3925,
+     "query_seconds": 624.0,
+     "query_hashes": 33079
+    },
+    {
+     "speed": 1.4,
+     "key_lock": false,
+     "query_hashes_meeting": 3666,
+     "query_seconds": 624.0,
+     "query_hashes": 33217
+    },
+    {
+     "speed": 0.7,
+     "key_lock": true,
+     "query_hashes_meeting": 1098,
+     "query_seconds": 624.0,
+     "query_hashes": 30569
+    },
+    {
+     "speed": 0.75,
+     "key_lock": true,
+     "query_hashes_meeting": 1395,
+     "query_seconds": 624.0,
+     "query_hashes": 30838
+    },
+    {
+     "speed": 0.8,
+     "key_lock": true,
+     "query_hashes_meeting": 1737,
+     "query_seconds": 624.0,
+     "query_hashes": 30968
+    },
+    {
+     "speed": 0.84,
+     "key_lock": true,
+     "query_hashes_meeting": 2216,
+     "query_seconds": 624.0,
+     "query_hashes": 30967
+    },
+    {
+     "speed": 0.88,
+     "key_lock": true,
+     "query_hashes_meeting": 2956,
+     "query_seconds": 624.0,
+     "query_hashes": 30982
+    },
+    {
+     "speed": 0.9,
+     "key_lock": true,
+     "query_hashes_meeting": 3135,
+     "query_seconds": 624.0,
+     "query_hashes": 31023
+    },
+    {
+     "speed": 0.92,
+     "key_lock": true,
+     "query_hashes_meeting": 3577,
+     "query_seconds": 624.0,
+     "query_hashes": 31103
+    },
+    {
+     "speed": 0.94,
+     "key_lock": true,
+     "query_hashes_meeting": 4253,
+     "query_seconds": 624.0,
+     "query_hashes": 30972
+    },
+    {
+     "speed": 0.96,
+     "key_lock": true,
+     "query_hashes_meeting": 4978,
+     "query_seconds": 624.0,
+     "query_hashes": 31323
+    },
+    {
+     "speed": 0.98,
+     "key_lock": true,
+     "query_hashes_meeting": 5847,
+     "query_seconds": 624.0,
+     "query_hashes": 31338
+    },
+    {
+     "speed": 1.0,
+     "key_lock": true,
+     "query_hashes_meeting": 8082,
+     "query_seconds": 624.0,
+     "query_hashes": 31397
+    },
+    {
+     "speed": 1.02,
+     "key_lock": true,
+     "query_hashes_meeting": 6863,
+     "query_seconds": 624.0,
+     "query_hashes": 31568
+    },
+    {
+     "speed": 1.04,
+     "key_lock": true,
+     "query_hashes_meeting": 5868,
+     "query_seconds": 624.0,
+     "query_hashes": 31613
+    },
+    {
+     "speed": 1.06,
+     "key_lock": true,
+     "query_hashes_meeting": 5236,
+     "query_seconds": 624.0,
+     "query_hashes": 31844
+    },
+    {
+     "speed": 1.08,
+     "key_lock": true,
+     "query_hashes_meeting": 4674,
+     "query_seconds": 624.0,
+     "query_hashes": 31910
+    },
+    {
+     "speed": 1.1,
+     "key_lock": true,
+     "query_hashes_meeting": 4252,
+     "query_seconds": 624.0,
+     "query_hashes": 31999
+    },
+    {
+     "speed": 1.12,
+     "key_lock": true,
+     "query_hashes_meeting": 3728,
+     "query_seconds": 624.0,
+     "query_hashes": 32132
+    },
+    {
+     "speed": 1.16,
+     "key_lock": true,
+     "query_hashes_meeting": 3274,
+     "query_seconds": 624.0,
+     "query_hashes": 32367
+    },
+    {
+     "speed": 1.2,
+     "key_lock": true,
+     "query_hashes_meeting": 2776,
+     "query_seconds": 624.0,
+     "query_hashes": 32610
+    },
+    {
+     "speed": 1.25,
+     "key_lock": true,
+     "query_hashes_meeting": 2501,
+     "query_seconds": 624.0,
+     "query_hashes": 32945
+    },
+    {
+     "speed": 1.3,
+     "key_lock": true,
+     "query_hashes_meeting": 2148,
+     "query_seconds": 624.0,
+     "query_hashes": 33119
+    },
+    {
+     "speed": 1.35,
+     "key_lock": true,
+     "query_hashes_meeting": 1717,
+     "query_seconds": 624.0,
+     "query_hashes": 33209
+    },
+    {
+     "speed": 1.4,
+     "key_lock": true,
+     "query_hashes_meeting": 1465,
+     "query_seconds": 624.0,
+     "query_hashes": 33204
+    }
+   ]
+  },
+  {
+   "variant": "band-reach-35-38+query-dense",
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit query-quota=none neighbours=band-35+38",
+   "conditions": [
+    {
+     "speed": 0.7,
+     "key_lock": false,
+     "query_hashes_meeting": 2257,
+     "query_seconds": 624.0,
+     "query_hashes": 31998
+    },
+    {
+     "speed": 0.75,
+     "key_lock": false,
+     "query_hashes_meeting": 2718,
+     "query_seconds": 624.0,
+     "query_hashes": 32028
+    },
+    {
+     "speed": 0.8,
+     "key_lock": false,
+     "query_hashes_meeting": 2962,
+     "query_seconds": 624.0,
+     "query_hashes": 32011
+    },
+    {
+     "speed": 0.84,
+     "key_lock": false,
+     "query_hashes_meeting": 3956,
+     "query_seconds": 624.0,
+     "query_hashes": 31632
+    },
+    {
+     "speed": 0.88,
+     "key_lock": false,
+     "query_hashes_meeting": 4125,
+     "query_seconds": 624.0,
+     "query_hashes": 31409
+    },
+    {
+     "speed": 0.9,
+     "key_lock": false,
+     "query_hashes_meeting": 5919,
+     "query_seconds": 624.0,
+     "query_hashes": 31425
+    },
+    {
+     "speed": 0.92,
+     "key_lock": false,
+     "query_hashes_meeting": 4662,
+     "query_seconds": 624.0,
+     "query_hashes": 31396
+    },
+    {
+     "speed": 0.94,
+     "key_lock": false,
+     "query_hashes_meeting": 4646,
+     "query_seconds": 624.0,
+     "query_hashes": 31321
+    },
+    {
+     "speed": 0.96,
+     "key_lock": false,
+     "query_hashes_meeting": 5742,
+     "query_seconds": 624.0,
+     "query_hashes": 31265
+    },
+    {
+     "speed": 0.98,
+     "key_lock": false,
+     "query_hashes_meeting": 7320,
+     "query_seconds": 624.0,
+     "query_hashes": 31346
+    },
+    {
+     "speed": 1.0,
+     "key_lock": false,
+     "query_hashes_meeting": 8878,
+     "query_seconds": 624.0,
+     "query_hashes": 31362
+    },
+    {
+     "speed": 1.02,
+     "key_lock": false,
+     "query_hashes_meeting": 7973,
+     "query_seconds": 624.0,
+     "query_hashes": 31555
+    },
+    {
+     "speed": 1.04,
+     "key_lock": false,
+     "query_hashes_meeting": 7542,
+     "query_seconds": 624.0,
+     "query_hashes": 31672
+    },
+    {
+     "speed": 1.06,
+     "key_lock": false,
+     "query_hashes_meeting": 7444,
+     "query_seconds": 624.0,
+     "query_hashes": 31694
+    },
+    {
+     "speed": 1.08,
+     "key_lock": false,
+     "query_hashes_meeting": 7653,
+     "query_seconds": 624.0,
+     "query_hashes": 31854
+    },
+    {
+     "speed": 1.1,
+     "key_lock": false,
+     "query_hashes_meeting": 6550,
+     "query_seconds": 624.0,
+     "query_hashes": 31954
+    },
+    {
+     "speed": 1.12,
+     "key_lock": false,
+     "query_hashes_meeting": 5479,
+     "query_seconds": 624.0,
+     "query_hashes": 32140
+    },
+    {
+     "speed": 1.16,
+     "key_lock": false,
+     "query_hashes_meeting": 4651,
+     "query_seconds": 624.0,
+     "query_hashes": 32472
+    },
+    {
+     "speed": 1.2,
+     "key_lock": false,
+     "query_hashes_meeting": 6073,
+     "query_seconds": 624.0,
+     "query_hashes": 32651
+    },
+    {
+     "speed": 1.25,
+     "key_lock": false,
+     "query_hashes_meeting": 5089,
+     "query_seconds": 624.0,
+     "query_hashes": 32813
+    },
+    {
+     "speed": 1.3,
+     "key_lock": false,
+     "query_hashes_meeting": 4429,
+     "query_seconds": 624.0,
+     "query_hashes": 32930
+    },
+    {
+     "speed": 1.35,
+     "key_lock": false,
+     "query_hashes_meeting": 4240,
+     "query_seconds": 624.0,
+     "query_hashes": 33079
+    },
+    {
+     "speed": 1.4,
+     "key_lock": false,
+     "query_hashes_meeting": 4331,
+     "query_seconds": 624.0,
+     "query_hashes": 33217
+    },
+    {
+     "speed": 0.7,
+     "key_lock": true,
+     "query_hashes_meeting": 1098,
+     "query_seconds": 624.0,
+     "query_hashes": 30569
+    },
+    {
+     "speed": 0.75,
+     "key_lock": true,
+     "query_hashes_meeting": 1395,
+     "query_seconds": 624.0,
+     "query_hashes": 30838
+    },
+    {
+     "speed": 0.8,
+     "key_lock": true,
+     "query_hashes_meeting": 1737,
+     "query_seconds": 624.0,
+     "query_hashes": 30968
+    },
+    {
+     "speed": 0.84,
+     "key_lock": true,
+     "query_hashes_meeting": 2216,
+     "query_seconds": 624.0,
+     "query_hashes": 30967
+    },
+    {
+     "speed": 0.88,
+     "key_lock": true,
+     "query_hashes_meeting": 2956,
+     "query_seconds": 624.0,
+     "query_hashes": 30982
+    },
+    {
+     "speed": 0.9,
+     "key_lock": true,
+     "query_hashes_meeting": 3135,
+     "query_seconds": 624.0,
+     "query_hashes": 31023
+    },
+    {
+     "speed": 0.92,
+     "key_lock": true,
+     "query_hashes_meeting": 3577,
+     "query_seconds": 624.0,
+     "query_hashes": 31103
+    },
+    {
+     "speed": 0.94,
+     "key_lock": true,
+     "query_hashes_meeting": 4253,
+     "query_seconds": 624.0,
+     "query_hashes": 30972
+    },
+    {
+     "speed": 0.96,
+     "key_lock": true,
+     "query_hashes_meeting": 4978,
+     "query_seconds": 624.0,
+     "query_hashes": 31323
+    },
+    {
+     "speed": 0.98,
+     "key_lock": true,
+     "query_hashes_meeting": 5847,
+     "query_seconds": 624.0,
+     "query_hashes": 31338
+    },
+    {
+     "speed": 1.0,
+     "key_lock": true,
+     "query_hashes_meeting": 8082,
+     "query_seconds": 624.0,
+     "query_hashes": 31397
+    },
+    {
+     "speed": 1.02,
+     "key_lock": true,
+     "query_hashes_meeting": 6863,
+     "query_seconds": 624.0,
+     "query_hashes": 31568
+    },
+    {
+     "speed": 1.04,
+     "key_lock": true,
+     "query_hashes_meeting": 5868,
+     "query_seconds": 624.0,
+     "query_hashes": 31613
+    },
+    {
+     "speed": 1.06,
+     "key_lock": true,
+     "query_hashes_meeting": 5236,
+     "query_seconds": 624.0,
+     "query_hashes": 31844
+    },
+    {
+     "speed": 1.08,
+     "key_lock": true,
+     "query_hashes_meeting": 4674,
+     "query_seconds": 624.0,
+     "query_hashes": 31910
+    },
+    {
+     "speed": 1.1,
+     "key_lock": true,
+     "query_hashes_meeting": 4252,
+     "query_seconds": 624.0,
+     "query_hashes": 31999
+    },
+    {
+     "speed": 1.12,
+     "key_lock": true,
+     "query_hashes_meeting": 3728,
+     "query_seconds": 624.0,
+     "query_hashes": 32132
+    },
+    {
+     "speed": 1.16,
+     "key_lock": true,
+     "query_hashes_meeting": 3274,
+     "query_seconds": 624.0,
+     "query_hashes": 32367
+    },
+    {
+     "speed": 1.2,
+     "key_lock": true,
+     "query_hashes_meeting": 2776,
+     "query_seconds": 624.0,
+     "query_hashes": 32610
+    },
+    {
+     "speed": 1.25,
+     "key_lock": true,
+     "query_hashes_meeting": 2501,
+     "query_seconds": 624.0,
+     "query_hashes": 32945
+    },
+    {
+     "speed": 1.3,
+     "key_lock": true,
+     "query_hashes_meeting": 2148,
+     "query_seconds": 624.0,
+     "query_hashes": 33119
+    },
+    {
+     "speed": 1.35,
+     "key_lock": true,
+     "query_hashes_meeting": 1717,
+     "query_seconds": 624.0,
+     "query_hashes": 33209
+    },
+    {
+     "speed": 1.4,
+     "key_lock": true,
+     "query_hashes_meeting": 1465,
+     "query_seconds": 624.0,
+     "query_hashes": 33204
+    }
+   ]
+  },
+  {
+   "variant": "band-any+query-dense",
+   "design": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit query-quota=none neighbours=band-any",
+   "conditions": [
+    {
+     "speed": 0.7,
+     "key_lock": false,
+     "query_hashes_meeting": 2257,
+     "query_seconds": 624.0,
+     "query_hashes": 31998
+    },
+    {
+     "speed": 0.75,
+     "key_lock": false,
+     "query_hashes_meeting": 2718,
+     "query_seconds": 624.0,
+     "query_hashes": 32028
+    },
+    {
+     "speed": 0.8,
+     "key_lock": false,
+     "query_hashes_meeting": 2962,
+     "query_seconds": 624.0,
+     "query_hashes": 32011
+    },
+    {
+     "speed": 0.84,
+     "key_lock": false,
+     "query_hashes_meeting": 3956,
+     "query_seconds": 624.0,
+     "query_hashes": 31632
+    },
+    {
+     "speed": 0.88,
+     "key_lock": false,
+     "query_hashes_meeting": 4125,
+     "query_seconds": 624.0,
+     "query_hashes": 31409
+    },
+    {
+     "speed": 0.9,
+     "key_lock": false,
+     "query_hashes_meeting": 5919,
+     "query_seconds": 624.0,
+     "query_hashes": 31425
+    },
+    {
+     "speed": 0.92,
+     "key_lock": false,
+     "query_hashes_meeting": 4662,
+     "query_seconds": 624.0,
+     "query_hashes": 31396
+    },
+    {
+     "speed": 0.94,
+     "key_lock": false,
+     "query_hashes_meeting": 4646,
+     "query_seconds": 624.0,
+     "query_hashes": 31321
+    },
+    {
+     "speed": 0.96,
+     "key_lock": false,
+     "query_hashes_meeting": 5742,
+     "query_seconds": 624.0,
+     "query_hashes": 31265
+    },
+    {
+     "speed": 0.98,
+     "key_lock": false,
+     "query_hashes_meeting": 7320,
+     "query_seconds": 624.0,
+     "query_hashes": 31346
+    },
+    {
+     "speed": 1.0,
+     "key_lock": false,
+     "query_hashes_meeting": 8878,
+     "query_seconds": 624.0,
+     "query_hashes": 31362
+    },
+    {
+     "speed": 1.02,
+     "key_lock": false,
+     "query_hashes_meeting": 7973,
+     "query_seconds": 624.0,
+     "query_hashes": 31555
+    },
+    {
+     "speed": 1.04,
+     "key_lock": false,
+     "query_hashes_meeting": 7542,
+     "query_seconds": 624.0,
+     "query_hashes": 31672
+    },
+    {
+     "speed": 1.06,
+     "key_lock": false,
+     "query_hashes_meeting": 7444,
+     "query_seconds": 624.0,
+     "query_hashes": 31694
+    },
+    {
+     "speed": 1.08,
+     "key_lock": false,
+     "query_hashes_meeting": 7653,
+     "query_seconds": 624.0,
+     "query_hashes": 31854
+    },
+    {
+     "speed": 1.1,
+     "key_lock": false,
+     "query_hashes_meeting": 6550,
+     "query_seconds": 624.0,
+     "query_hashes": 31954
+    },
+    {
+     "speed": 1.12,
+     "key_lock": false,
+     "query_hashes_meeting": 5479,
+     "query_seconds": 624.0,
+     "query_hashes": 32140
+    },
+    {
+     "speed": 1.16,
+     "key_lock": false,
+     "query_hashes_meeting": 4651,
+     "query_seconds": 624.0,
+     "query_hashes": 32472
+    },
+    {
+     "speed": 1.2,
+     "key_lock": false,
+     "query_hashes_meeting": 6073,
+     "query_seconds": 624.0,
+     "query_hashes": 32651
+    },
+    {
+     "speed": 1.25,
+     "key_lock": false,
+     "query_hashes_meeting": 5089,
+     "query_seconds": 624.0,
+     "query_hashes": 32813
+    },
+    {
+     "speed": 1.3,
+     "key_lock": false,
+     "query_hashes_meeting": 4429,
+     "query_seconds": 624.0,
+     "query_hashes": 32930
+    },
+    {
+     "speed": 1.35,
+     "key_lock": false,
+     "query_hashes_meeting": 4240,
+     "query_seconds": 624.0,
+     "query_hashes": 33079
+    },
+    {
+     "speed": 1.4,
+     "key_lock": false,
+     "query_hashes_meeting": 4333,
+     "query_seconds": 624.0,
+     "query_hashes": 33217
+    },
+    {
+     "speed": 0.7,
+     "key_lock": true,
+     "query_hashes_meeting": 1098,
+     "query_seconds": 624.0,
+     "query_hashes": 30569
+    },
+    {
+     "speed": 0.75,
+     "key_lock": true,
+     "query_hashes_meeting": 1395,
+     "query_seconds": 624.0,
+     "query_hashes": 30838
+    },
+    {
+     "speed": 0.8,
+     "key_lock": true,
+     "query_hashes_meeting": 1737,
+     "query_seconds": 624.0,
+     "query_hashes": 30968
+    },
+    {
+     "speed": 0.84,
+     "key_lock": true,
+     "query_hashes_meeting": 2216,
+     "query_seconds": 624.0,
+     "query_hashes": 30967
+    },
+    {
+     "speed": 0.88,
+     "key_lock": true,
+     "query_hashes_meeting": 2956,
+     "query_seconds": 624.0,
+     "query_hashes": 30982
+    },
+    {
+     "speed": 0.9,
+     "key_lock": true,
+     "query_hashes_meeting": 3135,
+     "query_seconds": 624.0,
+     "query_hashes": 31023
+    },
+    {
+     "speed": 0.92,
+     "key_lock": true,
+     "query_hashes_meeting": 3577,
+     "query_seconds": 624.0,
+     "query_hashes": 31103
+    },
+    {
+     "speed": 0.94,
+     "key_lock": true,
+     "query_hashes_meeting": 4253,
+     "query_seconds": 624.0,
+     "query_hashes": 30972
+    },
+    {
+     "speed": 0.96,
+     "key_lock": true,
+     "query_hashes_meeting": 4978,
+     "query_seconds": 624.0,
+     "query_hashes": 31323
+    },
+    {
+     "speed": 0.98,
+     "key_lock": true,
+     "query_hashes_meeting": 5847,
+     "query_seconds": 624.0,
+     "query_hashes": 31338
+    },
+    {
+     "speed": 1.0,
+     "key_lock": true,
+     "query_hashes_meeting": 8082,
+     "query_seconds": 624.0,
+     "query_hashes": 31397
+    },
+    {
+     "speed": 1.02,
+     "key_lock": true,
+     "query_hashes_meeting": 6863,
+     "query_seconds": 624.0,
+     "query_hashes": 31568
+    },
+    {
+     "speed": 1.04,
+     "key_lock": true,
+     "query_hashes_meeting": 5868,
+     "query_seconds": 624.0,
+     "query_hashes": 31613
+    },
+    {
+     "speed": 1.06,
+     "key_lock": true,
+     "query_hashes_meeting": 5236,
+     "query_seconds": 624.0,
+     "query_hashes": 31844
+    },
+    {
+     "speed": 1.08,
+     "key_lock": true,
+     "query_hashes_meeting": 4674,
+     "query_seconds": 624.0,
+     "query_hashes": 31910
+    },
+    {
+     "speed": 1.1,
+     "key_lock": true,
+     "query_hashes_meeting": 4252,
+     "query_seconds": 624.0,
+     "query_hashes": 31999
+    },
+    {
+     "speed": 1.12,
+     "key_lock": true,
+     "query_hashes_meeting": 3728,
+     "query_seconds": 624.0,
+     "query_hashes": 32132
+    },
+    {
+     "speed": 1.16,
+     "key_lock": true,
+     "query_hashes_meeting": 3274,
+     "query_seconds": 624.0,
+     "query_hashes": 32367
+    },
+    {
+     "speed": 1.2,
+     "key_lock": true,
+     "query_hashes_meeting": 2776,
+     "query_seconds": 624.0,
+     "query_hashes": 32610
+    },
+    {
+     "speed": 1.25,
+     "key_lock": true,
+     "query_hashes_meeting": 2501,
+     "query_seconds": 624.0,
+     "query_hashes": 32945
+    },
+    {
+     "speed": 1.3,
+     "key_lock": true,
+     "query_hashes_meeting": 2148,
+     "query_seconds": 624.0,
+     "query_hashes": 33119
+    },
+    {
+     "speed": 1.35,
+     "key_lock": true,
+     "query_hashes_meeting": 1717,
+     "query_seconds": 624.0,
+     "query_hashes": 33209
+    },
+    {
+     "speed": 1.4,
+     "key_lock": true,
+     "query_hashes_meeting": 1465,
+     "query_seconds": 624.0,
+     "query_hashes": 33204
+    }
+   ]
+  }
+ ]
+}

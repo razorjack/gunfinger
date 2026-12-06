@@ -229,7 +229,26 @@ then not recommended.
   equal to its baseline's apart from timing" (262: 08:26-08:32; NAS:
   08:32-08:39).
 
+- **D5 (08:46): the screening's outcome, by the registration.** All
+  three candidates pass S (0460). `band-reach-28-24` and `band-any` give
+  the same true hits at every speed within 0.80-1.30 (pooled beyond 8%
+  1.499 times the base's), `neighbours-band` 1.407 times, so the two
+  with the most go to the sweeps and `neighbours-band` stops at the
+  screening. The best candidates keep 0.31 and 0.48 of their native
+  turntable hits at 0.75 and 1.35, so the wider range runs; of the two,
+  which tie on S, it runs with C2 (`band-reach-32-30`), as the
+  registration names, since C2 reads fewer postings. The base's
+  262-track sweeps ran from 08:41, before the screening ended: they are
+  the base's, not a candidate's, and the registration was committed.
+- **D6 (08:46): a fault in the queue helper, fixed.** `run` set the
+  shell variable `name` that `q262.sh`'s `sweeps` and `cost` also used,
+  so the base's key-lock and 2061 logs were misnamed (renamed by hand;
+  the reports went to the right paths). `run` now uses `_n`.
+
 ## Running now
 
-- Queues written, not started: `work/s103/screen.sh`, `q262.sh`
-  (`CANDS=...`), `qnas.sh` (`PROFILES=...`), all with build `s103-b`.
+- From 08:46, build `s103-b`: tmux `s103-q262` (`CANDS='band-reach-28-24
+  band-any' q262.sh`, then `qwider.sh`), `s103-nasbase`, `s103-nasreach`,
+  `s103-nasany` (`qnas.sh` with `PROFILES=base`, `band-reach-28-24`,
+  `band-any`), three NAS indexes at once (about 7 GB each). Logs in
+  `work/s103/logs/`, one per run, with `queue.log`.
