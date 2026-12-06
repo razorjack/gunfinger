@@ -5,10 +5,10 @@
 
 | Quota (version 1's query) | 20 (version 1) | 30 | 40 | 60 |
 |---|--:|--:|--:|--:|
-| True hits/s: whole-bin; half-bin; key lock | 10.86; 7.89; 9.68 | +42%; +44%; +45% | +81%; +85%; +85% | +116%; +123%; +122% |
+| True hits/s: whole-bin; half-bin; key lock | 10.86; 7.89; 9.68 | +42%; +44%; +45% | +81%; +85%; +85% | +116%; +122%; +122% |
 | True hits/s: high-pass; broadcast; blend 0 dB | 1.80; 2.06; 2.37 | +47%; +41%; +24% | +89%; +71%; +42% | +119%; +95%; +52% |
 | Reference postings per second (index at 262 tracks) | 19.86 (19.0 MB) | 29.70 (27.4 MB) | 39.24 (35.5 MB) | 48.67 (43.6 MB) |
-| Postings a query's lookup reads | 44.4 | 66.6 | 88.4 | 111.6 |
+| Mean postings per query lookup | 44.4 | 66.6 | 88.4 | 111.6 |
 | Rule derived: confident; possible (hits in 3 windows) | 50; 45 | not run | 100; 95 | 105; 100 |
 | Calibration: weakest identifying; strongest false | 58; 25 (2.32 times) | | 208; 48 (4.33) | 236; 52 (4.54) |
 | Sweeps 2026-2029 (2,160); half-bin (360); key lock (540) | 2,156; 358; 536 | | 2,160; 360; 540 | 2,160; 360; 540 |
@@ -17,7 +17,7 @@
 | Scans (27) | 27 | | 27 | 27 |
 | **Right**; **wrong**; **related** (panel 1 + 2, of 419) | **5,000; 0; 104 + 43 = 147** | | **5,018; 0; 77 + 10 = 87** | **5,051; 0; 80 + 11 = 91** |
 
-- **True hits grow with the postings.** Two times the reference's postings (quota 40) give 1.8 times the true hits per second of clean query, 1.4-1.9 times under damage; 2.45 times (60) give 2.2 times. The share of reference triplets a query meets falls slowly (52.9%, 50.1%, 48.1%, 45.7%, whole-bin): the added triplets are quieter and survive a little less often. The blend gains least.
+- **True hits grow with the postings.** Two times the reference's postings (quota 40) give 1.8 times the true hits per second of clean query, 1.4-1.9 times under damage; 2.45 times (60) give 2.2 times. The share of reference triplets a query meets falls slowly (52.9%, 50.1%, 48.1%, 45.7%, whole-bin): the added triplets, of lower or equal energy, are met a little less often (the screening does not isolate the cause). The blend gains least.
 - **The calibration's margin almost doubles.** The weakest identifying detection rises 3.6 times (58 to 208 hits, more than the postings; an inference, not traced: at quota 20 crowded seconds keep too few of the triplets a weak answer needs), the strongest false candidate (the Stakka remix of Clockwork under the original, 2 windows) 1.9 times, so 0304's procedure doubles the rule (100, 105) and the margin in hits goes from 2.32 to 4.33 and 4.54 times.
 - **262 tracks.** Both answer every sweep, half-bin and key-lock query (version 1 missed 10), gain 3-4 mix plays and 5-37 `robust` queries, and name a related version with the played file left out on 87 and 91 queries against 147 (shared panel 2: 10 and 11 against 43; the ladder: 105). No confident wrong answer, no held-out query confident. Broadcast loses 7 and 2 queries against version 1: the doubled rule takes weak damaged answers.
 

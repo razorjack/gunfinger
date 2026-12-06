@@ -412,9 +412,9 @@ order for both engines, while a right answer of version 1 gathered a
 tenth of the ladder's aligned hits (0392). What was measured (0410-0413):
 true hits per second of query grow nearly with the reference's postings
 (quota 40: 1.98 times the postings, 1.8 times the clean true hits); the
-weakest right answer at NAS scale grows 2.0-3.6 times while the top of
-class (iii) grows about as shared audio does, so the margin over class
-(iii) goes from 1.00 to 2.10 at 40 (0412); at 262 tracks the derived rule
+weakest right answer at NAS scale grows 2.15-3.59 times at quota 40 and
+the top of class (iii) less, so the smallest margin over class (iii)
+goes from 1.00 to 2.10 (0412); at 262 tracks the derived rule
 doubles (100 hits), every right answer is kept or gained, and fewer
 related versions are named (87 of 419 against 147; 0411). The cost is
 twice the index (39.24 postings per second, 314 bytes per second of

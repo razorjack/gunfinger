@@ -4070,13 +4070,14 @@ below is indicative only.
   confident class iii detection, no answer of version 1 lost); quota 60
   failed R2.3's cap of 47 postings per second; quota 30 was screened
   only (D5).
-- Density is the lever 0392 named: the weakest right answer rose 2.0-3.6
-  times, the top of class (iii) about as shared audio does, the null's
-  median not at all.
+- The registered test does not refute density as the lever 0392 named:
+  the weakest right answer rose 2.15-3.59 times under quota 40, the
+  margin over class (iii) rose on every seed, the null's median by at
+  most one hit.
 - Every confident detection of another recording on the fresh seeds
   under quota 40 is The Nine's Evol Intent VIP (verdict `different`) on
-  The Nine's queries (8 and 14; version 1 9 and 20; the ladder 0, with
-  177-239 hits below its rule).
+  The Nine's queries (8 and 14; version 1 9 and 14, and Cool Rock Shook
+  Ones on 6 more; the ladder 0, with 177-239 hits below its rule).
 
 ### Questions for listening (none answered by agents)
 
