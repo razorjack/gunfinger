@@ -826,3 +826,23 @@ beside session 100.
   else of the code changed. Master (session 100) merged; final checks
   in the notes.
 
+
+## 2026-12-06: session 103, the invariant engine's band field read across its edges
+
+Brief `docs/brief-103.md`, checklist `docs/session-103-checklist.md`,
+notes "Session 103"; experiments 0460-0462. On master beside session
+102.
+
+- Without a search, reading the band field `f̃1` in the neighbouring
+  band as far as the speed range moves an anchor, or in every band,
+  recovers every true hit the band cost within 0.80-1.30 (1.50 times
+  the base's past 8%); the partner box is the next bound (0460).
+- On fresh sweeps both candidates answer more turntable queries past
+  8% (476 of 480 at 262 tracks against 459, 478 at NAS scale against
+  463; 234 of 240 over 0.75-1.35 against 152), but lose answers the
+  base gives under key lock and inside the old range, at both sizes,
+  and take 1.9 and 7.4 times the search: both failed their
+  registration and were removed (0461, 0462). The strongest detection
+  without a known relation at NAS scale held over the registered runs
+  (54 hits) but rose from 37 to 42 on the turntable run. The code is
+  unchanged.

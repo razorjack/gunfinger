@@ -369,7 +369,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   1.90 times as long, and a related recording (The Nine's Evol Intent VIP,
   verdict `different`) became confident on one query whose alignment
   lies just past the ladder's end. The ladder over the same range would
-  try three times its rungs.
+  try three times its rungs. Session 103 (0460-0462) read the hash's
+  band field across its edges to reach further (0.75-1.35: 234 of 240
+  fresh turntable queries against 152); it lost answers the range
+  alone keeps and failed its registration, so it does not change this
+  item.
 - **What adoption would need.** `SpeedRange::Wider` as the default of
   the invariant profile (a new version, or a changed version 1, which
   keeps the ladder's range reproducible by name); the design text and

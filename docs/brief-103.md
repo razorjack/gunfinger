@@ -258,14 +258,25 @@ then not recommended.
   `971b29e`. Review of the removal: Codex `gpt-6.2-sol` (high), no
   findings. `work/bin/s103-final/` is byte-identical to `s103-start`
   (`028097a1cf65...`, `d59235f978c6...`).
+- **D8 (09:16): cuts.** The NAS runs take 10-25 minutes each under
+  the load of three NAS indexes, session 102 and the final checks.
+  `band-any`'s NAS sweeps of seed 2061 and seed 2060 under key lock are
+  cut: its NAS run of seed 2060 on a turntable continues (B1 and B5 at
+  NAS scale), and the tmux session `s103-nasany` is killed as soon as
+  that run ends. The outcome no longer depends on them (D7), and
+  `band-any` searches 7.4 times as long as the base (B6). UnmixDB
+  (step 4) ran, for `band-reach-28-24`, at 2 minutes.
+- **D9 (09:55): the outcome and the numbers check.** Both candidates
+  fail B2, B3 and B6 (0462). B5, registered over the three NAS runs
+  pooled, holds for C2 (54 against 54; 99th percentile 9), though the
+  turntable run alone rises from 37 to 42 hits; an earlier draft read
+  that run alone as B5 and was corrected before any commit. `band-any`'s
+  NAS turntable run ended at 09:52 (1:05:55); its other two NAS runs
+  were cut as D8 set out. UnmixDB ran for C2 (0462). The numbers check
+  of 0460-0462 and the notes by Codex `gpt-6.2-sol` (high) started
+  09:56.
 
 ## Running now
 
-- From 08:46, build `s103-b`: tmux `s103-q262` (`CANDS='band-reach-28-24
-  band-any' q262.sh`, then `qwider.sh`), `s103-nasbase`, `s103-nasreach`,
-  `s103-nasany` (`qnas.sh` with `PROFILES=base`, `band-reach-28-24`,
-  `band-any`), three NAS indexes at once (about 7 GB each). Logs in
-  `work/s103/logs/`, one per run, with `queue.log`.
-- From 08:59: tmux `s103-final` (`work/s103/final.sh`: both regressions
-  under the lock, the identity runs, `scripts/check.sh`, the NAS
-  identity sweep, digests; build `s103-final`).
+- Nothing of this session's runs is left; tmux sessions `s103-*` ended
+  or were killed by name. 09:56: the numbers check (Codex).
