@@ -213,7 +213,7 @@ version 1's scans.
 
 ## Decisions
 
-- **D1 (07:50): candidates from fields the reports hold.** Every
+- **D1 (07:10): candidates from fields the reports hold.** Every
   candidate scored tonight is computed from fields the saved reports
   already hold, so no harness code changes, no existing output can
   change and no seen panel is rerun; (b), (c) and the per-window
@@ -221,12 +221,35 @@ version 1's scans.
   not fit beside step 3's fresh runs, and are left to a later session
   with what each needs. The scoring script is committed under
   `scripts/analysis/` and reviewed as code.
-- **D2 (07:50): fresh seeds.** Sweep seeds 2042 and 2043, generated-mix
+- **D2 (07:10): fresh seeds.** Sweep seeds 2042 and 2043, generated-mix
   seed 2044 (state at the start). `robust` is not part of step 3.
-- **D3 (07:50): the configuration's own rule at NAS scale for version 1
+- **D3 (07:10): the configuration's own rule at NAS scale for version 1
   is 67**, the rule derived and registered for that size (0391), with
   50, the rule version 1 kept, reported beside it.
 
+- **D4 (07:40): step 1's review (Codex `gpt-6.2-sol`, high), nine
+  findings, before the commit; none of the candidates had been scored.**
+  Taken: the shared panels' runner-up now uses the other library's
+  clusters (defect 1); the 262-track scans' wrong answers are the
+  scorer's false candidates alone, no longer filtered by the clusters
+  credited elsewhere in the mix nor joined with the wrong
+  identifications (4); mixes use each mix's whole detection list for the
+  plays, the runner-up and the wrong entries, not the score's shortlist
+  of false candidates (5); `robust`'s strongest wrong detection, whose
+  windows the report does not hold, is counted apart as a bound, never
+  as a wrong answer (3, 9); the table gives kept and version 1 at NAS
+  scale under 50 beside 67 (6); a configuration marked fresh is
+  evaluated only under frozen thresholds (7); no bytecode is written (8).
+  Answered as a limit (2): an invariant scan report holds one credited
+  detection per track (the strongest by hits), so for the scans the
+  identifying detection is that one under every candidate. The baseline
+  still reproduces 5,000, 0, 147 and 5,018, 0, 87.
+
 ## Running now
 
-Nothing yet.
+- 07:15: the review of step 1's code (Codex `gpt-6.2-sol`, high; diff
+  `work/s102/review-step1.diff`). Build `work/bin/s102-a/` (the code of
+  `4466a07`; `gunfinger` `c6bccbdbf12e...`, `gunfinger-eval`
+  `2f6aaeb194ef...`). The fresh queues `work/s102/fresh-262.sh` and
+  `fresh-nas.sh` are written and not started; they start only after the
+  freeze is committed.
