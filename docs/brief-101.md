@@ -296,9 +296,24 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   are not `2/loudest`, so a report of a removed choice is never taken for
   the base's.
 
+- **D10 (06:25). `refined` fails P3 and leaves the tree.** Its protocol
+  (0443, 05:38-06:22) gave 5,100 right (P1 holds), 0 wrong (P2 holds) and
+  141 of 419 related versions named (P3, at most 92: fails), under its
+  derived rule of 85. By R4 it is not recommended, and the prompt's step 4
+  removes a failed candidate (reviewed). An analysis after the data were
+  read, labelled as such (`work/s101/at_rule.py`): at the base's rule of
+  100 it would answer 5,044 with 92 related; that is a revised candidate
+  (a fixed or differently derived rule), which needs a new registration
+  and unused data, so it is left to the next session. The removal
+  restores every file under `crates/` and `scripts/` to master's
+  `06dc3f0` but the two damages of D2, so the branch's code differs from
+  master by those alone. The refined stores (`work/invariant/peaks-262-refined`,
+  26 MB, and `work/s101/invariant-other-refined`) are kept for that
+  registration; they need `21e4a7a`'s code to be read.
+
 ## Running now
 
-- 05:38: `refined`'s protocol, tmux `s101-proto-refined`; its whole
-  log `work/s101/logs/proto-refined.log` (ends in an exit line), each
-  step's in `work/s101/p-refined/logs/` (`queue.log`), the table
-  `work/s101/p-refined/table.md` at the end.
+- 06:27: the review of `refined`'s removal (Codex). `refined`'s protocol
+  finished (exit 0, 44 minutes; `work/s101/logs/proto-refined.log`).
+  Next: commit the removal, the documents, then wait for session 100 and
+  merge master.
