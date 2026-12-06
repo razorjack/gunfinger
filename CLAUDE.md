@@ -84,4 +84,6 @@ anything else:
    281 open, sets 123, 230 and 275 kept unsearched for one registered
    confirmation, which is the user's decision), the notes "Session 97",
    experiments 0400 and up, and `work/s97/lists/README.txt`. Never
-   extract, decode, fingerprint or search a file of the kept sets
+   extract, decode, fingerprint or search a file of the kept sets.
+   For Panako on UnmixDB (session 99): `docs/brief-99.md`, the notes
+   "Session 99" and experiments 0420-0429

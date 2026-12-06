@@ -766,3 +766,21 @@ quota 20) and the ladder are unchanged.
   (version 1: 5,000; 0; 147; 0411).
 - Quota 40 is recommended as the next version, opt-in until the user
   decides (decisions queue item 12); quota 60 exceeds the cost cap.
+
+## 2026-12-06: session 99, Panako 2.1 on UnmixDB's open half, beside the two engines
+
+Brief `docs/brief-99.md`, checklist `docs/session-99-checklist.md`,
+notes "Session 99"; experiments 0420-0422; the reproduction note's
+Panako section. Panako `f1248f7`, unmodified, at its defaults and at
+session 90's T', each mix whole with `monitor`; nothing tuned on
+UnmixDB; no engine changed.
+
+- On 3,573 whole plays of 117 recordings Panako finds 2,505 (defaults)
+  and 2,543 (T') at a score of 13, with no wrong entry: more than the
+  ladder (2,368), fewer than the invariant engine (2,796) (0421).
+- It finds fewer plays than version 0 in every effect, timescale and
+  speed class within 8%, more past 8% (within its range 0.8-1.2); most
+  of its misses get no line naming the right excerpt (0422).
+- Stores of the same files differ between runs, and processes sharing
+  one LMDB store fail (0420); repeats move single plays, not counts.
+- Final checks are in the notes, section "Session 99".

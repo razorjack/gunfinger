@@ -3,7 +3,8 @@
 Session 97 scored both engines on the open half of UnmixDB (brief 97,
 experiments 0400-0403). Everything below uses public data and this
 repository at commit `fdaa111` (the build of the scored runs);
-nothing reads our private collection. Run the commands in `sh`. From
+nothing reads our private collection (the Panako section at the end
+needs `a142d88` or later for its scorer). Run the commands in `sh`. From
 session 96 on, `--engine invariant` searches version 1 (`query-dense`)
 by default and version 0 is `--invariant-variant v0`, each under its
 own rule; at a later commit, give S3 as `--engine invariant
@@ -76,3 +77,91 @@ scores a report second by second. The tables of 0402 beyond the
 registered ones (peak thirds, the engines compared play by play,
 silence) need further steps described there. The tables should equal experiments 0401 and
 0402; search is deterministic for a given FFmpeg build.
+
+## Panako 2.1 beside the engines (session 99)
+
+Session 99 ran Panako, the authors' Java software for the design of Six
+& Leman (2014) and Six (2021), unmodified on the same lists (brief 99,
+experiments 0420-0422). Panako is AGPL-3.0 and lives in its own
+repository; nothing of it is in this one.
+
+### Build
+
+- Panako 2.1 at commit `f1248f7a35a06af449f02f7df33c4cfdc1aeedc1` of
+  its public repository, built with its own Gradle wrapper
+  (`./gradlew shadowJar`, Gradle 7.2) under Temurin (Eclipse Adoptium)
+  JDK 11.0.33.1; the jar is `build/libs/panako-2.1-all.jar`. Ours has
+  SHA-256 `d293c382f592ed1946d8aa9b5ceda6733a1ab9250800e3838e33a564f4916b1b`.
+  On x86-64 Linux the jar carries its native libraries (LMDB through
+  lmdbjava, JGaborator). FFmpeg and FFprobe must be on the `PATH`
+  (Panako decodes through them; ours was FFmpeg 9.0.2).
+- Put the jar in a folder `R` with Panako's documented configuration
+  file beside it (`resources/defaults/config.properties` of the clone)
+  with `STRATEGY=PANAKO`; Panako reads the file beside the jar (check
+  with `panako config`). Run it with Java 11 and the options of its
+  startup script, keeping its preferences and temporary files in a
+  folder `P` of your own:
+
+```sh
+J=/path/to/jdk-11/bin/java
+panako() {
+  "$J" --add-opens=java.base/java.nio=ALL-UNNAMED \
+    --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -server -Xms256m -Xmx256m \
+    -Djava.util.prefs.userRoot=P/prefs/user \
+    -Djava.util.prefs.systemRoot=P/prefs/system -Djava.io.tmpdir=P/tmp \
+    -jar R/panako.jar "$@"
+}
+```
+
+### Settings, store and queries
+
+The defaults (D) are the configuration file as it stands; T' adds
+`PANAKO_HIT_PART_DIVIDER=3 PANAKO_MIN_SEC_WITH_MATCH=0` to every
+`store` and `monitor` call (experiment 0311). With `L` session 97's
+`lists/` folder (written by `unmixdb_truth.py` above) and `W` a work
+folder, `run_setting NAME [KEY=VALUE...]` stores the references into
+`W/NAME/refs` and queries every mix into `W/NAME/out` and `W/NAME/logs`:
+
+```sh
+run_setting() {
+  name=$1; shift
+  mkdir -p "W/$name/out" "W/$name/logs" "W/$name/cache-queries-empty"
+  panako store L/references.txt STRATEGY=PANAKO \
+    PANAKO_LMDB_FOLDER="W/$name/refs" PANAKO_CACHE_FOLDER="W/$name/cache" "$@"
+  while read -r mix; do
+    stem=$(basename "$mix" .mp3)
+    panako monitor "$mix" STRATEGY=PANAKO PANAKO_LMDB_FOLDER="W/$name/refs" \
+      PANAKO_CACHE_FOLDER="W/$name/cache-queries-empty" "$@" \
+      > "W/$name/out/$stem.out" 2> "W/$name/logs/$stem.log"
+    echo "exit $? end" >> "W/$name/logs/$stem.log"
+  done < L/mixes.txt
+}
+run_setting defaults
+run_setting tprime PANAKO_HIT_PART_DIVIDER=3 PANAKO_MIN_SEC_WITH_MATCH=0
+```
+
+The scorer refuses a run unless every mix's log ends `exit 0` and
+holds the duration Panako read (its `to find duration of` line), and
+the output holds every window `monitor` queries in a file that long.
+
+To run several `monitor` loops at once, give each loop its own copy
+of `W/NAME/refs/data.mdb` in a folder of its own: processes sharing one
+LMDB folder ran out of LMDB's readers (`ReadersFullException`; brief
+99, D4). Two stores made of the same files differ slightly (0420), so a
+rerun's counts can differ by a little from ours (0421 measures it).
+
+### Tables
+
+```sh
+python3 -I scripts/analysis/panako_unmixdb.py tables L/truth.tsv \
+  defaults=W/defaults/out:W/defaults/logs tprime=W/tprime/out:W/tprime/logs \
+  --json W/scores.json
+python3 -I scripts/analysis/panako_unmixdb.py compare L/truth.tsv SAMPLE \
+  main=W/defaults/out:W/defaults/logs r1=W/r1/out:W/r1/logs \
+  r2=W/r2/out:W/r2/logs
+```
+
+`SAMPLE` lists the mixes compared, one path per line (ours: every tenth
+line of `mixes.txt`, from the first). R1 queries the sample at the
+defaults again against `W/defaults/refs`, R2 against `W/tprime/refs`
+(the same extraction settings), each into its own `out` and `logs`.

@@ -122,6 +122,7 @@ that holds it.
 - "Session 96" (2026-12-06): the invariant engine's version 1, and what sets its bar at NAS scale. `this file`
 - "Session 97" (2026-12-06): UnmixDB's open half, the first scores a reader can reproduce. `this file`
 - "Session 98" (2026-12-06): a denser reference for the invariant engine; quota 40 confirmed at NAS scale and recommended, opt-in. `this file`
+- "Session 99" (2026-12-06): Panako 2.1 on UnmixDB's open half, beside the two engines. `this file`
 
 
 ## Session 70
@@ -4135,3 +4136,92 @@ start digests. `git status` clean after the final commit.
 | The protocol, quotas 40 and 60 at once, 10 threads each | 77 and 76 minutes |
 | `invariant-nas` sweep, quota 40; quota 60 (16 jobs) | 9:52-13:49; 12:31-16:51 |
 | `scripts/check.sh` (final) | 18:18 |
+
+## Session 99
+
+Brief `docs/brief-99.md` (the prompt, D1-D5, the registration),
+checklist `docs/session-99-checklist.md`, experiments 0420-0422, the
+reproduction note's section "Panako 2.1 beside the engines". Branch
+`s99-panako-unmixdb`, beside session 98 on master. A benchmark session
+under ADR 0026: Panako `f1248f7` unmodified, nothing of it committed.
+
+### What changed
+
+- `scripts/analysis/panako_unmixdb.py` (Panako's `monitor` output and
+  `truth.tsv` scored as 0401 counts, with named differences; refuses
+  incomplete runs and the kept sets) and `test_panako_unmixdb.py`.
+  No Rust code, store, rule or baseline changed.
+- Reviews: Codex `gpt-6.2-sol` (high) before `a142d88` (D5); the
+  numbers check of the documents (below).
+
+### Results (0421, 0422; 3,573 whole plays of 117 recordings)
+
+| | ladder | v0 | Panako D | Panako T' |
+|---|--:|--:|--:|--:|
+| Whole plays found (at 13 for Panako) | 2,368 | 2,796 | 2,505 | 2,543 |
+| Without distortion, of 2,664 | 2,236 | 2,400 | 2,214 | 2,238 |
+| Wrong entries | 0 | 0 | 0 (8 below 13) | 0 (7 below 13) |
+
+Every wrong entry below 13 names Andreas Florin's "Anxious" for its
+Steve Pain remix or the reverse. Panako finds fewer plays than v0 in
+every effect, timescale and speed class within 8%, and more past 8%
+(40-42 of 208 against 14; 36-38 of the 78 within its factor range
+0.8-1.2). Surprises: P5 (bass costs 5.8-6.3 points over all
+timescales) and P6 (plays 8-20% off native found at 46-49% against
+66-67% within 8%, and one play whose truth speed is 0.793 found in 4
+variants, with a printed time factor of 0.83).
+
+### Findings no experiment holds in full
+
+- Two stores of the same 141 files under the same extraction settings differ (4%
+  of prints, 5 files' durations), and both record about 5% less audio
+  than FFprobe gives (0420, D2). Panako's variation between runs starts
+  at the store; its cause was not traced.
+- Processes sharing one LMDB store fail with `ReadersFullException`
+  (D4); one copy of the store per worker avoids it.
+- Repeats on 122 mixes moved 1 play each way (R1, the same store) and
+  none (R2, the other store and a repeated query, so R2 does not
+  isolate the store), while 48-51 mixes printed other rows (0421).
+
+### Handoff
+
+1. Scratch `work/s99/` (main checkout): `run/` (the jar, its
+   configuration, the launcher), `db/` (`refs-defaults`,
+   `refs-tprime`, the worker copies `-w0`..`-w5`, caches), `out/` and
+   `logs/` per run (`defaults`, `tprime`, `r1-defaults`,
+   `r2-defaults-store2`, `selfcheck-monitor`), `scripts/` (`run.sh`,
+   `main.sh`), `lists/` (shards and the sample), `scores/`
+   (`tables.md`, `tables.json`, `compare-defaults.json`),
+   `failed-readers/` (D4's stopped run, unscored).
+2. The kept half (sets 123, 230, 275) is still unextracted; a
+   confirmation there, with Panako beside the engines, is the user's
+   decision (decisions queue item 9).
+3. `scripts/check.sh`: see "Final checks". No crate changed, so no
+   regression was needed.
+
+### Final checks
+
+- `scripts/check.sh` failed one test in this worktree,
+  `catalog::fallback_tests::a_partial_library_scan_never_falls_back_to_all_records`
+  (log `work/s99/logs/check.log`): miette's graphical report wraps
+  the error at 80 columns, and this worktree's path (75 characters,
+  against session 97's 68) moves the break into the phrase the test
+  looks for. This is the defect of the test that session 92 met; it
+  does not depend on this session's changes, and this session writes
+  no code in `crates/`. With `NO_GRAPHICS=1` (miette's plain handler)
+  the test passes, and the whole `scripts/check.sh` is green (every
+  Rust test, 115 Python tests; `work/s99/logs/check-no-graphics.log`).
+  The test should be made independent of the path's length in a
+  session that may change the crates.
+- No crate changed, so no regression was run. `~/.panako` does not
+  exist; nothing was written to the home directory.
+
+### Open questions
+
+- Why two stores of the same files differ, and why some windows of an
+  excerpt fail to match the excerpt itself (D3), would need Panako's
+  code, which ADR 0026 keeps out of these sessions.
+- Panako misses 887 plays (D) with no line naming the right excerpt,
+  339 of them at native speed; whether `monitor`'s 10 s windows (matched
+  spans median 6.4 s) limit it was not tested, since that would tune
+  on UnmixDB.
