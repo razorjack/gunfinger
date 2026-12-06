@@ -264,11 +264,11 @@ its review (engine code identical to `08e1c9f`).
   silent whole plays and the counts without them beside it. No system
   found or held as possible any of them.
 
-## Running (01:30)
+## Running (01:45)
 
-- tmux `s97-runs`: `work/s97/scripts/runs.sh s97-b` (the four registered
-  runs, in order S1, S2, S3, S4; logs `work/s97/logs/run-*.log`, reports
-  in `work/s97/runs/<system>/reports/`).
-- tmux `s97-runsd`: waits for the runs, then `work/s97/scripts/runs-d.sh`
-  (S1 and S3 on the library with the 262-track collection added; logs
-  `work/s97/logs/run-d-*.log`).
+- The numbers check of the documents (Codex `gpt-6.2-sol`, high),
+  read-only.
+- tmux `s97-check`: `scripts/check.sh` early, before the merge (log
+  `work/s97/logs/check-early.log`).
+- Then: wait for session 96 (`work/bin/s96-final/` and a "Session 96"
+  section on master), merge master, final checks (`work/s97/scripts/final.sh`).

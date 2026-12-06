@@ -21,10 +21,10 @@ for scope and rules.
   clusters (D2, D3); review (Codex `gpt-6.2-sol`, high; D5); `fdaa111`
 - [x] 4. The registration, committed before the first scored run
   (`011d1b2`, amended before any run in `fdaa111`)
-- [~] 5. The runs (tmux `s97-runs`) and experiments 0401 and up
-- [~] 5b. (If time allows) the 262-track collection as distractors
-  (stores built; tmux `s97-runsd` queued after the runs)
+- [x] 5. The runs (S1-S4, once each) and experiments 0401, 0402; D6
+- [x] 5b. The 262-track collection as distractors (0403)
 - [x] 6. Lists and the plain truth table under `work/s97/lists/`
 - [x] 7. Reproduction note `docs/research/2026-12-06-unmixdb-reproduction.md`
-- [ ] 8. Roadmap, notes, status; numbers check (review)
+- [~] 8. Roadmap, notes, status, decisions queue item 9 (done); numbers
+  check (Codex, running)
 - [ ] 9. Merge of master after session 96; final checks; `READY-TO-MERGE`
