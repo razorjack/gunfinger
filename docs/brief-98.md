@@ -336,6 +336,12 @@ it leaves the tree with a review.
   margin is reported on the seeds it ran, beside version 1's on the same
   seeds. Quota 30 runs no protocol and no NAS run (R1.2: both protocols
   will not finish by 04:50).
+  Carrying it out killed quota 60's sweep of seed 2026 in its first
+  minute (the index was being built; nothing was written): stopping the
+  first queue's shell closed its tmux session and the run with it. The
+  queue was restarted as `work/s98/nas3.sh` (tmux `s98-nas3`), with that
+  run first; the logs of the killed runs (`nas-quota-60-sweep-2026`,
+  `nas-quota-40-sweep-2031`) were overwritten by their reruns.
 
 ## Running now
 
