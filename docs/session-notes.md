@@ -123,6 +123,7 @@ that holds it.
 - "Session 97" (2026-12-06): UnmixDB's open half, the first scores a reader can reproduce. `this file`
 - "Session 98" (2026-12-06): a denser reference for the invariant engine; quota 40 confirmed at NAS scale and recommended, opt-in. `this file`
 - "Session 99" (2026-12-06): Panako 2.1 on UnmixDB's open half, beside the two engines. `this file`
+- "Session 100" (2026-12-06): the invariant engine past 8% of speed; a search over 0.80-1.30, met for version 1, opt-in. `this file`
 - "Session 101" (2026-12-06): the invariant engine's partners by place and event points refined below a bin, both failed and removed. `this file`
 
 
@@ -4227,6 +4228,87 @@ variants, with a printed time factor of 0.83).
   spans median 6.4 s) limit it was not tested, since that would tune
   on UnmixDB.
 
+## Session 100
+
+Brief `docs/brief-100.md` (the prompt, the state at the start, D1-D11,
+the registration), checklist `docs/session-100-checklist.md`,
+experiments 0430-0435. Other work shared the machine, so every time
+below is indicative only.
+
+### What changed
+
+- Core: `invariant::SpeedRange` (`Ladder`, the default; `Wider(SpeedGrid)`)
+  in `invariant::Options`; `SpeedGrid::new` takes the ladder's grid
+  (0.4 percentage points apart, generated as `speed::ladder_with_extra_rungs` does) over a
+  range within 0.5-2.0 and refuses an empty one; `lines::Fit` and
+  `lines::admitted_slopes`: per asset and window only the slopes that 3
+  hits' own time factors admit are tried (exactly the lines of every
+  slope). The ladder engine, versions 0 and 1 and every default output
+  are unchanged (regressions and identity runs below).
+- Harness: `--invariant-speeds SLOWEST..FASTEST` (with `--engine
+  invariant` or `invariant-nas`; reports under `speeds-.../`, the design
+  text gains `speeds=... fit=admitted`); `sweep --speeds wide|wide-key-lock`
+  and `invariant-nas sweep --speeds` (-20% to +30%); `event-survival
+  --speeds wide` (0.70-1.40); `in_place` searches with the chosen
+  options. The catalog fallback test checks the message, not miette's
+  wrapped report, so it no longer depends on the checkout's path.
+- Reviews (Codex `gpt-6.2-sol`, high): step 2's code before `992b819`,
+  six findings, five taken, one declined (brief D6); the numbers check
+  of the experiments before the final commit (D11).
+
+### Results
+
+| | version 1 | quota 40 | ladder |
+|---|--:|--:|--:|
+| Reach without search: native hits kept at 0.80; 1.30 (turntable) | 0.18; 0.20 | 0.19; 0.18 | |
+| 262, inside (4,080 queries): right kept; new other | all; 0 | all; 0 | |
+| 262, seed 2037 past 8%: turntable; key lock, of 480 | 450; 414 | 451; 430 | 480; 386 (0.70-1.30) |
+| NAS, inside (1,440): right kept; new other | all; 0 | all; **1** | |
+| NAS, strongest class (iii) without; with | 77; 77 | 105; 105 | |
+| NAS, seed 2037: turntable; key lock | 455; 417 | 417; 374 | |
+| UnmixDB, plays past 8% of 208 (without) | 57 (14) | 54 (13) | 10 |
+| Search per query at 262, with over without | 1.21 | 1.75 | 3.81 (302 rungs) |
+| Search per query at NAS, with over without (one thread) | 1.44 (2.06 to 2.97 s) | 1.90 (4.19 to 7.97 s) | |
+
+- Version 1 met every registered bar; quota 40 failed R1(b) at NAS
+  scale by one detection (D10, 0433) and C1 by 1.90 times the search. The option stays, opt-in
+  (decisions queue item 13).
+- The engines' first run of quota 40 on UnmixDB finds fewer plays than
+  version 1 (2,644 against 2,789 without the option): its rule of 100 was set at 262 tracks, and UnmixDB's 40 s excerpts hold fewer event points per second, but the run does not isolate the cause (0434).
+
+### Questions for listening (none answered by agents)
+
+- Bad Company - The Nine and its Evol Intent VIP (verdict `different`):
+  confident on 9 of The Nine's 16 queries past 8% under version 1 (6 under quota 40), as inside; its line runs 0.4% slower than the played file's.
+- Bad Company - Bullet Time (Maldini VIP) [CUT] on The Nine (77 hits
+  under version 1, 105 under quota 40, 2 windows): still the strongest
+  detection without a known relation at NAS scale (as session 98 asked).
+
+### Handoff for the next session
+
+1. Build `work/bin/s100-final/` (the code of `992b819`, equal to
+   `s100-b`; `gunfinger` `028097a1cf65...`, `gunfinger-eval`
+   `7bf6d413ed49...`), FFmpeg 9.0.2. Baselines `session-78-linux` and
+   `session-78-linux-nas`. Builds `s100-start` and `s100-a` deleted.
+2. Stores unchanged (`work/s100/digests-start.txt`, `digests-end.txt`).
+3. Data: `work/s100/reach` (0430), `work/s100/w262` (262 runs, the
+   ladder at 55 extra rungs), `work/s100/nas` (NAS runs), `work/s100/unmix`
+   (UnmixDB), `work/s100/cost` (cost copies), `work/s100/identity`,
+   `work/s100/panels/` (seed 2037's panel, out of `docs/panels/`).
+   Scripts: `work/s100/scripts/registered.py` (R1-R3), `unmix_compare.py`,
+   `cost_table.py`, `reach_table.py`; queues `q262.sh`, `qnas.sh`,
+   `qunmix.sh`, `final.sh`. Renders deleted.
+4. Seed 2037 is now seen at the wide speeds by both profiles at both
+   sizes and by the ladder at 262 tracks; the next fresh sweep seeds are
+   2038 and up.
+5. Next: the user's decisions on items 12 and 13; for reach past
+   0.80-1.30, the band field `f̃1` (looked up in both neighbouring
+   bands, or left out) and a partner box in reference time (0430); a
+   NAS-scale rule that weighs windows, registered on fresh seeds.
+
+### Final checks
+
+FINAL_CHECKS
 ## Session 101
 
 Brief `docs/brief-101.md` (the prompt, the registration R0-R4,

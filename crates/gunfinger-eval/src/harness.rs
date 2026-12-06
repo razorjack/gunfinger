@@ -94,6 +94,13 @@ pub struct SearchOptions {
     /// go to the usual names, so run it in a scratch `--work` directory.
     #[arg(long, global = true, value_name = "RULE")]
     pub invariant_rule: Option<String>,
+    /// With --engine invariant or invariant-nas: fit lines at the ladder's
+    /// grid of speeds (0.4% apart) from SLOWEST to FASTEST, such as
+    /// `0.80..1.25`, in place of the ladder's 0.92 to 1.08 (brief 100).
+    /// Reports go to `speeds-<SLOWEST>-<FASTEST>/` below the profile's
+    /// directory.
+    #[arg(long, global = true, value_name = "SLOWEST..FASTEST")]
+    pub invariant_speeds: Option<String>,
     /// Rungs searched by sweep, scan, robust and regress; the default is
     /// `identify`'s. Reports of other ladders go to `reports/ladder-<name>/`,
     /// so that calibrate and regress read one ladder at a time.
@@ -419,9 +426,18 @@ impl Harness {
     /// variant's directory when one is chosen.
     pub fn invariant_reports(&self) -> PathBuf {
         let reports = self.paths.work.join("reports").join("engine-invariant");
-        match &self.search.invariant_variant {
+        let reports = match &self.search.invariant_variant {
             Some(names) => reports.join(format!("variant-{names}")),
             None => reports,
+        };
+        self.below_invariant_speeds(reports)
+    }
+
+    /// `dir`, or with --invariant-speeds the range's directory in it.
+    fn below_invariant_speeds(&self, dir: PathBuf) -> PathBuf {
+        match &self.search.invariant_speeds {
+            Some(range) => dir.join(crate::invariant::variant::speeds_directory(range)),
+            None => dir,
         }
     }
 
@@ -549,10 +565,11 @@ impl Harness {
             Engine::Ladder => self.paths.work.join("seconds"),
             Engine::Invariant => {
                 let dir = self.paths.work.join("seconds").join("engine-invariant");
-                match &self.search.invariant_variant {
+                let dir = match &self.search.invariant_variant {
                     Some(names) => dir.join(format!("variant-{names}")),
                     None => dir,
-                }
+                };
+                self.below_invariant_speeds(dir)
             }
         };
         match self.other_name() {

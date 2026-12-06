@@ -67,6 +67,10 @@ pub enum Run {
     Sweep {
         #[arg(long, default_value_t = 2026)]
         seed: u64,
+        /// The speeds played, as `sweep --speeds` names them; each but
+        /// the sweep's own adds `-<speeds>` to the report's name.
+        #[arg(long, value_enum, default_value_t = Speeds::Sweep)]
+        speeds: Speeds,
     },
     /// A set's mix searched on the whole index and scored against its
     /// manifest, with the census of its hits.
@@ -163,7 +167,7 @@ pub fn invariant_nas(
                 serde_json::to_string_pretty(&report).map_err(|error| error.to_string())?
             );
         }
-        Run::Sweep { seed } => {
+        Run::Sweep { seed, speeds } => {
             check_panel(harness, *seed)?;
             let clusters = collection.clusters(work)?;
             let plan = Plan::for_seed(&corpus, &clusters, *seed, &harness.paths.panels)?;
@@ -171,7 +175,7 @@ pub fn invariant_nas(
             drop(corpus);
             let options = engine::SweepOptions {
                 seed: *seed,
-                speeds: Speeds::Sweep,
+                speeds: *speeds,
                 same_titles: &harness.same_titles()?,
                 panels: &harness.paths.panels,
                 jobs,
@@ -195,7 +199,10 @@ pub fn invariant_nas(
                 census: scale::sweep_census(&built.index, &search, &renders, jobs)?,
                 missing: built.missing,
             };
-            write_json(&reports.join(format!("sweep-seed-{seed}.json")), &report)?;
+            write_json(
+                &reports.join(format!("sweep-seed-{seed}{}.json", speeds.suffix())),
+                &report,
+            )?;
             engine::print_sweep(&report.sweep);
             print_census("indexed queries", &report.census.indexed);
             print_census("held-out queries", &report.census.held_out);
@@ -302,9 +309,11 @@ pub fn invariant_nas(
     Ok(())
 }
 
-/// The changes the options name, with the bucket limit read off `index`.
+/// The changes the options name, with the bucket limit read off `index`,
+/// and the range of speeds `--invariant-speeds` chose.
 fn search_options(args: &InvariantNasArgs, index: &invariant::Index) -> invariant::Options {
     invariant::Options {
+        speeds: variant::search_options().speeds,
         pitch: match args.pitch {
             Pitch::Free => invariant::PitchRule::Free,
             Pitch::Tied => invariant::PitchRule::Tied,
@@ -334,11 +343,16 @@ struct Changes {
     pitch: &'static str,
     /// The most postings a bucket looked up holds; `null` for every bucket.
     bucket_limit: Option<usize>,
+    /// The range of speeds lines are fitted at, when it is not the
+    /// ladder's (brief 100).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    speeds: Option<String>,
 }
 
 impl Changes {
     fn of(options: &invariant::Options) -> Changes {
         Changes {
+            speeds: options.speeds.design(),
             pitch: match options.pitch {
                 invariant::PitchRule::Free => "free",
                 invariant::PitchRule::Tied => "tied",

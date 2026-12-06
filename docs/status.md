@@ -785,6 +785,29 @@ UnmixDB; no engine changed.
   one LMDB store fail (0420); repeats move single plays, not counts.
 - Final checks are in the notes, section "Session 99".
 
+## 2026-12-06: session 100, the invariant engine past 8% of speed
+
+Brief `docs/brief-100.md`, checklist `docs/session-100-checklist.md`,
+notes "Session 100"; experiments 0430-0435. An opt-in search over a
+wider range of speeds for the invariant engine
+(`--invariant-speeds SLOWEST..FASTEST`); the defaults, versions 0 and 1
+and the ladder are unchanged.
+
+- Without a search, 0.18 or more of the native true hits survive
+  from 0.80 to 1.30, on a turntable and under key lock; the band field
+  `f̃1` and the partner box bound a turntable's reach, the event points
+  found again and the box key lock's (0430).
+- Over 0.80-1.30, version 1 met its registration (0431): no confident answer lost or added inside the old range, the strongest detection without a known relation unchanged at NAS scale, and on
+  fresh seed 2037 past 8% 450 and 414 of 480 queries right (turntable,
+  key lock) at 262 tracks, 455 and 417 at NAS scale, with no confident
+  detection without a known relation, at 1.21 times the search
+  time (0432, 0433). Quota 40 failed two bars at NAS scale: one related
+  detection past the old range's edge became confident, and its search
+  took 1.90 times as long (0433, 0435).
+- On UnmixDB's open half (seen) version 1 finds 57 of the 208 plays past
+  8% (14 before; Panako 40-42) and loses none within 8% (0434).
+- The option stays, opt-in; the decision is the user's (decisions queue
+  item 13). Final checks are in the notes, section "Session 100".
 ## 2026-12-06: session 101, the invariant engine's partners and finer event points
 
 Brief `docs/brief-101.md`, checklist `docs/session-101-checklist.md`,

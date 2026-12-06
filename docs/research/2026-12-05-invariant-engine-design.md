@@ -179,7 +179,7 @@ experiments after them run the ones that passed).
 
 1. Event points refined below one bin and one step (the ladder's
    parabolic refinement), with differences quantised after subtraction.
-   *Measured (`refined`, session 101, 0442-0443, §10): +28% true hits
+   *Measured (`refined`, session 101, 0442-0443, §11): +28% true hits
    at half-bin speeds, 5,100 confident right answers under its own rule
    of 85 but 141 of 419 queries naming a related version; failed its
    registration on that, left the tree (`21e4a7a`).*
@@ -438,7 +438,52 @@ rules are in `docs/calibration.md`. The papers' range (8-20 per second)
 is not where this engine works best at the NAS collection's size, a
 finding of its own.
 
-## 10. Partners and finer places (session 101)
+## 10. Speeds past the ladder (session 100)
+
+Version 0's search took the ladder's 41 speeds, 0.92 to 1.08, as slopes
+(§3, "Matching", step 4), so it could find nothing outside them, though
+its lookup reads the same postings whatever the speed. The papers state
+no search range: Six & Leman (2014) evaluate -16% to +16% and report a
+severe drop past 8% of time-scale change, which they put down to the
+hash's time parameters (§3-4); Six (2021) fits a regression and shows
+queries modified by 84% to 116% (figure 2). The 0.8-1.2 factor range of
+the authors' software is its documented configuration (session 99).
+
+**What bounds the hashes** (experiment 0430, no search). A share of
+0.18 or more of the native true hits survives from 0.80 to 1.30, for turntable
+and key lock, version 1 and quota 40 alike. On a turntable the band
+field `f̃1` sets the reach (a shift of `72 log2 s` bins against bands of
+45 bins changes it for half the triplets at 0.80 and 1.25), then the
+partner box (the two loudest points within 128 steps of the query span
+`128 s` steps of the reference). Under key lock `f̃1` stays; event
+points found again and the box set it. The ratio's near-exact window is
+not a bound (at most 4% of triplets leave it).
+
+**The option** (`invariant::SpeedRange::Wider(SpeedGrid)`, harness
+`--invariant-speeds SLOWEST..FASTEST`; off by default). The ladder's grid,
+0.4 percentage points apart, extended over the range; its speeds within 0.92-1.08 are the
+ladder's bit for bit. A hit already carries its own time factor, the
+triplet's span in the reference over its span in the query (2014,
+§2.6, step 6), read to a step at each end, so good to 1-2% at the usual
+spans: too coarse to fit a line (§5, "The option weighed"), fine for
+choosing slopes. Per asset and window, the group is tried only at the
+grid's slopes that 3 hits or more admit (their spans agree within the
+2 steps `alignment_among` already requires). A slope fewer admit
+cannot hold a line of 3 hits, and the kept slopes keep the grid's
+order, so the lines are exactly those of trying every slope of the
+grid; the acceptance rule, the tolerances and the chains are
+unchanged. With the option off every slope of the ladder is tried as
+before.
+
+**Outcome** (experiments 0431-0435). Over 0.80-1.30 version 1 met its
+registration: the same confident answers inside the old range, the
+strongest detection without a known relation unchanged, most fresh
+queries past 8% answered, 1.21 times the search at 262 tracks and 1.44
+at NAS scale (the ladder: 3.81 times on 302 rungs). Quota 40 failed at
+NAS scale (one related detection, 1.90 times the search). The option
+stays opt-in (decisions queue item 13).
+
+## 11. Partners and finer places (session 101)
 
 The papers leave open which "nearby" points an anchor takes (O11) and
 how far a point's place is refined (O9: 2014's 3 x 3 move gives a whole

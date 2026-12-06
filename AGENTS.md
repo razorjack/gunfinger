@@ -136,7 +136,9 @@ keeps `INVARIANT_RULE_VERSION_0`) and brief 93's opt-in lookup of
 neighbouring classes and bands), `index` files the hashes in
 buckets with the time ratio in the posting, for near-exact lookups, and
 `lines` aligns one asset's hits in one window by trying the ladder's
-speeds as slopes. `index::Builder` builds the index in batches of records, so a
+speeds as slopes, or with `invariant::SpeedRange::Wider` (opt-in,
+session 100) the ladder's grid over a wider range, at the slopes the
+hits' own time factors admit. `index::Builder` builds the index in batches of records, so a
 collection never sits in memory at once; the search runs a query's
 windows on threads. `invariant::Options` holds the opt-in changes of
 session 92, both off by default: `PitchRule::Tied` and a bucket limit
@@ -279,7 +281,11 @@ unless the design is version 1's, `--invariant-rule`
 sets the rule it is measured under, and `event-survival --variants`
 screens several beside version 0, under speed and under five damages
 (briefs 93 and 101); `quota-N` sets the reference's quota per second (brief 98),
-which an invariant index records and its search checks. `scripts/invariant-protocol.sh PROFILE WORK BUILD` (PROFILE
+which an invariant index records and its search checks; the global
+`--invariant-speeds SLOWEST..FASTEST` fits lines over a wider range
+(brief 100; reports under `speeds-SLOWEST-FASTEST/`), and `sweep
+--speeds wide|wide-key-lock` and `event-survival --speeds wide` play
+past the ladder's 8%. `scripts/invariant-protocol.sh PROFILE WORK BUILD` (PROFILE
 `v1`, `v0` or variant names) runs the
 engine's whole 262-track protocol for one profile in a scratch
 directory, derives its rule from the calibration set, and writes the

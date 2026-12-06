@@ -32,7 +32,7 @@ use crate::search::{self, Detection, Line, WINDOW_SECONDS};
 use crate::speed;
 use events::extract_events_in;
 use hash::{EventPoint, Neighbours, TripletHash, triplets};
-use lines::Hit;
+use lines::{Fit, Hit};
 use transform::{Transform, step_count};
 
 /// Steps analysed by one worker at a time: 16 s.
@@ -123,11 +123,121 @@ pub fn fingerprints(events: &[Peak], profile: &Profile) -> Vec<Fingerprint> {
         .collect()
 }
 
+/// The speeds a search fits lines at.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum SpeedRange {
+    /// The ladder's 41 speeds, 0.92 to 1.08 (`speed::ladder`), each tried
+    /// at every asset and window: versions 0 and 1.
+    #[default]
+    Ladder,
+    /// The ladder's grid extended over a range (brief 100). At each asset
+    /// and window only the speeds that the time factors of enough hits
+    /// admit are tried (`lines::Fit::AdmittedSlopes`), which finds the
+    /// lines that trying every speed of the grid would.
+    Wider(SpeedGrid),
+}
+
+/// The speeds of the ladder's grid, a step (0.4%) apart, from `slowest`
+/// to `fastest`: rungs counted from the ladder's first speed, negative
+/// below it, so that the speeds within 0.92 to 1.08 are the ladder's.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SpeedGrid {
+    slowest: f64,
+    fastest: f64,
+    first_rung: i32,
+    last_rung: i32,
+}
+
+impl SpeedGrid {
+    /// Speeds outside this span are refused: a turntable reaches about
+    /// ±50%, and the grid stays a few hundred speeds long.
+    pub const BOUNDS: (f64, f64) = (0.5, 2.0);
+
+    /// The grid's speeds from `slowest` to `fastest`, both within
+    /// `BOUNDS`, `slowest` below `fastest`, with at least one speed of
+    /// the grid between them.
+    pub fn new(slowest: f64, fastest: f64) -> Result<SpeedGrid, String> {
+        let (lowest, highest) = SpeedGrid::BOUNDS;
+        let within = |speed: f64| (lowest..=highest).contains(&speed);
+        if !(within(slowest) && within(fastest) && slowest < fastest) {
+            return Err(format!(
+                "speeds from {slowest} to {fastest}: give two speeds from {lowest} to {highest}, the slower first"
+            ));
+        }
+        let ladder_first = ladder_speeds()[0];
+        // Nominal rungs, with a margin for the division's rounding only.
+        let rung = |speed: f64| (speed - ladder_first) / speed::STEP;
+        let first_rung = (rung(slowest) - 1e-9).ceil() as i32;
+        let last_rung = (rung(fastest) + 1e-9).floor() as i32;
+        if first_rung > last_rung {
+            return Err(format!(
+                "no speed of the grid ({} apart from {ladder_first}) lies from {slowest} to {fastest}",
+                speed::STEP
+            ));
+        }
+        Ok(SpeedGrid {
+            slowest,
+            fastest,
+            first_rung,
+            last_rung,
+        })
+    }
+
+    /// The grid's speeds, slowest first, as `speed::ladder_with_extra_rungs`
+    /// computes them.
+    fn speeds(self) -> Vec<f64> {
+        let ladder_rungs = ladder_speeds().len() as i32;
+        let extra = (-self.first_rung)
+            .max(self.last_rung - (ladder_rungs - 1))
+            .max(0);
+        let wide: Vec<f64> = speed::ladder_with_extra_rungs(extra as u32)
+            .iter()
+            .map(|rung| rung.speed().0)
+            .collect();
+        // `wide[0]` is rung `-extra`.
+        let at = |rung: i32| (rung + extra) as usize;
+        wide[at(self.first_rung)..=at(self.last_rung)].to_vec()
+    }
+}
+
+/// The ladder's speeds, slowest first.
+fn ladder_speeds() -> Vec<f64> {
+    speed::ladder().iter().map(|rung| rung.speed().0).collect()
+}
+
+impl SpeedRange {
+    /// The slopes tried, slowest first, and how a group of hits is fitted
+    /// at them.
+    fn slopes(self) -> (Vec<f64>, Fit) {
+        match self {
+            SpeedRange::Ladder => (ladder_speeds(), Fit::EverySlope),
+            SpeedRange::Wider(grid) => (grid.speeds(), Fit::AdmittedSlopes),
+        }
+    }
+
+    /// The range as reports record it beside `design`; `None` for the
+    /// ladder's, so that version 0's and 1's design texts stay as they
+    /// were.
+    pub fn design(self) -> Option<String> {
+        match self {
+            SpeedRange::Ladder => None,
+            SpeedRange::Wider(grid) => Some(format!(
+                "speeds={}..{}/{} fit=admitted",
+                grid.slowest,
+                grid.fastest,
+                speed::STEP
+            )),
+        }
+    }
+}
+
 /// Opt-in changes to version 0's search (session 92); the default is
 /// version 0.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Options {
     pub pitch: PitchRule,
+    /// The speeds lines are fitted at (brief 100); the ladder's by default.
+    pub speeds: SpeedRange,
     /// Buckets holding more postings than this are not looked up, as the
     /// ladder sets its fullest lists aside (ADR 0014); `None` looks every
     /// bucket up. `Index::fullest_cut` gives the limit for a share of the
@@ -192,11 +302,11 @@ pub fn search_with(
 ) -> Vec<Detection> {
     check_quota(index, profile);
     options.check(profile);
-    let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
+    let (slopes, fit) = options.speeds.slopes();
     let windows = windows_of(fingerprints, profile);
     let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
         let mut hits = hits_of(index, fingerprints, *window, options.bucket_limit);
-        lines::lines(&mut hits, profile, &slopes, options.pitch)
+        lines::lines(&mut hits, profile, &slopes, fit, options.pitch)
     })
     .into_iter()
     .flatten()
@@ -536,7 +646,13 @@ mod tests {
             .flat_map(|(window, fingerprints)| hits_of(&index, fingerprints, *window, None))
             .collect();
         let at_once = search::detections_of(
-            &lines::lines(&mut every_hit, &SMALL, &slopes, PitchRule::Free),
+            &lines::lines(
+                &mut every_hit,
+                &SMALL,
+                &slopes,
+                Fit::EverySlope,
+                PitchRule::Free,
+            ),
             Pass::Invariant,
         );
 
@@ -558,6 +674,111 @@ mod tests {
         assert_eq!(with_defaults, search(&index, &fingerprints, &SMALL, 2));
         assert_eq!(Options::default().pitch, PitchRule::Free);
         assert_eq!(Options::default().bucket_limit, None);
+        assert_eq!(Options::default().speeds, SpeedRange::Ladder);
+        assert_eq!(SpeedRange::Ladder.design(), None);
+    }
+
+    #[test]
+    fn a_wider_range_holds_the_ladders_speeds_and_reaches_its_ends() {
+        let ladder: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
+        let (on_ladder, fit) = SpeedRange::Ladder.slopes();
+        assert_eq!(
+            (on_ladder.as_slice(), fit),
+            (ladder.as_slice(), Fit::EverySlope)
+        );
+
+        let same = SpeedRange::Wider(SpeedGrid::new(0.92, 1.08).unwrap());
+        assert_eq!(same.slopes(), (ladder.clone(), Fit::AdmittedSlopes));
+
+        let wider = SpeedRange::Wider(SpeedGrid::new(0.8, 1.25).unwrap());
+        let (grid, fit) = wider.slopes();
+        assert_eq!(fit, Fit::AdmittedSlopes);
+        assert_eq!(grid.len(), 113);
+        // 1.25 lies between two of the grid's speeds: the last is 1.248.
+        assert!((grid[0] - 0.8).abs() < 1e-9 && (grid[112] - 1.248).abs() < 1e-9);
+        assert!(grid.is_sorted());
+        // The ladder's speeds, bit for bit, in their place.
+        assert_eq!(&grid[30..71], ladder.as_slice());
+        assert_eq!(
+            wider.design().as_deref(),
+            Some("speeds=0.8..1.25/0.004 fit=admitted")
+        );
+    }
+
+    #[test]
+    fn a_grid_holds_only_speeds_within_its_range_and_at_least_one() {
+        let speeds = |slowest, fastest| SpeedGrid::new(slowest, fastest).map(SpeedGrid::speeds);
+        // No speed of the grid between 0.801 and 0.803.
+        assert!(speeds(0.801, 0.803).is_err());
+        // 0.92 lies below the range's start, 0.924 at its end.
+        let one = speeds(0.9200000005, 0.924).unwrap();
+        assert_eq!(one.len(), 1);
+        assert!((one[0] - 0.924).abs() < 1e-9);
+        for refused in [
+            (0.8, f64::MAX),
+            (0.4, 1.2),
+            (1.2, 0.8),
+            (1.0, 1.0),
+            (f64::NAN, 1.2),
+        ] {
+            assert!(SpeedGrid::new(refused.0, refused.1).is_err(), "{refused:?}");
+        }
+        let widest = speeds(0.5, 2.0).unwrap();
+        assert_eq!(widest.len(), 376);
+        assert!((widest[0] - 0.5).abs() < 1e-9 && (widest[375] - 2.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_wider_range_over_the_ladders_speeds_finds_what_the_ladder_finds() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, second, index) = two_tracks(&front_end);
+        let mut query = played(&first, 1.03, 3.0, 30.0, RATE);
+        query.extend(played(&second, 0.98, 5.0, 25.0, RATE));
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+        let same = Options {
+            speeds: SpeedRange::Wider(SpeedGrid::new(0.92, 1.08).unwrap()),
+            ..Options::default()
+        };
+
+        let on_ladder = search(&index, &fingerprints, &SMALL, 2);
+        let admitted = search_with(&index, &fingerprints, &SMALL, &same, 2);
+
+        assert!(on_ladder.iter().any(|found| found.asset == AssetId(0)));
+        assert!(on_ladder.iter().any(|found| found.asset == AssetId(1)));
+        assert_eq!(admitted, on_ladder);
+    }
+
+    #[test]
+    fn an_excerpt_played_past_the_ladder_is_found_only_with_a_wider_range() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        let wider = Options {
+            speeds: SpeedRange::Wider(SpeedGrid::new(0.8, 1.25).unwrap()),
+            ..Options::default()
+        };
+
+        // The synthetic tracks keep fewer hashes when slowed (none at 0.95
+        // on the ladder), so the test plays them faster.
+        for speed in [1.1, 1.2] {
+            let query = played(&first, speed, 4.0, 25.0, RATE);
+            let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+            let at_speed = |found: &&Detection| {
+                found.asset == AssetId(0) && (found.speed.0 - speed).abs() < 0.004
+            };
+
+            let on_ladder = search(&index, &fingerprints, &SMALL, 1);
+            let found = search_with(&index, &fingerprints, &SMALL, &wider, 1);
+
+            assert!(!on_ladder.iter().any(|found| at_speed(&found)), "{speed}");
+            let best = found
+                .first()
+                .unwrap_or_else(|| panic!("nothing found at speed {speed}"));
+            assert!(at_speed(&best), "{best:?} for {speed}");
+            assert_eq!(best.playback, Playback::Turntable);
+            let track_at_start = best.track_start_seconds - speed * best.start_seconds;
+            assert!((track_at_start - 4.0).abs() < 0.2, "{track_at_start} s");
+            assert!(best.evidence.hits >= 6, "{:?}", best.evidence);
+        }
     }
 
     #[test]

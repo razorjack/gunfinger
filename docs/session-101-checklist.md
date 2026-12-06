@@ -23,7 +23,7 @@ for scope and rules.
   tree (`c37114c`, reviewed), `refined` out (reviewed, D10)
 - [~] 5. Experiments 0440-0444, each written before the next; numbers
   check (review)
-- [x] 6. Roadmap, design note (§4, §10), `AGENTS.md`, notes "Session
+- [x] 6. Roadmap, design note (§4, §11), `AGENTS.md`, notes "Session
   101", status
 - [ ] 7. The merge of master after session 100; final checks
   (`check.sh`, both `regress --strict`, the default's reports, digests);

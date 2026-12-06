@@ -92,10 +92,11 @@ impl InPlace<'_> {
             .ok_or("the invariant engine searches the downmix only")?;
         let events = self.front_end.events(samples, jobs);
         let fingerprints = invariant::fingerprints(&events, self.front_end.profile());
-        Ok(invariant::search(
+        Ok(invariant::search_with(
             &self.index,
             &fingerprints,
             self.front_end.profile(),
+            &variant::search_options(),
             jobs,
         ))
     }

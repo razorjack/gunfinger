@@ -53,6 +53,13 @@ const HIT_BINS: f64 = 1.5;
 /// Turntable speeds that shift the spectrum by half a bin more than a
 /// whole number of bins, where a point lies between two bins.
 const HALF_BIN_SHIFTS: [f64; 6] = [-7.5, -3.5, -0.5, 0.5, 3.5, 7.5];
+/// The speeds of `Speeds::Wide` (brief 100), for turntable and key lock
+/// alike: from 0.70 to 1.40, two points apart within 10% of the native
+/// speed and four or five beyond.
+const WIDE_SPEEDS: [f64; 23] = [
+    0.70, 0.75, 0.80, 0.84, 0.88, 0.90, 0.92, 0.94, 0.96, 0.98, 1.00, 1.02, 1.04, 1.06, 1.08, 1.10,
+    1.12, 1.16, 1.20, 1.25, 1.30, 1.35, 1.40,
+];
 /// The widest offset between a render's timeline and the source's that is
 /// looked for, in reference steps.
 const WIDEST_OFFSET_STEPS: f64 = 6.0;
@@ -257,9 +264,27 @@ fn octaves(profile: &Profile) -> usize {
     profile.bins.div_ceil(profile.bins_per_octave as usize)
 }
 
-/// The playbacks measured: the sweep's speeds and the half-bin speeds on
-/// a turntable, in order of speed, then the sweep's speeds under key lock.
-fn playbacks(profile: &Profile) -> Vec<Playback> {
+/// Which speeds the playbacks have.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Speeds {
+    /// The sweep's speeds and the half-bin speeds (experiment 0299).
+    Sweep,
+    /// `WIDE_SPEEDS`, past the ladder's 8% (brief 100).
+    Wide,
+}
+
+/// The playbacks measured, turntable first and in order of speed, then
+/// key lock: with `Speeds::Sweep`, the sweep's speeds and the half-bin
+/// speeds on a turntable and the sweep's speeds under key lock; with
+/// `Speeds::Wide`, `WIDE_SPEEDS` for both.
+fn playbacks(profile: &Profile, speeds: Speeds) -> Vec<Playback> {
+    if speeds == Speeds::Wide {
+        return WIDE_SPEEDS
+            .iter()
+            .map(|&speed| Playback::Turntable(speed))
+            .chain(WIDE_SPEEDS.iter().map(|&tempo| Playback::KeyLocked(tempo)))
+            .collect();
+    }
     let mut turntable: Vec<f64> = SPEEDS_PERCENT
         .iter()
         .map(|percent| 1.0 + percent / 100.0)
@@ -336,11 +361,13 @@ struct Render {
 
 /// The renders measured: every playback undamaged (`playbacks`), then,
 /// with `damages`, each damage at `robust`'s two turntable speeds.
-fn renders(profile: &Profile, damages: bool) -> Vec<Render> {
-    let undamaged = playbacks(profile).into_iter().map(|playback| Render {
-        playback,
-        damage: Damage::None,
-    });
+fn renders(profile: &Profile, speeds: Speeds, damages: bool) -> Vec<Render> {
+    let undamaged = playbacks(profile, speeds)
+        .into_iter()
+        .map(|playback| Render {
+            playback,
+            damage: Damage::None,
+        });
     let measured: &[Damage] = if damages { &Damage::MEASURED } else { &[] };
     let damaged = measured.iter().copied().flat_map(|damage| {
         BASE_SPEEDS.into_iter().map(move |speed| Render {
@@ -406,8 +433,9 @@ impl Mapping {
 
 /// The steps of query time whose points, and whose triplets by their
 /// anchors, are counted: the excerpt less its margins. A margin is longer
-/// than the partner box at the slowest speed (1.11 s of query time) and a
-/// tile together, so a counted anchor's box lies inside the excerpt.
+/// than the partner box at the slowest speed (1.11 s of query time at
+/// 0.92, 1.46 s at `WIDE_SPEEDS`' 0.70) and a tile together, so a counted
+/// anchor's box lies inside the excerpt.
 struct Interior {
     from: f64,
     to: f64,
@@ -433,6 +461,7 @@ pub struct Options<'a> {
     pub profiles: &'a [Profile],
     /// Whether the damages are rendered as well as the playbacks.
     pub damages: bool,
+    pub speeds: Speeds,
     pub jobs: usize,
 }
 
@@ -451,9 +480,10 @@ pub fn run(
         files,
         profiles,
         damages,
+        speeds,
         jobs,
     } = *options;
-    let excerpts = draw(durations, clusters, seed, files);
+    let excerpts = draw(durations, clusters, seed, files, source_needed(speeds));
     if damages && excerpts.len() < 2 {
         return Err(String::from(
             "the blend mixes another recording's excerpt in: measure 2 files or more",
@@ -475,6 +505,7 @@ pub fn run(
             partner,
             &front_ends,
             damages,
+            speeds,
             &dir.join(number.to_string()),
         );
         eprintln!("measured {}", excerpt.asset);
@@ -488,7 +519,7 @@ pub fn run(
         .enumerate()
         .map(|(number, front_end)| {
             let profile = front_end.profile();
-            let conditions: Vec<Condition> = renders(profile, damages)
+            let conditions: Vec<Condition> = renders(profile, speeds, damages)
                 .into_iter()
                 .enumerate()
                 .map(|(position, render)| {
@@ -539,13 +570,25 @@ pub fn run(
     })
 }
 
+/// The source an excerpt needs, in excerpt lengths: the fastest playback
+/// reads 1.08 times the excerpt's length (1.40 times with
+/// `Speeds::Wide`), and a little more is kept.
+fn source_needed(speeds: Speeds) -> f64 {
+    match speeds {
+        Speeds::Sweep => 1.1,
+        Speeds::Wide => 1.42,
+    }
+}
+
 /// One excerpt of each of the first `files` shuffled files that are long
-/// enough and of a recording not drawn yet, away from the file's ends.
+/// enough and of a recording not drawn yet, away from the file's ends,
+/// each with `needed` excerpt lengths of source after its start.
 fn draw(
     durations: &[(String, f64)],
     clusters: &Clusters,
     seed: u64,
     files: usize,
+    needed: f64,
 ) -> Vec<Excerpted> {
     let mut rng = Rng::new(seed);
     let mut shuffled: Vec<&(String, f64)> = durations.iter().collect();
@@ -553,8 +596,7 @@ fn draw(
     let mut taken: BTreeSet<String> = BTreeSet::new();
     let mut excerpts = Vec::new();
     for (asset, duration) in shuffled {
-        // The fastest playback reads 1.08 times the excerpt's length.
-        let needed = 1.1 * EXCERPT_SECONDS;
+        let needed = needed * EXCERPT_SECONDS;
         if excerpts.len() == files || *duration < 4.0 * needed || taken.contains(asset) {
             continue;
         }
@@ -577,6 +619,7 @@ fn measure(
     partner: &Excerpted,
     front_ends: &[FrontEnd],
     damages: bool,
+    speeds: Speeds,
     scratch: &Path,
 ) -> Result<Vec<Vec<Measured>>, String> {
     let source = library.root.join(&excerpt.asset);
@@ -613,7 +656,7 @@ fn measure(
 
     let mut counts: Vec<Vec<Measured>> = front_ends.iter().map(|_| Vec::new()).collect();
     let rendered = scratch.with_extension(Encoding::Lossless.extension());
-    for render in renders(front_ends[0].profile(), damages) {
+    for render in renders(front_ends[0].profile(), speeds, damages) {
         let playback = render.playback;
         let samples = render_samples_as_indexed(
             &source,
@@ -1105,8 +1148,8 @@ mod tests {
 
     #[test]
     fn the_damages_follow_the_playbacks_in_the_order_they_were_registered() {
-        let undamaged = renders(&PROFILE, false);
-        let all = renders(&PROFILE, true);
+        let undamaged = renders(&PROFILE, Speeds::Sweep, false);
+        let all = renders(&PROFILE, Speeds::Sweep, true);
         let names: Vec<&str> = all
             .iter()
             .filter_map(|render| render.damage.name())
@@ -1218,7 +1261,7 @@ mod tests {
 
     #[test]
     fn the_half_bin_speeds_shift_by_half_bins_and_stay_within_the_ladder() {
-        let shifts: Vec<f64> = playbacks(&PROFILE)
+        let shifts: Vec<f64> = playbacks(&PROFILE, Speeds::Sweep)
             .into_iter()
             .filter_map(|playback| match playback {
                 Playback::Turntable(speed) => Some(PROFILE.bins_shifted(speed)),
@@ -1232,6 +1275,33 @@ mod tests {
             let speed = 2.0_f64.powf(half / 72.0);
             assert!((0.92..=1.08).contains(&speed));
         }
+    }
+
+    #[test]
+    fn the_wide_speeds_reach_from_070_to_140_for_turntable_and_key_lock_alike() {
+        let wide = playbacks(&PROFILE, Speeds::Wide);
+        let turntable: Vec<f64> = wide
+            .iter()
+            .filter_map(|playback| match playback {
+                Playback::Turntable(speed) => Some(*speed),
+                Playback::KeyLocked(_) => None,
+            })
+            .collect();
+        let key_lock: Vec<f64> = wide
+            .iter()
+            .filter_map(|playback| match playback {
+                Playback::KeyLocked(tempo) => Some(*tempo),
+                Playback::Turntable(_) => None,
+            })
+            .collect();
+        assert_eq!(turntable, WIDE_SPEEDS);
+        assert_eq!(key_lock, WIDE_SPEEDS);
+        assert!(turntable.is_sorted());
+        assert_eq!((turntable[0], turntable[22]), (0.70, 1.40));
+        assert!(turntable.contains(&1.0));
+        // The source read by the fastest playback fits the draw's margin.
+        assert!(source_needed(Speeds::Wide) > 1.40);
+        assert_eq!(source_needed(Speeds::Sweep), 1.1);
     }
 
     #[test]

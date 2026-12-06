@@ -680,7 +680,7 @@ pub fn run_sweep(
     drop(indexed);
     sweep_on(
         &index,
-        &invariant::Options::default(),
+        &variant::search_options(),
         index_build_seconds,
         &plan,
         library,
@@ -1018,7 +1018,7 @@ pub fn run_scan(
         .collect();
     let (index, _) = build_index(&indexed)?;
     drop(indexed);
-    let search = invariant::Options::default();
+    let search = variant::search_options();
     let left_out = LeftOut { tracks, assets };
     scan_on(&set, set_name, &index, &search, scoring, left_out, jobs)
 }
@@ -1267,13 +1267,7 @@ pub fn cost_of_invariant(
         .collect();
     let (index, _) = build_index(&indexed)?;
     cost("invariant", renders, PROFILE.sample_rate, |samples| {
-        let answer = answer(
-            &front_end,
-            &index,
-            &invariant::Options::default(),
-            samples,
-            1,
-        );
+        let answer = answer(&front_end, &index, &variant::search_options(), samples, 1);
         (Some(answer.analysis_seconds), answer.search_seconds)
     })
 }

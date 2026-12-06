@@ -637,7 +637,9 @@ mod fallback_tests {
         fs::remove_dir_all(dir).unwrap();
         if denied {
             let error = result.err().expect("a partial scan must fail");
-            assert!(format!("{error:?}").contains("explicitly use --store-only"));
+            // The message itself, not the rendered report, which wraps at
+            // 80 columns wherever the checkout's path puts the break.
+            assert!(error.to_string().contains("explicitly use --store-only"));
         }
     }
 }

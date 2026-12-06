@@ -334,13 +334,34 @@ postings a lookup reads at 262 tracks. Then `scripts/invariant-protocol.sh`
   times corrected to the commits'. The decision times before D12 are
   those of the commits that recorded them.
 
+- **D13 (07:48). Master merged** (`0614f9e`, session 100's final state)
+  with `--no-ff`. Document conflicts (`AGENTS.md`, `CLAUDE.md`, the design
+  note, the roadmap, the session notes, the status) are resolved by
+  keeping both, session 100's text first; this session's design-note
+  section becomes §11 and its references follow; the roadmap's "Next"
+  line names the decisions queue's items 12 and 13 (session 100) and
+  `refined`'s new registration. Code merged without a textual conflict;
+  the one interaction is this session's damages test, which now calls
+  `renders(&PROFILE, Speeds::Sweep, ...)` because session 100 added the
+  `Speeds` argument. That adaptation and the damages' interaction with
+  `Speeds::Wide` went to Codex `gpt-6.2-sol` (high) with both briefs
+  before the merge commit. It found no functional defect: against master
+  the staged code holds this session's damages alone, both `Speeds`
+  values append the five damages in `MEASURED` order at 0.95 and 1.03,
+  the source margins cover them, the report pools by damage name, and
+  the ladder and the default profile are unchanged; 11 survival tests
+  pass. One low finding, taken: `event-survival --help` still said three
+  damages (this branch's omission, not the merge's); it now says five
+  (briefs 93 and 101). The merged tree passes fmt, clippy and the
+  workspace tests, except one run of the listening tool's stall test
+  (`a_window_whose_decode_writes_nothing_fails_after_the_stall_timeout`,
+  a 5 s limit; load average about 30 with the review's build beside it),
+  which neither session touched and which passed three times alone.
+
 ## Running now
 
-- 06:33: the numbers check of the documents (Codex; D12). A background watch
-  waits for master's "Session 100" section; then the merge (D12 will
-  record it). The trial merge (scratch worktree, 06:30) found conflicts
-  only in `AGENTS.md`, `CLAUDE.md` and the design note (session 100 also
-  adds a §10, so this session's becomes §11), and one interaction in
-  code: session 100 gave `survival::renders` a `Speeds` argument, so this
-  session's damages test needs `Speeds::Sweep` (tested in the scratch
-  merge: builds, 11 survival tests pass, clippy clean).
+- 07:48: the merge of master (D13): its review (Codex) and the
+  workspace tests of the merged tree. Then the merge commit, the final
+  build `work/bin/s101-final`, `work/s101/final.sh` (both regressions,
+  the identity checks, digests) and `scripts/check.sh` in tmux
+  `s101-final` and `s101-check`, logs in `work/s101/logs/`.
