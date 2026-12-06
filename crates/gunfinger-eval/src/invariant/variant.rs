@@ -1,4 +1,4 @@
-//! The invariant engine's profiles by name (brief 93, session 96).
+//! The invariant engine's profiles by name (brief 93, sessions 96 and 98).
 //! Without `--invariant-variant` the commands run version 1, the default
 //! (`Profile::VERSION_1`), under `INVARIANT_RULE`. `--invariant-variant`
 //! names version 0 (`v0`) or values of the hash's design
@@ -14,11 +14,14 @@ use gunfinger_core::invariant::Profile;
 use gunfinger_core::invariant::hash::{Design, Neighbours};
 
 /// Each name with what it changes of version 0's design, in the order
-/// brief 93 registers them; `query-dense` alone is version 1's design.
-pub const NAMES: [&str; 2] = ["neighbours-band", "query-dense"];
+/// briefs 93 and 98 register them; `query-dense` alone is version 1's
+/// design. `quota-N` stands for any whole number `N` from 1.
+pub const NAMES: [&str; 3] = ["neighbours-band", "query-dense", "quota-N"];
 
 /// The design of `names`, values of version 0's changed one name at a
 /// time. Two names that set one value are refused, as is a name twice.
+/// `quota-N` keeps `N` fingerprints per second in the reference (and in a
+/// query that keeps its quota), where versions 0 and 1 keep 20 (brief 98).
 pub fn design(names: &str) -> Result<Design, String> {
     // Version 0's design named as a variant, so that its measures go
     // where a variant's do.
@@ -37,6 +40,10 @@ pub fn design(names: &str) -> Result<Design, String> {
                 design.query_quota = false;
                 "query quota"
             }
+            _ if name.starts_with("quota-") => {
+                design.quota = quota(name)?;
+                "quota"
+            }
             _ => {
                 return Err(format!(
                     "`{name}` is no variant of the invariant engine; the names are {}",
@@ -50,6 +57,18 @@ pub fn design(names: &str) -> Result<Design, String> {
         set.push(value);
     }
     Ok(design)
+}
+
+/// The `N` of `quota-N`: a whole number from 1, written without a sign or
+/// leading zeros, so that one quota has one name and one report directory.
+fn quota(name: &str) -> Result<usize, String> {
+    let digits = &name["quota-".len()..];
+    match digits.parse::<usize>() {
+        Ok(quota) if quota >= 1 && digits == quota.to_string() => Ok(quota),
+        _ => Err(format!(
+            "`{name}`: a quota is `quota-N` with N a whole number from 1"
+        )),
+    }
 }
 
 /// A rule given as `HITS` (possible from 5 hits fewer, version 0's tier
@@ -168,11 +187,38 @@ mod tests {
         assert!(design("magnitude-none").is_err());
         assert!(design("query-dense+query-dense").is_err());
         assert!(design("louder").is_err());
-        for name in NAMES {
-            assert_ne!(design(name).unwrap(), Design::VERSION_0, "{name}");
+        for name in NAMES.map(|name| name.replace("-N", "-40")) {
+            assert_ne!(design(&name).unwrap(), Design::VERSION_0, "{name}");
         }
         assert_eq!(design("v0").unwrap(), Design::VERSION_0);
         assert!(design("v0+query-dense").is_err());
+    }
+
+    #[test]
+    fn a_quota_is_named_by_its_number_alone() {
+        let denser = design("query-dense+quota-40").unwrap();
+        assert_eq!(denser.quota, 40);
+        assert!(!denser.query_quota);
+        assert_eq!(denser.neighbours, Design::VERSION_1.neighbours);
+        assert_eq!(design("quota-60").unwrap().quota, 60);
+        assert!(design("quota-60").unwrap().query_quota);
+        for refused in [
+            "quota-0",
+            "quota-",
+            "quota-040",
+            "quota-+40",
+            "quota-4.5",
+            "quota-x",
+        ] {
+            assert!(design(refused).is_err(), "{refused}");
+        }
+        assert!(design("quota-30+quota-40").is_err());
+        assert!(
+            design("query-dense+quota-40")
+                .unwrap()
+                .id()
+                .contains(" quota=40/s ")
+        );
     }
 
     #[test]

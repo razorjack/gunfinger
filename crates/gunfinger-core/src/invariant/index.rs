@@ -120,6 +120,10 @@ impl<'a> IntoIterator for Near<'a> {
 }
 
 pub struct Index {
+    /// The reference's quota of the design the postings were made under:
+    /// a search under another quota would read postings its own design
+    /// does not make.
+    quota: usize,
     assets: Vec<IndexedAsset>,
     /// The postings of bucket `b` are
     /// `postings[offsets[b]..offsets[b + 1]]`, ordered by ratio.
@@ -185,6 +189,12 @@ impl Index {
 
     pub fn asset(&self, id: AssetId) -> &IndexedAsset {
         &self.assets[id.0 as usize]
+    }
+
+    /// The fingerprints per second of anchor time the reference kept
+    /// (`Design::quota`) when the postings were made.
+    pub fn quota(&self) -> usize {
+        self.quota
     }
 
     pub fn assets(&self) -> &[IndexedAsset] {
@@ -273,7 +283,9 @@ impl Builder {
 
     pub fn finish(self) -> Index {
         let Builder {
-            mut filed, assets, ..
+            profile,
+            mut filed,
+            assets,
         } = self;
         filed.sort_unstable();
         let mut offsets = vec![0_u32; (1 << (HASH_BITS - RATIO_BITS)) + 1];
@@ -284,6 +296,7 @@ impl Builder {
             offsets[bucket] += offsets[bucket - 1];
         }
         Index {
+            quota: profile.hash.quota,
             assets,
             offsets,
             postings: filed.into_iter().map(|(_, posting)| posting).collect(),

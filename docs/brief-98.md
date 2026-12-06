@@ -133,3 +133,53 @@ The plan overruns the soft end; the cuts are registered in step 2
   (`work/s98/start-regress.sh`, logs `work/s98/logs/start-regress-*.log`).
   Store listings and `docs/pair-verdicts.txt` digested in
   `work/s98/digests-start.txt`.
+
+- **D2 (03:15): step 1's code.** `hash::Design` gains `quota` (the
+  fingerprints the reference keeps per whole second of anchor time; a
+  query too under `query_quota`); versions 0 and 1 keep
+  `FINGERPRINTS_PER_SECOND` (20). `Design::id()` writes the value in
+  place of the constant (`quota=20/s` unchanged for both versions), so
+  every report's design text and an invariant `mixes` report's recorded
+  profile carry it. The index lives only in memory, so "never read under
+  another value" is a check in the code: `invariant::Index` records the
+  quota it was built under (`Index::quota`), and `invariant::search_with`
+  and `invariant::census` panic when the profile's quota differs.
+  `invariant-nas` built its index with `invariant::PROFILE` (version 0's
+  design) whatever profile was chosen; it now builds with
+  `variant::profile()`, which for versions 0 and 1 gives the same
+  postings as before. The harness names the value `quota-N` (`N` a whole
+  number from 1, no sign or leading zero, so that one value has one
+  report directory), combined as `query-dense+quota-40`; such a design
+  is not version 1's, so without `--invariant-rule` it runs under
+  version 0's rule, as every variant of brief 93 did, and the protocol
+  script derives its own rule.
+  How the quota is applied is kept as version 0's: per whole second of
+  anchor time (the anchor's step over 125, truncated), the triplets
+  ranked by the sum of their three linear energies, the earlier of
+  equals kept, and kept in anchor order. At higher values these choices
+  matter less, not more: a second with no more candidates than the
+  quota keeps all of them, so a larger quota only adds triplets (tested),
+  and ties and the second's boundary decide only which of a crowded
+  second's triplets are dropped. About 50 triplets form per second, so a
+  quota of 60 drops triplets only in crowded seconds.
+
+- **D3 (03:10): the review of step 1** (Codex `gpt-6.2-sol`, high, child
+  thread "Review: session 98 step 1 (quota)"). It found no defect in how
+  the quota is applied and no path that changes the ladder's, version
+  0's or the default's output. Five findings: (1) defect, taken:
+  `invariant_protocol.py --check-profile` ignored the quota, so a report
+  of another quota could pass; `label_matches` now compares the
+  label's `quota=N/s` with the profile's (20 where the label has no
+  design text), tested. (2) risk, answered: a second `event-survival
+  --variants` run in one work directory overwrites the first's report,
+  and `robust`, `shared` and the cost reports name their profile by
+  directory only, as every variant's have since brief 93; this
+  session runs each screening in a work directory of its own and copies
+  no report out of its directory without its name. (3) risk, answered:
+  the core's check compares the index with the profile passed, not with
+  the profile the fingerprints were made with; every caller makes both
+  from one profile, and the documented contract ("the index and the
+  fingerprints must come from `profile`") stands. (4) taken: a test of
+  the second's boundary (steps 124 and 125), of equal energies and of
+  the query side at a quota of 1, capped and dense. (5) taken: a comment
+  removed.

@@ -27,8 +27,8 @@ pub const BOX_BINS: u16 = 63;
 /// A triplet spanning fewer steps is not hashed: one step of error would
 /// move its ratio by more than the lookup's window.
 pub const MIN_SPAN_STEPS: u32 = 16;
-/// Fingerprints kept per whole second of anchor time, the upper end of
-/// the 2014 paper's range.
+/// Fingerprints kept per whole second of anchor time in versions 0 and 1,
+/// the upper end of the 2014 paper's range (`Design::quota`).
 pub const FINGERPRINTS_PER_SECOND: usize = 20;
 /// The first point's coarse place: the bins cut into this many bands
 /// (Six & Leman 2014, §2.3).
@@ -72,10 +72,15 @@ const _: () = assert!(BANDS <= 1 << BAND_BITS);
 
 /// How triplets are formed, kept, hashed and looked up. Version 0 is the
 /// design note's (O11-O18); version 1 (session 96) differs in the query
-/// alone; every other value is an opt-in variant (brief 93). None changes
-/// an event point, so a store of version 0's serves each.
+/// alone; every other value is an opt-in variant (briefs 93 and 98). None
+/// changes an event point, so a store of version 0's serves each.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Design {
+    /// Fingerprints the reference keeps per whole second of anchor time
+    /// (O12), and a query too under `query_quota`. It changes the
+    /// postings, so an index records the value it was built with
+    /// (`Index::quota`).
+    pub quota: usize,
     /// Whether a query keeps only its quota's triplets, as the reference
     /// does; without it a query hashes every triplet it forms.
     pub query_quota: bool,
@@ -94,6 +99,7 @@ pub enum Neighbours {
 
 impl Design {
     pub const VERSION_0: Design = Design {
+        quota: FINGERPRINTS_PER_SECOND,
         query_quota: true,
         neighbours: Neighbours::None,
     };
@@ -111,7 +117,8 @@ impl Design {
     /// that differs from version 0's.
     pub fn id(&self) -> String {
         let mut id = format!(
-            "triplets-v0 partners={PARTNERS}/loudest box={BOX_STEPS}x{BOX_BINS} span>={MIN_SPAN_STEPS} quota={FINGERPRINTS_PER_SECOND}/s intervals=/{INTERVAL_CLASS_BINS} bands={BANDS} ratio={RATIO_BITS}bit"
+            "triplets-v0 partners={PARTNERS}/loudest box={BOX_STEPS}x{BOX_BINS} span>={MIN_SPAN_STEPS} quota={}/s intervals=/{INTERVAL_CLASS_BINS} bands={BANDS} ratio={RATIO_BITS}bit",
+            self.quota
         );
         if !self.query_quota {
             id.push_str(" query-quota=none");
@@ -421,8 +428,9 @@ fn partners(points: &[EventPoint], anchor: usize) -> Vec<EventPoint> {
 
 /// `candidates` (in anchor order) less those their second's quota leaves
 /// out: of the triplets whose anchors lie in one whole second, the
-/// `FINGERPRINTS_PER_SECOND` with the most energy stay, the earlier of
-/// equals (Six & Leman 2014, §2.1).
+/// design's `quota` with the most energy stay, the earlier of equals (Six
+/// & Leman 2014, §2.1). A second holding no more candidates than the
+/// quota keeps them all, so a larger quota only adds triplets.
 fn within_quota(candidates: &[(Triplet, f64)], profile: &Profile) -> Vec<Triplet> {
     let second = |triplet: &Triplet| profile.seconds(f64::from(triplet.0[0].step)) as u64;
     let mut kept = Vec::new();
@@ -434,7 +442,7 @@ fn within_quota(candidates: &[(Triplet, f64)], profile: &Profile) -> Vec<Triplet
                 .total_cmp(&same_second[a].1)
                 .then(a.cmp(&b))
         });
-        ranked.truncate(FINGERPRINTS_PER_SECOND);
+        ranked.truncate(profile.hash.quota);
         ranked.sort_unstable();
         kept.extend(ranked.into_iter().map(|position| same_second[position].0));
     }
@@ -664,6 +672,58 @@ mod tests {
     }
 
     #[test]
+    fn a_larger_quota_keeps_more_of_a_seconds_fingerprints_and_drops_none() {
+        let mut points: Vec<EventPoint> = (0..30)
+            .map(|anchor| point(anchor * 2, 100, -50.0 + anchor as f32))
+            .collect();
+        points.push(point(100, 110, -5.0));
+        points.push(point(120, 120, -5.0));
+        let quota = |quota| {
+            reference_triplets(
+                &points,
+                &with(Design {
+                    quota,
+                    ..Design::VERSION_1
+                }),
+            )
+        };
+
+        let twenty = quota(20);
+        let twenty_five = quota(25);
+        assert_eq!(twenty, reference_triplets(&points, &PROFILE));
+        assert_eq!(twenty_five.len(), 25);
+        assert!(twenty.iter().all(|triplet| twenty_five.contains(triplet)));
+        assert_eq!(quota(40), candidates(&points));
+        assert_eq!(quota(60), quota(40));
+    }
+
+    #[test]
+    fn a_quota_counts_by_the_anchors_second_and_keeps_the_earlier_of_equals() {
+        // Four equally loud anchors sharing two partners: steps 122-124
+        // lie in the first second (125 steps), step 125 in the next.
+        let mut points: Vec<EventPoint> = (122..126).map(|step| point(step, 100, -40.0)).collect();
+        points.push(point(150, 110, -5.0));
+        points.push(point(160, 120, -5.0));
+        let capped = with(Design {
+            quota: 1,
+            ..Design::VERSION_0
+        });
+        let dense = with(Design {
+            quota: 1,
+            ..Design::VERSION_1
+        });
+        let anchors = |triplets: Vec<Triplet>| -> Vec<u32> {
+            triplets.iter().map(|triplet| triplet.0[0].step).collect()
+        };
+
+        assert_eq!(candidates(&points).len(), 4);
+        assert_eq!(anchors(reference_triplets(&points, &capped)), [122, 125]);
+        assert_eq!(anchors(triplets(&points, &capped)), [122, 125]);
+        assert_eq!(anchors(reference_triplets(&points, &dense)), [122, 125]);
+        assert_eq!(anchors(triplets(&points, &dense)), [122, 123, 124, 125]);
+    }
+
+    #[test]
     fn the_same_points_played_at_another_speed_give_the_same_hashes() {
         let original = [
             point(10, 100, -20.0),
@@ -708,6 +768,17 @@ mod tests {
         assert_eq!(
             Design::VERSION_1.id(),
             format!("{version_0} query-quota=none")
+        );
+        assert_eq!(
+            Design {
+                quota: 40,
+                ..Design::VERSION_1
+            }
+            .id(),
+            format!(
+                "{} query-quota=none",
+                version_0.replace("quota=20/s", "quota=40/s")
+            )
         );
         let mut variant = Design::VERSION_0;
         variant.query_quota = false;

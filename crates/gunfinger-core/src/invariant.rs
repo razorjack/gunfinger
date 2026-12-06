@@ -149,6 +149,17 @@ impl Options {
     }
 }
 
+/// Panics when `index` was built under another quota than `profile`'s: its
+/// postings are not those `profile`'s design makes, and reports would name
+/// a design the search did not use.
+fn check_quota(index: &Index, profile: &Profile) {
+    assert_eq!(
+        index.quota(),
+        profile.hash.quota,
+        "an index built under one quota is searched under another"
+    );
+}
+
 /// Searches a query's fingerprints for the assets of `index`: every
 /// near-exact hit, aligned on lines per window of query time and asset,
 /// the lines chained across windows. Returns the detections strongest
@@ -169,8 +180,9 @@ pub fn search(
 }
 
 /// `search` with the changes of `options`. The index and the fingerprints
-/// must come from `profile`. Panics when `options` sets a bucket limit and
-/// `profile`'s hash design also reads neighbouring buckets.
+/// must come from `profile`. Panics when the index was built under another
+/// quota, and when `options` sets a bucket limit and `profile`'s hash
+/// design also reads neighbouring buckets.
 pub fn search_with(
     index: &Index,
     fingerprints: &[Fingerprint],
@@ -178,6 +190,7 @@ pub fn search_with(
     options: &Options,
     jobs: usize,
 ) -> Vec<Detection> {
+    check_quota(index, profile);
     options.check(profile);
     let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
     let windows = windows_of(fingerprints, profile);
@@ -301,6 +314,7 @@ pub fn census(
     options: &Options,
     jobs: usize,
 ) -> Census {
+    check_quota(index, profile);
     options.check(profile);
     let windows = windows_of(fingerprints, profile);
     let mut total = Census::new();
@@ -628,6 +642,66 @@ mod tests {
         let (_, _, index) = two_tracks(&front_end);
 
         census(&index, &[], &neighbours, &options, 1);
+    }
+
+    #[test]
+    fn an_index_records_its_quota_and_a_denser_one_holds_more_postings() {
+        let front_end = FrontEnd::new(SMALL);
+        let (_, _, index) = two_tracks(&front_end);
+        let denser = Profile {
+            hash: hash::Design {
+                quota: 60,
+                ..SMALL.hash
+            },
+            ..SMALL
+        };
+        let audio = track(80.0, RATE);
+        let (first, second) = audio.split_at(40 * RATE as usize);
+        let denser_index = Index::build(
+            &[
+                record("first.mp3", first, &front_end),
+                record("second.mp3", second, &front_end),
+            ],
+            &denser,
+        )
+        .unwrap();
+
+        assert_eq!(index.quota(), 20);
+        assert_eq!(denser_index.quota(), 60);
+        assert!(denser_index.posting_count() > index.posting_count());
+    }
+
+    #[test]
+    #[should_panic(expected = "built under one quota is searched under another")]
+    fn a_search_refuses_an_index_built_under_another_quota() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        let denser = Profile {
+            hash: hash::Design {
+                quota: 40,
+                ..SMALL.hash
+            },
+            ..SMALL
+        };
+        let fingerprints = fingerprints(&front_end.events(&first, 2), &denser);
+
+        search(&index, &fingerprints, &denser, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "built under one quota is searched under another")]
+    fn a_census_refuses_an_index_built_under_another_quota() {
+        let front_end = FrontEnd::new(SMALL);
+        let (_, _, index) = two_tracks(&front_end);
+        let denser = Profile {
+            hash: hash::Design {
+                quota: 40,
+                ..SMALL.hash
+            },
+            ..SMALL
+        };
+
+        census(&index, &[], &denser, &Options::default(), 1);
     }
 
     #[test]

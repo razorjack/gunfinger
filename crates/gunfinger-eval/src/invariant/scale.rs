@@ -104,7 +104,8 @@ pub struct Built {
 /// The index of `corpus` (less `excluded`), then of the collection's
 /// indexed files (less `excluded`, by their prefixed names), loading and
 /// hashing `RECORDS_AT_ONCE` of the collection's records at a time on
-/// `jobs` threads.
+/// `jobs` threads, under the chosen profile (`variant::profile()`), whose
+/// quota decides the postings (brief 98).
 pub fn build(
     corpus: &[PeakRecord],
     collection: &Collection,
@@ -112,7 +113,7 @@ pub fn build(
     jobs: usize,
 ) -> Result<Built, String> {
     let started = Instant::now();
-    let mut builder = Builder::new(&PROFILE);
+    let mut builder = Builder::new(&variant::profile());
     let mut sums = RecordSums::new();
     let kept: Vec<PeakRecord> = corpus
         .iter()

@@ -59,11 +59,19 @@ def profile_dir(base, profile):
 
 def label_matches(label, profile):
     """Whether a report's profile label (`events-v0 ...`, with the hash
-    design's text after it when that is not version 0's) is that of PROFILE."""
+    design's text after it when that is not version 0's) is that of PROFILE.
+    A label without the design's text is version 0's, whose quota is 20
+    (`quota-N` names another; brief 98)."""
     names = set(profile.split('+'))
     quota_none = profile == 'v1' or 'query-dense' in names
     neighbours = 'neighbours-band' in names
-    return ('query-quota=none' in label) == quota_none and ('neighbours=' in label) == neighbours
+    quota = next((name[len('quota-'):] for name in names if name.startswith('quota-')), '20')
+    found = re.search(r' quota=(\d+)/s', label)
+    return (
+        ('query-quota=none' in label) == quota_none
+        and ('neighbours=' in label) == neighbours
+        and (found.group(1) if found else '20') == quota
+    )
 
 
 def check_profile(work, profile):
