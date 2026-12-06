@@ -214,6 +214,15 @@ Each session takes the first item it can do without a pending decision.
     UnmixDB 57 of 208 plays past 8% against Panako's 40-42) and failed
     it for quota 40 at NAS scale by one related detection and 1.90
     times the search (0435).
+    *Session 101 (0440-0444):* at quota 40, four choices of partners by
+    place failed the screening against the loudest two (three lost 8-26%
+    of true hits on clean audio, the halves came close but gained too
+    little under damage) and left the tree; event points refined below a
+    bin and a step (`refined`, a store of its own) gave 28% more true
+    hits at half-bin speeds and 5,100 confident right answers under their
+    own rule (85), but 141 of 419 queries named a related version
+    against a bar of 92, and left the tree (`21e4a7a`); at the base's
+    rule of 100 the saved detections give 5,044 and 92 (an analysis).
     *Session 102 (0450-0453):* one threshold of quota-scaled hits
     (58 in 3 windows: 58 hits for version 1, 116 for quota 40) met its
     registration on fresh seeds at 262 tracks and NAS scale (no
@@ -223,9 +232,12 @@ Each session takes the first item it can do without a pending decision.
     statement in `docs/calibration.md`. The ratio to the runner-up
     failed on seen data.
     Next: the user's decision on quota 40 and on the wider range
-    (decisions queue items 12 and 13); then hits per window beside the
-    reports and a rule on the count in each of 3 windows, registered on
-    fresh seeds at NAS scale ("The invariant engine").
+    (decisions queue items 12 and 13); `refined` registered again with
+    its rule fixed before the run (for example A58, `docs/calibration.md`),
+    on fresh data, then at NAS scale (a refined NAS store); hits per
+    window beside the reports and a rule on the count in each of 3
+    windows, registered on fresh seeds at NAS scale ("The invariant
+    engine").
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

@@ -58,6 +58,8 @@ const RIDE_SECONDS: f64 = 3.0;
 const WOW_DEPTH: f64 = 0.002;
 /// A high-pass at 1 kHz, as from a DJ mixer's filter.
 pub(crate) const HIGH_PASS_1K: &str = "highpass=f=1000,highpass=f=1000";
+/// A 12 dB shelf at 100 Hz, as a DJ mixer's bass knob turned up.
+pub(crate) const BASS_BOOST: &str = "bass=g=12:f=100";
 /// FM broadcast processing: slow gain riding, fast compression, then a hard
 /// limiter.
 pub(crate) const BROADCAST: &str = "acompressor=threshold=0.05:ratio=6:attack=20:release=250:makeup=4,acompressor=threshold=0.2:ratio=20:attack=0.5:release=40:makeup=2,alimiter=limit=0.7:attack=0.5:release=20:level=false";
@@ -304,7 +306,7 @@ impl Condition {
     /// Two-pole filters are applied twice for a steep, DJ-mixer-like slope.
     fn filter(self) -> Option<&'static str> {
         match self {
-            Condition::BassBoost => Some("bass=g=12:f=100"),
+            Condition::BassBoost => Some(BASS_BOOST),
             Condition::BassCut => Some("highpass=f=250,highpass=f=250"),
             Condition::LowPass2k => Some("lowpass=f=2000,lowpass=f=2000"),
             Condition::LowPass800 => Some("lowpass=f=800,lowpass=f=800"),
@@ -1141,7 +1143,7 @@ fn resampled(native: &[f32], source_time: impl Fn(f64) -> f64) -> Vec<f32> {
 }
 
 /// 12 dB of hard clipping, as from an overdriven mixer.
-fn clipped(samples: &[f32]) -> Vec<f32> {
+pub(crate) fn clipped(samples: &[f32]) -> Vec<f32> {
     let peak = samples.iter().fold(0.0_f32, |peak, &x| peak.max(x.abs()));
     let scale = 1.0 / peak.max(1e-9);
     samples

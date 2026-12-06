@@ -51,8 +51,8 @@ pub struct EventSurvivalArgs {
     pub files: usize,
     /// Hash designs measured side by side on the same renders: `v0`, or
     /// variant names joined by `+` (`--invariant-variant`), separated by
-    /// commas. The renders then include three damages as `robust` makes
-    /// them (brief 93), and the report is
+    /// commas. The renders then include five damages as `robust` makes
+    /// them (briefs 93 and 101), and the report is
     /// `event-survival-seed-<SEED>-variants.json`.
     #[arg(long, value_delimiter = ',')]
     pub variants: Vec<String>,

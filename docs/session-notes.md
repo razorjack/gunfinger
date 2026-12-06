@@ -124,6 +124,7 @@ that holds it.
 - "Session 98" (2026-12-06): a denser reference for the invariant engine; quota 40 confirmed at NAS scale and recommended, opt-in. `this file`
 - "Session 99" (2026-12-06): Panako 2.1 on UnmixDB's open half, beside the two engines. `this file`
 - "Session 100" (2026-12-06): the invariant engine past 8% of speed; a search over 0.80-1.30, met for version 1, opt-in. `this file`
+- "Session 101" (2026-12-06): the invariant engine's partners by place and event points refined below a bin, both failed and removed. `this file`
 - "Session 102" (2026-12-06): one statement of the invariant engine's rule; quota-scaled hits at 58 met on fresh drum and bass at both sizes, not on UnmixDB. `this file`
 
 
@@ -4327,6 +4328,119 @@ All with build `s100-final`; times indicative (shared machine).
 - `docs/panels/sweep-seed-2044.json` appeared at 07:24 from another
   session's run; session 100 left it untracked and untouched.
 
+## Session 101
+
+Brief `docs/brief-101.md` (the prompt, the registration R0-R4,
+decisions D1-D13), checklist `docs/session-101-checklist.md`,
+experiments 0440-0444. The sixth session of the night's invariant-engine
+run, on branch `s101-partners` beside session 100 on master: every time
+below is indicative only.
+
+### What changed
+
+- `event-survival --variants` renders two more damages after its three,
+  with `robust`'s filter and clipping on its own lossless renders:
+  `bass-boost-12db` and `clipping-12db` (`robust::BASS_BOOST`,
+  `robust::clipped`; D2). The 30 conditions measured before give
+  version 0's and version 1's numbers of 0340 and 0411 exactly. Plain `event-survival` is unchanged.
+- Nothing else: the four partners candidates (`e2f80cb`) and `refined`
+  (`21e4a7a`) were built, reviewed, measured and removed (D9, D10), so
+  the branch's code differs from master's `06dc3f0` by the damages alone.
+- Master merged twice (`8cff221`, session 100's final state; `467a6c0`,
+  its final checks, documents only): the damages test passes
+  `Speeds::Sweep` to session 100's `renders`, and `event-survival
+  --help` names five damages (D13).
+- Reviews (Codex `gpt-6.2-sol`, high): step 2's code before `e2f80cb`
+  (three findings, two taken; D3); step 3's before `21e4a7a` (seven:
+  four taken, one already met by D4, two recorded as risks; D6); the partners' removal before
+  `c37114c` (one, taken; D9); `refined`'s removal before `df3aa09` (two, one taken; D11); the
+  numbers check before the final commit (23 findings, all taken; D12);
+  the merge of master's code interaction before `8cff221` (one low
+  finding, taken; D13).
+
+### Results (0441-0444)
+
+| Against the base `query-dense+quota-40` | S1 damaged | S2 worst clean | half-bin | protocol right; wrong; related |
+|---|--:|--:|--:|--:|
+| `partners-nearest` | -26.2% | -25.7% | -22.2% | |
+| `partners-loudest-nearest` | -17.2% | -18.8% | -15.3% | |
+| `partners-loudest-of-8` | -16.0% | -12.1% | -9.1% | |
+| `partners-halves` | +2.1% | -1.6% | +0.8% | |
+| `refined` (rule 85) | +8.5% | -1.0% | +28.4% | 5,100; 0; 141 |
+| base (0411, rule 100) | | | | 5,018; 0; 87 |
+
+- No choice of partners by place beat the loudest two at a fixed
+  density; position loses to loudness as registered.
+- `refined` passed its screening and P1-P2 and failed P3 (bar 92: 141
+  of 419 queries named a related version). Its strongest false
+  calibration candidate fell from 48 to 42 hits, so its derived rule
+  fell to 85, and the related versions rose with it; at the base's rule
+  of 100 its saved detections give 5,044 right with 92 related (an
+  analysis, `work/s101/at_rule.py`).
+
+### Questions for listening (none answered by agents)
+
+None new.
+
+### Handoff for the next session
+
+1. Build `work/bin/s101-final/` (`8cff221`, whose code equals the
+   head's; `gunfinger` `fff92f5c12a0`, `gunfinger-eval` `baa4afd4c467`). Baselines `session-78-linux`
+   and `session-78-linux-nas`. Builds `s101-a` (`e2f80cb`) and `s101-b`
+   (`21e4a7a`) deleted; the experiments name their commits.
+2. Stores: `work/invariant/peaks-262`, `peaks-nas`, `work/peaks`, the
+   ladder's NAS store and `docs/pair-verdicts.txt` equal their start
+   digests (`work/s101/digests-start.txt`, `digests-end.txt`). Kept for a
+   new registration of `refined`: `work/invariant/peaks-262-refined`
+   (265 records, 5,266,788 event points, as many as version 0's; 1:37 at
+   16 jobs) and `work/s101/invariant-other-refined` (109 files for
+   `shared`). Both need `21e4a7a`'s code (`git revert` of the removal
+   commit, or a cherry-pick of `21e4a7a` onto the then master).
+3. Data: `work/s101/screen` (the partners' screening),
+   `work/s101/screen-refined`, `work/s101/p-refined` (the protocol),
+   the tables `screen_table.md`, `screen_refined_table.md`, and the
+   scripts `screen_table.py`, `at_rule.py`, `run.sh`, `screen.sh`,
+   `refined.sh`, `invariant-protocol.sh` and
+   `invariant-protocol-refined.sh` (the protocol script run from the main
+   checkout; D1, D4). Renders deleted.
+4. A NAS store of refined event points does not exist. Once `21e4a7a`'s
+   code is back: `gunfinger-eval --jobs 32 --invariant-peaks-dir
+   work/invariant/peaks-nas-refined --invariant-variant
+   refined+query-dense+quota-40 invariant-store --sources-from
+   ~/.local/share/gunfinger/nas-dnb-peaks`, run from the main checkout;
+   an estimate from version 0's NAS store (0330: two builds of 1:44:46
+   and 1:18:40, 3.76 GB): about 3 hours and 3.8 GB; what the refinement
+   adds was not measured at that size. Then
+   lift `invariant-nas`'s refusal of `refined` (`commands/invariant_scale.rs`
+   in `21e4a7a`), which guards against a whole-grid NAS store, and pass
+   `--collection-peaks-dir work/invariant/peaks-nas-refined`.
+5. Next, in order: `refined` registered again with its rule fixed before
+   the run (100) on fresh 262-track data, then at NAS scale; the user's
+   decision on quota 40 (decisions queue item 12); a rule that weighs
+   related versions or windows, since 0304's procedure keys on the
+   calibration set's strongest false candidate.
+
+### Final checks
+
+All with build `s101-final`; times indicative (shared machine).
+
+- `scripts/check.sh` green (07:56-08:12: fmt, clippy for both targets,
+  `cargo test --workspace`, the JavaScript and analysis tests, all
+  passing). Only documents changed afterwards.
+- `regress session-78-linux --strict` and `regress session-78-linux-nas
+  --strict` under `work/regress.lock` (08:12-08:18): every report equal
+  to its baseline's apart from timing. The first runs (07:56-08:05)
+  changed no detection but failed on the panels' provenance, because
+  session 102 had left an untracked panel in `docs/panels`; their logs
+  are kept as `*.panels.log` (D14).
+- The reports equal to session 98's (`work/s101/identity.txt`): version
+  1 sweep 2026 and Stakka, version 0 sweep 2026, and
+  `query-dense+quota-40` sweep 2026 under the rule 100,95.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s101/digests-start.txt` equals `digests-end.txt`).
+- Reviews: Codex `gpt-6.2-sol` (high) throughout (D3, D6, D9, D11, D12,
+  D13); no fallback was needed.
+
 ## Session 102
 
 Brief `docs/brief-102.md` (the prompt, the candidates fixed before any
@@ -4347,7 +4461,7 @@ only.
   fresh is evaluated only under the thresholds it registers. No engine,
   harness, report or default changed (D1).
 - Documents: `docs/calibration.md` (A58 as a candidate statement), the
-  design note's §11, the roadmap's item, `CLAUDE.md` item 16.
+  design note's §12, the roadmap's item, `CLAUDE.md` item 16.
 - Reviews (Codex `gpt-6.2-sol`, high): the scoring script before
   `f0997f5` (nine findings, D4) and the mixes and UnmixDB scoring before
   `729d43c` (seven findings, D5), both before anything was scored with

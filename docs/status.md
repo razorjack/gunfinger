@@ -808,6 +808,23 @@ and the ladder are unchanged.
   8% (14 before; Panako 40-42) and loses none within 8% (0434).
 - The option stays, opt-in; the decision is the user's (decisions queue
   item 13). Final checks are in the notes, section "Session 100".
+## 2026-12-06: session 101, the invariant engine's partners and finer event points
+
+Brief `docs/brief-101.md`, checklist `docs/session-101-checklist.md`,
+notes "Session 101"; experiments 0440-0444. Branch `s101-partners`
+beside session 100.
+
+- Four choices of an anchor's partners by place, at quota 40's fixed
+  density, failed the screening against the loudest two (0441): none
+  goes to the protocol; removed.
+- Event points refined below a bin and a step (`refined`, a store of its
+  own) gained 28% true hits at half-bin speeds (0442) and gave 5,100
+  confident right answers under the protocol with no wrong answer, but
+  141 of 419 queries named a related version against a bar of 92 under
+  their lower derived rule (85); removed, the store kept (0443, 0444).
+- The screening gained two damages, a bass boost and clipping; nothing
+  else of the code changed. Master (session 100) merged; final checks
+  in the notes.
 
 ## 2026-12-06: session 102, one statement of the invariant engine's rule
 
