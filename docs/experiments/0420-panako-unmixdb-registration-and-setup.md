@@ -1,0 +1,21 @@
+# 0420: Panako 2.1 on UnmixDB's open half, the registration and the setup
+
+**Question** (brief 99, step 1). How is Panako, the authors' software for the design ADR 0026's invariant engine starts from, run and counted on the public mixes of 0400-0403, with nothing tuned on them?
+**Registered** in `docs/brief-99.md` (`74b10fe`, before any mix was queried). Panako `f1248f7` (session 90's build, unmodified), Temurin 11.0.33.1, FFmpeg 9.0.2; run folder, launcher and configuration as session 90's (brief 99, D1). Library: the open half's 141 reference excerpts; the mixes: 1,212, with 3,573 whole plays of 117 recordings (0400).
+
+| Setting | Keys (all else Panako's documented defaults, `STRATEGY=PANAKO`) | Store |
+|---|---|---|
+| Defaults (D) | `PANAKO_MIN_HITS_UNFILTERED=10`, `_FILTERED=5`, `PANAKO_MIN_SEC_WITH_MATCH=0.2`, `PANAKO_MIN_MATCH_DURATION=3`, `PANAKO_HIT_PART_DIVIDER=5`, factors 0.8-1.2 | `refs-defaults` |
+| T' (0311, tuned on sweep seed 2026 of the private collection) | D with `PANAKO_HIT_PART_DIVIDER=3`, `PANAKO_MIN_SEC_WITH_MATCH=0` | `refs-tprime` |
+
+- **Threshold.** A detection counts at a match score of at least 13 (session 90's S* for both settings, from 0150 and 0311); every printed answer is reported beside. Six & Leman (2014, §2.3) say a threshold of three or four matches suffices; Six (2021) and Panako's documentation name no score threshold (only the `PANAKO_MIN_*` acceptance keys).
+- **The query** (D3). Each mix whole with `monitor` (10 s windows every 5 s, `MONITOR_STEP_SIZE=10`, `MONITOR_OVERLAP=5`), one process per mix, one processor each, the query cache empty: how session 90 queried every mix, and the command Panako's README gives for long audio. Chosen without a scored mix.
+- **Counting** as 0401 (`mixes::score`, every file its own cluster), with six differences named in the brief (the sixth, a tie's rule, added by the review before any table, D5): Panako's detections are single windows (no window condition; wrong detections not comparable, mixes with one are); one level (no possible plays; weak right answers below 13 stand in their place); a score per window as threshold; speed from one window's matched spans (reference over query, 0130's A1); only Panako's output, its logs and `truth.tsv` are read (`scripts/analysis/panako_unmixdb.py`); on a tie of scores the earliest detection is the best.
+
+**Setup checks.**
+- **Stores** (D2, both at once on one processor each, load average 22-31): 141 files each in 2:47 and 2:08 wall (121 s and 105 s user; 0.40 GB resident); LMDB 8.7 and 8.5 MB, caches 4.6 and 4.5 MB. The two stores of the same files under the same extraction settings differ: 127,796 prints and 6,187.9 s of audio against 122,634 and 6,177.5 s; 5 files report other durations (one 43 s and 36 s). FFprobe gives the 141 files 6,501.5 s, so each store records about 5% less audio than the files hold. So Panako's variation between runs (0313) is present already at the store step.
+- **Self-check** on 3 excerpts monitored against their own store: window times are seconds within the window, match times reference seconds (window start plus query time at speed 1); 19 of 24 windows match their own excerpt, 5 print no match.
+- **Concurrency** (D4): 6 processes sharing one LMDB folder failed with LMDB's `ReadersFullException` in 439 of 470 calls; the run was stopped, set aside unscored, and restarted with one byte-identical copy of the store per worker.
+- **Completeness and cost**: all 2,668 `monitor` calls (1,212 per setting, 122 for each repeat) ended `exit 0` with every window of their mix (the scorer refuses a run otherwise); none was run again. Store copies unchanged after the runs (SHA-256), the query cache still empty, nothing in the home directory. 12 workers took 55 min for the main runs and 7 min for the repeats (27,558 s user, 3,901 s system) under a load average of 20-70 from session 98: indicative only.
+
+**Conclusion.** Panako ran unmodified on public data with settings fixed elsewhere; the counting follows 0401 with six named differences (brief 99, D5). Two setup findings stand apart from the scores: stores of the same files differ between runs, and processes sharing one LMDB store fail. Rests on 141 excerpts, 117 of them played.
