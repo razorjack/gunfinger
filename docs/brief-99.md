@@ -302,8 +302,32 @@ to 8%, at 0% 55 of 60 lossless queries; 138 of 154 generated-mix plays,
 
 ## Progress
 
-- **03:10.** Running: tmux `s99-runs` (log `work/s99/logs/main.log`):
+- **03:08.** Running: tmux `s99-runs` (log `work/s99/logs/main.log`):
   both settings over the 1,212 mixes, then R1 and R2. The scoring script
   `scripts/analysis/panako_unmixdb.py` and its test are written,
-  uncommitted; the review (Codex `gpt-6.2-sol`, high) started at 03:10.
+  uncommitted; the review (Codex `gpt-6.2-sol`, high) started at 03:08.
   No mix output has been scored.
+- **D5, the review of the scoring script (03:08-03:12; Codex
+  `gpt-6.2-sol`, high), before its commit and before any table.** It
+  found the columns, time units, threshold and formulas as registered,
+  and ten findings, all taken: (1) completeness is now checked against
+  each call's log (it must end `exit 0`) and the windows `monitor`
+  queries in a file of the duration its log reports (10 s every 5 s,
+  each inside the file), and a run with an incomplete mix is refused,
+  not scored; (2) `compare` keeps every printed row, no-match rows
+  included, from one reading of each run; (3) a row printed twice and a
+  matched span that is empty or outside its window are refused; (4) the
+  speed bins use 0401's test (`abs(speed - 1) <= 0.08`) and Panako's
+  range inclusive, without slack; (5) input paths are checked against
+  the kept sets as given and resolved, before they are read; (6) a whole
+  play is 0401's (labels ending at most 0.5 s after the audio), which
+  gives the same 3,573; (7) the 95th percentile takes 0401's rank
+  (`int(0.95 x (n - 1))`); (8) misses are crossed by timescale and speed
+  as 0401's, and wrong references keep their full path; (9) a test
+  comment fixed; (10) tests of a nonzero speed error, a score of
+  exactly 1, the bins at their limits, a play touched but not
+  overlapped, a missing last window, a failed call and a no-match row
+  that differs. **A difference added to the registration's list**:
+  (6) on a tie of scores the best detection is the earliest; 0401's
+  harness takes the last of equal hits, so a tie can give another
+  speed and position error.
