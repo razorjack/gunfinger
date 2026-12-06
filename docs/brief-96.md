@@ -121,6 +121,150 @@ final checks.
   digested at the start in `work/s96/digests-start.txt` (compared again
   at the end).
 
+- **D2 (01:00): step 1's three fixes.** (a) `seconds --engine invariant`
+  refuses a report that does not lie in the directory these options make
+  `mixes` write to (`Harness::reports()`), since the saved mixes report
+  records neither its profile nor its rule and `seconds` levels its
+  detections under the current rule; a check, not a rename, so that no
+  score is written under another profile's name (test
+  `a_report_is_read_only_from_the_directory_these_options_write`). (b)
+  `event-survival` pools and prints only the kinds of playback that ran
+  (`survival::pooled_kinds`, tested). (c) `invariant-other-store` and
+  `in_place::build_other_store` leave the tree; `invariant-store
+  --sources-from` with `--invariant-peaks-dir` naming the destination is
+  the one route (it refuses a destination inside the ladder's store or the
+  library, refuses a store holding ladder records, and re-checks each file
+  after decoding). The existing `work/s91/invariant-other` keeps serving
+  the protocol's shared runs: its records are the same format and
+  identifier.
+- **D3 (01:00): how version 1 becomes the default.** Core:
+  `hash::Design::VERSION_1` (version 0 with `query_quota: false`),
+  `invariant::Profile::VERSION_1`, `confidence::INVARIANT_RULE` now 50
+  hits in 3 windows, possible 45 (0343), and version 0's rule kept as
+  `INVARIANT_RULE_VERSION_0` (40, 35). `invariant::design(&Design)`
+  replaces `hash::design()`; its text for version 0 is unchanged, and for
+  version 1 it is the text `query-dense`'s reports carried. Harness:
+  `variant::profile()` defaults to version 1; `--invariant-variant v0`
+  names version 0. The names of brief 93 still change version 0's design
+  (so `query-dense` alone is version 1's design, `neighbours-band` is
+  version 0 with neighbours). A named design other than version 1's is
+  measured under version 0's rule unless `--invariant-rule` is given, so
+  every command line of sessions 89-95 that named a variant or `v0`
+  without a rule keeps its rule; the one command line whose meaning
+  changes is `--invariant-variant query-dense` without a rule (rule 40
+  before, 50 now). The plain `event-survival` keeps measuring version 0's
+  hashes (a front-end measurement since 0299; conservative). The ladder
+  engine and the product's code paths do not change; the product binary
+  changes only because the core's invariant constants did.
+- **D4 (01:00): `invariant-nas` takes the profile.** It used to refuse
+  `--invariant-variant` and `--invariant-rule`. Now it takes both: reports
+  go to `engine-invariant/[variant-NAMES/]library-NAME/` (as
+  `Harness::reports()` orders them), and its census and cost runs hash the
+  query with the chosen profile (they used version 0's directly; the sweep
+  and scans already did). The index is built from the records as before
+  (the reference side is the same for every design).
+- **D5 (01:00): step 4's measurement is code, reviewed with steps 1-2.**
+  `invariant-nas specificity [--ladder-index FILE]`
+  (`invariant::specificity`): values of the 25-bit triplet hash used
+  (a bucket's run of one ratio is one value), postings per value, the
+  share in the fullest 1% and 10% of used values, Shannon and collision
+  entropy, and the expected postings of an exact lookup (`sum n^2 / N`);
+  with `--ladder-index`, the same for the ladder's 21-bit pair hash from
+  its saved index, loaded read-only with `saved::load(path,
+  &saved::provenance(path))`. A separate report (`hash-specificity.json`)
+  so that `index-stats.json` does not change.
+- **D6 (01:04): reproduction checks started before the review** (they
+  do not feed back into the code): the protocol for the default
+  (`scripts/invariant-protocol.sh v1 work/s96/p-v1 work/bin/s96-a 16`,
+  which now takes `v1` for the default and passes `--invariant-variant v0`
+  for `v0`), and version 0 by name (`work/s96/v0-check.sh`: the
+  262-track sweep of seed 2026 and three scans, and the NAS sweep of seed
+  2031 against session 95's report). If a review fix changes any output
+  path, they run again.
+
+## Step 3a: the classes, fixed before any run of step 3 (01:22)
+
+Written before any run of step 3: version 1 has not run at NAS scale,
+and sweep seeds 2033 and 2034 have not been drawn, rendered or searched.
+The only data read to fix them are the ladder's NAS-scale sweeps of
+seeds 2026, 2031 and 2032 (`work/baselines/session-78-linux-nas/`,
+`work/s95/w/reports/library-nas-dnb-peaks/`), for the number N below.
+
+**The classes are bookkeeping, not verdicts.** They sort detections by
+what is on record about the pair; none says whether two recordings share
+audio, which only listening settles.
+
+A detection is *of another recording* when it is not right by the
+report's own scoring:
+- in a sweep: a detection of an indexed query with neither `correct`
+  (the played file's cluster) nor `same_title` (ADR 0022), and every
+  detection of a held-out query;
+- in a scan: a detection among the scorer's wrong identifications and
+  false candidates whose file lies in the cluster of no file credited to
+  a referenced track of that mix (so the played recording found at
+  another time is not counted).
+
+Clusters are the NAS clusters (`work/reports/library-nas-dnb-peaks/duplicate-clusters.json`);
+a file in no cluster is its own. The *pair* of a detection is the played
+file's cluster and the detected file's cluster (in a scan, the detected
+file and the tracks of the mix: the pair is recorded if it is recorded
+with any referenced track's credited file).
+
+- **Class (i), credited**: right by the report (one cluster, or a
+  same-title credit). Already counted as right; not a detection of
+  another recording.
+- **Class (ii), related by record**: of another recording, and either
+  (a) `docs/pair-verdicts.txt` holds a line (either verdict) for a file
+  of one cluster and a file of the other; or (b) the two clusters hold
+  files of two different recordings of one family of a shared panel
+  (`docs/panels/shared-material-seed-2026.json`,
+  `shared-material-2-seed-2026.json`: the families' recording lists only,
+  no detections of any half); or (c), for the invariant engine's
+  detections only, the ladder at NAS scale holds at least **N = 60 hits**
+  on a detection of a file of the detected cluster for the same query (a
+  sweep: the same file, start and speed; a scan: the same mix, with a
+  time span that overlaps the invariant detection's).
+- **Class (iii), no known relation**: of another recording and not class
+  (ii).
+
+For the ladder's own detections, clause (c) does not apply (the ladder
+cannot witness itself): its class (ii) is (a) or (b) only.
+
+**Why N = 60.** It is the ladder's possible tier (`MIN_POSSIBLE_HITS`,
+ADR 0006), the level at which the ladder shows evidence at all, set at
+262 tracks as about twice its strongest unrelated false candidate. In the
+seen NAS-scale sweeps (2,160 queries), the ladder's strongest detection
+of another recording without a record relation (a or b) has a median of
+9-10 hits per query and a 99th percentile of 39-66; it reaches 40 hits on
+53 queries, 60 on 16, 100 on 1 and 200 on none. So 60 lies in the top 1%
+of what the ladder finds on a query without a recorded relation, where
+chance alone rarely reaches. The conservative direction is a higher N
+(more detections stay in class iii, so the rule derived against class iii
+can only be higher); 200 (the ladder's confident rule) would leave clause
+(c) nearly empty, and 40 would admit a twentieth of chance's top. 60 is
+the ladder's own documented threshold, not one tuned to these data.
+
+**Measures for 3b and 3c**, per engine and run: the weakest right
+answer (per indexed query its strongest right detection, the weakest over
+queries with one; misses counted apart); the strongest class (ii) and
+class (iii) detections (hits, windows, names); the margins weakest right
+over each; the null: per query, the strongest class (iii) detection
+(0 if none), its distribution (median, 90th and 99th percentiles,
+largest), indexed and held-out queries apart.
+
+**Version 1's rule at NAS scale (3b)**, by 0304's procedure against class
+(iii) only, from version 1's runs on the seen data (sweeps 2026, 2031,
+2032 and the three development scans at NAS scale): confident at twice the
+strongest class (iii) detection (whatever its windows), rounded up to a
+multiple of 5, in 3 windows; if that reaches the weakest right answer,
+the geometric mean of the two, rounded, and the collision noted
+(`scripts/analysis/invariant_protocol.py`'s rule); possible tier 5 hits
+below. Then what it does to class (ii): which class (ii) detections it
+makes confident. The script is `work/s96/classes.py`.
+
 ## Running now
 
-Nothing yet.
+- tmux `s96-proto`: the protocol for version 1, log
+  `work/s96/p-v1/logs/queue.log`, out `work/s96/logs/proto-v1.out`.
+- tmux `s96-v0check`: `work/s96/v0-check.sh`, log `work/s96/logs/queue.log`.
+- The review of steps 1, 2 and 4's code (Codex).
