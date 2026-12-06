@@ -4289,7 +4289,8 @@ below is indicative only.
 1. Build `work/bin/s100-final/` (the code of `992b819`, equal to
    `s100-b`; `gunfinger` `028097a1cf65...`, `gunfinger-eval`
    `7bf6d413ed49...`), FFmpeg 9.0.2. Baselines `session-78-linux` and
-   `session-78-linux-nas`. Builds `s100-start` and `s100-a` deleted.
+   `session-78-linux-nas`. Builds `s100-start`, `s100-a` and
+   `s100-b` (equal to `s100-final`) deleted.
 2. Stores unchanged (`work/s100/digests-start.txt`, `digests-end.txt`).
 3. Data: `work/s100/reach` (0430), `work/s100/w262` (262 runs, the
    ladder at 55 extra rungs), `work/s100/nas` (NAS runs), `work/s100/unmix`
@@ -4308,7 +4309,24 @@ below is indicative only.
 
 ### Final checks
 
-FINAL_CHECKS
+All with build `s100-final`; times indicative (shared machine).
+
+- `scripts/check.sh` green (06:15-06:35: fmt, clippy for both targets,
+  `cargo test --workspace`, the JavaScript and analysis tests, all
+  passing). No code changed afterwards.
+- `regress session-78-linux --strict` and `regress session-78-linux-nas
+  --strict` under `work/regress.lock`: every report equal to its
+  baseline's apart from timing.
+- The default's reports equal to session 96's apart from timings
+  (`work/s100/identity.txt`): version 1 sweep 2026 and Stakka, version 0
+  sweep 2026 and Stakka at 262 tracks, version 1 NAS sweep 2031.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s100/digests-start.txt` equals `digests-end.txt`).
+- Reviews: Codex `gpt-6.2-sol` (high) for the code (D6) and for the
+  numbers (D11); no fallback was needed.
+- `docs/panels/sweep-seed-2044.json` appeared at 07:24 from another
+  session's run; session 100 left it untracked and untouched.
+
 ## Session 101
 
 Brief `docs/brief-101.md` (the prompt, the registration R0-R4,
