@@ -119,6 +119,7 @@ that holds it.
 - "Session 93" (2026-12-05): the invariant engine's first registered variants, and `query-dense` recommended as version 1. `this file`
 - "Session 94" (2026-12-05): a confirmation pass for the invariant engine, measured, failed at NAS scale and removed. `this file`
 - "Session 95" (2026-12-05): the confirmation pass as a revised candidate with a share condition and 2 windows, failed on fresh panels and removed. `this file`
+- "Session 96" (2026-12-06): the invariant engine's version 1, and what sets its bar at NAS scale. `this file`
 
 
 ## Session 70
@@ -3768,3 +3769,136 @@ the session.
 | Candidate, `invariant-nas sweep` (2031, 2032) | 3:39, 3:14 |
 | `robust` of seed 2031: ladder, version 0, candidate | 5:44, 1:48, 1:55 |
 | `scripts/check.sh` (final) | 12:40 |
+
+## Session 96
+
+Brief `docs/brief-96.md` (the prompt, the state at the start, the
+decisions D1-D9, the classes of step 3a, the rule and registration
+R1-R3), checklist `docs/session-96-checklist.md`, experiments
+0390-0393. The sixth session of the invariant engine, the first of an
+overnight run, beside session 97 (a public-dataset evaluation in its own
+worktree) on the same machine: every time below is indicative only.
+
+### What changed
+
+- Core: `hash::Design::VERSION_1` and `invariant::Profile::VERSION_1`
+  (version 0 with `query_quota: false`); `confidence::INVARIANT_RULE` is
+  version 1's (50 hits in 3 windows, possible 45; 0343) and
+  `INVARIANT_RULE_VERSION_0` version 0's (40, 35); `invariant::design(&Design)`
+  replaces `hash::design()` (version 0's text unchanged). The product
+  binary changed only by these constants; no product path reads them.
+- Harness: version 1 is the default of every invariant search;
+  `--invariant-variant v0` runs version 0 under its rule, reports under
+  `variant-v0/` (brief D3). `invariant-nas` takes `--invariant-variant`
+  and `--invariant-rule` (reports under `engine-invariant/variant-NAMES/library-NAME/`),
+  hashes its census and cost queries with the chosen profile, refuses a
+  bucket limit with neighbouring lookups, and gains `specificity
+  [--ladder-index FILE]` (`invariant::specificity`, D5). An invariant
+  `mixes` report records the profile and rule it was made under, and
+  `seconds` scores an invariant report only under its own options (D7).
+  `event-survival` pools only the kinds that ran. `invariant-other-store`
+  left the tree: `--invariant-peaks-dir DIR invariant-store --sources-from
+  STORE` is the one route (D2).
+- `scripts/invariant-protocol.sh` takes `v1` (the default), `v0` or
+  variant names and checks the calibration sweep's recorded profile.
+- Documents: the design note's §8 "Version 1", `docs/calibration.md`,
+  `AGENTS.md`, the roadmap.
+- Review (Codex `gpt-6.2-sol`, high): the code of steps 1, 2 and 4 before
+  `5339230`, eight findings, all taken or answered (brief D7).
+
+### Results
+
+| | Ladder | Version 0 | Version 1 |
+|---|--:|--:|--:|
+| 262-track protocol: right; wrong; related of 419 (0390) | 5,170; 0; 105 | 4,950; 0; 149 | 5,000; 0; 147 |
+| NAS, seen data: weakest right over strongest class (ii) (0391) | 2.28-2.72 | 0.55-0.67 | 0.53-0.58 |
+| The same over strongest class (iii) | 6.67-9.26 | 0.97-1.61 | 1.00-1.68 |
+| NAS, seeds 2033, 2034: right of 540 (0393) | 540, 540 | 538, 539 | 540, 538 (rule 67); 540, 539 (rule 50) |
+| Confident class (iii); class (ii) | 0; 9 + 0 | 0; 7 + 6 | 0; 9 + 7 |
+| Bits per lookup in effect, of those on paper (0392) | 17.3 of 21 | 15.7 of 25 | 15.9 of 25 |
+
+- The classes (bookkeeping, not verdicts): (ii) a verdict line, a shared
+  panel's family, or the ladder at 60 hits or more on the same pair and
+  query; (iii) none of these. At NAS scale the invariant engine's top
+  detections of another recording are class (ii); class (iii) stays at or
+  below the weakest right answers, and above 40 hits only in 2 windows.
+- Version 1's NAS rule by 0304's procedure against class (iii): 67 in 3
+  windows (a collision; the geometric mean of 77 and 58). Registered R1
+  (no confident class iii) held on both fresh seeds; R2 (none of version
+  0's answers lost) failed on seed 2034: Bad Company - The Fear at -8%,
+  62 hits. The NAS-scale rule stays open; version 1 keeps its 262-track
+  rule, under which both fresh seeds met R1 and R2.
+
+### Questions for listening (none answered by agents)
+
+Every class (ii) pair the invariant engine detected in this session's
+runs, strongest first (version 1's hits; the ladder's on the same pair):
+- Bad Company - The Nine (three rips) and Bad Company - The Nine (Evol
+  Intent VIP) (202; 314; confident under version 1 on 33 queries of
+  seeds 2031-2034, at 50 on the seen seeds and 67 on the fresh, the
+  ladder on 10). Verdict `different`.
+- Aphrodite - Cool Rock Stuff and Mobb Deep vs Urban Takeover - Cool
+  Rock Shook Ones (104; 282). Verdict `different`.
+- Konflict - Pendulum and Paragliders - Share Of Bitterness (Konflict
+  Remix) (73; 155). Verdict `different`.
+- Bad Company - The Nine and The Nine (ChaseR Bootleg) (53; 122).
+- In the Nocny scan, Klute - We R The Ones (Klute Remix) (44 and 19; 116
+  and 96) and Mampi Swift - 2000 (38; 197); in the Stakka scan, Kemal &
+  Rob Data - Star Trails (Synergy Remix) (34; 79) and the Stakka remix
+  of Clockwork (25; 94); in the 2003 scan, Digital & Spirit - Phantom
+  Force (Fracture's Astrophonica Edit) (21; 118) and Phantom 2018 (14;
+  146). Verdicts `different`, or the Clockwork panel's family.
+- By the ladder at 60 or more on the same query: Item Code - Protection
+  (IBS Faction VIP) and Item Code - Protection (37; 70); Bad Company -
+  The Nine and Bad Company - Bullet Time (Maldini VIP) [CUT] (33; 64);
+  Ant Miles - China Town and Ant Miles - Sea Of Chaos, two rips (26; 119).
+- Weaker, by record: Aphrodite - Wikki Wikki and Aphrodite - Def Jammer,
+  two rips (18; 51); Ed Rush & Optical - Dozer and its 2025 Notjamie
+  Bootleg (16; 28); Bad Company - China Cup and four files of The Nine
+  (13; 16, one shared panel's family); DJ Trace - Sonar and its Mark
+  System Revision (13; 22); Aphrodite - Wobble and Aphrodite - Tower
+  Bass, two rips (12; 17); Aphrodite - Stalker and its album version (8;
+  53).
+- Also asked: Aphrodite - Karma Sutra and Aphrodite - Hazey Bass (class
+  iii here: 46-56 hits in 2 windows; the ladder 59-61), and Absolute Zero
+  & Subphonics - The Code against its Usual Suspects remix (42, class
+  iii).
+
+### Handoff for the next session
+
+1. Build `work/bin/s96-final/` (the code of `5339230`; `gunfinger`
+   `b2199f06f606...`, `gunfinger-eval` `d40a55b4337c...`), FFmpeg 9.0.2.
+   Baselines `session-78-linux` and `session-78-linux-nas`. Builds
+   `s96-a` and `s96-b` deleted (`s96-b` equals `s96-final`).
+2. Stores unchanged: `work/invariant/peaks-262/`, `work/invariant/peaks-nas/`,
+   the ladder's stores, `work/peaks`, the NAS clusters and
+   `docs/pair-verdicts.txt` (digests `work/s96/digests-start.txt`, `-end.txt`).
+3. Data: `work/s96/p-v1` (the protocol of version 1), `work/s96/nas`
+   (version 1 at NAS scale on seeds 2026, 2031, 2032 and the three scans;
+   `hash-specificity.json`), `work/s96/fresh` (all three engines on seeds
+   2033 and 2034; its copy of the ladder's saved index deleted),
+   `work/s96/panels/` (sweep panels 2026 and 2031-2034, kept out of
+   `docs/panels/`), `work/s96/v0`, `v0b`, `v1b` (the identity checks).
+   Scripts: `work/s96/classes.py` (the classes; `table CONFIG`),
+   `registration.py`, `same.py`, `seen.json`, `fresh.json`, the queues
+   `nas-v1.sh`, `fresh.sh`, `final.sh`. Renders deleted.
+4. Seeds 2033 and 2034 are now seen by both versions at NAS scale; the
+   next fresh sweep seeds are 2035 and up.
+5. Next for the engine: a rule that weighs windows at NAS scale (class
+   iii above 40 hits had 2 windows in every run), registered on fresh
+   seeds; listening to the class (ii) pairs above; then more true aligned
+   hits per right answer (0392's conclusion).
+
+### Final checks
+
+FINAL_CHECKS
+
+### Times on the Linux machine (indicative only: session 97 shared the machine)
+
+| Run | Time |
+|---|--:|
+| The protocol of version 1, 16-24 threads | 41 minutes |
+| `invariant-nas` sweep, version 1 (2026, 2031, 2032); a scan | 4:42, 3:28, 5:28; 1:32-1:47 |
+| `invariant-nas specificity` with the ladder's index | 1:10 |
+| Fresh seed: ladder 262; ladder NAS; version 0; version 1 | about 2, 6, 2, 4 minutes |
+| `scripts/check.sh` (final) | 21:42 |

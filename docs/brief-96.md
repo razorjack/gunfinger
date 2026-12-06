@@ -230,6 +230,22 @@ final checks.
   they derive the rule and score nothing against a registration, and they
   run again if the protocol's remaining reports call for a fix.
 
+- **D10 (02:12): the outcome by 3d.** On seeds 2033 and 2034, run once
+  with build `s96-b` (`work/s96/registration.txt`): R1 held (no confident
+  class iii on either seed, at 67 or at 50); R2 failed on seed 2034
+  (version 1 538 against version 0's 539: Bad Company - The Fear at -8%,
+  62 hits in 3 windows, below 67); R3: every confident class (ii)
+  detection is The Nine's Evol Intent VIP on The Nine's queries (9 and 7;
+  the ladder 246-314 and 168-237 on the same queries). So, as fixed in
+  advance, version 1 stays the default under its 262-track rule, the
+  NAS-scale rule stays open, and `docs/calibration.md` records the failure
+  rather than a rule (experiment 0393). Nothing was changed after the
+  runs.
+- **D11 (02:13): experiment numbers.** 0392 is the hash's specificity
+  (step 4; its data was gathered at 01:36, before the fresh runs) and
+  0393 the fresh seeds' outcome, so that each experiment was written
+  before the next one's runs began.
+
 ## Step 3a: the classes, fixed before any run of step 3 (01:22)
 
 Written before any run of step 3: version 1 has not run at NAS scale,
@@ -365,6 +381,7 @@ open. The rule and the classes do not change after the fresh runs.
 
 ## Running now
 
-- tmux `s96-fresh` (from 01:48): `work/s96/fresh.sh`, step 3c's runs
-  on seeds 2033 and 2034 (build `s96-b`, the code of `5339230`), log
+- tmux `s96-final`: `work/s96/final.sh` (`scripts/check.sh` passed;
+  both `regress --strict` runs under the lock), log
   `work/s96/logs/queue.log`.
+- The numbers check of experiments 0390-0393 (Codex).

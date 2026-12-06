@@ -46,7 +46,12 @@ tier is 5 hits below the rule, set mechanically, not by 0304's judgment
 of documented relations. Under it, at 262 tracks, version 1 gave 5,000
 right answers on the panels with exact truth, 0 wrong, and 147 of 419
 shared-panel queries naming a related version (0343). At the NAS
-collection's size the rule is open (session 96, step 3).
+collection's size the rule is open: session 96 derived 67 hits in 3
+windows (possible 62) by the same procedure against detections of
+recordings with no known relation (0391), and it failed its registration
+on fresh sweep seeds by one query, a right answer of 62 hits that version
+0's rule keeps (0393), while no detection without a known relation was
+confident under it or under 50.
 
 ### Version 0's rule (session 91)
 

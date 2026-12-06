@@ -21,9 +21,9 @@ for scope and rules.
   (0343's `query-dense` row exactly; version 0's reports; D8); review
   (Codex, D7); commit; experiment 0390
 - [x] 3a. The classes, defined in the brief before any run of step 3
-- [~] 3b. The data already seen, three engines; version 1's NAS rule (67)
-- [~] 3c. The registration committed (R1-R3); seeds 2033 and 2034 at NAS scale
-- [ ] 3d. The outcome
-- [~] 4. The hash's specificity at NAS scale, both engines (code committed with step 2)
-- [ ] 5. Experiments 0390 and up
-- [ ] 6. Roadmap, `AGENTS.md`, notes, status; final checks; commit
+- [x] 3b. The data already seen, three engines; version 1's NAS rule (67; 0391)
+- [x] 3c. The registration committed (R1-R3); seeds 2033 and 2034 at NAS scale
+- [x] 3d. The outcome: R1 holds, R2 fails by one query; the NAS rule stays open (D10; 0393)
+- [x] 4. The hash's specificity at NAS scale, both engines (0392)
+- [x] 5. Experiments 0390-0393; numbers check (Codex)
+- [~] 6. Roadmap, `AGENTS.md`, notes, status; final checks; commit
