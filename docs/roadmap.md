@@ -714,18 +714,20 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   generator lacks (other EQ, beatmatched and quiet partners, key-locked
   plays, the fault's placement) and fades on the blend. Cost: about
   16-17 minutes per run. It does not replace real positive controls.
-- **Public DJ-mix datasets and per-second scoring.** *Per-second scoring
-  done (0139); the datasets blocked on the user (a browser download;
-  decisions queue item 9).* `gunfinger-eval seconds` scores saved
-  `mixes`, `shared-mixes` and `scan` reports; generated mixes 94.2% of
-  indexed seconds correct, the development mixes 86.8% (262) and 90.7%
-  (NAS) at a 30 s margin. Not yet unit-tested: the truth built from
-  manifests and generated mixes. With Mixotic and UnmixDB (another
-  genre, their own library and store, split by recording family across
-  both, the frozen matcher run on the validation part), `seconds` gives
-  the first external per-second score. UnmixDB's time scaling comes from
-  SoX: check which variants resample and which keep the pitch. Compare
-  systems only by running them under one protocol.
+- **Public DJ-mix datasets and per-second scoring.** *UnmixDB's open
+  half measured (session 97, 0400-0403); its kept half waits for the
+  user's decision (decisions queue item 9); Mixotic not downloaded.*
+  Split by set (brief 97, D1): sets 044, 222, 281 open, 123, 230, 275
+  kept unextracted. `gunfinger-eval external-mixes` scores the open
+  half's 3,573 whole plays (117 recordings): no confident wrong entry
+  for any engine; ladder 2,368 (66%), invariant version 0 2,796 (78%),
+  `query-dense` 2,789; per second 64.3%, 70.7%, 71.7% correct. Misses:
+  speeds past 8% (208 plays), distortion, and for the ladder hit counts
+  short of 200 on sparse excerpts (800 possible); 31 plays are silent
+  renders (D6). Reproduction: `docs/research/2026-12-06-unmixdb-reproduction.md`.
+  Next: the authors' software (Panako) on `work/s97/lists/`, then, if
+  the user decides, one registered confirmation on the kept half.
+  `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds
   confidently, apart from one merge in 512 plays (0182-0185); what leaves

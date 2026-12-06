@@ -704,3 +704,24 @@ ladder engine, version 0 and the stores did not change.
   in 2 windows and 60 of 80 needle skips, with no wrong answer at 262
   tracks (0382, 0383).
 - The code left the tree again; the candidate is in `7020743`.
+
+## 2026-12-06: session 97, UnmixDB's open half: the first scores a reader can reproduce
+
+Brief `docs/brief-97.md`, checklist `docs/session-97-checklist.md`,
+notes "Session 97"; experiments 0400-0403; reproduction
+`docs/research/2026-12-06-unmixdb-reproduction.md`. Both engines, frozen
+and untuned, on public generated DJ mixes (UnmixDB, Zenodo 1422385).
+Neither engine changed; the harness gained `external-mixes`.
+
+- The split by set (D1): 044, 222 and 281 open (1,212 mixes, 141
+  excerpts), 123, 230 and 275 kept unextracted for a later confirmation
+  (the user's decision). Defects in the data: 252 labels files without
+  audio, and 72 broken `resample-compressor` renders (0400, D3, D6).
+- On 3,573 whole plays of 117 recordings, no system made a confident
+  wrong entry. The ladder found 2,368, the invariant engine 2,796
+  (version 0) and 2,789 (`query-dense`); every found play is placed at
+  the labelled speed within a fraction of a second (0401). The ladder
+  stops at possible on 800 plays of sparse house and techno excerpts;
+  distortion and speeds past 8% cost every system (0402). The
+  262-track collection as distractors changes nothing that counts
+  (0403, not reproducible by others).

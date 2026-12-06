@@ -234,9 +234,13 @@ external review (`docs/research/2026-11-05-external-review.md`).
   against 99 for both ladders over the whole mix (the turntable ladder
   alone 25). Adopting it would change `identify`'s search and needs an
   ADR.
-- **Public datasets.** Mixotic and UnmixDB need a download by browser
-  (`docs/references.md`, "Datasets"). With them, `gunfinger-eval
-  seconds` gives the first external per-second score.
+- **Public datasets.** UnmixDB is downloaded (session 90) and its open
+  half measured (session 97, 0400-0403: no confident wrong entry; the
+  ladder finds 66% of whole plays, the invariant engine 78%). Its kept
+  half (sets 123, 230 and 275: 1,248 mixes, 161 excerpts) stays
+  unextracted for one registered confirmation; whether and when to use
+  it, and with which systems frozen, is the user's decision. Mixotic
+  still needs a download by browser (`docs/references.md`, "Datasets").
 - **The Planet Dust (DC Breaks Remix) cut** stays "unsure" from the
   2026-10-30 listening.
 - **`AGENTS.md`'s development sets** (session 76). "Evaluation rules"

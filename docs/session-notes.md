@@ -119,6 +119,7 @@ that holds it.
 - "Session 93" (2026-12-05): the invariant engine's first registered variants, and `query-dense` recommended as version 1. `this file`
 - "Session 94" (2026-12-05): a confirmation pass for the invariant engine, measured, failed at NAS scale and removed. `this file`
 - "Session 95" (2026-12-05): the confirmation pass as a revised candidate with a share condition and 2 windows, failed on fresh panels and removed. `this file`
+- "Session 97" (2026-12-06): UnmixDB's open half, the first scores a reader can reproduce. `this file`
 
 
 ## Session 70
@@ -3768,3 +3769,92 @@ the session.
 | Candidate, `invariant-nas sweep` (2031, 2032) | 3:39, 3:14 |
 | `robust` of seed 2031: ladder, version 0, candidate | 5:44, 1:48, 1:55 |
 | `scripts/check.sh` (final) | 12:40 |
+
+## Session 97
+
+Brief `docs/brief-97.md` (the prompt, the split D1, the decisions
+D2-D6, the registration), checklist `docs/session-97-checklist.md`,
+experiments 0400-0403, reproduction note
+`docs/research/2026-12-06-unmixdb-reproduction.md`. Worked in the
+worktree of branch `s97-unmixdb` beside session 96 on master.
+
+### What changed
+
+- `gunfinger-eval external-mixes --truth FILE` (`mixes::external`):
+  searches mixes made elsewhere with the index of the whole library
+  (refusing a run whose index lacks a library file) and scores them with
+  `mixes::score`; `search_mix` now renders and calls `search_rendered`.
+  `seconds` reads its reports. Neither engine changed.
+- `scripts/analysis/unmixdb_truth.py` (UnmixDB's labels as truth, the
+  library of hard links, the plain lists; refuses the kept sets) with
+  `test_unmixdb_truth.py`, and `unmixdb_tables.py` (the registered
+  tables).
+- Review: Codex `gpt-6.2-sol` (high) before `fdaa111` (D5).
+
+### UnmixDB
+
+- Archives (`work/datasets/unmixdb/<name>/<name>.zip`), SHA-256:
+  044 `a07a5a381ae4bc705c9d04a8583440332368ef9824b5cc9ac1dcb87cd725cf0f`,
+  123 `5400e3dbd20795140fdfb5b79388c401aa66ad646d4ce9e64c1f7b4a6a99c91d`,
+  222 `d82183a9b5c8cc0894a662f5132f2666335086f01362bde90937b5ecff13802c`,
+  230 `1400073892a275f5446d1e93bad08eb6a24a2e644d7ab3267ad72ce736dc4a1c`,
+  275 `687b1c5e925a8c379de45e3d551df9f8392778420723d3f83e20ef2f45fff169`,
+  281 `735109f45e9eab578af569d34c0d651197507c7e5af519f32517c815e83b808b`;
+  `README.txt` `ab32c6765922db53f6f97e1a79f4ce72015ab6d8530b6707a4f5badce19bc657`.
+- **Seen**: sets 044, 222 and 281, extracted into
+  `work/datasets/unmixdb/mixotic-setNNN-excerpts/extracted/`, searched by
+  both engines (all four systems) and with the distractors. **Unseen**:
+  sets 123, 230 and 275, still zipped; only their listings were read
+  (`work/s97/listings/`), never their labels or audio.
+- Data defects: 252 labels files without audio; 41 `resample-compressor`
+  mixes shorter than their labels (22 of them silent after track 1) and
+  31 more with track 2 silent (D3, D6; `work/s97/silent-plays.json`).
+  The clustering of ADR 0004 is unfit for 45 s excerpts (D2).
+
+### Results (0401-0403)
+
+| Whole plays of 3,573 (117 recordings) | ladder | v0 | query-dense |
+|---|--:|--:|--:|
+| Found confidently (possible) | 2,368 (800) | 2,796 (134) | 2,789 (123) |
+| Without distortion, of 2,664 | 2,236 | 2,400 | 2,407 |
+| Confident wrong entries, 1,212 mixes | 0 | 0 | 0 |
+| Indexed seconds correct | 64.3% | 70.7% | 71.7% |
+
+The key-lock option alone equals both playbacks on stretched mixes (745
+against 744). Surprises against E1-E7: E1 and E4 fail for the ladder
+(bass and distortion), E3 fails for the invariant engine (stretched
+plays found at least as often as resampled), E7 fails narrowly for the
+invariant engine (window condition 2.1-2.4%).
+
+### Handoff
+
+1. Build `work/bin/s97-b/` (`fdaa111`): every scored run. Start build
+   `s97-a`. The final build is `s97-final` (below).
+2. Stores (all under `work/s97/`, outside the private stores):
+   `stores/ladder`, `stores/invariant` (the open half's 141 excerpts;
+   library `work/s97/corpus/library/setNNN/`, hard links),
+   `stores-d/ladder`, `stores-d/invariant` (the same with a reflinked
+   copy of the collection's 265 files in `corpus-d/library/collection/`).
+   Clusters: `clusters-singletons.json` (used), `clusters-protocol.json`.
+3. Truth: `work/s97/truth/truth.json`, `truth-stretch.json`. For the
+   next session (the authors' software, no harness code):
+   `work/s97/lists/` (`references.txt`, `mixes.txt`, `truth.tsv`,
+   `README.txt` on the columns).
+4. Runs: `work/s97/runs/{ladder,keylock,v0,dense,d-ladder,d-v0}/`
+   (reports and `seconds/`), logs `work/s97/logs/`, scripts
+   `work/s97/scripts/` (`g.sh`, `gd.sh`, `runs.sh`, `runs-d.sh`), tables
+   `work/s97/tables-registered.md`, `tables-distractors.md`.
+5. Next: Panako on the lists (the same plays, its own tracklists scored
+   by the plain table); then the kept half only after the user decides
+   (decisions queue item 9), with the systems frozen and a registration
+   written first.
+
+### Open questions
+
+- Brandon Plank - The Architect reaches 163 hits in 2 windows during
+  Brandon Plank - Sie Tanzen (0403): shared material between two tracks
+  by one artist, or chance? Not listened to.
+- Why the invariant engine finds stretched (tempo-only) plays as often
+  as resampled ones was not traced; the hash's design note
+  (`docs/research/2026-12-05-invariant-engine-design.md`) is where to
+  start.
