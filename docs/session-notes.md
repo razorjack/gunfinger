@@ -126,6 +126,7 @@ that holds it.
 - "Session 100" (2026-12-06): the invariant engine past 8% of speed; a search over 0.80-1.30, met for version 1, opt-in. `this file`
 - "Session 101" (2026-12-06): the invariant engine's partners by place and event points refined below a bin, both failed and removed. `this file`
 - "Session 102" (2026-12-06): one statement of the invariant engine's rule; quota-scaled hits at 58 met on fresh drum and bass at both sizes, not on UnmixDB. `this file`
+- "Session 103" (2026-12-06): the invariant engine's band field read across its edges or in every band; both failed and removed. `this file`
 
 
 ## Session 70
@@ -4536,3 +4537,96 @@ reports apart from timings (`work/s102/identity.txt`); stores and
 `docs/pair-verdicts.txt` unchanged (`digests-start.txt` equals
 `digests-end.txt`). The checks run again after session 103's merge
 (brief D8).
+
+
+## Session 103
+
+Brief `docs/brief-103.md` (the prompt, the registration, decisions
+D1-D9), checklist `docs/session-103-checklist.md`, experiments
+0460-0462. The last session of the night's invariant-engine run, on
+master beside session 102 (branch `s102-rule`): every time below is
+indicative only.
+
+### What changed
+
+- Nothing in the code, at the end. `band-reach-L-U` and `band-any`
+  (opt-in values of the query's lookup, `hash::Neighbours::BandReach`
+  and `AnyBand`) and `sweep --speeds wider` were built, reviewed,
+  measured and removed (`971b29e` holds them; removal `272c17a`). The
+  final build equals the start build byte for byte.
+- Reviews (Codex `gpt-6.2-sol`, high): the code before `971b29e` (three
+  findings, all taken; D3); the removal before `272c17a` (none); the
+  numbers check before the final commit (D9).
+
+### Results (0460-0462)
+
+| | base: v1, 0.80..1.30 | `band-reach-28-24` | `band-any` |
+|---|--:|--:|--:|
+| Native turntable hits kept at 0.80; 1.30; 0.70; 1.40 (no search) | 0.18; 0.20; 0.05; 0.12 | 0.33; 0.50; 0.19; 0.41 | 0.33; 0.50; 0.25; 0.49 |
+| Postings a lookup reads | 44.4 | 78.4 | 244.0 |
+| 262, seed 2060 past 8%: turntable; key lock, of 480 | 459; 422 | 476; 421 | 476; 421 |
+| 262, seed 2061 inside, of 540 | 534 | 533 | 533 |
+| NAS, seed 2060: turntable; key lock | 463; 431 | 478; 430 | 478; cut |
+| NAS, seed 2061 inside | 537 | 535 | cut |
+| NAS, strongest class (iii): three runs pooled; seed 2060 turntable | 54; 37 | 54; 42 | not shown; 42 |
+| 262 search per query over the base's (A B B A) | 1 | 1.94 | 7.39 |
+| 262, 0.75..1.35, seed 2062, of 240 | 152 | 234 (`band-reach-32-30`) | |
+| UnmixDB open half: past 8% in 0.80-1.30, of 86; outside, of 122; within 8% lost | 57; 0 | 60; 4; 2 lost, 8 gained | |
+
+- Both candidates failed: B2 and B3 (answers lost at 262 tracks and at
+  NAS scale) and B6; B1, B4 and B5 (pooled) held, and W1 over
+  0.75-1.35. The lost answers fall from 3 windows to 2 with as
+  many hits or more.
+- The band field sets the turntable's reach: read across its edges,
+  0.70-1.40 keeps 0.19-0.50 of the native hits; the partner box is the
+  next bound (0430, 0460).
+
+### Questions for listening (none answered by agents)
+
+None new. The Nine's Evol Intent VIP (verdict `different`) is confident
+on 6 of The Nine's held-out queries past 8% under `band-reach-28-24`
+at NAS scale (base 2), as listed by session 100.
+
+### Handoff for the next session
+
+1. Build `work/bin/s103-final/` (the code of `5064dfc`, which equals
+   the head's; `gunfinger` `028097a1cf65...`, `gunfinger-eval`
+   `d59235f978c6...`, byte-identical to `s103-start`). Builds
+   `s103-start`, `s103-a` and `s103-b` (`971b29e`) deleted. Baselines `session-78-linux` and
+   `session-78-linux-nas`.
+2. Stores unchanged (`work/s103/digests-start.txt`, `digests-end.txt`).
+3. Data: `work/s103/screen` (0460), `work/s103/w262` (262 sweeps, cost,
+   wider range), `work/s103/nas` (NAS sweeps), `work/s103/unmix`,
+   `work/s103/cost`, `work/s103/identity`, panels of seeds 2060-2062 in
+   `work/s103/panels/`. Scripts: `work/s103/scripts/` (`screen_table.py`,
+   `registered.py`, `score.sh`, `cost_table.py`, `unmix_compare.py`);
+   queues `screen.sh`, `q262.sh`, `qnas.sh`, `qwider.sh`, `qunmix.sh`,
+   `final.sh`. Renders deleted.
+4. Seeds 2060-2062 are now seen; the next fresh sweep seeds are 2063
+   and up (session 102 takes 2038-2059).
+5. Next: the user's decisions on items 12 and 13. For reach past
+   0.80-1.30, a band lookup needs a rule that does not drop an answer
+   whose chain moves from 3 windows to 2 (session 102's work on the
+   acceptance rule), registered with the lookup; then the partner box
+   in reference time (0430, 0460).
+
+### Final checks
+
+All with build `s103-final`, byte-identical to `s103-start`; times
+indicative (shared machine).
+
+- Start regressions (D1, D4): both equal to their baselines with
+  `s103-start` (08:26-08:39).
+- `regress session-78-linux --strict` (08:57-09:00) and `regress
+  session-78-linux-nas --strict` (09:00-09:11) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- `scripts/check.sh` green (09:16-09:37: fmt, clippy for both targets,
+  `cargo test --workspace`, the JavaScript and analysis tests). Only
+  documents changed afterwards.
+- The default's reports equal to session 100's apart from timings
+  (`work/s103/identity.txt`): version 1 sweep 2026 and Stakka, version 0
+  sweep 2026 and Stakka at 262 tracks, version 1 NAS sweep 2031.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s103/digests-start.txt` equals `digests-end.txt`).
+- Reviews: Codex `gpt-6.2-sol` (high) for the code (D3), the removal
+  (D7) and the numbers (D9); no fallback was needed.

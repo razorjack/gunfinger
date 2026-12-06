@@ -231,6 +231,17 @@ Each session takes the first item it can do without a pending decision.
     40 2,567 whole plays against version 1's 2,734); a candidate
     statement in `docs/calibration.md`. The ratio to the runner-up
     failed on seen data.
+    *Session 103 (0460-0462):* the band field `f̃1` read across its
+    edges as far as the speed range moves an anchor (`band-reach-L-U`),
+    or in every band (`band-any`), recovers every true hit the band cost
+    within 0.80-1.30 (1.50 times the base's past 8%) and answers 476 of
+    480 fresh turntable queries past 8% at 262 tracks (base 459), 478
+    at NAS scale (463), 234 of 240 over 0.75-1.35 (152); both failed
+    their registration: answers lost under key lock and inside the old
+    range at both sizes (3 windows to 2), 1.9 and 7.4 times the search;
+    the null held at NAS scale (strongest without a known relation 54
+    against 54), though it rose from 37 to 42 on the turntable run;
+    removed (`971b29e`).
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); `refined` registered again with
     its rule fixed before the run (for example A58, `docs/calibration.md`),

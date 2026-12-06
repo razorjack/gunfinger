@@ -566,3 +566,41 @@ separates the classes, never enters the threshold. A count required in
 each of 3 windows is the candidate this leaves open; it needs hits per
 window beside the reports. A58 is recorded in `docs/calibration.md` as
 a candidate statement; no default changed.
+
+## 13. The band field's lookup (session 103)
+
+2014 (§2.3) puts the first point's band `f̃1` in the hash and says that
+the bands limit the pitch shift a hash survives; neither paper says how
+a lookup should treat a shift that crosses a band's edge. With 8 bands
+of 45 bins, a turntable at 0.80 moves a bin by 23.2 bins and at 1.30 by
+27.3, less than a band, so a matching triplet's band is the query's or
+a neighbour (0430: it differs for half the triplets at 0.80 and 1.25).
+
+**What was measured** (0460-0462, the code in `971b29e`). Two lookups
+of the query, no change to a posting: the neighbouring band read as far
+as the range of speeds moves an anchor (`band-reach-L-U`, 28 bins below
+and 24 above for 0.80..1.30), and every band read (`band-any`). Without
+a search, both recover every true hit the band field cost within
+0.80-1.30 (1.50 times the base's beyond 8%; 0.80 keeps 0.33 of the
+native hits, 1.30 0.50); under key lock they change nothing. The reach
+reads 1.77 times the postings per lookup, every band 5.5 times. On
+fresh sweeps with the rule fixed at 50 hits, the reach answers 476 of
+480 turntable queries past 8% at 262 tracks (base 459) and 478 at NAS
+scale (463), and over 0.75-1.35 234 of 240 (152). But each candidate
+loses one key-locked query and one query inside 0.92-1.08 at 262
+tracks (at NAS scale the same key-locked one and two inside), the right
+detection falling from 3 windows to 2; at NAS scale the strongest
+detection without a known relation stays at 54 hits over the three
+registered runs but rises from 37 to 42 on the turntable run; and the
+search takes 1.9 times as long (every band: 7.4). Both failed their
+registration and left the tree.
+
+**What it answers.** The band field, not the hash's time ratio or the
+transform, is what stops the turntable's reach at about 0.80 and 1.30;
+with it read across its edges the partner box is the next bound
+(0.70 keeps 0.25 of the native hits, 1.40 0.49). The cost is the
+specificity the band adds: more postings read per lookup, more chance
+hits past 8% on recordings without a known relation, and, by inference, hits
+that change a window's line, so that the right answer's chain spans 2
+windows and the 3-window condition drops it. A design that wants this reach would weigh it against the rule
+(windows, a minimum span) rather than add it to version 1 as is.

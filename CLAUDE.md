@@ -14,8 +14,8 @@ anything else:
    history, not live rules: the standing rules are collected in
    `docs/session-rules.md` (2026-11-05). Read an older brief only when a
    document points to it for a procedure, for example `docs/brief-64.md`
-   for a prune. The current session is 100: `docs/brief-100.md` and
-   `docs/session-100-checklist.md`, with items 16 and 17 below.
+   for a prune. The current session is 103: `docs/brief-103.md` and
+   `docs/session-103-checklist.md`, with item 16 below.
 3. `docs/session-notes.md`: its index and the newest session's section
    (the handoff: baselines, store revision, builds, open questions);
    older sessions are in `docs/history/`, named in the index
@@ -78,9 +78,10 @@ anything else:
    session 95's (0380-0383), session 96's (0390-0393), session
    98's (0410-0413), session 100's (0430 and up: the reach beyond
    8% of speed), session 101's (0440 and up; `docs/brief-101.md`,
-   `docs/session-101-checklist.md`) and session 102's
+   `docs/session-101-checklist.md`), session 102's
    (`docs/brief-102.md`, `docs/session-102-checklist.md`, experiments
-   0450 and up: one statement of the acceptance rule);
+   0450 and up: one statement of the acceptance rule) and session 103's
+   (0460 and up: the band field's lookup; `docs/brief-103.md`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
