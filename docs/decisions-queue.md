@@ -352,6 +352,35 @@ external review (`docs/research/2026-11-05-external-review.md`).
   confirms it. Quota 60 adds little over 40 for 24% more postings and
   exceeds the registered cost cap.
 
+### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
+
+- **Question.** Whether the invariant engine's search fits lines over
+  0.80-1.30 by default (`--invariant-speeds 0.80..1.30`, opt-in since
+  session 100) instead of the ladder's 0.92-1.08. The ladder and the
+  product are not affected.
+- **Evidence.** Experiments 0430-0435 (session 100). The hashes keep 0.18 or more of their native hits over 0.80-1.30 (0430). For version
+  1, every registered bar held: no confident answer lost or added inside the old range at 262 tracks and NAS scale, the strongest detection without a known relation unchanged at NAS scale,
+  past 8% on a fresh seed 450 and 414 of 480 queries (turntable, key
+  lock) at 262 tracks and 455 and 417 at NAS scale with no confident
+  detection without a known relation, 1.21 times the search time at 262 tracks and 1.44 at NAS scale
+  (decoding and analysis, most of a query's time, do not depend on the option); on
+  UnmixDB's open half (seen) 57 of the 208 plays past 8% instead of 14,
+  none lost within 8%, no wrong entry. For quota 40 two registered bars failed at NAS scale: its search took
+  1.90 times as long, and a related recording (The Nine's Evol Intent VIP,
+  verdict `different`) became confident on one query whose alignment
+  lies just past the ladder's end. The ladder over the same range would
+  try three times its rungs.
+- **What adoption would need.** `SpeedRange::Wider` as the default of
+  the invariant profile (a new version, or a changed version 1, which
+  keeps the ladder's range reproducible by name); the design text and
+  report directories follow. Related recordings whose speed differs
+  from the played one's by a few tenths of a percent would then be
+  named at the range's ends as they are inside it.
+- **Recommendation.** Adopt for version 1, the profile it was
+  registered and met on. For quota 40, decide item 12 first; the
+  failure is a known related pair at the old range's edge, not a
+  detection without a known relation.
+
 ## Decided
 
 (none yet)
