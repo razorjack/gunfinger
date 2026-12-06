@@ -331,3 +331,7 @@ to 8%, at 0% 55 of 60 lossless queries; 138 of 154 generated-mix plays,
   (6) on a tie of scores the best detection is the earliest; 0401's
   harness takes the last of equal hits, so a tie can give another
   speed and position error.
+- **03:13.** The scorer committed (`a142d88`). Waiting for tmux
+  `s99-runs` (log `work/s99/logs/main.log`; about 45 mixes a minute per
+  setting under a load average of 20-40, so the main runs end near
+  03:32 and R1 and R2 a few minutes later).
