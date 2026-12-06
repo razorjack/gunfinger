@@ -125,6 +125,7 @@ that holds it.
 - "Session 99" (2026-12-06): Panako 2.1 on UnmixDB's open half, beside the two engines. `this file`
 - "Session 100" (2026-12-06): the invariant engine past 8% of speed; a search over 0.80-1.30, met for version 1, opt-in. `this file`
 - "Session 101" (2026-12-06): the invariant engine's partners by place and event points refined below a bin, both failed and removed. `this file`
+- "Session 102" (2026-12-06): one statement of the invariant engine's rule; quota-scaled hits at 58 met on fresh drum and bass at both sizes, not on UnmixDB. `this file`
 - "Session 103" (2026-12-06): the invariant engine's band field read across its edges or in every band; both failed and removed. `this file`
 
 
@@ -4440,6 +4441,113 @@ All with build `s101-final`; times indicative (shared machine).
   (`work/s101/digests-start.txt` equals `digests-end.txt`).
 - Reviews: Codex `gpt-6.2-sol` (high) throughout (D3, D6, D9, D11, D12,
   D13); no fallback was needed.
+
+## Session 102
+
+Brief `docs/brief-102.md` (the prompt, the candidates fixed before any
+was scored, the registrations of A58 and of UnmixDB, decisions D1-D5),
+checklist `docs/session-102-checklist.md`, experiments 0450-0453. The
+last session of the night's invariant-engine run, beside sessions 100
+and 101's final checks on the same machine: every time is indicative
+only.
+
+### What changed
+
+- `scripts/analysis/rule_candidates.py` and its test: candidate
+  statements of the rule (raw hits with one threshold, quota-scaled
+  hits, the ratio to the query's runner-up, with floors) computed from
+  saved reports, 0304's procedure pooled over configurations, and their
+  counts on the 262-track protocol, classed sweeps and scans, generated
+  mixes and UnmixDB. It reads reports only; a configuration marked
+  fresh is evaluated only under the thresholds it registers. No engine,
+  harness, report or default changed (D1).
+- Documents: `docs/calibration.md` (A58 as a candidate statement), the
+  design note's §12, the roadmap's item, `CLAUDE.md` item 16.
+- Reviews (Codex `gpt-6.2-sol`, high): the scoring script before
+  `f0997f5` (nine findings, D4) and the mixes and UnmixDB scoring before
+  `729d43c` (seven findings, D5), both before anything was scored with
+  the code they covered; the experiments' numbers before the final
+  commit (below).
+
+### Results
+
+| | v1 262 | q40 262 | v1 NAS | q40 NAS |
+|---|--:|--:|--:|--:|
+| Own rule, hits (scaled) | 50 (50) | 100 (50) | 67 (67) | 128 (64) |
+| Seen, A58: right lost; wrong or class iii; queries naming a related version (0450) | 61; 0; 120 (147) | 78; 0; 65 (87) | 0; 0; 69 (59) | 0; 0; 65 (61) |
+| Fresh 2042-2043, A58: lost; class iii (0451) | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Fresh mixes 2044, A58: plays (own); wrong | 155 (156); 0 | 156 (158); 0 | | |
+| UnmixDB (seen), A58: whole plays (own); wrong (0452) | 2,734 (2,789); 0 | 2,567 (2,644); 0 | | |
+
+- Every pooled derivation collided on version 1 at NAS scale: Bad
+  Company - Bullet Time (Maldini VIP) [CUT] on The Nine, 77 hits in 2
+  windows, against the weakest right answer, 43 (seed 2036). In 3
+  windows the strongest detection of no known relation is 41 (quota
+  40: 62 hits, 31 scaled).
+- The ratio to the runner-up compares a track in a mix with its
+  neighbour across the transition, so as defined it fails on mixes and
+  scans; in version 1's NAS sweeps it also made 4 detections of no
+  known relation confident.
+
+- A panel file in the main checkout (brief D6): the generated-mix runs
+  of seed 2044 were started without `--panels`, so the harness wrote
+  `docs/panels/sweep-seed-2044.json` there (untracked); session 101's
+  two final `regress --strict` runs failed on it ("provenance (panels)
+  incomparable", every detection identical). It was moved to
+  `work/s102/panels/` at 08:07 and session 101 was told. Any harness
+  run that draws panels needs `--panels` outside `docs/panels/`.
+
+### Handoff for the next session
+
+1. Build `work/bin/s102-a/` (the code of `4466a07`; `gunfinger`
+   `c6bccbdbf12e...`, `gunfinger-eval` `2f6aaeb194ef...`, since deleted)
+   ran every fresh run. The final build is `work/bin/s102-final/` ("Final
+   checks").
+2. Stores unchanged: `work/s102/digests-start.txt` (taken at 08:00,
+   equal to sessions 98's and 101's start digests) and `digests-end.txt`.
+3. Data: `work/s102/stage1.json` (the seen configurations) and
+   `stage1.txt`; `work/s102/fresh/` (sweeps 2042 and 2043: the ladder at
+   262 tracks and NAS scale, version 1 and quota 40 at both sizes; mixes
+   2044 for both; its copy of the ladder's saved index deleted),
+   `fresh.json`, `fresh.txt`; `unmixdb.json`, `unmixdb.txt`; panels
+   `work/s102/panels/`; queues `fresh-262.sh`, `fresh-nas.sh`; logs
+   `work/s102/logs/`.
+4. Seeds 2042 and 2043 (sweeps) are now seen by the ladder, version 1
+   and quota 40, and generated-mix seed 2044 by version 1 and quota 40; the next unused sweep seeds are
+   2045 and up (2036-2041 had panels drawn in session 65).
+5. Next: write hits per window (and the query's triplets per window)
+   beside the invariant reports behind an opt-in flag, and register a
+   rule on the count in each of 3 windows; a quota factor from the
+   measured gain in true hits; register later variants (session 101's
+   refined event points among them) with the rule fixed in advance.
+
+### Final checks
+
+An early run on the merge of master at `5064dfc` (`6b66d82`, sessions
+100 and 101), build `work/bin/s102-final/` (`gunfinger` `c6bccbdbf12e...`,
+unchanged from `s102-a`; `gunfinger-eval` `9101e9d20d97...`), by
+`work/s102/final.sh` and `final-check.sh` (logs
+`work/s102/logs/final-*.log`, `id-*.log`), 08:20-08:44:
+`regress session-78-linux --strict` (1:13) and `regress
+session-78-linux-nas --strict` (8:23), each under the shared lock,
+identical (every report equal to its baseline's apart from timing);
+`scripts/check.sh` green without `NO_GRAPHICS` (23:46, exit 0); the
+default (version 1) sweep 2026 and Stakka scan, version 0 by name on
+the same, and version 1's NAS sweep 2031 equal to session 98's identity
+reports apart from timings (`work/s102/identity.txt`); stores and
+`docs/pair-verdicts.txt` unchanged (`digests-start.txt` equals
+`digests-end.txt`). Those logs are in `work/s102/logs/early/`.
+
+After the merge of master at `e3f2060` (`3f3eed6`, session 103; no
+code changed in it, and the rebuilt binaries are byte-identical to
+`work/bin/s102-final/`), the same checks again, 09:54-10:11: both
+`regress --strict` runs identical (3:49 and 5:25, each under the
+lock), `scripts/check.sh` green without `NO_GRAPHICS` (16:30, 531 tests
+in the harness), the five identity reports equal to session 98's apart
+from timings, stores and `docs/pair-verdicts.txt` unchanged. Builds:
+`work/bin/s102-final/` kept, `s102-a` deleted (`gunfinger` equal to
+`s102-final`'s). Reviews: Codex `gpt-6.2-sol` (high) for all three; no
+fallback was needed.
 
 
 ## Session 103

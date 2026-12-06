@@ -26,7 +26,7 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   reviewed (Codex, no findings), `272c17a` (D7)
 - [x] 6. Experiments 0460 (registration and screening), 0461 (sweeps),
   0462 (outcome), each written before the next
-- [x] 7. Roadmap, design note section 12, decisions queue item 13, notes
+- [x] 7. Roadmap, design note section 13, decisions queue item 13, notes
   "Session 103", status, this checklist (`AGENTS.md` back to its
   state before the session)
 - [x] Final checks: `scripts/check.sh`; both `regress --strict` under

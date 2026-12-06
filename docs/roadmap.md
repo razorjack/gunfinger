@@ -223,6 +223,14 @@ Each session takes the first item it can do without a pending decision.
     own rule (85), but 141 of 419 queries named a related version
     against a bar of 92, and left the tree (`21e4a7a`); at the base's
     rule of 100 the saved detections give 5,044 and 92 (an analysis).
+    *Session 102 (0450-0453):* one threshold of quota-scaled hits
+    (58 in 3 windows: 58 hits for version 1, 116 for quota 40) met its
+    registration on fresh seeds at 262 tracks and NAS scale (no
+    detection of no known relation confident, no sweep answer lost)
+    but costs 61-78 seen 262-track answers and fails on UnmixDB (quota
+    40 2,567 whole plays against version 1's 2,734); a candidate
+    statement in `docs/calibration.md`. The ratio to the runner-up
+    failed on seen data.
     *Session 103 (0460-0462):* the band field `f̃1` read across its
     edges as far as the speed range moves an anchor (`band-reach-L-U`),
     or in every band (`band-any`), recovers every true hit the band cost
@@ -236,9 +244,11 @@ Each session takes the first item it can do without a pending decision.
     built in `971b29e`, removed in `272c17a`.
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); `refined` registered again with
-    its rule fixed before the run, on fresh data, then at NAS scale (a
-    refined NAS store); a rule that weighs windows or a minimum span,
-    registered on fresh seeds at NAS scale ("The invariant engine").
+    its rule fixed before the run (for example A58, `docs/calibration.md`),
+    on fresh data, then at NAS scale (a refined NAS store); hits per
+    window beside the reports and a rule on the count in each of 3
+    windows, registered on fresh seeds at NAS scale ("The invariant
+    engine").
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

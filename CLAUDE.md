@@ -78,8 +78,10 @@ anything else:
    session 95's (0380-0383), session 96's (0390-0393), session
    98's (0410-0413), session 100's (0430 and up: the reach beyond
    8% of speed), session 101's (0440 and up; `docs/brief-101.md`,
-   `docs/session-101-checklist.md`) and session 103's (0460 and up:
-   the band field's lookup; `docs/brief-103.md`);
+   `docs/session-101-checklist.md`), session 102's
+   (`docs/brief-102.md`, `docs/session-102-checklist.md`, experiments
+   0450 and up: one statement of the acceptance rule) and session 103's
+   (0460 and up: the band field's lookup; `docs/brief-103.md`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

@@ -826,6 +826,29 @@ beside session 100.
   else of the code changed. Master (session 100) merged; final checks
   in the notes.
 
+## 2026-12-06: session 102, one statement of the invariant engine's rule
+
+Brief `docs/brief-102.md`, checklist `docs/session-102-checklist.md`,
+notes "Session 102"; experiments 0450-0453. Analysis of saved and fresh
+reports by `scripts/analysis/rule_candidates.py`; no engine, harness or
+default changed.
+
+- Hits times 20 over the reference's quota bring version 1 and quota
+  40 close (their derived rules are 50 and 50 at 262
+  tracks, 67 and 64 at NAS scale); one threshold, 58, set by version 1
+  at NAS scale, costs 61 and 78 seen answers at 262 tracks (0450).
+- Registered and run on fresh sweep seeds 2042 and 2043 at both sizes
+  and fresh mixes of seed 2044, A58 met every bar: no confident
+  detection without a known relation, no sweep answer lost, 1 and 2 mix
+  plays lost, no wrong entry (0451).
+- On UnmixDB's open half (seen) it does not carry over: quota 40 finds
+  2,567 whole plays against version 1's 2,734, with no wrong entry; a
+  denser reference adds a median 1.52 times the hits there against 1.74
+  on the fresh drum and bass sweeps, the cause not isolated (0452).
+- A58 is recorded in `docs/calibration.md` as a candidate statement;
+  the ratio to the runner-up failed on seen data; next, hits per window
+  beside the reports and a rule on each of 3 windows (0453).
+
 
 ## 2026-12-06: session 103, the invariant engine's band field read across its edges
 
