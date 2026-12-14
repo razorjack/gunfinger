@@ -333,19 +333,20 @@ scale.
   step 4), a reporting field added after D4's review and before anything
   was scored; it is covered by the numbers check at the end.
 
-- **D7 (04:35): no run that reads the NAS share before 04:50**, at the
+- **D7 (04:25): no run that reads the NAS share before 04:50**, at the
   orchestrating thread's request (session 104 lets the share's automount
   go idle so that it returns over the wired link). The NAS-scale fresh
   queue waits until 04:50; the 262-track queue reads only `work/` and
   `corpus/`.
-- **D8 (04:35): T3-38 frozen alone** (above); W2 is not registered,
+- **D8 (04:25): T3-38 frozen alone** (above); W2 is not registered,
   having let class (iii) through on seen data.
 
 ## Running now
 
-03:16: build `work/bin/s105-a/` (`1bdd51e`); tmux `s105-p-v1`,
-`s105-p-q40` (`work/s105/proto.sh`, the 262-track protocol into
-`work/s105/p-v1`, `p-q40`), `s105-nas-v1`, `s105-nas-q40`
-(`work/s105/nas.sh`, seeds 2026, 2031-2033 and version 1's scans) and
-`s105-nas-v1b`, `s105-nas-q40b` (seeds 2036, 2035, 2034); logs
-`work/s105/logs/` (`queue.log`, one log per run with an exit line).
+04:28: tmux `s105-fresh262` (`work/s105/fresh-262.sh`: ladder sweeps
+2070, 2071 drawing the panels, then version 1 and quota 40, mixes 2072
+and `robust` 2073 for all three), `s105-freshnas` (`fresh-nas.sh`,
+waiting for the panels and for 04:50, D7), `s105-unmix`
+(`unmix.sh`, UnmixDB's open half with the flag); logs
+`work/s105/logs/`. The registration was committed at 04:27:12
+(`a2b3e9f`), the first fresh render started at 04:27:18.
