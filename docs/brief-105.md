@@ -263,6 +263,9 @@ evaluation is the whole protocol of 0390 and 0411.
   `work/s105/nas-v1b` and `nas-q40b`; the first queue's logs for those
   seeds hold a line saying so and an exit line, so it skips them. The
   reports and chain lines are the same runs' wherever they are written.
+  At 03:59 the protocol's `shared` panel 2 was started beside panel 1
+  for both profiles in the same way (`work/s105/shared2.sh`, logs
+  `v1-shared-2p`, `q40-shared-2p`; tmux `s105-sh2-v1`, `s105-sh2-q40`).
 
 - **D6 (03:40): `robust` per condition.** `window_rule.py` also prints
   `robust`'s right answers per condition (needle skips are a target of
