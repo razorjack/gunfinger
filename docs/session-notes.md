@@ -129,6 +129,7 @@ that holds it.
 - "Session 103" (2026-12-06): the invariant engine's band field read across its edges or in every band; both failed and removed. `this file`
 - "Session 104" (2026-12-14): refined event points back, registered under the base's fixed rules; every 262-track bar met, the NAS-scale bars wait for the refined NAS store. `this file`
 - "Session 105" (2026-12-14): the invariant engine's hits per window beside the reports; a rule on 3 counted windows (T3-38) beat A58 on seen data and failed its registration on two bars. `this file`
+- "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
 
 
@@ -4875,6 +4876,109 @@ documents only.
    "Bullet Time (Maldini VIP)" can go to the user for listening
    first. No rule tested made brief plays or 2-window answers
    confident at NAS scale without class (iii) detections (0484).
+
+
+
+## Session 107
+
+Brief `docs/brief-107.md` (the prompt, the registration, decisions
+D1-D11), checklist `docs/session-107-checklist.md`, experiments
+0500-0505. Run beside other sessions on a loaded machine (load
+50-150); from 06:18 every run at nice 15 with at most two at
+once (D10), so every time below is indicative only.
+
+### What changed
+
+- `invariant::ladder_count` and the global `--ladder-count` (opt-in,
+  harness only; `ea5c9ec`): for each invariant detection of 10 hits or
+  more, the ladder's exact pair hashes counted at its alignment and
+  fitted speed, per window and at four decoys, from the ladder's store
+  (0500). Small visibility changes in `verifier.rs` and
+  `verifier/pairs.rs` (`densest_run`, `by_hash`, `take`, `take_near`).
+  Without the flag every output is unchanged (the final checks).
+- The joint rule (0502) is applied by `work/s107/scripts/joint.py` and
+  `unmix_joint.py` to the reports; it is not in the code.
+- Reviews (Codex `gpt-6.2-sol`, high): step 1's code before `ea5c9ec`
+  (ten findings; seven taken, three recorded as limits; D5); the
+  numbers check before the final commit (corrections to 0501 and
+  0503-0505, none to a result or a bar; D11).
+
+### Results (0500-0505)
+
+| Fresh panel | Queries | Ladder | Invariant (50 in 3) | Pair | Strongest (ii); (iii), pairs |
+|---|--:|--:|--:|--:|--:|
+| 262, sweeps 2090, 2091 inside | 540 each | 540, 540 | 536, 539 | 540, 540 | none; 3, 7 |
+| 262, 2090, 2091 wide (turntable) | 480 each | 0, 0 | 452, 454 | 475, 475 | none; 2, 0 |
+| 262, mixes 2092 (whole plays) | 153 | 146 | 136 | 146 | none; 16 |
+| 262, `robust` 2093 | 2,600 | 1,875 | 1,952 | 2,131 | none; 4 |
+| NAS, sweep 2090 inside | 540 | 540 | 536 | 540 | 361 (VIP); 28 |
+| NAS, 2091 wide | 480 | 20 | 460 | 476 | 221 (VIP); 86 |
+| UnmixDB open half (seen), whole plays | 3,573 | 2,368 | 2,832 | 2,379 | no wrong entry |
+
+- The rule: the ladder alone confident, or an invariant detection of
+  10 hits with at least 576 ladder pairs in total and 3 windows of 20.
+  576 is twice the strongest seen count of another recording (Kemal -
+  Animation (Silent Extent Remix), 288 at NAS scale past 8%).
+- J1-J5 held (0505). The Nine's Evol Intent VIP (verdict `different`)
+  is confident for the pair on the nine speeds of The Nine's held-out
+  NAS query, all through clause A (the ladder alone, 276-372 hits).
+- The count costs 0.04-0.06 s per 262-track query and 0.2 s per NAS
+  query (the invariant search 0.06-0.11 s and 7.5-7.9 s).
+- UnmixDB's plays hold a median of 515 pairs at the invariant
+  engine's alignment (drum and bass sweeps 777-1,030; 310 for the
+  1,610 plays below L), so clause B adds 11 plays (0504).
+
+### Questions for listening (none answered by agents)
+
+None new. The Nine's Evol Intent VIP remains the related recording
+that both engines name confidently on The Nine's queries (sessions
+100 and 103 listed it).
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s107-b/` (the code of `ea5c9ec`; every scored
+   run) and `work/bin/s107-final/` (the merged head, the final checks).
+   `s107-a` (before the review) deleted.
+2. Stores unchanged: `work/s107/digests-start.txt` (taken at about
+   06:20; equal to session 105's end digests) and `digests-end.txt`.
+3. Data: `work/s107/smoke` (D4), `w262` and `nas` (seen runs, 0501),
+   `fresh262` and `freshnas` (0503), `unmix/v1-count` (0504); dumps
+   `work/s107/sep-*.jsonl`; scripts `work/s107/scripts/`
+   (`separation.py`, `grid.py`, `joint.py`, `unmix_joint.py`); queues
+   `work/s107/*.sh`, logs `work/s107/logs/`. Panels in
+   `work/s107/panels/` (copies of seeds 2026-2037 and fresh 2090,
+   2091). Renders deleted.
+4. Seeds 2090-2093 are now seen; 2094-2099 drew nothing.
+5. Next: the user's decision on a product use of the pair (0505 lists
+   what it would need: the second engine and its store in the product,
+   its place in `identify`, the rule, the possible tier, an ADR). For
+   short or sparse plays (UnmixDB), a count relative to the query's own
+   pairs, registered before use; under key lock past 8%, a count with
+   its own analysis.
+
+### Final checks
+
+All with build `s107-final` (the merge `447d60b` of master at `8eb3918`,
+sessions 104 and 105; `gunfinger-eval` `8cc5cf2d524a...`), at nice 15
+(D10); times indicative.
+
+- The merge: code conflicts with session 105's `--chain-windows` in
+  `commands.rs`, `harness.rs`, `invariant.rs` and `mixes.rs`, both
+  sides kept (each search runs once inside `chain_windows::labelled`,
+  the count over its detections); reviewed by Codex `gpt-6.2-sol`
+  (high) before the commit, no findings. Documents kept all in session
+  order; this session's design note section is 16.
+- `regress session-78-linux --strict` (07:58-08:01) and `regress
+  session-78-linux-nas --strict` (08:01-08:11) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- `scripts/check.sh` green (07:58-08:23).
+- The default's reports equal to session 98's apart from timings
+  (`work/s107/identity.txt`): version 1 sweep 2026 and Stakka, version 0
+  sweep 2026 and Stakka at 262 tracks, version 1 NAS sweep 2031.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s107/digests-start.txt` equals `digests-end.txt`).
+- Reviews: Codex `gpt-6.2-sol` (high) for step 1's code (D5), the
+  numbers (D11) and the merge; no fallback was needed.
 
 ## Session 108
 

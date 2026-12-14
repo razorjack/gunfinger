@@ -17,6 +17,7 @@ use gunfinger_core::parallel::map_in_order;
 use gunfinger_core::store::{PeakRecord, PeakStore, Stored};
 use serde::Serialize;
 
+use super::ladder_count::LadderPeaks;
 use super::{PROFILE, RecordSums, variant};
 use crate::clusters::Clusters;
 use crate::library_map::LibraryMap;
@@ -78,6 +79,14 @@ impl Collection {
     /// them, which the ladder's NAS-scale runs score by.
     pub fn clusters(&self, work: &Path) -> Result<Clusters, String> {
         Clusters::load(&reports_of(work, &self.name).join("duplicate-clusters.json"))
+    }
+
+    /// The ladder's records of `library`'s files in `store` and of the
+    /// collection's files in its ladder store, under the names the index
+    /// gives them (`--ladder-count`, brief 107).
+    pub fn ladder_peaks(&self, library: &Library, store: PeakStore) -> Result<LadderPeaks, String> {
+        let ladder = super::existing_store(self.ladder.dir())?;
+        Ok(LadderPeaks::of(library, store).with(ladder, &self.files, OTHER_LIBRARY_PREFIX))
     }
 
     /// The files a manifest may name: the corpus library's and the

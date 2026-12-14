@@ -911,6 +911,30 @@ notes "Session 105"; experiments 0480-0484. On branch
   wrong entry (0482-0484).
   No default changed.
 
+## 2026-12-14: session 107, the two engines together
+
+Brief `docs/brief-107.md`, checklist `docs/session-107-checklist.md`,
+notes "Session 107"; experiments 0500-0505.
+
+- `--ladder-count` (opt-in, harness only, `invariant::ladder_count`)
+  counts the ladder's exact pair hashes at each invariant detection's
+  alignment and fitted speed, by window, against four decoys (0500).
+  Right answers hold a median of 777-1,030 pairs, detections of no
+  known relation a median of 0; related recordings keep as much as
+  the ladder's own search gives them (The Nine's Evol Intent VIP up to
+  361; 0501).
+- A joint rule registered before the fresh runs (the ladder alone
+  confident, or an invariant detection of 10 hits with 576 ladder
+  pairs in 3 windows of 20; 0502) met J1-J5 on fresh seeds 2090-2093
+  at 262 tracks and NAS scale: 475, 475 and 476 of 480 turntable
+  queries past 8% (invariant engine 452-460), inside the range as the
+  ladder, no confident detection of no known relation, the VIP
+  confident only where the ladder alone is; the count costs 0.2 s per
+  NAS query (0503, 0505). On UnmixDB's open half it adds 11 whole plays
+  to the ladder's 2,368 (invariant engine 2,832; 0504). Kept opt-in;
+  0505 lists what a product use would need. Runs at nice 15 from
+  06:18 (D10).
+
 ## 2026-12-14: session 108, the union "A58 or T3-44" on fresh seeds
 
 Brief `docs/brief-108.md`, checklist `docs/session-108-checklist.md`,

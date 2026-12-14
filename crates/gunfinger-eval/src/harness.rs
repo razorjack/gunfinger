@@ -101,6 +101,14 @@ pub struct SearchOptions {
     /// directory.
     #[arg(long, global = true, value_name = "SLOWEST..FASTEST")]
     pub invariant_speeds: Option<String>,
+    /// With --engine invariant (sweep, scan, mixes, external-mixes,
+    /// robust) or invariant-nas (sweep, scan): count the ladder's exact
+    /// pair hashes from the ladder's peaks at each invariant detection's
+    /// alignment of 10 hits or more, per window and at four decoys (brief
+    /// 107), a diagnostic that leaves detections unchanged. Reports go to
+    /// `ladder-count/` below the usual directory.
+    #[arg(long, global = true)]
+    pub ladder_count: bool,
     /// With --engine invariant or invariant-nas: also write every search's
     /// detections, each with the hits its chain holds in each window, to
     /// PATH, one JSON line per search (`chain_windows.rs`, brief 105).
@@ -436,7 +444,12 @@ impl Harness {
             Some(names) => reports.join(format!("variant-{names}")),
             None => reports,
         };
-        self.below_invariant_speeds(reports)
+        let reports = self.below_invariant_speeds(reports);
+        if self.search.ladder_count {
+            reports.join("ladder-count")
+        } else {
+            reports
+        }
     }
 
     /// `dir`, or with --invariant-speeds the range's directory in it.

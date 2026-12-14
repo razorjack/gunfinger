@@ -459,6 +459,14 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             "--invariant-speeds needs --engine invariant, or invariant-nas",
         ));
     }
+    if harness.search.ladder_count
+        && !(LADDER_COUNT_COMMANDS.contains(&name) && invariant || name == "invariant-nas")
+    {
+        return Err(format!(
+            "--ladder-count needs --engine invariant with {}, or invariant-nas",
+            listed(&LADDER_COUNT_COMMANDS)
+        ));
+    }
     if harness.search.chain_windows.is_some() {
         let labelled = match command {
             Command::InvariantNas(args) => matches!(
@@ -578,9 +586,27 @@ fn listed(names: &[&str]) -> String {
     }
 }
 
+/// The commands whose invariant detections `--ladder-count` counts the
+/// ladder's pairs at (brief 107); `invariant-nas` counts them too.
+const LADDER_COUNT_COMMANDS: [&str; 5] = ["sweep", "scan", "mixes", "external-mixes", "robust"];
+
+/// With --ladder-count, makes the ladder's records of the library's files
+/// the ones this process counts pairs from; `invariant-nas` adds the
+/// collection's itself.
+fn choose_ladder_count(harness: &Harness, command: &Command) -> Result<(), String> {
+    if !harness.search.ladder_count || command.name() == "invariant-nas" {
+        return Ok(());
+    }
+    crate::invariant::ladder_count::choose(crate::invariant::ladder_count::LadderPeaks::of(
+        &harness.library()?,
+        crate::invariant::existing_store(&harness.paths.peaks_dir)?,
+    ))
+}
+
 pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), String> {
     check_global_options(harness, &command)?;
     choose_invariant_variant(harness)?;
+    choose_ladder_count(harness, &command)?;
     if let Some(path) = &harness.search.chain_windows {
         crate::chain_windows::open(path)?;
     }

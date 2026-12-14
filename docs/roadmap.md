@@ -267,21 +267,35 @@ Each session takes the first item it can do without a pending decision.
     rules tested (W2 and U) let 12 and 3 detections of no known
     relation through at NAS scale, one with windows of 41 and 36 hits
     over 19 s.
+    *Session 107 (0500-0505):* the two engines together. With
+    `--ladder-count` (opt-in, harness only) each invariant detection
+    is given the ladder's exact pair hashes counted at its alignment
+    and fitted speed, by window, with decoys. A joint rule, registered
+    before the fresh runs (the ladder alone confident, or an invariant
+    detection of 10 hits with 576 ladder pairs in 3 windows of 20), met
+    every bar: past 8% it answers 475 of 480 fresh turntable queries at
+    262 tracks and 476 at NAS scale (invariant engine 452-460), with no
+    confident detection of no known relation and a related recording
+    confident only where the ladder alone is (The Nine's Evol Intent
+    VIP). On UnmixDB it adds 11 whole plays to the ladder's 2,368
+    (invariant engine 2,832): the plays hold too few pairs for 576.
+    Kept opt-in; 0505 lists what a product use would need.
     *Session 108 (0485-0487):* "A58 or T3-44", T3's setting fixed
-    from seen data at ceil(38 x 38 / 33), the strongest detection of
-    no known relation seen (38) times the last jump of that maximum, met its registration on fresh sweeps 2074 and
-    2075 at both sizes, `robust` 2076 and mixes 2077 for both
-    profiles: no detection of no known relation confident, none of
-    A58's answers lost, +83 and +112 `robust` answers (bar +40); on
-    UnmixDB (seen) +94 and +127 whole plays, no wrong entry. It is the
-    candidate statement of the rule in `docs/calibration.md`; not built
-    into the harness.
+    from seen data at ceil(38 x 38 / 33) (the strongest detection of
+    no known relation seen, 38, times the last jump of that maximum),
+    met its registration on fresh sweeps 2074 and 2075 at both sizes,
+    `robust` 2076 and mixes 2077 for both profiles: no detection of no
+    known relation confident, none of A58's answers lost, +83 and +112
+    `robust` answers (bar +40); on UnmixDB (seen) +94 and +127 whole
+    plays, no wrong entry. It is the candidate statement of the rule in
+    `docs/calibration.md`; not built into the harness.
     Next: session 106 runs N1-N4 of 0470 when the store is complete,
     then keeps `refined` (all hold) or removes it (any fails); the
     user's decision on quota 40 and on the wider range (decisions queue
-    items 12 and 13); an opt-in harness rule for "A58 or T3-44" (the
-    counted windows in the invariant search's evidence) and a second
-    registration that tests its margin at NAS scale (0487).
+    items 12 and 13); the user's decision on a product use of session
+    107's joint rule (0505); an opt-in harness rule for "A58 or T3-44"
+    (the counted windows in the invariant search's evidence) and a
+    second registration that tests its margin at NAS scale (0487).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -564,8 +578,15 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   than for separation: the 57 misses within 9% of relative speed in
   0059 are weak copies found at 25-239 hits; measure those copies and
   the shared-material scenarios (0055) together. Wider fan-out is demoted (the active
-  queue). Evidence: 0004, 0027, 0054-0059, 0149, 0151, 0206-0208;
-  `verifier.rs`, `verifier/pairs.rs`.
+  queue). Session 107 (0500-0505) counted the ladder's exact pairs at
+  the invariant engine's alignments, where the ladder's search has no
+  rung (`invariant::ladder_count`, reusing `verifier/pairs.rs`'s
+  one-to-one matching): exact pairs, not the peak share or the
+  tolerant count, because the ladder's rule is set on them; past 8%
+  they separate right answers from detections of no known relation
+  as the ladder's hits do inside its range, and a joint rule on them
+  met its registration (0505). Evidence: 0004, 0027, 0054-0059, 0149, 0151, 0206-0208,
+  0500-0505; `verifier.rs`, `verifier/pairs.rs`.
 - **Longer hashes.** *Deferred.* Triplet hashes would scan 25-79 times
   fewer postings but lose about half their evidence under heavy damage
   (0014, offline). Revisit only if profiling on a real large library
@@ -592,7 +613,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   reference quota of 40 measured, confirmed on fresh seeds at NAS scale
   and recommended, opt-in (session 98); the reach past 8% measured and
   a search over 0.80-1.30 registered, met for version 1, opt-in
-  (session 100).* A
+  (session 100); the ladder's pair hashes counted at its alignments,
+  and a joint rule of the two engines registered and met, opt-in
+  (session 107).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -759,8 +782,27 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   a minimum span, registered on fresh seeds (2038 up); event points
   refined below a bin; for reach past 0.80-1.30, the band field `f̃1`
   (0430).
+  *Session 107 (0500-0505):* `--ladder-count` (opt-in,
+  `invariant::ladder_count`) counts the ladder's exact pair hashes at
+  each invariant detection's alignment and fitted speed, at any speed
+  of 0.80-1.30, by window, against four decoys. Right answers hold a
+  median of 777-1,030 pairs on fresh sweeps, detections of no known relation a median
+  of 0 (top 86 at NAS scale); related recordings keep as many as the
+  ladder's own search gives them (The Nine's VIP 83-361), so the
+  count repeats the ladder's verdict there (0501). The joint rule
+  (the ladder alone confident, or an invariant detection of 10 hits
+  whose count is at least 576 in total with 3 windows of 20) met
+  J1-J5 on fresh seeds 2090-2093 at 262 tracks and NAS scale (0503):
+  475, 475 and 476 of 480 past 8% (invariant engine 452, 454, 460),
+  inside the range as the ladder, `robust` 2,131 of 2,600 (ladder
+  1,875, invariant engine 1,952), the count 0.2 s per NAS query
+  against the search's 7.5-7.9 s. On UnmixDB it adds 11 whole plays
+  to the ladder's 2,368 (invariant engine 2,832; 0504). Next: the
+  user's decision on a product use (0505 lists what it would need);
+  a count relative to the query's own pairs for short or sparse
+  plays, registered before use.
   Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383,
-  0390-0393, 0410-0413; 0001, 0014, 0150.
+  0390-0393, 0410-0413, 0500-0505; 0001, 0014, 0150.
 
 ## Evaluation
 

@@ -23,6 +23,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::clusters::Clusters;
 use crate::invariant::in_place::{Records, search_either, searched_with};
+use crate::invariant::ladder_count::{self, LadderCount};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::platform::Platform;
@@ -396,7 +397,8 @@ pub struct QueryResult {
     /// alongside.
     #[serde(default)]
     pub search_seconds: f64,
-    /// With `--verify`: every detection, measured by the peak verifier.
+    /// With `--verify`: every detection, measured by the peak verifier;
+    /// with `--ladder-count`, every detection with its count.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub verified: Vec<RobustFound>,
     /// For the stereo conditions: the query's width and its wrong
@@ -432,6 +434,10 @@ pub struct RobustFound {
     pub level: Level,
     pub speed: f64,
     pub verified: Option<Verification>,
+    /// Under `--engine invariant --ladder-count`: the ladder's pairs at the
+    /// detection's alignment (`invariant::ladder_count`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ladder_count: Option<LadderCount>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -533,6 +539,16 @@ pub fn run(
             })
         })?;
         let search_seconds = started.elapsed().as_secs_f64();
+        let ladder_counts = in_place
+            .as_ref()
+            .and(ladder_count::chosen())
+            .zip(audio.mono())
+            .map(|(peaks, samples)| {
+                ladder_count::counts(peaks, &detections, samples, |detection| {
+                    &index.asset(detection.asset).path
+                })
+            })
+            .transpose()?;
         let own = clusters.cluster_of(&job.draw.asset);
         let own_title = same_titles.credited(clusters, &own);
         let partner = if job.condition.has_partner() {
@@ -544,21 +560,29 @@ pub fn run(
         };
         let mut result = QueryResult::before_counting(job, search_seconds);
         let mut wrong = Vec::new();
-        for detection in &detections {
+        for (at, detection) in detections.iter().enumerate() {
             let asset = &index.asset(detection.asset).path;
             let role = Role::of(asset, &own, &own_title, &partner);
+            let found = |verified, ladder_count| RobustFound {
+                asset: asset.clone(),
+                role,
+                windows: detection.evidence.windows,
+                hits: detection.evidence.hits,
+                level: detection.evidence.confidence().into(),
+                speed: detection.speed.0,
+                verified,
+                ladder_count,
+            };
             if let Some(verifier) = &verifier {
-                result.verified.push(RobustFound {
-                    asset: asset.clone(),
-                    role,
-                    windows: detection.evidence.windows,
-                    hits: detection.evidence.hits,
-                    level: detection.evidence.confidence().into(),
-                    speed: detection.speed.0,
-                    verified: audio
+                result.verified.push(found(
+                    audio
                         .mono()
                         .and_then(|samples| verifier.verify(&index, detection, samples, &profile)),
-                });
+                    None,
+                ));
+            }
+            if let Some(counts) = &ladder_counts {
+                result.verified.push(found(None, counts[at].clone()));
             }
             wrong.extend(count(&mut result, role, asset, detection));
         }
