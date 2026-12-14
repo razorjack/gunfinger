@@ -341,6 +341,15 @@ scale.
 - **D8 (04:25): T3-38 frozen alone** (above); W2 is not registered,
   having let class (iii) through on seen data.
 
+- **D9 (04:35): the UnmixDB scoring's review (Codex `gpt-6.2-sol`,
+  high), four findings, before it scored anything.** Taken: a mix's
+  chain line is found by its label (the audio file's stem is the mix's
+  name) and must hold the report's detections, the content join only
+  when no label matches (1); every mix and play of the truth must be in
+  the report, the first missing named (2, 4); A58 is printed beside a
+  frozen rule (3). The reviewer found the version 1 report identical to
+  the saved one and session 102's 4,785 scoring queries reproduced.
+
 ## Running now
 
 04:28: tmux `s105-fresh262` (`work/s105/fresh-262.sh`: ladder sweeps

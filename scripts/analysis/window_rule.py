@@ -11,7 +11,9 @@ CONFIG has session 102's form (work/s102/stage1.json) with the chain
 lines beside each report: calibration `sweeps` and `scans` as [report,
 ladder witness, chains]; evaluation `protocol` (a work directory) with
 `chains` (the directory of its chain files, named as the reports), NAS
-`sweeps` and `scans` as in calibration, or `mixes` as [report, chains].
+`sweeps` and `scans` as in calibration, `mixes` as [report, chains],
+`robust` as [report, chains] with `run_rule`, or `external` (UnmixDB's
+report) with `chains` and `truth`.
 RULES is `NAME=V,...` (frozen settings; `U` takes those of T3 and W2).
 A CONFIG marked `"fresh": true` is evaluated only under its registered
 settings. Standard library only; reads reports, writes nothing.
@@ -303,8 +305,20 @@ def mix_queries(report, lines, clusters):
     when the truth spans under 40 s), and per mix the detections
     overlapping no play of their cluster."""
     out = []
+    by_stem = {}
+    for line in lines:
+        stem = os.path.splitext(os.path.basename(line['label'] or ''))[0]
+        by_stem.setdefault(stem, []).append(line)
     for mm in report['mixes']:
-        line = content_line(mm['detections'], lines)
+        named = by_stem.get(mm['mix']['name'], [])
+        if len(named) == 1:
+            line = named[0]
+            if sorted(key(d) for d in line['detections']) != sorted(key(d) for d in mm['detections']):
+                sys.exit(f'{mm["mix"]["name"]}: its chain line holds other detections')
+        elif named:
+            sys.exit(f'{mm["mix"]["name"]}: {len(named)} chain lines')
+        else:
+            line = content_line(mm['detections'], lines)
         dets = by_key(line)
         unique = {key(d): d for d in mm['detections'] + mm['score']['false_candidates']}
         if any(k not in dets for k in unique):
@@ -321,6 +335,31 @@ def mix_queries(report, lines, clusters):
         wrong = [dict(d, right=False) for d in pool
                  if not any(clusters.key(t['asset']) == clusters.key(d['asset']) and rc.overlaps(d, t) for t in truths)]
         out.append(dict(panel='mixes-wrong', held_out=True, dets=wrong, mix=mm['mix']['name'], position=None))
+    return out
+
+
+def external_queries(report, lines, truth_path):
+    """UnmixDB's `external-mixes` report with its chain lines: whole plays
+    only, by unmixdb_tables's truth, every file its own cluster (brief 97,
+    D2), as session 102 joined them; every wrong-entry list kept."""
+    import unmixdb_tables
+    truth = unmixdb_tables.load_truth(truth_path if os.path.isabs(truth_path) else os.path.join(ROOT, truth_path))
+    out, seen = [], set()
+    for q in mix_queries(report, lines, rc.Clusters([])):
+        if q['position'] is not None:
+            k = (q['mix'], q['position'])
+            if k not in truth or truth[k]['asset'] != q['asset'] or k in seen:
+                sys.exit(f'{k}: not in the truth, of another file, or twice in the report')
+            seen.add(k)
+            if not truth[k]['whole']:
+                continue
+        out.append(q)
+    missing = sorted({k[0] for k in truth} - {mm['mix']['name'] for mm in report['mixes']})
+    if missing:
+        sys.exit(f'the report lacks {len(missing)} mixes of the truth, the first {missing[0]}')
+    absent = sorted(set(truth) - seen)
+    if absent:
+        sys.exit(f'the report lacks {len(absent)} plays of the truth, the first {absent[0]}')
     return out
 
 
@@ -497,6 +536,8 @@ def build(config):
         elif 'mixes' in ev:
             clusters = rc.Clusters(ev['clusters'])
             data[name]['mixes'] = [q for p, ch in ev['mixes'] for q in mix_queries(load(p), chains(ch), clusters)]
+        elif 'external' in ev:
+            data[name]['mixes'] = external_queries(load(ev['external']), chains(ev['chains']), ev['truth'])
         elif 'robust' in ev:
             clusters = rc.Clusters(ev['clusters'])
             data[name]['protocol'] = robust_queries(load(ev['robust'][0]), chains(ev['robust'][1]), clusters,
@@ -508,7 +549,8 @@ def build(config):
 
 def settings(configs, data, frozen=None):
     if frozen:
-        out = {k: dict(setting=v, note='frozen') for k, v in frozen.items() if k in DERIVED + ['A58']}
+        out = {'A58': dict(setting=58, note='registered in session 102')}
+        out |= {k: dict(setting=v, note='frozen') for k, v in frozen.items() if k in DERIVED}
         if 'T3' in frozen and 'W2' in frozen:
             out['U'] = dict(setting=dict(T3=frozen['T3'], W2=frozen['W2']), note='frozen')
         return out
