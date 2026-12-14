@@ -229,7 +229,7 @@ experiments after them run the ones that passed).
    and 71 of 80 needle skips confident with no wrong answer. Failed its
    registration; the code left the tree (it is in `83645db`).*
    *Measured with the ladder's pair hashes (session 107, 0500-0505,
-   §16): the ladder's exact pairs counted at each detection's alignment
+   §17): the ladder's exact pairs counted at each detection's alignment
    and fitted speed; a joint rule on them met its registration at both
    sizes, kept opt-in (`--ladder-count`).*
 9. The transform: Q, bins per octave, 16 kHz, the band, the step; a
@@ -686,7 +686,37 @@ cannot lose an answer A58 gives, registered on fresh seeds at both
 sizes. No rule tested here made brief plays confident at NAS scale
 without letting detections of no known relation through.
 
-## 16. The ladder's pair hashes at the invariant engine's alignments (session 107)
+## 16. Finer places at NAS scale (session 106)
+
+Session 106 ran the four NAS-scale bars that session 104 registered for
+`refined+query-dense+quota-40` (§14; 0470) on the refined store of the
+collection (40,666 records, 3.8 GB; checked in 0490).
+
+**The margin on the seen seeds** (N1, 0490). The candidate's smallest
+margin of the weakest right answer over the strongest detection with
+no known relation is 1.68 (seed 2031), against the base's 2.10 and the
+bar of 2.31. On seed 2031 the weakest right answer falls from 221 to
+210 hits and Bad Company - Bullet Time (Maldini VIP) [CUT] on a rip of
+The Nine rises from 105 hits in 2 windows to 125 in 3. On three other
+seeds the margin widens 1.26-1.58 times, and on seed 2026 it narrows.
+The fresh seeds and the counts are in 0491 and 0492, the outcome in
+0493.
+
+**What it answers** (O9, §11). Refined places add true hits to most
+right answers at NAS scale (a right answer's median rises about 4%;
+the weakest right answer rises on four seen seeds of five). They also
+add aligned hits to the detection that sets the margin: Bullet Time
+(Maldini VIP), by the same artists as The Nine and with no known
+relation to it, reaches 3 windows. Whether the two share material is
+session 98's open listening question; if they do, finer places help
+the shared passage as much as the right recording (an inference, not
+traced). The margin at NAS scale is set by such pairs, not by chance
+(0391, 0392), and finer places do not separate them. `refined` left the tree again
+(the reverse of `f994921`; its code is in that commit and in
+`21e4a7a`); the guard that refuses a collection store of another front
+end stays, since the refined stores stay on disk until the user decides.
+
+## 17. The ladder's pair hashes at the invariant engine's alignments (session 107)
 
 Candidate 8 in its other form (§4): once the invariant engine has named
 a recording, a speed and an alignment, count the ladder's own evidence

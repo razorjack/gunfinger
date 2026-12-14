@@ -351,6 +351,16 @@ external review (`docs/research/2026-11-05-external-review.md`).
   measured, opt-in value until a second registration on fresh seeds
   confirms it. Quota 60 adds little over 40 for 24% more postings and
   exceeds the registered cost cap.
+- **Refined event points on quota 40 are not a candidate** (sessions
+  104 and 106, 0470-0473 and 0490-0493). `refined+query-dense+quota-40`
+  held every bar at 262 tracks and N2-N3 at NAS scale, but failed N1:
+  on the seen seeds its smallest NAS margin over detections with no
+  known relation is 1.68, below quota 40's 2.10. It left the tree; the
+  recommendation above is unchanged. Its stores stay on disk until the
+  user decides: `work/invariant/peaks-nas-refined/` (3.8 GB) and
+  `work/invariant/peaks-262-refined/` (27 MB), with
+  `work/s101/invariant-other-refined/` (11 MB); deleting the three
+  directories frees the space and affects nothing in the tree.
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 

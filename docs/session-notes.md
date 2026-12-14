@@ -4966,7 +4966,8 @@ sessions 104 and 105; `gunfinger-eval` `8cc5cf2d524a...`), at nice 15
   sides kept (each search runs once inside `chain_windows::labelled`,
   the count over its detections); reviewed by Codex `gpt-6.2-sol`
   (high) before the commit, no findings. Documents kept all in session
-  order; this session's design note section is 16.
+  order; this session's design note section is 16 (17 since session
+  106's section was put before it).
 - `regress session-78-linux --strict` (07:58-08:01) and `regress
   session-78-linux-nas --strict` (08:01-08:11) under `work/regress.lock`:
   every report equal to its baseline's apart from timing.

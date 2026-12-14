@@ -69,6 +69,13 @@ no known relation, no right answer of version 1 lost (0413). Both rest
 on this library; adopting the profile would take one of them as its
 constant (decisions queue item 12).
 
+Refined event points (`refined+query-dense+quota-40`, sessions 104 and
+106) were registered under these two rules fixed in advance (0470).
+They held at 262 tracks, but at NAS scale the strongest detection with
+no known relation on the seen seeds rose to 125 hits in 3 windows, 3
+below 128, and the smallest margin fell to 1.68 (0490); the profile is
+not a candidate and left the tree (0493).
+
 ### One rule in quota-scaled hits (session 102, a candidate)
 
 A candidate statement of the rule for version 1 and the quota of 40 at

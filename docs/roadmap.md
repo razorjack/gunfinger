@@ -280,9 +280,17 @@ Each session takes the first item it can do without a pending decision.
     VIP). On UnmixDB it adds 11 whole plays to the ladder's 2,368
     (invariant engine 2,832): the plays hold too few pairs for 576.
     Kept opt-in; 0505 lists what a product use would need.
-    Next: session 106 runs N1-N4 of 0470 when the store is complete,
-    then keeps `refined` (all hold) or removes it (any fails); the
-    user's decision on quota 40 and on the wider range (decisions queue
+    *Session 106 (0490-0493):* the NAS-scale bars of `refined` on its
+    store of the collection (40,666 records, 3.8 GB, checked): N1 fails,
+    the smallest margin over class (iii) on the seen seeds 1.68 against
+    the base's 2.10 and the bar of 2.31 (seed 2031: Bullet Time (Maldini
+    VIP) on The Nine at 125 hits in 3 windows, the weakest right answer
+    210); N2 and N3 hold on the registered fresh seeds 2067 and 2068
+    and on the prompt's 2080 and 2081 (0491). Finer places raise a right
+    answer's hits by about 4% at NAS scale but do not separate the pair
+    that sets the margin; `refined` left the tree again (its code in
+    `f994921`), the refined stores stay on disk for the user (0493).
+    Next: the user's decision on quota 40 and on the wider range (decisions queue
     items 12 and 13); "A58 or T3" with T3's setting above every
     detection of no known relation seen so far, registered on fresh
     seeds at both sizes (it cannot lose an answer A58 gives; 0484); the user's decision on a
