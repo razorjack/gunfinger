@@ -242,13 +242,21 @@ Each session takes the first item it can do without a pending decision.
     the null held at NAS scale (strongest without a known relation 54
     against 54), though it rose from 37 to 42 on the turntable run;
     built in `971b29e`, removed in `272c17a`.
-    Next: the user's decision on quota 40 and on the wider range
-    (decisions queue items 12 and 13); `refined` registered again with
-    its rule fixed before the run (for example A58, `docs/calibration.md`),
-    on fresh data, then at NAS scale (a refined NAS store); hits per
-    window beside the reports and a rule on the count in each of 3
-    windows, registered on fresh seeds at NAS scale ("The invariant
-    engine").
+    *Session 104 (0470-0473):* `refined` back in the tree (`f994921`,
+    opt-in) and registered again under the base's rules fixed before
+    the run (100 at 262 tracks, 128 at NAS scale): on fresh panels at
+    262 tracks it answers 43 more damaged queries (1,793 of 2,600), 2
+    more mix plays and 1 more sweep query than the base, loses 15 (the
+    limit), with no wrong answer and no class (iii) detection; the shared
+    panels name a related version with the played file left out on 92 queries (the limit); the four
+    NAS-scale bars (N1: margin over class iii at least 2.31) wait for
+    the refined NAS store (`work/invariant/peaks-nas-refined`, being
+    built; session notes "Session 104").
+    Next: session 106 runs N1-N4 of 0470 when the store is complete,
+    then keeps `refined` (all hold) or removes it (any fails); the
+    user's decision on quota 40 and on the wider range (decisions queue
+    items 12 and 13); hits per window beside the reports and a rule on
+    the count in each of 3 windows (session 105).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

@@ -870,3 +870,21 @@ notes "Session 103"; experiments 0460-0462. On master beside session
   without a known relation at NAS scale held over the registered runs
   (54 hits) but rose from 37 to 42 on the turntable run. The code is
   unchanged.
+
+## 2026-12-14: session 104, refined event points under a fixed rule, and their NAS store
+
+Brief `docs/brief-104.md`, checklist `docs/session-104-checklist.md`,
+notes "Session 104"; experiments 0470-0473. On master beside session
+105.
+
+- `refined` (event points refined below a bin and a step, session 101)
+  is back in the tree, opt-in (`f994921`); `invariant-nas` reads a
+  refined store of the collection and refuses a store of the other kind
+  of event point.
+- Registered again under the base's rules fixed before the run (0470).
+  On fresh panels at 262 tracks it answers 43 more damaged queries, 2
+  more mix plays and 1 more sweep query than the base, loses 15 (the
+  limit), with no wrong answer (0471); the shared panels name a related
+  version with the played file left out on 92 queries (the limit, 0472). The NAS-scale bars wait for
+  the refined store of the collection, still being built over the NAS
+  link at the session's end; session 106 runs them (0473).

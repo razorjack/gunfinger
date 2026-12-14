@@ -14,7 +14,7 @@ use gunfinger_core::decode::{Excerpt, decode};
 use gunfinger_core::invariant::{self, Census, FrontEnd, Index, index::Builder};
 use gunfinger_core::library::{Asset, Library};
 use gunfinger_core::parallel::map_in_order;
-use gunfinger_core::store::{PeakRecord, PeakStore};
+use gunfinger_core::store::{PeakRecord, PeakStore, Stored};
 use serde::Serialize;
 
 use super::{PROFILE, RecordSums, variant};
@@ -44,11 +44,13 @@ pub struct Collection {
 
 impl Collection {
     /// The collection of the ladder store at `ladder_dir`, with the
-    /// invariant engine's records in `store_dir`. The map of copies is read
-    /// from `reports_of(work, name)`.
+    /// invariant engine's records in `store_dir`, which must be event points
+    /// of the chosen profile's front end (`check_front_end`). The map of
+    /// copies is read from `reports_of(work, name)`.
     pub fn open(ladder_dir: &Path, store_dir: &Path, work: &Path) -> Result<Collection, String> {
         let ladder = super::existing_store(ladder_dir)?;
         let store = super::existing_store(store_dir)?;
+        check_front_end(&store, &variant::profile().id())?;
         let name = ladder_dir
             .canonicalize()
             .unwrap_or_else(|_| ladder_dir.to_owned())
@@ -82,6 +84,34 @@ impl Collection {
     /// collection's.
     pub fn referable(&self, library: &Library) -> Referable {
         Referable::corpus(library).with_other(&self.files, self.ladder.dir())
+    }
+}
+
+/// Refuses a store that holds event points of another front end than
+/// `profile_id`'s. Read under the chosen profile, such a record is out of
+/// date, and `build` leaves out a file whose record is out of date as it
+/// leaves out a file without one; so a refined profile on version 0's
+/// store, or version 0's front end on a refined store, would search the
+/// corpus with almost none of the collection (brief 104). `invariant-store`
+/// keeps one front end in a store, so a single foreign record means the
+/// store is the other kind.
+fn check_front_end(store: &PeakStore, profile_id: &str) -> Result<(), String> {
+    let foreign: Vec<String> = store
+        .survey()
+        .map_err(|error| error.to_string())?
+        .into_iter()
+        .filter_map(|stored| match stored {
+            Stored::Record { header, .. } if header.profile != profile_id => Some(header.profile),
+            _ => None,
+        })
+        .collect();
+    match foreign.first() {
+        Some(other) => Err(format!(
+            "{} holds {} records of other event points (`{other}`) than the chosen profile's (`{profile_id}`); give --collection-peaks-dir the store that `invariant-store --sources-from` wrote under the same --invariant-variant",
+            store.dir().display(),
+            foreign.len()
+        )),
+        None => Ok(()),
     }
 }
 
@@ -134,8 +164,9 @@ pub fn build(
         .iter()
         .filter(|asset| !excluded.contains(&prefixed(&asset.path)))
         .collect();
-    let profile_id = PROFILE.id();
+    let profile_id = variant::profile().id();
     let mut missing = Vec::new();
+    let mut loaded_records = 0;
     for batch in wanted.chunks(RECORDS_AT_ONCE) {
         let loaded = map_in_order(batch, jobs, |asset| {
             collection.store.load_under(asset, &profile_id)
@@ -156,6 +187,16 @@ pub fn build(
         for record in &records {
             sums.add(record);
         }
+        loaded_records += records.len();
+    }
+    // A store with no record of this front end at all (tags alone, or
+    // unreadable records) would give a report of the corpus alone.
+    if loaded_records == 0 && !wanted.is_empty() {
+        return Err(format!(
+            "{} holds no current record of the collection's {} files under `{profile_id}`; run `invariant-store --sources-from` into it first",
+            collection.store.dir().display(),
+            wanted.len()
+        ));
     }
     Ok(Built {
         index: builder.finish(),
@@ -297,7 +338,74 @@ pub fn census_of(
 
 #[cfg(test)]
 mod tests {
+    use gunfinger_core::invariant::Profile;
+    use gunfinger_core::invariant::profile::Refinement;
+    use gunfinger_core::library::Timestamp;
+    use gunfinger_core::store::RecordHeader;
+
     use super::*;
+
+    fn store_of(name: &str, profile: &Profile) -> PeakStore {
+        let dir = std::env::temp_dir().join(format!("gunfinger-{name}-{}", std::process::id()));
+        let store = PeakStore::open(&dir).unwrap();
+        store
+            .save(&PeakRecord {
+                header: RecordHeader {
+                    profile: profile.id(),
+                    source: Asset {
+                        path: String::from("a/track.mp3"),
+                        size: 1,
+                        modified: Timestamp {
+                            seconds: 0,
+                            nanos: 0,
+                        },
+                    },
+                    duration_seconds: 60.0,
+                },
+                peaks: Vec::new(),
+            })
+            .unwrap();
+        store
+    }
+
+    #[test]
+    fn a_collection_store_is_read_only_under_its_own_front_end() {
+        let whole = Profile::VERSION_0;
+        let refined = Profile {
+            refinement: Refinement::Parabola,
+            ..Profile::VERSION_0
+        };
+        let whole_store = store_of("collection-whole", &whole);
+        let refined_store = store_of("collection-refined", &refined);
+
+        let whole_on_whole = check_front_end(&whole_store, &whole.id());
+        let refined_on_whole = check_front_end(&whole_store, &refined.id());
+        let refined_on_refined = check_front_end(&refined_store, &refined.id());
+        let whole_on_refined = check_front_end(&refined_store, &whole.id());
+        std::fs::remove_dir_all(whole_store.dir()).unwrap();
+        std::fs::remove_dir_all(refined_store.dir()).unwrap();
+
+        assert_eq!(whole_on_whole, Ok(()));
+        assert_eq!(refined_on_refined, Ok(()));
+        let refused = refined_on_whole.unwrap_err();
+        assert!(
+            refused.contains(&format!(
+                "1 records of other event points (`{}`) than the chosen profile's (`{}`)",
+                whole.id(),
+                refined.id()
+            )),
+            "{refused}"
+        );
+        let refused = whole_on_refined.unwrap_err();
+        assert!(
+            refused.contains(&format!(
+                "(`{}`) than the chosen profile's (`{}`)",
+                refined.id(),
+                whole.id()
+            )),
+            "{refused}"
+        );
+    }
 
     #[test]
     fn a_pooled_census_reads_its_quantiles_from_the_counts() {

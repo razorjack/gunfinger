@@ -362,7 +362,7 @@ const CHAIN_COMMANDS: [&str; 6] = [
 ];
 
 /// The commands that take --invariant-variant without --engine invariant.
-const VARIANT_COMMANDS: [&str; 2] = ["invariant-stats", "invariant-nas"];
+const VARIANT_COMMANDS: [&str; 3] = ["invariant-stats", "invariant-nas", "invariant-store"];
 
 /// The commands that take --other-peaks-dir with `--engine invariant`:
 /// the invariant engine has records of a few of its files only.
@@ -555,8 +555,8 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
 /// Makes the invariant variant and rule the options name this process's
 /// (`invariant::variant`); without them nothing is chosen.
 fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
-    let design = match &harness.search.invariant_variant {
-        Some(names) => Some(crate::invariant::variant::design(names)?),
+    let profile = match &harness.search.invariant_variant {
+        Some(names) => Some(crate::invariant::variant::profile_of(names)?),
         None => None,
     };
     let rule = match &harness.search.invariant_rule {
@@ -566,7 +566,7 @@ fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
     if let Some(text) = &harness.search.invariant_speeds {
         crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
     }
-    crate::invariant::variant::choose(design, rule)
+    crate::invariant::variant::choose(profile, rule)
 }
 
 /// `a, b and c`.
