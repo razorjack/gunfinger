@@ -1,0 +1,21 @@
+# 0491: refined event points on fresh NAS sweep seeds under the fixed rule of 128 (bars N2-N4)
+
+**Question** (brief 106, step 2; bars N2-N4 registered in 0470, `7fe7013`). At NAS scale under the base's rule fixed at 128 hits in 3 windows, does `refined+query-dense+quota-40` make no confident detection with no known relation (class iii; N2), answer at least the base `query-dense+quota-40`'s indexed queries on each seed (N3), and which related recordings does it name confidently, beside the ladder's hits on the same pairs (N4)?
+**Method.** Build `work/bin/s106-a/` (`5ad19dc`). Seeds 2067 and 2068 as registered (session 104's panels and renders, copied into `work/s106/panels` and `work/s106/fresh`; no invariant profile had searched them) and the prompt's 2080 and 2081 (panels drawn by the ladder's 262-track sweeps), all four required (brief D2). In `work/s106/fresh`: the ladder at NAS scale (`fresh-ladder.sh`, default matcher, the classes' witness), then the base and the candidate (`fresh-inv.sh`, A B B A per pair of seeds, `--invariant-rule 128,123 --chain-windows`, collection stores `work/invariant/peaks-nas` and `peaks-nas-refined`), 08:32-09:47, 8 and 12 jobs beside the seen queue and session 108: times indicative only. Each run once, every log `exit 0`. Bars by `work/s106/scripts/score_nas.py fresh` (session 96's classes unchanged; output `work/s106/fresh.txt`); margins by `margins.py` (`work/s106/margins-fresh.txt`). Each seed 720 queries (540 indexed, 180 held out). Rests on **189 distinct recordings** over the four seeds (by the duplicate clusters; 58-60 indexed recordings per seed by `families`).
+
+| Fresh seed, NAS scale | Ladder | Base (128) | Candidate (128) | Bar |
+|---|--:|--:|--:|---|
+| Right of 540: 2067 / 2068 | 540 / 540 | 540 / 536 | 540 / 539 | **N3 holds** (registered) |
+| Right of 540: 2080 / 2081 | 540 / 540 | 538 / 539 | 539 / 539 | **N3 holds** (prompt's) |
+| Lost; gained against the base, four seeds | | | 2; 6 | |
+| Confident class (iii), each seed | 0 | 0 | **0** | **N2 holds**, all four |
+| Confident class (ii): 2067 / 2068 / 2080 / 2081 | 0 / 0 / 7 / 4 | 0 / 0 / 5 / 5 | 0 / 0 / 5 / 6 | N4 below |
+| Weakest right (3 windows, any rule); misses | 673-695; 0 | 146-216; 0-4 | 202-283; 0-1 | |
+| Strongest class (iii) hits/windows | 56-99/3 | 29-50/2-3 | 22-42/2 | |
+| Margin over class (iii), smallest of four | 6.98 | 2.92 | 4.81 | |
+
+- **N4, every confident class (ii) detection of the candidate** (all verdict `different`). Seed 2080: Mobb Deep vs Urban Takeover - Cool Rock Shook Ones on Aphrodite's Cool Rock Stuff at -8, -5, -3, +1 and +3% (129-187 hits; the base 128-199 on the same queries; the ladder 250-278 and confident on each, and on -1% and 0% too). Seed 2081: Bad Company - The Nine (Evol Intent VIP) on a rip of The Nine at -5, -3, -1, 0, +1 and +3% (131-219; the base 123-230; the ladder 187-237, confident on none). The same two pairs as in 0393 and 0413; the base names five on each seed. The ladder's four on 2081 are Pyro - Ignorance on Pyro - Time Is Broken (246-249 hits, verdict `different`), which neither invariant profile names.
+- **What the candidate gains** are queries whose strongest right detection under the base holds 2 windows and reaches 3 under the candidate: DJ Hidden - Skektics at -5% and +8% (2068), -5% and -3% (2080) and -3% (2081), Spinor - Mutant Storm at -8% (2068). It loses Skektics at +1% on 2080 and 2081, where its strongest right detection holds 2 windows (343 and 379 hits; the base 349 in 2, and 541 in 3).
+- **On fresh seeds the margin widens**: the smallest over class (iii) is 4.81 against the base's 2.92, and the weakest right answer rises on each seed (1.14-1.38 times). Bullet Time (Maldini VIP) on The Nine at +3% tops class (iii) on 2067 and 2081 at 42 and 37 hits in 2 windows (base 50 and 34), far below its 125 in 3 windows on seen seed 2031 (0490).
+
+**Conclusion.** N2 and N3 hold on the registered seeds 2067 and 2068 and on the prompt's 2080 and 2081: no confident detection with no known relation, and 2,157 indexed queries right against the base's 2,153 (2 lost, 6 gained). The related recordings named are the two pairs earlier sessions named (0393, 0413; Cool Rock Shook Ones is decisions queue item 5). N1's failure (0490) still ends the variant (0470); the outcome is 0493.
