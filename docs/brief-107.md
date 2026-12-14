@@ -308,13 +308,5 @@ in 2 windows (the ladder at "possible") are below W.
 
 ## Running now
 
-Every run at nice 15, at most two at once (D10).
-
-- `s107-fresh262` (06:07): `sh work/s107/fresh262.sh`, build `s107-b`;
-  logs `work/s107/logs/f262-*.log`; reports in `work/s107/fresh262/`.
-- `s107-seennas`: the NAS development scans (seen), then stopped by
-  `s107-trim` before sweep 2035.
-- `s107-fnas` (06:20): `nice -n 15 sh work/s107/freshnas-q.sh`, which
-  waits for `s107-seennas` to end; reports in `work/s107/freshnas/`,
-  logs `work/s107/logs/fnas-*.log`.
-- Scoring: `work/s107/scripts/joint.py` (the bars), `unmix_joint.py`.
+Nothing since 07:14: every scored run has finished (0503, 0504). Next:
+the numbers check (Codex), WORK-DONE, then the merge after MERGE-NOW.

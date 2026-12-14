@@ -19,8 +19,9 @@
 
 **What a product use would need** (a list, for the user's decision; nothing built):
 1. The invariant engine in the product: its store and index beside the ladder's (at NAS scale its run peaked at 6.4 GB against the ladder's 4.9 GB), its search on every query (7.5-7.9 s per 30-second NAS query at nice 15 under load, against the count's 0.2 s), and the ladder's store kept readable by record.
-2. The rule in the product's confidence code: clause B as a second route to confident, its report of speed past 8%, and the order of the two engines' detections on one stretch (the ladder's first, B's where the ladder is not confident).
+2. A place in `identify` for the second engine: on every query, or only on the stretches the ladder leaves without a confident answer (cheaper; past 8% that is most of a play). Then the rule in the product's confidence code: clause B as a second route to confident, its report of speed past 8%, and the order of the two engines' detections on one stretch (the ladder's first, B's where the ladder is not confident).
 3. A decision on the possible tier: the pair has none of its own, so a play that B misses past 8% stays unreported unless the invariant engine's own tier is shown.
 4. L for other material: a rule relative to a query's pairs, or a calibration on mixes such as UnmixDB, registered and tested before use; key lock past 8% left out or measured with its own count.
-5. The user's listening: the B detections past 8% on the development mixes, and The Nine's VIP, whose relation the verdicts give as `different` (agents write no verdicts).
+5. The user's listening: the plays that clause B alone would make confident in real mixes, and The Nine's VIP, whose relation the verdicts give as `different` (agents write no verdicts).
 6. The product's regressions, and a test evaluation only when the user decides one (the held-out set stays untouched until then).
+7. An ADR beside ADR 0026 for the product's use of both engines: the two stores of one library and their cost, the order of the searches and the rule.

@@ -278,8 +278,12 @@ hash from its saved index; brief 96).
 `invariant::margin` is `calibrate --engine invariant`.
 `invariant::ladder_count` counts the ladder's exact pair hashes at each
 invariant detection's alignment and fitted speed, per window and at four
-decoys, from the ladder's own store (the global `--ladder-count`, a
-diagnostic; brief 107). `sweep --speeds
+decoys, from the ladder's own store (the global `--ladder-count`,
+opt-in, with `--engine invariant` on `sweep`, `scan`, `mixes`,
+`external-mixes` and `robust`, and on `invariant-nas sweep` and `scan`;
+reports under `ladder-count/`; brief 107). The joint rule it was
+measured under (0502, met in 0505) is applied by scripts to the
+reports, not by the code. `sweep --speeds
 half-bin|key-lock` plays the panel at the half-bin speeds or key-locked,
 for either engine (brief 91). `invariant::variant` names the engine's
 profiles: without options, version 1; the global `--invariant-variant

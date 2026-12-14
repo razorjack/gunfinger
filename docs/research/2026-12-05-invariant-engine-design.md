@@ -228,6 +228,10 @@ experiments after them run the ones that passed).
    without the 3-window condition it makes 12 of the 14 brief mix plays
    and 71 of 80 needle skips confident with no wrong answer. Failed its
    registration; the code left the tree (it is in `83645db`).*
+   *Measured with the ladder's pair hashes (session 107, 0500-0505,
+   §14): the ladder's exact pairs counted at each detection's alignment
+   and fitted speed; a joint rule on them met its registration at both
+   sizes, kept opt-in (`--ladder-count`).*
 9. The transform: Q, bins per octave, 16 kHz, the band, the step; a
    cheaper computation (the non-stationary Gabor transform's).
 10. A leaner posting: without `t3 - t1`, or without `f1`.
@@ -604,3 +608,57 @@ hits past 8% on recordings without a known relation, and, by inference, hits
 that change a window's line, so that the right answer's chain spans 2
 windows and the 3-window condition drops it. A design that wants this reach would weigh it against the rule
 (windows, a minimum span) rather than add it to version 1 as is.
+
+## 14. The ladder's pair hashes at the invariant engine's alignments (session 107)
+
+Candidate 8 in its other form (§4): once the invariant engine has named
+a recording, a speed and an alignment, count the ladder's own evidence
+there. The papers say nothing of a second engine; this is our design.
+
+**What was built** (`invariant::ladder_count`, harness only, opt-in
+`--ladder-count`; 0500). For each detection of 10 hits or more, the
+query is analysed by the ladder's front end at the fitted speed and
+playback (`Rung::points_in`, so the query is the side resampled and
+any speed of 0.80-1.30 works), its pairs placed where the line through
+the detection's first and last aligned hits expects their reference
+anchors, and matched one to one against the pairs of the recording's
+ladder record, read from the ladder's store (no index): the same hash,
+anchors within one frame, each window's offset searched within ±12
+frames, as the verifier places its windows. The same is counted at
+four decoys, the reference moved ±5.0 and ±6.2 s.
+
+**What it measured.** At the invariant engine's alignments, right
+answers hold a median of 777-1,030 exact pairs over a 30-second
+query on the fresh sweeps, detections of no known relation a median of 0 and at most 86
+at NAS scale; the decoys stay at 0-13 a window (0501, 0503). The count
+does not separate related recordings better than the ladder's own
+search: The Nine's Evol Intent VIP holds 177-361 pairs, as much as the
+ladder's hits on the same queries, and other uploads of the played
+recording cannot be told from it by their share of the query's pairs.
+Under key lock past 8% the ladder's analysis keeps fewer pairs, and
+in mixes whose speed wanders the line through a chain's ends can miss
+a window's matches.
+
+**The joint rule** (0502, registered before the fresh runs). Confident
+when the ladder alone is, or when an invariant detection of 10 hits
+holds 576 exact pairs or more, with 3 windows of 20 or more; 576 is
+twice the strongest count of another recording on the seen data. On
+fresh seeds it met every bar (0503): past 8% 475, 475 and 476 of 480
+turntable queries (the invariant engine's own rule 452, 454 and 460),
+inside the range what the ladder answers, a related recording
+confident only where the ladder alone is, and the count at 0.2 s per
+NAS query against 7.5-7.9 s of search. On UnmixDB it adds only 11
+whole plays to the ladder's (0504): those plays hold about a third of
+a drum and bass query's pairs, so an absolute L is a limit.
+
+**What it answers.** At NAS scale the invariant engine reaches past
+8% of speed, but its weakest right answers sit close to its strongest
+other detections (§8-§10); the ladder separates the two widely but has
+no rung past 8%. Counting the ladder's evidence at the invariant engine's
+alignment combines the two: the invariant engine proposes recording,
+speed and alignment, and the ladder's own pairs decide. The VIP shows
+the limit of the combination: where shared material gives the ladder
+evidence, the pair inherits the ladder's verdict. A product use would
+need both engines' stores and the invariant search on every query
+(0505 lists the rest); a count relative to the query's own pairs is
+the next design question for short or sparse plays.
