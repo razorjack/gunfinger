@@ -604,8 +604,10 @@ fn answer(
     let analysis_seconds = started.elapsed().as_secs_f64();
     let started = Instant::now();
     let fingerprints = invariant::fingerprints(&events, front_end.profile());
-    let detections =
-        invariant::search_with(index, &fingerprints, front_end.profile(), search, jobs);
+    let detections = crate::chain_windows::record(
+        index.assets(),
+        invariant::search_traced(index, &fingerprints, front_end.profile(), search, jobs),
+    );
     Answer {
         detections,
         fingerprints: fingerprints.len(),
@@ -746,7 +748,9 @@ pub fn sweep_on(
                 .map_err(|error| error.to_string())?;
             let own_cluster = clusters.cluster_of(&draw.asset);
             let own_title = same_titles.credited(clusters, &own_cluster);
-            let answer = answer(&front_end, index, search, &audio.samples, 1);
+            let answer = crate::chain_windows::labelled(path, || {
+                answer(&front_end, index, search, &audio.samples, 1)
+            });
             let query = Query {
                 asset: draw.asset.clone(),
                 held_out: draw.held_out,
@@ -1106,7 +1110,9 @@ pub fn scan_on(
     let front_end = FrontEnd::new(variant::profile());
     let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
         .map_err(|error| error.to_string())?;
-    let answer = answer(&front_end, index, search, &audio.samples, jobs);
+    let answer = crate::chain_windows::labelled(&set.audio, || {
+        answer(&front_end, index, search, &audio.samples, jobs)
+    });
     let ladder_counts = ladder_count::chosen()
         .map(|peaks| {
             ladder_count::counts(peaks, &answer.detections, &audio.samples, |detection| {

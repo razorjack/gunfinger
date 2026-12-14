@@ -127,6 +127,8 @@ that holds it.
 - "Session 101" (2026-12-06): the invariant engine's partners by place and event points refined below a bin, both failed and removed. `this file`
 - "Session 102" (2026-12-06): one statement of the invariant engine's rule; quota-scaled hits at 58 met on fresh drum and bass at both sizes, not on UnmixDB. `this file`
 - "Session 103" (2026-12-06): the invariant engine's band field read across its edges or in every band; both failed and removed. `this file`
+- "Session 104" (2026-12-14): refined event points back, registered under the base's fixed rules; every 262-track bar met, the NAS-scale bars wait for the refined NAS store. `this file`
+- "Session 105" (2026-12-14): the invariant engine's hits per window beside the reports; a rule on 3 counted windows (T3-38) beat A58 on seen data and failed its registration on two bars. `this file`
 - "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 
 
@@ -4645,6 +4647,235 @@ indicative (shared machine).
   (`work/s103/digests-start.txt` equals `digests-end.txt`).
 - Reviews: Codex `gpt-6.2-sol` (high) for the code (D3), the removal
   (D7) and the numbers (D9); no fallback was needed.
+
+## Session 104
+
+Brief `docs/brief-104.md` (the prompt, the registration, decisions
+D1-D7), checklist `docs/session-104-checklist.md`, experiments
+0470-0473. The first session of the second overnight run of the
+invariant-engine work, on master beside session 105 (branch
+`s105-window-rule`): every time below is indicative only.
+
+### Handoff for the next session (the store first)
+
+1. **The refined store of the NAS collection**,
+   `work/invariant/peaks-nas-refined/`, was still being built at the
+   end of this session: tmux `s104-nas-store`, `sh
+   work/s104/nas-store.sh`, build `work/bin/s104-b/` (`gunfinger-eval`
+   `06ebb08ce1bd...`, the code of `f994921`; keep it until the store is
+   done), 16 jobs at `nice 5`, log `work/s104/logs/nas-store.log`. It is
+   finished when that log's last line is `exit 0` (and
+   `work/s104/logs/queue.log` has `end nas-store exit 0`); the JSON line
+   above `/usr/bin/time`'s output gives `files`, `extracted` and
+   `failed`. Since 04:39 it reads over the wired link (D7): 174 records
+   a minute at 04:40-04:45, 122 at 05:51-05:54 under a load average of
+   70 (session 105 beside it); 12,364 of 40,666 records were written at
+   05:54, so it should end between about 08:40 and 09:50. If it stops,
+   run `sh work/s104/nas-store.sh` again under tmux: `invariant-store`
+   keeps what it has written, and the script keeps an unfinished log
+   aside as `nas-store.<time>.log`. The ladder's NAS store names no file
+   `EM_1999` (brief, "The state at the start"). The first build read over
+   Wi-Fi at 31-39 records a minute (D5, D6); its logs are kept.
+2. **Session 106 runs N1-N4 of 0470 first**, unchanged, before any other
+   use of the store: the fresh NAS runs of the ladder and the base,
+   `work/s104/qnas-fresh.sh` (seeds 2067 and 2068; panels and renders in
+   `work/s104/panels/` and `work/s104/w262/`; cut here, D5); then the
+   candidate with `--invariant-variant refined+query-dense+quota-40
+   --invariant-rule 128,123 --invariant-peaks-dir
+   work/invariant/peaks-262-refined invariant-nas --ladder-peaks-dir
+   ~/.local/share/gunfinger/nas-dnb-peaks --collection-peaks-dir
+   work/invariant/peaks-nas-refined sweep --seed S`, for the seen seeds
+   2026 and 2031-2034 (`--panels work/s96/panels`; the base's are
+   session 98's reports in `work/s98/nas`) and the fresh seeds 2067 and
+   2068 (`--panels work/s104/panels`); margins by `work/s98/margins.py`
+   (session 96's classes; a configuration as `work/s98/seen-all.json`
+   names the reports per engine), and N2-N4 per query as
+   `work/s98/confirm.py` did for 0413. Under any failed bar the code leaves the tree,
+   reviewed, with the stores kept as data; if all hold, `refined` stays
+   opt-in and goes to the decisions queue as the base's successor.
+3. Builds: `work/bin/s104-b/` (the store's, kept) and
+   `work/bin/s104-final/` (equal to `s104-b`: `gunfinger`
+   `b7179c7aa9cc...`, `gunfinger-eval` `06ebb08ce1bd...`); `s104-start`
+   (master `391faeb`, byte-identical to `s103-final`) and `s104-a`
+   (before the review's fixes) deleted. Baselines
+   `session-78-linux` and `session-78-linux-nas`.
+4. Stores: `work/invariant/peaks-262`, `peaks-nas`, `peaks-262-refined`,
+   `work/peaks`, the ladder's NAS store and `docs/pair-verdicts.txt`
+   unchanged (`work/s104/digests-start.txt`, `digests-end.txt`). Session
+   101's refined stores (`work/invariant/peaks-262-refined`,
+   `work/s101/invariant-other-refined`) equal what this code writes, byte
+   for byte (D2; the rebuilt copies were deleted).
+5. Data: `work/s104/w262/` (the reports of the 262-track and shared
+   runs; renders deleted apart from the sweeps of seeds 2067 and 2068,
+   kept with a hard link to the ladder's saved NAS index for
+   `qnas-fresh.sh`),
+   scored by `work/s104/score262.py` and `score_shared.py` (outputs
+   `score262.txt`, `score_shared.txt`); `work/s104/seen_breakdown.py`
+   (the seen numbers the bars were set from). Seeds 2063-2068 are now
+   seen (2069 unused).
+
+### What changed
+
+- `refined` (`invariant::profile::Refinement::Parabola`, session 101's
+  `21e4a7a`) is back, opt-in, by the reverse of its removal with three
+  hand merges (D2). `invariant-nas` reads a refined collection store;
+  `invariant::scale::check_front_end` refuses a collection store holding
+  any record of another front end than the chosen profile's, and
+  `scale::build` refuses one from which no record loads. The core's
+  search refuses a profile that refines its points and looks
+  neighbouring classes up (`invariant::check_profile`). `AGENTS.md`'s
+  module map names both (that edit went into `f9bef67`, whose message
+  names only the brief).
+- Reviews: Codex `gpt-6.2-sol` (high) for the code before `f994921` (six
+  findings, three taken; D3) and for the experiments' numbers before
+  the final commit (eight findings, all taken; D8).
+
+### Results (0471-0473)
+
+| Rule 100 at 262 tracks, fresh | Base | `refined` | Bar |
+|---|--:|--:|---|
+| `robust` 2066, of 2,600 | 1,750 | 1,793 | B1 +43, holds (at least +15) |
+| Mixes 2065, plays of 151 | 135 | 137 | B2 +2, holds (at least -2) |
+| Sweeps 2063, 2064 with half-bin, of 1,800 | 1,798 | 1,799 | B3 +1, holds |
+| Lost; wrong; class (iii) | | 15; 0; 0 | B4 at its limit; B5 holds |
+| Shared halves (seen), related named, played file left out | 87 (0411) | 92 | S1 at its limit |
+
+### Questions for listening (none answered by agents)
+
+None new.
+
+### Final checks
+
+All with build `s104-final`, equal to `s104-b`; times indicative (the
+NAS store and session 105 shared the machine).
+
+- `scripts/check.sh` green (04:29-04:48: fmt, clippy for both targets,
+  `cargo test --workspace`, the JavaScript and analysis tests). Only
+  documents changed afterwards.
+- `regress session-78-linux --strict` (3:19) and `regress
+  session-78-linux-nas --strict` (12:11) under `work/regress.lock`,
+  04:49-05:04: every report equal to its baseline's apart from timing.
+- The default's, version 0's and the base's reports equal to session
+  98's apart from timings (`work/s104/identity.txt`): version 1 sweep
+  2026 and Stakka, version 0 sweep 2026, `query-dense+quota-40` sweep
+  2026 under 100,95, and `query-dense+quota-40` NAS sweep 2031 under
+  50,45 (the last also reads the whole-grid NAS store through the new
+  guard).
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s104/digests-start.txt` and `digests-end.txt` hold the same
+  lines, in another order).
+- Reviews: Codex `gpt-6.2-sol` (high) for the code (D3) and the numbers
+  (D8); no fallback was needed.
+
+## Session 105
+
+Brief `docs/brief-105.md` (the prompt, the candidates fixed before any
+was scored, the registrations of T3-38 and of the two checks, decisions
+D1-D10), checklist `docs/session-105-checklist.md`, experiments
+0480-0484. On branch `s105-window-rule` beside session 104 on master,
+under a load average of 60-120: every time below is indicative only.
+
+### What changed
+
+- `--chain-windows PATH` (global, with `--engine invariant` on `sweep`,
+  `scan`, `robust`, `mixes`, `external-mixes`, `shared`, or
+  `invariant-nas sweep` and `scan`): every invariant search writes one
+  JSON line with its label (the audio searched) and each detection with
+  its chain's lines (window, hits, first and last hit). The core's
+  `invariant::search_traced` returns detections with their lines and
+  `search_with` drops them, so no detection changes and reports are
+  equal apart from timings (`chain_windows.rs`; 0480).
+- `scripts/analysis/window_rule.py` and its test: the candidates'
+  statistics, their pooled derivation and their counts from the chain
+  lines (sweeps by the render's label, `robust` by condition, number
+  and speed, mixes and UnmixDB by the mix's name, scans and shared
+  panels by their detections; every join checked against the report).
+- Reviews (Codex `gpt-6.2-sol`, high): step 1's code before `1bdd51e`
+  (six findings, D3), the scoring script before `5ceacd2` (eight, D4),
+  the UnmixDB join before `197d75c` (four, D9), the merge's code
+  conflict before `dab16e4` (none in the resolution), and the numbers
+  check before the final commit. No fallback was needed.
+
+### Results
+
+Stage one (0481, seen data; settings derived pooled by 0304's idea,
+every one a collision on version 1 at NAS scale). Right answers (lost;
+gained against A58), and confident class (iii) at NAS scale:
+
+| Rule | v1 262 | q40 262 | v1 NAS, iii | q40 NAS, iii |
+|---|---|---|---|---|
+| A58 | 4,939 | 4,940 | 3,808, 0 | 3,778, 0 |
+| W3, 8 | 5,028 (55; 144) | 5,056 (53; 169) | 3,810, **2** | 3,778, 0 |
+| **T3, 38** | **5,070 (16; 147)** | **5,083 (18; 161)** | 3,810, 0 | 3,778, 0 |
+| W2, 17 | 5,036 (16; 113) | 5,011 (14; 85) | 3,817, **12** | 3,780, **3** |
+| U | 5,144 (1; 206) | 5,127 (1; 188) | 3,820, **12** | 3,780, **3** |
+
+Fresh data, T3-38 frozen (0482; sweeps 2070 and 2071, mixes 2072,
+`robust` 2073), bars for version 1; quota 40:
+
+- R1, the null: 262 tracks 0; 0 class (iii), mixes 0; 0 wrong,
+  `robust` 0; 0 wrong; NAS scale **1**; 0 class (iii):
+  **fails** for version 1 (38 hits in windows of 10, 19 and 9; a query
+  of "The Nine" found "Bullet Time (Maldini VIP)", the recording at the
+  top of W2's class (iii) at stage one; no verdict written).
+- R2, sweeps (right at least A58's less 2): T3-38 against A58 at 262
+  tracks +4; 0, at NAS scale +4; 0, none lost: holds.
+- R3, mix plays (A58 less 4; less 8): 132 against 133; 129 against
+  134: holds.
+- R4, `robust` (A58 + 60, at most 20 lost): 1,839 against 1,735 (11
+  lost); 1,852 against 1,740 (**22** lost): **fails** for quota 40.
+
+T3-38 is not a candidate statement; A58 stays. The two checks (0483,
+seen data): UnmixDB's open half, reports equal to the saved ones
+apart from timings,
+2,846 and 2,702 whole plays against A58's 2,734 and 2,567 with no wrong
+entry (both hold); session 103's six lost answers all hold 2 windows,
+so T3-38 keeps none.
+
+### Final checks
+
+With `work/bin/s105-final/` (the merged head `c4bdbf3`; `gunfinger`
+`5d77292e...`, `gunfinger-eval` `fc04106b...`; `work/s105/final.sh`,
+logs `work/s105/logs/final-*`): `regress session-78-linux --strict` and
+`regress session-78-linux-nas --strict`, each under the shared lock,
+end with every report equal to its baseline's apart from timing
+(`exit 0`, 6:00 and 18:55). Version 1's and version 0's sweep 2026 and
+Stakka scan at 262 tracks and version 1's NAS sweep 2031 equal session
+98's identity reports apart from timings (`work/s105/identity.txt`, 5
+SAME). `digests-end.txt` equals `digests-start.txt` (the stores and
+`docs/pair-verdicts.txt`). `scripts/check.sh` on the branch at
+`c4bdbf3` passes (`exit 0`, 42:50). The commits after `c4bdbf3` change
+documents only.
+
+### Handoff for the next session
+
+1. Build `work/bin/s105-a/` (`1bdd51e`; `gunfinger-eval`
+   `169af10b9cce...`) ran every rerun and fresh run. The final build is
+   `work/bin/s105-final/` (the merged head; "Final checks").
+2. Stores unchanged: `work/s105/digests-start.txt` (equal to session
+   102's end digests) and `digests-end.txt`.
+3. Data: the reruns with their chain lines, `work/s105/p-v1`, `p-q40`
+   (262-track protocol), `nas-v1`, `nas-v1b`, `nas-q40`, `nas-q40b`
+   (NAS sweeps 2026, 2031-2036; brief D5), `rerun-identity.txt`;
+   `stage1.json`, `stage1.txt`; `work/s105/fresh/` (sweeps 2070 and
+   2071 at both sizes, mixes 2072, `robust` 2073, chains in
+   `fresh/chains/`), `fresh.json`, `fresh.txt`; `unmix/` (UnmixDB with
+   chains), `unmixdb.json`, `unmixdb.txt`; panels `work/s105/panels/`;
+   queues `proto.sh`, `nas.sh`, `nas-b.sh`, `shared2.sh`,
+   `fresh-262.sh`, `fresh-nas.sh`, `fresh-nas-b.sh`, `unmix.sh`; logs
+   `work/s105/logs/`. The renders and the copied NAS index were deleted
+   (the seeds regenerate the renders); reports, chains, the mixes and
+   the shared panels' renders stay.
+4. Seeds 2070-2073 are now seen (sweeps 2070 and 2071 by the ladder and
+   both profiles, mixes 2072, `robust` 2073); session 104 took
+   2063-2069. The next fresh seeds are 2074 and up.
+5. Next: register "A58 or T3" with T3's setting fixed above every class
+   (iii) detection seen so far (38 now), on seeds 2074 and up at both
+   sizes; it cannot lose an answer A58 gives. The pair "The Nine" and
+   "Bullet Time (Maldini VIP)" can go to the user for listening
+   first. No rule tested made brief plays or 2-window answers
+   confident at NAS scale without class (iii) detections (0484).
+
 
 
 ## Session 107

@@ -229,7 +229,7 @@ experiments after them run the ones that passed).
    and 71 of 80 needle skips confident with no wrong answer. Failed its
    registration; the code left the tree (it is in `83645db`).*
    *Measured with the ladder's pair hashes (session 107, 0500-0505,
-   §14): the ladder's exact pairs counted at each detection's alignment
+   §16): the ladder's exact pairs counted at each detection's alignment
    and fitted speed; a joint rule on them met its registration at both
    sizes, kept opt-in (`--ladder-count`).*
 9. The transform: Q, bins per octave, 16 kHz, the band, the step; a
@@ -609,7 +609,84 @@ that change a window's line, so that the right answer's chain spans 2
 windows and the 3-window condition drops it. A design that wants this reach would weigh it against the rule
 (windows, a minimum span) rather than add it to version 1 as is.
 
-## 14. The ladder's pair hashes at the invariant engine's alignments (session 107)
+## 14. Finer places under a fixed rule (session 104)
+
+Session 101 left O9 partly answered (§11): refined places raise the true
+hits, but the profile failed its registration because 0304's procedure,
+applied to its own calibration set, lowered its rule from 100 to 85.
+Session 102 found that a rule fixed before the run takes the derivation
+out of a variant's verdict (§12). Session 104 restored `refined`
+(`f994921`, opt-in, `refined+query-dense+quota-40`) and registered it
+against the base under the base's rules fixed in advance (0470).
+
+**At 262 tracks** (0471, 0472), on fresh panels: 43 more `robust`
+queries (echo, broadcast, speech inserts and clipping gain most), 2 more
+mix plays and 1 more sweep query, 15 of the base's answers lost, no
+wrong answer and no confident detection with no known relation; on the
+shared panels' development halves the detections are those of session
+101's run, and under the fixed rule 92 queries name a related version
+(the bar). The gain in damaged answers recurred on fresh panels at the
+fixed rule of 100, the only rule the fresh runs used.
+
+**At NAS scale** the question the refinement was chosen for (0392:
+the margin is set by the true hits a right answer gathers) is open. The
+refined store of the collection is a store of its own (the identifier
+gains ` refine=parabola`), and `invariant-nas` reads it only under a
+refined profile: a collection store holding event points of another
+front end is refused (`invariant::scale::check_front_end`), so neither
+kind of store is read as the other. The store was being built over the
+NAS link when session 104 ended; the bars (N1: the smallest margin over
+class iii on the seen seeds at least 2.31, against the base's 2.10)
+are in 0470 for session 106.
+
+## 15. The rule window by window (session 105)
+
+Neither paper weighs the windows of a match: 2014 (§2.6) counts aligned
+matches per identifier and 2021 (§2) fits a line to them. Here a
+detection's chain takes one line per 10 s window of query time, counted
+from the query's start, and the rule so far read only the chain's total
+and its number of windows. `--chain-windows` (session 105) writes each
+detection's hits per window beside the reports; detections do not
+change, and reports are equal apart from timings.
+
+**Candidates** (brief 105, in hits x 20 / quota). The third-strongest
+window at least w (W3); at least 3 windows of at least 5 scaled hits and
+their sum at least T (T3); the second-strongest window at least w over a
+span of at least 15 s (W2, the form for brief plays); T3 or W2 (U). Each
+setting derived by 0304's idea on its own statistic, pooled over version
+1 and quota 40 at 262 tracks and at NAS scale.
+
+**Stage one** (0481). Every derivation collided on version 1 at NAS
+scale. T3 alone kept every configuration free of wrong answers and of
+confident detections with no known relation, at 38 scaled hits instead
+of A58's 58; it gains damaged `robust` queries over A58 (+137 and +158)
+and loses a few mix plays whose third window is thin. The detection of
+no known relation at the top at NAS scale, 77 hits, has two windows of
+41 and 36 over 19 s: as strong as brief right answers, so W2 at 17
+does not separate them at this size, and W2 and U let 12 and 3 such
+detections through. On the 262-track panels alone W2 would make brief
+plays and needle skips confident with no wrong answer.
+
+**Fresh data** (0482-0484). T3-38 was registered with four bars and
+run once on sweeps, mixes and `robust` no session had seen. At 262
+tracks it made no detection of no known relation confident, lost no
+sweep answer and gained 115 and 134 damaged `robust` answers over A58.
+It failed two bars. At NAS scale version 1 made one class (iii)
+detection confident at exactly 38 scaled hits (windows of 10, 19 and 9;
+the recording at the top of W2's class (iii) at stage one). The
+collision set 38 as the geometric mean of the strongest class (iii)
+statistic, 33, and the weakest identifying one, 43, and this margin of
+5 scaled hits was not enough on one fresh seed. Quota 40 lost 22 `robust` answers against A58,
+the limit 20, on queries without 3 windows of 5 scaled hits that sum to
+38. On UnmixDB's open half (seen) it finds more whole plays than A58 and each own rule with
+no wrong entry, and it keeps none of session 103's lost answers, all of
+2 windows. A58 stays. A later variant would be "A58 or T3" with the T3
+setting fixed above every class (iii) detection seen so far, which
+cannot lose an answer A58 gives, registered on fresh seeds at both
+sizes. No rule tested here made brief plays confident at NAS scale
+without letting detections of no known relation through.
+
+## 16. The ladder's pair hashes at the invariant engine's alignments (session 107)
 
 Candidate 8 in its other form (§4): once the invariant engine has named
 a recording, a speed and an alignment, count the ladder's own evidence

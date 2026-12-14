@@ -549,7 +549,34 @@ impl Search<'_> {
 /// stronger of one asset's overlapping detections kept, strongest first,
 /// their evidence counted as `pass`'s. The lines are sorted by asset and
 /// window, their times in frames of `Profile::CURRENT`.
+#[cfg(test)]
 pub(crate) fn detections_of(lines: &[Line], pass: Pass) -> Vec<Detection> {
+    traced_detections_of(lines, pass)
+        .into_iter()
+        .map(|(detection, _)| detection)
+        .collect()
+}
+
+/// One line of a detection's chain: the window it lies in and the hits it
+/// holds there. A chain takes at most one line per window, so a
+/// detection's `evidence.windows` is the number of its lines and its
+/// `evidence.hits` their sum.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ChainWindow {
+    /// The window of query time, counted from the start of the query.
+    pub window: u32,
+    pub hits: u32,
+    /// Query time of the line's first and last hit, in seconds.
+    pub start_seconds: f64,
+    pub end_seconds: f64,
+}
+
+/// `detections_of`, each detection with its chain's lines in window
+/// order.
+pub(crate) fn traced_detections_of(
+    lines: &[Line],
+    pass: Pass,
+) -> Vec<(Detection, Vec<ChainWindow>)> {
     let mut chained = chains::detections(lines, &Profile::CURRENT, Links::default(), false);
     for chained in &mut chained {
         chained.detection.evidence.pass = pass;
@@ -557,7 +584,22 @@ pub(crate) fn detections_of(lines: &[Line], pass: Pass) -> Vec<Detection> {
     chained.sort_by_key(|chained| Reverse(chained.detection.evidence.hits));
     strongest_per_moment_of_each_asset(chained)
         .into_iter()
-        .map(|chained| chained.detection)
+        .map(|chained| {
+            let windows = chained
+                .lines
+                .iter()
+                .map(|&line| {
+                    let line = &lines[line];
+                    ChainWindow {
+                        window: line.window,
+                        hits: line.hits,
+                        start_seconds: Profile::CURRENT.seconds(line.first),
+                        end_seconds: Profile::CURRENT.seconds(line.last),
+                    }
+                })
+                .collect();
+            (chained.detection, windows)
+        })
         .collect()
 }
 

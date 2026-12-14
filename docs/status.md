@@ -871,6 +871,46 @@ notes "Session 103"; experiments 0460-0462. On master beside session
   (54 hits) but rose from 37 to 42 on the turntable run. The code is
   unchanged.
 
+## 2026-12-14: session 104, refined event points under a fixed rule, and their NAS store
+
+Brief `docs/brief-104.md`, checklist `docs/session-104-checklist.md`,
+notes "Session 104"; experiments 0470-0473. On master beside session
+105.
+
+- `refined` (event points refined below a bin and a step, session 101)
+  is back in the tree, opt-in (`f994921`); `invariant-nas` reads a
+  refined store of the collection and refuses a store of the other kind
+  of event point.
+- Registered again under the base's rules fixed before the run (0470).
+  On fresh panels at 262 tracks it answers 43 more damaged queries, 2
+  more mix plays and 1 more sweep query than the base, loses 15 (the
+  limit), with no wrong answer (0471); the shared panels name a related
+  version with the played file left out on 92 queries (the limit, 0472). The NAS-scale bars wait for
+  the refined store of the collection, still being built over the NAS
+  link at the session's end; session 106 runs them (0473).
+
+## 2026-12-14: session 105, the invariant engine's rule stated window by window
+
+Brief `docs/brief-105.md`, checklist `docs/session-105-checklist.md`,
+notes "Session 105"; experiments 0480-0484. On branch
+`s105-window-rule` beside session 104.
+
+- `--chain-windows` writes each invariant detection's hits per window
+  beside the reports; reruns of the seen panels with it give the saved
+  detections, and reports equal apart from timings (0480).
+- On seen data, T3-38 (3 windows of at least 5 scaled hits, their sum
+  at least 38) kept detections of no known relation out at a lower
+  total than A58's and gained 147 and 161 262-track answers (137 and
+  158 damaged `robust` queries); the 2-window rules tested let such
+  detections through at NAS scale, where one holds windows of 41 and
+  36 hits (0481).
+- On fresh data T3-38 failed its registration on two bars (at NAS
+  scale version 1 made one detection of no known relation confident, at
+  exactly 38; quota 40 lost 22 `robust` answers against A58, the limit
+  20); on UnmixDB (seen) it finds more whole plays than A58, with no
+  wrong entry (0482-0484).
+  No default changed.
+
 ## 2026-12-14: session 107, the two engines together
 
 Brief `docs/brief-107.md`, checklist `docs/session-107-checklist.md`,

@@ -533,8 +533,10 @@ pub fn run(
             choice => QueryAudio::Mono(choice.decode(&job.path, profile.sample_rate)?),
         };
         let started = Instant::now();
-        let detections = search_either(in_place.as_ref(), &audio, 1, || {
-            matching.search_audio(&index, &audio, ladder, 1)
+        let detections = crate::chain_windows::labelled(&job.path, || {
+            search_either(in_place.as_ref(), &audio, 1, || {
+                matching.search_audio(&index, &audio, ladder, 1)
+            })
         })?;
         let search_seconds = started.elapsed().as_secs_f64();
         let ladder_counts = in_place

@@ -81,12 +81,15 @@ anything else:
    `docs/session-101-checklist.md`), session 102's
    (`docs/brief-102.md`, `docs/session-102-checklist.md`, experiments
    0450 and up: one statement of the acceptance rule), session 103's
-   (0460 and up: the band field's lookup; `docs/brief-103.md`) and
+   (0460 and up: the band field's lookup; `docs/brief-103.md`),
    session 104's (0470 and up: refined event points with the rule fixed
    before the run, and their store of the NAS collection;
-   `docs/brief-104.md`) and session 107's (0500 and up: the ladder's
-   pair hashes counted at the invariant engine's alignments, and a
-   joint rule; `docs/brief-107.md`, `docs/session-107-checklist.md`);
+   `docs/brief-104.md`) and session 105's (`docs/brief-105.md`,
+   `docs/session-105-checklist.md`, experiments 0480 and up: a rule
+   stated window by window; `--chain-windows`) and session 107's (0500
+   and up: the ladder's pair hashes counted at the invariant engine's
+   alignments, and a joint rule; `docs/brief-107.md`,
+   `docs/session-107-checklist.md`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

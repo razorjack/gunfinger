@@ -300,21 +300,47 @@ Session 106 runs N1-N4 first, before any other use of the store.
   store may be stopped and started again (`sh work/s104/nas-store.sh`)
   so that it reads over that link; it keeps what it has written.
 
+- **D7 (04:45). The store restarted over the wired link**, on the
+  orchestrating thread's instruction. Since D6 the wired interface had
+  an address again (192.168.88.250) and new connections to the NAS
+  routed over it, but the share's CIFS connection still ran from the
+  Wi-Fi address, and the store wrote about 64 records a minute. The
+  store was stopped at 04:26:46 (log kept as
+  `work/s104/logs/nas-store.043902.log`, ending `exit 130`), with 4,517
+  records written and no other process of this session holding a file
+  on the share (read from `/proc`, without touching it); the 262-track
+  queue had ended at 04:26:10. Nothing of this session touched
+  `/mnt/atlas` until the automount's idle timeout unmounted the share
+  at 04:38:54 (watched in `/proc/mounts` only). `sh
+  work/s104/nas-store.sh` started again at 04:39:02; the new connection
+  runs from 192.168.88.250. From 04:39:54 to 04:44:54 the store wrote
+  174 records a minute (4,664 to 5,538 records; load average 53-57,
+  with this session's `scripts/check.sh` and session 105 beside it):
+  35,128 left, so it should end about 08:10, later if the machine stays
+  as busy. No network setting was changed and nothing ran as root.
+
+- **D8 (05:00). The numbers check** (Codex `gpt-6.2-sol`, high), eight
+  findings, all taken: `robust` rests on 50 files of seed 2066's panel
+  (40 indexed), not 80, and the mixes on 130 files (127 recordings by
+  the duplicate clusters); the `robust` and mix times were swapped in
+  0471; the seen conditions that gained most at rule 100 differ in part
+  from the fresh ones (0471 now says so); the seen NAS seeds rest on 203
+  distinct recordings, not 167 (a descriptive count in 0470, corrected
+  after its commit; no bar changed); A58's count added to 0472 (70); the
+  store comparison names build `s104-a`; 0473 and the design note state
+  what the fresh runs showed rather than a general inference; the
+  notes' end digests are asserted only after `final.sh` writes them;
+  "with the played file left out" added to the 92-query summaries.
+
 ## Running now
 
-- `s104-nas-store` (started 02:48): `sh work/s104/nas-store.sh`, build
-  `work/bin/s104-b/` (`gunfinger-eval` `06ebb08ce1bd...`; keep it),
-  writing `work/invariant/peaks-nas-refined/`; log
-  `work/s104/logs/nas-store.log`. Finished when the log's last line is
-  `exit 0` (and `work/s104/logs/queue.log` has `end nas-store exit 0`);
-  the JSON line above `/usr/bin/time`'s output gives `files`,
-  `extracted` and `failed`. If it stops: run `sh work/s104/nas-store.sh`
-  again under tmux; `invariant-store` keeps the records it has written
-  and continues, and the script keeps the unfinished log aside.
-- `s104-qnas-fresh` was stopped (D5).
-- `s104-q262` (started 02:48): `sh work/s104/q262.sh` (build `s104-b`,
-  12 jobs): the ladder's sweeps of seeds 2063, 2064, 2067 and 2068 (and
-  2063, 2064 at half-bin speeds), then base and candidate at rule 100
-  on the fresh panels, then the candidate's shared runs. Logs
-  `work/s104/logs/*.log`, queue `work/s104/logs/queue.log`; reports in
-  `work/s104/w262/`. Scored by `work/s104/score262.py`.
+At the end of the session (05:55):
+
+- `s104-nas-store`: `sh work/s104/nas-store.sh` (build `work/bin/s104-b/`,
+  kept), started again at 04:39:02 over the wired link (D7), writing
+  `work/invariant/peaks-nas-refined/`; 12,364 of 40,666 records at
+  05:54, 122 a minute under a load average of 70. Finished when
+  `work/s104/logs/nas-store.log` ends in `exit 0`; resumed by running
+  the script again under tmux. Session 106 runs N1-N4 of 0470 when it
+  has finished (notes "Session 104", handoff).
+- Nothing else of this session runs.

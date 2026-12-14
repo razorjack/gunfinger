@@ -95,6 +95,31 @@ cause not isolated). Adopting it would need
 the engine to compute the scaled count (`INVARIANT_RULE` per quota) and
 an ADR if the product ever used this engine; no default changed (0453).
 
+### Rules on the windows (session 105, measured, not a candidate)
+
+With hits per window beside the reports (`--chain-windows`), a rule
+on the windows was derived by 0304's idea on its own statistic, pooled
+over version 1 and quota 40 at both sizes: **T3-38**, at least 3
+windows of the chain holding each at least 5 hits x 20 / quota, and
+those windows' scaled hits summing to at least 38 (version 1 38 hits,
+quota 40 76). The derivation collided (strongest detection of no known
+relation 33, weakest right answer 43, both version 1 at NAS scale;
+0481). On seen data it made no wrong answer and no detection of no
+known relation confident in any configuration and gained 147 and 161
+262-track answers over A58, 137 and 158 of them damaged `robust`
+queries. On
+fresh data it failed its registration on two bars: at NAS scale
+version 1 made one detection of no known relation confident at exactly
+38 (windows of 10, 19 and 9 scaled hits), and quota 40 lost 22
+`robust` answers against A58, the limit 20 (speech inserts, blends at
+0 dB); at 262 tracks the null, the sweeps and the mixes held (0482). On
+UnmixDB's open half (seen) it finds 2,846 and 2,702 whole plays against
+A58's 2,734 and 2,567, with no wrong entry (0483). A58 stays the
+candidate statement; T3-38 is not one. The rule on 2 windows tested
+(the second strongest at least 17 over 15 s) let 12 and 3 detections of
+no known relation through at NAS scale, one with windows of 41 and 36
+hits over 19 s (0481); other 2-window statistics are untested.
+
 ### Version 0's rule (session 91)
 
 Version 0 (`--invariant-variant v0`) keeps its provisional rule,

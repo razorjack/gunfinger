@@ -389,10 +389,12 @@ impl QuerySearcher<'_> {
     fn search(&self, query: &Query) -> Result<Vec<SharedFound>, String> {
         let path = query_path(self.dir, query);
         let audio = self.options.matching.decode_query(&path)?;
-        let detections = search_either(self.in_place.as_ref(), &audio, 1, || {
-            self.options
-                .matching
-                .search_audio(&self.index, &audio, self.options.ladder, 1)
+        let detections = crate::chain_windows::labelled(&path, || {
+            search_either(self.in_place.as_ref(), &audio, 1, || {
+                self.options
+                    .matching
+                    .search_audio(&self.index, &audio, self.options.ladder, 1)
+            })
         })?;
         let query = detections
             .iter()

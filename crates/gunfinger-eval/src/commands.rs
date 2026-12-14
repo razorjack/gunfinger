@@ -350,6 +350,17 @@ const ENGINE_COMMANDS: [&str; 9] = [
     "shared",
 ];
 
+/// The commands whose searches name their query in `--chain-windows`'s
+/// lines (`chain_windows::labelled`).
+const CHAIN_COMMANDS: [&str; 6] = [
+    "sweep",
+    "scan",
+    "robust",
+    "mixes",
+    "external-mixes",
+    "shared",
+];
+
 /// The commands that take --invariant-variant without --engine invariant.
 const VARIANT_COMMANDS: [&str; 3] = ["invariant-stats", "invariant-nas", "invariant-store"];
 
@@ -455,6 +466,21 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             "--ladder-count needs --engine invariant with {}, or invariant-nas",
             listed(&LADDER_COUNT_COMMANDS)
         ));
+    }
+    if harness.search.chain_windows.is_some() {
+        let labelled = match command {
+            Command::InvariantNas(args) => matches!(
+                args.run,
+                invariant_scale::Run::Sweep { .. } | invariant_scale::Run::Scan { .. }
+            ),
+            _ => invariant && CHAIN_COMMANDS.contains(&name),
+        };
+        if !labelled {
+            return Err(format!(
+                "--chain-windows needs --engine invariant with {}, or invariant-nas sweep or scan",
+                listed(&CHAIN_COMMANDS)
+            ));
+        }
     }
     if harness.search.engine == Engine::Invariant {
         if !ENGINE_COMMANDS.contains(&name) {
@@ -581,6 +607,9 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     check_global_options(harness, &command)?;
     choose_invariant_variant(harness)?;
     choose_ladder_count(harness, &command)?;
+    if let Some(path) = &harness.search.chain_windows {
+        crate::chain_windows::open(path)?;
+    }
     match command {
         Command::Validate(args) => library::validate(harness, args),
         Command::Survival(args) => library::survival(harness, args),
@@ -629,7 +658,8 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
-    }
+    }?;
+    crate::chain_windows::finish()
 }
 
 #[cfg(test)]
@@ -663,6 +693,11 @@ mod tests {
         let speeds = ["--invariant-speeds", "0.80..1.30"];
         assert!(checked(&[&speeds[..], &["sweep"]].concat()).is_err());
         assert!(checked(&[&speeds[..], &["--engine", "invariant", "sweep"]].concat()).is_ok());
+        let chains = ["--chain-windows", "chains.jsonl"];
+        assert!(checked(&[&chains[..], &["sweep"]].concat()).is_err());
+        assert!(checked(&[&chains[..], &["--engine", "invariant", "sweep"]].concat()).is_ok());
+        let unlabelled = ["--engine", "invariant", "query-cost"];
+        assert!(checked(&[&chains[..], &unlabelled[..]].concat()).is_err());
     }
 
     #[test]
@@ -684,6 +719,10 @@ mod tests {
         ] {
             assert_eq!(checked(&[option, &nas[..]].concat()), Ok(()), "{option:?}");
         }
+        let chains = ["--chain-windows", "chains.jsonl"];
+        assert!(checked(&[&chains[..], &nas[..]].concat()).is_err());
+        let sweep = [&nas[..5], &["sweep"]].concat();
+        assert_eq!(checked(&[&chains[..], &sweep[..]].concat()), Ok(()));
     }
 
     #[test]
