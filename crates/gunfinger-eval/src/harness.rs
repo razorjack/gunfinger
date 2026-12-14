@@ -101,6 +101,12 @@ pub struct SearchOptions {
     /// directory.
     #[arg(long, global = true, value_name = "SLOWEST..FASTEST")]
     pub invariant_speeds: Option<String>,
+    /// With --engine invariant or invariant-nas: also write every search's
+    /// detections, each with the hits its chain holds in each window, to
+    /// PATH, one JSON line per search (`chain_windows.rs`, brief 105).
+    /// Reports, detections and rules do not change.
+    #[arg(long, global = true, value_name = "PATH")]
+    pub chain_windows: Option<PathBuf>,
     /// Rungs searched by sweep, scan, robust and regress; the default is
     /// `identify`'s. Reports of other ladders go to `reports/ladder-<name>/`,
     /// so that calibrate and regress read one ladder at a time.

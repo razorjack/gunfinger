@@ -6,6 +6,7 @@
 mod audition;
 mod break_search;
 mod calibrate;
+mod chain_windows;
 mod clusters;
 mod commands;
 mod counterexamples;

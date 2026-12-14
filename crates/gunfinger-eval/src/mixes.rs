@@ -1924,8 +1924,10 @@ pub fn search_rendered(
     } = *searcher;
     let profile = matching.profile();
     let audio = matching.decode_query(path)?;
-    let detections: Vec<MixFound> = search_either(in_place, &audio, 1, || {
-        matching.search_audio(index, &audio, ladder, 1)
+    let detections: Vec<MixFound> = crate::chain_windows::labelled(path, || {
+        search_either(in_place, &audio, 1, || {
+            matching.search_audio(index, &audio, ladder, 1)
+        })
     })?
     .iter()
     .map(|detection| {

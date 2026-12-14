@@ -18,6 +18,7 @@ mod lines;
 pub mod profile;
 pub mod transform;
 
+pub use crate::search::ChainWindow;
 pub use index::Index;
 pub use lines::PitchRule;
 pub use profile::Profile;
@@ -300,6 +301,22 @@ pub fn search_with(
     options: &Options,
     jobs: usize,
 ) -> Vec<Detection> {
+    search_traced(index, fingerprints, profile, options, jobs)
+        .into_iter()
+        .map(|(detection, _)| detection)
+        .collect()
+}
+
+/// `search_with`, each detection with its chain's lines in window order:
+/// the same detections in the same order, and the hits each holds in each
+/// window (brief 105).
+pub fn search_traced(
+    index: &Index,
+    fingerprints: &[Fingerprint],
+    profile: &Profile,
+    options: &Options,
+    jobs: usize,
+) -> Vec<(Detection, Vec<ChainWindow>)> {
     check_quota(index, profile);
     options.check(profile);
     let (slopes, fit) = options.speeds.slopes();
@@ -315,7 +332,7 @@ pub fn search_with(
     // asset, then window. The sort is stable, so the lines of one asset
     // and window keep their order, strongest first.
     lines.sort_by_key(|line| (line.asset, line.window));
-    search::detections_of(&lines, Pass::Invariant)
+    search::traced_detections_of(&lines, Pass::Invariant)
 }
 
 /// The fingerprints of each window of query time that holds any, in
@@ -953,6 +970,46 @@ mod tests {
         // each; the other asset may have some by chance.
         let groups: u64 = census.groups.iter().sum();
         assert!((3..=6).contains(&groups), "{groups} groups");
+    }
+
+    #[test]
+    fn a_traced_search_gives_the_same_detections_with_their_chains_windows() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, second, index) = two_tracks(&front_end);
+        let mut query = played(&first, 1.0, 2.0, 25.0, RATE);
+        query.extend(played(&second, 1.0, 9.0, 25.0, RATE));
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+
+        let plain = search_with(&index, &fingerprints, &SMALL, &Options::default(), 2);
+        let traced = search_traced(&index, &fingerprints, &SMALL, &Options::default(), 1);
+
+        assert!(plain.len() >= 2, "{} detections", plain.len());
+        let detections: Vec<Detection> = traced
+            .iter()
+            .map(|(detection, _)| detection.clone())
+            .collect();
+        assert_eq!(detections, plain);
+        for (detection, windows) in &traced {
+            assert_eq!(windows.len() as u32, detection.evidence.windows);
+            let hits: u32 = windows.iter().map(|window| window.hits).sum();
+            assert_eq!(hits, detection.evidence.hits);
+            assert!(
+                windows
+                    .windows(2)
+                    .all(|pair| pair[0].window < pair[1].window)
+            );
+            let (opening, closing) = (windows[0], windows[windows.len() - 1]);
+            assert!((opening.start_seconds - detection.start_seconds).abs() < 1e-9);
+            assert!((closing.end_seconds - detection.end_seconds).abs() < 1e-9);
+            for window in windows {
+                let from = f64::from(window.window) * WINDOW_SECONDS;
+                assert!(
+                    window.start_seconds >= from - 1e-9
+                        && window.end_seconds < from + WINDOW_SECONDS
+                );
+                assert!(window.start_seconds <= window.end_seconds);
+            }
+        }
     }
 
     #[test]

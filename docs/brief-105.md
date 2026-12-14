@@ -216,6 +216,24 @@ evaluation is the whole protocol of 0390 and 0411.
 - **D2 (03:00): fresh seeds.** Sweeps 2070 and 2071, generated mixes
   2072, `robust` 2073; every fresh run takes `--panels work/s105/panels`.
 
+- **D3 (03:00): step 1's review (Codex `gpt-6.2-sol`, high), six
+  findings, before the commit.** Taken: the sidecar opens only a new
+  file, so a report or an input is never truncated (1); a failed write
+  no longer panics: the first error is kept, nothing more is written and
+  the command fails at its end naming it (2); the flag is refused for
+  commands that do not label their searches (`query-cost`, `calibrate`,
+  `seconds`, `invariant-nas` other than `sweep` and `scan`; 3); a test
+  of exact hits per window with a competing line, and one that an
+  existing file is never overwritten (6). Answered: `shared` searches
+  one file against several indexes under one label, and the analysis
+  joins its reports, and those of `external-mixes`, by their detections
+  (asset, hits, windows, span), refusing two lines that hold the same
+  detections with different windows (4); with the flag the timings
+  include writing the lines, said in the module's comment, and every
+  identity comparison leaves timings out (5). Version 1's sweep 2026 and
+  Stakka scan, with and without the flag, equal session 98's identity
+  reports apart from timings (`work/s105/idcheck.txt`).
+
 ## Running now
 
 Nothing yet.

@@ -288,6 +288,43 @@ mod tests {
     }
 
     #[test]
+    fn a_traced_detection_holds_each_line_of_its_chain_with_the_lines_hits() {
+        let mut other = line(0, 1.0, 0.0, 9);
+        other.asset = crate::index::AssetId(1);
+        let lines = [
+            line(0, 1.0, 0.0, 50),
+            line(1, 1.0, 0.0, 40),
+            line(1, 1.0, 9000.0, 5),
+            line(2, 1.0, 0.0, 30),
+            other.clone(),
+            {
+                let mut later = other;
+                later.window = 1;
+                later.hits = 7;
+                later
+            },
+        ];
+
+        let traced = super::super::traced_detections_of(&lines, crate::confidence::Pass::Invariant);
+
+        let windows: Vec<Vec<(u32, u32)>> = traced
+            .iter()
+            .map(|(_, windows)| {
+                windows
+                    .iter()
+                    .map(|window| (window.window, window.hits))
+                    .collect()
+            })
+            .collect();
+        assert_eq!(
+            windows,
+            [vec![(0, 50), (1, 40), (2, 30)], vec![(0, 9), (1, 7)]]
+        );
+        assert_eq!(traced[0].0.evidence.hits, 120);
+        assert_eq!(traced[0].0.evidence.windows, 3);
+    }
+
+    #[test]
     fn single_windows_are_not_detections() {
         let lines = [line(0, 1.0, 0.0, 50), line(5, 1.0, 0.0, 50)];
 
