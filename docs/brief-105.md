@@ -255,12 +255,20 @@ evaluation is the whole protocol of 0390 and 0411.
   (stated in the table); same-title credit in generated mixes is as in
   session 102 (none in the saved mixes).
 
+- **D5 (03:16): each NAS queue split in two.** Under the shared load
+  (session 104's store and runs, load average about 60) version 1's NAS
+  sweep of seed 2026 took 10 minutes and quota 40's longer, so a second
+  queue per profile (`work/s105/nas-b.sh`, tmux `s105-nas-v1b`,
+  `s105-nas-q40b`) runs seeds 2036, 2035 and 2034 into
+  `work/s105/nas-v1b` and `nas-q40b`; the first queue's logs for those
+  seeds hold a line saying so and an exit line, so it skips them. The
+  reports and chain lines are the same runs' wherever they are written.
+
 ## Running now
 
-03:05: build `work/bin/s105-a/` (`1bdd51e`), the reruns of step 1 under
-tmux `s105-p-v1`, `s105-p-q40` (`work/s105/proto.sh`, the 262-track
-protocol into `work/s105/p-v1`, `p-q40`) and `s105-nas-v1`,
-`s105-nas-q40` (`work/s105/nas.sh`, into `work/s105/nas-v1`, `nas-q40`);
-logs `work/s105/logs/` (`queue.log`, one log per run with an exit line).
-The review of `scripts/analysis/window_rule.py` (Codex) runs beside
-them.
+03:16: build `work/bin/s105-a/` (`1bdd51e`); tmux `s105-p-v1`,
+`s105-p-q40` (`work/s105/proto.sh`, the 262-track protocol into
+`work/s105/p-v1`, `p-q40`), `s105-nas-v1`, `s105-nas-q40`
+(`work/s105/nas.sh`, seeds 2026, 2031-2033 and version 1's scans) and
+`s105-nas-v1b`, `s105-nas-q40b` (seeds 2036, 2035, 2034); logs
+`work/s105/logs/` (`queue.log`, one log per run with an exit line).
