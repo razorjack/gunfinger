@@ -86,7 +86,10 @@ anything else:
    before the run, and their store of the NAS collection;
    `docs/brief-104.md`) and session 105's (`docs/brief-105.md`,
    `docs/session-105-checklist.md`, experiments 0480 and up: a rule
-   stated window by window; `--chain-windows`) and session 107's (0500
+   stated window by window; `--chain-windows`), session 106's (0490
+   and up: the NAS-scale bars N1-N4 of refined event points, on their
+   store of the NAS collection; `docs/brief-106.md`,
+   `docs/session-106-checklist.md`) and session 107's (0500
    and up: the ladder's pair hashes counted at the invariant engine's
    alignments, and a joint rule; `docs/brief-107.md`,
    `docs/session-107-checklist.md`);
