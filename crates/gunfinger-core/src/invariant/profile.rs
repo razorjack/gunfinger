@@ -33,6 +33,9 @@ pub struct Profile {
     /// Event points quieter than this, in dB against a full-scale
     /// sinusoid, are silence.
     pub floor_db: f32,
+    /// Whether an event point's place is kept on the grid or refined
+    /// between steps and bins (brief 101).
+    pub refinement: Refinement,
     /// How triplets are formed, kept, hashed and looked up. It changes no
     /// event point, so the identifier leaves it out.
     pub hash: Design,
@@ -58,6 +61,7 @@ impl Profile {
         tile_steps: 11,
         tile_bins: 12,
         floor_db: -60.0,
+        refinement: Refinement::Whole,
         hash: Design::VERSION_0,
     };
 
@@ -74,9 +78,10 @@ impl Profile {
     pub const RECORDS: &str = "events-";
 
     /// A stable textual identifier, stored in every record of event
-    /// points.
+    /// points. A refined profile's adds its refinement, so that its records
+    /// and version 0's are never current for each other.
     pub fn id(&self) -> String {
-        format!(
+        let id = format!(
             "{}v0 rate={} step={} cq={}/oct from={}Hz bins={} q=brown/{} tile={}x{} floor={} blur=3x3",
             Profile::RECORDS,
             self.sample_rate,
@@ -88,7 +93,11 @@ impl Profile {
             self.tile_steps,
             self.tile_bins,
             self.floor_db,
-        )
+        );
+        match self.refinement {
+            Refinement::Whole => id,
+            Refinement::Parabola => format!("{id} refine=parabola"),
+        }
     }
 
     /// The atoms' Q.
@@ -126,6 +135,25 @@ impl Profile {
     }
 }
 
+/// Where an event point lies.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Refinement {
+    /// On the grid: a whole step and bin, as the papers keep them
+    /// (version 0).
+    Whole,
+    /// Refined below a step and a bin by the vertex of the parabola through
+    /// the logarithms of the 3 x 3 sums at the point and its neighbours
+    /// (design note, §4 item 1), each offset within `MAX_OFFSET` and kept
+    /// to 1/64 as the store keeps every peak. The point's whole step and
+    /// bin are version 0's; the hash's fields are computed from the
+    /// refined places.
+    Parabola,
+}
+
+/// The largest offset a refinement gives, in steps or bins: below half,
+/// so that rounding the stored place gives back the whole step and bin.
+pub const MAX_OFFSET: f32 = 31.0 / 64.0;
+
 /// Brown's Q for `bins_per_octave` (Brown 1991): the centre frequency over
 /// the spacing of neighbouring bins, `1 / (2^(1/b) - 1)`.
 fn brown_q(bins_per_octave: u32) -> f64 {
@@ -155,6 +183,21 @@ mod tests {
             Profile::VERSION_1.hash.neighbours,
             Profile::VERSION_0.hash.neighbours
         );
+    }
+
+    #[test]
+    fn a_refined_profile_names_its_refinement_and_reads_no_record_of_version_0() {
+        let refined = Profile {
+            refinement: Refinement::Parabola,
+            ..Profile::VERSION_1
+        };
+
+        assert_eq!(
+            refined.id(),
+            format!("{} refine=parabola", Profile::VERSION_0.id())
+        );
+        assert_eq!(Profile::VERSION_0.refinement, Refinement::Whole);
+        assert_eq!(Profile::VERSION_1.refinement, Refinement::Whole);
     }
 
     #[test]

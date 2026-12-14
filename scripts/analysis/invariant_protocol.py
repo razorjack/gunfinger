@@ -61,7 +61,9 @@ def label_matches(label, profile):
     """Whether a report's profile label (`events-v0 ...`, with the hash
     design's text after it when that is not version 0's) is that of PROFILE.
     A label without the design's text is version 0's, whose quota is 20
-    (`quota-N` names another; brief 98)."""
+    (`quota-N` names another; brief 98); its event points are refined only
+    under `refined` (brief 101); its partners are the loudest (brief 101's
+    choices by place left the tree)."""
     names = set(profile.split('+'))
     quota_none = profile == 'v1' or 'query-dense' in names
     neighbours = 'neighbours-band' in names
@@ -71,6 +73,8 @@ def label_matches(label, profile):
         ('query-quota=none' in label) == quota_none
         and ('neighbours=' in label) == neighbours
         and (found.group(1) if found else '20') == quota
+        and (' refine=parabola' in label) == ('refined' in names)
+        and re.search(r' partners=(?!2/loudest )', label) is None
     )
 
 
