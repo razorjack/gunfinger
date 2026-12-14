@@ -264,6 +264,11 @@ evaluation is the whole protocol of 0390 and 0411.
   seeds hold a line saying so and an exit line, so it skips them. The
   reports and chain lines are the same runs' wherever they are written.
 
+- **D6 (03:40): `robust` per condition.** `window_rule.py` also prints
+  `robust`'s right answers per condition (needle skips are a target of
+  step 4), a reporting field added after D4's review and before anything
+  was scored; it is covered by the numbers check at the end.
+
 ## Running now
 
 03:16: build `work/bin/s105-a/` (`1bdd51e`); tmux `s105-p-v1`,

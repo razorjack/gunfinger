@@ -442,7 +442,7 @@ def protocol_queries(work, chain_dir, cluster_files, rule):
 
 def eval_protocol(cand, setting, queries, quota, own):
     counts = fresh_counts() | dict(wrong=0, robust_wrong=0, related=0, brief=0, brief_own=0, brief_A58=0, plays=0)
-    panels = {}
+    panels, conditions = {}, {}
     for query in queries:
         p = query['panel']
         ok = lambda d, c=cand, s=setting: passes(c, s, d, quota, own)  # noqa: E731
@@ -454,6 +454,8 @@ def eval_protocol(cand, setting, queries, quota, own):
             compare(cand, setting, rights, quota, own, counts)
             pp = panels.setdefault(p, fresh_counts())
             compare(cand, setting, rights, quota, own, pp)
+            if p == 'robust':
+                compare(cand, setting, rights, quota, own, conditions.setdefault(query['condition'], fresh_counts()))
             if p == 'mixes':
                 hit = any(ok(d) for d in rights)
                 counts['plays'] += hit
@@ -463,7 +465,8 @@ def eval_protocol(cand, setting, queries, quota, own):
                     counts['brief_A58'] += any(passes('A58', 58, d, quota, own) for d in rights)
         wrong = sum(1 for d in query['dets'] if not d['right'] and ok(d))
         counts['robust_wrong' if p == 'robust' else 'wrong'] += wrong
-    return with_kept(counts) | dict(by_panel={k: with_kept(v) for k, v in panels.items()})
+    return with_kept(counts) | dict(by_panel={k: with_kept(v) for k, v in panels.items()},
+                                    robust_by_condition={k: with_kept(v) for k, v in conditions.items()})
 
 
 def eval_mixes(cand, setting, queries, quota, own):
