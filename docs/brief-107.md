@@ -199,9 +199,23 @@ Rules for this session:
   search, rules or reports without the flag, and no path from fresh
   data into a rule.
 
+- **D6 (05:09). Step 2 runs with build `s107-b`** (the code of
+  `ea5c9ec`; `gunfinger-eval` `43958031...`). The review's first fix
+  changes the counts, so the provisional NAS run of `s107-a` (seed 2037
+  wide, 04:46-05:08) is not reported; its log is kept in
+  `work/s107/provisional/` and its report was deleted unread beyond a
+  check that the run finished. If the NAS queue has not finished by
+  about 06:40, the registration rests on the NAS runs finished by then,
+  and the brief names them.
+
 ## Running now
 
-- `s107-seennas` (04:50): `BUILD=s107-a sh work/s107/seennas.sh`, NAS
+- `s107-seennas` (05:08): `sh work/s107/seennas.sh`, build `s107-b`, NAS
   sweeps 2037 wide, 2031, the three development scans, 2035, 2037
-  wide key lock, in `work/s107/nas/`; logs `work/s107/logs/nas-*.log`,
-  queue `work/s107/logs/queue.log`.
+  wide key lock, in `work/s107/nas/`; logs `work/s107/logs/nas-*.log`.
+- `s107-seen262` (05:08): `sh work/s107/seen262.sh`, build `s107-b`,
+  262-track sweeps 2037 wide and wide key lock, the three development
+  scans, sweeps 2026, 2031, 2033, 2035, mixes 2031 (16), `robust` 2031,
+  in `work/s107/w262/`; logs `work/s107/logs/262-*.log`.
+- Queue `work/s107/logs/queue.log`; analysis
+  `work/s107/scripts/separation.py`.
