@@ -332,6 +332,6 @@ numbers and bars are unaffected.*
 
 ## Running now
 
-Nothing since 07:14: every scored run has finished (0503, 0504); the
-numbers check is done (D11). Next: WORK-DONE, then the merge after
-MERGE-NOW and the final checks (`work/s107/final.sh`, `final-check.sh`).
+Nothing. MERGE-NOW appeared at 07:52; master (`8eb3918`) merged in
+`447d60b` (code conflicts reviewed); the final checks passed with
+`s107-final` (notes "Session 107", "Final checks").

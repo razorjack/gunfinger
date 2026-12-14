@@ -4954,3 +4954,27 @@ that both engines name confidently on The Nine's queries (sessions
    short or sparse plays (UnmixDB), a count relative to the query's own
    pairs, registered before use; under key lock past 8%, a count with
    its own analysis.
+
+### Final checks
+
+All with build `s107-final` (the merge `447d60b` of master at `8eb3918`,
+sessions 104 and 105; `gunfinger-eval` `8cc5cf2d524a...`), at nice 15
+(D10); times indicative.
+
+- The merge: code conflicts with session 105's `--chain-windows` in
+  `commands.rs`, `harness.rs`, `invariant.rs` and `mixes.rs`, both
+  sides kept (each search runs once inside `chain_windows::labelled`,
+  the count over its detections); reviewed by Codex `gpt-6.2-sol`
+  (high) before the commit, no findings. Documents kept all in session
+  order; this session's design note section is 16.
+- `regress session-78-linux --strict` (07:58-08:01) and `regress
+  session-78-linux-nas --strict` (08:01-08:11) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- `scripts/check.sh` green (07:58-08:23).
+- The default's reports equal to session 98's apart from timings
+  (`work/s107/identity.txt`): version 1 sweep 2026 and Stakka, version 0
+  sweep 2026 and Stakka at 262 tracks, version 1 NAS sweep 2031.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s107/digests-start.txt` equals `digests-end.txt`).
+- Reviews: Codex `gpt-6.2-sol` (high) for step 1's code (D5), the
+  numbers (D11) and the merge; no fallback was needed.
