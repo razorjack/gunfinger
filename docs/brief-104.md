@@ -287,7 +287,7 @@ Session 106 runs N1-N4 first, before any other use of the store.
 
 - **D6 (03:07). The store is limited by the NAS link, which this
   session leaves alone.** After the cut of D5 the store still wrote 36
-  records a minute (03:58-03:03 by the clock, 300 s), with a third of
+  records a minute (02:58-03:03, 300 s), with a third of
   the processor idle; its threads waited in CIFS (`wait_for_response`)
   and on page reads, and its decoders used 3-5% of a core each. A plain
   read of one 15 MB file on the share took 8.8 s beside the store's 16
