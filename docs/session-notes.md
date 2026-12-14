@@ -4922,6 +4922,13 @@ timings are indicative only (the fresh runs spanned 06:21-07:38).
   statement in place of A58 alone; no default changed, nothing built
   into the harness.
 
+### Final checks
+
+`scripts/check.sh` on the branch at `69b24ec` passes (`exit 0`, 24:39;
+`work/s108/logs/check-1.log`); the commits after it change documents
+only. No file under `crates/` changed, so `regress --strict` was not
+run (the prompt's rule).
+
 ### Handoff for the next session
 
 1. Build `work/bin/s108-a/` (a copy of `s105-final`, digests in

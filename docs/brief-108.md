@@ -282,5 +282,5 @@ stays.
 
 ## Running now
 
-07:55: `scripts/check.sh` in tmux `s108-check` (log
-`work/s108/logs/check-1.log`).
+08:07: nothing. `scripts/check.sh` passed at `69b24ec` (`exit 0`);
+WORK-DONE written; waiting for MERGE-NOW.
