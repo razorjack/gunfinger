@@ -4961,7 +4961,30 @@ shared the machine, so every time below is indicative only.
 
 ### Final checks
 
-Written when they are done (step 7 of the brief).
+All with build `work/bin/s106-final/` (the merge `eb04b16` of master at
+`8205153`, session 108; `gunfinger` `98a854547117...`, `gunfinger-eval`
+`141ca43dde53...`, byte-identical to `s106-b`, the removal's build
+before the merge, which was then deleted); times indicative.
+
+- The merge: no code conflict (session 108 changed documents and
+  `scripts/analysis/window_rule.py`); documents kept all in session
+  order, this file's sections and index and `docs/status.md` reordered
+  to 104-108, the design note's session 108 section renumbered 18.
+- `regress session-78-linux --strict` (1:12) and `regress
+  session-78-linux-nas --strict` (8:13) under `work/regress.lock`,
+  10:01-10:10: every report equal to its baseline's apart from timing,
+  720 of 720 sweep queries with identical detections in each.
+- `scripts/check.sh` green (10:01-10:19, 18:14; 970 tests passed).
+- The default's reports equal to session 98's apart from timings
+  (`work/s106/identity-s106-final.txt`, 5 SAME): version 1 sweep 2026
+  and Stakka, version 0 sweep 2026 and Stakka at 262 tracks, version 1
+  NAS sweep 2031 (through the kept front-end guard). The same five with
+  `s106-b` before the merge (brief D10).
+- Stores and `docs/pair-verdicts.txt` unchanged:
+  `work/s106/digests-start.txt` equals `digests-end.txt`.
+- Reviews: Codex `gpt-6.2-sol` (high) for the removal before `dbd3e1f`
+  (six findings, all taken; D7) and the numbers check before the final
+  commit (ten findings, nine taken; D9); no fallback was needed.
 
 ## Session 107
 

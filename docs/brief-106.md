@@ -253,7 +253,7 @@ what the reports already hold (A B B A order is in the queue already).
   after the seen queue, one after the other, beside the fresh queue: a
   count for step 3 only (0492). Nothing of step 3 was cut.
 
-- **D9 (10:15). The numbers check** (Codex `gpt-6.2-sol`, high), ten
+- **D9 (09:58). The numbers check** (Codex `gpt-6.2-sol`, high), ten
   findings. Taken: (1) N4 left out eight confident detections of
   ƆƐI3C - China Cup on Bad Company - China Cup's held-out queries of
   seed 2067 (verdict `different`; also confident under the base and
@@ -280,7 +280,7 @@ what the reports already hold (A B B A order is in the queue already).
   Answered, not taken: (10a) the prompt is the orchestrating thread's
   text, not the user's words, and every brief records its prompt
   verbatim; nothing the user said is quoted.
-- **D10 (10:15). The removal's build checked before the merge.** Build
+- **D10 (09:58). The removal's build checked before the merge.** Build
   `s106-b` (`dbd3e1f`'s code): version 1's and version 0's sweep 2026
   and Stakka scan at 262 tracks and version 1's NAS sweep 2031 (through
   the kept guard) equal session 98's identity reports apart from
@@ -289,8 +289,5 @@ what the reports already hold (A B B A order is in the queue already).
 
 ## Running now
 
-At 09:51 nothing of this session runs: every queue ended with `exit 0`
-(`work/s106/logs/queue.log`), and the tmux sessions `s106-seen`,
-`s106-fresh`, `s106-ladder` and `s106-stats` have ended. Next: the
-numbers check, `WORK-DONE`, then the merge when `MERGE-NOW` appears
-(step 7).
+At 10:20 nothing of this session runs: the final checks ended (notes
+"Session 106", "Final checks"), every log with `exit 0`.

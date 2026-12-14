@@ -29,7 +29,8 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 6. Roadmap ("The invariant engine", queue item 12), design note,
   `docs/calibration.md`, decisions queue, notes "Session 106" with its
   index line and handoff, `docs/status.md`, this checklist
-- [ ] Numbers check (Codex `gpt-6.2-sol`, high) before the final commit
-- [ ] 7. `WORK-DONE`; the merge of master after `MERGE-NOW`; `s106-final`;
+- [x] Numbers check (Codex `gpt-6.2-sol`, high) before the final commit
+  (ten findings, nine taken; D9)
+- [x] 7. `WORK-DONE`; the merge of master after `MERGE-NOW`; `s106-final`;
   `scripts/check.sh`; both `regress --strict`; identity reports;
   digests; `git status` clean; `READY-TO-MERGE`
