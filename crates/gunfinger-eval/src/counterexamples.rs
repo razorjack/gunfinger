@@ -1134,6 +1134,7 @@ mod tests {
             score: crate::mixes::score(&mix, &detections, &clusters, &SameTitles::default()),
             mix,
             detections,
+            ladder_counts: None,
         };
         let accepted = BTreeSet::from([String::from("target.mp3")]);
         let outcome = Outcome::of(&result, &accepted);

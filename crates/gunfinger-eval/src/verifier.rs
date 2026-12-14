@@ -20,7 +20,7 @@
 //! the record's own pairs in the passage, exact and one quantisation step
 //! away (`pairs`, session 30).
 
-mod pairs;
+pub(crate) mod pairs;
 
 use std::borrow::Cow;
 use std::collections::HashMap;
@@ -409,7 +409,7 @@ impl Line {
 
 /// The mean of the densest run of `deviations` within `RUN_FRAMES`, when
 /// it holds `MIN_RUN_HITS`.
-fn densest_run(mut deviations: Vec<f64>) -> Option<f64> {
+pub(crate) fn densest_run(mut deviations: Vec<f64>) -> Option<f64> {
     deviations.sort_by(f64::total_cmp);
     let mut best = 0..0;
     let mut end = 0;

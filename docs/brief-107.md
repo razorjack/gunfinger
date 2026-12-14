@@ -156,3 +156,52 @@ Rules for this session:
   alignment, so the decoys measure chance including what the offset
   search gives it. A detection's chance level per window is the median
   of its four decoys (the median, as session 94's review chose).
+- **D4 (04:46). The NAS-scale seen runs start before the review ends.**
+  They are the long pole (about 10-15 minutes per NAS index). They run
+  with build `s107-a` (the code under review) and are seen data, not
+  scored against a registration. If the review's fixes change any
+  count, they run again with the committed build and only those runs
+  are reported; the brief says which. The 262-track runs start with the
+  committed build. A smoke run at 262 tracks (seed 2037, wide, build
+  `s107-a`, `work/s107/smoke/`) showed the count working past 8%:
+  right answers a median of 937 exact pairs, the strongest other
+  detection 14.
+
+- **D5 (05:05). The review of step 1** (Codex `gpt-6.2-sol`, high;
+  ten findings). Taken: (1) the rung's analysis now runs on the whole
+  query's STFT grid (`Rung::points_in` over the frames from the span's
+  start to a target zone past its end), so a detection's boundary no
+  longer moves the analysis grid; (2) the analysis reaches
+  `MAX_DELTA_FRAMES` divided by the speed past the span's end, so a
+  slow play keeps its last anchors' targets; (3) a decoy window whose
+  moved passage leaves the recording is marked unavailable (`None`) and
+  each window's chance level is the median of the available decoys,
+  written in the report (`chance`); (4) the ladder's stores are opened
+  only if they exist, and an indexed file without a ladder record fails
+  the run instead of reading as a detection below 10 hits; (8) every
+  window the span touches is reported, those without a query pair
+  among them, and D1 is changed to drop the peak verifier's share; (9)
+  the counts' field is absent unless the flag is given, also for an
+  empty panel; (10) `invariant-nas` refuses the flag on `stats`, `cost`
+  and `specificity`, and a sweep writes the seconds per query the
+  counts took (`mean_ladder_count_seconds`), for the registered cost.
+  Recorded as limits: (5) a chain whose windows zigzag by more than 12
+  frames about the line through its ends loses those windows' matches
+  (the chain's own lines are not kept; widening the search gives
+  chance more room, and the decoys use the same search); (6) the
+  offset is chosen by raw coincidences of hash and place, and only the
+  count at it is one to one; (7) `reference_pairs` is the passage's
+  nominal size before each window's offset, read by no rule. The
+  review also noted that panels drawn under the default `--panels`
+  land in `docs/panels/`: every command of this session passes
+  `--panels work/s107/panels`. It found no unit or direction error in
+  the slope, the speed or the playback, no change to either engine's
+  search, rules or reports without the flag, and no path from fresh
+  data into a rule.
+
+## Running now
+
+- `s107-seennas` (04:50): `BUILD=s107-a sh work/s107/seennas.sh`, NAS
+  sweeps 2037 wide, 2031, the three development scans, 2035, 2037
+  wide key lock, in `work/s107/nas/`; logs `work/s107/logs/nas-*.log`,
+  queue `work/s107/logs/queue.log`.

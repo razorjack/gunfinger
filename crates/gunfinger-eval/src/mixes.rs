@@ -24,6 +24,7 @@ use serde::{Deserialize, Serialize};
 use crate::clusters::Clusters;
 use crate::files::read_json;
 use crate::invariant::in_place::{InPlace, Records, search_either, searched_with};
+use crate::invariant::ladder_count::{self, LadderCount};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::render::{
@@ -1370,6 +1371,11 @@ pub struct MixResult {
     pub score: MixScore,
     /// Every detection with at least two windows, strongest first.
     pub detections: Vec<MixFound>,
+    /// Under `--engine invariant --ladder-count`: the ladder's pairs at
+    /// each detection's alignment, in the order of `detections`
+    /// (`invariant::ladder_count`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ladder_counts: Option<Vec<Option<LadderCount>>>,
 }
 
 pub struct Options<'a> {
@@ -1924,21 +1930,32 @@ pub fn search_rendered(
     } = *searcher;
     let profile = matching.profile();
     let audio = matching.decode_query(path)?;
-    let detections: Vec<MixFound> = search_either(in_place, &audio, 1, || {
+    let found = search_either(in_place, &audio, 1, || {
         matching.search_audio(index, &audio, ladder, 1)
-    })?
-    .iter()
-    .map(|detection| {
-        let verified = verifier
-            .zip(audio.mono())
-            .and_then(|(verifier, samples)| verifier.verify(index, detection, samples, &profile));
-        MixFound::new(index, detection, verified)
-    })
-    .collect();
+    })?;
+    let ladder_counts = in_place
+        .and(ladder_count::chosen())
+        .zip(audio.mono())
+        .map(|(peaks, samples)| {
+            ladder_count::counts(peaks, &found, samples, |detection| {
+                &index.asset(detection.asset).path
+            })
+        })
+        .transpose()?;
+    let detections: Vec<MixFound> = found
+        .iter()
+        .map(|detection| {
+            let verified = verifier.zip(audio.mono()).and_then(|(verifier, samples)| {
+                verifier.verify(index, detection, samples, &profile)
+            });
+            MixFound::new(index, detection, verified)
+        })
+        .collect();
     Ok(MixResult {
         mix: mix.clone(),
         score: score(mix, &detections, clusters, titles),
         detections,
+        ladder_counts,
     })
 }
 

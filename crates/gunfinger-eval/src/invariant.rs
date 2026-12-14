@@ -3,6 +3,7 @@
 //! set's scan and of the cost per query, beside the ladder's.
 
 pub mod in_place;
+pub mod ladder_count;
 pub mod margin;
 pub mod scale;
 pub mod specificity;
@@ -34,6 +35,7 @@ use crate::scan::{LeaveOut, left_out};
 use crate::scoring::{Found, score, unmatched};
 use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, Speeds, SweepReport};
 use crate::titles::SameTitles;
+use ladder_count::LadderCount;
 
 /// Version 0's front end, whose sample rate and bins every profile shares.
 /// The records a command reads and writes are those of
@@ -627,6 +629,15 @@ pub struct InvariantSweep {
     pub mean_analysis_seconds: f64,
     pub mean_search_seconds: f64,
     pub index_build_seconds: f64,
+    /// With `--ladder-count`: the ladder's pairs at each detection's
+    /// alignment, in the order of `queries` and of their `detections`
+    /// (`ladder_count`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ladder_counts: Option<Vec<Vec<Option<LadderCount>>>>,
+    /// With `--ladder-count`: seconds per query the counts took, on the
+    /// query's one thread beside its search.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mean_ladder_count_seconds: Option<f64>,
 }
 
 /// How far the right answers' evidence lies above the rest's, as
@@ -699,6 +710,11 @@ pub fn run_sweep(
     )
 }
 
+/// One sweep query searched: the scorer's form, the engine's answer and,
+/// with `--ladder-count`, each detection's count and the seconds the
+/// counts took.
+type Searched = (Query, Answer, Option<(Vec<Option<LadderCount>>, f64)>);
+
 /// The sweep of `plan` searched on `index` with the changes of `search`;
 /// `index` holds no held-out file and was built in `index_build_seconds`.
 #[allow(clippy::too_many_arguments)]
@@ -724,7 +740,7 @@ pub fn sweep_on(
     let renders = sweep_renders(library, draws, speeds, work, seed, jobs)?;
 
     // One excerpt per thread, each analysed and searched on one thread.
-    let searched: Vec<Result<(Query, Answer), String>> =
+    let searched: Vec<Result<Searched, String>> =
         map_in_order(&renders, jobs, |(draw, speed_percent, path)| {
             let audio = decode(path, PROFILE.sample_rate, Excerpt::default())
                 .map_err(|error| error.to_string())?;
@@ -751,13 +767,34 @@ pub fn sweep_on(
                     .collect(),
                 candidates: None,
             };
-            Ok((query, answer))
+            let started = Instant::now();
+            let counts = ladder_count::chosen()
+                .map(|peaks| {
+                    ladder_count::counts(peaks, &answer.detections, &audio.samples, |detection| {
+                        &index.asset(detection.asset).path
+                    })
+                })
+                .transpose()?;
+            let count_seconds = started.elapsed().as_secs_f64();
+            Ok((query, answer, counts.map(|counts| (counts, count_seconds))))
         });
-    let (queries, answers): (Vec<Query>, Vec<Answer>) = searched
-        .into_iter()
-        .collect::<Result<Vec<_>, String>>()?
-        .into_iter()
-        .unzip();
+    let mut queries = Vec::new();
+    let mut answers = Vec::new();
+    let mut counts = Vec::new();
+    let mut count_seconds = Vec::new();
+    for searched in searched {
+        let (query, answer, counted) = searched?;
+        queries.push(query);
+        answers.push(answer);
+        if let Some((counted, seconds)) = counted {
+            counts.push(counted);
+            count_seconds.push(seconds);
+        }
+    }
+    let counting = ladder_count::chosen().is_some();
+    let mean_ladder_count_seconds =
+        counting.then(|| count_seconds.iter().sum::<f64>() / count_seconds.len().max(1) as f64);
+    let ladder_counts = counting.then_some(counts);
     let mean = |of: &dyn Fn(&Answer) -> f64| {
         answers.iter().map(of).sum::<f64>() / answers.len().max(1) as f64
     };
@@ -772,6 +809,8 @@ pub fn sweep_on(
         mean_analysis_seconds: mean(&|answer| answer.analysis_seconds),
         mean_search_seconds: mean(&|answer| answer.search_seconds),
         index_build_seconds,
+        ladder_counts,
+        mean_ladder_count_seconds,
         sweep: SweepReport {
             seed,
             held_out_clusters: held_out
@@ -954,6 +993,10 @@ pub struct InvariantScan {
     pub false_candidates: Vec<Detected>,
     /// Every detection, strongest first.
     pub detections: Vec<Detected>,
+    /// With `--ladder-count`: the ladder's pairs at each detection's
+    /// alignment, in the order of `detections` (`ladder_count`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ladder_counts: Option<Vec<Option<LadderCount>>>,
 }
 
 #[derive(Serialize)]
@@ -1064,6 +1107,13 @@ pub fn scan_on(
     let audio = decode(&set.audio, PROFILE.sample_rate, Excerpt::default())
         .map_err(|error| error.to_string())?;
     let answer = answer(&front_end, index, search, &audio.samples, jobs);
+    let ladder_counts = ladder_count::chosen()
+        .map(|peaks| {
+            ladder_count::counts(peaks, &answer.detections, &audio.samples, |detection| {
+                &index.asset(detection.asset).path
+            })
+        })
+        .transpose()?;
     // The scorer's form of a detection; it reads `confident` as given.
     let detections: Vec<Found> = answer
         .detections
@@ -1131,6 +1181,7 @@ pub fn scan_on(
             same_titles,
         )),
         detections: detected(&detections),
+        ladder_counts,
     })
 }
 

@@ -13,10 +13,10 @@ use serde::Serialize;
 use crate::files::write_json;
 use crate::harness::Harness;
 use crate::invariant::scale::{self, Collection, SweepCensus};
-use crate::invariant::specificity;
 use crate::invariant::{
     self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE, variant,
 };
+use crate::invariant::{ladder_count, specificity};
 use crate::manifest::load_set;
 use crate::sweep::{Plan, Speeds};
 
@@ -114,6 +114,11 @@ pub fn invariant_nas(
             "--set-aside-fullest limits the one bucket a lookup reads; a design with neighbouring lookups reads several: leave out one or the other",
         ));
     }
+    if harness.search.ladder_count && !matches!(args.run, Run::Sweep { .. } | Run::Scan { .. }) {
+        return Err(String::from(
+            "--ladder-count counts the pairs of invariant-nas sweep and scan only",
+        ));
+    }
     let collection = Collection::open(&args.ladder_peaks_dir, &args.collection_peaks_dir, work)?;
     let mut reports = harness
         .invariant_reports()
@@ -122,6 +127,11 @@ pub fn invariant_nas(
         reports.push(format!("variant-{name}"));
     }
     let library = harness.library()?;
+    if harness.search.ladder_count {
+        ladder_count::choose(
+            collection.ladder_peaks(&library, engine::existing_store(&harness.paths.peaks_dir)?)?,
+        )?;
+    }
     let corpus = engine::records(&library, &harness.invariant_store()?)?;
     match &args.run {
         Run::Stats => {

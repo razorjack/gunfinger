@@ -194,7 +194,7 @@ pub fn count(
     }
 }
 
-fn by_hash(reference: &[Pair]) -> HashMap<PairHash, Vec<usize>> {
+pub fn by_hash(reference: &[Pair]) -> HashMap<PairHash, Vec<usize>> {
     let mut by_hash: HashMap<PairHash, Vec<usize>> = HashMap::new();
     for (at, pair) in reference.iter().enumerate() {
         by_hash.entry(pair.hash).or_default().push(at);
@@ -205,7 +205,7 @@ fn by_hash(reference: &[Pair]) -> HashMap<PairHash, Vec<usize>> {
 /// Query pairs take, in order, the nearest reference pair with the same
 /// hash that is still unmatched, and mark it exact. Returns the query
 /// pairs that took none.
-fn take<'q>(
+pub fn take<'q>(
     query: &'q [Pair],
     by_hash: &HashMap<PairHash, Vec<usize>>,
     reference: &[Pair],
@@ -224,7 +224,7 @@ fn take<'q>(
 }
 
 /// Then near correspondences among the pairs left, the same way.
-fn take_near(
+pub fn take_near(
     unmatched: &[&Pair],
     by_hash: &HashMap<PairHash, Vec<usize>>,
     reference: &[Pair],
