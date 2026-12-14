@@ -127,6 +127,95 @@ the base's and the ladder's NAS sweeps of the fresh seeds (left to
 session 106); the check of `work/s101/invariant-other-refined` (rebuilt
 by the shared runs' needs only); the second sweep seed's half-bin run.
 
+## The registration (committed before any fresh run)
+
+Written at 02:50, before any run of the candidate on data it has not
+seen. Nothing below is derived from the candidate's own data; the
+numbers come from the base's rules (0411, 0413), the base's margin
+(0412), the shared panels' bar of 0440 and the seen breakdown at rule
+100 under "The state at the start".
+
+**Candidate and base.** The candidate is `refined+query-dense+quota-40`
+(R2 of brief 101, the code of `21e4a7a` restored), with the stores
+`work/invariant/peaks-262-refined` (262 tracks),
+`work/s101/invariant-other-refined` (the other library's 109 files, for
+`shared`) and `work/invariant/peaks-nas-refined` (NAS scale, step 2).
+The base is `query-dense+quota-40` on the whole-grid stores. Both run
+from the same build on the same renders and panels.
+
+**The rule, fixed.** At 262 tracks confident at 100 hits on one chain
+in 3 windows, possible from 95 (`--invariant-rule 100,95`), for both.
+At NAS scale confident at 128 in 3 windows, possible from 123
+(`--invariant-rule 128,123`), for both. Every count below is levelled
+at that rule from the saved detections. Beside each count, A58 (hits x
+20 / 40 at least 58, so 116 hits in 3 windows) is reported as a count
+only; it decides no bar.
+
+**Fresh panels at 262 tracks** (seeds named in no document or report
+before: brief seeds 2063-2069). Sweeps of seeds 2063 and 2064 at the
+sweep's speeds and at the half-bin speeds (`sweep --speeds half-bin`);
+generated mixes of seed 2065 (`mixes --seed 2065 --count 16`); `robust`
+of seed 2066. The ladder's sweeps of the same four panels at 262 tracks
+are the witness for session 96's classes (`work/s96/classes.py`,
+imported unchanged). Panels in `work/s104/panels/`. Each run once.
+
+| Bar | Measure (candidate against the base, same queries) | Holds when |
+|---|---|---|
+| B1 damaged | `robust` 2066: indexed queries confidently right | candidate at least base + 15 |
+| B2 plays | mixes 2065: indexed plays confidently right | candidate at least base - 2 |
+| B3 sweeps | sweeps 2063 and 2064, sweep and half-bin speeds pooled: indexed queries confidently right | candidate at least base |
+| B4 lost | over B1-B3 pooled: queries or plays right under the base and not under the candidate | at most 15 |
+| B5 wrong | every candidate run: confident wrong answers and held-out queries or plays confident (the harness's counts, levelled at the rule); in the sweeps, confident detections of class (iii) | 0 and 0 and 0 |
+
+Why these numbers: on seen data at rule 100 the candidate gained 28
+`robust` queries net (38 gained, 10 lost), lost 2 mix plays net (3 lost,
+1 gained) and changed no sweep answer; B1 asks for about half the seen
+net gain, so that a real gain shows on 2,600 fresh queries; B2 allows
+the seen loss and no more; B4 allows the seen 13 lost and 2 more.
+
+**The shared panels' development halves** (seen data, a check of the
+fixed rule): `shared` on `docs/panels/shared-material-seed-2026-development.json`
+and `docs/panels/shared-material-2-seed-2026-development.json` under
+the candidate at rule 100. **S1:** queries naming a related version
+confidently with the played file left out, panels 1 and 2 together, at
+most 92 (0440's bar: the base's 87 and 5). The validation halves stay
+unsearched.
+
+**At NAS scale** (written now; run by whoever has the store: this
+session if it finishes in time, otherwise session 106, which may not
+change these bars). Both under `--invariant-rule 128,123`, with
+`invariant-nas --collection-peaks-dir work/invariant/peaks-nas-refined`
+and `--invariant-peaks-dir work/invariant/peaks-262-refined` for the
+candidate.
+
+| Bar | Measure | Holds when |
+|---|---|---|
+| N1 margin (seen) | sweep seeds 2026, 2031, 2032, 2033 and 2034 (panels `work/s96/panels`): per seed, the weakest right answer (per indexed query its strongest right detection in 3 windows or more, whatever the rule) over the strongest class (iii) detection (any windows), by `work/s98/margins.py`; the smallest over the five seeds | at least 2.31 (the base's 2.10, 0412, times 1.10), with at most 1 miss (the base's) |
+| N2 class (iii) (fresh) | sweep seeds 2067 and 2068 (panels drawn by the ladder's 262-track sweep into `work/s104/panels/`): confident class (iii) detections | 0 on each seed |
+| N3 right (fresh) | the same: indexed queries confidently right | candidate at least the base on each seed |
+| N4 related (fresh, a listing) | every confident class (ii) detection of the candidate, named with the ladder's hits on the same query and recording (the ladder's NAS sweeps of 2067 and 2068) | listed in the experiment (no threshold) |
+
+The base's N1 figures are session 98's reports (`work/s98/nas`, made
+under 50,45; the margin does not depend on the rule) and its N2-N3
+figures fresh runs on the same renders. A gain in N1 between 2.10 and
+2.31 is reported as "wider, below the registered gain", which fails N1.
+
+**What would show that finer places do not help where the work needs
+it:** N1's smallest margin at or below the base's 2.10, or the weakest
+right answer at NAS scale rising by no more than the strongest class
+(iii) detection on most seen seeds, while the true hits per second rose
+in session 101's screening (0442). That would mean the extra true hits
+do not reach the answers that set the NAS-scale margin.
+
+**The outcome and the code.** The candidate is recommended (opt-in,
+as the base's successor; decisions queue) only if B1-B5, S1 and N1-N3
+all hold. Whatever the outcome at 262 tracks, the code stays in the
+tree until N1-N4 have been run, since the store is built for them. Then,
+if any bar has failed (at 262 tracks or at NAS scale), the variant ends
+and session 106 removes the code (reviewed), keeping the stores as data
+until the user decides; if all hold, it stays opt-in and recommended.
+Session 106 runs N1-N4 first, before any other use of the store.
+
 ## Decisions
 
 - **D1 (02:36). Start regressions skipped.** The start build's binaries
@@ -135,6 +224,46 @@ by the shared runs' needs only); the second sweep seed's half-bin run.
   digests (`work/s104/digests-start.txt` against
   `work/s103/digests-end.txt`), so the standing rule's condition for a
   skip holds.
+- **D2 (02:42). Step 1's code.** The reverse of `df3aa09` applied with
+  a three-way merge; hand changes: `choose_invariant_variant` keeps
+  master's `--invariant-speeds` and chooses a whole profile
+  (`profile_of`); `invariant/variant.rs` keeps both sides' imports and
+  tests; `invariant/survival.rs` keeps master's damages test (the
+  reverse patch would have dropped the assertions D11 of brief 101
+  added) and takes only `EventPoint::whole`. `invariant-nas`'s blanket
+  refusal of a refined profile is replaced by `scale::check_front_end`,
+  called in `Collection::open`: a collection store holding any record of
+  another front end than the chosen profile's is refused, so a
+  whole-grid store is never read under `refined`, nor the reverse (with
+  a test). The 262-track refined store rebuilt by build `s104-a` from
+  this code (`work/s104/check/peaks-262-refined`, 12 jobs) equals
+  `work/invariant/peaks-262-refined` byte for byte in its records (the
+  `.peaks` files' contents, hashed in path order: `4ddc6d9a853f...`
+  for both), and so does the other library's 109 files
+  (`work/s104/check/invariant-other-refined` against
+  `work/s101/invariant-other-refined`: `10965a3d49c3...`), so session
+  101's refined stores serve this session unchanged.
+- **D3 (02:47). Step 1's review** (Codex `gpt-6.2-sol`, high), six
+  findings. Taken: (2) the core's search now refuses a profile that
+  both refines its event points and looks neighbouring classes up
+  (`invariant::check_profile`, renamed from `check_quota`, with a test):
+  the flags come from whole bins and the classes from refined places,
+  so a flag could name a class below 0; the harness already refused the
+  combination by name; (4) `invariant-nas` refuses a collection store
+  from which no current record loads under the chosen profile (a store
+  of tags alone, or of unreadable records), where it would have searched
+  the corpus alone; (6) `search_with`'s documentation names every check.
+  Answered, not taken: (1) the core's `Builder::add` does not check the
+  records' headers, and query fingerprints carry no profile (D6 of
+  brief 101 recorded the first): every harness loader matches the whole
+  profile identifier, including the refinement, before records reach
+  the builder; (3) two `invariant-store` runs into one empty directory
+  at once could interleave (D6 of brief 101): no two builds share a
+  directory tonight, and the NAS store's directory is new; (5) the guard
+  surveys the whole store, tags included, on one thread (the reviewer's
+  record-only probe of `work/invariant/peaks-nas` took 19 s): a cost
+  per `invariant-nas` run of seconds against sweeps of minutes; the
+  probe found every record of that store under version 0's front end.
 
 ## Running now
 
