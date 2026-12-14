@@ -86,7 +86,9 @@ anything else:
    before the run, and their store of the NAS collection;
    `docs/brief-104.md`) and session 105's (`docs/brief-105.md`,
    `docs/session-105-checklist.md`, experiments 0480 and up: a rule
-   stated window by window; `--chain-windows`);
+   stated window by window; `--chain-windows`) and session 108's
+   (`docs/brief-108.md`, `docs/session-108-checklist.md`, experiments
+   0485 and up: the union "A58 or T3" on fresh seeds);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
