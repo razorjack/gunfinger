@@ -87,8 +87,8 @@ Rules for this session:
   candidate's profile (`events-v0 rate=8000 step=64 cq=72/oct
   from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3
   refine=parabola`); every record's source path, and the 16 bytes after
-  it (the source's size and time), equal those of the ladder record of
-  the same name; no source names `EM_1999` or `Ed_Rush_Optical.mp3`.
+  it (the source's size and whole-second modification time), equal
+  those of the ladder record of the same name; no source names `EM_1999` or `Ed_Rush_Optical.mp3`.
   3,756,269,984 bytes in 81,333 files. The listing's digest (sorted
   name and size of every file): `41d836a087b8...`
   (`41d836a087b84025837e96b6868fda4681871ef91bb631ee9fad20a00efee1fb`).
@@ -175,8 +175,9 @@ what the reports already hold (A B B A order is in the queue already).
   them (session 104 stopped its ladder NAS sweep of 2067 before any
   report, D5 of brief 104). The prompt names 2080 and 2081. The bars may
   not change, and the prompt wins for this session, so both pairs run:
-  N2 and N3 hold only if they hold on each of the four seeds (the
-  reading harder on the candidate), and N4 lists all four. Session
+  N2 and N3 hold only if they hold on each of the four seeds (stricter
+  than the registration, which names two), each pair is reported
+  separately, and N4 lists all four. Session
   104's panels and renders of 2067 and 2068 are copied into
   `work/s106/panels/` (same digests) and `work/s106/fresh/sweep/`, so
   that nothing under `work/s104/` is written. The panels of 2080 and
@@ -251,6 +252,40 @@ what the reports already hold (A B B A order is in the queue already).
   (`invariant-nas stats`, `work/s106/stats.sh`, tmux `s106-stats`) ran
   after the seen queue, one after the other, beside the fresh queue: a
   count for step 3 only (0492). Nothing of step 3 was cut.
+
+- **D9 (10:15). The numbers check** (Codex `gpt-6.2-sol`, high), ten
+  findings. Taken: (1) N4 left out eight confident detections of
+  ƆƐI3C - China Cup on Bad Company - China Cup's held-out queries of
+  seed 2067 (verdict `different`; also confident under the base and
+  the ladder), because session 96's classes count a same-title credit
+  as a right answer even on a held-out query; `score_nas.py` now lists
+  them and 0491, 0493 and the notes name three pairs and 19 detections
+  (N2 is unaffected: the classes, unchanged as registered, leave these
+  out of class (iii) as well); (2) the hits per query beside each
+  speed; (3) the related counts in 0492 (18 and 19 at 128, 22 each
+  under A58) and "eight of nine bars with a threshold" in 0493; (4)
+  this brief's D2 and D4(a) are stated as the stricter readings, which
+  they are, and the status entry says the registered runs used the
+  registered criteria; (5) the claims on seed 2031 state the two
+  measurements (the weakest right answer, Drumsound & Future Tech -
+  Apocalypse, 221 to 210; Bullet Time 105 to 125) and the paired counts
+  (1,955 of 2,700 seen and 1,563 of 2,160 fresh indexed queries gain
+  hits), and no longer claim what bounds future profiles; (6) the
+  postings read per query-second are labelled as session 98's
+  estimate, with the census-only figures beside; (7) the store check
+  compares sizes and whole-second times (the reviewer also found the
+  version field and nanoseconds equal); (8) distinct recordings beside
+  file counts; (9) the queues' overlap and the Skektics +1% detail in
+  0491; (10b) the notes' digests stay "pending" until the final checks.
+  Answered, not taken: (10a) the prompt is the orchestrating thread's
+  text, not the user's words, and every brief records its prompt
+  verbatim; nothing the user said is quoted.
+- **D10 (10:15). The removal's build checked before the merge.** Build
+  `s106-b` (`dbd3e1f`'s code): version 1's and version 0's sweep 2026
+  and Stakka scan at 262 tracks and version 1's NAS sweep 2031 (through
+  the kept guard) equal session 98's identity reports apart from
+  timings (`work/s106/identity-s106-b.txt`, 5 SAME); store digests
+  unchanged (`work/s106/digests-end-s106-b.txt`).
 
 ## Running now
 

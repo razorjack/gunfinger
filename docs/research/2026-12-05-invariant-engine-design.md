@@ -703,15 +703,16 @@ The fresh seeds and the counts are in 0491 and 0492, the outcome in
 0493.
 
 **What it answers** (O9, §11). Refined places add true hits to most
-right answers at NAS scale (a right answer's median rises about 4%;
-the weakest right answer rises on four seen seeds of five). They also
-add aligned hits to the detection that sets the margin: Bullet Time
-(Maldini VIP), by the same artists as The Nine and with no known
-relation to it, reaches 3 windows. Whether the two share material is
-session 98's open listening question; if they do, finer places help
-the shared passage as much as the right recording (an inference, not
-traced). The margin at NAS scale is set by such pairs, not by chance
-(0391, 0392), and finer places do not separate them. `refined` left the tree again
+right answers at NAS scale: the strongest right detection rises on
+1,955 of 2,700 seen and 1,563 of 2,160 fresh indexed queries, and the
+weakest right answer on four seen seeds of five (0492). On seed 2031
+two measurements went the other way together: the seed's weakest right
+answer fell (221 to 210 hits) and the detection that sets the margin,
+Bullet Time (Maldini VIP) on The Nine, by the same artists and with no
+known relation to it, rose from 105 hits in 2 windows to 125 in 3.
+Whether the two share material is session 98's open listening
+question. The NAS margin on the seen seeds is set by such pairs, not by
+chance (0391, 0392). `refined` left the tree again
 (the reverse of `f994921`; its code is in that commit and in
 `21e4a7a`); the guard that refuses a collection store of another front
 end stays, since the refined stores stay on disk until the user decides.

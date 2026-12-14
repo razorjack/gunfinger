@@ -5013,9 +5013,9 @@ shared the machine, so every time below is indicative only.
    run; `gunfinger-eval` `9dbb96f8de6d...`) and `work/bin/s106-final/`
    (the merged head; "Final checks"). `work/bin/s104-b/` (the store's
    build) is no longer needed by any open work.
-4. Stores unchanged: `work/s106/digests-start.txt` (equal to session
-   107's end digests, with the two refined stores added) and
-   `digests-end.txt`.
+4. Stores: start digests recorded in `work/s106/digests-start.txt`
+   (equal to session 107's end digests, with the two refined stores
+   added); the end comparison is under "Final checks".
 5. Data: `work/s106/seen` (the candidate's NAS sweeps of seeds 2026,
    2031-2034, with chain lines, and `invariant-nas stats` for both
    profiles), `work/s106/fresh` (seeds 2067, 2068, 2080, 2081: the
@@ -5045,10 +5045,14 @@ shared the machine, so every time below is indicative only.
 | Postings read per query-second (fresh) | 494,035 | 440,131 | |
 
 - Every confident related detection of `refined` on the fresh seeds
-  (all verdict `different`): Mobb Deep vs Urban Takeover - Cool Rock
-  Shook Ones on Aphrodite's Cool Rock Stuff, 5 queries of 2080 (the
-  ladder confident on 7), and Bad Company - The Nine (Evol Intent VIP)
-  on a rip of The Nine, 6 queries of 2081 (the ladder on none).
+  (all verdict `different`, 19 in all, each also confident under the
+  base): ƆƐI3C - China Cup on Bad Company - China Cup, 8 held-out
+  queries of 2067 (the ladder confident on each; session 96's classes
+  count them as same-title credits, so the first listing missed them,
+  brief D9); Mobb Deep vs Urban Takeover - Cool Rock Shook Ones on
+  Aphrodite's Cool Rock Stuff, 5 queries of 2080 (the ladder confident
+  on 7); Bad Company - The Nine (Evol Intent VIP) on a rip of The Nine,
+  6 queries of 2081 (the ladder on none).
 - The index of the NAS collection is the same size under both
   profiles (596,976,786 postings, 4,777.9 MB); refinement moves event
   points without changing their number.

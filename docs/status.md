@@ -942,14 +942,15 @@ notes "Session 106"; experiments 0490-0493.
 
 - The refined store of the NAS collection is complete (40,666 records,
   3.8 GB, of the candidate's front end, no held-out source; 0490).
-- Session 104's NAS-scale bars, run unchanged: N1 fails, the smallest
+- Session 104's NAS-scale bars, run with the registered criteria (N2-N4
+  also on seeds 2080 and 2081): N1 fails, the smallest
   margin over detections with no known relation on the seen seeds 1.68
   against the base's 2.10 and the bar of 2.31 (seed 2031: Bullet Time
   (Maldini VIP) on The Nine, 125 hits in 3 windows; 0490); N2 and N3
   hold on fresh seeds 2067, 2068, 2080 and 2081 (2,157 right against
   2,153, no confident detection of no known relation; 0491).
-- Refined places raise a right answer's aligned hits by 4% at the
-  median and over a third at the weakest, at the same index size and
-  about 11% fewer postings read (0492), but did not widen the margin
-  that one pair sets. `refined` left the tree again (`dbd3e1f`); its
+- Refined places raise the strongest right detection on 1,955 of 2,700
+  seen indexed queries (the weakest right answers by over a third), at
+  the same index size and about 11% fewer postings read (0492); on seed
+  2031 the weakest right answer fell and Bullet Time rose. `refined` left the tree again (`dbd3e1f`); its
   stores stay on disk for the user (0493). No default changed.
