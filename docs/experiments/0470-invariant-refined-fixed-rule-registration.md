@@ -21,6 +21,6 @@
 - **A58** (116 hits in 3 windows under quota 40) is counted beside every bar and decides none.
 - **Finer places do not help where the work needs it** if N1's smallest margin is at or below 2.10, or the weakest right answer at NAS scale rises no more than the strongest class (iii) detection on most seen seeds, although the true hits per second rose (0442).
 - **The code.** It stays in the tree until N1-N4 have been run (session 106 runs them first if the store finishes after this session). Recommended, opt-in, only if every bar holds; any failed bar ends the variant and session 106 removes the code, reviewed.
-- Rests on: fresh sweep panels of about 80 recordings per seed (60 indexed), the mixes' and `robust`'s panels (counted with `families` in 0471), the shared panels' 22 recordings in 9 families, and the NAS seen seeds' 167 distinct recordings (0412).
+- Rests on: fresh sweep panels of about 80 recordings per seed (60 indexed), the mixes' and `robust`'s panels (counted with `families` in 0471), the shared panels' 22 recordings in 9 families, and the NAS seen seeds' 203 distinct recordings (by the duplicate clusters).
 
 **Conclusion.** Registered before any fresh run; results in 0471 (262 tracks), 0472 (the shared panels) and 0473 (the outcome so far).

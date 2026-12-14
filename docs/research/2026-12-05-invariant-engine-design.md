@@ -604,3 +604,33 @@ hits past 8% on recordings without a known relation, and, by inference, hits
 that change a window's line, so that the right answer's chain spans 2
 windows and the 3-window condition drops it. A design that wants this reach would weigh it against the rule
 (windows, a minimum span) rather than add it to version 1 as is.
+
+## 14. Finer places under a fixed rule (session 104)
+
+Session 101 left O9 partly answered (§11): refined places raise the true
+hits, but the profile failed its registration because 0304's procedure,
+applied to its own calibration set, lowered its rule from 100 to 85.
+Session 102 found that a rule fixed before the run takes the derivation
+out of a variant's verdict (§12). Session 104 restored `refined`
+(`f994921`, opt-in, `refined+query-dense+quota-40`) and registered it
+against the base under the base's rules fixed in advance (0470).
+
+**At 262 tracks** (0471, 0472), on fresh panels: 43 more `robust`
+queries (echo, broadcast, speech inserts and clipping gain most), 2 more
+mix plays and 1 more sweep query, 15 of the base's answers lost, no
+wrong answer and no confident detection with no known relation; on the
+shared panels' development halves the detections are those of session
+101's run, and under the fixed rule 92 queries name a related version
+(the bar). The gain in damaged answers recurred on fresh panels at the
+fixed rule of 100, the only rule the fresh runs used.
+
+**At NAS scale** the question the refinement was chosen for (0392:
+the margin is set by the true hits a right answer gathers) is open. The
+refined store of the collection is a store of its own (the identifier
+gains ` refine=parabola`), and `invariant-nas` reads it only under a
+refined profile: a collection store holding event points of another
+front end is refused (`invariant::scale::check_front_end`), so neither
+kind of store is read as the other. The store was being built over the
+NAS link when session 104 ended; the bars (N1: the smallest margin over
+class iii on the seen seeds at least 2.31, against the base's 2.10)
+are in 0470 for session 106.

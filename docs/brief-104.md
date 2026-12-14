@@ -319,6 +319,19 @@ Session 106 runs N1-N4 first, before any other use of the store.
   35,128 left, so it should end about 08:10, later if the machine stays
   as busy. No network setting was changed and nothing ran as root.
 
+- **D8 (05:00). The numbers check** (Codex `gpt-6.2-sol`, high), eight
+  findings, all taken: `robust` rests on 50 files of seed 2066's panel
+  (40 indexed), not 80, and the mixes on 130 files (127 recordings by
+  the duplicate clusters); the `robust` and mix times were swapped in
+  0471; the seen conditions that gained most at rule 100 differ in part
+  from the fresh ones (0471 now says so); the seen NAS seeds rest on 203
+  distinct recordings, not 167 (a descriptive count in 0470, corrected
+  after its commit; no bar changed); A58's count added to 0472 (70); the
+  store comparison names build `s104-a`; 0473 and the design note state
+  what the fresh runs showed rather than a general inference; the
+  notes' end digests are asserted only after `final.sh` writes them;
+  "with the played file left out" added to the 92-query summaries.
+
 ## Running now
 
 - `s104-nas-store` (started 02:48, stopped 04:26:46, started again

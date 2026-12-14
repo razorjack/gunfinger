@@ -127,6 +127,7 @@ that holds it.
 - "Session 101" (2026-12-06): the invariant engine's partners by place and event points refined below a bin, both failed and removed. `this file`
 - "Session 102" (2026-12-06): one statement of the invariant engine's rule; quota-scaled hits at 58 met on fresh drum and bass at both sizes, not on UnmixDB. `this file`
 - "Session 103" (2026-12-06): the invariant engine's band field read across its edges or in every band; both failed and removed. `this file`
+- "Session 104" (2026-12-14): refined event points back, registered under the base's fixed rules; every 262-track bar met, the NAS-scale bars wait for the refined NAS store. `this file`
 
 
 ## Session 70
@@ -4644,3 +4645,93 @@ indicative (shared machine).
   (`work/s103/digests-start.txt` equals `digests-end.txt`).
 - Reviews: Codex `gpt-6.2-sol` (high) for the code (D3), the removal
   (D7) and the numbers (D9); no fallback was needed.
+
+## Session 104
+
+Brief `docs/brief-104.md` (the prompt, the registration, decisions
+D1-D7), checklist `docs/session-104-checklist.md`, experiments
+0470-0473. The first session of the second overnight run of the
+invariant-engine work, on master beside session 105 (branch
+`s105-window-rule`): every time below is indicative only.
+
+### Handoff for the next session (the store first)
+
+1. **The refined store of the NAS collection**,
+   `work/invariant/peaks-nas-refined/`, was still being built at the
+   end of this session: tmux `s104-nas-store`, `sh
+   work/s104/nas-store.sh`, build `work/bin/s104-b/` (`gunfinger-eval`
+   `06ebb08ce1bd...`, the code of `f994921`; keep it until the store is
+   done), 16 jobs at `nice 5`, log `work/s104/logs/nas-store.log`. It is
+   finished when that log's last line is `exit 0` (and
+   `work/s104/logs/queue.log` has `end nas-store exit 0`); the JSON line
+   above `/usr/bin/time`'s output gives `files`, `extracted` and
+   `failed`. Since 04:39 it reads over the wired link at about 174
+   records a minute (D7), so it should end about 08:10. If it stops,
+   run `sh work/s104/nas-store.sh` again under tmux: `invariant-store`
+   keeps what it has written, and the script keeps an unfinished log
+   aside as `nas-store.<time>.log`. The ladder's NAS store names no file
+   `EM_1999` (brief, "The state at the start"). The first build read over
+   Wi-Fi at 31-39 records a minute (D5, D6); its logs are kept.
+2. **Session 106 runs N1-N4 of 0470 first**, unchanged, before any other
+   use of the store: the fresh NAS runs of the ladder and the base,
+   `work/s104/qnas-fresh.sh` (seeds 2067 and 2068; panels and renders in
+   `work/s104/panels/` and `work/s104/w262/`; cut here, D5); then the
+   candidate with `--invariant-variant refined+query-dense+quota-40
+   --invariant-rule 128,123 --invariant-peaks-dir
+   work/invariant/peaks-262-refined invariant-nas --ladder-peaks-dir
+   ~/.local/share/gunfinger/nas-dnb-peaks --collection-peaks-dir
+   work/invariant/peaks-nas-refined sweep --seed S`, for the seen seeds
+   2026 and 2031-2034 (`--panels work/s96/panels`; the base's are
+   session 98's reports in `work/s98/nas`) and the fresh seeds 2067 and
+   2068 (`--panels work/s104/panels`); margins by `work/s98/margins.py`
+   (session 96's classes; a configuration as `work/s98/seen-all.json`
+   names the reports per engine), and N2-N4 per query as
+   `work/s98/confirm.py` did for 0413. Under any failed bar the code leaves the tree,
+   reviewed, with the stores kept as data; if all hold, `refined` stays
+   opt-in and goes to the decisions queue as the base's successor.
+3. Builds: `work/bin/s104-start/` (master `391faeb`, byte-identical to
+   `s103-final`), `s104-a` (before the review's fixes), `s104-b` (the
+   store's, kept), `work/bin/s104-final/` (equal to `s104-b`). Baselines
+   `session-78-linux` and `session-78-linux-nas`.
+4. Stores: `work/invariant/peaks-262`, `peaks-nas`, `peaks-262-refined`,
+   `work/peaks`, the ladder's NAS store and `docs/pair-verdicts.txt`
+   unchanged (`work/s104/digests-start.txt`, `digests-end.txt`). Session
+   101's refined stores (`work/invariant/peaks-262-refined`,
+   `work/s101/invariant-other-refined`) equal what this code writes, byte
+   for byte (D2; the rebuilt copies in `work/s104/check/` can be deleted).
+5. Data: `work/s104/w262/` (the 262-track runs and the shared runs),
+   scored by `work/s104/score262.py` and `score_shared.py` (outputs
+   `score262.txt`, `score_shared.txt`); `work/s104/seen_breakdown.py`
+   (the seen numbers the bars were set from). Seeds 2063-2068 are now
+   seen (2069 unused).
+
+### What changed
+
+- `refined` (`invariant::profile::Refinement::Parabola`, session 101's
+  `21e4a7a`) is back, opt-in, by the reverse of its removal with three
+  hand merges (D2). `invariant-nas` reads a refined collection store;
+  `invariant::scale::check_front_end` refuses a collection store holding
+  any record of another front end than the chosen profile's, and
+  `scale::build` refuses one from which no record loads. The core's
+  search refuses a profile that refines its points and looks
+  neighbouring classes up (`invariant::check_profile`). `AGENTS.md`'s
+  module map names both (that edit went into `f9bef67`, whose message
+  names only the brief).
+- Reviews: Codex `gpt-6.2-sol` (high) for the code before `f994921` (six
+  findings, three taken; D3) and for the experiments' numbers before
+  the final commit (eight findings, all taken; D8).
+
+### Results (0471-0473)
+
+| Rule 100 at 262 tracks, fresh | Base | `refined` | Bar |
+|---|--:|--:|---|
+| `robust` 2066, of 2,600 | 1,750 | 1,793 | B1 +43, holds (at least +15) |
+| Mixes 2065, plays of 151 | 135 | 137 | B2 +2, holds (at least -2) |
+| Sweeps 2063, 2064 with half-bin, of 1,800 | 1,798 | 1,799 | B3 +1, holds |
+| Lost; wrong; class (iii) | | 15; 0; 0 | B4 at its limit; B5 holds |
+| Shared halves (seen), related named, played file left out | 87 (0411) | 92 | S1 at its limit |
+
+### Questions for listening (none answered by agents)
+
+None new.
+
