@@ -604,3 +604,32 @@ hits past 8% on recordings without a known relation, and, by inference, hits
 that change a window's line, so that the right answer's chain spans 2
 windows and the 3-window condition drops it. A design that wants this reach would weigh it against the rule
 (windows, a minimum span) rather than add it to version 1 as is.
+
+## 15. The rule window by window (session 105)
+
+Neither paper weighs the windows of a match: 2014 (§2.6) counts aligned
+matches per identifier and 2021 (§2) fits a line to them. Here a
+detection's chain takes one line per 10 s window of query time, counted
+from the query's start, and the rule so far read only the chain's total
+and its number of windows. `--chain-windows` (session 105) writes each
+detection's hits per window beside the reports, with no report changed.
+
+**Candidates** (brief 105, in hits x 20 / quota). The third-strongest
+window at least w (W3); at least 3 windows of at least 5 scaled hits and
+their sum at least T (T3); the second-strongest window at least w over a
+span of at least 15 s (W2, the form for brief plays); T3 or W2 (U). Each
+setting derived by 0304's idea on its own statistic, pooled over version
+1 and quota 40 at 262 tracks and at NAS scale.
+
+**Stage one** (0481). Every derivation collided on version 1 at NAS
+scale. T3 alone kept every configuration free of wrong answers and of
+confident detections with no known relation, at 38 scaled hits instead
+of A58's 58; it gains damaged `robust` queries over A58 (+137 and +158)
+and loses a few mix plays whose third window is thin. The detection of
+no known relation at the top at NAS scale, 77 hits, has two windows of
+41 and 36 over 19 s: as strong as brief right answers, so no rule on 2
+windows separates them at this size, and W2 and U let 12 and 3 such
+detections through. On the 262-track panels alone W2 would make brief
+plays and needle skips confident with no wrong answer.
+
+OUTCOME-105

@@ -350,12 +350,18 @@ scale.
   frozen rule (3). The reviewer found the version 1 report identical to
   the saved one and session 102's 4,785 scoring queries reproduced.
 
+- **D10 (05:06): runs beside the fresh queues; nothing adjusted.** The
+  UnmixDB rerun of step 5 (registered with the freeze) ran from 04:27 to
+  04:33, beside the fresh 262-track runs, since it reads only
+  `work/s97/`; it was scored after the review of D9. The NAS-scale fresh
+  sweeps were split at 05:05 as in D5: seed 2071's three runs in
+  `work/s105/fresh-nas-b.sh` (tmux `s105-freshnas-b`), the first
+  queue's logs for them marked so. The 262-track fresh results were
+  read at 04:55 (R4 fails for quota 40: 22 `robust` answers lost against
+  A58, the bar 20); no setting, bar or count was changed afterwards.
+
 ## Running now
 
-04:28: tmux `s105-fresh262` (`work/s105/fresh-262.sh`: ladder sweeps
-2070, 2071 drawing the panels, then version 1 and quota 40, mixes 2072
-and `robust` 2073 for all three), `s105-freshnas` (`fresh-nas.sh`,
-waiting for the panels and for 04:50, D7), `s105-unmix`
-(`unmix.sh`, UnmixDB's open half with the flag); logs
-`work/s105/logs/`. The registration was committed at 04:27:12
-(`a2b3e9f`), the first fresh render started at 04:27:18.
+05:06: tmux `s105-freshnas` (seed 2070: the ladder done, version 1 and
+quota 40 at NAS scale) and `s105-freshnas-b` (seed 2071: the ladder,
+version 1, quota 40); logs `work/s105/logs/`. Everything else is done.
