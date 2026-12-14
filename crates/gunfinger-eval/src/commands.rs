@@ -563,8 +563,8 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
 /// Makes the invariant variant and rule the options name this process's
 /// (`invariant::variant`); without them nothing is chosen.
 fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
-    let profile = match &harness.search.invariant_variant {
-        Some(names) => Some(crate::invariant::variant::profile_of(names)?),
+    let design = match &harness.search.invariant_variant {
+        Some(names) => Some(crate::invariant::variant::design(names)?),
         None => None,
     };
     let rule = match &harness.search.invariant_rule {
@@ -574,7 +574,7 @@ fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
     if let Some(text) = &harness.search.invariant_speeds {
         crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
     }
-    crate::invariant::variant::choose(profile, rule)
+    crate::invariant::variant::choose(design, rule)
 }
 
 /// `a, b and c`.

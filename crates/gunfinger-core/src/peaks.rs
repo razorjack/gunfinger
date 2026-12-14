@@ -294,7 +294,7 @@ impl<'p> PeakPicker<'p> {
 /// relative to the middle one. For a local maximum it lies in (-0.5, 0.5).
 /// On a log-power Hann spectrum this recovers a sinusoid's frequency to a
 /// small fraction of a bin (Smith & Serra 1987, quadratic interpolation).
-pub(crate) fn vertex_offset(left: f32, middle: f32, right: f32) -> f32 {
+fn vertex_offset(left: f32, middle: f32, right: f32) -> f32 {
     let curvature = left - 2.0 * middle + right;
     if curvature == 0.0 {
         return 0.0;

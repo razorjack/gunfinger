@@ -202,6 +202,51 @@ what the reports already hold (A B B A order is in the queue already).
   registered, not session 105's reruns of them (equal apart from
   timings, its notes say).
 
+- **D5 (08:58). N1 fails on seed 2031, so the variant ends.** The
+  candidate's seed 2031 (`work/s106/logs/seen-cand-2031.log`, exit 0)
+  gives the weakest right answer 210 hits against the strongest class
+  (iii) detection 125 hits in 3 windows (Bad Company - Bullet Time
+  (Maldini VIP) [CUT] on The Nine at +3%): 1.68, below the base's 2.10
+  on the same seed and the registered 2.31, so N1's smallest margin over
+  the five seeds is 1.68 or less whatever seeds 2032-2034 give. The
+  registered runs continue whole (seen 2032-2034, the fresh seeds), as
+  the prompt says; they decide nothing more about the code, since any
+  failed bar ends the variant (0470). The removal is prepared beside
+  them (D6), so that it can be reviewed while they run; the scored runs
+  use build `s106-a`, which the removal does not touch.
+- **D6 (09:05). The removal.** `git revert --no-commit f994921` (session
+  104's step 1), one conflict in the core's `invariant.rs` resolved by
+  keeping session 105's `search_traced` with the quota check of before
+  session 104 (`check_quota`). The core's `invariant/` and `peaks.rs`
+  then equal `391faeb`'s (before session 104). Kept, as the conservative
+  choice while the refined store stays on disk: `scale::check_front_end`
+  (now against the engine's one front end, `PROFILE.id()`), which
+  refuses a collection store of other event points, and the refusal of
+  a collection store from which no record loads; without them
+  `invariant-nas` given the refined store would search the corpus with
+  none of the collection and report it (its test now writes a refined
+  header as text). `AGENTS.md`'s module map follows. Build, `cargo
+  fmt --check`, clippy on all targets and the invariant tests of both
+  crates pass; review below.
+
+- **D7 (09:25). The removal's review** (Codex `gpt-6.2-sol`, high), six
+  findings, all taken: (1) `invariant-store` again refuses a store
+  holding records of another front end (it would have written whole-grid
+  records over the refined ones); (2) `invariant_protocol.py` again
+  refuses a report label with `refine=` or partners other than the
+  loudest two, with both tests; (3) `work/s106/scripts/score_nas.py`
+  prints N2 and N3 separately for the registered seeds, for the
+  prompt's seeds and for all four (D2), and marks a seed without reports
+  as incomplete, not failed; (4) `scale::check_front_end` looks only at
+  the records of the files the collection indexes, so a stale record of
+  another file does not stop a run that worked before session 104; (5)
+  `invariant-store` keeps accepting `--invariant-variant` (session 104's
+  invocations with whole-grid profiles stay valid; the parser no longer
+  knows `refined`); (6) the guard's comment states why it exists and its
+  error names a file and its profile. The reviewer reproduced N1's 1.68
+  on seed 2031 and found no change to successful reports of the ladder,
+  version 0, version 1 or the base on their own stores.
+
 ## Running now
 
 At 08:35:

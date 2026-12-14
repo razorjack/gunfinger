@@ -15,7 +15,7 @@ use gunfinger_core::library::{Asset, Library};
 use gunfinger_core::search::Detection;
 use gunfinger_core::store::{PeakRecord, PeakStore};
 
-use super::{records, variant};
+use super::{PROFILE, records, variant};
 use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::stereo::QueryAudio;
 
@@ -144,7 +144,7 @@ impl OtherRecords<'_> {
     /// The current record of each asset; a file without one is left out,
     /// and the index beside the ladder's then refuses it by name.
     fn load(self) -> Vec<PeakRecord> {
-        let profile = variant::profile().id();
+        let profile = PROFILE.id();
         self.assets
             .iter()
             .filter_map(|asset| self.store.load_under(asset, &profile).ok())
@@ -158,7 +158,6 @@ mod tests {
     use gunfinger_core::peaks::Peak;
     use gunfinger_core::store::RecordHeader;
 
-    use super::super::PROFILE;
     use super::*;
 
     fn record(path: &str, bins: &[f32]) -> PeakRecord {

@@ -37,10 +37,9 @@ use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, Speeds, Swe
 use crate::titles::SameTitles;
 use ladder_count::LadderCount;
 
-/// Version 0's front end, whose sample rate and bins every profile shares.
-/// The records a command reads and writes are those of
-/// `variant::profile()`'s front end: version 0's event points, which every
-/// hash design reads, unless a refined profile is named (brief 101).
+/// The front end of the harness's invariant records: version 0's event
+/// points, which every hash design reads. What a command searches with is
+/// `variant::profile()`: version 1 unless another is named.
 pub const PROFILE: Profile = Profile::VERSION_0;
 
 /// What `invariant-store` did.
@@ -55,20 +54,17 @@ pub struct StoreBuilt {
     pub wall_seconds: f64,
 }
 
-/// Brings `store` up to date with the event points of every library file,
-/// under the chosen profile's front end (`variant::profile()`). `store`
-/// must hold no record of the ladder's, of any file, nor event points of
-/// another front end, so that a refined profile never writes over version
-/// 0's records, nor the reverse.
+/// Brings `store` up to date with the event points of every library file.
+/// `store` must hold no record of the ladder's, nor event points of another
+/// front end (such as a refined store, brief 104), of any file.
 pub fn build_store(
     library: &Library,
     store: &PeakStore,
     recheck: Recheck,
     jobs: usize,
 ) -> Result<StoreBuilt, String> {
-    // Whatever the files' state: a record of another engine or front end at
-    // a file's path would be written over.
-    let profile = variant::profile();
+    // Whatever the files' state: a record of another engine or front end
+    // at a file's path would be written over.
     let foreign = store
         .survey()
         .map_err(|error| error.to_string())?
@@ -76,7 +72,7 @@ pub fn build_store(
         .find_map(|stored| match stored {
             Stored::Record { header, .. }
                 if !header.profile.starts_with(Profile::RECORDS)
-                    || header.profile != profile.id() =>
+                    || header.profile != PROFILE.id() =>
             {
                 Some(header)
             }
@@ -93,7 +89,7 @@ pub fn build_store(
     store
         .claim_library(&library.root)
         .map_err(|error| error.to_string())?;
-    let engine = Engine::Invariant(FrontEnd::new(profile));
+    let engine = Engine::Invariant(FrontEnd::new(PROFILE));
     let options = IndexingOptions {
         jobs,
         // Every library file, as the harness reads the ladder's store.
@@ -282,8 +278,7 @@ pub enum Recheck {
 /// The store's records of the library, every file's: a store that lacks
 /// some would lower every count measured on it.
 pub fn records(library: &Library, store: &PeakStore) -> Result<Vec<PeakRecord>, String> {
-    let (records, problems) =
-        load_records_under(library, store, &variant::profile().id(), &BTreeSet::new());
+    let (records, problems) = load_records_under(library, store, &PROFILE.id(), &BTreeSet::new());
     match problems.first() {
         Some(first) => Err(format!(
             "{} lacks current records of {} library files ({first}); run `invariant-store` first",
