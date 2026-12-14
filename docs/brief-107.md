@@ -218,6 +218,23 @@ Rules for this session:
   ladder's count losing most of its pairs there (0501), so the pair is
   not claimed there and `fresh262.sh` drops its key-locked runs.
 
+- **D9 (06:15). UnmixDB ran beside the fresh runs** (06:09-06:14,
+  `work/s107/qunmix.sh`, build `s107-b`, the rule frozen in `60eb519`),
+  because the machine's load makes the fresh queue long. Its report is
+  read only after 0503 is written, so that 0504 still follows 0503.
+- **D10 (06:20). Low priority and at most two runs at once**, at the
+  orchestrating thread's request: session 104's refined NAS store
+  (`s104-nas-store`, nice 5) has to finish tonight, and this session's
+  runs at nice 0 halved its rate. Every run of this session was
+  reniced to 15 (each thread of its processes), and every later run
+  starts under `nice -n 15`. The two NAS fresh queues had just started
+  their first runs (06:16:57 and 06:17:06); they were stopped within
+  seconds, before any report was written, and replaced by one queue,
+  `work/s107/freshnas-q.sh`, which starts after the seen NAS queue
+  ends. The timings were indicative already (load 80-150); from 06:20
+  they are also measured at low priority, so J5 compares the count and
+  the search measured in the same runs, under the same priority.
+
 ## The registration (step 3)
 
 Fixed at 06:07 from step 2's seen data (0501), before any fresh run
@@ -289,18 +306,15 @@ queries where the invariant engine answers 426), so no key-locked wide
 panel is registered and the pair is not claimed there. Brief mix plays
 in 2 windows (the ladder at "possible") are below W.
 
-- **D9 (06:15). UnmixDB ran beside the fresh runs** (06:09-06:14,
-  `work/s107/qunmix.sh`, build `s107-b`, the rule frozen in `60eb519`),
-  because the machine's load makes the fresh queue long. Its report is
-  read only after 0503 is written, so that 0504 still follows 0503.
-
 ## Running now
+
+Every run at nice 15, at most two at once (D10).
 
 - `s107-fresh262` (06:07): `sh work/s107/fresh262.sh`, build `s107-b`;
   logs `work/s107/logs/f262-*.log`; reports in `work/s107/fresh262/`.
-- `s107-freshnas` (06:07): `sh work/s107/freshnas.sh` (waits for the
-  panel of seed 2091), reports in `work/s107/freshnas/`; logs
-  `work/s107/logs/fnas-*.log`.
 - `s107-seennas`: the NAS development scans (seen), then stopped by
   `s107-trim` before sweep 2035.
+- `s107-fnas` (06:20): `nice -n 15 sh work/s107/freshnas-q.sh`, which
+  waits for `s107-seennas` to end; reports in `work/s107/freshnas/`,
+  logs `work/s107/logs/fnas-*.log`.
 - Scoring: `work/s107/scripts/joint.py` (the bars), `unmix_joint.py`.
