@@ -251,9 +251,17 @@ stays.
   session 105's 262-track fresh data (seen) printed `newly` and 0 lost
   against A58 in every configuration (`work/s108/smoke-s105-262.txt`).
 
+- **D5 (07:00): step 3 run early, from saved data.** UnmixDB's open
+  half under the union came from session 105's saved reports and chain
+  lines (`work/s108/unmixdb-seen.json`, the configuration not marked
+  fresh, output `unmixdb-seen.txt`; seen data, no rerun), while the
+  fresh runs were going. It reads nothing of the fresh seeds.
+
 ## Running now
 
-06:35: tmux `s108-f262` (`work/s108/fresh-262.sh`) and `s108-fnas`
-(`work/s108/fresh-nas.sh`, waiting for `work/s108/panels.done`); logs
-`work/s108/logs/`, queue in `work/s108/logs/queue.log`. The review of
-the script runs as a delegated task.
+07:00: tmux `s108-f262` (`work/s108/fresh-262.sh`; the 262-track sweeps,
+then `robust` 2076 and mixes 2077) and `s108-fnas`
+(`work/s108/fresh-nas.sh`; ladder, version 1 and quota 40 at NAS scale
+for seed 2074, then 2075, one at a time); logs `work/s108/logs/`, queue
+in `work/s108/logs/queue.log`. The script is reviewed and committed
+(`d7b2a71`).
