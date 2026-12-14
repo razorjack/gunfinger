@@ -9,7 +9,7 @@
 //! (set by the command around the search, on the thread that searches),
 //! and lists the detections in the order the search returns them, which
 //! is the order reports list them in. Searches on several threads write
-//! whole lines in the order they finish. One audio file searched against
+//! whole lines in the order they take the file. One audio file searched against
 //! several indexes (`shared`) gives lines with the same label, told apart
 //! by their detections.
 
