@@ -206,6 +206,67 @@ less than 40 s of the mix (fixed here: under 40 s a play holds hits in
 3 windows only at some places on the window grid). The 262-track
 evaluation is the whole protocol of 0390 and 0411.
 
+## The registration (step 4; frozen before any fresh render)
+
+Stage one (0481): T3 alone kept every configuration free of wrong
+answers and confident class (iii) detections, and beat A58 (+147 and
++161 answers at 262 tracks, +2 at NAS scale; 16 and 18 lost); W3, W2 and
+U made class (iii) detections confident at NAS scale (2, 12 and 3, 12
+and 3), so T3 is frozen alone.
+
+**Frozen rule T3-38**: a detection is confident when at least 3 windows
+of its chain hold each at least 5 scaled hits (hits x 20 / quota: 5 hits
+for version 1, 10 for the quota of 40) and the scaled hits of those
+windows sum to at least **38** (version 1 38 hits, quota 40 76). One
+setting for both profiles and both sizes.
+
+Fresh data, each run once (D2): sweep seeds 2070 and 2071 at 262 tracks
+and at NAS scale, panels drawn by the ladder's 262-track sweep into
+`work/s105/panels/` (`work/s105/fresh-262.sh`, `fresh-nas.sh`);
+generated mixes of seed 2072 (16 mixes) and `robust` of seed 2073 at 262
+tracks for version 1, quota 40 and the ladder. Every invariant run with
+`--chain-windows`; the counts by `window_rule.py table
+work/s105/fresh.json T3=38` (`make_fresh.py`; the configuration is
+marked fresh with these settings registered, so nothing can be derived
+from it). Classes: session 96's, with the fresh ladder reports as
+witness.
+
+Bars, for each profile:
+- **R1, the null**: no confident class (iii) detection under T3-38 on
+  either fresh sweep seed at 262 tracks or at NAS scale; no wrong entry
+  in the mixes of seed 2072 (a confident detection overlapping no play
+  of its cluster); no confident detection of role other in `robust`
+  2073.
+- **R2, sweeps**: right answers under T3-38 at least A58's on the same
+  queries less 2, per configuration over both seeds (stage one lost
+  none in the sweeps).
+- **R3, mixes**: plays confident under T3-38 at least A58's less 4 for
+  version 1 and less 8 for quota 40 (stage one lost 3 and 7 of 135 and
+  138).
+- **R4, the gain**: `robust` 2073's right answers under T3-38 at least
+  A58's plus 60 for each profile (stage one's net gain was 131 and 143),
+  with at most 20 lost against A58.
+
+T3-38 holds as a candidate statement of the rule if R1-R4 hold for both
+profiles. Reported beside the bars, not bars: each configuration's own
+rule, brief plays and needle skips under T3-38, A58 and the own rule
+with the ladder's counts, confident class (ii) detections, gains at NAS
+scale.
+
+## The two checks (step 5; registered with the freeze)
+
+- **UnmixDB's open half (seen data)**: version 1 and quota 40 rerun with
+  `--chain-windows` (`work/s105/unmix.sh`, the commands of 0401 and
+  0434), whose reports must equal the saved ones; whole plays and wrong
+  entries under T3-38, A58 and each profile's 262-track rule (50; 100).
+  Counts as carrying over: no wrong entry under T3-38 for either
+  profile, and whole plays under T3-38 at least A58's for each.
+- **Session 103's band lookup**: its lost answers fell from 3 windows to
+  2, and T3-38 needs 3 windows, so it keeps none of them by its
+  definition, whatever the windows hold; the count is reported from
+  0461's reports with that reason. A rule that could keep them is one on
+  2 windows (W2), which failed stage one's null.
+
 ## Decisions
 
 - **D1 (03:00): the flag writes every search's detections, not only
@@ -271,6 +332,14 @@ evaluation is the whole protocol of 0390 and 0411.
   `robust`'s right answers per condition (needle skips are a target of
   step 4), a reporting field added after D4's review and before anything
   was scored; it is covered by the numbers check at the end.
+
+- **D7 (04:35): no run that reads the NAS share before 04:50**, at the
+  orchestrating thread's request (session 104 lets the share's automount
+  go idle so that it returns over the wired link). The NAS-scale fresh
+  queue waits until 04:50; the 262-track queue reads only `work/` and
+  `corpus/`.
+- **D8 (04:35): T3-38 frozen alone** (above); W2 is not registered,
+  having let class (iii) through on seen data.
 
 ## Running now
 
