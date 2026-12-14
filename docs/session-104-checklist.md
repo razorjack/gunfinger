@@ -13,20 +13,23 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 
 ## Steps
 
-- [ ] 1. `refined` back in the tree, opt-in; `invariant-nas` takes a
+- [x] 1. `refined` back in the tree, opt-in; `invariant-nas` takes a
   refined NAS store with the guard in another form; tests; review
-  (Codex); commit
-- [ ] 2. The NAS store `work/invariant/peaks-nas-refined/` started under
-  tmux `s104-nas-store`; how to tell it finished and how to resume, in
-  the brief and the handoff
-- [ ] 3. The registration committed before any fresh run (0470)
-- [ ] 4. Runs at 262 tracks on fresh panels (sweeps 2063 and 2064 with
-  half-bin speeds, mixes 2065, `robust` 2066); the shared panels'
-  development halves; the outcome of that part
-- [ ] 5. Experiments 0470-0473, each written before the next
-- [ ] 6. Roadmap, design note, `AGENTS.md` if needed, notes "Session
-  104" with the handoff, status, this checklist
-- [ ] Final checks: `scripts/check.sh`; both `regress --strict` under
+  (Codex, six findings, three taken; D3); commit `f994921`
+- [~] 2. The NAS store `work/invariant/peaks-nas-refined/` started under
+  tmux `s104-nas-store` (02:48; restarted over the wired link at 04:39,
+  D7); still running at the end, as intended; how to tell it finished
+  and how to resume, in the brief and the handoff
+- [x] 3. The registration committed before any fresh run (0470,
+  `7fe7013`)
+- [x] 4. Runs at 262 tracks on fresh panels and the shared panels'
+  development halves: B1-B5 and S1 hold (two at their limits); the
+  fresh NAS runs of the base and the ladder cut (D5); N1-N4 left to
+  session 106
+- [x] 5. Experiments 0470-0473, each written before the next
+- [x] 6. Roadmap, design note section 14, `AGENTS.md` (in `f9bef67`),
+  notes "Session 104" with the handoff, status, this checklist
+- [x] Final checks: `scripts/check.sh`; both `regress --strict` under
   the lock with `s104-final`; the default's and the base's reports
   identical to session 98's; stores and `docs/pair-verdicts.txt`
-  unchanged; numbers check (Codex); `git status` clean; commit
+  unchanged; numbers check (Codex, D8); `git status` clean; commit
