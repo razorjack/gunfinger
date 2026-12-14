@@ -12,6 +12,7 @@
 | 262, mixes 2031 (detections) | 160 | 205 | none | 1 | 143; 131; 0 |
 | NAS, 2037 wide (turntable) | 480 | 492 | **288 (2)**, Kemal - Animation (Silent Extent Remix) | 70 (2) | 455; 476; 36 |
 | NAS, sweep 2031 | 540 | 505 | 218 (3), The Nine's Evol Intent VIP | 67 (2) | 540; 529; 0 |
+| NAS, three scans (tracks in the collection; read after the registration) | 11, 12, 17 | 90, 2,500, 209 (each track's strongest credited detection) | 84 (2), the Clockwork remix; 69 (2), Phantom Force; **163 (3)**, Mampi Swift - 2000 | 16, 33, 19 | not scored |
 
 Clause B: 576 pairs or more in total and 3 windows of 20 or more (0502). Distributions per detection (min, 10th percentile, median): right 107, 743-856, 1,023-1,052 on the 262 sweeps; 213, 775, 939 past 8% at 262 tracks; 9, 277, 792 at NAS scale past 8% (other uploads of the played recording at 9-200); key lock past 8% 53, 176, 317. Class (iii) at NAS scale: 797 and 1,164 detections, 99th percentile 1 pair, top 67-70.
 - **Chance is small at any speed.** Detections of no known relation hold a median of 0 pairs; their top (67-70) is remixes and VIPs by name with no record (Kosheen's Hide U remix, Bullet Time (Maldini VIP)). The decoys' per-window median stays at 0-13 for classes (ii) and (iii).
