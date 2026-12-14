@@ -289,14 +289,18 @@ queries where the invariant engine answers 426), so no key-locked wide
 panel is registered and the pair is not claimed there. Brief mix plays
 in 2 windows (the ladder at "possible") are below W.
 
+- **D9 (06:15). UnmixDB ran beside the fresh runs** (06:09-06:14,
+  `work/s107/qunmix.sh`, build `s107-b`, the rule frozen in `60eb519`),
+  because the machine's load makes the fresh queue long. Its report is
+  read only after 0503 is written, so that 0504 still follows 0503.
+
 ## Running now
 
-- `s107-seennas` (05:08): `sh work/s107/seennas.sh`, build `s107-b`, NAS
-  sweeps 2037 wide, 2031, the three development scans, 2035, 2037
-  wide key lock, in `work/s107/nas/`; logs `work/s107/logs/nas-*.log`.
-- `s107-seen262` (05:08): `sh work/s107/seen262.sh`, build `s107-b`,
-  262-track sweeps 2037 wide and wide key lock, the three development
-  scans, sweeps 2026, 2031, 2033, 2035, mixes 2031 (16), `robust` 2031,
-  in `work/s107/w262/`; logs `work/s107/logs/262-*.log`.
-- Queue `work/s107/logs/queue.log`; analysis
-  `work/s107/scripts/separation.py`.
+- `s107-fresh262` (06:07): `sh work/s107/fresh262.sh`, build `s107-b`;
+  logs `work/s107/logs/f262-*.log`; reports in `work/s107/fresh262/`.
+- `s107-freshnas` (06:07): `sh work/s107/freshnas.sh` (waits for the
+  panel of seed 2091), reports in `work/s107/freshnas/`; logs
+  `work/s107/logs/fnas-*.log`.
+- `s107-seennas`: the NAS development scans (seen), then stopped by
+  `s107-trim` before sweep 2035.
+- Scoring: `work/s107/scripts/joint.py` (the bars), `unmix_joint.py`.
