@@ -269,6 +269,22 @@ Session 106 runs N1-N4 first, before any other use of the store.
   session 101's 32: session 105 and this session's 262-track runs share
   the machine, and the store's records do not depend on the jobs.
 
+- **D5 (02:58). The fresh NAS runs of the base and the ladder are cut**
+  (the first item of the cut order), and the store's competitors are
+  lowered. At 02:54 the store wrote about 31 records a minute, and 39
+  from 02:55 to 02:58 (about 17 hours for 40,666 records at that rate),
+  with the machine's load at 40-60 on 32 threads: this session's two
+  queues, session 105's renders and other programs shared it. This
+  session's queues were reniced to 12 on every thread at 02:54 (the
+  store runs at 5); `s104-qnas-fresh` was stopped at 02:58 during the
+  ladder's NAS sweep of seed 2067 (log kept as
+  `work/s104/logs/ladder-nas-2067.stopped.log`; no report was read).
+  Session 106 runs `work/s104/qnas-fresh.sh` (the ladder's and the
+  base's NAS sweeps of seeds 2067 and 2068 on this session's panels)
+  before the candidate's. The panels of 2067 and 2068 were drawn by the
+  ladder's 262-track sweeps (`work/s104/panels/`), whose renders stay in
+  `work/s104/w262/sweep/`.
+
 ## Running now
 
 - `s104-nas-store` (started 02:48): `sh work/s104/nas-store.sh`, build
@@ -280,6 +296,7 @@ Session 106 runs N1-N4 first, before any other use of the store.
   `extracted` and `failed`. If it stops: run `sh work/s104/nas-store.sh`
   again under tmux; `invariant-store` keeps the records it has written
   and continues, and the script keeps the unfinished log aside.
+- `s104-qnas-fresh` was stopped (D5).
 - `s104-q262` (started 02:48): `sh work/s104/q262.sh` (build `s104-b`,
   12 jobs): the ladder's sweeps of seeds 2063, 2064, 2067 and 2068 (and
   2063, 2064 at half-bin speeds), then base and candidate at rule 100
