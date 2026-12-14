@@ -213,14 +213,14 @@ Rules for this session:
   sweeps 2035 and 2037 wide key lock, and the 262-track sweep 2035
   (`work/s107/trim.sh`). Kept: the NAS development scans after sweep
   2031, the 262-track mixes and `robust` of seed 2031.
-- **D8 (06:15). No key-locked panel past 8% among the fresh bars.**
+- **D8 (06:07). No key-locked panel past 8% among the fresh bars.**
   The prompt names one wide range; the seen key-locked runs show the
   ladder's count losing most of its pairs there (0501), so the pair is
   not claimed there and `fresh262.sh` drops its key-locked runs.
 
 ## The registration (step 3)
 
-Fixed at 06:15 from step 2's seen data (0501), before any fresh run
+Fixed at 06:07 from step 2's seen data (0501), before any fresh run
 (seeds 2090-2099 have drawn nothing yet).
 
 **The joint rule (J).** The pair is the ladder's own search (its default
@@ -244,8 +244,8 @@ follows the ladder's window condition. K = 20 leaves out one of the
 4,220 seen right detections that L admits in 3 windows or more (its
 third window holds 16) and lies above every decoy window of classes (ii)
 and (iii) (at most 13). The registration rests on the seen runs finished
-by 06:15 (0501); the 262-track `robust` 2031 and the NAS scans were
-still running and did not enter it.
+by 06:07 (0501); the NAS scans were still running, and the 262-track
+`robust` 2031 had just ended, unread: neither entered it.
 
 **The fresh panels.** 262 tracks: sweeps of seeds 2090 and 2091 inside
 the old range (the sweep's nine speeds) and past it (`--speeds wide`,
