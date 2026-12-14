@@ -275,7 +275,11 @@ front end is refused, `scale::check_front_end`): `stats`, `sweep`, `scan`, `cost
 `specificity` (`invariant::specificity`: how many values of the hash
 the postings use, how they crowd, its entropy, beside the ladder's pair
 hash from its saved index; brief 96).
-`invariant::margin` is `calibrate --engine invariant`. `sweep --speeds
+`invariant::margin` is `calibrate --engine invariant`.
+`invariant::ladder_count` counts the ladder's exact pair hashes at each
+invariant detection's alignment and fitted speed, per window and at four
+decoys, from the ladder's own store (the global `--ladder-count`, a
+diagnostic; brief 107). `sweep --speeds
 half-bin|key-lock` plays the panel at the half-bin speeds or key-locked,
 for either engine (brief 91). `invariant::variant` names the engine's
 profiles: without options, version 1; the global `--invariant-variant
