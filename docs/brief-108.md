@@ -223,3 +223,19 @@ stays.
   needs them (session 105 reported them beside its bars), and the
   262-track queue is short of time; the ladder's 262-track sweeps run
   because they draw the panels and witness the classes.
+- **D2 (06:35): the times above.** The setting's heading and D1 say
+  06:40; both were written at about 06:20 (the registration's commit is
+  06:21:24). The text stays as committed.
+- **D3 (06:35): the scoring script's union.** `window_rule.py` gains
+  `AT` ("A58 or T3") and, under it, the list `newly` (detections other
+  than right answers that the union makes confident and A58 does not);
+  `robust`'s same-title detections are kept apart for that list. Review
+  (Codex `gpt-6.2-sol`, high) started at 06:33, before any number of
+  the script is used.
+
+## Running now
+
+06:35: tmux `s108-f262` (`work/s108/fresh-262.sh`) and `s108-fnas`
+(`work/s108/fresh-nas.sh`, waiting for `work/s108/panels.done`); logs
+`work/s108/logs/`, queue in `work/s108/logs/queue.log`. The review of
+the script runs as a delegated task.
