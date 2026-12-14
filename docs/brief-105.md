@@ -234,6 +234,33 @@ evaluation is the whole protocol of 0390 and 0411.
   Stakka scan, with and without the flag, equal session 98's identity
   reports apart from timings (`work/s105/idcheck.txt`).
 
+- **D4 (03:20): the scoring script's review (Codex `gpt-6.2-sol`,
+  high), eight findings, before anything was scored with it.** Taken:
+  `robust` keeps every own detection (a file of the own cluster with
+  windows [25, 25, 25] counts when the strongest by hits has [95, 5]),
+  and the reconstruction must reproduce the report's best hits, strongest
+  wrong hits and confident flag under the run's rule (1); a configuration
+  marked fresh needs registered settings equal to those given (2); the
+  joins refuse two `robust` lines for one query, lines of another seed,
+  sweep detections whose speeds differ, and a scan line lacking any
+  reported detection (3); windows must increase along a chain (4);
+  `kept` against each baseline is printed (5); a calibration with no
+  class (iii) or no identifying detection under a statistic stops the
+  script, and A58 is fixed at 58 (6); the mix pool is session 102's
+  (the mix's list with the score's false candidates, each detection
+  once), and `robust`'s wrong detections are counted apart (7); tests of
+  these joins (8). Answered: a scan track is compared through its
+  credited detection only, as in session 102, so a scan track gained
+  by a window rule that the saved rule did not credit is not counted
+  (stated in the table); same-title credit in generated mixes is as in
+  session 102 (none in the saved mixes).
+
 ## Running now
 
-Nothing yet.
+03:05: build `work/bin/s105-a/` (`1bdd51e`), the reruns of step 1 under
+tmux `s105-p-v1`, `s105-p-q40` (`work/s105/proto.sh`, the 262-track
+protocol into `work/s105/p-v1`, `p-q40`) and `s105-nas-v1`,
+`s105-nas-q40` (`work/s105/nas.sh`, into `work/s105/nas-v1`, `nas-q40`);
+logs `work/s105/logs/` (`queue.log`, one log per run with an exit line).
+The review of `scripts/analysis/window_rule.py` (Codex) runs beside
+them.
