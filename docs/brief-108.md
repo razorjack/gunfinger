@@ -257,11 +257,15 @@ stays.
   fresh, output `unmixdb-seen.txt`; seen data, no rerun), while the
   fresh runs were going. It reads nothing of the fresh seeds.
 
+- **D6 (07:45): U3's rationale.** The registration calls 40 "2% of
+  the panel's 2,000 queries"; `robust` 2076 has 2,600 scoring queries
+  (40 indexed draws), so 40 is 1.5% of them. The bar itself (+40 for
+  each profile) stays as committed; both profiles cleared it (83 and
+  112, 0486).
+- **D7 (07:45): the fresh runs are done and scored.** Every log ends
+  `exit 0` (the NAS queue ended at 07:38, earlier than planned); every
+  bar holds for both profiles (0486).
+
 ## Running now
 
-07:00: tmux `s108-f262` (`work/s108/fresh-262.sh`; the 262-track sweeps,
-then `robust` 2076 and mixes 2077) and `s108-fnas`
-(`work/s108/fresh-nas.sh`; ladder, version 1 and quota 40 at NAS scale
-for seed 2074, then 2075, one at a time); logs `work/s108/logs/`, queue
-in `work/s108/logs/queue.log`. The script is reviewed and committed
-(`d7b2a71`).
+07:45: nothing of this session's runs.
