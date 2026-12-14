@@ -89,10 +89,12 @@ anything else:
    stated window by window; `--chain-windows`), session 106's (0490
    and up: the NAS-scale bars N1-N4 of refined event points, on their
    store of the NAS collection; `docs/brief-106.md`,
-   `docs/session-106-checklist.md`) and session 107's (0500
+   `docs/session-106-checklist.md`), session 107's (0500
    and up: the ladder's pair hashes counted at the invariant engine's
    alignments, and a joint rule; `docs/brief-107.md`,
-   `docs/session-107-checklist.md`);
+   `docs/session-107-checklist.md`) and session 108's
+   (`docs/brief-108.md`, `docs/session-108-checklist.md`, experiments
+   0485 and up: the union "A58 or T3" on fresh seeds);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

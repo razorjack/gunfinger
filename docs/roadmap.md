@@ -291,11 +291,21 @@ Each session takes the first item it can do without a pending decision.
     2,700 seen), but on seed 2031 the weakest right answer fell and the
     class (iii) pair rose; `refined` left the tree again (its code in
     `f994921`), the refined stores stay on disk for the user (0493).
-    Next: the user's decision on quota 40 and on the wider range (decisions queue
-    items 12 and 13); "A58 or T3" with T3's setting above every
-    detection of no known relation seen so far, registered on fresh
-    seeds at both sizes (it cannot lose an answer A58 gives; 0484); the user's decision on a
-    product use of session 107's joint rule (0505).
+    *Session 108 (0485-0487):* "A58 or T3-44", T3's setting fixed
+    from seen data at ceil(38 x 38 / 33) (the strongest detection of
+    no known relation seen, 38, times the last jump of that maximum),
+    met its registration on fresh sweeps 2074 and 2075 at both sizes,
+    `robust` 2076 and mixes 2077 for both profiles: no detection of no
+    known relation confident, none of A58's answers lost, +83 and +112
+    `robust` answers (bar +40); on UnmixDB (seen) +94 and +127 whole
+    plays, no wrong entry. It is the candidate statement of the rule in
+    `docs/calibration.md`; not built into the harness.
+    Next: the user's decision on quota 40 and on the wider range
+    (decisions queue items 12 and 13); the user's decision on a product
+    use of session 107's joint rule (0505); an opt-in harness rule for
+    "A58 or T3-44" (the counted windows in the invariant search's
+    evidence) and a second registration that tests its margin at NAS
+    scale (0487); the Bullet Time pair by ear (0493).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

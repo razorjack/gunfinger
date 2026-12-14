@@ -35,7 +35,6 @@ and decisions, which later sessions cite:
 - "2026-10-31: the listening of the 2026-10-31 packs". `docs/history/status-2026-10-23-to-10-31.md`
 - "2026-10-31: the last answer, and the user's decisions and views". `docs/history/status-2026-10-23-to-10-31.md`
 
-
 ## 2026-11-02: the user's answers on a quiet track under an identified one
 
 The user answered the six questions an ADR on proposal 4 needs
@@ -331,7 +330,6 @@ stays Proposed.
   clusters file unchanged. A review by a subagent found no change to the
   default path and corrected the documents' readings of 0284.
 
-
 ## 2026-11-07: session 81, short chains under library perturbations, and a bounded fit for short chains only
 
 Brief `docs/brief-81.md`, checklist `docs/session-81-checklist.md`;
@@ -478,7 +476,6 @@ the product, the stores and the NAS clusters file did not change.
   subagent found a naming fault in the clusters' verdicts (fixed,
   reclustered) and figure and wording errors (corrected).
 
-
 ## 2026-11-08: session 87, results by recording family, and the split audit
 
 Brief `docs/brief-87.md`, checklist `docs/session-87-checklist.md`;
@@ -499,7 +496,6 @@ change.
   version verifier's negatives on 4 (Fire 77-80%), the marked-play
   rules' shared plays on 1 (Clockwork); ADR 0021's rides on tens
   (0297).
-
 
 ## 2026-11-08: session 88, a set-aside threshold by posting count
 
@@ -849,7 +845,6 @@ default changed.
   the ratio to the runner-up failed on seen data; next, hits per window
   beside the reports and a rule on each of 3 windows (0453).
 
-
 ## 2026-12-06: session 103, the invariant engine's band field read across its edges
 
 Brief `docs/brief-103.md`, checklist `docs/session-103-checklist.md`,
@@ -911,6 +906,27 @@ notes "Session 105"; experiments 0480-0484. On branch
   wrong entry (0482-0484).
   No default changed.
 
+## 2026-12-14: session 106, refined event points at NAS scale
+
+Brief `docs/brief-106.md`, checklist `docs/session-106-checklist.md`,
+notes "Session 106"; experiments 0490-0493.
+
+- The refined store of the NAS collection is complete (40,666 records,
+  3.8 GB, of the candidate's front end, no held-out source; 0490).
+- Session 104's NAS-scale bars, run with the registered criteria (N2-N4
+  also on seeds 2080 and 2081): N1 fails, the smallest
+  margin over detections with no known relation on the seen seeds 1.68
+  against the base's 2.10 and the bar of 2.31 (seed 2031: Bullet Time
+  (Maldini VIP) on The Nine, 125 hits in 3 windows; 0490); N2 and N3
+  hold on fresh seeds 2067, 2068, 2080 and 2081 (2,157 right against
+  2,153, no confident detection of no known relation; 0491).
+- Refined places raise the strongest right detection on 1,955 of 2,700
+  seen indexed queries (the weakest right answers by over a third), at
+  the same index size and about 11% fewer postings read (0492); on seed
+  2031 the weakest right answer fell and Bullet Time rose. `refined`
+  left the tree again (`dbd3e1f`); its stores stay on disk for the
+  user (0493). No default changed.
+
 ## 2026-12-14: session 107, the two engines together
 
 Brief `docs/brief-107.md`, checklist `docs/session-107-checklist.md`,
@@ -935,22 +951,19 @@ notes "Session 107"; experiments 0500-0505.
   0505 lists what a product use would need. Runs at nice 15 from
   06:18 (D10).
 
-## 2026-12-14: session 106, refined event points at NAS scale
+## 2026-12-14: session 108, the union "A58 or T3-44" on fresh seeds
 
-Brief `docs/brief-106.md`, checklist `docs/session-106-checklist.md`,
-notes "Session 106"; experiments 0490-0493.
+Brief `docs/brief-108.md`, checklist `docs/session-108-checklist.md`,
+notes "Session 108"; experiments 0485-0487. On branch
+`s108-union-rule`.
 
-- The refined store of the NAS collection is complete (40,666 records,
-  3.8 GB, of the candidate's front end, no held-out source; 0490).
-- Session 104's NAS-scale bars, run with the registered criteria (N2-N4
-  also on seeds 2080 and 2081): N1 fails, the smallest
-  margin over detections with no known relation on the seen seeds 1.68
-  against the base's 2.10 and the bar of 2.31 (seed 2031: Bullet Time
-  (Maldini VIP) on The Nine, 125 hits in 3 windows; 0490); N2 and N3
-  hold on fresh seeds 2067, 2068, 2080 and 2081 (2,157 right against
-  2,153, no confident detection of no known relation; 0491).
-- Refined places raise the strongest right detection on 1,955 of 2,700
-  seen indexed queries (the weakest right answers by over a third), at
-  the same index size and about 11% fewer postings read (0492); on seed
-  2031 the weakest right answer fell and Bullet Time rose. `refined` left the tree again (`dbd3e1f`); its
-  stores stay on disk for the user (0493). No default changed.
+- T3's setting was fixed from seen data before any fresh render: 44
+  scaled hits, the strongest detection of no known relation seen (38)
+  times the last jump of that maximum (38 / 33), rounded up (0485).
+- On fresh sweeps at both sizes, `robust` and mixes, the union met
+  every bar for both profiles: no detection of no known relation
+  confident, none of A58's answers lost, +83 and +112 `robust` answers
+  (0486). On UnmixDB's open half (seen) +94 and +127 whole plays, no
+  wrong entry (0487).
+- It is the candidate statement of the rule in `docs/calibration.md`.
+  No default changed.

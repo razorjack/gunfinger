@@ -129,9 +129,9 @@ that holds it.
 - "Session 103" (2026-12-06): the invariant engine's band field read across its edges or in every band; both failed and removed. `this file`
 - "Session 104" (2026-12-14): refined event points back, registered under the base's fixed rules; every 262-track bar met, the NAS-scale bars wait for the refined NAS store. `this file`
 - "Session 105" (2026-12-14): the invariant engine's hits per window beside the reports; a rule on 3 counted windows (T3-38) beat A58 on seen data and failed its registration on two bars. `this file`
-- "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 - "Session 106" (2026-12-14): the NAS-scale bars of refined event points; N1 failed (1.68 against 2.31), N2-N3 held, `refined` left the tree again. `this file`
-
+- "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
+- "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
 
 ## Session 70
 
@@ -4553,7 +4553,6 @@ from timings, stores and `docs/pair-verdicts.txt` unchanged. Builds:
 `s102-final`'s). Reviews: Codex `gpt-6.2-sol` (high) for all three; no
 fallback was needed.
 
-
 ## Session 103
 
 Brief `docs/brief-103.md` (the prompt, the registration, decisions
@@ -4877,7 +4876,92 @@ documents only.
    first. No rule tested made brief plays or 2-window answers
    confident at NAS scale without class (iii) detections (0484).
 
+## Session 106
 
+Brief `docs/brief-106.md` (the prompt, N1-N4 copied from the
+registration, decisions D1-D7 and on), checklist
+`docs/session-106-checklist.md`, experiments 0490-0493. The NAS-scale
+bars session 104 registered for `refined+query-dense+quota-40` (0470),
+run on its finished store, in a worktree on branch `s106-refined-nas`
+beside session 108's start check; three of this session's queues
+shared the machine, so every time below is indicative only.
+
+### Handoff for the next session
+
+1. **`refined` is out of the tree again** (`dbd3e1f`, the reverse of
+   `f994921` fitted to sessions 105 and 107; reviewed by Codex
+   `gpt-6.2-sol`, high, six findings taken; brief D6, D7). Its code is
+   in `f994921` (and `21e4a7a`). Kept: `scale::check_front_end`, which
+   refuses a collection store whose records of the indexed files are of
+   another front end (the refined store among them), the refusal of a
+   collection store with no loadable record, and `invariant-store`'s
+   refusal of a store of another front end; `invariant_protocol.py`
+   refuses a report label with `refine=`.
+2. **The refined stores stay on disk until the user decides**
+   (decisions queue item 12): `work/invariant/peaks-nas-refined/`
+   (40,666 records, 3,756,269,984 bytes; listing digest
+   `41d836a087b8...`, checked in 0490), `work/invariant/peaks-262-refined/`
+   (27 MB) and `work/s101/invariant-other-refined/` (11 MB). To delete
+   them: `rm -r` the three directories; nothing in the tree reads them,
+   and no build of the current code can.
+3. Builds: `work/bin/s106-a/` (the start build, `5ad19dc`, every scored
+   run; `gunfinger-eval` `9dbb96f8de6d...`) and `work/bin/s106-final/`
+   (the merged head; "Final checks"). `work/bin/s104-b/` (the store's
+   build) is no longer needed by any open work.
+4. Stores: start digests recorded in `work/s106/digests-start.txt`
+   (equal to session 107's end digests, with the two refined stores
+   added); the end comparison is under "Final checks".
+5. Data: `work/s106/seen` (the candidate's NAS sweeps of seeds 2026,
+   2031-2034, with chain lines, and `invariant-nas stats` for both
+   profiles), `work/s106/fresh` (seeds 2067, 2068, 2080, 2081: the
+   ladder at 262 tracks for 2080 and 2081, the ladder, the base and the
+   candidate at NAS scale, chain lines in `fresh/chains/`), panels
+   `work/s106/panels/` (2067 and 2068 copied from session 104, 2080 and
+   2081 drawn here); scripts `work/s106/scripts/store_check.py` and
+   `score_nas.py`; outputs `store-check.txt`, `n1.txt`, `fresh.txt`,
+   `margins-fresh.txt`, `hits.txt`, `costs.txt`, `a58.txt`
+   (`a58.json`); queues `seen.sh`, `fresh-inv.sh`, `fresh-ladder.sh`,
+   `stats.sh`; logs `work/s106/logs/`. Renders deleted.
+6. Seeds 2067, 2068, 2080 and 2081 are now seen at NAS scale by the
+   ladder, the base and `refined`; 2082-2089 drew nothing.
+7. Next: the Bullet Time pair by ear (below), since it set the NAS
+   margin on seed 2031 under every invariant profile measured so far;
+   the user's decisions in queue items 12 and 13.
+
+### Results (0490-0493)
+
+| NAS scale | Base `query-dense+quota-40` | `refined` | Bar |
+|---|--:|--:|---|
+| Seen seeds: smallest margin over class (iii); misses | 2.10; 1 | **1.68**; 0 | N1 fails (at least 2.31) |
+| Fresh 2067, 2068, 2080, 2081: right of 540 | 540, 536, 538, 539 | 540, 539, 539, 539 | N3 holds |
+| Fresh: confident class (iii) | 0 | 0 | N2 holds |
+| Fresh: smallest margin over class (iii) | 2.92 | 4.81 | |
+| Right answer's hits, fresh: median; weakest | 494; 146 | 514; 202 | |
+| Postings read per query-second (fresh) | 494,035 | 440,131 | |
+
+- Every confident related detection of `refined` on the fresh seeds
+  (all verdict `different`, 19 in all, 18 of them also confident
+  under the base): ƆƐI3C - China Cup on Bad Company - China Cup, 8 held-out
+  queries of 2067 (the ladder confident on each; session 96's classes
+  count them as same-title credits, so the first listing missed them,
+  brief D9); Mobb Deep vs Urban Takeover - Cool Rock Shook Ones on
+  Aphrodite's Cool Rock Stuff, 5 queries of 2080 (the ladder confident
+  on 7); Bad Company - The Nine (Evol Intent VIP) on a rip of The Nine,
+  6 queries of 2081 (the ladder on none).
+- The index of the NAS collection is the same size under both
+  profiles (596,976,786 postings, 4,777.9 MB); refinement moves event
+  points without changing their number.
+
+### Questions for listening (none answered by agents)
+
+- Bad Company - Bullet Time (Maldini VIP) [CUT] on Bad Company - The
+  Nine (session 98's question, again): under `refined` it reaches 125
+  hits in 3 windows on The Nine at +3% (seen seed 2031), 3 below the
+  NAS rule; it decided N1. Shared material or chance?
+
+### Final checks
+
+Written when they are done (step 7 of the brief).
 
 ## Session 107
 
@@ -4981,89 +5065,84 @@ sessions 104 and 105; `gunfinger-eval` `8cc5cf2d524a...`), at nice 15
 - Reviews: Codex `gpt-6.2-sol` (high) for step 1's code (D5), the
   numbers (D11) and the merge; no fallback was needed.
 
-## Session 106
+## Session 108
 
-Brief `docs/brief-106.md` (the prompt, N1-N4 copied from the
-registration, decisions D1-D7 and on), checklist
-`docs/session-106-checklist.md`, experiments 0490-0493. The NAS-scale
-bars session 104 registered for `refined+query-dense+quota-40` (0470),
-run on its finished store, in a worktree on branch `s106-refined-nas`
-beside session 108's start check; three of this session's queues
-shared the machine, so every time below is indicative only.
+Brief `docs/brief-108.md` (the prompt, the setting's procedure written
+before any statistic, the setting, the registration, decisions D1-D7),
+checklist `docs/session-108-checklist.md`, experiments 0485-0487. On
+branch `s108-union-rule` from master at `8eb3918`, beside session 104's
+NAS store build and session 107, under a load average of about 50-60:
+timings are indicative only (the fresh runs spanned 06:21-07:38).
 
-### Handoff for the next session
+### What changed
 
-1. **`refined` is out of the tree again** (`dbd3e1f`, the reverse of
-   `f994921` fitted to sessions 105 and 107; reviewed by Codex
-   `gpt-6.2-sol`, high, six findings taken; brief D6, D7). Its code is
-   in `f994921` (and `21e4a7a`). Kept: `scale::check_front_end`, which
-   refuses a collection store whose records of the indexed files are of
-   another front end (the refined store among them), the refusal of a
-   collection store with no loadable record, and `invariant-store`'s
-   refusal of a store of another front end; `invariant_protocol.py`
-   refuses a report label with `refine=`.
-2. **The refined stores stay on disk until the user decides**
-   (decisions queue item 12): `work/invariant/peaks-nas-refined/`
-   (40,666 records, 3,756,269,984 bytes; listing digest
-   `41d836a087b8...`, checked in 0490), `work/invariant/peaks-262-refined/`
-   (27 MB) and `work/s101/invariant-other-refined/` (11 MB). To delete
-   them: `rm -r` the three directories; nothing in the tree reads them,
-   and no build of the current code can.
-3. Builds: `work/bin/s106-a/` (the start build, `5ad19dc`, every scored
-   run; `gunfinger-eval` `9dbb96f8de6d...`) and `work/bin/s106-final/`
-   (the merged head; "Final checks"). `work/bin/s104-b/` (the store's
-   build) is no longer needed by any open work.
-4. Stores: start digests recorded in `work/s106/digests-start.txt`
-   (equal to session 107's end digests, with the two refined stores
-   added); the end comparison is under "Final checks".
-5. Data: `work/s106/seen` (the candidate's NAS sweeps of seeds 2026,
-   2031-2034, with chain lines, and `invariant-nas stats` for both
-   profiles), `work/s106/fresh` (seeds 2067, 2068, 2080, 2081: the
-   ladder at 262 tracks for 2080 and 2081, the ladder, the base and the
-   candidate at NAS scale, chain lines in `fresh/chains/`), panels
-   `work/s106/panels/` (2067 and 2068 copied from session 104, 2080 and
-   2081 drawn here); scripts `work/s106/scripts/store_check.py` and
-   `score_nas.py`; outputs `store-check.txt`, `n1.txt`, `fresh.txt`,
-   `margins-fresh.txt`, `hits.txt`, `costs.txt`, `a58.txt`
-   (`a58.json`); queues `seen.sh`, `fresh-inv.sh`, `fresh-ladder.sh`,
-   `stats.sh`; logs `work/s106/logs/`. Renders deleted.
-6. Seeds 2067, 2068, 2080 and 2081 are now seen at NAS scale by the
-   ladder, the base and `refined`; 2082-2089 drew nothing.
-7. Next: the Bullet Time pair by ear (below), since it bounds the NAS
-   rule for any invariant profile that gathers more aligned hits; the
-   user's decisions in queue items 12 and 13.
+- `scripts/analysis/window_rule.py`: the candidate `AT` ("A58 or T3",
+  set by a frozen `T3=S`) and, under it, the list `newly` of detections
+  other than right answers that the union makes confident and A58 does
+  not (class (ii) and (iii) with the query's start, speed and the
+  ladder's hits on the pair; `robust`'s same-title detections). The
+  per-seed class (iii) count now includes held-out queries (the
+  configuration's total always did). Test `Union`.
+- Review (Codex `gpt-6.2-sol`, high) of the script before `d7b2a71`:
+  four findings, all taken (brief D4). No fallback was needed. No file
+  under `crates/` changed, so the regressions were skipped.
 
-### Results (0490-0493)
+### Results
 
-| NAS scale | Base `query-dense+quota-40` | `refined` | Bar |
-|---|--:|--:|---|
-| Seen seeds: smallest margin over class (iii); misses | 2.10; 1 | **1.68**; 0 | N1 fails (at least 2.31) |
-| Fresh 2067, 2068, 2080, 2081: right of 540 | 540, 536, 538, 539 | 540, 539, 539, 539 | N3 holds |
-| Fresh: confident class (iii) | 0 | 0 | N2 holds |
-| Fresh: smallest margin over class (iii) | 2.92 | 4.81 | |
-| Right answer's hits, fresh: median; weakest | 494; 146 | 514; 202 | |
-| Postings read per query-second (fresh) | 494,035 | 440,131 | |
-
-- Every confident related detection of `refined` on the fresh seeds
-  (all verdict `different`, 19 in all, each also confident under the
-  base): ƆƐI3C - China Cup on Bad Company - China Cup, 8 held-out
-  queries of 2067 (the ladder confident on each; session 96's classes
-  count them as same-title credits, so the first listing missed them,
-  brief D9); Mobb Deep vs Urban Takeover - Cool Rock Shook Ones on
-  Aphrodite's Cool Rock Stuff, 5 queries of 2080 (the ladder confident
-  on 7); Bad Company - The Nine (Evol Intent VIP) on a rip of The Nine,
-  6 queries of 2081 (the ladder on none).
-- The index of the NAS collection is the same size under both
-  profiles (596,976,786 postings, 4,777.9 MB); refinement moves event
-  points without changing their number.
-
-### Questions for listening (none answered by agents)
-
-- Bad Company - Bullet Time (Maldini VIP) [CUT] on Bad Company - The
-  Nine (session 98's question, again): under `refined` it reaches 125
-  hits in 3 windows on The Nine at +3% (seen seed 2031), 3 below the
-  NAS rule; it decided N1. Shared material or chance?
+- The setting (0485): the strongest class (iii) T3 statistic over
+  every classed set seen was 33 before session 105's fresh sweeps and
+  38 after; S = ceil(38 x 38 / 33) = 44. Frozen in `5058481` before
+  the first fresh render.
+- Fresh data (0486; sweeps 2074 and 2075, `robust` 2076, mixes 2077),
+  version 1; quota 40: U1 0; 0 detections of no known relation and
+  wrong entries at every size; U2 0; 0 of A58's answers lost; U3
+  `robust` 1,797 against A58's 1,714 (+83) and 1,815 against 1,703
+  (+112), bar +40. All hold. Sweeps and mixes give exactly A58's
+  answers. U4: two class (ii) detections newly confident, both "Bad
+  Company - The Nine (Evol Intent VIP)" for quota 40 at NAS scale
+  (queries of two files of "The Nine" at -8%; T3 49 and 53.5 scaled;
+  the ladder 170 and 156 hits on the pairs).
+- The fresh sweeps' strongest class (iii) T3 statistic was 27, well
+  under 44, so the margin was not tested hard.
+- UnmixDB's open half (0487, seen, from session 105's saved chains):
+  2,828 and 2,694 whole plays against A58's 2,734 and 2,567, none lost,
+  no wrong entry; brief plays +55 and +79.
+- "A58 or T3-44" is recorded in `docs/calibration.md` as the candidate
+  statement in place of A58 alone; no default changed, nothing built
+  into the harness.
 
 ### Final checks
 
-Written when they are done (step 7 of the brief).
+`scripts/check.sh` on the branch at `69b24ec` passes (`exit 0`, 24:39;
+`work/s108/logs/check-1.log`); the commits after it change documents
+only. No file under `crates/` changed, so `regress --strict` was not
+run (the prompt's rule).
+
+After the merge of master (`80f5d42`, session 107; documents kept all
+in session order, the design note's section 17 after session 107's 16,
+no code conflict; 18 and 17 since session 106's section 16 was merged
+before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
+`work/s108/logs/check-2.log`). This session changed nothing under
+`crates/`, so no `regress --strict` ran after the merge either.
+
+### Handoff for the next session
+
+1. Build `work/bin/s108-a/` (a copy of `s105-final`, digests in
+   `work/s108/build-a.txt`) ran every fresh run. No build of its own.
+2. Stores unchanged: this session only read `work/invariant/peaks-262`,
+   `peaks-nas` and the ladder's NAS store.
+3. Data: `work/s108/fresh/` (reports and `chains/`), `fresh.json`,
+   `fresh.txt`, `fresh-262only.*`, `fresh-strongest.*`; the derivation
+   `m0.json`, `m.json`, `m0.txt`, `m.txt`; UnmixDB `unmixdb-seen.json`,
+   `unmixdb-seen.txt`; queues `fresh-262.sh`, `fresh-nas.sh`, logs
+   `work/s108/logs/`; panels `work/s108/panels/`. The sweep and
+   `robust` renders and the copied NAS index were deleted (the seeds
+   regenerate them); reports, chains and the mixes stay.
+4. Seeds 2074-2077 are now seen; 2078 and 2079 were not used.
+5. Next: an opt-in harness rule for "A58 or T3-44" (the counted
+   windows' number and sum in the invariant search's evidence, a rule
+   form beside `--invariant-rule`, reviewed, reports unchanged under the
+   default), then a second registration on new seeds whose NAS-scale
+   sweeps are numerous enough to test the margin. The pairs "The Nine"
+   with "Bullet Time (Maldini VIP)" (class (iii), session 105) and with
+   "The Nine (Evol Intent VIP)" can go to the user for listening.
