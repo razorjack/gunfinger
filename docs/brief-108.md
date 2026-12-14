@@ -233,6 +233,24 @@ stays.
   (Codex `gpt-6.2-sol`, high) started at 06:33, before any number of
   the script is used.
 
+- **D4 (06:55): the script's review (Codex `gpt-6.2-sol`, high), four
+  findings, all taken before any of its numbers is used.** (1) The
+  per-seed class (iii) count skipped held-out queries (session 105's
+  code; the configuration's total did not): it now counts them. (2) The
+  `newly` entries carry the query's start and speed (sweeps) and speed
+  (`robust`), so each can be checked against its report. (3) The
+  procedure says the derivation reads only statistics of detections
+  with no known relation; `window_rule.py derive` also computes and
+  prints the weakest identifying statistic and 0304's setting from it.
+  S was computed from the class (iii) maxima alone (M0, M) and the
+  report bounds, as "The setting" says; the printed identifying values
+  were not used. (4) The docstring names the rows that carry `newly`.
+  The reviewer found no defect in the union's arithmetic, reproduced
+  M0 = 33, M = 38 and S = 44, and found no sign that fresh data or
+  right-answer counts shaped S. A smoke run of the reviewed script on
+  session 105's 262-track fresh data (seen) printed `newly` and 0 lost
+  against A58 in every configuration (`work/s108/smoke-s105-262.txt`).
+
 ## Running now
 
 06:35: tmux `s108-f262` (`work/s108/fresh-262.sh`) and `s108-fnas`

@@ -43,6 +43,28 @@ class Statistics(unittest.TestCase):
         self.assertFalse(passes('W3', 0, det([60, 50]), 20, 50))
 
 
+class Union(unittest.TestCase):
+    def test_a58_or_t3(self):
+        # A58 alone: 60 scaled hits over 3 windows, one of them under T3's floor
+        a58 = det([30, 26, 4])
+        self.assertTrue(passes('AT', 70, a58, 20, 50))
+        self.assertEqual(statistic('T3', a58, 20), 0)
+        # T3 alone: 3 counted windows summing to 44, under A58's 58
+        t3 = det([15, 15, 14])
+        self.assertFalse(passes('A58', 58, t3, 20, 50))
+        self.assertTrue(passes('AT', 44, t3, 20, 50))
+        self.assertFalse(passes('AT', 45, t3, 20, 50))
+        # quota 40 halves the scaled hits: 88 hits in windows of 10 or more reach 44
+        self.assertTrue(passes('AT', 44, det([30, 30, 28]), 40, 100))
+        # a window of 9 hits (4.5 scaled) is not counted: 45 over the other three, 34.5 without the fourth
+        self.assertTrue(passes('AT', 44, det([30, 30, 9, 30]), 40, 100))
+        self.assertFalse(passes('AT', 44, det([30, 30, 9]), 40, 100))
+        # never fewer than A58: whatever the setting, A58's detections pass
+        for lines in ([20, 20, 18], [50, 4, 4], [1, 1, 56]):
+            self.assertTrue(passes('AT', 1000, det(lines), 20, 50))
+        self.assertFalse(passes('AT', 44, det([60, 50]), 20, 50))
+
+
 class Derivation(unittest.TestCase):
     def test_twice_the_strongest_rounded_up(self):
         self.assertEqual(derive('W3', 10.5, 30), (21, ''))

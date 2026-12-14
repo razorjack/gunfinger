@@ -14,7 +14,8 @@ ladder witness, chains]; evaluation `protocol` (a work directory) with
 `sweeps` and `scans` as in calibration, `mixes` as [report, chains],
 `robust` as [report, chains] with `run_rule`, or `external` (UnmixDB's
 report) with `chains` and `truth`.
-RULES is `NAME=V,...` (frozen settings; `U` takes those of T3 and W2).
+RULES is `NAME=V,...` (frozen settings; `U` takes those of T3 and W2,
+`AT` that of T3).
 A CONFIG marked `"fresh": true` is evaluated only under its registered
 settings. Standard library only; reads reports, writes nothing.
 
@@ -26,6 +27,14 @@ P = end_seconds - start_seconds.
   T3   at least 3 windows with a_i >= 5, their sum >= T
   W2   the second-strongest window's a_i >= w, and P >= 15 s
   U    T3 or W2
+  AT   A58 or T3 (session 108)
+
+Under AT the rows of classed sweeps and scans and of the protocol and
+`robust` also list `newly`: the detections it makes confident that A58
+does not, other than right answers (class (ii) and (iii) with the
+query's start, speed and the ladder's hits on the same pair; `robust`'s
+detections of role same title with the query's condition, number and
+speed). Mixes rows have no such list.
 """
 import json
 import math
@@ -95,6 +104,8 @@ def passes(cand, setting, det, quota, own):
         return det['windows'] >= 3 and det['hits'] >= own
     if cand == 'U':
         return passes('T3', setting['T3'], det, quota, own) or passes('W2', setting['W2'], det, quota, own)
+    if cand == 'AT':
+        return passes('A58', 58, det, quota, own) or passes('T3', setting, det, quota, own)
     s = statistic(cand, det, quota)
     return s > 0 and s >= setting - 1e-9
 
@@ -194,6 +205,10 @@ def classed_sweep(rel, path, ladder, chain_path):
             kk = rel.key(d['asset'])
             w = max((x['hits'] for x in lq[k]['detections'] if rel.key(x['asset']) == kk), default=0)
             det['cls'] = c.classify(rel, 'invariant', [q['asset']], d['asset'], w)[0]
+            det['query'] = q['asset']
+            det['query_start'] = q['start_seconds']
+            det['query_speed'] = q['speed_percent']
+            det['ladder'] = w
             others.append(det)
         out.append(dict(kind='sweep', run=os.path.basename(path), held_out=q['held_out'],
                         rights=rights, others=others))
@@ -278,16 +293,26 @@ def with_kept(counts):
     return counts
 
 
+def newly(cand, setting, det, quota, own):
+    return cand == 'AT' and passes(cand, setting, det, quota, own) and not passes('A58', 58, det, quota, own)
+
+
+def named(det, quota, **extra):
+    return dict(asset=det['asset'], hits=det['hits'], windows=det['windows'], lines=det['lines'],
+                T3=statistic('T3', det, quota), **extra)
+
+
 def eval_classed(cand, setting, queries, quota, own):
     counts = fresh_counts() | dict(iii=0, ii=0)
+    new = []
     by_run = {}
     for query in queries:
         if query['kind'] == 'sweep':
+            run = by_run.setdefault(query['run'], fresh_counts() | dict(iii=0))
+            run['iii'] += sum(1 for d in query['others'] if d['cls'] == 'iii' and passes(cand, setting, d, quota, own))
             if not query['held_out']:
-                run = by_run.setdefault(query['run'], fresh_counts() | dict(iii=0))
                 compare(cand, setting, query['rights'], quota, own, counts)
                 compare(cand, setting, query['rights'], quota, own, run)
-                run['iii'] += sum(1 for d in query['others'] if d['cls'] == 'iii' and passes(cand, setting, d, quota, own))
         else:
             for d in query['tracks']:
                 if d is not None:
@@ -295,7 +320,11 @@ def eval_classed(cand, setting, queries, quota, own):
         for d in query['others']:
             if passes(cand, setting, d, quota, own):
                 counts['iii' if d['cls'] == 'iii' else 'ii'] += 1
-    return with_kept(counts) | dict(by_run={k: with_kept(v) for k, v in by_run.items()})
+            if newly(cand, setting, d, quota, own):
+                new.append(named(d, quota, cls=d['cls'], query=d.get('query'), start=d.get('query_start'),
+                                 speed=d.get('query_speed'), ladder=d.get('ladder'), run=query.get('run')))
+    out = with_kept(counts) | dict(by_run={k: with_kept(v) for k, v in by_run.items()})
+    return out | dict(newly=new) if cand == 'AT' else out
 
 
 # The 262-track protocol and generated mixes.
@@ -418,7 +447,7 @@ def robust_queries(report, lines, clusters, rule):
         if q['condition'].startswith(('blend', 'beatmatched', 'combined')):
             p = members(clusters, asset_of[(q['number'] + 1) % 40])
             partner = p | credited(pairs, clusters, p)
-        dets, best, wrong = [], (0, 0), 0
+        dets, best, wrong, titled = [], (0, 0), 0, []
         for t in line['detections']:
             det = det_of(t, t)
             if t['asset'] in own:
@@ -426,6 +455,7 @@ def robust_queries(report, lines, clusters, rule):
                 if t['hits'] > best[0]:
                     best = (t['hits'], t['windows'])
             elif t['asset'] in title:
+                titled.append(det | dict(query=q['asset']))
                 continue
             elif t['asset'] in partner:
                 continue
@@ -436,7 +466,8 @@ def robust_queries(report, lines, clusters, rule):
         confident = any(d['right'] and d['windows'] >= 3 and d['hits'] >= rule for d in dets)
         if best[0] != q['best_hits'] or wrong != q['strongest_wrong_hits'] or confident != q['confident']:
             sys.exit(f'robust {q["condition"]} {q["number"]} {q["speed"]}: the roles do not reproduce the report')
-        out.append(dict(panel='robust', condition=q['condition'], held_out=q['held_out'], dets=dets))
+        out.append(dict(panel='robust', condition=q['condition'], number=q['number'], speed=q['speed'],
+                        held_out=q['held_out'], dets=dets, title=titled))
     return out
 
 
@@ -481,10 +512,14 @@ def protocol_queries(work, chain_dir, cluster_files, rule):
 
 def eval_protocol(cand, setting, queries, quota, own):
     counts = fresh_counts() | dict(wrong=0, robust_wrong=0, related=0, brief=0, brief_own=0, brief_A58=0, plays=0)
-    panels, conditions = {}, {}
+    panels, conditions, new = {}, {}, []
     for query in queries:
         p = query['panel']
         ok = lambda d, c=cand, s=setting: passes(c, s, d, quota, own)  # noqa: E731
+        for d in query.get('title', []):
+            if newly(cand, setting, d, quota, own):
+                new.append(named(d, quota, role='same title', query=d['query'], condition=query['condition'],
+                                 number=query['number'], speed=query['speed']))
         if p.startswith('shared'):
             counts['related'] += any(ok(d) for d in query['dets'] if d['role'] == 'related')
             continue
@@ -504,8 +539,9 @@ def eval_protocol(cand, setting, queries, quota, own):
                     counts['brief_A58'] += any(passes('A58', 58, d, quota, own) for d in rights)
         wrong = sum(1 for d in query['dets'] if not d['right'] and ok(d))
         counts['robust_wrong' if p == 'robust' else 'wrong'] += wrong
-    return with_kept(counts) | dict(by_panel={k: with_kept(v) for k, v in panels.items()},
-                                    robust_by_condition={k: with_kept(v) for k, v in conditions.items()})
+    out = with_kept(counts) | dict(by_panel={k: with_kept(v) for k, v in panels.items()},
+                                   robust_by_condition={k: with_kept(v) for k, v in conditions.items()})
+    return out | dict(newly=new) if cand == 'AT' else out
 
 
 def eval_mixes(cand, setting, queries, quota, own):
@@ -553,6 +589,8 @@ def settings(configs, data, frozen=None):
         out |= {k: dict(setting=v, note='frozen') for k, v in frozen.items() if k in DERIVED}
         if 'T3' in frozen and 'W2' in frozen:
             out['U'] = dict(setting=dict(T3=frozen['T3'], W2=frozen['W2']), note='frozen')
+        if 'T3' in frozen:
+            out['AT'] = dict(setting=frozen['T3'], note='A58 or T3, frozen')
         return out
     out = {'A58': dict(setting=58, note='registered in session 102')}
     for cand in DERIVED:
