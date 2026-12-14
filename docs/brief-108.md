@@ -142,3 +142,84 @@ of each `robust` report and the largest hits among each mixes report's
 `false_candidates` give upper bounds. Only if a bound exceeds the class
 (iii) maximum is the exact statistic computed (that would be new code,
 reviewed first).
+
+## The setting (06:40, from seen data by the procedure above)
+
+`work/s108/m0.json` and `m.json` (every classed set as calibration;
+outputs `m0.txt`, `m.txt`, `window_rule.py derive`):
+
+- **M0 = 33**: stage one's sets alone, session 102's calibration sets
+  with the NAS evaluation sweeps 2026 and 2031-2036 and version 1's NAS
+  scans; the strongest class (iii) is Terminal Outkasts - Deadlock
+  (version 1, NAS scale; windows 11, 8, 14, 4).
+- **M = 38**: with session 105's fresh sweeps 2070 and 2071 added; the
+  strongest class (iii) is Bad Company - Bullet Time (Maldini VIP)
+  (version 1, NAS scale, sweep 2071; windows 10, 19, 9).
+- Role other and wrong entries: the largest `strongest_wrong_hits` in
+  `robust` 2026 and 2073 bound T3 at 15.0 (version 1) and 14.5 (quota
+  40); the largest hits among the mixes' `false_candidates` (2026,
+  2072) at 16.0 and 8.5. All below 38, so M stays 38.
+- g = 38 / 33 = 1.152. **S = ceil(38 x 1.152) = ceil(43.8) = 44**
+  (above M + 2 = 40). The `derive` output also prints each statistic's
+  weakest identifying value and 0304's setting; neither was used.
+
+## The registration (frozen before any fresh panel is rendered)
+
+**Frozen rule "A58 or T3-44" (the union)**: a detection is confident
+when A58 holds (at least 3 windows, scaled hits summed at least 58), or
+when at least 3 windows each hold at least 5 scaled hits and those
+windows sum to at least **44** scaled hits. In hits: version 1 (quota
+20) A58 58 hits, T3 windows of at least 5 hits summing to at least 44;
+`query-dense+quota-40` A58 116 hits, T3 windows of at least 10 hits
+summing to at least 88. One setting for both profiles and both sizes.
+
+Fresh data, each run once with `--chain-windows`, with build
+`work/bin/s108-a/`: sweep seeds **2074 and 2075** at 262 tracks
+(version 1 under 50, quota 40 under 100) and at NAS scale (version 1,
+quota 40 under 128, `invariant-nas` on the stores `peaks-262` and
+`peaks-nas`), panels drawn by the ladder's 262-track sweep into
+`work/s108/panels/`, the ladder's NAS sweeps as the classes' witness;
+`robust` of seed **2076** and generated mixes of seed **2077** (16
+mixes) at 262 tracks for both profiles. Seeds 2078 and 2079 are spare.
+Scored by `window_rule.py table work/s108/fresh.json T3=44` (the
+configuration marked fresh with T3 44 registered). Classes: session
+96's, with the fresh ladder reports as witness.
+
+Bars, for each profile (version 1; quota 40):
+
+- **U1, the null**: no class (iii) detection confident under the union
+  on either fresh sweep seed at 262 tracks or at NAS scale; no wrong
+  entry in the mixes of seed 2077 (a confident detection overlapping no
+  play of its cluster); no confident detection of role other in
+  `robust` 2076. A failure through a detection that A58 alone also
+  makes confident is reported as A58's, and the union fails the bar
+  all the same.
+- **U2, no loss**: no right answer that A58 gives is lost under the
+  union in any fresh configuration (sweeps, mixes, `robust`): 0 lost.
+  It holds by construction; the count is checked.
+- **U3, worth having**: `robust` 2076's right answers under the union
+  at least A58's plus **40** for each profile (2% of the panel's
+  2,000 queries, and about a third of the 115 and 134 that T3-38 gained
+  on fresh `robust`, since a higher setting keeps fewer). Mix plays: no
+  gain is required (T3 gained no mix play net on seen or fresh mixes,
+  0481 and 0482, and U2 keeps A58's); the plays gained are reported.
+- **U4, related detections named**: every class (ii) detection on the
+  fresh sweeps (both sizes) and every `robust` detection of role same
+  title that the union makes confident and A58 does not, named with its
+  hits, windows and the ladder's hits on the same pair in the fresh
+  ladder report. Reported, not a bar.
+
+The union holds as the candidate statement of the rule if U1-U3 hold
+for both profiles. **What would show that the window rule adds nothing
+safe**: a failure of U1 through a detection A58 does not make (the
+setting the record supports is then not safe, and a safe one would sit
+closer to 58), or a gain under U3's 40 for either profile (what is
+safe adds too little to be worth a second clause). Either way A58
+stays.
+
+## Decisions
+
+- **D1 (06:40): no ladder runs of the mixes and `robust`.** No bar
+  needs them (session 105 reported them beside its bars), and the
+  262-track queue is short of time; the ladder's 262-track sweeps run
+  because they draw the panels and witness the classes.
