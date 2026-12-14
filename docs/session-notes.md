@@ -4650,7 +4650,7 @@ indicative (shared machine).
 ## Session 107
 
 Brief `docs/brief-107.md` (the prompt, the registration, decisions
-D1-D10), checklist `docs/session-107-checklist.md`, experiments
+D1-D11), checklist `docs/session-107-checklist.md`, experiments
 0500-0505. Run beside other sessions on a loaded machine (load
 50-150); from 06:18 every run at nice 15 with at most two at
 once (D10), so every time below is indicative only.
@@ -4668,7 +4668,8 @@ once (D10), so every time below is indicative only.
   `unmix_joint.py` to the reports; it is not in the code.
 - Reviews (Codex `gpt-6.2-sol`, high): step 1's code before `ea5c9ec`
   (ten findings; seven taken, three recorded as limits; D5); the
-  numbers check before the final commit.
+  numbers check before the final commit (corrections to 0501 and
+  0503-0505, none to a result or a bar; D11).
 
 ### Results (0500-0505)
 
@@ -4691,9 +4692,9 @@ once (D10), so every time below is indicative only.
   NAS query, all through clause A (the ladder alone, 276-372 hits).
 - The count costs 0.04-0.06 s per 262-track query and 0.2 s per NAS
   query (the invariant search 0.06-0.11 s and 7.5-7.9 s).
-- UnmixDB's plays hold a median of about 310 pairs at the invariant
-  engine's alignment (drum and bass sweeps 777-1,030), so clause B
-  adds 11 plays (0504).
+- UnmixDB's plays hold a median of 515 pairs at the invariant
+  engine's alignment (drum and bass sweeps 777-1,030; 310 for the
+  1,610 plays below L), so clause B adds 11 plays (0504).
 
 ### Questions for listening (none answered by agents)
 

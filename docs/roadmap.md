@@ -754,7 +754,7 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   of 0.80-1.30, by window, against four decoys. Right answers hold a
   median of 777-1,030 pairs on fresh sweeps, detections of no known relation a median
   of 0 (top 86 at NAS scale); related recordings keep as many as the
-  ladder's own search gives them (The Nine's VIP 177-361), so the
+  ladder's own search gives them (The Nine's VIP 83-361), so the
   count repeats the ladder's verdict there (0501). The joint rule
   (the ladder alone confident, or an invariant detection of 10 hits
   whose count is at least 576 in total with 3 windows of 20) met

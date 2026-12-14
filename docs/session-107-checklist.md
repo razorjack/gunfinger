@@ -26,10 +26,10 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 5. The outcome by the registration (0505); the code kept opt-in or
   removed (reviewed): J met, kept opt-in, nothing to remove
 - [x] 6. Experiments, each written before the next
-- [~] 7. Roadmap, design note, `AGENTS.md` if needed, notes "Session
+- [x] 7. Roadmap, design note, `AGENTS.md` if needed, notes "Session
   107" with the handoff, status, this checklist
-- [ ] 8. WORK-DONE; the merge of master after MERGE-NOW;
+- [~] 8. WORK-DONE; the merge of master after MERGE-NOW;
   `scripts/check.sh`; both `regress --strict` under the lock with
   `s107-final`; the default's reports identical to session 98's; stores
-  and `docs/pair-verdicts.txt` unchanged; numbers check (Codex);
+  and `docs/pair-verdicts.txt` unchanged; numbers check (Codex, done: D11);
   `git status` clean; READY-TO-MERGE

@@ -630,10 +630,11 @@ four decoys, the reference moved ±5.0 and ±6.2 s.
 **What it measured.** At the invariant engine's alignments, right
 answers hold a median of 777-1,030 exact pairs over a 30-second
 query on the fresh sweeps, detections of no known relation a median of 0 and at most 86
-at NAS scale; the decoys stay at 0-13 a window (0501, 0503). The count
+at NAS scale; a single decoy window of another recording holds at most
+15 (0501, 0503). The count
 does not separate related recordings better than the ladder's own
-search: The Nine's Evol Intent VIP holds 177-361 pairs, as much as the
-ladder's hits on the same queries, and other uploads of the played
+search: The Nine's Evol Intent VIP holds 83-361 pairs over the seen
+and fresh runs, as much as the ladder's hits on the same queries, and other uploads of the played
 recording cannot be told from it by their share of the query's pairs.
 Under key lock past 8% the ladder's analysis keeps fewer pairs, and
 in mixes whose speed wanders the line through a chain's ends can miss
@@ -648,7 +649,7 @@ turntable queries (the invariant engine's own rule 452, 454 and 460),
 inside the range what the ladder answers, a related recording
 confident only where the ladder alone is, and the count at 0.2 s per
 NAS query against 7.5-7.9 s of search. On UnmixDB it adds only 11
-whole plays to the ladder's (0504): those plays hold about a third of
+whole plays to the ladder's (0504): those plays hold about half of
 a drum and bass query's pairs, so an absolute L is a limit.
 
 **What it answers.** At NAS scale the invariant engine reaches past

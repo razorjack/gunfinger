@@ -235,6 +235,25 @@ Rules for this session:
   they are also measured at low priority, so J5 compares the count and
   the search measured in the same runs, under the same priority.
 
+- **D11 (07:45). The numbers check** (Codex `gpt-6.2-sol`, high; no
+  usage limit). J2-J5 and the UnmixDB table reproduced; J1 reproduced
+  as no confident class (iii) detection. Taken: the sweep scorer's 9
+  wrong answers on NAS seed 2090 (the VIP, class (ii)) are named in
+  0503 and 0505 beside the registration's definition of a wrong entry;
+  0501's seen NAS gain by B is 22 (net 21), not 36; class (iii)'s 99th
+  percentile is 15-20 pairs (1 is the 90th); the decoy maxima and the
+  other uploads' range (9-1,536, shares 0.03-0.68) corrected; counts of
+  files and recording clusters in place of "distinct recordings" where
+  they differ; UnmixDB's median over all found plays is 515 (310 is the
+  subset below L), so "about half"; memory in GiB; the VIP's range
+  83-361 over all runs; "adds nothing inside the range" limited to the
+  inside sweeps and the mixes. In 0502 only wording was clarified (the
+  4,220 detections are those meeting L in 3 windows; the decoy maximum
+  is that of the data before the registration); the rule and bars are
+  unchanged, and the brief's key-lock note is corrected below it. The
+  scorer's mixes and `robust` paths class a B detection of another
+  recording by record only; none occurred, so no result changes.
+
 ## The registration (step 3)
 
 Fixed at 06:07 from step 2's seen data (0501), before any fresh run
@@ -306,7 +325,13 @@ queries where the invariant engine answers 426), so no key-locked wide
 panel is registered and the pair is not claimed there. Brief mix plays
 in 2 windows (the ladder at "possible") are below W.
 
+*Correction (07:40, from the numbers check): the seen key-locked wide
+run gives 29 queries for the clause against the invariant engine's 414
+(0501); the figures 283 and 426 above were wrong. The registration's
+numbers and bars are unaffected.*
+
 ## Running now
 
-Nothing since 07:14: every scored run has finished (0503, 0504). Next:
-the numbers check (Codex), WORK-DONE, then the merge after MERGE-NOW.
+Nothing since 07:14: every scored run has finished (0503, 0504); the
+numbers check is done (D11). Next: WORK-DONE, then the merge after
+MERGE-NOW and the final checks (`work/s107/final.sh`, `final-check.sh`).
