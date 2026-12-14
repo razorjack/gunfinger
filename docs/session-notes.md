@@ -5033,6 +5033,12 @@ timings are indicative only (the fresh runs spanned 06:21-07:38).
 only. No file under `crates/` changed, so `regress --strict` was not
 run (the prompt's rule).
 
+After the merge of master (`80f5d42`, session 107; documents kept all
+in session order, the design note's section 17 after session 107's 16,
+no code conflict), `scripts/check.sh` passes again (`exit 0`, 21:50;
+`work/s108/logs/check-2.log`). This session changed nothing under
+`crates/`, so no `regress --strict` ran after the merge either.
+
 ### Handoff for the next session
 
 1. Build `work/bin/s108-a/` (a copy of `s105-final`, digests in

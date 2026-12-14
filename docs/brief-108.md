@@ -280,7 +280,10 @@ stays.
   the verbatim prompt is the orchestrating thread's text, which the
   prompt itself requires verbatim; it holds none of the user's words.
 
+- **D9 (08:50): the merge.** MERGE-NOW appeared at 08:25; master
+  (`5ad19dc`, session 107) merged in `80f5d42` with the documents kept
+  all in session order; `scripts/check.sh` passed on the merged head.
+
 ## Running now
 
-08:07: nothing. `scripts/check.sh` passed at `69b24ec` (`exit 0`);
-WORK-DONE written; waiting for MERGE-NOW.
+08:50: nothing; READY-TO-MERGE written.

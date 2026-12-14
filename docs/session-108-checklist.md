@@ -24,5 +24,5 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   (outcome)
 - [x] 6. Documents: roadmap, design note, calibration, notes "Session
   108", status; numbers check (review); `scripts/check.sh`
-- [ ] 7. WORK-DONE; merge of master on MERGE-NOW; `check.sh`;
+- [x] 7. WORK-DONE; merge of master on MERGE-NOW; `check.sh`;
   READY-TO-MERGE
