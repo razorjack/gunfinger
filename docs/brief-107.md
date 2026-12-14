@@ -208,6 +208,87 @@ Rules for this session:
   about 06:40, the registration rests on the NAS runs finished by then,
   and the brief names them.
 
+- **D7 (05:40). Scaled down under load** (load 80-150 with sessions
+  104 and 105; a NAS run takes 30 minutes). Cut from step 2: the NAS
+  sweeps 2035 and 2037 wide key lock, and the 262-track sweep 2035
+  (`work/s107/trim.sh`). Kept: the NAS development scans after sweep
+  2031, the 262-track mixes and `robust` of seed 2031.
+- **D8 (06:15). No key-locked panel past 8% among the fresh bars.**
+  The prompt names one wide range; the seen key-locked runs show the
+  ladder's count losing most of its pairs there (0501), so the pair is
+  not claimed there and `fresh262.sh` drops its key-locked runs.
+
+## The registration (step 3)
+
+Fixed at 06:15 from step 2's seen data (0501), before any fresh run
+(seeds 2090-2099 have drawn nothing yet).
+
+**The joint rule (J).** The pair is the ladder's own search (its default
+matcher and both ladders, unchanged) and the invariant engine's (version
+1, `--invariant-speeds 0.80..1.30`) with `--ladder-count`. A recording is
+confident for the pair on a stretch of query time when
+- (A) the ladder alone reports it confident there (240 hits in 3 windows), or
+- (B) the invariant engine detects it there with at least 10 hits, and
+  the ladder's exact pairs at that detection's alignment number at least
+  **L = 576** in total, with at least **3 windows holding at least 20
+  each**.
+The invariant engine's own rule does not make the pair confident. The
+pair has no possible tier of its own (the ladder's is unchanged and
+scored apart, as always). L is twice the strongest ladder count of any
+detection of another recording (class ii or iii, any windows) on the
+seen data at either size, by experiment 0304's procedure: the
+strongest is Kemal - Animation (Silent Extent Remix) (class ii, verdict
+`different`) on the query of Kemal - Animation at +25% at NAS scale,
+288 pairs in 2 windows (0501); the strongest of class (iii) is 70. W = 3
+follows the ladder's window condition. K = 20 leaves out one of the
+4,220 seen right detections that L admits in 3 windows or more (its
+third window holds 16) and lies above every decoy window of classes (ii)
+and (iii) (at most 13). The registration rests on the seen runs finished
+by 06:15 (0501); the 262-track `robust` 2031 and the NAS scans were
+still running and did not enter it.
+
+**The fresh panels.** 262 tracks: sweeps of seeds 2090 and 2091 inside
+the old range (the sweep's nine speeds) and past it (`--speeds wide`,
+turntable, -20% to +30%); generated mixes of seed 2092 (16); `robust` of
+seed 2093. NAS scale: the sweep of seed 2090 inside and of seed 2091 wide.
+Panels drawn by the ladder's 262-track sweeps into `work/s107/panels/`.
+Each run once; nothing changed after. Classes by session 96's rules,
+unchanged (`work/s96/classes.py`), with the ladder's report of the same
+panel as witness; where the ladder has no report of a panel, class (ii)
+is by record only.
+
+**The bars.**
+- J1: on every fresh panel, no confident detection of class (iii) and no
+  wrong entry (mixes: a confident detection overlapping no play of its
+  cluster and of no known relation; `robust`: a confident detection of
+  role `other` of class iii).
+- J2: on every fresh panel, the pair's confident detections of class (ii)
+  no more than the ladder alone makes on the same queries, each named.
+  Where the ladder's run of a panel is cut, its count is taken as 0.
+- J3: right answers at least the better engine's on every panel: sweeps
+  (indexed queries with a confident right detection), mixes (whole plays
+  of indexed tracks confident), `robust` (queries with a confident right
+  detection). The invariant engine alone under its rule of 50 hits in
+  3 windows, the ladder alone under its own.
+- J4: the gain where the pair is meant to gain: on each wide panel (262
+  tracks: 2090, 2091; NAS: 2091) the pair answers at least 10 more of
+  the 480 indexed queries than the invariant engine alone.
+- J5: the cost: the count's mean seconds per sweep query no more than
+  the invariant engine's mean search seconds per query in the same run,
+  at both sizes; the ladder's search per query (0432: 0.634 s at 262
+  tracks on 82 rungs) is cited beside, without a bar.
+
+**What would show that the ladder's count adds nothing.** J4 failing on
+the wide panels (fewer than 10 answers over the invariant engine alone)
+while J3 holds only through clause (A): the count would then add no
+answer where the ladder cannot search and none where it can.
+
+**Seen limits, not bars.** Under key lock past 8% the ladder's analysis
+keeps fewer pairs (0501: the clause answers 283 of the seen seed's
+queries where the invariant engine answers 426), so no key-locked wide
+panel is registered and the pair is not claimed there. Brief mix plays
+in 2 windows (the ladder at "possible") are below W.
+
 ## Running now
 
 - `s107-seennas` (05:08): `sh work/s107/seennas.sh`, build `s107-b`, NAS
