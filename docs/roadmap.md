@@ -267,12 +267,21 @@ Each session takes the first item it can do without a pending decision.
     rules tested (W2 and U) let 12 and 3 detections of no known
     relation through at NAS scale, one with windows of 41 and 36 hits
     over 19 s.
+    *Session 108 (0485-0487):* "A58 or T3-44", T3's setting fixed
+    from seen data at 1.15 times the strongest detection of no known
+    relation seen (38), met its registration on fresh sweeps 2074 and
+    2075 at both sizes, `robust` 2076 and mixes 2077 for both
+    profiles: no detection of no known relation confident, none of
+    A58's answers lost, +83 and +112 `robust` answers (bar +40); on
+    UnmixDB (seen) +94 and +127 whole plays, no wrong entry. It is the
+    candidate statement of the rule in `docs/calibration.md`; not built
+    into the harness.
     Next: session 106 runs N1-N4 of 0470 when the store is complete,
     then keeps `refined` (all hold) or removes it (any fails); the
     user's decision on quota 40 and on the wider range (decisions queue
-    items 12 and 13); "A58 or T3" with T3's setting above every
-    detection of no known relation seen so far, registered on fresh
-    seeds at both sizes (it cannot lose an answer A58 gives; 0484).
+    items 12 and 13); an opt-in harness rule for "A58 or T3-44" (the
+    counted windows in the invariant search's evidence) and a second
+    registration that tests its margin at NAS scale (0487).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

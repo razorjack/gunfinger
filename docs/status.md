@@ -910,3 +910,20 @@ notes "Session 105"; experiments 0480-0484. On branch
   20); on UnmixDB (seen) it finds more whole plays than A58, with no
   wrong entry (0482-0484).
   No default changed.
+
+## 2026-12-14: session 108, the union "A58 or T3-44" on fresh seeds
+
+Brief `docs/brief-108.md`, checklist `docs/session-108-checklist.md`,
+notes "Session 108"; experiments 0485-0487. On branch
+`s108-union-rule`.
+
+- T3's setting was fixed from seen data before any fresh render: 44
+  scaled hits, the strongest detection of no known relation seen (38)
+  times the last jump of that maximum (38 / 33) (0485).
+- On fresh sweeps at both sizes, `robust` and mixes, the union met
+  every bar for both profiles: no detection of no known relation
+  confident, none of A58's answers lost, +83 and +112 `robust` answers
+  (0486). On UnmixDB's open half (seen) +94 and +127 whole plays, no
+  wrong entry (0487).
+- It is the candidate statement of the rule in `docs/calibration.md`.
+  No default changed.

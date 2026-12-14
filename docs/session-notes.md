@@ -129,6 +129,7 @@ that holds it.
 - "Session 103" (2026-12-06): the invariant engine's band field read across its edges or in every band; both failed and removed. `this file`
 - "Session 104" (2026-12-14): refined event points back, registered under the base's fixed rules; every 262-track bar met, the NAS-scale bars wait for the refined NAS store. `this file`
 - "Session 105" (2026-12-14): the invariant engine's hits per window beside the reports; a rule on 3 counted windows (T3-38) beat A58 on seen data and failed its registration on two bars. `this file`
+- "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
 
 
 ## Session 70
@@ -4874,3 +4875,70 @@ documents only.
    "Bullet Time (Maldini VIP)" can go to the user for listening
    first. No rule tested made brief plays or 2-window answers
    confident at NAS scale without class (iii) detections (0484).
+
+## Session 108
+
+Brief `docs/brief-108.md` (the prompt, the setting's procedure written
+before any statistic, the setting, the registration, decisions D1-D7),
+checklist `docs/session-108-checklist.md`, experiments 0485-0487. On
+branch `s108-union-rule` from master at `8eb3918`, beside session 104's
+NAS store build and session 107, under a load average of about 50-60:
+timings are indicative only (every fresh run took 06:21-07:38).
+
+### What changed
+
+- `scripts/analysis/window_rule.py`: the candidate `AT` ("A58 or T3",
+  set by a frozen `T3=S`) and, under it, the list `newly` of detections
+  other than right answers that the union makes confident and A58 does
+  not (class (ii) and (iii) with the query's start, speed and the
+  ladder's hits on the pair; `robust`'s same-title detections). The
+  per-seed class (iii) count now includes held-out queries (the
+  configuration's total always did). Test `Union`.
+- Review (Codex `gpt-6.2-sol`, high) of the script before `d7b2a71`:
+  four findings, all taken (brief D4). No fallback was needed. No file
+  under `crates/` changed, so the regressions were skipped.
+
+### Results
+
+- The setting (0485): the strongest class (iii) T3 statistic over
+  every classed set seen was 33 before session 105's fresh sweeps and
+  38 after; S = ceil(38 x 38 / 33) = 44. Frozen in `5058481` before
+  the first fresh render.
+- Fresh data (0486; sweeps 2074 and 2075, `robust` 2076, mixes 2077),
+  version 1; quota 40: U1 0; 0 detections of no known relation and
+  wrong entries at every size; U2 0; 0 of A58's answers lost; U3
+  `robust` 1,797 against A58's 1,714 (+83) and 1,815 against 1,703
+  (+112), bar +40. All hold. Sweeps and mixes give exactly A58's
+  answers. U4: two class (ii) detections newly confident, both "Bad
+  Company - The Nine (Evol Intent VIP)" for quota 40 at NAS scale
+  (queries of two files of "The Nine" at -8%; T3 49 and 53.5 scaled;
+  the ladder 170 and 156 hits on the pairs).
+- The fresh sweeps' strongest class (iii) T3 statistic was 27, well
+  under 44, so the margin was not tested hard.
+- UnmixDB's open half (0487, seen, from session 105's saved chains):
+  2,828 and 2,694 whole plays against A58's 2,734 and 2,567, none lost,
+  no wrong entry.
+- "A58 or T3-44" is recorded in `docs/calibration.md` as the candidate
+  statement in place of A58 alone; no default changed, nothing built
+  into the harness.
+
+### Handoff for the next session
+
+1. Build `work/bin/s108-a/` (a copy of `s105-final`, digests in
+   `work/s108/build-a.txt`) ran every fresh run. No build of its own.
+2. Stores unchanged: this session only read `work/invariant/peaks-262`,
+   `peaks-nas` and the ladder's NAS store.
+3. Data: `work/s108/fresh/` (reports and `chains/`), `fresh.json`,
+   `fresh.txt`, `fresh-262only.*`, `fresh-strongest.*`; the derivation
+   `m0.json`, `m.json`, `m0.txt`, `m.txt`; UnmixDB `unmixdb-seen.json`,
+   `unmixdb-seen.txt`; queues `fresh-262.sh`, `fresh-nas.sh`, logs
+   `work/s108/logs/`; panels `work/s108/panels/`. The renders and the
+   copied NAS index were deleted at the end (the seeds regenerate them).
+4. Seeds 2074-2077 are now seen; 2078 and 2079 were not used.
+5. Next: an opt-in harness rule for "A58 or T3-44" (the counted
+   windows' number and sum in the invariant search's evidence, a rule
+   form beside `--invariant-rule`, reviewed, reports unchanged under the
+   default), then a second registration on new seeds whose NAS-scale
+   sweeps are numerous enough to test the margin. The pairs "The Nine"
+   with "Bullet Time (Maldini VIP)" (class (iii), session 105) and with
+   "The Nine (Evol Intent VIP)" can go to the user for listening.

@@ -338,7 +338,10 @@ external review (`docs/research/2026-11-05-external-review.md`).
   right, 0 wrong, 87 of 419 related versions named (version 1: 5,000; 0;
   147). Cost: twice the index (39.24 postings per second; about 4.8 GB
   at NAS scale against 2.42 GB) and twice the postings a query reads;
-  search about twice as slow on a shared machine.
+  search about twice as slow on a shared machine. A common statement
+  of the rule for both quotas in scaled hits, "A58 or T3-44", met a
+  registration on fresh seeds at both sizes (0485-0487); it is a
+  candidate in `docs/calibration.md`, not a constant in the code.
 - **What adoption would need.** A new constant pair for the profile
   (`Design::VERSION_2` or a changed `VERSION_1`, a decision in itself:
   version 1's results stay reproducible by name), its 262-track rule

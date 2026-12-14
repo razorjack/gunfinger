@@ -69,7 +69,7 @@ no known relation, no right answer of version 1 lost (0413). Both rest
 on this library; adopting the profile would take one of them as its
 constant (decisions queue item 12).
 
-### One rule in quota-scaled hits (session 102, a candidate)
+### One rule in quota-scaled hits (session 102; since session 108 the first clause of the candidate below)
 
 A candidate statement of the rule for version 1 and the quota of 40 at
 every size, not a constant in the code: a detection is confident when
@@ -119,6 +119,38 @@ candidate statement; T3-38 is not one. The rule on 2 windows tested
 (the second strongest at least 17 over 15 s) let 12 and 3 detections of
 no known relation through at NAS scale, one with windows of 41 and 36
 hits over 19 s (0481); other 2-window statistics are untested.
+
+### A58 or T3-44 (session 108, the candidate statement)
+
+The candidate statement of the rule for version 1 and the quota of 40
+at every size, in place of A58 alone, not a constant in the code: a
+detection is confident when A58 holds (hits x 20 / quota at least 58 in
+3 windows or more), or when at least 3 windows of its chain hold each
+at least 5 scaled hits and those windows sum to at least **44** scaled
+hits (version 1: 58 hits, or windows of at least 5 hits summing to 44;
+quota 40: 116, or windows of at least 10 summing to 88). The second
+clause adds only detections between 44 and 58 scaled hits, so no answer
+A58 gives is lost. T3's setting was fixed before any fresh render from
+seen data alone: the strongest detection of no known relation seen had
+a T3 statistic of 38 (33 before session 105's fresh sweeps), and the
+setting is 38 times that last jump (38 / 33), rounded up (0485).
+Registered and met on fresh sweep seeds 2074 and 2075 at both sizes,
+`robust` 2076 and mixes 2077: no confident detection of no known
+relation or wrong entry, none of A58's answers lost, and 83 and 112
+more `robust` answers than A58 against a bar of 40; the sweeps and the
+mixes give exactly A58's answers (0486). On UnmixDB's open half (seen)
+it finds 2,828 and 2,694 whole plays against A58's 2,734 and 2,567,
+with no wrong entry (0487). Its limits: its gains are all damaged or
+blended audio; it makes no brief play or 2-window answer confident; the
+margin rests on one observed jump, and the fresh sweeps' strongest
+detection of no known relation (27) did not test it hard; at NAS scale
+quota 40 names a VIP of the played title (The Nine (Evol Intent VIP))
+confidently on two more queries than A58. Building it as an opt-in
+harness rule needs the counted windows' number and sum in the invariant
+search's evidence (`Evidence` holds only hits and windows) and a rule
+form chosen beside `--invariant-rule`; adopting it would also need an
+ADR if the product ever used this engine, and the user's decision. No
+default changed.
 
 ### Version 0's rule (session 91)
 

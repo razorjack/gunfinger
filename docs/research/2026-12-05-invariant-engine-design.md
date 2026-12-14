@@ -681,3 +681,24 @@ setting fixed above every class (iii) detection seen so far, which
 cannot lose an answer A58 gives, registered on fresh seeds at both
 sizes. No rule tested here made brief plays confident at NAS scale
 without letting detections of no known relation through.
+
+## 16. A second clause beside A58 (session 108)
+
+The papers set no threshold on the windows of a match (section 15), so
+the window rule is ours alone. Session 108 kept A58 and added T3 as a
+second clause: a detection is confident when A58 holds, or when at
+least 3 windows hold 5 scaled hits each and those windows sum to at
+least 44. The union cannot lose an answer A58 gives, which removes the
+cost bar T3-38 failed. The setting was fixed before any fresh render,
+from seen data only and without counting answers: the strongest
+detection of no known relation seen so far had a T3 statistic of 38,
+the last fresh sweeps had raised that maximum from 33 to 38, and the
+same relative jump gives 44 (0485). On fresh sweeps at both sizes,
+`robust` and mixes it made no detection of no known relation
+confident and gained 83 and 112 damaged `robust` answers over A58; the
+sweeps and the mixes kept exactly A58's answers (0486). On UnmixDB's
+open half (seen) it gained 94 and 127 whole plays with no wrong entry
+(0487). It is the candidate statement of the rule; the engine's
+evidence would need the counted windows before it could be an opt-in
+rule, and brief plays and 2-window answers remain outside every rule
+tested.
