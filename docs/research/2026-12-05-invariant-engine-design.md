@@ -687,7 +687,7 @@ without letting detections of no known relation through.
 The papers set no threshold on the windows of a match (section 15), so
 the window rule is ours alone. Session 108 kept A58 and added T3 as a
 second clause: a detection is confident when A58 holds, or when at
-least 3 windows hold 5 scaled hits each and those windows sum to at
+least 3 windows hold at least 5 scaled hits each and those windows sum to at
 least 44. The union cannot lose an answer A58 gives, which removes the
 cost bar T3-38 failed. The setting was fixed before any fresh render,
 from seen data only and without counting answers: the strongest
@@ -700,5 +700,5 @@ sweeps and the mixes kept exactly A58's answers (0486). On UnmixDB's
 open half (seen) it gained 94 and 127 whole plays with no wrong entry
 (0487). It is the candidate statement of the rule; the engine's
 evidence would need the counted windows before it could be an opt-in
-rule, and brief plays and 2-window answers remain outside every rule
-tested.
+rule. On the fresh mixes it added no brief play (on UnmixDB, seen, 55
+and 79), and 2-window answers remain outside every rule tested.

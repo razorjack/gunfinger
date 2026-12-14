@@ -22,7 +22,7 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 4. The outcome by the registration; `docs/calibration.md`
 - [x] 5. Experiments 0485 (registration), 0486 (fresh runs), 0487
   (outcome)
-- [~] 6. Documents: roadmap, design note, calibration, notes "Session
+- [x] 6. Documents: roadmap, design note, calibration, notes "Session
   108", status; numbers check (review); `scripts/check.sh`
 - [ ] 7. WORK-DONE; merge of master on MERGE-NOW; `check.sh`;
   READY-TO-MERGE

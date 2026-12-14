@@ -919,7 +919,7 @@ notes "Session 108"; experiments 0485-0487. On branch
 
 - T3's setting was fixed from seen data before any fresh render: 44
   scaled hits, the strongest detection of no known relation seen (38)
-  times the last jump of that maximum (38 / 33) (0485).
+  times the last jump of that maximum (38 / 33), rounded up (0485).
 - On fresh sweeps at both sizes, `robust` and mixes, the union met
   every bar for both profiles: no detection of no known relation
   confident, none of A58's answers lost, +83 and +112 `robust` answers

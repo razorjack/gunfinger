@@ -266,6 +266,21 @@ stays.
   `exit 0` (the NAS queue ended at 07:38, earlier than planned); every
   bar holds for both profiles (0486).
 
+- **D8 (07:55): the numbers check (Codex `gpt-6.2-sol`, high), six
+  findings.** It found every bar's count, the derivation (M0 33, M 38,
+  the bounds) and UnmixDB's totals correct, and every run's log ending
+  `exit 0`. Taken: the recording counts (0485's classed sets; 0486 and
+  0487 now give recording families: sweeps 131, `robust` 39 scoring
+  families, mixes 120) (1, 2); the union adds no brief play on the
+  fresh mixes but 55 and 79 on UnmixDB (seen), now said wherever
+  brief plays are named (3); the setting written as ceil(38 x 38 /
+  33) and T3's windows as "at least 5" (4); UnmixDB was scored at
+  06:30, not 07:00 as D5's heading says (D5 stays as committed), and
+  the notes say the fresh runs spanned 06:21-07:38 (5). Answered (6):
+  the verbatim prompt is the orchestrating thread's text, which the
+  prompt itself requires verbatim; it holds none of the user's words.
+
 ## Running now
 
-07:45: nothing of this session's runs.
+07:55: `scripts/check.sh` in tmux `s108-check` (log
+`work/s108/logs/check-1.log`).

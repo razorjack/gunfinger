@@ -268,8 +268,8 @@ Each session takes the first item it can do without a pending decision.
     relation through at NAS scale, one with windows of 41 and 36 hits
     over 19 s.
     *Session 108 (0485-0487):* "A58 or T3-44", T3's setting fixed
-    from seen data at 1.15 times the strongest detection of no known
-    relation seen (38), met its registration on fresh sweeps 2074 and
+    from seen data at ceil(38 x 38 / 33), the strongest detection of
+    no known relation seen (38) times the last jump of that maximum, met its registration on fresh sweeps 2074 and
     2075 at both sizes, `robust` 2076 and mixes 2077 for both
     profiles: no detection of no known relation confident, none of
     A58's answers lost, +83 and +112 `robust` answers (bar +40); on

@@ -141,7 +141,8 @@ more `robust` answers than A58 against a bar of 40; the sweeps and the
 mixes give exactly A58's answers (0486). On UnmixDB's open half (seen)
 it finds 2,828 and 2,694 whole plays against A58's 2,734 and 2,567,
 with no wrong entry (0487). Its limits: its gains are all damaged or
-blended audio; it makes no brief play or 2-window answer confident; the
+blended audio; on the fresh mixes it adds no brief play (on UnmixDB, seen, 55 and 79
+more); both clauses need 3 windows, so no 2-window answer; the
 margin rests on one observed jump, and the fresh sweeps' strongest
 detection of no known relation (27) did not test it hard; at NAS scale
 quota 40 names a VIP of the played title (The Nine (Evol Intent VIP))

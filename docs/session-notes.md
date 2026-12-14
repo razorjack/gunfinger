@@ -4883,7 +4883,7 @@ before any statistic, the setting, the registration, decisions D1-D7),
 checklist `docs/session-108-checklist.md`, experiments 0485-0487. On
 branch `s108-union-rule` from master at `8eb3918`, beside session 104's
 NAS store build and session 107, under a load average of about 50-60:
-timings are indicative only (every fresh run took 06:21-07:38).
+timings are indicative only (the fresh runs spanned 06:21-07:38).
 
 ### What changed
 
@@ -4917,7 +4917,7 @@ timings are indicative only (every fresh run took 06:21-07:38).
   under 44, so the margin was not tested hard.
 - UnmixDB's open half (0487, seen, from session 105's saved chains):
   2,828 and 2,694 whole plays against A58's 2,734 and 2,567, none lost,
-  no wrong entry.
+  no wrong entry; brief plays +55 and +79.
 - "A58 or T3-44" is recorded in `docs/calibration.md` as the candidate
   statement in place of A58 alone; no default changed, nothing built
   into the harness.
@@ -4932,8 +4932,9 @@ timings are indicative only (every fresh run took 06:21-07:38).
    `fresh.txt`, `fresh-262only.*`, `fresh-strongest.*`; the derivation
    `m0.json`, `m.json`, `m0.txt`, `m.txt`; UnmixDB `unmixdb-seen.json`,
    `unmixdb-seen.txt`; queues `fresh-262.sh`, `fresh-nas.sh`, logs
-   `work/s108/logs/`; panels `work/s108/panels/`. The renders and the
-   copied NAS index were deleted at the end (the seeds regenerate them).
+   `work/s108/logs/`; panels `work/s108/panels/`. The sweep and
+   `robust` renders and the copied NAS index were deleted (the seeds
+   regenerate them); reports, chains and the mixes stay.
 4. Seeds 2074-2077 are now seen; 2078 and 2079 were not used.
 5. Next: an opt-in harness rule for "A58 or T3-44" (the counted
    windows' number and sum in the invariant search's evidence, a rule
