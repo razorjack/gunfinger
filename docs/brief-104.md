@@ -334,20 +334,13 @@ Session 106 runs N1-N4 first, before any other use of the store.
 
 ## Running now
 
-- `s104-nas-store` (started 02:48, stopped 04:26:46, started again
-  04:39:02 over the wired link; D7): `sh work/s104/nas-store.sh`, build
-  `work/bin/s104-b/` (`gunfinger-eval` `06ebb08ce1bd...`; keep it),
-  writing `work/invariant/peaks-nas-refined/`; log
-  `work/s104/logs/nas-store.log`. Finished when the log's last line is
-  `exit 0` (and `work/s104/logs/queue.log` has `end nas-store exit 0`);
-  the JSON line above `/usr/bin/time`'s output gives `files`,
-  `extracted` and `failed`. If it stops: run `sh work/s104/nas-store.sh`
-  again under tmux; `invariant-store` keeps the records it has written
-  and continues, and the script keeps the unfinished log aside.
-- `s104-qnas-fresh` was stopped (D5).
-- `s104-q262` (started 02:48): `sh work/s104/q262.sh` (build `s104-b`,
-  12 jobs): the ladder's sweeps of seeds 2063, 2064, 2067 and 2068 (and
-  2063, 2064 at half-bin speeds), then base and candidate at rule 100
-  on the fresh panels, then the candidate's shared runs. Logs
-  `work/s104/logs/*.log`, queue `work/s104/logs/queue.log`; reports in
-  `work/s104/w262/`. Scored by `work/s104/score262.py`.
+At the end of the session (05:55):
+
+- `s104-nas-store`: `sh work/s104/nas-store.sh` (build `work/bin/s104-b/`,
+  kept), started again at 04:39:02 over the wired link (D7), writing
+  `work/invariant/peaks-nas-refined/`; 12,364 of 40,666 records at
+  05:54, 122 a minute under a load average of 70. Finished when
+  `work/s104/logs/nas-store.log` ends in `exit 0`; resumed by running
+  the script again under tmux. Session 106 runs N1-N4 of 0470 when it
+  has finished (notes "Session 104", handoff).
+- Nothing else of this session runs.

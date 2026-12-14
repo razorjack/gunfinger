@@ -4665,8 +4665,10 @@ invariant-engine work, on master beside session 105 (branch
    finished when that log's last line is `exit 0` (and
    `work/s104/logs/queue.log` has `end nas-store exit 0`); the JSON line
    above `/usr/bin/time`'s output gives `files`, `extracted` and
-   `failed`. Since 04:39 it reads over the wired link at about 174
-   records a minute (D7), so it should end about 08:10. If it stops,
+   `failed`. Since 04:39 it reads over the wired link (D7): 174 records
+   a minute at 04:40-04:45, 122 at 05:51-05:54 under a load average of
+   70 (session 105 beside it); 12,364 of 40,666 records were written at
+   05:54, so it should end between about 08:40 and 09:50. If it stops,
    run `sh work/s104/nas-store.sh` again under tmux: `invariant-store`
    keeps what it has written, and the script keeps an unfinished log
    aside as `nas-store.<time>.log`. The ladder's NAS store names no file
@@ -4689,17 +4691,22 @@ invariant-engine work, on master beside session 105 (branch
    `work/s98/confirm.py` did for 0413. Under any failed bar the code leaves the tree,
    reviewed, with the stores kept as data; if all hold, `refined` stays
    opt-in and goes to the decisions queue as the base's successor.
-3. Builds: `work/bin/s104-start/` (master `391faeb`, byte-identical to
-   `s103-final`), `s104-a` (before the review's fixes), `s104-b` (the
-   store's, kept), `work/bin/s104-final/` (equal to `s104-b`). Baselines
+3. Builds: `work/bin/s104-b/` (the store's, kept) and
+   `work/bin/s104-final/` (equal to `s104-b`: `gunfinger`
+   `b7179c7aa9cc...`, `gunfinger-eval` `06ebb08ce1bd...`); `s104-start`
+   (master `391faeb`, byte-identical to `s103-final`) and `s104-a`
+   (before the review's fixes) deleted. Baselines
    `session-78-linux` and `session-78-linux-nas`.
 4. Stores: `work/invariant/peaks-262`, `peaks-nas`, `peaks-262-refined`,
    `work/peaks`, the ladder's NAS store and `docs/pair-verdicts.txt`
    unchanged (`work/s104/digests-start.txt`, `digests-end.txt`). Session
    101's refined stores (`work/invariant/peaks-262-refined`,
    `work/s101/invariant-other-refined`) equal what this code writes, byte
-   for byte (D2; the rebuilt copies in `work/s104/check/` can be deleted).
-5. Data: `work/s104/w262/` (the 262-track runs and the shared runs),
+   for byte (D2; the rebuilt copies were deleted).
+5. Data: `work/s104/w262/` (the reports of the 262-track and shared
+   runs; renders deleted apart from the sweeps of seeds 2067 and 2068,
+   kept with a hard link to the ladder's saved NAS index for
+   `qnas-fresh.sh`),
    scored by `work/s104/score262.py` and `score_shared.py` (outputs
    `score262.txt`, `score_shared.txt`); `work/s104/seen_breakdown.py`
    (the seen numbers the bars were set from). Seeds 2063-2068 are now
@@ -4735,3 +4742,25 @@ invariant-engine work, on master beside session 105 (branch
 
 None new.
 
+### Final checks
+
+All with build `s104-final`, equal to `s104-b`; times indicative (the
+NAS store and session 105 shared the machine).
+
+- `scripts/check.sh` green (04:29-04:48: fmt, clippy for both targets,
+  `cargo test --workspace`, the JavaScript and analysis tests). Only
+  documents changed afterwards.
+- `regress session-78-linux --strict` (3:19) and `regress
+  session-78-linux-nas --strict` (12:11) under `work/regress.lock`,
+  04:49-05:04: every report equal to its baseline's apart from timing.
+- The default's, version 0's and the base's reports equal to session
+  98's apart from timings (`work/s104/identity.txt`): version 1 sweep
+  2026 and Stakka, version 0 sweep 2026, `query-dense+quota-40` sweep
+  2026 under 100,95, and `query-dense+quota-40` NAS sweep 2031 under
+  50,45 (the last also reads the whole-grid NAS store through the new
+  guard).
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s104/digests-start.txt` and `digests-end.txt` hold the same
+  lines, in another order).
+- Reviews: Codex `gpt-6.2-sol` (high) for the code (D3) and the numbers
+  (D8); no fallback was needed.
