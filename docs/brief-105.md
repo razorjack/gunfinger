@@ -359,9 +359,21 @@ scale.
   queue's logs for them marked so. The 262-track fresh results were
   read at 04:55 (R4 fails for quota 40: 22 `robust` answers lost against
   A58, the bar 20); no setting, bar or count was changed afterwards.
+- **D11 (06:30): the numbers check and two corrections.** The NAS
+  fresh sweeps ended at 06:04; version 1 failed R1 there (one class
+  (iii) detection at exactly 38), and the outcome was rewritten for two
+  failed bars. The merge `dab16e4` had left a stray conflict line
+  (`||||||| 391faeb`) at the end of the design note; it is removed in
+  the final commit (no other marker in the tree). The numbers check
+  (Codex `gpt-6.2-sol`, high) found no wrong count in the fresh tables
+  and 13 findings on wording, verdict descriptions and one baseline
+  label; all taken. One concerns the registration's text, which stays
+  as committed: R4's rationale cites stage one's net gains over the
+  whole 262-track protocol (131 and 143); in `robust` alone they were
+  124 and 147. The bar itself (+60, at most 20 lost) is unaffected.
 
 ## Running now
 
-05:06: tmux `s105-freshnas` (seed 2070: the ladder done, version 1 and
-quota 40 at NAS scale) and `s105-freshnas-b` (seed 2071: the ladder,
-version 1, quota 40); logs `work/s105/logs/`. Everything else is done.
+06:10: nothing of this session's runs; every log ends `exit 0`. Only
+`scripts/check.sh` (tmux `s105-check`) and the numbers check (review)
+were left before the final commit.

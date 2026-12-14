@@ -642,7 +642,8 @@ matches per identifier and 2021 (§2) fits a line to them. Here a
 detection's chain takes one line per 10 s window of query time, counted
 from the query's start, and the rule so far read only the chain's total
 and its number of windows. `--chain-windows` (session 105) writes each
-detection's hits per window beside the reports, with no report changed.
+detection's hits per window beside the reports; detections do not
+change, and reports are equal apart from timings.
 
 **Candidates** (brief 105, in hits x 20 / quota). The third-strongest
 window at least w (W3); at least 3 windows of at least 5 scaled hits and
@@ -657,10 +658,26 @@ confident detections with no known relation, at 38 scaled hits instead
 of A58's 58; it gains damaged `robust` queries over A58 (+137 and +158)
 and loses a few mix plays whose third window is thin. The detection of
 no known relation at the top at NAS scale, 77 hits, has two windows of
-41 and 36 over 19 s: as strong as brief right answers, so no rule on 2
-windows separates them at this size, and W2 and U let 12 and 3 such
+41 and 36 over 19 s: as strong as brief right answers, so W2 at 17
+does not separate them at this size, and W2 and U let 12 and 3 such
 detections through. On the 262-track panels alone W2 would make brief
 plays and needle skips confident with no wrong answer.
 
-OUTCOME-105
-||||||| 391faeb
+**Fresh data** (0482-0484). T3-38 was registered with four bars and
+run once on sweeps, mixes and `robust` no session had seen. At 262
+tracks it made no detection of no known relation confident, lost no
+sweep answer and gained 115 and 134 damaged `robust` answers over A58.
+It failed two bars. At NAS scale version 1 made one class (iii)
+detection confident at exactly 38 scaled hits (windows of 10, 19 and 9;
+the recording at the top of W2's class (iii) at stage one). The
+collision set 38 as the geometric mean of the strongest class (iii)
+statistic, 33, and the weakest identifying one, 43, and this margin of
+5 scaled hits was not enough on one fresh seed. Quota 40 lost 22 `robust` answers against A58,
+the limit 20, on queries without 3 windows of 5 scaled hits that sum to
+38. On UnmixDB's open half (seen) it finds more whole plays than A58 and each own rule with
+no wrong entry, and it keeps none of session 103's lost answers, all of
+2 windows. A58 stays. A later variant would be "A58 or T3" with the T3
+setting fixed above every class (iii) detection seen so far, which
+cannot lose an answer A58 gives, registered on fresh seeds at both
+sizes. No rule tested here made brief plays confident at NAS scale
+without letting detections of no known relation through.

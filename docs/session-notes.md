@@ -128,6 +128,7 @@ that holds it.
 - "Session 102" (2026-12-06): one statement of the invariant engine's rule; quota-scaled hits at 58 met on fresh drum and bass at both sizes, not on UnmixDB. `this file`
 - "Session 103" (2026-12-06): the invariant engine's band field read across its edges or in every band; both failed and removed. `this file`
 - "Session 104" (2026-12-14): refined event points back, registered under the base's fixed rules; every 262-track bar met, the NAS-scale bars wait for the refined NAS store. `this file`
+- "Session 105" (2026-12-14): the invariant engine's hits per window beside the reports; a rule on 3 counted windows (T3-38) beat A58 on seen data and failed its registration on two bars. `this file`
 
 
 ## Session 70
@@ -4735,3 +4736,113 @@ invariant-engine work, on master beside session 105 (branch
 
 None new.
 
+
+
+## Session 105
+
+Brief `docs/brief-105.md` (the prompt, the candidates fixed before any
+was scored, the registrations of T3-38 and of the two checks, decisions
+D1-D10), checklist `docs/session-105-checklist.md`, experiments
+0480-0484. On branch `s105-window-rule` beside session 104 on master,
+under a load average of 60-120: every time below is indicative only.
+
+### What changed
+
+- `--chain-windows PATH` (global, with `--engine invariant` on `sweep`,
+  `scan`, `robust`, `mixes`, `external-mixes`, `shared`, or
+  `invariant-nas sweep` and `scan`): every invariant search writes one
+  JSON line with its label (the audio searched) and each detection with
+  its chain's lines (window, hits, first and last hit). The core's
+  `invariant::search_traced` returns detections with their lines and
+  `search_with` drops them, so no detection changes and reports are
+  equal apart from timings (`chain_windows.rs`; 0480).
+- `scripts/analysis/window_rule.py` and its test: the candidates'
+  statistics, their pooled derivation and their counts from the chain
+  lines (sweeps by the render's label, `robust` by condition, number
+  and speed, mixes and UnmixDB by the mix's name, scans and shared
+  panels by their detections; every join checked against the report).
+- Reviews (Codex `gpt-6.2-sol`, high): step 1's code before `1bdd51e`
+  (six findings, D3), the scoring script before `5ceacd2` (eight, D4),
+  the UnmixDB join before `197d75c` (four, D9), the merge's code
+  conflict before `dab16e4` (none in the resolution), and the numbers
+  check before the final commit. No fallback was needed.
+
+### Results
+
+Stage one (0481, seen data; settings derived pooled by 0304's idea,
+every one a collision on version 1 at NAS scale). Right answers (lost;
+gained against A58), and confident class (iii) at NAS scale:
+
+| Rule | v1 262 | q40 262 | v1 NAS, iii | q40 NAS, iii |
+|---|---|---|---|---|
+| A58 | 4,939 | 4,940 | 3,808, 0 | 3,778, 0 |
+| W3, 8 | 5,028 (55; 144) | 5,056 (53; 169) | 3,810, **2** | 3,778, 0 |
+| **T3, 38** | **5,070 (16; 147)** | **5,083 (18; 161)** | 3,810, 0 | 3,778, 0 |
+| W2, 17 | 5,036 (16; 113) | 5,011 (14; 85) | 3,817, **12** | 3,780, **3** |
+| U | 5,144 (1; 206) | 5,127 (1; 188) | 3,820, **12** | 3,780, **3** |
+
+Fresh data, T3-38 frozen (0482; sweeps 2070 and 2071, mixes 2072,
+`robust` 2073), bars for version 1; quota 40:
+
+- R1, the null: 262 tracks 0; 0 class (iii), mixes 0; 0 wrong,
+  `robust` 0; 0 wrong; NAS scale **1**; 0 class (iii):
+  **fails** for version 1 (38 hits in windows of 10, 19 and 9; a query
+  of "The Nine" found "Bullet Time (Maldini VIP)", the recording at the
+  top of W2's class (iii) at stage one; no verdict written).
+- R2, sweeps (right at least A58's less 2): T3-38 against A58 at 262
+  tracks +4; 0, at NAS scale +4; 0, none lost: holds.
+- R3, mix plays (A58 less 4; less 8): 132 against 133; 129 against
+  134: holds.
+- R4, `robust` (A58 + 60, at most 20 lost): 1,839 against 1,735 (11
+  lost); 1,852 against 1,740 (**22** lost): **fails** for quota 40.
+
+T3-38 is not a candidate statement; A58 stays. The two checks (0483,
+seen data): UnmixDB's open half, reports equal to the saved ones
+apart from timings,
+2,846 and 2,702 whole plays against A58's 2,734 and 2,567 with no wrong
+entry (both hold); session 103's six lost answers all hold 2 windows,
+so T3-38 keeps none.
+
+### Final checks
+
+With `work/bin/s105-final/` (the merged head `c4bdbf3`; `gunfinger`
+`5d77292e...`, `gunfinger-eval` `fc04106b...`; `work/s105/final.sh`,
+logs `work/s105/logs/final-*`): `regress session-78-linux --strict` and
+`regress session-78-linux-nas --strict`, each under the shared lock,
+end with every report equal to its baseline's apart from timing
+(`exit 0`, 6:00 and 18:55). Version 1's and version 0's sweep 2026 and
+Stakka scan at 262 tracks and version 1's NAS sweep 2031 equal session
+98's identity reports apart from timings (`work/s105/identity.txt`, 5
+SAME). `digests-end.txt` equals `digests-start.txt` (the stores and
+`docs/pair-verdicts.txt`). `scripts/check.sh` on the branch at
+`c4bdbf3` passes (`exit 0`, 42:50). The commits after `c4bdbf3` change
+documents only.
+
+### Handoff for the next session
+
+1. Build `work/bin/s105-a/` (`1bdd51e`; `gunfinger-eval`
+   `169af10b9cce...`) ran every rerun and fresh run. The final build is
+   `work/bin/s105-final/` (the merged head; "Final checks").
+2. Stores unchanged: `work/s105/digests-start.txt` (equal to session
+   102's end digests) and `digests-end.txt`.
+3. Data: the reruns with their chain lines, `work/s105/p-v1`, `p-q40`
+   (262-track protocol), `nas-v1`, `nas-v1b`, `nas-q40`, `nas-q40b`
+   (NAS sweeps 2026, 2031-2036; brief D5), `rerun-identity.txt`;
+   `stage1.json`, `stage1.txt`; `work/s105/fresh/` (sweeps 2070 and
+   2071 at both sizes, mixes 2072, `robust` 2073, chains in
+   `fresh/chains/`), `fresh.json`, `fresh.txt`; `unmix/` (UnmixDB with
+   chains), `unmixdb.json`, `unmixdb.txt`; panels `work/s105/panels/`;
+   queues `proto.sh`, `nas.sh`, `nas-b.sh`, `shared2.sh`,
+   `fresh-262.sh`, `fresh-nas.sh`, `fresh-nas-b.sh`, `unmix.sh`; logs
+   `work/s105/logs/`. The renders and the copied NAS index were deleted
+   (the seeds regenerate the renders); reports, chains, the mixes and
+   the shared panels' renders stay.
+4. Seeds 2070-2073 are now seen (sweeps 2070 and 2071 by the ladder and
+   both profiles, mixes 2072, `robust` 2073); session 104 took
+   2063-2069. The next fresh seeds are 2074 and up.
+5. Next: register "A58 or T3" with T3's setting fixed above every class
+   (iii) detection seen so far (38 now), on seeds 2074 and up at both
+   sizes; it cannot lose an answer A58 gives. The pair "The Nine" and
+   "Bullet Time (Maldini VIP)" can go to the user for listening
+   first. No rule tested made brief plays or 2-window answers
+   confident at NAS scale without class (iii) detections (0484).
