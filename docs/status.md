@@ -934,3 +934,22 @@ notes "Session 107"; experiments 0500-0505.
   to the ladder's 2,368 (invariant engine 2,832; 0504). Kept opt-in;
   0505 lists what a product use would need. Runs at nice 15 from
   06:18 (D10).
+
+## 2026-12-14: session 106, refined event points at NAS scale
+
+Brief `docs/brief-106.md`, checklist `docs/session-106-checklist.md`,
+notes "Session 106"; experiments 0490-0493.
+
+- The refined store of the NAS collection is complete (40,666 records,
+  3.8 GB, of the candidate's front end, no held-out source; 0490).
+- Session 104's NAS-scale bars, run unchanged: N1 fails, the smallest
+  margin over detections with no known relation on the seen seeds 1.68
+  against the base's 2.10 and the bar of 2.31 (seed 2031: Bullet Time
+  (Maldini VIP) on The Nine, 125 hits in 3 windows; 0490); N2 and N3
+  hold on fresh seeds 2067, 2068, 2080 and 2081 (2,157 right against
+  2,153, no confident detection of no known relation; 0491).
+- Refined places raise a right answer's aligned hits by 4% at the
+  median and over a third at the weakest, at the same index size and
+  about 11% fewer postings read (0492), but did not widen the margin
+  that one pair sets. `refined` left the tree again (`dbd3e1f`); its
+  stores stay on disk for the user (0493). No default changed.

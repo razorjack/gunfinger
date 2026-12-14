@@ -247,17 +247,15 @@ what the reports already hold (A B B A order is in the queue already).
   on seed 2031 and found no change to successful reports of the ladder,
   version 0, version 1 or the base on their own stores.
 
+- **D8 (09:29). The index statistics** for both profiles
+  (`invariant-nas stats`, `work/s106/stats.sh`, tmux `s106-stats`) ran
+  after the seen queue, one after the other, beside the fresh queue: a
+  count for step 3 only (0492). Nothing of step 3 was cut.
+
 ## Running now
 
-At 08:35:
-
-- `s106-seen`: `sh work/s106/seen.sh`, log per run
-  `work/s106/logs/seen-cand-SEED.log`, queue log
-  `work/s106/logs/queue.log`.
-- `s106-fresh`: `sh work/s106/fresh-inv.sh`, logs
-  `work/s106/logs/{base,cand}-nas-SEED.log`.
-- `s106-ladder`: `sh work/s106/fresh-ladder.sh`, logs
-  `work/s106/logs/ladder-262-SEED.log`, `start-regress-{262,nas}.log`,
-  `ladder-nas-SEED.log`.
-- Each run is finished when its log's last line is `exit 0`; a queue
-  run again skips the runs that ended so.
+At 09:51 nothing of this session runs: every queue ended with `exit 0`
+(`work/s106/logs/queue.log`), and the tmux sessions `s106-seen`,
+`s106-fresh`, `s106-ladder` and `s106-stats` have ended. Next: the
+numbers check, `WORK-DONE`, then the merge when `MERGE-NOW` appears
+(step 7).
