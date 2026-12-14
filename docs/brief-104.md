@@ -285,6 +285,21 @@ Session 106 runs N1-N4 first, before any other use of the store.
   ladder's 262-track sweeps (`work/s104/panels/`), whose renders stay in
   `work/s104/w262/sweep/`.
 
+- **D6 (03:07). The store is limited by the NAS link, which this
+  session leaves alone.** After the cut of D5 the store still wrote 36
+  records a minute (03:58-03:03 by the clock, 300 s), with a third of
+  the processor idle; its threads waited in CIFS (`wait_for_response`)
+  and on page reads, and its decoders used 3-5% of a core each. A plain
+  read of one 15 MB file on the share took 8.8 s beside the store's 16
+  readers. The route to the NAS (192.168.88.2) runs over Wi-Fi
+  (`wlp80s0`); the wired interface `enp9s0` is up at 1,000 Mb/s with
+  no IPv4 address since the restart. Changing the machine's network is
+  not this session's to do. At 36 records a minute the store needs
+  about 19 hours; it keeps running, and session 106 runs the NAS bars
+  when its log ends in `exit 0`. If the wired link is restored, the
+  store may be stopped and started again (`sh work/s104/nas-store.sh`)
+  so that it reads over that link; it keeps what it has written.
+
 ## Running now
 
 - `s104-nas-store` (started 02:48): `sh work/s104/nas-store.sh`, build
