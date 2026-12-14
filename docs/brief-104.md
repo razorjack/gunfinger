@@ -300,9 +300,29 @@ Session 106 runs N1-N4 first, before any other use of the store.
   store may be stopped and started again (`sh work/s104/nas-store.sh`)
   so that it reads over that link; it keeps what it has written.
 
+- **D7 (04:45). The store restarted over the wired link**, on the
+  orchestrating thread's instruction. Since D6 the wired interface had
+  an address again (192.168.88.250) and new connections to the NAS
+  routed over it, but the share's CIFS connection still ran from the
+  Wi-Fi address, and the store wrote about 64 records a minute. The
+  store was stopped at 04:26:46 (log kept as
+  `work/s104/logs/nas-store.043902.log`, ending `exit 130`), with 4,517
+  records written and no other process of this session holding a file
+  on the share (read from `/proc`, without touching it); the 262-track
+  queue had ended at 04:26:10. Nothing of this session touched
+  `/mnt/atlas` until the automount's idle timeout unmounted the share
+  at 04:38:54 (watched in `/proc/mounts` only). `sh
+  work/s104/nas-store.sh` started again at 04:39:02; the new connection
+  runs from 192.168.88.250. From 04:39:54 to 04:44:54 the store wrote
+  174 records a minute (4,664 to 5,538 records; load average 53-57,
+  with this session's `scripts/check.sh` and session 105 beside it):
+  35,128 left, so it should end about 08:10, later if the machine stays
+  as busy. No network setting was changed and nothing ran as root.
+
 ## Running now
 
-- `s104-nas-store` (started 02:48): `sh work/s104/nas-store.sh`, build
+- `s104-nas-store` (started 02:48, stopped 04:26:46, started again
+  04:39:02 over the wired link; D7): `sh work/s104/nas-store.sh`, build
   `work/bin/s104-b/` (`gunfinger-eval` `06ebb08ce1bd...`; keep it),
   writing `work/invariant/peaks-nas-refined/`; log
   `work/s104/logs/nas-store.log`. Finished when the log's last line is
