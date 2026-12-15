@@ -166,3 +166,112 @@ the primary is written up by about 08:30 and the machine allows.
   at the NAS root (`EM_1999_02_07_-_Ed_Rush_Optical.mp3` lives there);
   everything under `sety/`. The excerpt starts uniformly between 15% of
   the file's length and 85% less 30 s, as the sweep's draws do.
+- **D4. The step-1 ledger by a child task.** `scripts/analysis/query_ledger.py`
+  and its test were written by a child task (Claude Opus 5.5) from D1
+  and D2 and read here before use. It reproduces the adviser's count
+  exactly (experiment 0510).
+- **D5. The relatives arm's sources.** A played recording qualifies
+  when its cluster has a related cluster by (1) a `different` verdict in
+  `docs/pair-verdicts.txt`, or (2) a pair of session 86's library-wide
+  search that is not the same recording and whose alignment covers at
+  least 40% of the shorter file (0295's "borderline" pairs: shared
+  material measured before this session, never a guess from a name).
+  For this arm only, a cluster exposed only by a verdict line (inspected
+  by ear, never a query) may be played; the arm estimates no rate. The
+  shared panels' families are all exposed (D2), so they supply no new
+  played recording. The related clusters stay in the index, and no
+  cluster of another arm that is a relative of a played relatives-arm
+  cluster is left out.
+- **D6. The groups, fixed before the run, independent of either
+  engine.** For a confident detection of a file on a query of excerpt
+  E: (a) the file is in E's cluster (D1); (b) its cluster and E's are
+  joined by a `same-title` line (ADR 0022); on a blend, a detection of
+  the partner's cluster or same-title files is `partner`, neither right
+  nor wrong; (c) its cluster and E's (or, on a blend, the partner's,
+  marked) are joined by a `different` verdict; (d) anything else,
+  unresolved. Session 86's measured shared passages (D5 (2)) do not
+  move a detection out of (d): they are shown in their own column, as
+  the ladder's hits on the same file and query are. Session 96's classes
+  are reported beside: (ii) a verdict line, a shared panel's family, or
+  the ladder at 60 hits or more on the same file and query; (iii)
+  neither. A query is right when it has a confident (a) or (b); the
+  conservative error total counts every confident (c) and (d) detection.
+  A confident (a) on a left-out arm is a failed removal: the scoring
+  stops.
+- **D7. Conditions and speeds.** `control`, `clipping-12db`,
+  `high-pass-1khz` and `blend--6db` (`robust`'s recipes rendered by the
+  same functions: the speed change, then the filter, clipping or the
+  partner at -6 dB relative to the excerpt, limited and encoded as MP3
+  at 128 kbit/s), each at -5% and +4% on a turntable: 8 queries per
+  excerpt. A blend's partner is the next excerpt of the same arm (the
+  last takes the first), played at the same speed from its own start, so
+  a present excerpt's partner is indexed and an absent excerpt's partner
+  is left out. Two speeds per condition rather than more, so that more
+  clusters fit: the bound depends on clusters, not queries.
+- **D8. The pilot.** On seen recordings only (`nas_panel.py pilot`:
+  exposed clusters with no corpus file, seed 2109), 6 excerpts, 48
+  queries: version 1 took 2:28 wall with 12 jobs under a load of about
+  40 (index 120 s, 4.2 s of search per query with every job busy), the
+  ladder 0:46 (index 6 s from the saved index, read only; 7.6 s per
+  query). The first pilot drew clusters with a corpus file, whose corpus
+  file stayed in the index while its NAS rips were left out, and the
+  scorer found 14 detections of the left-out recordings: the draw now
+  leaves out no cluster with a member outside the collection, and the
+  scorer stops on a confident (a) in a left-out arm.
+- **D9. The sizes.** From the pilot, about 0.35 s per query for version
+  1 and 0.65 s for the ladder with 12 jobs: present 80 clusters, absent
+  400, relatives up to 60, so about 4,300 queries, about 30 and 50
+  minutes. Seed 2100. The bound for 400 absent clusters with no error
+  would be 1 - 0.05^(1/400) = 0.75%.
+
+## The registration (written before the draw of the scored panel)
+
+The panel: `nas_panel.py draw --seed 2100 --present 80 --absent 400
+--relatives 60` into `work/s109/panels/s109-panel-seed-2100.json`, its
+SHA-256 and its counts committed before any of its queries is searched.
+The draw is run once; its seed is not changed after it is seen.
+
+Primary configuration: version 1 (`query-dense`, quota 20), the default
+range of speeds, searched once with `--chain-windows` by `invariant-nas
+panel`. Rules scored from the same detections (`nas_panel.py score`,
+predicates of `window_rule.py`): R50 (50 hits in 3 windows), A58 (58
+hits in 3 windows), U ("A58 or T3-44": A58, or at least 3 windows of at
+least 5 hits summing to at least 44). Beside them the ladder's default
+matcher under its own rule (240 hits in 3 windows), searched once on
+the same renders with its saved NAS index read as it is. Secondary
+(quota 40, 0.80..1.30): only if the primary is written up by 08:30.
+
+The bars (the adviser's; none loosened; P3 and A1 are already the
+strictest form, so none is tightened):
+
+| Bar | Arm | Holds when |
+|---|---|---|
+| P1 | present, damaged queries (clipping, high-pass, blend) | U's right answers exceed A58's by at least 2 percentage points of the damaged queries |
+| P2 | present, damaged | U gains over A58 in at least 5 clusters |
+| P3 | present, clean (`control`) | no answer of A58's lost under U |
+| P4 | present, damaged | U's gains less its losses against R50 at least 0 |
+| A1 | absent | no confident group (d) detection under R50, A58 or U |
+| A2 | absent | no confident group (c) detection under U on a query where R50 does not make the same file confident |
+
+What each outcome means:
+- P1-P4 all hold: the union's gain on damaged audio, measured so far on
+  corpus recordings (0486), carries over to recordings no rule has
+  seen, in the NAS collection's index, without losing clean answers or
+  net answers against the rule of 50. Any of them failing: the union
+  stays the candidate statement on its earlier evidence, with this panel
+  recorded as a failure to transfer (P1, P2) or as a cost (P3, P4).
+- A1 and A2 hold: no recording without a known relation, and no known
+  different version beyond what R50 already makes, was confident on 400
+  absent recordings. Under the idealisation that the absent clusters
+  are independent draws with one shared error risk, zero errors in n
+  clusters bounds that risk at 1 - 0.05^(1/n) with 95% confidence
+  (0.75% for n = 400). It is an idealisation: the clusters are drawn
+  from one collection, mostly of one genre and era, the eight queries
+  of a cluster are not independent, the draw excludes inspected and
+  queried families, and the unclustered rips the D1 clusters miss are
+  counted as errors though they are the same recording. A1 or A2
+  failing: the union (or the rule that fails) makes confident errors on
+  new absent recordings; the named detections go to the user's
+  listening, and the union cannot stand as the candidate statement
+  without a new registration.
+- The relatives arm has no bar. It is reported as a stress test.
