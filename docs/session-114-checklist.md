@@ -27,7 +27,7 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   section 24
 - [x] 5. Experiments 0560 (predictions and panel), 0561 (runs by
   family), 0562 (outcome with the costs)
-- [~] 6. Notes "Session 114", status, ledger extended (compact copy),
+- [x] 6. Notes "Session 114", status, ledger extended (compact copy),
   checklist; numbers check (review); `scripts/check.sh`; both
   `regress --strict` under the lock
 - [ ] 7. WORK-DONE; merge of master on MERGE-NOW; checks;

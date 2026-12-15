@@ -5465,7 +5465,9 @@ and 16-27 beside sessions 111-113: every time is indicative only.
   (test `test_engines_panel.py`).
 - Reviews (Codex `gpt-6.2-sol`, high; no fallback needed): of the
   harness before `9ef80e6`, four findings taken (D8); of the scorer and
-  the registration before `2c4ee7e`, seven taken (D9); NUMBERS_CHECK.
+  the registration before `2c4ee7e`, seven taken (D9); the numbers
+  check of the documents, no number wrong, findings on claims and
+  wording taken (D10).
 
 ### Results (0560-0562)
 
@@ -5479,8 +5481,13 @@ and 16-27 beside sessions 111-113: every time is indicative only.
   turntable -1.25 and key lock +1.0. Six predictions confirmed, two not
   shown, one reversed.
 - Costs (seconds of analysis and search per query, build `s114-b`,
-  shared machine): version 1 6.01 s on the default range and 13.55 s on
-  0.80..1.30, the ladder 13.64 s on 82 rungs and 36.27 s on 302.
+  shared machine, each over the queries it searched): version 1 6.01 s
+  on the default range (1,400 inside queries) and 13.55 s on 0.80..1.30
+  (2,200), the ladder 13.64 s on 82 rungs (2,200) and 36.27 s on 302
+  (800 beyond 8%). On the same 800 beyond queries version 1 took
+  13.96 s.
+- The blends hold 32 of 200 renders per level whose partner played
+  unmatched (a shift of more than 10% needed); D10 gives the split.
 - Secondary (D7, 0562): on the pitch ride, the noise and both blends
   the ladder with 55 extra rungs answers exactly what the default
   ladder answers (25.52 s per query against 14.44), so each verdict
@@ -5494,13 +5501,13 @@ Confident group (d) detections, unresolved, no verdict written:
    (`__youtube_archivists/3zb-gangstep-dnb/Konverge • Sketch Offender.opus`)
    against "3X • Konverge ｜ Darkest Hour EP ｜ DSCI4 • miniMix" (same
    folder): every invariant rule, 12-20 detections; the ladder on 2.
-   A minimix holding the track is a real match to shared audio.
+   If the minimix holds the track, it is a real match to shared audio.
 2. "Champa B - Handle Of Reality" against "Champa B - Haunted Spaces"
    (both `__youtube_archivists/dfect-dnb/`): 6-10 invariant detections;
    the ladder on 2, the extended ladder on 3.
 3. "Kid Lib - Greater Wonders" (dfect-dnb), blended at 0 dB over
    "Sketch Offender", against the same minimix: 2 invariant
-   detections, through the partner's audio.
+   detections, perhaps through the partner's audio.
 
 ### Final checks
 

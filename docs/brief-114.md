@@ -260,6 +260,38 @@ Rules for this session:
   registration commit `9ef80e6` named the review's model in its message,
   which this session's rules forbid; history is not rewritten, and no
   later commit names a model.
+- **D10. The numbers check before the final commit** (Codex
+  `gpt-6.2-sol`, high): no count, point, verdict, digest or time
+  wrong; findings on claims and wording, all taken. (1) The blends
+  hold unmatched renders: `robust`'s helper also plays the partner
+  unmatched when matching would move it more than 10% from its native
+  speed, which D2 did not say. The render log lists 32 of 200 renders
+  per level in 29 excerpts, every one for that reason (a tempo was
+  found each time). A post-hoc split, not registered: on the 142
+  queries of the 71 excerpts with both renders beatmatched, U against
+  the default ladder is +9.9 points at 0 dB (64 against 50) and -0.7
+  at -6 dB (121 against 122). (2) The panel does not establish why
+  each engine wins: the causes are 0307's explanations, and the
+  secondary tested one extension of the ladder (55 rungs). The
+  documents now say so. (3) The registration's sentence that a level
+  or ladder verdict means the engine adds nothing is read with D9: the
+  paired gains are reported for every family (for example 14 answers
+  at -6 dB and 15 key-locked plays beyond 8% that only the invariant
+  engine gives). (4) `inv` and `wide` agree on which queries are right
+  under each rule, but their confident files differ on 7, 6 and 9
+  queries (R50, A58, U); beyond 8% 31 queries are answered by only one
+  of `wide` U and `x55`. (5) The Konverge minimix was not confident on
+  the needle skip; whether it holds the played audio, and whether the
+  Kid Lib detection comes through the partner, needs listening. 4 of
+  the 20 inside detections are also the ladder's. (6) 0503's sweep
+  covered -20% to +30% without the default range (the table's
+  "+-10..30%" is corrected here); 0512 had already shown a blend
+  advantage at -6 dB on new recordings and 0432 the extended ladder
+  beyond 8% at 262 tracks. (7) The memory figures are peak process
+  memory, not index memory; the index builds took 154 and 214 s. (8)
+  The invariant seconds include writing the `--chain-windows` lines.
+  The prompt above is the orchestrating thread's, kept verbatim as it
+  asks; it quotes no words of the user.
 
 ## The registration (written before the draw of the scored panel)
 
@@ -390,6 +422,5 @@ come from the YouTube archivists' folders, 8 from the scene releases,
 - 09:23: `final-a2.sh` done: `regress session-78-linux-nas --strict`
   every report equal to its baseline's apart from timing.
 - 09:35: the secondary done (`exit 0`); scored (`score-secondary.*`).
-- From 09:40: the numbers check (Codex `gpt-6.2-sol`, high) of
-  0560-0562 and the documents against the outputs.
+- 09:36-09:42: the numbers check (D10); the panel's renders deleted after it.
 

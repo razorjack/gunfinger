@@ -1025,7 +1025,8 @@ notes "Session 114"; experiments 0560-0562. On branch
   loses every needle skip the ladder answers (-36; 0561).
 - Beyond 8% the ladder with 302 rungs answers as many plays as version
   1 on 0.80..1.30 (776 against 775 of 800) at 2.6 times its search time
-  per query (0562). Version 1 makes 20 confident detections of
-  unresolved files inside the range, the ladder 4, in 3 clusters; they
-  go to the user for listening. No default changed.
+  per query, and on the pitch ride, noise and blends no more than the
+  default ladder (0562). Version 1 makes 20 confident detections of
+  unresolved files inside the range, the ladder 4 (4 shared), in 3
+  clusters; they go to the user for listening. No default changed.
 

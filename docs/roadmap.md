@@ -341,10 +341,12 @@ Each session takes the first item it can do without a pending decision.
     -6 dB, and loses every needle skip the ladder answers (-36). Beyond
     8% the ladder with 55 extra rungs (0.70..1.30, 302 rungs) answers
     as many plays as version 1 on 0.80..1.30 (776 against 775 of 800)
-    at 2.6 times its search time per query; version 1 adds 20 confident
-    detections of unresolved files inside the range against the
-    ladder's 4, in 3 clusters. The engine's place is a second stage
-    for named conditions (design note 24).
+    at 2.6 times its search time per query, and on the pitch ride,
+    noise and blends it answers what the default ladder answers.
+    Version 1 makes 20 confident detections of unresolved files inside
+    the range against the ladder's 4 (4 shared), in 3 clusters. The
+    record supports a second stage for named conditions, untested
+    (design note 24).
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); the user's decision on a product
     use of session 107's joint rule (0505); an opt-in harness rule for
