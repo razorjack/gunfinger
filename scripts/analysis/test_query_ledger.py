@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 from query_ledger import (
+    compact,
     build_ledger, cluster_of, collect, dedupe_rows, freshness, load_clusters,
     members_of, near_starts, near_starts_sequential, panel_exposures, summarise,
     verdict_lines, zero_event_bound,
@@ -166,13 +167,16 @@ class Freshness(unittest.TestCase):
 class NasPanel(unittest.TestCase):
     def test_a_collection_panel_is_read_by_arm_with_kept_relatives(self):
         import query_ledger as ql
-        data = {'excerpts': [
-            {'asset': 'second-library/a.mp3', 'arm': 'present', 'relations': {}},
+        data = {'conditions': ['control'], 'excluded': [], 'excerpts': [
+            {'asset': 'second-library/a.mp3', 'arm': 'present',
+             'relations': {'second-library/w.mp3': ['measured']}},
             {'asset': 'second-library/r.mp3', 'arm': 'relatives',
              'relations': {'second-library/v.mp3': ['verdict']}}]}
-        self.assertEqual(ql.panel_kind('s109-panel-seed-2100.json'), 'nas panel')
+        self.assertEqual(ql.panel_kind('pilot.json', data), 'nas panel')
+        self.assertEqual(ql.panel_kind('pilot.json', {'draws': []}), 'other panel')
         got = [(f, role) for f, role, _ in ql.panel_exposures(data, 'nas panel', None)]
         self.assertEqual(got, [('second-library/a.mp3', 'present excerpt'),
+                               ('second-library/w.mp3', 'relation of a present excerpt'),
                                ('second-library/r.mp3', 'relatives excerpt'),
                                ('second-library/v.mp3', 'relative kept')])
 
@@ -183,6 +187,21 @@ class Bound(unittest.TestCase):
         self.assertAlmostEqual(zero_event_bound(131), 0.0226, places=4)
         self.assertAlmostEqual(zero_event_bound(299), 0.00997, places=4)
         self.assertAlmostEqual(zero_event_bound(10, confidence=0.5), 1 - 0.5 ** 0.1)
+
+
+class Compact(unittest.TestCase):
+    def test_groups_by_kind_and_drops_duplicates(self):
+        ledger = {'a.mp3': dict(members=2, exposures=[
+            dict(file='a.mp3', source='corpus/library', kind='corpus', role='corpus file'),
+            dict(file='x/a.mp3', source='corpus/library', kind='corpus', role='corpus file'),
+            dict(file='a.mp3', source='work/s50/panels/p.json', kind='sweep',
+                 role='query', decisions=['d1', 'd2']),
+            dict(file='x/a.mp3', source='work/s50/panels/p.json', kind='sweep',
+                 role='query', decisions=['d1', 'd2']),
+        ])}
+        out = compact(ledger)['clusters']['a.mp3']
+        self.assertEqual(out, {'members': 2, 'corpus': ['corpus/library: corpus file'],
+                               'sweep': ['work/s50/panels/p.json: query (d1,d2)']})
 
 
 if __name__ == '__main__':

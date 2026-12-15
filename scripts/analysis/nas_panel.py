@@ -234,28 +234,61 @@ def cmd_draw(args, pilot=False):
 
 RULES = ['R50', 'A58', 'U']
 GROUPS = ['a', 'b', 'c', 'd']
-QUOTA = 20
+# The registered primary configuration: version 1 (quota 20) under its
+# rule of 50 on the default range. `score --quota 40 --own 128` or
+# `--speeds 0.80..1.30` scores a secondary configuration (A58 and T3-44
+# in scaled hits); the bars are judged on the primary only.
+PRIMARY = {'quota': 20, 'own': 50, 'speeds': None}
+CONFIG = dict(PRIMARY)
+# Version 1's design and profile texts as the harness records them for
+# the primary configuration (`<design>; <profile>`).
+PRIMARY_CONFIGURATION = (
+    'invariant-v0 triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 '
+    'bands=8 ratio=6bit query-quota=none window=+-2 min-hits=3 line=4st span=2st shift=1bin '
+    'per-asset=3 slopes=ladder=0.92..1.08/0.004; events-v0 rate=8000 step=64 cq=72/oct '
+    'from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3 triplets-v0 partners=2/loudest '
+    'box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit query-quota=none')
+
+
+def expected_configuration():
+    """The exact configuration text of CONFIG: the primary's with the
+    quota in both texts, and the wider range appended to the design as
+    `SpeedRange::design` writes it."""
+    design, profile = PRIMARY_CONFIGURATION.split('; ')
+    quota = f"quota={CONFIG['quota']}/s"
+    design = design.replace('quota=20/s', quota)
+    profile = profile.replace('quota=20/s', quota)
+    if CONFIG['speeds']:
+        slowest, fastest = (float(x) for x in CONFIG['speeds'].split('..'))
+        design += f' speeds={slowest:g}..{fastest:g}/0.004 fit=admitted'
+    return f'{design}; {profile}'
+
+
+def rule_label(rule):
+    """A rule's name in output: the own rule by its threshold."""
+    return f"R{CONFIG['own']}" if rule == 'R50' else rule
 
 
 def passes(rule, det):
     """The three rules of brief 109 on a detection with its chain's hits
     per window, by `window_rule`'s predicates (version 1, quota 20)."""
     if rule == 'R50':
-        return wr.passes('B', None, det, QUOTA, 50)
+        return wr.passes('B', None, det, CONFIG['quota'], CONFIG['own'])
     if rule == 'A58':
-        return wr.passes('A58', 58, det, QUOTA, None)
+        return wr.passes('A58', 58, det, CONFIG['quota'], None)
     if rule == 'U':
-        return wr.passes('AT', 44, det, QUOTA, None)
+        return wr.passes('AT', 44, det, CONFIG['quota'], None)
     raise ValueError(rule)
 
 
 def clause_distances(det):
-    """How far a detection lies from each clause: hits less the total
-    asked, and the counted windows (5 scaled hits or more) with their sum
-    less 44."""
-    counted = [h for h in det['lines'] if h * 20 / QUOTA >= wr.COUNTED]
+    """How far a detection lies from each clause, in scaled hits (hits x
+    20 / quota): its total less the own rule's and less 58, and the
+    counted windows (5 scaled hits or more) with their sum less 44."""
+    scale = 20 / CONFIG['quota']
+    counted = [h * scale for h in det['lines'] if h * scale >= wr.COUNTED]
     return {'windows': det['windows'], 'hits': det['hits'],
-            'R50': det['hits'] - 50, 'A58': det['hits'] - 58,
+            'R50': det['hits'] - CONFIG['own'], 'A58': det['hits'] * scale - 58,
             'T3_windows': len(counted), 'T3': sum(counted) - 44}
 
 
@@ -312,6 +345,16 @@ def session_96_class(group, ladder_hits):
     return 'ii' if group == 'c' or (ladder_hits or 0) >= 60 else 'iii'
 
 
+def klass_of(group, ladder_hits, witness, ladder_rows):
+    """Session 96's class of an invariant detection; for (d) it needs the
+    ladder's search beside, so without one only (c) is classed."""
+    if ladder_rows:
+        return None
+    if witness is None:
+        return 'ii' if group == 'c' else None
+    return session_96_class(group, ladder_hits)
+
+
 def check_report(report, panel, digest, engine):
     """Refuses a report of another panel file, engine or configuration, or
     one whose queries are not the panel's, each once, in render order."""
@@ -320,9 +363,8 @@ def check_report(report, panel, digest, engine):
     if report['engine'] != engine:
         sys.exit(f'the report is of the {report["engine"]} engine, not {engine}')
     if engine == 'invariant':
-        ok = ('quota=20/s' in report['configuration'] and 'query-quota=none' in report['configuration']
-              and 'ladder=0.92..1.08/0.004' in report['configuration']
-              and report['rule'].startswith('confident: 50 hits in 3 windows'))
+        ok = (report['configuration'] == expected_configuration()
+              and report['rule'].startswith(f"confident: {CONFIG['own']} hits in 3 windows;"))
     else:
         ok = report['configuration'] == 'default' and report['rule'].startswith('confident: 240 hits in 3 windows')
     if not ok:
@@ -380,11 +422,13 @@ def ladder_queries(report):
     return [dict(q, dets=[dict(d, lines=None) for d in q['detections']]) for q in report['queries']]
 
 
-def score(panel, queries, of, titles, documented, related, rules, witness=None):
+def score(panel, queries, of, titles, documented, related, rules, witness=None, ladder_rows=False):
     """Per arm and rule: queries right and missed, confident detections by
     group, per query and per cluster, with the named lists the bars and
     the listening need. `rules` maps a rule name to a predicate on a
-    detection. `witness` maps (render, asset) to the ladder's hits."""
+    detection. `witness` maps (render, asset) to the ladder's hits;
+    `ladder_rows` marks the ladder's own detections, which have no
+    session 96 class."""
     excerpts = panel['excerpts']
     out = {}
     for arm in ('present', 'absent', 'relatives'):
@@ -410,7 +454,7 @@ def score(panel, queries, of, titles, documented, related, rules, witness=None):
                                       measured='measured' in related.get(e['cluster'], {}).get(
                                           ql.cluster_of(of, d['asset']), ()),
                                       ladder=ladder_hits,
-                                      klass=session_96_class(group, ladder_hits)))
+                                      klass=klass_of(group, ladder_hits, witness, ladder_rows)))
                 per_query.append(dict(number=q['number'], cluster=e['cluster'], asset=e['asset'],
                                       condition=q['condition'], speed_percent=q['speed_percent'],
                                       right=any(f['group'] in ('a', 'b') for f in found),
@@ -563,18 +607,22 @@ def cmd_score(args):
                 k = (q['render'], d['asset'])
                 witness[k] = max(witness.get(k, 0), d['hits'])
         ladder = score(panel, lq, of, titles, documented, related,
-                       {'ladder': lambda d: d['confident']})
+                       {'ladder': lambda d: d['confident']}, ladder_rows=True)
     rules = {r: (lambda d, r=r: passes(r, d)) for r in RULES}
     result = score(panel, queries, of, titles, documented, related, rules, witness)
+    primary = CONFIG == PRIMARY
     out = {
         'panel': panel['name'],
+        'configuration': dict(CONFIG, text=report['configuration'], rule=report['rule'],
+                              primary=primary),
+        'rule_labels': {r: rule_label(r) for r in RULES},
         'audit': report['audit'],
         'invariant': {arm: {k: v for k, v in a.items() if k != 'rules'} |
                       {'rules': {r: x['counts'] for r, x in a['rules'].items()}}
                       for arm, a in result.items()},
         'ladder': ladder and {arm: {r: x['counts'] for r, x in a['rules'].items()}
                               for arm, a in ladder.items()},
-        'bars': bars(result) if 'present' in result and 'absent' in result else None,
+        'bars': bars(result) if primary and 'present' in result and 'absent' in result else None,
         'bound': bound(result.get('absent'), ladder and ladder.get('absent')),
         'strongest_unresolved': strongest_unresolved(queries, panel, of, titles, documented),
         'paired': {arm: {f'{a}->{b}': {'gains': [(g['cluster'], g['condition'], g['speed_percent'])
@@ -598,12 +646,14 @@ def cmd_score(args):
 
 
 def print_summary(out):
-    print(f"panel {out['panel']}; audit {out['audit']}")
+    c = out['configuration']
+    print(f"panel {out['panel']}; quota {c['quota']}, own rule {c['own']}, speeds {c['speeds'] or 'default'}"
+          f"{'' if c['primary'] else ' (secondary: no bars)'}; audit {out['audit']}")
     for arm, a in out['invariant'].items():
         print(f"{arm}: {a['queries']} queries of {a['clusters']} clusters")
         rows = list(a['rules'].items()) + [(f'ladder', l) for l in [((out['ladder'] or {}).get(arm) or {}).get('ladder')] if l]
         for r, c in rows:
-            print(f"  {r:6} right {c['right']} (damaged {c['damaged_right']} of {c['damaged_queries']}, clean {c['clean_right']}), "
+            print(f"  {out['rule_labels'].get(r, r):6} right {c['right']} (damaged {c['damaged_right']} of {c['damaged_queries']}, clean {c['clean_right']}), "
                   f"missed {c['missed']}; detections a {c['detections_a']} b {c['detections_b']} "
                   f"c {c['detections_c']} d {c['detections_d']} partner {c['detections_partner']}; "
                   f"queries wrong {c['queries_wrong']}, clusters wrong {c['clusters_wrong']}, clusters right {c['clusters_right']}")
@@ -612,11 +662,85 @@ def print_summary(out):
             print(f"  bar {k}: {v['value']} ({v['bar']}): {'holds' if v['holds'] else 'FAILS'}")
     for r, b in (out['bound'] or {}).items():
         if b['bound_if_none'] is None:
-            print(f"  {r}: {b['clusters_with_an_error']} of {b['clusters']} absent clusters with a confident (c) or (d) detection; no zero-event bound")
+            print(f"  {out['rule_labels'].get(r, r)}: {b['clusters_with_an_error']} of {b['clusters']} absent clusters with a confident (c) or (d) detection; no zero-event bound")
         else:
-            print(f"  {r}: none of {b['clusters']} absent clusters with a confident (c) or (d) detection; one-sided 95% bound {b['bound_if_none']:.4f}")
+            print(f"  {out['rule_labels'].get(r, r)}: none of {b['clusters']} absent clusters with a confident (c) or (d) detection; one-sided 95% bound {b['bound_if_none']:.4f}")
     for arm, s in out['strongest_unresolved'].items():
         print(f"  strongest unresolved, {arm}: {s['asset']} on {s['played']} ({s['condition']}, {s['speed_percent']:+}%): {s['distances']}")
+
+
+# Is the corpus typical of the collection?
+
+TYPICAL_SPEEDS = (-5.0, 3.0, 5.0)
+
+
+def quantiles(values):
+    """Nearest-rank percentiles (the smallest value with at least the share
+    of values at or below it) and the usual median (the mean of the two
+    middle values for an even count)."""
+    v = sorted(values)
+    if not v:
+        return None
+    n = len(v)
+    at = lambda share: v[max(1, math.ceil(round(share * n, 9))) - 1]
+    median = v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+    return {'n': n, 'min': v[0], 'p05': at(0.05), 'p25': at(0.25),
+            'median': median, 'max': v[-1]}
+
+
+def query_strengths(dets, right, other):
+    """The strongest right detection's hits (0 if none) and the strongest
+    other detection's hits (0 if none) of one query."""
+    r = max((d['hits'] for d in dets if right(d)), default=0)
+    o = max((d['hits'] for d in dets if other(d)), default=0)
+    return r, o
+
+
+def cmd_typical(args):
+    """The present arm's clean queries against the indexed queries of the
+    corpus's fresh NAS sweeps at the nearest speeds: the strongest right
+    detection's hits per query and the strongest detection of another
+    recording, whatever its rule."""
+    panel = ql.read_json(args.panel)
+    of, _ = ql.load_clusters([os.path.join(ROOT, p) for p in ql.CLUSTER_FILES])
+    titles = cluster_links(same_title_pairs(SAME_TITLES), of)
+    with open(args.panel, 'rb') as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    report = ql.read_json(args.report)
+    check_report(report, panel, digest, 'invariant')
+    for path in args.sweeps:
+        sweep = ql.read_json(path)
+        if (f"{sweep.get('design')}; {sweep.get('profile')}" != PRIMARY_CONFIGURATION
+                or not sweep.get('rule', '').startswith('confident: 50 hits in 3 windows;')):
+            sys.exit(f'{path} is not a sweep of the primary configuration')
+    ours_r, ours_o = [], []
+    for q in report['queries']:
+        if q['arm'] != 'present' or q['condition'] != 'control':
+            continue
+        e = panel['excerpts'][q['number']]
+        right = lambda d: ql.cluster_of(of, d['asset']) == e['cluster'] or \
+            ql.cluster_of(of, d['asset']) in titles.get(e['cluster'], ())
+        r, o = query_strengths(q['detections'], right, lambda d: not right(d))
+        ours_r.append(r)
+        ours_o.append(o)
+    corpus_r, corpus_o = [], []
+    for path in args.sweeps:
+        for q in ql.read_json(path)['queries']:
+            if q['held_out'] or q['speed_percent'] not in TYPICAL_SPEEDS:
+                continue
+            right = lambda d: d['correct'] or d.get('same_title', False)
+            r, o = query_strengths(q['detections'], right, lambda d: not right(d))
+            corpus_r.append(r)
+            corpus_o.append(o)
+    out = {'panel_present_control': {'right': quantiles(ours_r), 'other': quantiles(ours_o),
+                                     'without_right': sum(1 for r in ours_r if r == 0)},
+           'corpus_sweeps': {'reports': args.sweeps, 'speeds': TYPICAL_SPEEDS,
+                             'right': quantiles(corpus_r), 'other': quantiles(corpus_o),
+                             'without_right': sum(1 for r in corpus_r if r == 0)}}
+    with open(args.out, 'w') as f:
+        json.dump(out, f, indent=1)
+        f.write('\n')
+    print(json.dumps(out, indent=1))
 
 
 def main(argv=None):
@@ -634,9 +758,21 @@ def main(argv=None):
     p.add_argument('report')
     p.add_argument('chains')
     p.add_argument('--ladder')
+    p.add_argument('--quota', type=int, default=CONFIG['quota'])
+    p.add_argument('--own', type=int, default=CONFIG['own'])
+    p.add_argument('--speeds', default=None, help='a wider range, such as 0.80..1.30')
     p.add_argument('out')
+    p = sub.add_parser('typical')
+    p.add_argument('panel')
+    p.add_argument('report')
+    p.add_argument('out')
+    p.add_argument('sweeps', nargs='+')
     args = parser.parse_args(argv)
+    if args.command == 'typical':
+        cmd_typical(args)
+        return
     if args.command == 'score':
+        CONFIG.update(quota=args.quota, own=args.own, speeds=args.speeds)
         cmd_score(args)
         return
     if args.command == 'draw':

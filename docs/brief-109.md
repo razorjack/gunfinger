@@ -254,6 +254,25 @@ the primary is written up by about 08:30 and the machine allows.
   and version 1 on 0.80..1.30 (rule 50) run once each on the same panel
   and renders, scored by the same script, and reported as secondary:
   no bar is judged on them and nothing in the outcome moves.
+- **D13. The review of the script changes after 0513** (Codex
+  `gpt-6.2-sol`, high; the secondaries' scoring options, `typical`,
+  the ledger's NAS panels and `compact`): eight findings, all taken.
+  (1) The scorer compares a report's configuration text exactly with
+  the expected one (a wider range or another variant was accepted as
+  primary by substring); `--speeds` replaces `--range`. (2) The compact
+  ledger keeps each source's repository path (base names merged
+  distinct sources). (3) Output names the own rule by its threshold and
+  records the configuration; the bars are computed for the primary
+  only. (4) NAS panels are recognised by their fields, so the saved
+  pilots count as such. (5) `relative kept` is the relatives arm's
+  role; the other arms' relations are named as relations of their
+  excerpt. (6) Without `--ladder` an invariant (c) detection keeps
+  class (ii). (7) `typical` checks the panel report and the sweeps'
+  configuration. (8) Quantiles are nearest-rank, the median the usual
+  one: the typicality figures of 0512 and 0513 changed (5th percentile
+  150 against 149, median 262.5 against 263.5; before, 153 against 150
+  and 263 against 264), and were corrected there. The primary scores,
+  bars and the 1,084 exposed clusters did not change.
 
 ## The registration (written before the draw of the scored panel)
 

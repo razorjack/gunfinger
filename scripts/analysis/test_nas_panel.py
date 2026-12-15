@@ -235,7 +235,7 @@ class Checks(unittest.TestCase):
                       'excerpts': [{'number': 0, 'arm': 'absent', 'asset': P + 'a', 'cluster': P + 'a',
                                     'partner': {'cluster': P + 'b'}}]}
         self.report = {'panel': 'p', 'panel_sha256': 'x', 'engine': 'invariant',
-                       'configuration': 'quota=20/s query-quota=none ladder=0.92..1.08/0.004',
+                       'configuration': np_.PRIMARY_CONFIGURATION,
                        'rule': 'confident: 50 hits in 3 windows; possible: 45 hits',
                        'queries': [{'number': 0, 'arm': 'absent', 'asset': P + 'a',
                                     'condition': 'control', 'speed_percent': -5.0}]}
@@ -246,9 +246,28 @@ class Checks(unittest.TestCase):
             np_.check_report(self.report, self.panel, 'y', 'invariant')
         with self.assertRaises(SystemExit):
             np_.check_report(self.report, self.panel, 'x', 'ladder')
-        self.report['configuration'] = 'quota=40/s query-quota=none ladder=0.92..1.08/0.004'
-        with self.assertRaises(SystemExit):
+        wider = np_.PRIMARY_CONFIGURATION.replace(
+            'slopes=ladder=0.92..1.08/0.004;',
+            'slopes=ladder=0.92..1.08/0.004 speeds=0.8..1.3/0.004 fit=admitted;')
+        quota_40 = np_.PRIMARY_CONFIGURATION.replace('quota=20/s', 'quota=40/s')
+        for text in (wider, quota_40, 'neighbours-band+' + np_.PRIMARY_CONFIGURATION):
+            self.report['configuration'] = text
+            with self.assertRaises(SystemExit):
+                np_.check_report(self.report, self.panel, 'x', 'invariant')
+        try:
+            np_.CONFIG.update(speeds='0.80..1.30')
+            self.report['configuration'] = wider
             np_.check_report(self.report, self.panel, 'x', 'invariant')
+            np_.CONFIG.update(speeds=None, quota=40, own=128)
+            self.report['configuration'] = quota_40
+            with self.assertRaises(SystemExit):
+                np_.check_report(self.report, self.panel, 'x', 'invariant')
+            self.report['rule'] = 'confident: 128 hits in 3 windows; possible: 115 hits'
+            np_.check_report(self.report, self.panel, 'x', 'invariant')
+            self.assertEqual(np_.rule_label('R50'), 'R128')
+        finally:
+            np_.CONFIG.clear()
+            np_.CONFIG.update(np_.PRIMARY)
 
     def test_a_report_missing_a_query_is_refused(self):
         self.report['queries'][0]['asset'] = P + 'other'
@@ -268,6 +287,10 @@ class Checks(unittest.TestCase):
         self.assertEqual(np_.session_96_class('d', 60), 'ii')
         self.assertEqual(np_.session_96_class('d', 59), 'iii')
         self.assertIsNone(np_.session_96_class('a', 300))
+        self.assertEqual(np_.klass_of('c', None, None, False), 'ii')
+        self.assertIsNone(np_.klass_of('d', None, None, False))
+        self.assertEqual(np_.klass_of('d', None, {}, False), 'iii')
+        self.assertIsNone(np_.klass_of('d', 300, {}, True))
 
     def test_the_bound_is_given_only_without_an_error(self):
         absent = {'clusters': 400, 'rules': {'R50': {'counts': {'clusters_wrong': 0}},
@@ -275,6 +298,21 @@ class Checks(unittest.TestCase):
         b = np_.bound(absent, None)
         self.assertAlmostEqual(b['R50']['bound_if_none'], 0.00746, places=5)
         self.assertIsNone(b['U']['bound_if_none'])
+
+
+class Typical(unittest.TestCase):
+    def test_strengths_and_quantiles(self):
+        dets = [det('a', [30, 30, 30]), det('b', [10, 10]), det('c', [5, 6])]
+        self.assertEqual(np_.query_strengths(dets, lambda d: d['asset'] == 'a',
+                                             lambda d: d['asset'] != 'a'), (90, 20))
+        self.assertEqual(np_.query_strengths([], lambda d: True, lambda d: True), (0, 0))
+        q = np_.quantiles([5, 1, 3, 2, 4])
+        self.assertEqual((q['n'], q['min'], q['median'], q['max']), (5, 1, 3, 5))
+        q = np_.quantiles(list(range(1, 21)))
+        self.assertEqual((q['p05'], q['p25'], q['median']), (1, 5, 10.5))
+        q = np_.quantiles(list(range(1, 22)))
+        self.assertEqual((q['p05'], q['p25'], q['median']), (2, 6, 11))
+        self.assertIsNone(np_.quantiles([]))
 
 
 if __name__ == '__main__':

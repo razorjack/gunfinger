@@ -5249,5 +5249,41 @@ Every unresolved confident detection, each with ladder support (session
 5. Absent: "PFM & Tayla - Submarine Tune (Mikes 4 To The Floor Mix)"
    against "Submarine Tune (Piano Version)".
 
-A verdict of the same recording or the same title on 3-5 moves those
-detections out of group (d) and changes A1's count.
+A verdict of the same recording or the same title on 3-5 would move
+those detections out of group (d) in a rescoring, but by the
+registration A1 stays failed on this panel: the union needs a new
+registration.
+
+### Handoff for the next session
+
+1. Build `work/bin/s109-a/` (the code of `5854be9`, digest in
+   `work/s109/build-a.txt`) ran every scored run. The pilots' build and
+   renders were deleted.
+2. Stores and indexes unchanged: this session only read
+   `work/invariant/peaks-262`, `peaks-nas`, the ladder's NAS store and
+   `work/indexes/library-nas-dnb-peaks.index`.
+3. To rerun the panel: `work/s109/panel.sh` (renders, then version 1
+   with `--chain-windows` and the ladder at once, about 70 minutes under
+   this night's load), then `nas_panel.py score
+   work/s109/panels/s109-panel-seed-2100.json <invariant report>
+   work/s109/panel/chains/v1-panel.jsonl <out> --ladder <ladder report>`
+   (reports under `work/s109/panel/reports/`). The renders were deleted;
+   `panel.sh` regenerates them from the panel file. A new panel: `nas_panel.py draw
+   --seed <fresh> --present 80 --absent 400 --relatives 60`, after
+   registering it; seeds 2100 (scored) and 2109 (pilot) are used,
+   2101-2108 are not.
+4. To extend the ledger: put a session's panels under
+   `work/sNNN/panels/` (a panel of the collection's own files named
+   `*-panel-seed-*` or `*-pilot-seed-*` is read by arm), add NAS-scale
+   uses of a sweep seed to `NAS_DECISIONS`, rerun `query_ledger.py
+   ledger` (outputs `work/s109/ledger/` unless `--out`), then
+   `query_ledger.py compact` for the committed copy. What is seen now:
+   1,084 clusters, this session's 540 panel clusters and their kept
+   relatives included.
+5. Data: `work/s109/score-v1.json` and `.txt`, `typical-v1.json`, the
+   ledger in `work/s109/ledger/`, the panels in `work/s109/panels/`,
+   logs in `work/s109/logs/`.
+6. Next: listening on the five pairs above; then, if the user classes
+   them, a new registration for the absent arm on fresh seeds. The ladder's lead on
+   high-pass queries inside 0.92-1.08 (160 against 44) is the largest
+   gap this panel shows.

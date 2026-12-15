@@ -31,10 +31,15 @@ exposed-files.txt.
 (work/advice/astra-2026-12-15.md, "Freshness"), by the method it states,
 beside its numbers; writes adviser.json.
 
+`compact`: reads OUT/ledger.json and writes the committed copy
+P/docs/experiments/data/0510-query-ledger.json: per cluster, its size
+and, per kind, each distinct source path and role, with the NAS-scale
+decisions a sweep seed fed.
+
 To extend the ledger: put a later session's panels under
 R/work/sNNN/panels/ (they are globbed; a panel of the collection's own
-files, named `*-panel-seed-*` or `*-pilot-seed-*` as `nas_panel.py`
-names them, is read by arm), add NAS-scale uses of a sweep
+files, as `nas_panel.py draw` or `pilot` writes it, is recognised by its
+fields and read by arm), add NAS-scale uses of a sweep
 seed to NAS_DECISIONS, add any other source to `collect` with its kind,
 and rerun `ledger`. Standard library only.
 """
@@ -195,7 +200,16 @@ def corpus_files(root):
     return sorted(out)
 
 
-def panel_kind(name):
+def is_nas_panel(data):
+    """A panel of the collection's own files as `nas_panel.py` writes it,
+    recognised by its fields so that its file name may vary."""
+    return (isinstance(data, dict) and isinstance(data.get('excerpts'), list)
+            and 'conditions' in data and 'excluded' in data)
+
+
+def panel_kind(name, data=None):
+    if is_nas_panel(data):
+        return 'nas panel'
     if name.startswith('sweep-seed-'):
         return 'sweep panel'
     if name.startswith('recall-'):
@@ -234,12 +248,14 @@ def panel_exposures(data, kind, seed):
         return
     if kind == 'nas panel':
         # Session 109's panels of the collection's own files: each played
-        # excerpt by its arm, and the related clusters kept in the index
-        # for the relatives arm, whose detections become known too.
+        # excerpt by its arm, and its related clusters, whose detections
+        # become known too. The draw verifies that the relatives arm's
+        # relations stay in the index; the other arms' are only noted.
         for e in data['excerpts']:
             yield e['asset'], f'{e["arm"]} excerpt', 'excerpts'
+            role = 'relative kept' if e['arm'] == 'relatives' else f'relation of a {e["arm"]} excerpt'
             for related in e.get('relations', {}):
-                yield related, 'relative kept', 'excerpts.relations'
+                yield related, role, 'excerpts.relations'
         return
     if kind == 'recall panel':
         for half in ('development', 'validation'):
@@ -310,7 +326,7 @@ def collect(root, repo, of, panels=None, manifests=None, verdicts=None):
         seen[digest] = rel
         info['panels_read'].append(rel)
         data = json.loads(raw)
-        kind = panel_kind(os.path.basename(p))
+        kind = panel_kind(os.path.basename(p), data)
         seed = data.get('seed') if isinstance(data, dict) else None
         decisions = NAS_DECISIONS.get(seed, []) if kind == 'sweep panel' else []
         for path, role, key in panel_exposures(data, kind, seed):
@@ -479,6 +495,36 @@ def cmd_ledger(args):
     write(args.out, 'exposed-files.txt', ''.join(f + '\n' for f in files))
 
 
+COMPACT_PATH = 'docs/experiments/data/0510-query-ledger.json'
+
+
+def compact(ledger):
+    clusters = {}
+    for cid in sorted(ledger):
+        entry = ledger[cid]
+        by = {}
+        for x in entry['exposures']:
+            line = f"{x['source']}: {x['role']}"
+            if x.get('decisions'):
+                line += f" ({','.join(x['decisions'])})"
+            by.setdefault(x['kind'], set()).add(line)
+        clusters[cid] = dict(members=entry['members'], **{k: sorted(v) for k, v in sorted(by.items())})
+    return dict(
+        experiment='0510',
+        built_by='scripts/analysis/query_ledger.py ledger, compacted: per cluster and kind, '
+                 'each distinct source path and role, with the NAS-scale decisions a sweep seed fed',
+        clusters=clusters,
+    )
+
+
+def cmd_compact(args):
+    data = compact(read_json(os.path.join(args.out, 'ledger.json')))
+    with open(os.path.join(args.repo, COMPACT_PATH), 'w') as f:
+        json.dump(data, f, indent=0, ensure_ascii=False)
+        f.write('\n')
+    print(f"{len(data['clusters'])} clusters -> {COMPACT_PATH}")
+
+
 def cmd_adviser(args):
     root = args.root
     m = read_json(os.path.join(root, 'work/s108/m.json'))['configurations']['v1-nas']
@@ -527,13 +573,14 @@ def cmd_adviser(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('command', choices=['clusters', 'ledger', 'adviser'])
+    ap.add_argument('command', choices=['clusters', 'ledger', 'adviser', 'compact'])
     ap.add_argument('--root', default=ROOT)
     ap.add_argument('--repo', default=REPO)
     ap.add_argument('--out', default=None)
     args = ap.parse_args(argv)
     args.out = args.out or os.path.join(args.root, 'work/s109/ledger')
-    dict(clusters=cmd_clusters, ledger=cmd_ledger, adviser=cmd_adviser)[args.command](args)
+    dict(clusters=cmd_clusters, ledger=cmd_ledger, adviser=cmd_adviser,
+         compact=cmd_compact)[args.command](args)
 
 
 if __name__ == '__main__':
