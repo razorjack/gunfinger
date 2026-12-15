@@ -36,6 +36,7 @@ mod pair_review;
 mod parts;
 mod passages;
 mod platform;
+mod positions;
 mod provenance;
 mod rarity;
 mod recall;

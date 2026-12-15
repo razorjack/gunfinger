@@ -971,7 +971,7 @@ notes "Session 108"; experiments 0485-0487. On branch
 ## 2026-12-15: session 109, a NAS-scale panel of new recordings
 
 Brief `docs/brief-109.md`, checklist `docs/session-109-checklist.md`,
-notes "Session 109"; experiments 0510-0513. On branch `s109-nas-panel`.
+notes "Session 109"; experiments 0510-0514. On branch `s109-nas-panel`.
 
 - The query ledger (`scripts/analysis/query_ledger.py`) reproduced the
   adviser's exposure count: 125 of 131 clusters of the new draws and 38
@@ -987,3 +987,23 @@ notes "Session 109"; experiments 0510-0513. On branch `s109-nas-panel`.
   for listening. No default changed.
 - Secondary (0514): under quota 40 the union's gain is +70 over A58;
   0.80..1.30 changes no confident detection.
+
+## 2026-12-15: session 110, the two engines' agreement on file and timing, disproved
+
+Brief `docs/brief-110.md`, checklist `docs/session-110-checklist.md`,
+notes "Session 110"; experiments 0520-0523. On branch
+`s110-agreement`, after an outside review of the record.
+
+- The clause G (a version 1 detection of 50 hits in 3 windows and a
+  ladder detection of 60 hits on the same file, 10 s shared, positions
+  within 0.100 s at both ends) was registered before any control. Its
+  replay on UnmixDB's open half reproduces the review's counts exactly:
+  2,838 whole plays against J's 2,379 (0520).
+- On the controls "J or G" accepts related versions that J does not:
+  The Nine's Evol Intent VIP on 9 queries of NAS sweep 2031 and 297
+  acceptances of related files on the shared panels, against clause A
+  alone there (0521). G ends (0523). None of the measured position and
+  speed differences separates related from right files (0522).
+- `--positions` (opt-in) writes each sweep and scan detection's place;
+  `scripts/analysis/agreement.py` scores reports by J, G0, G and the
+  ceiling. No default changed.
