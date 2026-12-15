@@ -412,4 +412,5 @@ wait in this session, until 10:35). 06:59: `MERGE-NOW`; master
 `check-2`; tmux `s112-mnas`, then both regressions,
 `merged-regress.sh`), logs `work/s112/logs/` (`m262.log`, `mnas.log`,
 `queue.log`); B2 on it afterwards (`work/s112/b2-merged.txt`). The
-merge's conflict resolutions are under review (Codex).
+merge's conflict resolutions are under review (Codex). 08:59: the checks
+after the merge pass (notes "Session 112"); nothing runs.

@@ -5654,15 +5654,34 @@ only. It followed the outside advice of 2026-12-15, now
 - Store digests (`work/s112/digests-end-s112-b.txt`) equal session 106's
   final ones.
 
+After the merge of master (`eca09bc`, sessions 109 and 110; every code
+conflict a field added on both sides, `counted` beside `placed`, both
+kept; session 109's panel arm given the quota, the D6 classification and
+`counted` under the union; documents in session order), reviewed (Codex,
+brief D10; two findings in the panel arm taken in `29e474f`):
+
+- step 1's replay again on the merged build `work/bin/s112-final/`
+  (07:04-08:39, `work/s112/replay-merged`): B2 holds as before, every
+  chain file equal and every total 0486's (`work/s112/b2-merged.txt`);
+- `scripts/check.sh` on `29e474f` passes (`exit 0`, 48:11;
+  `work/s112/logs/check-2.log`);
+- `regress session-78-linux --strict` (08:39-08:42) and `regress
+  session-78-linux-nas --strict` (08:42-08:59) with `s112-final` under
+  `work/regress.lock`: every report equal to its baseline's apart from
+  timing.
+
 ### Handoff for the next session
 
-1. Builds: `work/bin/s112-a/` (the code of `f566d29`; B1 and the replay)
-   and `work/bin/s112-b/` (with steps 3-4; B4-B5), digests in
+1. Builds: `work/bin/s112-final/` (the merge, `eca09bc`, before
+   `29e474f`, which changes the panel arm only; digests in
+   `work/s112/build-final.txt`); `s112-a` (the code of `f566d29`, B1 and
+   the first replay) and `s112-b` (`c359e89`, B4-B5 and the final checks
+   before the merge) were deleted, their digests kept in
    `work/s112/build-a.txt` and `build-b.txt`.
 2. Stores unchanged: this session only read `work/invariant/peaks-262`,
    `peaks-nas` and the ladder's NAS store.
-3. Data: `work/s112/replay/` (reports and `chains/`; renders and the
-   copied NAS index deleted), `off-*/` (B1), `b4/` (B4-B5),
+3. Data: `work/s112/replay/` and `replay-merged/` (reports and
+   `chains/`; renders and the copied NAS index deleted), `off-*/` (B1), `b4/` (B4-B5),
    `joint-old/` and `joint-new/`, `related-T3-44.txt` and
    `related-T3-38.txt` (0542), `fresh-final.txt`, `stage1-moved.txt`;
    scripts `b2.py`, `b45.sh`, `joint-new.sh`, the queues; logs
