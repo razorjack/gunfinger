@@ -196,8 +196,28 @@ difference, however small, drops it.
   session 106), which changes only confidence and is the same for
   both builds.
 
+- D4 (02:28). Timed runs go through `work/s111/cost.sh`: the process
+  starts on CPUs 12-15 and 28-31 (8 jobs build the index), and at each
+  `timing:` line the harness prints (then pauses 2 s) the wrapper moves
+  every thread to CPU 13 for one-thread searches or to CPUs 12-15 for
+  searches on several threads (`taskset -a -p`); the moves are logged
+  beside each run (`.pins`).
+- D5 (02:55). The chain lines of `--chain-windows` are written as the
+  searches finish, and each label holds the run's work directory, so
+  `work/s111/scripts/same_all.py` compares them per label with the work
+  directory's part removed, each line's text otherwise byte for byte.
+- D6 (03:05). Builds come from `git archive` of a commit
+  (`work/s111/build.sh NAME COMMIT [FEATURES]`), so that edits in the
+  worktree never enter a build. Builds: `s111-base` (`f1c6c8d`),
+  `s111-probe` (`e7157e4`, with the probes), `s111-A` (`d2ccc4c`,
+  change A), `s111-B` (`ff7415d`, changes A and B), `s111-probe-B`
+  (`ff7415d`, with the probes).
+- D7 (03:05). Change B is checked on top of change A only (the order the
+  profile gave); its effect alone is read from the profile and from the
+  cost of A against A and B.
+
 ## Running now
 
-- `s111-start` (02:12): start regressions under the lock, then the
-  base's identity panels (`work/s111/id.sh`); log
+- `s111-idAnas` (from 02:53): change A's NAS identity panels
+  (`work/s111/id.sh`, `BUILD=A PART=nas`); log
   `work/s111/logs/queue.log`.

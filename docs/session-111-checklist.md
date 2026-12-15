@@ -8,14 +8,14 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 
 - [x] Reading (CLAUDE.md's list as far as this session needs)
 - [x] Brief, checklist and `CLAUDE.md` committed
-- [~] Start regressions with `s111-base` (D1)
+- [x] Start regressions with `s111-base` (D1): both identical
 
 ## Steps
 
 - [x] 1. The bars (identity I-a, I-b; cost C1-C3) in the brief, committed
-- [ ] 2. The profile by stage (opt-in probes, reviewed); experiment 0530
-- [ ] 3. The changes, one at a time: reviewed, identity, timed
-- [ ] 4a. `later_gap_longer` against the ratio, exhaustive test
+- [x] 2. The profile by stage (opt-in probes, reviewed, `e7157e4`); experiment 0530
+- [~] 3. The changes, one at a time: reviewed, identity, timed (A `d2ccc4c`, B `ff7415d` committed)
+- [~] 4a. `later_gap_longer` against the ratio, exhaustive test (in `e7157e4`; note to write)
 - [ ] 4b. The pitch band census (opt-in), 262 seed 2026 and NAS seed 2031
 - [ ] 5. The outcome: roadmap, design note section 21
 - [ ] 6. Experiments 0530 and up, each written before the next
