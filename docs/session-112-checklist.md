@@ -29,5 +29,5 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   the scripts), 0542 (the cost on related versions)
 - [x] 9. Notes "Session 112", status; numbers check (review, D9);
   `scripts/check.sh`; both `regress --strict`; identity reports
-- [ ] 10. WORK-DONE; merge of master on MERGE-NOW; checks again;
-  READY-TO-MERGE
+- [x] 10. WORK-DONE; merge of master on MERGE-NOW (`eca09bc`); checks
+  again (B2 replay, `check.sh`, both regressions); READY-TO-MERGE
