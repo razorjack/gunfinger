@@ -229,6 +229,36 @@ Rules for this session:
   systems on the same render paths. The fixes do not touch the old
   conditions' renders or the whole panel's report path; the slice check
   is repeated with the committed build in the final checks.
+- **D9. The review of the scorer and the registration** (Codex
+  `gpt-6.2-sol`, high; started 07:40, while the scored runs ran and
+  before any scored output was read): seven findings, all taken.
+  (1) The scorer refuses any panel but the registered one (its
+  SHA-256) unless `--pilot` is given. (2) A level or ladder verdict can
+  leave answers only the invariant engine gives: each judged pair now
+  carries its gains, losses and ceiling (right under either system),
+  and the pooled count over both ranges and both ladders is named as
+  pooled. This clarifies the registration's "What each outcome means":
+  a family's verdict says which system answers more; the pair's gains
+  say what the invariant engine adds there, whatever the verdict. The
+  predictions, comparisons and margin are unchanged. (3) The scorer
+  checks each query's file, the rule's whole text and the index audit
+  (nothing left out, the whole collection and the corpus loaded), and
+  records the SHA-256 of every render searched. The default ladder's
+  report does not record `--ladder`; `panel.sh` passes none, so both
+  ladders (82 rungs) were searched. (4) D7's secondary report, if it
+  is made, is scored with `--x55-inside` and its judgements are marked
+  as from the secondary run. (5) Families show how many clusters
+  answered 0, 1 or 2 of their queries; errors count group (a) too; a
+  query without its seconds is refused. (6) Two citations are
+  narrowed: 0503's wide NAS sweep was of turntable plays at -20% to
+  +30%, so it supports the turntable family against the default ladder
+  directly and the key-locked family only by extension; its 28 against
+  22 on blends at 0 dB is the invariant engine alone against the joint
+  rule (ladder or clause B), under a label wider than 0307's
+  beatmatched row. (7) A comment and a split list were removed. The
+  registration commit `9ef80e6` named the review's model in its message,
+  which this session's rules forbid; history is not rewritten, and no
+  later commit names a model.
 
 ## The registration (written before the draw of the scored panel)
 

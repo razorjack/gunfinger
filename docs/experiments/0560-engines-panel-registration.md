@@ -17,14 +17,14 @@
 | control | level | 0307: 80 and 80 of 80 |
 | pitch ride of 2% | invariant | 0307: 80 against 24 |
 | pink noise at 0 dB SNR | invariant | 0307: 12 against 0 |
-| beatmatched blend, 0 dB | ladder | 0307: 20 against 28 (0503 points the other way: split record) |
+| beatmatched blend, 0 dB | ladder | 0307: 20 against 28 (0503, blends at 0 dB: the invariant engine alone 28 against the joint rule's 22: split record) |
 | beatmatched blend, -6 dB | invariant | 0307: 72 against 69; 0512 (plain blend, NAS): 147 against 138 of 160 |
 | key lock at -5%, +5% | level | 0307: 80 and 80 |
 | needle skip of 2 s | ladder | 0307: 0 against 31 |
 | turntable at +-10, +-15% | `x55` ahead | 0432: 240 against 235 of 240 |
 | key lock at +-10, +-15% | level with `x55` | 0432: 223 against 224 of 240 |
-| both beyond families, against `ladder` | invariant | 0503: 20 against 460 of 480 |
+| both beyond families, against `ladder` | invariant | 0503 (turntable, -20..+30%): 20 against 460 of 480; key lock by extension |
 
-Inside the range the comparison is `inv:U` against `ladder`; `wide:U` against `x55` is judged there only if the secondary run of D7 searches those conditions. Errors by session 109's groups (a)-(d) for every system; each confident (c) and (d) detection named for the user, no verdict written. Scoring: `scripts/analysis/engines_panel.py`.
+Inside the range the comparison is `inv:U` against `ladder`; `wide:U` against `x55` is judged there only if the secondary run of D7 searches those conditions. Each judged pair also gets its gains, losses and ceiling (right under either), which say what the invariant engine adds whatever the verdict (D9). Errors by session 109's groups (a)-(d) for every system; each confident (c) and (d) detection named for the user, no verdict written. Scoring: `scripts/analysis/engines_panel.py`.
 
 **Conclusion.** Registered: 100 new recordings in 100 clusters, 2,200 queries, four systems on the same renders. Rests on 100 distinct recordings and clusters, none of which has served as a query (D1).
