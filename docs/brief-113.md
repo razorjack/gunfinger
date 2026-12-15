@@ -312,7 +312,7 @@ For the seen data of step 3 there is no bar.
   `s113-fresh`: seed 2130, 64 mixes at 262 tracks: the ladder, version 1
   full, then S1 and S2 from the ladder's report; logs
   `work/s113/logs/fresh-*.log`; reports under `work/s113/fresh*/`.
-- D7 (07:20). The registered fresh run (0552) met F1-F3, but F1 rests
+- D7 (07:14). The registered fresh run (0552) met F1-F3, but F1 rests
   on the one gain version 1 made over the ladder there. A supplementary
   measurement, registered here before its mixes are drawn and **without
   a bar** (its F1-F3 figures are reported, not tested): seed 2131, 64
@@ -331,3 +331,19 @@ For the seen data of step 3 there is no bar.
   `work/s113/check.sh 1` in tmux `s113-check` (log
   `work/s113/logs/check-1.log`).
 - 08:17: `work/s113/regress.sh final1` in tmux `s113-regress` (both `regress --strict` under the lock, build `s113-b`); logs `work/s113/logs/final1-regress-*.log`. `check.sh` 1 passed (exit 0, 45:34).
+- 08:19: numbers check (Codex `gpt-6.2-sol`, high) of 0550-0555 and the summaries, running.
+- D8 (08:35). The numbers check (Codex `gpt-6.2-sol`, high; no fallback
+  needed) found every scorer output reproduced and 0550 and 0552
+  consistent; eight findings on wording and qualification, all taken,
+  none changing a result or a bar: "no gain under a confident play" now
+  reads "no gain's strongest I span mostly under confident plays" (151
+  lie partly there); S1's losses are described by the ladder's level
+  for the play (UnmixDB: 33 none, 18 weak, 3 possible), not as plays the
+  ladder did not detect; UnmixDB's gains are split by speed (S1 keeps
+  479 of 492 within 0.92-1.08, 6 of 47 outside; checked with
+  `work/s113/scripts/check-review.py`); the schedules reach the first
+  19 s of The Specialist's confident stretch in `razorjack-2003-03-29`
+  (2 windows, below I); the generated mixes index a few related
+  recordings (Clockwork and its Stakka remix); the postings shares are
+  quoted as measured (64.5-86.0%); 0554 gains the proportional analysis
+  estimate and S2's summed search 24.9 s; D7's time is its commit's.

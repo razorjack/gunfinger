@@ -5312,11 +5312,13 @@ work (windows, fingerprints, postings) is not.
 | Edge speeds 2131, 262 tracks (585) | 398 | 538 | 49 / 140, 17.0% | 140 / 140, 86.7% |
 
 - No arm accepted a file of group (c) or (d) anywhere; every accepted
-  entry is the played recording's (UnmixDB and generated mixes index no
-  related version).
+  entry is the played recording's (UnmixDB indexes no related version,
+  the generated mixes a few, such as Clockwork and its Stakka remix).
 - UnmixDB: all 478 gains of 0522's unsure class are kept by S1 (the
-  edges cost nothing there); S1's 54 losses are plays the ladder did
-  not detect (18 cut at an edge, 36 in gaps); postings read 25.4% (S1)
+  edges cost nothing there); S1's 54 losses are of the gap class (18
+  cut at an edge, 36 in gaps; the ladder has no detection of the file
+  for 33, a weak one for 18, a possible one away from version 1's span
+  for 3); within 0.92-1.08 S1 keeps 479 of 492; postings read 25.4% (S1)
   and 77.0% (S2) of the full search's; search time 21% and 50% (mean of
   the A B B A pair; load fell from 110 to 40 during the runs).
 - Fresh run: F1-F3 hold, F1 on the single gain the full search made.
@@ -5327,7 +5329,8 @@ work (windows, fingerprints, postings) is not.
   10,148 and read 3.4% of the postings (search 25 s against 532 s); the
   full search added no play, only four more files of Future Cut - The
   Specialist under the ladder's confident play in
-  `razorjack-2003-03-29`, which no schedule lists (0554).
+  `razorjack-2003-03-29`, which no schedule lists (they reach its
+  first 19 s only, where version 1 holds 2 windows; 0554).
 - The outcome (0555): S2 kept every gain measured (680 plays), at the
   share of the mix the ladder does not answer; nothing enters the
   product.

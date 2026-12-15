@@ -316,11 +316,11 @@ Each session takes the first item it can do without a pending decision.
     chosen from the ladder's report (`--stretches`, opt-in): S1 (the
     ladder's detections of 60 hits or more below confidence) and S2
     (everything its confident detections leave), padded 10 s. No gain
-    of the full search lay under a confident ladder play, so S2 kept all
-    680 measured (UnmixDB 539, fresh mixes 1, edge speeds 140) for
-    3-86% of the postings by how much the ladder leaves; S1 kept every
-    gain the ladder had half-found (UnmixDB 485 of 539 for 25% of the
-    postings) but 49 of 140 past 8%. The registered bars held on fresh
+    of the full search lay mostly under a confident ladder play, so S2
+    kept all 680 measured (UnmixDB 539, fresh mixes 1, edge speeds 140)
+    for 3-86% of the postings by how much the ladder leaves; S1 kept
+    479 of 492 UnmixDB gains within 0.92-1.08 (485 of 539 in all, 25%
+    of the postings) but 49 of 140 past 8%. The registered bars held on fresh
     seed 2130, F1 on one gain. No schedule accepted a file the full
     search did not.
     Next: the user's decision on quota 40 and on the wider range
@@ -846,7 +846,7 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   ladder does not answer confidently (S2) kept every gain measured (680
   plays) for the unanswered share of the mix (3.4% of the postings on
   the development mixes at NAS scale, 77% on UnmixDB); limited to the
-  ladder's unsure detections (S1) it keeps the gains inside the
+  ladder's unsure detections (S1) it keeps nearly all gains inside the
   ladder's speeds and a third past them. Next: the user's decision on a
   product use of J (0505) or of a second stage over S2 (0555: the
   analysis restricted to the stretches, the rule, an ADR); for titles,

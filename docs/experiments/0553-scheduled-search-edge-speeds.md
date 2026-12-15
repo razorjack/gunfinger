@@ -15,7 +15,7 @@
 | Search, s summed over mixes (one run each) | 64.4 | 13.9 | 62.4 |
 
 - **Every gain is a play at 8-10%**, and what decides S1 is the ladder's level for it. Of the 140: the ladder holds 49 as possible (a detection of the play's file below confidence), and S1 keeps all 49; it holds 51 as weak and 40 not at all, and S1 loses all 91 (82 wholly outside its windows, 9 cut at an edge). The ladder's confident plays at 8-10% (128 of 298) and within 6% (270 of 287) leave version 1 nothing to add.
-- **S2 keeps everything**: no gain lies under a confident ladder play, as on UnmixDB (0551). Here that costs 86% of the postings, because the ladder misses or doubts half the mix.
+- **S2 keeps everything**: no gain's strongest I span lies mostly under confident ladder plays (68 lie partly there), as on UnmixDB (0551). Here S2 searches 86.7% of the audio and reads 86.0% of the postings, because the ladder misses or doubts half the mix.
 - **No error.** Every accepted entry of every arm is the played recording's cluster. Read as the registered bars would read it (not a test, D7): S1 fails F1 (35% kept) with 17% of the audio; F3 holds for both.
 
 **Conclusion.** S1 finds what the ladder already half-found: inside the ladder's speeds that is nearly all of version 1's gain (0551, 0552), but past its edge the ladder's evidence falls under 60 hits or vanishes, and S1 keeps a third. S2 keeps every gain on every set measured, at a cost that rises with what the ladder misses (65% to 87% of the audio). Rests on 585 plays of **181 distinct recordings** (by duplicate cluster) in 64 mixes of one fresh seed, a single run.

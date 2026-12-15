@@ -1000,9 +1000,9 @@ notes "Session 113"; experiments 0550-0555. On branch
   (`scripts/analysis/schedule.py`): S1, its detections of 60 hits or
   more below confidence; S2, everything its confident detections leave;
   padded 10 s (0550).
-- No gain of the full search lay under a confident ladder play: S2 kept
+- No gain of the full search lay mostly under a confident ladder play: S2 kept
   all 680 gains measured, reading 77% of the postings on UnmixDB's open
-  half, 65% and 86% on fresh mixes, 3.4% on the development mixes at
+  half, 64% and 86% on fresh mixes, 3.4% on the development mixes at
   NAS scale. S1 kept 485 of 539 on UnmixDB (25% of the postings) and 49
   of 140 past 8% (0551-0554).
 - The registered bars held on fresh seed 2130, F1 on a single gain

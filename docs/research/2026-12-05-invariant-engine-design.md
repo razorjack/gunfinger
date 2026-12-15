@@ -843,20 +843,23 @@ harness's `--stretches`, with `--search-work` counting what a search
 reads).
 
 **What was measured** (0551-0555). Inside the ladder's speeds, S1
-keeps nearly everything version 1 adds: on UnmixDB's open half 485 of
-539 gains (all 478 where the ladder held a detection, the losses all
-plays the ladder did not detect) for a quarter of the postings; on
-fresh drum and bass mixes the one gain there, for 4.6%. Past the
-ladder's speed edge (plays at 8-10%) the ladder's evidence drops under
-60 hits or vanishes, and S1 keeps 49 of 140. S2 kept every gain on
-every set, because no gain lay under a confident ladder play; it reads
-65-87% of the postings, more where the ladder misses more.
+keeps nearly everything version 1 adds: on UnmixDB's open half 479 of
+the 492 gains within 0.92-1.08 (485 of 539 in all, for a quarter of
+the postings; its losses are plays the ladder did not detect or
+detected weakly or away from version 1's span); on fresh drum and bass
+mixes the one gain there, for 4.6%. Past the ladder's speed edge
+(plays at 8-10%) the ladder's evidence drops under 60 hits or
+vanishes, and S1 keeps 49 of 140. S2 kept every gain on every set,
+because no gain's span lay mostly under confident ladder plays; it
+reads 64-86% of the postings on those sets, more where the ladder
+misses more.
 On the three development mixes at NAS scale the ladder is confident
 over nearly all of each mix: S2 searched 4.2% of the audio and read
 3.4% of the postings (25 s of search against the full search's 532 s),
 and the full search found no play the ladder misses, only four more
 files of a play it already names, which a schedule that skips
-confident stretches does not list (0554).
+confident stretches does not list (it reached only their first 19 s;
+0554).
 
 **What it means for a second stage.** The invariant engine's gain over
 the ladder is not spread over the mix: it lies where the ladder is not
@@ -867,9 +870,10 @@ ladder covers most of the mix and S2 is small; on mixes the ladder
 handles poorly (other genres, damage, speeds past 8%) it is most of
 the mix. S1 is cheaper still but depends on the ladder having half-seen
 the play, which holds inside its speeds and fails past them. Neither
-schedule changes what can be wrong: every file the scheduled searches
+schedule changed what was wrong: every file the scheduled searches
 accepted, the full search accepted too, so a scheduled stage inherits
-the full search's exposure to related versions (§17, §20) unchanged.
+the full search's exposure to related versions (§17, §20), which these
+sets, with few related versions indexed, hardly test.
 The harness analyses the whole mix in every arm; a product stage would
 analyse only the stretches, which these runs estimate in proportion to
 the audio and do not measure.
