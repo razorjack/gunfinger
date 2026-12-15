@@ -92,9 +92,12 @@ anything else:
    `docs/session-106-checklist.md`), session 107's (0500
    and up: the ladder's pair hashes counted at the invariant engine's
    alignments, and a joint rule; `docs/brief-107.md`,
-   `docs/session-107-checklist.md`) and session 108's
+   `docs/session-107-checklist.md`), session 108's
    (`docs/brief-108.md`, `docs/session-108-checklist.md`, experiments
-   0485 and up: the union "A58 or T3" on fresh seeds);
+   0485 and up: the union "A58 or T3" on fresh seeds) and session 110's
+   (`docs/brief-110.md`, `docs/session-110-checklist.md`, experiments
+   0520 and up: the two engines' agreement on file and timing, tested
+   to disprove it; `--positions`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
