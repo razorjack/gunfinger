@@ -230,8 +230,9 @@ Rules for this session:
   conditions' renders or the whole panel's report path; the slice check
   is repeated with the committed build in the final checks.
 - **D9. The review of the scorer and the registration** (Codex
-  `gpt-6.2-sol`, high; started 07:40, while the scored runs ran and
-  before any scored output was read): seven findings, all taken.
+  `gpt-6.2-sol`, high; started about 07:36 and finished by 07:39,
+  while the panel's renders were made and before any of its queries was
+  searched): seven findings, all taken.
   (1) The scorer refuses any panel but the registered one (its
   SHA-256) unless `--pilot` is given. (2) A level or ladder verdict can
   leave answers only the invariant engine gives: each judged pair now
@@ -365,5 +366,5 @@ come from the YouTube archivists' folders, 8 from the scene releases,
   `work/s114/logs/queue.log` (lines "queue-invariant done",
   "queue-ladder done", "panel done"); reports under
   `work/s114/panel/reports/`, chain lines `work/s114/panel/chains/`.
-- From 07:40: the review of the scorer and the registration (Codex
-  `gpt-6.2-sol`, high).
+- Done by 07:39: the review of the scorer and the registration (D9).
+- Renders done 07:34-07:39; the two queues started 07:39.
