@@ -32,6 +32,24 @@ H reaches S scaled hits when 20 x H >= S x quota.
   U    T3 or W2
   AT   A58 or T3 (session 108)
 
+What a replay can certify. Sweeps, `robust`, generated mixes and UnmixDB
+keep every detection with its chain, so a rule is replayed on all of
+them: a play or query is right when any of its detections passes, so a
+lower-total chain that passes beside a higher one that fails is counted
+(test `test_a_lower_chain_that_passes_beside_a_higher_that_fails`). For
+a track, a scan replay reads only the strongest credited detection by
+hits (`strongest_credited`), though the invariant engine's scan report
+keeps every detection: a weaker credited detection that passes is not
+seen, and the strongest may lack the windows a rule asks for, so its
+identified tracks are a lower bound under every rule. Its wrong entries
+are replayed on `false_candidates`, which for the invariant engine holds
+every detection that matches no track.
+
+A protocol row's `related` counts the shared panels' queries with the
+played file left out on which some detection of a related version
+passes, each query once; `related_by_panel` splits it by panel and
+`shared_queries` gives each panel's number of such queries.
+
 Under AT the rows of classed sweeps and scans and of the protocol and
 `robust` also list `newly`: the detections it makes confident that A58
 does not, other than right answers (class (ii) and (iii) with the
@@ -344,10 +362,13 @@ def eval_classed(cand, setting, queries, quota, own):
 
 # The 262-track protocol and generated mixes.
 
-def mix_queries(report, lines, clusters):
-    """Per play of each mix its cluster's detections overlapping it (brief
-    when the truth spans under 40 s), and per mix the detections
-    overlapping no play of their cluster."""
+def mix_queries(report, lines, clusters, pairs=None):
+    """Per play of each mix the detections overlapping it of its cluster or
+    of a file judged to carry its title (ADR 0022, as the harness's mix
+    scoring credits them; brief when the truth spans under 40 s), and per
+    mix the detections overlapping no play they match. `pairs` are the
+    same-title judgments (`same_titles()` when not given)."""
+    pairs = same_titles() if pairs is None else pairs
     out = []
     by_stem = {}
     for line in lines:
@@ -370,14 +391,17 @@ def mix_queries(report, lines, clusters):
         pool = [det_of(d, dets[k]) | dict(start_seconds=d['start_seconds'], end_seconds=d['end_seconds'])
                 for k, d in unique.items()]
         truths = [p['truth'] for p in mm['score']['plays']]
-        for position, t in enumerate(truths, 1):
-            k = clusters.key(t['asset'])
-            mine = [dict(d, right=True) for d in pool if clusters.key(d['asset']) == k and rc.overlaps(d, t)]
+        accepted = []
+        for t in truths:
+            recording = members(clusters, t['asset'])
+            accepted.append(recording | credited(pairs, clusters, recording))
+        for position, (t, files) in enumerate(zip(truths, accepted), 1):
+            mine = [dict(d, right=True) for d in pool if d['asset'] in files and rc.overlaps(d, t)]
             out.append(dict(panel='mixes', held_out=t['held_out'], dets=mine, mix=mm['mix']['name'],
                             position=position, asset=t['asset'],
                             brief=t['end_seconds'] - t['start_seconds'] < BRIEF))
         wrong = [dict(d, right=False) for d in pool
-                 if not any(clusters.key(t['asset']) == clusters.key(d['asset']) and rc.overlaps(d, t) for t in truths)]
+                 if not any(d['asset'] in files and rc.overlaps(d, t) for t, files in zip(truths, accepted))]
         out.append(dict(panel='mixes-wrong', held_out=True, dets=wrong, mix=mm['mix']['name'], position=None))
     return out
 
@@ -407,13 +431,29 @@ def external_queries(report, lines, truth_path):
     return out
 
 
-def same_titles():
-    pairs = []
-    with open(os.path.join(ROOT, 'docs', 'same-titles.txt')) as f:
-        for line in f:
-            parts = line.rstrip('\n').split('\t')
-            if parts[0] == 'same-title' and len(parts) == 3:
-                pairs.append((parts[1], parts[2]))
+def same_titles(path=None):
+    """The same-title judgments of `docs/same-titles.txt` (or `path`), read
+    as `titles.rs` reads them: a line that is neither blank, a comment nor
+    a judgment of two different files, each judged once, is an error."""
+    path = path or os.path.join(ROOT, 'docs', 'same-titles.txt')
+    if not os.path.exists(path):
+        sys.exit(f'{path}: no same-title judgments; run from the main checkout or set GUNFINGER_ROOT')
+    return parse_same_titles(open(path).read(), path)
+
+
+def parse_same_titles(text, where):
+    pairs, seen = [], {}
+    for number, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        parts = line.split('\t')
+        if parts[0].strip() != 'same-title' or len(parts) != 3:
+            sys.exit(f'{where}, line {number}: `same-title` and two files, separated by tabs')
+        a, b = parts[1], parts[2]
+        if a == b or tuple(sorted((a, b))) in seen:
+            sys.exit(f'{where}, line {number}: {a} and {b} are the same file or judged already')
+        seen[tuple(sorted((a, b)))] = number
+        pairs.append((a, b))
     return pairs
 
 
@@ -434,13 +474,14 @@ def members(clusters, asset):
 ROBUST_LABEL = re.compile(r'/([^/]+)/(\d{3})-(\d+\.\d{3})\.[A-Za-z0-9]+$')
 
 
-def robust_queries(report, lines, clusters, rule):
+def robust_queries(report, lines, clusters, rule, pairs=None):
     """`robust`'s queries with every detection, by role as the harness
     gives them (own, same title, the blend's partner, other); every own
     detection is kept. The report's best and strongest wrong figures, and
     its confident flag under the run's rule (hits in 3 windows), are
-    checked."""
-    pairs = same_titles()
+    checked. `pairs` are the same-title judgments (`same_titles()` when
+    not given)."""
+    pairs = same_titles() if pairs is None else pairs
     by = {}
     for line in lines:
         m = ROBUST_LABEL.search(line['label'] or '')
@@ -527,7 +568,7 @@ def protocol_queries(work, chain_dir, cluster_files, rule):
 
 def eval_protocol(cand, setting, queries, quota, own):
     counts = fresh_counts() | dict(wrong=0, robust_wrong=0, related=0, brief=0, brief_own=0, brief_A58=0, plays=0)
-    panels, conditions, new = {}, {}, []
+    panels, conditions, new, related, shared = {}, {}, [], {}, {}
     for query in queries:
         p = query['panel']
         ok = lambda d, c=cand, s=setting: passes(c, s, d, quota, own)  # noqa: E731
@@ -536,7 +577,10 @@ def eval_protocol(cand, setting, queries, quota, own):
                 new.append(named(d, quota, role='same title', query=d['query'], condition=query['condition'],
                                  number=query['number'], speed=query['speed']))
         if p.startswith('shared'):
-            counts['related'] += any(ok(d) for d in query['dets'] if d['role'] == 'related')
+            named_related = any(ok(d) for d in query['dets'] if d['role'] == 'related')
+            counts['related'] += named_related
+            related[p] = related.get(p, 0) + named_related
+            shared[p] = shared.get(p, 0) + 1
             continue
         rights = [d for d in query['dets'] if d['right']]
         if not query['held_out']:
@@ -554,8 +598,9 @@ def eval_protocol(cand, setting, queries, quota, own):
                     counts['brief_A58'] += any(passes('A58', 58, d, quota, own) for d in rights)
         wrong = sum(1 for d in query['dets'] if not d['right'] and ok(d))
         counts['robust_wrong' if p == 'robust' else 'wrong'] += wrong
-    out = with_kept(counts) | dict(by_panel={k: with_kept(v) for k, v in panels.items()},
-                                   robust_by_condition={k: with_kept(v) for k, v in conditions.items()})
+    out = with_kept(counts) | (dict(related_by_panel=related, shared_queries=shared) if shared else {}) | dict(
+        by_panel={k: with_kept(v) for k, v in panels.items()},
+        robust_by_condition={k: with_kept(v) for k, v in conditions.items()})
     return out | dict(newly=new) if cand == 'AT' else out
 
 
@@ -577,7 +622,7 @@ def eval_mixes(cand, setting, queries, quota, own):
 def build(config):
     c = load(config)
     configs = c['configurations']
-    rel = rc.classes_module().Relations()
+    rel = rc.classes_module().Relations.under(ROOT)
     data = {}
     for name, cfg in configs.items():
         data[name] = dict(calibration=classed_runs(rel, cfg['calibration']) if 'calibration' in cfg else [])

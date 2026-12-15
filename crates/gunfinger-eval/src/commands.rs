@@ -562,8 +562,23 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
 }
 
 /// Makes the invariant variant and rule the options name this process's
-/// (`invariant::variant`); without them nothing is chosen.
-fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
+/// (`invariant::variant`); without them nothing is chosen. A command
+/// levels the engine's detections when it runs or reads them under
+/// `--engine invariant` (not `query-cost`, which times searches), and
+/// `invariant-nas` when it sweeps or scans.
+fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), String> {
+    let levels = match command {
+        Command::InvariantNas(args) => matches!(
+            args.run,
+            invariant_scale::Run::Sweep { .. } | invariant_scale::Run::Scan { .. }
+        ),
+        _ => harness.search.engine == Engine::Invariant && command.name() != "query-cost",
+    };
+    let levels = if levels {
+        crate::invariant::variant::Levels::Detections
+    } else {
+        crate::invariant::variant::Levels::Nothing
+    };
     let design = match &harness.search.invariant_variant {
         Some(names) => Some(crate::invariant::variant::design(names)?),
         None => None,
@@ -575,7 +590,7 @@ fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
     if let Some(text) = &harness.search.invariant_speeds {
         crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
     }
-    crate::invariant::variant::choose(design, rule)
+    crate::invariant::variant::choose(design, rule, levels)
 }
 
 /// `a, b and c`.
@@ -606,7 +621,7 @@ fn choose_ladder_count(harness: &Harness, command: &Command) -> Result<(), Strin
 
 pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), String> {
     check_global_options(harness, &command)?;
-    choose_invariant_variant(harness)?;
+    choose_invariant_variant(harness, &command)?;
     choose_ladder_count(harness, &command)?;
     if let Some(path) = &harness.search.chain_windows {
         crate::chain_windows::open(path)?;

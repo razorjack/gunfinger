@@ -24,6 +24,7 @@ use serde::{Deserialize, Serialize};
 use crate::clusters::Clusters;
 use crate::invariant::in_place::{Records, search_either, searched_with};
 use crate::invariant::ladder_count::{self, LadderCount};
+use crate::invariant::variant::{Made, Panel};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::platform::Platform;
@@ -366,6 +367,10 @@ pub struct RobustReport {
     /// (`stereo::QueryChannels`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub query_channels: Option<String>,
+    /// Under `--engine invariant`, how the report was made
+    /// (`variant::Made`, brief 112).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub invariant: Option<Made>,
     pub rows: Vec<Row>,
     pub queries: Vec<QueryResult>,
 }
@@ -608,6 +613,20 @@ pub fn run(
         .into_iter()
         .collect::<Result<Vec<QueryResult>, String>>()?;
     let rows = summarise(&conditions, &queries);
+    let invariant = match invariant {
+        Some(_) => {
+            let panel = panels.join(format!("sweep-seed-{seed}.json"));
+            Some(Made::of_run(
+                &if only.is_empty() {
+                    String::from("robust's conditions")
+                } else {
+                    format!("robust's conditions: {}", only.join(", "))
+                },
+                Panel::file(&panel)?,
+            ))
+        }
+        None => None,
+    };
     Ok(RobustReport {
         seed,
         ladder: ladder_name.to_owned(),
@@ -616,6 +635,7 @@ pub fn run(
         indexed_assets: index.assets().len(),
         query_channels: (query_channels != QueryChannels::Downmix)
             .then(|| query_channels.name().to_owned()),
+        invariant,
         rows,
         queries,
     })

@@ -603,12 +603,14 @@ fn made_as_now(report: &serde_json::Value, engine: Engine, now: &Made) -> Result
                 .get("invariant")
                 .and_then(|made| serde_json::from_value(made.clone()).ok());
             match made {
-                Some(made) if &made == now => {
+                Some(made) if made.levels_as(now) => {
                     counted_everywhere(report, gunfinger_core::confidence::invariant_rule())
                 }
                 Some(made) => Err(format!(
-                    "made under {} with {}, and these options give {} with {}: give the --invariant-variant and --invariant-rule it was made with",
-                    made.profile, made.rule, now.profile, now.rule
+                    "made under {}, and these options give profile {} with {}: give the --invariant-variant and --invariant-rule it was made with",
+                    made.describe(),
+                    now.profile,
+                    now.rule
                 )),
                 None => Err(String::from(
                     "it records no profile or rule (a report from before session 96), so it cannot be levelled as it was made",
@@ -999,6 +1001,10 @@ mod tests {
         let made = |profile: &str, rule: &str| Made {
             profile: profile.to_owned(),
             rule: rule.to_owned(),
+            quota: None,
+            speeds: None,
+            playback: None,
+            panel: None,
         };
         let now = made("version 1", "50 hits");
         let invariant = |recorded: Option<&Made>| {
@@ -1019,6 +1025,15 @@ mod tests {
         assert!(made_as_now(&invariant(None), Engine::Invariant, &now).is_err());
         assert!(made_as_now(&invariant(Some(&now)), Engine::Ladder, &now).is_err());
         assert!(made_as_now(&ladder, Engine::Invariant, &now).is_err());
+        // A report from before session 112 records no quota, speeds,
+        // playback or panel, and this one records them where `now` does
+        // not: each is levelled again by its profile and rule alone.
+        let recorded = Made {
+            quota: Some(20),
+            playback: Some(String::from("mixes")),
+            ..made("version 1", "50 hits")
+        };
+        assert!(made_as_now(&invariant(Some(&recorded)), Engine::Invariant, &now).is_ok());
     }
 
     #[test]

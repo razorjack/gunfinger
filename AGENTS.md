@@ -287,9 +287,15 @@ half-bin|key-lock` plays the panel at the half-bin speeds or key-locked,
 for either engine (brief 91). `invariant::variant` names the engine's
 profiles: without options, version 1; the global `--invariant-variant
 NAMES` measures version 0 (`v0`) or a variant (reports under
-`reports/engine-invariant/variant-NAMES/`), under version 0's rule
-unless the design is version 1's, `--invariant-rule`
-sets the rule it is measured under, and `event-survival --variants`
+`reports/engine-invariant/variant-NAMES/`), each under its own rule
+(version 0's, version 1's) where it has one, `--invariant-rule`
+sets the rule it is measured under (a design with no rule of its own
+needs it wherever its detections are levelled; `a58-or-t3-44` is the
+union "A58 or T3-44" at the profile's quota, `confidence::Union`, whose
+counted windows `chain_windows` gives every invariant detection; brief
+112), every invariant report records how it was made
+(`variant::Made`: profile, quota, speeds, playback, rule, panel), and
+`event-survival --variants`
 screens several beside version 0, under speed and under five damages
 (briefs 93 and 101); `quota-N` sets the reference's quota per second (brief 98),
 which an invariant index records and its search checks; the global

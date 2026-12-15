@@ -29,6 +29,7 @@ use gunfinger_core::store::{PeakRecord, PeakStore, Stored};
 use serde::Serialize;
 
 use crate::clusters::Clusters;
+use crate::invariant::variant::{Made, Panel};
 use crate::manifest::{Referable, Set, load_set};
 use crate::rng::Rng;
 use crate::scan::{LeaveOut, left_out};
@@ -619,6 +620,8 @@ pub struct InvariantSweep {
     pub design: String,
     pub profile: String,
     pub rule: String,
+    /// How the report was made (`variant::Made`, brief 112).
+    pub invariant: Made,
     #[serde(flatten)]
     pub sweep: SweepReport,
     pub margin: Margin,
@@ -636,6 +639,14 @@ pub struct InvariantSweep {
     /// query's one thread beside its search.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mean_ladder_count_seconds: Option<f64>,
+}
+
+/// How a sweep's queries were played, as its reports record it.
+fn sweep_playback(speeds: Speeds) -> String {
+    let name = clap::ValueEnum::to_possible_value(&speeds)
+        .map(|value| value.get_name().to_owned())
+        .unwrap_or_default();
+    format!("sweep --speeds {name}")
 }
 
 /// How far the right answers' evidence lies above the rest's, as
@@ -802,6 +813,14 @@ pub fn sweep_on(
         design: variant::design_label(),
         profile: variant::profile_label(),
         rule: gunfinger_core::confidence::invariant_rule().to_string(),
+        invariant: Made::of_run(
+            &sweep_playback(options.speeds),
+            Panel::file(
+                &options
+                    .panels
+                    .join(format!("sweep-seed-{}.json", options.seed)),
+            )?,
+        ),
         margin: margin(&queries),
         mean_fingerprints: mean(&|answer| answer.fingerprints as f64),
         mean_analysis_seconds: mean(&|answer| answer.analysis_seconds),
@@ -971,6 +990,8 @@ pub struct InvariantScan {
     pub design: String,
     pub profile: String,
     pub rule: String,
+    /// How the report was made (`variant::Made`, brief 112).
+    pub invariant: Made,
     pub duration_seconds: f64,
     /// Labels of the tracks whose whole clusters were left out of the
     /// index, and the files left out.
@@ -1151,6 +1172,7 @@ pub fn scan_on(
         design: variant::design_label(),
         profile: variant::profile_label(),
         rule: gunfinger_core::confidence::invariant_rule().to_string(),
+        invariant: Made::of_run("the set's recording", Panel::set(set_name)),
         duration_seconds,
         left_out_tracks,
         left_out_assets: left_out_assets.into_iter().collect(),

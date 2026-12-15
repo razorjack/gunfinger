@@ -25,6 +25,7 @@ use crate::clusters::Clusters;
 use crate::files::read_json;
 use crate::invariant::in_place::{InPlace, Records, search_either, searched_with};
 use crate::invariant::ladder_count::{self, LadderCount};
+use crate::invariant::variant::{Made, Panel};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::render::{
@@ -1369,7 +1370,7 @@ pub struct MixesReport {
     /// Under `--engine invariant`, the profile and rule the detections were
     /// made under (session 96).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub invariant: Option<crate::invariant::variant::Made>,
+    pub invariant: Option<Made>,
     pub indexed_assets: usize,
     pub mixes: Vec<MixResult>,
     /// With `Options::residual`: the cases of proposal 4's pilot.
@@ -1839,6 +1840,32 @@ pub fn run(
             Some(residual::run(&planned, &results, &context)?)
         }
     };
+    let invariant = if options.ladder_name == crate::invariant::in_place::INVARIANT {
+        let kind_name = clap::ValueEnum::to_possible_value(&kind)
+            .map(|value| value.get_name().to_owned())
+            .unwrap_or_default();
+        let mut playback = format!("mixes --kind {kind_name}");
+        if let Some(label) = playing.label() {
+            playback.push_str(&format!(" --playing {label}"));
+        }
+        if let Some(fault) = options.kind.stereo_fault() {
+            playback.push_str(&format!(" --stereo-fault {}", fault.name()));
+        }
+        if kind.beatmatches() {
+            let shared = Panel::file(&options.panels.join(SHARED_PANEL))?;
+            playback.push_str(&format!(
+                ", drawing on {} (sha256 {})",
+                shared.name,
+                shared.sha256.unwrap_or_default()
+            ));
+        }
+        let panel = options
+            .panels
+            .join(format!("sweep-seed-{}.json", options.seed));
+        Some(Made::of_run(&playback, Panel::file(&panel)?))
+    } else {
+        None
+    };
     Ok(MixesReport {
         seed: options.seed,
         kind,
@@ -1851,8 +1878,7 @@ pub fn run(
         stereo_fault: options.kind.stereo_fault().map(Fault::name),
         playing: playing.label().map(str::to_owned),
         ladder: options.ladder_name.to_owned(),
-        invariant: (options.ladder_name == crate::invariant::in_place::INVARIANT)
-            .then(crate::invariant::variant::Made::now),
+        invariant,
         indexed_assets: index.assets().len(),
         mixes: results,
         residual,

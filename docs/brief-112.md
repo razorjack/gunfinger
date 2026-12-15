@@ -253,8 +253,124 @@ written.
   counted correctly, and no change of any report's bytes with the
   setting off by reading. Build `work/bin/s112-a/` (`gunfinger-eval`
   `bbe3b09f...`).
+- **D5 (04:10): what invariant reports record of their configuration
+  (step 3).** `variant::Made` keeps `profile` and `rule` and gains
+  `quota`, `speeds` (the design's range, or the ladder's 0.92..1.08),
+  `playback` (how the queries were played: `sweep --speeds NAME`,
+  robust's conditions and `--only`, `mixes --kind K [--playing L]`, the
+  truth file's mixes, the set's recording) and `panel` (its name and,
+  for a file, its SHA-256: the sweep's `panels/sweep-seed-N.json`, the
+  truth file, the shared plan). Sweep, scan, `robust`, `mixes`,
+  `external-mixes` and `shared` reports under `--engine invariant` write
+  it; the new fields are optional, so reports made before still parse.
+  Whether one can be levelled again is a separate matter: `seconds` and
+  `rescore` need its profile and rule, which `external-mixes`, `robust`
+  and `shared` reports from before session 112 do not record, so those
+  are refused. `seconds` and `rescore` level a report when its profile and
+  rule match the options' (`Made::levels_as`); the other fields describe
+  the run and are shown in the refusal (`Made::describe`). No ladder
+  report and no report of the default engine changes.
+- **D6 (04:10): designs without a rule of their own.** Version 1's
+  design is measured under the default (50/45) and version 0's under
+  `INVARIANT_RULE_VERSION_0` (40/35), as before. Any other design (quota
+  40 among them) used to borrow version 0's 40/35 silently; a command
+  that levels its detections now fails and asks for `--invariant-rule`,
+  naming the rules measured so far, because quota 40's rule differs with
+  the library's size (100 at 262 tracks, 128 at NAS scale; 0411, 0413).
+  Commands that level nothing (`query-cost`, `invariant-nas` other than
+  `sweep` and `scan`, ladder commands) are unaffected.
+  `scripts/invariant-protocol.sh` passes `--invariant-rule 40,35` for
+  such designs in its calibration steps, which is the rule they ran
+  under before, so its reports keep their numbers.
+- **D7 (04:10): the scripts (step 4).** `window_rule.py` credits a mix's
+  play found under a file judged to carry its title, as the harness
+  does; on session 108's fresh reports the table is unchanged (the
+  mixes rows stay 143 and 145 indexed plays, 63 and 65 brief, 0 wrong).
+  Session 96's classes moved to `scripts/analysis/relation_classes.py`;
+  `rule_candidates.py stage1` reproduces every line of session 102's
+  `work/s102/stage1.txt` (the lines added since, "against 50" and
+  `by_run`, beside), and `window_rule.py table` reproduces session 108's
+  `work/s108/fresh.txt` byte for byte. Session 107's `joint.py` and
+  `unmix_joint.py` became `scripts/analysis/joint_rule.py`, whose every
+  join is by key and fails on a missing or duplicate row or a count list
+  of another length; its eight JSON outputs on 0503's reports equal the
+  old script's byte for byte, and the UnmixDB table equals 0504's,
+  with the band "past 8%, within 0.80-1.30" counted directly (86 plays,
+  pair 21, as 0504 states; the old script banded by distance from 1).
+  `ladder_count.rs`: a decoy's `near` count now leaves out the windows
+  outside the recording, as its `exact` count does; the aligned counts
+  and every decoy's `exact` are unchanged, and no number of 0500-0505
+  reads a decoy's `near`. `scripts/invariant-protocol.sh` writes each
+  step's command beside its log and skips a step only when its log ends
+  `exit 0` under the same command, and checks that every report the
+  table reads exists and records the profile and rule before it scores
+  (`invariant_protocol.py --check-complete`).
+
+- **D8 (04:40): steps 3 and 4's review (Codex `gpt-6.2-sol`, high).**
+  Taken before commit:
+  - The protocol's completeness check: it read the expected draws from
+    the report itself. It now holds the protocol's fixed sizes (80 draws
+    per sweep at every speed of its kind, each once; `robust` 65 rows of
+    50 queries with 650 held out, each once; each scan's tracks; each
+    shared panel's results per index), checked against sessions 105's
+    reports of both profiles. Sweeps and scans from before session 112
+    are checked on their top-level profile and rule. The seconds must
+    have been made with `--invariant-rule RULE` (read from the step's
+    `.cmd`). The check writes each report's SHA-256 to `checked.sha256`,
+    and the table refuses a report that changed since.
+  - The calibration rule of the protocol for a profile spelled other than
+    `v1` (for example `query-dense`, version 1's design) would have been
+    forced to 40,35. The shell now asks the build: it passes 40,35 only
+    when the harness refuses the design without a rule (a probe:
+    `calibrate --set no-such-set`, which writes no file), so an older
+    build runs as before. On build `s112-b` the probe is refused for
+    `query-dense+quota-40` alone among `v1`, `v0`, `query-dense`,
+    `query-dense+quota-20` and `query-dense+quota-40`.
+  - `joint_rule.py`: both reports of a panel must have the same seed and
+    the same queries or plays (an extra ladder query, a duplicate
+    invariant query, another file or held-out flag under the same key,
+    a mix's play at another time, a mix missing from both reports are
+    refused); `robust` refuses a detection of 10 hits or more without
+    its ladder count. The ladder counts stay joined by position, which
+    the report format requires; the docstring says so, and names 0503's
+    two crediting conventions it keeps. The band's ends are inclusive
+    (1.08 was "past 8%" in floating point; no UnmixDB play lies on an
+    end, so nothing moves). On 0503's and 0504's reports the outputs are
+    unchanged.
+  - `window_rule.py` reads `docs/same-titles.txt` as `titles.rs` does
+    (comments, blank lines, the keyword trimmed, a malformed or repeated
+    judgment an error). Its note on scans now states what a scan replay
+    reads (the strongest credited detection per track; wrong entries on
+    every unmatched detection).
+  - Mixes reports record a stereo fault and, for kinds that draw on the
+    shared-material panel, that panel's file and SHA-256 in `playback`.
+  - Both test files call `unittest.main()` at their end.
+  Not taken, with the reason:
+  - Panel digests are taken by reading the file again after it was
+    parsed. The panels and truth files are never rewritten during a run
+    (committed panels do not change; the sweep panels are written once
+    per work directory), so the two reads agree in practice; hashing the
+    parsed bytes would touch every loader.
+  - Pre-existing and outside this session's acceptance test: `gaps` and
+    `self-match` level an invariant report made under one rule in hits
+    with the process's rule, `calibrate` selects samples with today's
+    rule, and a detection whose `invariant` flag was lost would be
+    levelled as ladder evidence. Recorded for a later session.
+  - The decoy test exercises `counted` with a window mask; the mask that
+    `count` passes is `inside`, the same vector that filters `exact`.
 
 ## Running now
 
-03:15: the base build (`target/`, log
-`work/s112/logs/build-base.log`).
+03:47: queues `s112-q262` (B1 identity runs, done at 04:54; then the
+262-track replay) and `s112-qnas` (the NAS replay), log
+`work/s112/logs/queue.log`, reports in `work/s112/off-*` and
+`work/s112/replay`. 05:05: a background wait runs `work/s112/b45.sh`
+(B4 and B5, build `s112-b`) after the replay's mixes, log
+`work/s112/logs/b45.log` (done 05:06, B4-B5 hold). 05:21: `cargo test`
+of the steps 3-4 code in tmux `s112-test`, log
+`work/s112/logs/test-b.log` (a first run in the background reached the
+30-minute limit in the end-to-end tests and was stopped). 06:10: the
+replay is done (B2 holds, `work/s112/b2.txt`); final checks with build
+`s112-b` in tmux `s112-final` (`work/s112/final.sh`: both regressions
+under the lock, the identity reports, store digests), log
+`work/s112/logs/final.log`; the numbers check (Codex) running.

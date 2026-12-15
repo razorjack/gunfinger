@@ -132,6 +132,10 @@ pub struct SharedReport {
     pub blend_partner: Option<Partner>,
     pub scenarios: Vec<Scenario>,
     pub results: Vec<QueryResult>,
+    /// Under `--engine invariant`, how the report was made
+    /// (`variant::Made`, brief 112), set by the command.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invariant: Option<crate::invariant::variant::Made>,
 }
 
 /// One query searched against one index.
@@ -348,6 +352,7 @@ pub fn run(
         blend_partner: plan.blend_partner.clone(),
         scenarios: plan.scenarios.clone(),
         results,
+        invariant: None,
     })
 }
 
