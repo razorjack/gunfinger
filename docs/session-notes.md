@@ -5456,15 +5456,18 @@ runs had CPUs 12-15 and 28-31 alone, one-thread searches pinned to CPU
   feature `search-profile` of `gunfinger-core` (forwarded by
   `gunfinger-eval`); without it nothing is compiled. A probed run writes
   `search-profile.json` into its work directory
-  (`gunfinger-eval/src/invariant/search_profile.rs`). `scripts/check.sh`
-  also runs clippy with the feature.
+  (`gunfinger-eval/src/invariant/search_profile.rs`); it refuses a
+  `--chain-windows` path spelled as the profile's at the start, and at
+  the end it does not write the profile over the chain file (compared
+  by device and inode). `scripts/check.sh` also runs clippy with the
+  feature.
 - The NAS command's `cost` arm records each query's search seconds
   (median and 95th percentile beside the mean), takes `--threads
   one|every|both` and `--also-speeds RANGE` (several ranges timed on
   one index), and pauses 2 s at each `timing:` line so a wrapper can pin
   the threads.
-- Three cuts to the search, each giving the base's lines, chains and
-  detections (0532): A, a span table (`lines::SpanTable`): no hit is
+- Three cuts to the search, each giving the base's reports and the
+  chain lines of its detections (0532): A, a span table (`lines::SpanTable`): no hit is
   made of a posting whose spans no slope admits; B, clusters of offsets
   that cannot win are not scored; C, each slope's admitted hits listed
   once from the table (`lines::BySlope`). The old fit stays in the tests
@@ -5474,8 +5477,13 @@ runs had CPUs 12-15 and 28-31 alone, one-thread searches pinned to CPU
   against the predicate for every pair of spans, the fit against the
   oracle on tie fixtures and seeded groups.
 - Reviews: Codex `gpt-6.2-sol` (high) for each step's code before its
-  commit (the probes, A, B, C, the census) and for the numbers; every
-  finding taken. No fallback was needed.
+  commit (the probes, A, B, C, the census) and for the numbers, every
+  finding taken; for the merge and the two fixes of the profile's write
+  that followed it (brief D13). Not taken, from the last review: the
+  profile write can still meet the chain file if a directory is renamed
+  during the run, and like every report `write_json` follows a link
+  planted at the profile's path; both need someone changing the work
+  directory under a running probed build. No fallback was needed.
 
 ### Results
 
@@ -5531,13 +5539,32 @@ other sessions' CPUs (`work/s111/final.sh`):
 - `scripts/check.sh` green at `e5b9df6` (`exit 0`, 23:14;
   `work/s111/logs/check-1.log`).
 
-The merge's checks follow when `MERGE-NOW` appears.
+After the merge (D13): session 112's branch `s112-union-in-harness`
+(`29e474f`, holding master `e2039e6` with sessions 109 and 110) merged
+as `4bf1fae`, documents kept in session order, code conflicting only
+in `invariant_scale.rs` (both sides kept); the review's two fixes of
+the profile's write (`32290a8`, `201a0b0`); then master `4ae8c44`
+(session 112's last commits, documents only) as `1171c47`. Checks with
+`s111-final` (`201a0b0`; every later commit changes documents only):
+
+- `scripts/check.sh` green at `201a0b0` (`exit 0`, 39:55;
+  `work/s111/logs/check-2.log`).
+- `regress session-78-linux --strict` (09:24-09:50, most of it waiting
+  for the lock) and `regress session-78-linux-nas --strict`
+  (09:50-09:59): every report equal to its baseline's apart from
+  timing.
+- Identity (`work/s111/merged-identity.txt`): the 262-track sweep of
+  seed 2026 and the NAS sweep of seed 2031, version 1, equal to a build
+  of `29e474f` in every report and chain line; against `s111-base` the
+  chain lines are equal and the reports differ only in session 112's
+  configuration record (the key `invariant`).
 
 ### Handoff for the next session
 
-1. Build `work/bin/s111-K/` (commit `3854b51`, the code the branch
-   ends with before the merge) is the cheaper search; after the merge,
-   `work/bin/s111-final/` (the merged branch).
+1. Build `work/bin/s111-final/` (`201a0b0`, the merged branch's code)
+   is the one to use; `work/bin/s111-K/` (`3854b51`) is the cheaper
+   search before the merge, `work/bin/s111-census/` the same commit
+   with the probes.
 2. To rerun the profile: build with the feature (`work/s111/build.sh
    NAME COMMIT search-profile`, or `cargo build --release -p
    gunfinger-eval --features search-profile`), then run any search; the
@@ -5552,7 +5579,10 @@ The merge's checks follow when `MERGE-NOW` appears.
 4. Data: `work/s111/id-*` (identity panels per build), `census-262`,
    `census-nas`, `fresh-base`, `fresh-K`, `cost/` and logs
    `work/s111/logs/`; panels `work/s111/panels/` (seed 2120, now seen;
-   2121-2129 unused).
+   2121-2129 unused). The renders and the build sources were deleted
+   (the seeds regenerate the renders); builds `s111-base`, `s111-a`,
+   `s111-A`, `s111-B`, `s111-C` and the probe builds were deleted, and
+   `s111-final`, `s111-K` and `s111-census` stay.
 5. Next: nothing the rule work needs; the search now costs about 1 s per
    30 s query at NAS scale over 0.80..1.30. Cuts that keep every answer
    and were not tried: a radix sort of a window's hits by asset (a
@@ -5647,15 +5677,34 @@ only. It followed the outside advice of 2026-12-15, now
 - Store digests (`work/s112/digests-end-s112-b.txt`) equal session 106's
   final ones.
 
+After the merge of master (`eca09bc`, sessions 109 and 110; every code
+conflict a field added on both sides, `counted` beside `placed`, both
+kept; session 109's panel arm given the quota, the D6 classification and
+`counted` under the union; documents in session order), reviewed (Codex,
+brief D10; two findings in the panel arm taken in `29e474f`):
+
+- step 1's replay again on the merged build `work/bin/s112-final/`
+  (07:04-08:39, `work/s112/replay-merged`): B2 holds as before, every
+  chain file equal and every total 0486's (`work/s112/b2-merged.txt`);
+- `scripts/check.sh` on `29e474f` passes (`exit 0`, 48:11;
+  `work/s112/logs/check-2.log`);
+- `regress session-78-linux --strict` (08:39-08:42) and `regress
+  session-78-linux-nas --strict` (08:42-08:59) with `s112-final` under
+  `work/regress.lock`: every report equal to its baseline's apart from
+  timing.
+
 ### Handoff for the next session
 
-1. Builds: `work/bin/s112-a/` (the code of `f566d29`; B1 and the replay)
-   and `work/bin/s112-b/` (with steps 3-4; B4-B5), digests in
+1. Builds: `work/bin/s112-final/` (the merge, `eca09bc`, before
+   `29e474f`, which changes the panel arm only; digests in
+   `work/s112/build-final.txt`); `s112-a` (the code of `f566d29`, B1 and
+   the first replay) and `s112-b` (`c359e89`, B4-B5 and the final checks
+   before the merge) were deleted, their digests kept in
    `work/s112/build-a.txt` and `build-b.txt`.
 2. Stores unchanged: this session only read `work/invariant/peaks-262`,
    `peaks-nas` and the ladder's NAS store.
-3. Data: `work/s112/replay/` (reports and `chains/`; renders and the
-   copied NAS index deleted), `off-*/` (B1), `b4/` (B4-B5),
+3. Data: `work/s112/replay/` and `replay-merged/` (reports and
+   `chains/`; renders and the copied NAS index deleted), `off-*/` (B1), `b4/` (B4-B5),
    `joint-old/` and `joint-new/`, `related-T3-44.txt` and
    `related-T3-38.txt` (0542), `fresh-final.txt`, `stage1-moved.txt`;
    scripts `b2.py`, `b45.sh`, `joint-new.sh`, the queues; logs

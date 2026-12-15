@@ -22,4 +22,4 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 6. Experiments 0530-0534, each written before the next; numbers reviewed (D12)
 - [x] 7. Notes "Session 111", status, checklist; check.sh (green at `e5b9df6`); both
   regressions (identical); identity against session 98 (equal); `git status` clean
-- [ ] 8. `WORK-DONE`, the merge, checks, `READY-TO-MERGE`
+- [x] 8. `WORK-DONE`, the merge (session 112's branch, then master; D13), checks, `READY-TO-MERGE`
