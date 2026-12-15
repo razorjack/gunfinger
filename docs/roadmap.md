@@ -311,13 +311,22 @@ Each session takes the first item it can do without a pending decision.
     on the shared panels (against clause A there); G ends (0523). None of
     the measured position and speed differences separates related from
     right files (0522); `--positions` (opt-in) and
-    `scripts/analysis/agreement.py` stay. On UnmixDB 89% of version 1's
-    gains over the ladder lie in the quarter of the audio where the
-    ladder holds a detection of 60 hits or more below confidence
-    (coverage only).
+    `scripts/analysis/agreement.py` stay.
+    *Session 113 (0550-0555):* a second search limited to stretches
+    chosen from the ladder's report (`--stretches`, opt-in): S1 (the
+    ladder's detections of 60 hits or more below confidence) and S2
+    (everything its confident detections leave), padded 10 s. No gain
+    of the full search lay under a confident ladder play, so S2 kept all
+    680 measured (UnmixDB 539, fresh mixes 1, edge speeds 140) for
+    3-86% of the postings by how much the ladder leaves; S1 kept every
+    gain the ladder had half-found (UnmixDB 485 of 539 for 25% of the
+    postings) but 49 of 140 past 8%. The registered bars held on fresh
+    seed 2130, F1 on one gain. No schedule accepted a file the full
+    search did not.
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); the user's decision on a product
-    use of session 107's joint rule (0505); an opt-in harness rule for
+    use of session 107's joint rule (0505) or of a second stage over S2
+    (0555); an opt-in harness rule for
     "A58 or T3-44" (the counted windows in the invariant search's
     evidence) and a second registration that tests its margin at NAS
     scale (0487); the Bullet Time pair by ear (0493).
@@ -641,7 +650,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   (session 100); the ladder's pair hashes counted at its alignments,
   and a joint rule of the two engines registered and met, opt-in
   (session 107); their agreement on file and timing registered and
-  failed on related versions (session 110).* A
+  failed on related versions (session 110); a second search limited to
+  the ladder's unconfident stretches measured, its bars met (session
+  113).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -830,12 +841,18 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   both engines align a related version as closely as the played
   recording (0521, 0522). A count relative to the query's own pairs is
   closed for UnmixDB's plays (bounded at 109 of the 528 plays I finds
-  and J misses, with 3 windows of 20 pairs; 0520). Next: the user's
-  decision on a product use of J (0505 lists what it would need); a
-  second search limited to the stretches where the ladder holds a
-  detection of 60 hits or more below confidence (0522); for titles, evidence that differs between versions.
+  and J misses, with 3 windows of 20 pairs; 0520).
+  *Session 113 (0550-0555):* the second search limited to what the
+  ladder does not answer confidently (S2) kept every gain measured (680
+  plays) for the unanswered share of the mix (3.4% of the postings on
+  the development mixes at NAS scale, 77% on UnmixDB); limited to the
+  ladder's unsure detections (S1) it keeps the gains inside the
+  ladder's speeds and a third past them. Next: the user's decision on a
+  product use of J (0505) or of a second stage over S2 (0555: the
+  analysis restricted to the stretches, the rule, an ADR); for titles,
+  evidence that differs between versions.
   Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383,
-  0390-0393, 0410-0413, 0500-0505, 0520-0523; 0001, 0014, 0150.
+  0390-0393, 0410-0413, 0500-0505, 0520-0523, 0550-0555; 0001, 0014, 0150.
 
 ## Evaluation
 
