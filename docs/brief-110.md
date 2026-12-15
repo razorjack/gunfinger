@@ -316,7 +316,7 @@ run.
   no truth-dependent choice of a candidate and no pairing by order across
   queries was found.
 
-- **D7 (03:00). Control 4 needs two more seen NAS sweeps.** Sweep 2031
+- **D7 (02:50). Control 4 needs two more seen NAS sweeps.** Sweep 2031
   holds The Nine with its Evol Intent VIP and Bullet Time (Maldini VIP),
   but neither China Cup nor Cool Rock Stuff. The record's queries of
   those are sweep 2026 (Aphrodite - Cool Rock Stuff held out, its remix
@@ -325,7 +325,7 @@ run.
   `--positions` (build `s110-b`), after the scans, one run at a time
   (`work/s110/nas4.sh`). G has already failed (controls 1 and 2), so
   step 4 is not run (the registration); this is measurement only.
-- **D8 (03:00). The shared panels' counts use version 1 over 0.80..1.30**
+- **D8 (02:50). The shared panels' counts use version 1 over 0.80..1.30**
   (D2); the saved run at the ladder's range gives the same counts (4 of
   605 results of panel 1 differ, none changes a count).
 
