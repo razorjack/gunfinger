@@ -18,6 +18,9 @@
 //! trying every slope, and a wide range of slopes costs little more than
 //! the ladder's (brief 100).
 
+#[cfg(test)]
+mod oracle;
+
 use super::probe::{self, Counter, Stage};
 use super::profile::Profile;
 use crate::index::AssetId;
@@ -189,7 +192,8 @@ fn best_alignment(
     }
     let mut best: Option<Alignment> = None;
     for &slope in slopes {
-        let found = alignment_at(hits, slope, pitch, profile);
+        let beaten = best.as_ref().map_or(0, |best| best.members.len());
+        let found = alignment_at(hits, slope, pitch, profile, beaten);
         if best.as_ref().is_none_or(|best| found.is_better_than(best)) {
             best = Some(found);
         }
@@ -317,13 +321,20 @@ impl SpanTable {
     }
 }
 
-/// The largest set of `hits` aligned at `slope`. With `PitchRule::Tied`
-/// the turntable's shift and key lock's are tried apart, each admitting
-/// only the hits near its own shift, and the case with more hits wins (the
-/// turntable of equals), so a line never mixes the two.
-fn alignment_at(hits: &[Hit], slope: f64, pitch: PitchRule, profile: &Profile) -> Alignment {
+/// The largest set of `hits` aligned at `slope`, when it holds at least
+/// `beaten` hits (`alignment_among`). With `PitchRule::Tied` the
+/// turntable's shift and key lock's are tried apart, each admitting only
+/// the hits near its own shift, and the better case wins (more hits, then
+/// the smaller spread, then the turntable), so a line never mixes the two.
+fn alignment_at(
+    hits: &[Hit],
+    slope: f64,
+    pitch: PitchRule,
+    profile: &Profile,
+    beaten: usize,
+) -> Alignment {
     match pitch {
-        PitchRule::Free => alignment_among(hits, slope, |_| true, None),
+        PitchRule::Free => alignment_among(hits, slope, |_| true, None, beaten),
         PitchRule::Tied => {
             let near = |expected: f64| {
                 move |shift: i32| (f64::from(shift) - expected).abs() <= TIED_SHIFT_TOLERANCE_BINS
@@ -333,8 +344,10 @@ fn alignment_at(hits: &[Hit], slope: f64, pitch: PitchRule, profile: &Profile) -
                 slope,
                 near(profile.bins_shifted(slope)),
                 Some(Playback::Turntable),
+                beaten,
             );
-            let key_locked = alignment_among(hits, slope, near(0.0), Some(Playback::KeyLocked));
+            let key_locked =
+                alignment_among(hits, slope, near(0.0), Some(Playback::KeyLocked), beaten);
             if key_locked.is_better_than(&turntable) {
                 key_locked
             } else {
@@ -352,11 +365,22 @@ fn alignment_at(hits: &[Hit], slope: f64, pitch: PitchRule, profile: &Profile) -
 /// wins, the tightest of equals, then the one with the lowest offsets.
 /// Clusters are compared after the shift's filter: a cluster of many hits
 /// with scattered shifts must not hide a smaller one whose hits agree.
+///
+/// A cluster of fewer hits than a line holds, than `beaten` (the best
+/// alignment of the slopes tried before) or than the best cluster so far
+/// is not scored (session 111): the shift's filter keeps at most the
+/// cluster's hits, and an alignment wins only with more hits, or as many
+/// closer together, so it could not win here or at the slopes after, and
+/// one of fewer than `MIN_LINE_HITS` hits is never a line. A cluster of
+/// equal size is scored, since it may win on its spread. What such a
+/// skipped cluster would have replaced is then left as it was, which can
+/// change only an alignment that no line takes.
 fn alignment_among(
     hits: &[Hit],
     slope: f64,
     admits: impl Fn(i32) -> bool,
     playback: Option<Playback>,
+    beaten: usize,
 ) -> Alignment {
     let sampled = probe::sample();
     let timer = probe::start_sampled(Stage::FitOffsets, sampled);
@@ -398,10 +422,11 @@ fn alignment_among(
             Counter::ClustersUnderThree,
             usize::from(end - start < MIN_LINE_HITS),
         );
-        probe::count(
-            Counter::ClustersUnderBest,
-            usize::from(end - start < best.members.len()),
-        );
+        let least = MIN_LINE_HITS.max(beaten).max(best.members.len());
+        if end - start < least {
+            continue;
+        }
+        probe::count(Counter::ClustersScored, 1);
         probe::count(Counter::Allocations, 2);
         let found = of_one_shift(hits, &offsets[start..end], slope, playback);
         if found.is_better_than(&best) {
@@ -1071,6 +1096,217 @@ mod tests {
             }
         }
         assert!(found > 2000, "{found} lines");
+    }
+
+    /// Groups built for ties: plays at slopes of the grid with a few
+    /// offsets that share their spacing, shifts drawn from 0, 1, 9, 10 and
+    /// 11 bins, repeated hits, hits a step off their line and chance hits
+    /// near the plays, so that clusters of equal size, equal spread and
+    /// equal offsets meet at several slopes.
+    fn tied_hits(seed: u64, slopes: &[f64]) -> Vec<Hit> {
+        let mut state = seed ^ 0x5DEE_CE66;
+        let mut next = |below: u32| {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            ((state >> 33) % u64::from(below)) as u32
+        };
+        let shifts = [0, 1, 9, 10, 11];
+        let mut hits = Vec::new();
+        for asset in 0..6 {
+            let window = next(2);
+            let speed = slopes[next(slopes.len() as u32) as usize];
+            let offsets: Vec<f64> = (0..=next(3))
+                .map(|_| 3000.0 + f64::from(next(4) * 1000))
+                .collect();
+            for &start in &offsets {
+                for _ in 0..(3 + next(5)) {
+                    let query_step = window * 1250 + 10 * next(125);
+                    let mut found = Hit {
+                        asset: AssetId(asset),
+                        window,
+                        ..hit(
+                            query_step,
+                            40 + next(80),
+                            speed,
+                            start,
+                            shifts[next(5) as usize],
+                        )
+                    };
+                    found.reference_step = (found.reference_step + next(3)).saturating_sub(1);
+                    hits.push(found);
+                    if next(4) == 0 {
+                        hits.push(found);
+                    }
+                }
+            }
+            for _ in 0..next(12) {
+                let query_step = window * 1250 + next(1250);
+                let query_span = 40 + next(80);
+                hits.push(Hit {
+                    asset: AssetId(asset),
+                    window,
+                    reference_step: (3000.0 + speed * f64::from(query_step)) as u32 + next(9),
+                    ..hit(
+                        query_step,
+                        query_span,
+                        speed,
+                        3000.0,
+                        shifts[next(5) as usize],
+                    )
+                });
+            }
+        }
+        hits
+    }
+
+    #[test]
+    fn the_fit_equals_the_fit_before_session_111() {
+        let mut found = 0;
+        for slopes in both_grids() {
+            for seed in 0..60 {
+                for hits in [seeded_hits(seed), tied_hits(seed, &slopes)] {
+                    for fit in [Fit::EverySlope, Fit::AdmittedSlopes] {
+                        for pitch in [PitchRule::Free, PitchRule::Tied] {
+                            let now = lines(&mut hits.clone(), &PROFILE, &slopes, fit, pitch);
+                            let before =
+                                oracle::lines(&mut hits.clone(), &PROFILE, &slopes, fit, pitch);
+                            assert_eq!(now, before, "seed {seed}, {fit:?}, {pitch:?}");
+                            found += now.len();
+                        }
+                    }
+                }
+            }
+        }
+        assert!(found > 5000, "{found} lines");
+    }
+
+    /// The tie fixtures of bar I-a, each against the fit before session
+    /// 111 and against the outcome the rules give.
+    fn as_before(hits: &[Hit], slopes: &[f64]) -> Vec<Line> {
+        let mut found = None;
+        for fit in [Fit::EverySlope, Fit::AdmittedSlopes] {
+            for pitch in [PitchRule::Free, PitchRule::Tied] {
+                let now = lines(&mut hits.to_vec(), &PROFILE, slopes, fit, pitch);
+                let before = oracle::lines(&mut hits.to_vec(), &PROFILE, slopes, fit, pitch);
+                assert_eq!(now, before, "{fit:?}, {pitch:?}");
+                if (fit, pitch) == (Fit::EverySlope, PitchRule::Free) {
+                    found = Some(now);
+                }
+            }
+        }
+        found.unwrap()
+    }
+
+    #[test]
+    fn of_two_offsets_with_equal_hits_and_spread_the_lower_wins() {
+        let mut hits: Vec<Hit> = [100, 250, 420]
+            .into_iter()
+            .map(|step| hit(step, 90, 1.0, 7000.0, 0))
+            .collect();
+        hits.extend(
+            [100, 250, 420]
+                .into_iter()
+                .map(|step| hit(step, 90, 1.0, 5000.0, 0)),
+        );
+        let found = as_before(&hits, &SLOPES);
+        let offsets: Vec<f64> = found.iter().map(|line| line.offset).collect();
+        assert_eq!(offsets, [2500.0, 3500.0]);
+    }
+
+    #[test]
+    fn of_two_alignments_with_equal_hits_the_tighter_wins_and_then_the_slower() {
+        // Three hits at one query step agree at every slope with spread 0;
+        // three others spread over 2 steps at speed 1.
+        let mut hits: Vec<Hit> = (0..3).map(|_| hit(600, 90, 1.0, 5000.0, 0)).collect();
+        hits.extend(
+            [(100, 0), (250, 1), (420, 2)]
+                .into_iter()
+                .map(|(step, off)| Hit {
+                    reference_step: 9000 + step + off,
+                    ..hit(step, 90, 1.0, 9000.0, 0)
+                }),
+        );
+        let found = as_before(&hits, &SLOPES);
+        assert_eq!(found.len(), 2);
+        assert_eq!(found[0].hits, 3);
+        assert_eq!(found[0].speed, 1.0);
+        assert_eq!(found[0].first, found[0].last);
+    }
+
+    #[test]
+    fn a_later_slope_with_as_many_hits_closer_together_wins() {
+        // Spans of 100 and 102 agree with 1.0 and 1.04; both slopes keep the
+        // four hits, whose offsets spread over 3 steps at 1.0 and none at
+        // 1.04, so 1.04 replaces 1.0 on an equal count.
+        let hits: Vec<Hit> = [(100, 5104), (125, 5130), (150, 5156), (175, 5182)]
+            .into_iter()
+            .map(|(query_step, reference_step)| Hit {
+                asset: AssetId(4),
+                window: 0,
+                query_step,
+                reference_step,
+                query_span: 100,
+                reference_span: 102,
+                shift_bins: 0,
+            })
+            .collect();
+        let found = as_before(&hits, &[1.0, 1.04]);
+        assert_eq!(found.len(), 1);
+        assert_eq!((found[0].hits, found[0].speed), (4, 1.04));
+    }
+
+    #[test]
+    fn a_cluster_ending_where_a_larger_one_ends_is_not_scored_again() {
+        // The outside review's case: offsets 0 to 3 steps apart with shifts
+        // 0, 9, 10 and 11. The cluster's most frequent shift is 0 (a tie,
+        // nearest to none), one hit; the cluster of the last three ends at
+        // the same place and is skipped, so no line forms.
+        let hits: Vec<Hit> = [(100, 0), (250, 9), (420, 10), (610, 11)]
+            .into_iter()
+            .enumerate()
+            .map(|(at, (step, shift))| Hit {
+                reference_step: 5000 + step + at as u32,
+                ..hit(step, 90, 1.0, 5000.0, shift)
+            })
+            .collect();
+        assert!(as_before(&hits, &SLOPES).is_empty());
+    }
+
+    #[test]
+    fn a_span_on_a_slopes_boundary_counts_as_before() {
+        // At speed 1 a reference span of 92 against 90 lies exactly on the
+        // tolerance and counts; 93 does not.
+        let mut hits: Vec<Hit> = [100, 250, 420]
+            .into_iter()
+            .map(|step| Hit {
+                reference_span: 92,
+                ..hit(step, 90, 1.0, 5000.0, 0)
+            })
+            .collect();
+        hits.push(Hit {
+            reference_span: 93,
+            ..hit(610, 90, 1.0, 5000.0, 0)
+        });
+        let found = as_before(&hits, &[0.996, 1.0]);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].hits, 3);
+    }
+
+    #[test]
+    fn three_lines_of_one_asset_and_window_come_as_before() {
+        let mut hits = Vec::new();
+        for (start, count) in [(5000.0, 6), (6000.0, 4), (7000.0, 4), (8000.0, 3)] {
+            hits.extend(
+                [100, 250, 420, 610, 800, 1000]
+                    .into_iter()
+                    .take(count)
+                    .map(|step| hit(step, 90, 1.0, start, 0)),
+            );
+        }
+        let found = as_before(&hits, &SLOPES);
+        let summary: Vec<(u32, f64)> = found.iter().map(|line| (line.hits, line.offset)).collect();
+        assert_eq!(summary, [(6, 2500.0), (4, 3000.0), (4, 3500.0)]);
     }
 
     #[test]

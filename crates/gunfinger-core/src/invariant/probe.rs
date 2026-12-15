@@ -98,13 +98,13 @@ pub enum Counter {
     /// whose shift the pitch rule admits.
     SpanTests,
     SpansAgreeing,
-    /// Clusters of offsets scored (`of_one_shift`), and of those, the ones
-    /// of fewer than `MIN_LINE_HITS` hits before the shift's filter, and
-    /// the ones of fewer hits than the best alignment so far at the
-    /// slope.
+    /// Clusters of offsets found (one per distinct end), those of fewer
+    /// than `MIN_LINE_HITS` hits before the shift's filter, and those
+    /// scored (`of_one_shift`): the ones no smaller than a line and than
+    /// the best alignment so far.
     Clusters,
     ClustersUnderThree,
-    ClustersUnderBest,
+    ClustersScored,
     /// Allocations the fit makes, an upper bound: the vectors it creates
     /// with room for an item.
     Allocations,
@@ -128,7 +128,7 @@ impl Counter {
         Counter::SpansAgreeing,
         Counter::Clusters,
         Counter::ClustersUnderThree,
-        Counter::ClustersUnderBest,
+        Counter::ClustersScored,
         Counter::Allocations,
         Counter::SampledSlopes,
     ];
@@ -149,7 +149,7 @@ impl Counter {
             Counter::SpansAgreeing => "spans_agreeing",
             Counter::Clusters => "clusters",
             Counter::ClustersUnderThree => "clusters_under_three",
-            Counter::ClustersUnderBest => "clusters_under_best",
+            Counter::ClustersScored => "clusters_scored",
             Counter::Allocations => "allocations",
             Counter::SampledSlopes => "sampled_slopes",
         }
