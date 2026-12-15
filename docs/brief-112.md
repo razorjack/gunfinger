@@ -375,6 +375,18 @@ written.
   check's scope stated exactly; the stage-one command and its later
   additions named; a panel digest applies to file panels only.
 
+- **D10 (07:15): the merge's review (Codex `gpt-6.2-sol`, high).** Every
+  field conflict keeps both parents' values; the documents keep both
+  sides in session order, and item 14's session 109 sentence matches
+  0511-0514. Two findings in session 109's panel arm, both taken in a
+  commit after the merge: its report's `rule` named the default 50/45
+  under the union (it now states `invariant_rule()`, the same string as
+  before for every rule in hits), and `invariant-nas panel
+  --render-only`, which searches nothing, no longer needs
+  `--invariant-rule` for a design without a rule. The build of the merge,
+  `s112-final`, predates this commit; the replay, the regressions and the
+  identity runs do not reach the panel arm, so they stand for it.
+
 ## Running now
 
 03:47: queues `s112-q262` (B1 identity runs, done at 04:54; then the
@@ -392,4 +404,12 @@ under the lock, the identity reports, store digests), log
 `work/s112/logs/final.log`; the numbers check (Codex) running. 06:42:
 all final checks pass (notes "Session 112"); nothing runs. 06:43:
 `WORK-DONE` holds `419a56e`; waiting for `MERGE-NOW` (a background
-wait in this session, until 10:35).
+wait in this session, until 10:35). 06:59: `MERGE-NOW`; master
+(sessions 109 and 110) merged in `eca09bc`; build
+`work/bin/s112-final/` (`work/s112/build-final.txt`). 07:04:
+`work/s112/merged.sh` runs step 1's replay on it into
+`work/s112/replay-merged` (tmux `s112-m262`, then `check.sh` as
+`check-2`; tmux `s112-mnas`, then both regressions,
+`merged-regress.sh`), logs `work/s112/logs/` (`m262.log`, `mnas.log`,
+`queue.log`); B2 on it afterwards (`work/s112/b2-merged.txt`). The
+merge's conflict resolutions are under review (Codex).

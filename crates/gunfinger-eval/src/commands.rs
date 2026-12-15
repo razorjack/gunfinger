@@ -586,7 +586,7 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
 /// levels the engine's detections when it runs or reads them under
 /// `--engine invariant` (not `query-cost`, which times searches), and
 /// `invariant-nas` when it sweeps, scans or searches a panel with its own
-/// engine.
+/// engine (not `--render-only`).
 fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), String> {
     let levels = match command {
         Command::InvariantNas(args) => matches!(
@@ -595,6 +595,7 @@ fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), 
                 | invariant_scale::Run::Scan { .. }
                 | invariant_scale::Run::Panel {
                     ladder_index: None,
+                    render_only: false,
                     ..
                 }
         ),

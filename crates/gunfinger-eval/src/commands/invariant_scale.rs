@@ -490,9 +490,7 @@ fn panel_on_invariant(
         panel_sha256: String::new(),
         engine: "invariant",
         configuration: format!("{}; {}", variant::design_label(), variant::profile_label()),
-        rule: gunfinger_core::confidence::Pass::Invariant
-            .rule()
-            .to_string(),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
         indexed_assets: index.assets().len(),
         index_build_seconds: built.build_seconds,
         audit,
