@@ -5231,11 +5231,11 @@ already (verdicts and the shared panels' families).
 
 ### Handoff for the next session
 
-1. Builds: `work/bin/s110-0/` (the start commit; the shared runs),
+1. Builds: `work/bin/s110-b/` (`e6100ae`; control 4's NAS sweeps,
+   the final checks). `s110-0` (the start commit; the shared runs) and
    `s110-a` (the start commit and the code under review; the NAS runs
-   of controls 1 and 3; it writes the same as `s110-b`, brief D5-D6),
-   `s110-b` (`e6100ae`; control 4's NAS sweeps, the final checks).
-   Digests in `work/s110/build-*.txt`.
+   of controls 1 and 3; it writes the same as `s110-b`, brief D5-D6)
+   were deleted. Digests in `work/s110/build-*.txt`.
 2. Stores unchanged: `work/s110/digests-start.txt` (equal to session
    107's end digests) and `digests-end.txt`.
 3. Data: `work/s110/nas/` (NAS sweeps 2026, 2031, 2073 and the three
@@ -5243,8 +5243,26 @@ already (verdicts and the shared panels' families).
    `work/s110/shared-v1w/` (version 1 over 0.80..1.30 on both shared
    development panels), the scorer's outputs `work/s110/control-*.txt`
    and `schedule.txt`, queues `work/s110/*.sh`, logs `work/s110/logs/`.
-   Panels `work/s110/panels/` (copies of seeds 2026, 2031, 2073).
+   Panels `work/s110/panels/` (copies of seeds 2026, 2031, 2073). The
+   renders and the copied NAS index were deleted (the seeds regenerate
+   them).
 4. Seeds 2110-2119 drew nothing (step 4 was not run).
 5. Next: a second search limited to the stretches where the ladder is
    unsure, measured for cost and loss (0522); for titles, evidence that
    differs between versions rather than more shared hashes.
+
+### Final checks
+
+Before the merge, on the branch with build `s110-b` (no file under
+`crates/` changed after `e6100ae`); times indicative.
+
+- `scripts/check.sh` green at `64f250f` (03:18-04:00,
+  `work/s110/logs/check-1.log`); the later commits change documents
+  only.
+- `regress session-78-linux --strict` (05:06-05:11) and `regress
+  session-78-linux-nas --strict` (05:11-05:38) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s110/digests-start.txt` equals `digests-end.txt`).
+- Reviews: Codex `gpt-6.2-sol` (high) for steps 2 and 3's code (brief
+  D6) and the numbers (D9); no fallback was needed.

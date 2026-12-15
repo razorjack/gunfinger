@@ -31,7 +31,7 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 6. The outcome (0523); roadmap, design note section 20,
   calibration only if a rule survives (none survived: unchanged)
 - [x] 7. Experiments, each written before the next
-- [~] 8. Notes "Session 110" with the handoff, status, this checklist;
+- [x] 8. Notes "Session 110" with the handoff, status, this checklist;
   numbers check (Codex); `scripts/check.sh`; both `regress --strict`
   under the lock; `git status` clean
 - [ ] 9. WORK-DONE; the merge of master after MERGE-NOW; the checks
