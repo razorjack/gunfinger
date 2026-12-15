@@ -350,3 +350,4 @@ For the seen data of step 3 there is no bar.
 - 08:36: both regressions done, every report equal to its baseline's;
   `check.sh` passed at `7a6555a`. WORK-DONE written; waiting for
   `work/s113/MERGE-NOW` (by 10:35 at the latest).
+- 08:40: MERGE-NOW; the orchestrator asks for a merge of `s111-search-cost` (`4bf1fae`, holding sessions 109, 110, 112 and master) in place of master.
