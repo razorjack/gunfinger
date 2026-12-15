@@ -215,9 +215,17 @@ difference, however small, drops it.
 - D7 (03:05). Change B is checked on top of change A only (the order the
   profile gave); its effect alone is read from the profile and from the
   cost of A against A and B.
+- D8 (03:40). `s111-base` predates the extended cost arm, so the timing
+  base is `s111-a`: commit `e7157e4` built without the probe feature,
+  whose search is the base's with every probe compiled out (the review
+  of `e7157e4` checked this in the optimised code). Its identity panels
+  run like every build's. A block of `s111-base` against `s111-a` on
+  the old arm's figures is run if time allows.
 
 ## Running now
 
-- `s111-idAnas` (from 02:53): change A's NAS identity panels
-  (`work/s111/id.sh`, `BUILD=A PART=nas`); log
+- (03:45) `s111-screens`: timing blocks base/A then A/B
+  (`work/s111/screens.sh`, logs `work/s111/logs/scr*`); `s111-idAnas`
+  then `s111-idBnas` (NAS identity panels of A, then B); change C
+  (uncommitted in the worktree) under review by Codex. Progress:
   `work/s111/logs/queue.log`.

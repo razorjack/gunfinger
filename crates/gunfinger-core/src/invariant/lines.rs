@@ -99,12 +99,15 @@ pub(super) struct Hit {
 
 /// The lines of `hits`, sorted by asset and window: for each asset and
 /// window, up to `MAX_LINES_PER_ASSET` lines on hits no stronger line of
-/// them took, each of `MIN_LINE_HITS` hits or more. `slopes` are the
-/// speeds tried, slowest first, as `fit` selects them.
+/// them took, each of `MIN_LINE_HITS` hits or more. The speeds tried are
+/// those of `spans`'s grid, slowest first, as `fit` selects them.
+///
+/// The buffers of a group's hits, of the hits each slope admits and of
+/// a slope's offsets are made once and reused from group to group.
 pub(super) fn lines(
     hits: &mut [Hit],
     profile: &Profile,
-    slopes: &[f64],
+    spans: &SpanTable,
     fit: Fit,
     pitch: PitchRule,
 ) -> Vec<Line> {
@@ -112,16 +115,19 @@ pub(super) fn lines(
     hits.sort_unstable();
     timer.stop();
     let mut lines = Vec::new();
+    let mut left = Vec::new();
+    let mut by_slope = BySlope::default();
+    let mut offsets = Vec::new();
     for group in hits.chunk_by(|a, b| (a.asset, a.window) == (b.asset, b.window)) {
         let timer = probe::start(Stage::Group);
-        let mut left = group.to_vec();
+        left.clear();
+        left.extend_from_slice(group);
         timer.stop();
         probe::count(Counter::Groups, 1);
         probe::count(
             Counter::GroupsOfThree,
             usize::from(left.len() >= MIN_LINE_HITS),
         );
-        probe::count(Counter::Allocations, 1);
         for _ in 0..MAX_LINES_PER_ASSET {
             // Fewer hits hold no line, at any slope.
             if left.len() < MIN_LINE_HITS {
@@ -129,14 +135,22 @@ pub(super) fn lines(
             }
             probe::count(Counter::LinesSought, 1);
             let timer = probe::start(Stage::Admitted);
-            let tried = match fit {
-                Fit::EverySlope => None,
-                Fit::AdmittedSlopes => Some(admitted_slopes(&left, slopes)),
-            };
+            by_slope.fill(&left, spans);
             timer.stop();
-            let tried = tried.as_deref().unwrap_or(slopes);
+            let tried = (0..spans.slopes().len()).filter(|&at| match fit {
+                Fit::EverySlope => true,
+                Fit::AdmittedSlopes => by_slope.admitted(at).len() >= MIN_LINE_HITS,
+            });
             let timer = probe::start(Stage::Fit);
-            let alignment = best_alignment(&left, tried, pitch, profile);
+            let alignment = best_alignment(
+                &left,
+                spans.slopes(),
+                tried,
+                &by_slope,
+                pitch,
+                profile,
+                &mut offsets,
+            );
             timer.stop();
             let Some(alignment) = alignment else {
                 break;
@@ -179,21 +193,30 @@ impl Alignment {
     }
 }
 
-/// The alignment with the most hits over all slopes, the tightest of
-/// equals and then the slowest, when it has `MIN_LINE_HITS` hits.
+/// The alignment with the most hits over the slopes `tried` (positions in
+/// `slopes`, slowest first), the tightest of equals and then the slowest,
+/// when it has `MIN_LINE_HITS` hits. `by_slope` lists the hits each slope
+/// admits; `offsets` is a buffer.
 fn best_alignment(
     hits: &[Hit],
     slopes: &[f64],
+    tried: impl Iterator<Item = usize>,
+    by_slope: &BySlope,
     pitch: PitchRule,
     profile: &Profile,
+    offsets: &mut Vec<(f64, usize)>,
 ) -> Option<Alignment> {
     if hits.len() < MIN_LINE_HITS {
         return None;
     }
     let mut best: Option<Alignment> = None;
-    for &slope in slopes {
+    for at in tried {
         let beaten = best.as_ref().map_or(0, |best| best.members.len());
-        let found = alignment_at(hits, slope, pitch, profile, beaten);
+        let slope = Slope {
+            speed: slopes[at],
+            admitted: by_slope.admitted(at),
+        };
+        let found = alignment_at(hits, &slope, pitch, profile, beaten, offsets);
         if best.as_ref().is_none_or(|best| found.is_better_than(best)) {
             best = Some(found);
         }
@@ -201,49 +224,70 @@ fn best_alignment(
     best.filter(|best| best.members.len() >= MIN_LINE_HITS)
 }
 
-/// The slopes of `slopes` (slowest first) at which the spans of
-/// `MIN_LINE_HITS` of `hits` or more agree. A slope that fewer admit
-/// cannot hold a line (`alignment_among` keeps only hits whose spans
-/// agree), so trying only these finds the same best alignment: every
-/// slope left out has fewer hits than any line, and the order of the rest
-/// is kept for the ties.
-fn admitted_slopes(hits: &[Hit], slopes: &[f64]) -> Vec<f64> {
-    let mut admitting = vec![0_usize; slopes.len()];
-    for hit in hits {
-        let query_span = f64::from(hit.query_span);
-        let reference_span = f64::from(hit.reference_span);
-        // The slopes `spans_agree` admits lie within the tolerance's
-        // interval; a step more on each side keeps rounding from leaving
-        // one out, and `spans_agree` decides each slope inside.
-        let widest = SPAN_TOLERANCE_STEPS + 1.0;
-        let slowest = (reference_span - widest) / query_span;
-        let fastest = (reference_span + widest) / query_span;
-        let from = slopes.partition_point(|&slope| slope < slowest);
-        let to = slopes.partition_point(|&slope| slope <= fastest).max(from);
-        for (slope, count) in slopes[from..to].iter().zip(&mut admitting[from..to]) {
-            if spans_agree(hit, *slope) {
-                *count += 1;
+/// A slope tried and the positions of the hits whose spans it admits
+/// (`spans_agree`), in the hits' order.
+struct Slope<'a> {
+    speed: f64,
+    admitted: &'a [usize],
+}
+
+/// For each slope of a grid, the positions of a group's hits whose spans
+/// it admits, in the hits' order: each hit is listed at the run of slopes
+/// `SpanTable` gives it (session 111). A slope's list is the hits that
+/// `spans_agree` keeps at it, so an alignment sees the same hits in the
+/// same order as by testing every hit, and a slope that fewer than
+/// `MIN_LINE_HITS` hits admit cannot hold a line (`Fit::AdmittedSlopes`).
+#[derive(Default)]
+struct BySlope {
+    /// Slope `s`'s hits are `positions[starts[s]..starts[s + 1]]`.
+    starts: Vec<usize>,
+    positions: Vec<usize>,
+    /// Where the next position of each slope goes, while filling.
+    next: Vec<usize>,
+}
+
+impl BySlope {
+    fn fill(&mut self, hits: &[Hit], spans: &SpanTable) {
+        let slopes = spans.slopes().len();
+        let runs = || {
+            hits.iter().enumerate().filter_map(|(position, hit)| {
+                spans
+                    .slopes_of(hit.query_span, hit.reference_span)
+                    .map(|(first, last)| (position, usize::from(first)..=usize::from(last)))
+            })
+        };
+        self.starts.clear();
+        self.starts.resize(slopes + 1, 0);
+        for (_, run) in runs() {
+            for slope in run {
+                self.starts[slope + 1] += 1;
+            }
+        }
+        for slope in 0..slopes {
+            self.starts[slope + 1] += self.starts[slope];
+        }
+        self.positions.clear();
+        self.positions.resize(self.starts[slopes], 0);
+        self.next.clear();
+        self.next.extend_from_slice(&self.starts[..slopes]);
+        for (position, run) in runs() {
+            for slope in run {
+                self.positions[self.next[slope]] = position;
+                self.next[slope] += 1;
             }
         }
     }
-    let admitted: Vec<f64> = slopes
-        .iter()
-        .zip(admitting)
-        .filter(|&(_, count)| count >= MIN_LINE_HITS)
-        .map(|(&slope, _)| slope)
-        .collect();
-    probe::count(Counter::Allocations, 1 + usize::from(!admitted.is_empty()));
-    admitted
+
+    /// The positions of the hits slope `slope` admits, in order.
+    fn admitted(&self, slope: usize) -> &[usize] {
+        &self.positions[self.starts[slope]..self.starts[slope + 1]]
+    }
 }
 
 /// Whether a hit's own time factor agrees with `slope`: its span in the
 /// reference lies within `SPAN_TOLERANCE_STEPS` of its span in the query
 /// times the slope.
-fn spans_agree(hit: &Hit, slope: f64) -> bool {
-    spans_agree_at(hit.query_span, hit.reference_span, slope)
-}
-
-fn spans_agree_at(query_span: u32, reference_span: u32, slope: f64) -> bool {
+fn spans_agree(query_span: u32, reference_span: u32, slope: f64) -> bool {
     let scaled = slope * f64::from(query_span);
     (f64::from(reference_span) - scaled).abs() <= SPAN_TOLERANCE_STEPS
 }
@@ -264,6 +308,8 @@ const TABLE_SPANS: u32 = 256;
 /// neither does its difference from the reference's span, and the slopes
 /// within the tolerance form one run.
 pub(super) struct SpanTable {
+    /// The grid, slowest first.
+    slopes: Vec<f64>,
     /// `ranges[query_span * TABLE_SPANS + reference_span]`: the positions
     /// in the grid of the first and last slope admitted.
     ranges: Vec<Option<(u16, u16)>>,
@@ -273,7 +319,7 @@ impl SpanTable {
     /// The table of `slopes`, slowest first. Each slope is tested only at
     /// the reference spans near its scaled query span: within the
     /// tolerance and a step more on each side, so that rounding leaves
-    /// none out, and `spans_agree_at` decides each.
+    /// none out, and `spans_agree` decides each.
     pub(super) fn new(slopes: &[f64]) -> SpanTable {
         assert!(
             slopes.len() <= usize::from(u16::MAX),
@@ -291,7 +337,7 @@ impl SpanTable {
                     continue;
                 }
                 for reference_span in lowest as u32..=highest as u32 {
-                    if spans_agree_at(query_span, reference_span, slope) {
+                    if spans_agree(query_span, reference_span, slope) {
                         let position = position as u16;
                         let range =
                             &mut ranges[(query_span * TABLE_SPANS + reference_span) as usize];
@@ -302,22 +348,32 @@ impl SpanTable {
                 }
             }
         }
-        SpanTable { ranges }
+        SpanTable {
+            slopes: slopes.to_vec(),
+            ranges,
+        }
+    }
+
+    pub(super) fn slopes(&self) -> &[f64] {
+        &self.slopes
     }
 
     /// The positions of the first and last slope that a hit of these
-    /// spans agrees with, if any; both spans below `TABLE_SPANS`.
-    fn range(&self, query_span: u32, reference_span: u32) -> Option<(u16, u16)> {
-        self.ranges[(query_span * TABLE_SPANS + reference_span) as usize]
+    /// spans agrees with, if any. Spans beyond the table's, which no
+    /// triplet has, are tested slope by slope.
+    fn slopes_of(&self, query_span: u32, reference_span: u32) -> Option<(u16, u16)> {
+        if query_span < TABLE_SPANS && reference_span < TABLE_SPANS {
+            return self.ranges[(query_span * TABLE_SPANS + reference_span) as usize];
+        }
+        let admits = |&at: &usize| spans_agree(query_span, reference_span, self.slopes[at]);
+        let first = (0..self.slopes.len()).find(admits)?;
+        let last = (0..self.slopes.len()).rev().find(admits)?;
+        Some((first as u16, last as u16))
     }
 
-    /// Whether some slope admits a hit of these spans. Spans beyond the
-    /// table's (which no triplet has) are always admitted, as they were
-    /// before the table.
+    /// Whether some slope admits a hit of these spans.
     pub(super) fn admits_any(&self, query_span: u32, reference_span: u32) -> bool {
-        query_span >= TABLE_SPANS
-            || reference_span >= TABLE_SPANS
-            || self.range(query_span, reference_span).is_some()
+        self.slopes_of(query_span, reference_span).is_some()
     }
 }
 
@@ -328,13 +384,14 @@ impl SpanTable {
 /// the smaller spread, then the turntable), so a line never mixes the two.
 fn alignment_at(
     hits: &[Hit],
-    slope: f64,
+    slope: &Slope,
     pitch: PitchRule,
     profile: &Profile,
     beaten: usize,
+    offsets: &mut Vec<(f64, usize)>,
 ) -> Alignment {
     match pitch {
-        PitchRule::Free => alignment_among(hits, slope, |_| true, None, beaten),
+        PitchRule::Free => alignment_among(hits, slope, |_| true, None, beaten, offsets),
         PitchRule::Tied => {
             let near = |expected: f64| {
                 move |shift: i32| (f64::from(shift) - expected).abs() <= TIED_SHIFT_TOLERANCE_BINS
@@ -342,12 +399,19 @@ fn alignment_at(
             let turntable = alignment_among(
                 hits,
                 slope,
-                near(profile.bins_shifted(slope)),
+                near(profile.bins_shifted(slope.speed)),
                 Some(Playback::Turntable),
                 beaten,
+                offsets,
             );
-            let key_locked =
-                alignment_among(hits, slope, near(0.0), Some(Playback::KeyLocked), beaten);
+            let key_locked = alignment_among(
+                hits,
+                slope,
+                near(0.0),
+                Some(Playback::KeyLocked),
+                beaten,
+                offsets,
+            );
             if key_locked.is_better_than(&turntable) {
                 key_locked
             } else {
@@ -359,7 +423,8 @@ fn alignment_at(
 
 /// The largest set of `hits` aligned at `slope` among those whose shift of
 /// pitch `admits`, played as `playback` (read from the shift when `None`).
-/// Of the hits whose own time factor agrees with the slope, every cluster
+/// Of the hits whose own time factor agrees with the slope (those it
+/// admits, in order; `offsets` is a buffer for theirs), every cluster
 /// of offsets within `LINE_SPAN_STEPS` is reduced to the hits near its
 /// most frequent shift of pitch; the cluster that keeps the most hits
 /// wins, the tightest of equals, then the one with the lowest offsets.
@@ -377,30 +442,33 @@ fn alignment_at(
 /// change only an alignment that no line takes.
 fn alignment_among(
     hits: &[Hit],
-    slope: f64,
+    slope: &Slope,
     admits: impl Fn(i32) -> bool,
     playback: Option<Playback>,
     beaten: usize,
+    offsets: &mut Vec<(f64, usize)>,
 ) -> Alignment {
     let sampled = probe::sample();
     let timer = probe::start_sampled(Stage::FitOffsets, sampled);
-    let mut offsets: Vec<(f64, usize)> = hits
-        .iter()
-        .enumerate()
-        .filter(|(_, hit)| spans_agree(hit, slope))
-        .filter(|(_, hit)| admits(hit.shift_bins))
-        .map(|(position, hit)| (offset(hit, slope), position))
-        .collect();
+    let speed = slope.speed;
+    offsets.clear();
+    offsets.extend(
+        slope
+            .admitted
+            .iter()
+            .map(|&position| (position, &hits[position]))
+            .filter(|(_, hit)| admits(hit.shift_bins))
+            .map(|(position, hit)| (offset(hit, speed), position)),
+    );
     offsets.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
     timer.stop();
     probe::count(Counter::SlopesTried, 1);
     probe::count(Counter::SampledSlopes, usize::from(sampled));
-    probe::count(Counter::SpanTests, hits.len());
+    probe::count(Counter::SpanTests, slope.admitted.len());
     probe::count(Counter::SpansAgreeing, offsets.len());
-    probe::count(Counter::Allocations, usize::from(!offsets.is_empty()));
     let timer = probe::start_sampled(Stage::FitClusters, sampled);
     let mut best = Alignment {
-        slope,
+        slope: speed,
         members: Vec::new(),
         shift_bins: 0,
         spread: 0.0,
@@ -428,7 +496,7 @@ fn alignment_among(
         }
         probe::count(Counter::ClustersScored, 1);
         probe::count(Counter::Allocations, 2);
-        let found = of_one_shift(hits, &offsets[start..end], slope, playback);
+        let found = of_one_shift(hits, &offsets[start..end], speed, playback);
         if found.is_better_than(&best) {
             best = found;
         }
@@ -560,7 +628,7 @@ mod tests {
         let lines = lines(
             &mut hits,
             &PROFILE,
-            &SLOPES,
+            &SpanTable::new(&SLOPES),
             Fit::EverySlope,
             PitchRule::Free,
         );
@@ -588,7 +656,7 @@ mod tests {
         let lines = lines(
             &mut hits,
             &PROFILE,
-            &SLOPES,
+            &SpanTable::new(&SLOPES),
             Fit::EverySlope,
             PitchRule::Free,
         );
@@ -608,7 +676,7 @@ mod tests {
             lines(
                 &mut two,
                 &PROFILE,
-                &SLOPES,
+                &SpanTable::new(&SLOPES),
                 Fit::EverySlope,
                 PitchRule::Free
             )
@@ -633,7 +701,7 @@ mod tests {
         let found = lines(
             &mut hits,
             &PROFILE,
-            &SLOPES,
+            &SpanTable::new(&SLOPES),
             Fit::EverySlope,
             PitchRule::Free,
         );
@@ -660,7 +728,7 @@ mod tests {
         let found = lines(
             &mut hits,
             &PROFILE,
-            &SLOPES,
+            &SpanTable::new(&SLOPES),
             Fit::EverySlope,
             PitchRule::Free,
         );
@@ -683,7 +751,7 @@ mod tests {
         let found = lines(
             &mut hits,
             &PROFILE,
-            &SLOPES,
+            &SpanTable::new(&SLOPES),
             Fit::EverySlope,
             PitchRule::Free,
         );
@@ -713,7 +781,7 @@ mod tests {
         let found = lines(
             &mut hits,
             &PROFILE,
-            &SLOPES,
+            &SpanTable::new(&SLOPES),
             Fit::EverySlope,
             PitchRule::Free,
         );
@@ -748,7 +816,7 @@ mod tests {
                 !lines(
                     &mut at_shift(shift),
                     &PROFILE,
-                    &SLOPES,
+                    &SpanTable::new(&SLOPES),
                     Fit::EverySlope,
                     rule,
                 )
@@ -771,7 +839,7 @@ mod tests {
         let found = lines(
             &mut hits,
             &PROFILE,
-            &SLOPES,
+            &SpanTable::new(&SLOPES),
             Fit::EverySlope,
             PitchRule::Tied,
         );
@@ -802,7 +870,7 @@ mod tests {
             lines(
                 &mut play(),
                 &PROFILE,
-                &SLOPES,
+                &SpanTable::new(&SLOPES),
                 Fit::EverySlope,
                 PitchRule::Free
             )
@@ -811,7 +879,7 @@ mod tests {
         let found = lines(
             &mut play(),
             &PROFILE,
-            &wide_slopes(),
+            &SpanTable::new(&wide_slopes()),
             Fit::AdmittedSlopes,
             PitchRule::Free,
         );
@@ -831,6 +899,17 @@ mod tests {
             ..hit(100, 90, 1.0, 5000.0, 0)
         };
         let slopes = wide_slopes();
+        let spans = SpanTable::new(&slopes);
+        // The slopes three or more of `hits` admit, as `lines` tries them
+        // under `Fit::AdmittedSlopes`.
+        let admitted_slopes = |hits: &[Hit], slopes: &[f64]| -> Vec<f64> {
+            let mut by_slope = BySlope::default();
+            by_slope.fill(hits, &spans);
+            (0..slopes.len())
+                .filter(|&at| by_slope.admitted(at).len() >= MIN_LINE_HITS)
+                .map(|at| slopes[at])
+                .collect()
+        };
 
         let admitted = admitted_slopes(&[at(108), at(108), at(108)], &slopes);
         assert!(!admitted.is_empty());
@@ -873,14 +952,14 @@ mod tests {
         let every = lines(
             &mut hits.clone(),
             &PROFILE,
-            &slopes,
+            &SpanTable::new(&slopes),
             Fit::EverySlope,
             PitchRule::Free,
         );
         let admitted = lines(
             &mut hits,
             &PROFILE,
-            &slopes,
+            &SpanTable::new(&slopes),
             Fit::AdmittedSlopes,
             PitchRule::Free,
         );
@@ -932,11 +1011,17 @@ mod tests {
         let slopes = wide_slopes();
 
         for pitch in [PitchRule::Free, PitchRule::Tied] {
-            let every = lines(&mut hits.clone(), &PROFILE, &slopes, Fit::EverySlope, pitch);
+            let every = lines(
+                &mut hits.clone(),
+                &PROFILE,
+                &SpanTable::new(&slopes),
+                Fit::EverySlope,
+                pitch,
+            );
             let admitted = lines(
                 &mut hits.clone(),
                 &PROFILE,
-                &slopes,
+                &SpanTable::new(&slopes),
                 Fit::AdmittedSlopes,
                 pitch,
             );
@@ -965,14 +1050,14 @@ mod tests {
             for query_span in 0..TABLE_SPANS {
                 for reference_span in 0..TABLE_SPANS {
                     let admitted: Vec<usize> = (0..slopes.len())
-                        .filter(|&at| spans_agree_at(query_span, reference_span, slopes[at]))
+                        .filter(|&at| spans_agree(query_span, reference_span, slopes[at]))
                         .collect();
                     let expected = admitted
                         .first()
                         .zip(admitted.last())
                         .map(|(&first, &last)| (first as u16, last as u16));
                     assert_eq!(
-                        table.range(query_span, reference_span),
+                        table.slopes_of(query_span, reference_span),
                         expected,
                         "spans {query_span} and {reference_span}, {} slopes",
                         slopes.len()
@@ -987,7 +1072,17 @@ mod tests {
                     );
                 }
             }
-            assert!(table.admits_any(TABLE_SPANS, 0) && table.admits_any(0, TABLE_SPANS));
+            // Past the table's spans, the run is found slope by slope.
+            for (query_span, reference_span) in [(300, 330), (300, 390), (20, 300), (400, 1)] {
+                let admitted: Vec<usize> = (0..slopes.len())
+                    .filter(|&at| spans_agree(query_span, reference_span, slopes[at]))
+                    .collect();
+                let expected = admitted
+                    .first()
+                    .zip(admitted.last())
+                    .map(|(&first, &last)| (first as u16, last as u16));
+                assert_eq!(table.slopes_of(query_span, reference_span), expected);
+            }
         }
     }
 
@@ -996,9 +1091,9 @@ mod tests {
         // 90 steps at speed 1 against 92 and 88: exactly 2 steps apart.
         let slopes = [0.996, 1.0, 1.004];
         let table = SpanTable::new(&slopes);
-        assert_eq!(table.range(90, 92), Some((1, 2)));
-        assert_eq!(table.range(90, 88), Some((0, 1)));
-        assert_eq!(table.range(90, 93), None);
+        assert_eq!(table.slopes_of(90, 92), Some((1, 2)));
+        assert_eq!(table.slopes_of(90, 88), Some((0, 1)));
+        assert_eq!(table.slopes_of(90, 93), None);
         // Somewhere on both grids a pair lies on the tolerance to the last
         // bit at a slope other than 1; the table admits it there.
         for slopes in both_grids() {
@@ -1019,7 +1114,7 @@ mod tests {
                 .collect::<Vec<_>>();
             assert!(!on_the_edge.is_empty());
             for (query, reference, at, _) in on_the_edge {
-                let (first, last) = table.range(query, reference).unwrap();
+                let (first, last) = table.slopes_of(query, reference).unwrap();
                 assert!((usize::from(first)..=usize::from(last)).contains(&at));
             }
         }
@@ -1087,8 +1182,8 @@ mod tests {
                 assert!(admitted.len() < hits.len());
                 for fit in [Fit::EverySlope, Fit::AdmittedSlopes] {
                     for pitch in [PitchRule::Free, PitchRule::Tied] {
-                        let every = lines(&mut hits.clone(), &PROFILE, &slopes, fit, pitch);
-                        let fewer = lines(&mut admitted.clone(), &PROFILE, &slopes, fit, pitch);
+                        let every = lines(&mut hits.clone(), &PROFILE, &table, fit, pitch);
+                        let fewer = lines(&mut admitted.clone(), &PROFILE, &table, fit, pitch);
                         assert_eq!(every, fewer, "seed {seed}, {fit:?}, {pitch:?}");
                         found += every.len();
                     }
@@ -1164,11 +1259,12 @@ mod tests {
     fn the_fit_equals_the_fit_before_session_111() {
         let mut found = 0;
         for slopes in both_grids() {
+            let spans = SpanTable::new(&slopes);
             for seed in 0..60 {
                 for hits in [seeded_hits(seed), tied_hits(seed, &slopes)] {
                     for fit in [Fit::EverySlope, Fit::AdmittedSlopes] {
                         for pitch in [PitchRule::Free, PitchRule::Tied] {
-                            let now = lines(&mut hits.clone(), &PROFILE, &slopes, fit, pitch);
+                            let now = lines(&mut hits.clone(), &PROFILE, &spans, fit, pitch);
                             let before =
                                 oracle::lines(&mut hits.clone(), &PROFILE, &slopes, fit, pitch);
                             assert_eq!(now, before, "seed {seed}, {fit:?}, {pitch:?}");
@@ -1187,7 +1283,13 @@ mod tests {
         let mut found = None;
         for fit in [Fit::EverySlope, Fit::AdmittedSlopes] {
             for pitch in [PitchRule::Free, PitchRule::Tied] {
-                let now = lines(&mut hits.to_vec(), &PROFILE, slopes, fit, pitch);
+                let now = lines(
+                    &mut hits.to_vec(),
+                    &PROFILE,
+                    &SpanTable::new(slopes),
+                    fit,
+                    pitch,
+                );
                 let before = oracle::lines(&mut hits.to_vec(), &PROFILE, slopes, fit, pitch);
                 assert_eq!(now, before, "{fit:?}, {pitch:?}");
                 if (fit, pitch) == (Fit::EverySlope, PitchRule::Free) {

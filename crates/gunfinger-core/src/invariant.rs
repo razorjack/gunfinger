@@ -330,7 +330,7 @@ pub fn search_traced(
     timer.stop();
     let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
         let mut hits = hits_of(index, fingerprints, *window, options.bucket_limit, &spans);
-        let lines = lines::lines(&mut hits, profile, &slopes, fit, options.pitch);
+        let lines = lines::lines(&mut hits, profile, &spans, fit, options.pitch);
         probe::flush();
         lines
     })
@@ -689,24 +689,16 @@ mod tests {
         let on_four = search(&index, &fingerprints, &SMALL, 4);
 
         // Version 0's search: every hit of the query at once.
-        let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
+        let spans = SpanTable::new(&ladder_speeds());
         let mut every_hit: Vec<Hit> = windows_of(&fingerprints, &SMALL)
             .iter()
-            .flat_map(|(window, fingerprints)| {
-                hits_of(
-                    &index,
-                    fingerprints,
-                    *window,
-                    None,
-                    &SpanTable::new(&slopes),
-                )
-            })
+            .flat_map(|(window, fingerprints)| hits_of(&index, fingerprints, *window, None, &spans))
             .collect();
         let at_once = search::detections_of(
             &lines::lines(
                 &mut every_hit,
                 &SMALL,
-                &slopes,
+                &spans,
                 Fit::EverySlope,
                 PitchRule::Free,
             ),

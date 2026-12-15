@@ -94,7 +94,9 @@ pub enum Counter {
     /// Alignments computed at a slope (two a slope under
     /// `PitchRule::Tied`, one for each playback).
     SlopesTried,
-    /// Hits tested against a slope's span, and those that agreed and
+    /// Hits considered at a slope (before change C, every hit of the
+    /// group, each tested against the slope's span; since, only those
+    /// whose spans the slope admits), and those whose spans agree and
     /// whose shift the pitch rule admits.
     SpanTests,
     SpansAgreeing,
@@ -105,8 +107,9 @@ pub enum Counter {
     Clusters,
     ClustersUnderThree,
     ClustersScored,
-    /// Allocations the fit makes, an upper bound: the vectors it creates
-    /// with room for an item.
+    /// Allocations the fit makes per group and slope, an upper bound: the
+    /// vectors it creates with room for an item. Buffers made once per
+    /// window (since change C) are not counted.
     Allocations,
     /// How many `Fit` calls the sampled stages timed, of `SlopesTried`.
     SampledSlopes,
