@@ -5773,3 +5773,32 @@ Before the merge, on the branch with build `s113-b` (no file under
   UnmixDB detections equal 0504's and its NAS scans session 110's.
 - Reviews: Codex `gpt-6.2-sol` (high) for step 2's code (brief D5) and
   the numbers (D8); no fallback was needed.
+
+The merge (the orchestrator asked for `s111-search-cost` in place of
+master; brief D9):
+
+- `771025d` merges `s111-search-cost` at `4bf1fae` (sessions 109, 110,
+  111 and 112). Code conflicts in `commands.rs`, `invariant.rs` and
+  `invariant/in_place.rs`, both sides kept: `--chain-windows` as on
+  that branch (the panel arm included); `--stretches` and
+  `--search-work` only where the search goes through
+  `stretches::search_traced` (not `invariant-nas panel`, whose search
+  calls the core directly); session 111's quota passed to
+  `chain_windows::record`. Documents kept all in session order; the
+  design note's section stays 23, after sessions 111 and 112's 21 and
+  22.
+- `291a269` merges the branch again at `201a0b0`; session 111's guard
+  against writing the probes' profile over the `--chain-windows` file
+  now covers `--search-work` and `--stretches` too. Three reviews
+  (Codex `gpt-6.2-sol`, high) of the resolution; the last listed three
+  further files a `search-profile` build's profile could replace (a
+  `--same-titles` or `--set-aside-from` file, or a file behind a
+  symlink named `search-profile.json` in the work directory), a limit
+  of that writer for later work.
+- Build `work/bin/s113-final/` (the code of `771025d`). `regress
+  session-78-linux --strict` (08:59-09:08, after the lock) and `regress
+  session-78-linux-nas --strict` (09:08-09:47) under the lock: every
+  report equal to its baseline's apart from timing. They stand for `291a269`, whose later change reaches only
+  a build with the probes.
+- `scripts/check.sh` green on the tree of `291a269` (09:11-09:35, the
+  merge staged on `771025d`; `work/s113/logs/check-3.log`).
