@@ -323,3 +323,4 @@ For the seen data of step 3 there is no bar.
   It asks how the schedule behaves where the ladder's evidence thins out
   at its speed edge rather than inside its range. Seeds 2132-2139 stay
   unused. Then, if time allows, the NAS scans of step 3 (0554).
+- 07:14: `work/s113/edge.sh` in tmux `s113-edge` (D7, seed 2131); logs `work/s113/logs/edge-*.log`.
