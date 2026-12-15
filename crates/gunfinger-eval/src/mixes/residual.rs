@@ -831,6 +831,7 @@ mod tests {
             fitted: true,
             invariant: false,
             verified: None,
+            counted: None,
         };
         let score = PlayScore {
             truth: a.clone(),
@@ -862,6 +863,7 @@ mod tests {
             fitted: false,
             invariant: false,
             verified: None,
+            counted: None,
         }
     }
 

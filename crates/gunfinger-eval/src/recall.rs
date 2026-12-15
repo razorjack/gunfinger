@@ -1302,6 +1302,8 @@ mod tests {
                     partner: false,
                     verified: None,
                     rarity: None,
+                    counted: None,
+                    placed: None,
                 })
                 .collect(),
             candidates: None,
@@ -1456,6 +1458,8 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
+            placed: None,
         };
         assert!(is_partner(
             &detection("beneath.mp3", false),
@@ -1494,6 +1498,8 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
+            placed: None,
         };
         assert!(is_partner(&detection("version.opus", false), &partner));
         // The own title comes first: a version of the source stays right.
@@ -1748,6 +1754,8 @@ mod tests {
                         partner,
                         verified: None,
                         rarity: None,
+                        counted: None,
+                        placed: None,
                     })
                     .collect(),
                 candidates: None,

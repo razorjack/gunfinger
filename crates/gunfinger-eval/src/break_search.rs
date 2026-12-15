@@ -538,6 +538,7 @@ mod tests {
                     hits,
                     windows: 2,
                     pass: Pass::Ladder,
+                    counted: None,
                 },
             },
         }

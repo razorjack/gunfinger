@@ -177,6 +177,7 @@ mod tests {
                 windows: 6,
                 hits,
                 pass: Pass::Fitted,
+                counted: None,
             },
         }
     }

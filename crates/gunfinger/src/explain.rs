@@ -341,6 +341,7 @@ mod tests {
             windows: 4,
             hits: 220,
             pass: Pass::Fitted,
+            counted: None,
         };
 
         assert_eq!(short_of(fitted), "confident: 20 more hits");

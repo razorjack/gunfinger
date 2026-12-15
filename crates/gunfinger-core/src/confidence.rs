@@ -21,6 +21,39 @@ pub struct Evidence {
     /// Hash hits on the line.
     pub hits: u32,
     pub pass: Pass,
+    /// The windows that hold a quota's share of hits, for the invariant
+    /// engine's union rule (`Union`): set by the harness from the chain's
+    /// lines, `None` for every other search.
+    pub counted: Option<Counted>,
+}
+
+/// The windows of one chain that each hold at least a quarter of the
+/// reference's quota in hits (5 hits x 20 / quota or more, brief 105's
+/// floor), and the hits of those windows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Counted {
+    pub windows: u32,
+    pub hits: u32,
+}
+
+impl Counted {
+    /// The windows of `window_hits`, a chain's hits in each of its windows,
+    /// that hold at least a quarter of `quota` (4 x hits >= quota, so that
+    /// no scaled value is rounded), and their hits. The products are taken
+    /// in `u128`, so no quota a `usize` holds overflows them.
+    pub fn of(window_hits: impl IntoIterator<Item = u32>, quota: usize) -> Counted {
+        let mut counted = Counted {
+            windows: 0,
+            hits: 0,
+        };
+        for hits in window_hits {
+            if 4 * u128::from(hits) >= quota as u128 {
+                counted.windows += 1;
+                counted.hits = counted.hits.saturating_add(hits);
+            }
+        }
+        counted
+    }
 }
 
 /// The search that counted the evidence. Each counts hits on its own scale,
@@ -113,19 +146,114 @@ pub const INVARIANT_RULE_VERSION_0: Rule = Rule {
     min_possible_hits: 35,
 };
 
-/// A rule the harness measures the invariant engine under in place of
-/// `INVARIANT_RULE`: version 0's, or a variant's, derived again from the
-/// calibration set (brief 93). Nothing in the product sets it.
-static CHOSEN_INVARIANT_RULE: OnceLock<Rule> = OnceLock::new();
+/// "A58 or T3-44" (briefs 108 and 112), the candidate statement of the
+/// invariant engine's rule for any reference quota, in hits scaled by
+/// 20 / quota and compared by cross-multiplication, so that no scaled
+/// value is rounded. A detection is confident when its chain holds hits
+/// in 3 windows or more and its hits reach 58 scaled hits (A58,
+/// experiment 0451), or when 3 windows or more each hold at least 5
+/// scaled hits (`Counted`) and those windows sum to at least 44 scaled
+/// hits (T3-44, fixed in 0485 from detections of no known relation,
+/// met in 0486). Otherwise it is possible from 45 scaled hits, version
+/// 1's tier (`INVARIANT_RULE`) at any quota, which is checked only
+/// after both confident clauses fail.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Union {
+    /// The reference's triplets per second (`hash::Design::quota`).
+    pub quota: usize,
+}
+
+impl Union {
+    /// A58's scaled hits over the chain.
+    pub const TOTAL: u32 = 58;
+    /// T3's scaled hits over the counted windows.
+    pub const COUNTED: u32 = 44;
+    /// The possible tier's scaled hits over the chain.
+    pub const POSSIBLE: u32 = 45;
+
+    /// The level of `evidence` under the union. Evidence without its
+    /// counted windows can pass A58 alone: the harness counts the windows
+    /// of every invariant detection it searches, and refuses a saved
+    /// report that lacks them (`Union` in its reports' records).
+    pub fn level(self, evidence: &Evidence) -> Confidence {
+        let total = evidence.windows >= MIN_WINDOWS && self.reaches(evidence.hits, Union::TOTAL);
+        let counted = evidence.counted.is_some_and(|counted| {
+            counted.windows >= MIN_WINDOWS && self.reaches(counted.hits, Union::COUNTED)
+        });
+        if total || counted {
+            Confidence::Confident
+        } else if self.reaches(evidence.hits, Union::POSSIBLE) {
+            Confidence::Possible
+        } else {
+            Confidence::Weak
+        }
+    }
+
+    /// Whether `hits` x 20 / quota reaches `scaled`.
+    fn reaches(self, hits: u32, scaled: u32) -> bool {
+        20 * u128::from(hits) >= u128::from(scaled) * self.quota as u128
+    }
+}
+
+impl std::fmt::Display for Union {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "confident: A58 or T3-44 at quota {} (hits x 20 / {} of at least {} in {} windows, or at least {} windows of hits x 4 >= {} summing to at least {} scaled hits); possible: {} scaled hits",
+            self.quota,
+            self.quota,
+            Union::TOTAL,
+            MIN_WINDOWS,
+            MIN_WINDOWS,
+            self.quota,
+            Union::COUNTED,
+            Union::POSSIBLE
+        )
+    }
+}
+
+/// How the harness levels the invariant engine's evidence in place of
+/// `INVARIANT_RULE`: a rule in hits (version 0's, or a variant's derived
+/// again from the calibration set, brief 93), or the union (brief 112).
+/// Nothing in the product sets it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InvariantRule {
+    Hits(Rule),
+    Union(Union),
+}
+
+impl std::fmt::Display for InvariantRule {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            InvariantRule::Hits(rule) => rule.fmt(f),
+            InvariantRule::Union(union) => union.fmt(f),
+        }
+    }
+}
+
+static CHOSEN_INVARIANT_RULE: OnceLock<InvariantRule> = OnceLock::new();
 
 /// Makes `rule` the invariant engine's for the rest of the process. Fails,
 /// returning the rule already chosen, when one was.
-pub fn choose_invariant_rule(rule: Rule) -> Result<(), Rule> {
+pub fn choose_invariant_rule(rule: InvariantRule) -> Result<(), InvariantRule> {
     CHOSEN_INVARIANT_RULE.set(rule)?;
     Ok(())
 }
 
+/// The invariant engine's rule in this process: the chosen one, or
+/// `INVARIANT_RULE`.
+pub fn invariant_rule() -> InvariantRule {
+    CHOSEN_INVARIANT_RULE
+        .get()
+        .copied()
+        .unwrap_or(InvariantRule::Hits(INVARIANT_RULE))
+}
+
 impl Pass {
+    /// The pass's rule in hits. Under the union (`invariant_rule`), the
+    /// invariant engine's evidence is levelled by `Union`, which no count
+    /// of hits states; this returns `INVARIANT_RULE` for it then, and the
+    /// harness refuses the union where a rule in hits is needed.
     pub fn rule(self) -> Rule {
         match self {
             Pass::Ladder => Rule {
@@ -134,7 +262,23 @@ impl Pass {
                 min_possible_hits: MIN_POSSIBLE_HITS,
             },
             Pass::Fitted => FITTED_RULE,
-            Pass::Invariant => *CHOSEN_INVARIANT_RULE.get().unwrap_or(&INVARIANT_RULE),
+            Pass::Invariant => match invariant_rule() {
+                InvariantRule::Hits(rule) => rule,
+                InvariantRule::Union(_) => INVARIANT_RULE,
+            },
+        }
+    }
+}
+
+impl Rule {
+    /// The level of `evidence` under this rule.
+    pub fn level(&self, evidence: &Evidence) -> Confidence {
+        if evidence.hits >= self.min_hits && evidence.windows >= self.min_windows {
+            Confidence::Confident
+        } else if evidence.hits >= self.min_possible_hits {
+            Confidence::Possible
+        } else {
+            Confidence::Weak
         }
     }
 }
@@ -156,17 +300,14 @@ impl Evidence {
             windows,
             hits,
             pass: Pass::Ladder,
+            counted: None,
         }
     }
 
     pub fn confidence(&self) -> Confidence {
-        let rule = self.pass.rule();
-        if self.hits >= rule.min_hits && self.windows >= rule.min_windows {
-            Confidence::Confident
-        } else if self.hits >= rule.min_possible_hits {
-            Confidence::Possible
-        } else {
-            Confidence::Weak
+        match (self.pass, invariant_rule()) {
+            (Pass::Invariant, InvariantRule::Union(union)) => union.level(self),
+            (pass, _) => pass.rule().level(self),
         }
     }
 
@@ -188,6 +329,142 @@ mod tests {
         assert!(confident.is_confident());
         assert!(!brief.is_confident());
         assert!(!faint.is_confident());
+    }
+
+    fn invariant(windows: u32, hits: u32, counted: Option<(u32, u32)>) -> Evidence {
+        Evidence {
+            windows,
+            hits,
+            pass: Pass::Invariant,
+            counted: counted.map(|(windows, hits)| Counted { windows, hits }),
+        }
+    }
+
+    const VERSION_1: Union = Union { quota: 20 };
+    const QUOTA_40: Union = Union { quota: 40 };
+
+    #[test]
+    fn a_window_counts_from_a_quarter_of_the_quota() {
+        assert_eq!(
+            Counted::of([5, 4, 20], 20),
+            Counted {
+                windows: 2,
+                hits: 25
+            }
+        );
+        assert_eq!(
+            Counted::of([10, 9, 40], 40),
+            Counted {
+                windows: 2,
+                hits: 50
+            }
+        );
+        // A quota that 4 does not divide: 4 x 8 = 32 < 33 <= 4 x 9.
+        assert_eq!(Counted::of([8, 9], 33).windows, 1);
+    }
+
+    #[test]
+    fn the_total_clause_is_58_scaled_hits_in_3_windows() {
+        assert_eq!(
+            VERSION_1.level(&invariant(3, 57, None)),
+            Confidence::Possible
+        );
+        assert_eq!(
+            VERSION_1.level(&invariant(3, 58, None)),
+            Confidence::Confident
+        );
+        assert_eq!(
+            VERSION_1.level(&invariant(2, 580, None)),
+            Confidence::Possible
+        );
+        assert_eq!(
+            QUOTA_40.level(&invariant(3, 115, None)),
+            Confidence::Possible
+        );
+        assert_eq!(
+            QUOTA_40.level(&invariant(3, 116, None)),
+            Confidence::Confident
+        );
+    }
+
+    #[test]
+    fn the_counted_clause_is_44_scaled_hits_in_3_counted_windows() {
+        let sum_43 = Counted::of([15, 14, 14, 3], 20);
+        let sum_44 = Counted::of([15, 15, 14, 3], 20);
+        assert_eq!((sum_43.windows, sum_43.hits), (3, 43));
+        assert_eq!(
+            VERSION_1.level(&invariant(4, 46, Some((3, 43)))),
+            Confidence::Possible
+        );
+        assert_eq!(
+            VERSION_1.level(&invariant(4, 47, Some((sum_44.windows, sum_44.hits)))),
+            Confidence::Confident
+        );
+        let q40_87 = Counted::of([30, 29, 28, 9], 40);
+        let q40_88 = Counted::of([30, 29, 29, 9], 40);
+        assert_eq!((q40_87.windows, q40_87.hits), (3, 87));
+        assert_eq!(
+            QUOTA_40.level(&invariant(4, 96, Some((3, 87)))),
+            Confidence::Possible
+        );
+        assert_eq!(
+            QUOTA_40.level(&invariant(4, 97, Some((q40_88.windows, q40_88.hits)))),
+            Confidence::Confident
+        );
+    }
+
+    #[test]
+    fn two_counted_windows_never_pass_the_counted_clause() {
+        let two = Counted::of([26, 30, 1], 20);
+        assert_eq!((two.windows, two.hits), (2, 56));
+        assert_eq!(
+            VERSION_1.level(&invariant(3, 57, Some((two.windows, two.hits)))),
+            Confidence::Possible
+        );
+        // A58 still holds on the total, whatever the counted windows.
+        assert_eq!(
+            VERSION_1.level(&invariant(4, 63, Some((2, 55)))),
+            Confidence::Confident
+        );
+    }
+
+    #[test]
+    fn the_possible_tier_is_45_scaled_hits_below_both_clauses() {
+        assert_eq!(
+            VERSION_1.level(&invariant(2, 45, None)),
+            Confidence::Possible
+        );
+        assert_eq!(VERSION_1.level(&invariant(2, 44, None)), Confidence::Weak);
+        assert_eq!(
+            QUOTA_40.level(&invariant(2, 90, None)),
+            Confidence::Possible
+        );
+        assert_eq!(QUOTA_40.level(&invariant(2, 89, None)), Confidence::Weak);
+        // Confident on its counted windows below the possible tier's
+        // total: the tier never overrides a confident result.
+        assert_eq!(
+            VERSION_1.level(&invariant(3, 44, Some((3, 44)))),
+            Confidence::Confident
+        );
+    }
+
+    #[test]
+    fn without_counted_windows_only_the_total_clause_can_pass() {
+        assert_eq!(
+            VERSION_1.level(&invariant(3, 50, None)),
+            Confidence::Possible
+        );
+        assert_eq!(
+            VERSION_1.level(&invariant(3, 50, Some((3, 50)))),
+            Confidence::Confident
+        );
+    }
+
+    #[test]
+    fn the_union_states_its_quota_and_clauses() {
+        let text = QUOTA_40.to_string();
+        assert!(text.contains("A58 or T3-44 at quota 40"), "{text}");
+        assert!(text.contains("possible: 45 scaled hits"), "{text}");
     }
 
     #[test]

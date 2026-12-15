@@ -92,12 +92,22 @@ anything else:
    `docs/session-106-checklist.md`), session 107's (0500
    and up: the ladder's pair hashes counted at the invariant engine's
    alignments, and a joint rule; `docs/brief-107.md`,
-   `docs/session-107-checklist.md`) and session 108's
+   `docs/session-107-checklist.md`), session 108's
    (`docs/brief-108.md`, `docs/session-108-checklist.md`, experiments
-   0485 and up: the union "A58 or T3" on fresh seeds) and session
-   111's (`docs/brief-111.md`, `docs/session-111-checklist.md`,
-   experiments 0530 and up: the search made cheaper with every line,
-   chain and detection unchanged; opt-in probes by stage);
+   0485 and up: the union "A58 or T3" on fresh seeds), session 109's
+   (`docs/brief-109.md`, `docs/session-109-checklist.md`, experiments
+   0510 and up: a NAS-scale panel of recordings never used as queries,
+   damaged, absent and with relatives; the query ledger);
+   session 110's (`docs/brief-110.md`, `docs/session-110-checklist.md`,
+   experiments 0520 and up: the two engines' agreement on file and
+   timing, tested to disprove it; `--positions`), session 111's
+   (`docs/brief-111.md`, `docs/session-111-checklist.md`, experiments
+   0530 and up: the search made cheaper with every line, chain and
+   detection unchanged; opt-in probes by stage) and session 112's
+   (`docs/brief-112.md`, `docs/session-112-checklist.md`, experiments
+   0540 and up: the union as `--invariant-rule a58-or-t3-44`, what
+   reports record of their configuration, the scoring scripts moved
+   into `scripts/analysis/`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

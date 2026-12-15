@@ -30,10 +30,12 @@ use gunfinger_core::store::{PeakRecord, PeakStore, Stored};
 use serde::Serialize;
 
 use crate::clusters::Clusters;
+use crate::invariant::variant::{Made, Panel};
 use crate::manifest::{Referable, Set, load_set};
+use crate::positions::Placed;
 use crate::rng::Rng;
 use crate::scan::{LeaveOut, left_out};
-use crate::scoring::{Found, score, unmatched};
+use crate::scoring::{CountedWindows, Found, counted_record, score, unmatched};
 use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, Speeds, SweepReport};
 use crate::titles::SameTitles;
 use ladder_count::LadderCount;
@@ -602,6 +604,7 @@ fn answer(
     let fingerprints = invariant::fingerprints(&events, front_end.profile());
     let detections = crate::chain_windows::record(
         index.assets(),
+        front_end.profile().hash.quota,
         invariant::search_traced(index, &fingerprints, front_end.profile(), search, jobs),
     );
     Answer {
@@ -619,6 +622,8 @@ pub struct InvariantSweep {
     pub design: String,
     pub profile: String,
     pub rule: String,
+    /// How the report was made (`variant::Made`, brief 112).
+    pub invariant: Made,
     #[serde(flatten)]
     pub sweep: SweepReport,
     pub margin: Margin,
@@ -636,6 +641,14 @@ pub struct InvariantSweep {
     /// query's one thread beside its search.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mean_ladder_count_seconds: Option<f64>,
+}
+
+/// How a sweep's queries were played, as its reports record it.
+fn sweep_playback(speeds: Speeds) -> String {
+    let name = clap::ValueEnum::to_possible_value(&speeds)
+        .map(|value| value.get_name().to_owned())
+        .unwrap_or_default();
+    format!("sweep --speeds {name}")
 }
 
 /// How far the right answers' evidence lies above the rest's, as
@@ -801,9 +814,15 @@ pub fn sweep_on(
     Ok(InvariantSweep {
         design: variant::design_label(),
         profile: variant::profile_label(),
-        rule: gunfinger_core::confidence::Pass::Invariant
-            .rule()
-            .to_string(),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
+        invariant: Made::of_run(
+            &sweep_playback(options.speeds),
+            Panel::file(
+                &options
+                    .panels
+                    .join(format!("sweep-seed-{}.json", options.seed)),
+            )?,
+        ),
         margin: margin(&queries),
         mean_fingerprints: mean(&|answer| answer.fingerprints as f64),
         mean_analysis_seconds: mean(&|answer| answer.analysis_seconds),
@@ -973,6 +992,8 @@ pub struct InvariantScan {
     pub design: String,
     pub profile: String,
     pub rule: String,
+    /// How the report was made (`variant::Made`, brief 112).
+    pub invariant: Made,
     pub duration_seconds: f64,
     /// Labels of the tracks whose whole clusters were left out of the
     /// index, and the files left out.
@@ -1023,6 +1044,14 @@ pub struct Detected {
     pub windows: u32,
     pub hits: u32,
     pub confident: bool,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
+    /// Where the detection lies in the query and the file, with
+    /// `--positions`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub placed: Option<Placed>,
 }
 
 impl From<&Found> for Detected {
@@ -1035,6 +1064,8 @@ impl From<&Found> for Detected {
             windows: found.windows,
             hits: found.hits,
             confident: found.confident,
+            counted: found.counted,
+            placed: found.placed.clone(),
         }
     }
 }
@@ -1130,6 +1161,8 @@ pub fn scan_on(
             confident: detection.evidence.is_confident(),
             fitted: false,
             verified: None,
+            counted: counted_record(&detection.evidence),
+            placed: crate::positions::of(detection),
         })
         .collect();
     let duration_seconds = audio.samples.len() as f64 / f64::from(PROFILE.sample_rate);
@@ -1146,9 +1179,8 @@ pub fn scan_on(
         set: set_name.to_owned(),
         design: variant::design_label(),
         profile: variant::profile_label(),
-        rule: gunfinger_core::confidence::Pass::Invariant
-            .rule()
-            .to_string(),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
+        invariant: Made::of_run("the set's recording", Panel::set(set_name)),
         duration_seconds,
         left_out_tracks,
         left_out_assets: left_out_assets.into_iter().collect(),
@@ -1398,6 +1430,8 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
+            placed: None,
         }
     }
 

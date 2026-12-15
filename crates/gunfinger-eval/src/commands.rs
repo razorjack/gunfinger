@@ -336,11 +336,11 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
 ];
 
 /// The commands that run the invariant engine under `--engine invariant`
-/// (ADR 0026; `seconds` reads the reports it wrote). The engine's own
+/// (ADR 0026; `seconds` and `rescore` read the reports it wrote). The engine's own
 /// commands (`invariant-store`, `invariant-stats`, `event-density`,
 /// `event-survival`, `invariant-nas`) take no
 /// engine.
-const ENGINE_COMMANDS: [&str; 9] = [
+const ENGINE_COMMANDS: [&str; 10] = [
     "sweep",
     "scan",
     "query-cost",
@@ -349,6 +349,7 @@ const ENGINE_COMMANDS: [&str; 9] = [
     "mixes",
     "external-mixes",
     "seconds",
+    "rescore",
     "shared",
 ];
 
@@ -473,14 +474,34 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
         let labelled = match command {
             Command::InvariantNas(args) => matches!(
                 args.run,
-                invariant_scale::Run::Sweep { .. } | invariant_scale::Run::Scan { .. }
+                invariant_scale::Run::Sweep { .. }
+                    | invariant_scale::Run::Scan { .. }
+                    | invariant_scale::Run::Panel {
+                        ladder_index: None,
+                        ..
+                    }
             ),
             _ => invariant && CHAIN_COMMANDS.contains(&name),
         };
         if !labelled {
             return Err(format!(
-                "--chain-windows needs --engine invariant with {}, or invariant-nas sweep or scan",
+                "--chain-windows needs --engine invariant with {}, or invariant-nas sweep, scan or panel without --ladder-index",
                 listed(&CHAIN_COMMANDS)
+            ));
+        }
+    }
+    if harness.search.positions {
+        let placed = match command {
+            Command::InvariantNas(args) => matches!(
+                args.run,
+                invariant_scale::Run::Sweep { .. } | invariant_scale::Run::Scan { .. }
+            ),
+            _ => POSITIONS_COMMANDS.contains(&name),
+        };
+        if !placed {
+            return Err(format!(
+                "--positions needs {}, or invariant-nas sweep or scan",
+                listed(&POSITIONS_COMMANDS)
             ));
         }
     }
@@ -563,20 +584,42 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
 }
 
 /// Makes the invariant variant and rule the options name this process's
-/// (`invariant::variant`); without them nothing is chosen.
-fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
+/// (`invariant::variant`); without them nothing is chosen. A command
+/// levels the engine's detections when it runs or reads them under
+/// `--engine invariant` (not `query-cost`, which times searches), and
+/// `invariant-nas` when it sweeps, scans or searches a panel with its own
+/// engine (not `--render-only`).
+fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), String> {
+    let levels = match command {
+        Command::InvariantNas(args) => matches!(
+            args.run,
+            invariant_scale::Run::Sweep { .. }
+                | invariant_scale::Run::Scan { .. }
+                | invariant_scale::Run::Panel {
+                    ladder_index: None,
+                    render_only: false,
+                    ..
+                }
+        ),
+        _ => harness.search.engine == Engine::Invariant && command.name() != "query-cost",
+    };
+    let levels = if levels {
+        crate::invariant::variant::Levels::Detections
+    } else {
+        crate::invariant::variant::Levels::Nothing
+    };
     let design = match &harness.search.invariant_variant {
         Some(names) => Some(crate::invariant::variant::design(names)?),
         None => None,
     };
     let rule = match &harness.search.invariant_rule {
-        Some(text) => Some(crate::invariant::variant::rule(text)?),
+        Some(text) => Some(crate::invariant::variant::given_rule(text)?),
         None => None,
     };
     if let Some(text) = &harness.search.invariant_speeds {
         crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
     }
-    crate::invariant::variant::choose(design, rule)
+    crate::invariant::variant::choose(design, rule, levels)
 }
 
 /// `a, b and c`.
@@ -591,6 +634,10 @@ fn listed(names: &[&str]) -> String {
 /// The commands whose invariant detections `--ladder-count` counts the
 /// ladder's pairs at (brief 107); `invariant-nas` counts them too.
 const LADDER_COUNT_COMMANDS: [&str; 5] = ["sweep", "scan", "mixes", "external-mixes", "robust"];
+
+/// The commands whose reports `--positions` adds detections' places to
+/// (brief 110), for either engine; `invariant-nas` sweep and scan too.
+const POSITIONS_COMMANDS: [&str; 2] = ["sweep", "scan"];
 
 /// With --ladder-count, makes the ladder's records of the library's files
 /// the ones this process counts pairs from; `invariant-nas` adds the
@@ -607,8 +654,11 @@ fn choose_ladder_count(harness: &Harness, command: &Command) -> Result<(), Strin
 
 pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), String> {
     check_global_options(harness, &command)?;
-    choose_invariant_variant(harness)?;
+    choose_invariant_variant(harness, &command)?;
     choose_ladder_count(harness, &command)?;
+    if harness.search.positions {
+        crate::positions::write();
+    }
     if let Some(path) = &harness.search.chain_windows {
         if probe::ENABLED && *path == search_profile::path_in(&harness.paths.work) {
             return Err(format!(
@@ -733,6 +783,30 @@ mod tests {
         assert!(checked(&[&chains[..], &nas[..]].concat()).is_err());
         let sweep = [&nas[..5], &["sweep"]].concat();
         assert_eq!(checked(&[&chains[..], &sweep[..]].concat()), Ok(()));
+    }
+
+    #[test]
+    fn positions_are_written_by_sweeps_and_scans_of_either_engine_only() {
+        assert_eq!(checked(&["--positions", "sweep"]), Ok(()));
+        assert_eq!(checked(&["--positions", "scan", "a-set"]), Ok(()));
+        assert_eq!(
+            checked(&["--positions", "--engine", "invariant", "sweep"]),
+            Ok(())
+        );
+        assert!(checked(&["--positions", "mixes"]).is_err());
+        assert!(checked(&["--positions", "--engine", "invariant", "robust"]).is_err());
+        let nas = [
+            "invariant-nas",
+            "--ladder-peaks-dir",
+            "ladder",
+            "--collection-peaks-dir",
+            "collection",
+        ];
+        assert!(checked(&[&["--positions"][..], &nas[..], &["stats"]].concat()).is_err());
+        assert_eq!(
+            checked(&[&["--positions"][..], &nas[..], &["sweep"]].concat()),
+            Ok(())
+        );
     }
 
     #[test]

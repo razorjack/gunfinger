@@ -221,6 +221,7 @@ fn at_fitted_speed(
             windows: measured.len() as u32,
             hits: measured.iter().map(|line| line.hits).sum(),
             pass: Pass::Fitted,
+            counted: None,
         },
     })
 }

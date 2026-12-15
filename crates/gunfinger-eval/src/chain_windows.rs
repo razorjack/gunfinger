@@ -5,6 +5,10 @@
 //! change; with the option, the search times reports give include writing
 //! the lines.
 //!
+//! With or without the option, `record` also gives each detection the
+//! windows of its chain that the union counts (`confidence::Counted`, at
+//! the profile's quota; brief 112), so that the union needs no file.
+//!
 //! A line names its query by `label`, the audio file the command searched
 //! (set by the command around the search, on the thread that searches),
 //! and lists the detections in the order the search returns them, which
@@ -19,6 +23,7 @@ use std::io::Write;
 use std::path::Path;
 use std::sync::{Mutex, OnceLock};
 
+use gunfinger_core::confidence::Counted;
 use gunfinger_core::index::{AssetId, IndexedAsset};
 use gunfinger_core::invariant::ChainWindow;
 use gunfinger_core::search::Detection;
@@ -97,9 +102,11 @@ struct Traced<'a> {
 
 /// Writes one line for a search's `traced` detections, their assets named
 /// by `assets` (the searched index's), when a sink is open; returns the
-/// detections either way.
+/// detections either way, each with its chain's windows counted at the
+/// reference's `quota` (`Counted::of`).
 pub fn record(
     assets: &[IndexedAsset],
+    quota: usize,
     traced: Vec<(Detection, Vec<ChainWindow>)>,
 ) -> Vec<Detection> {
     if let Some(sink) = SINK.get() {
@@ -118,7 +125,14 @@ pub fn record(
             sink.failed = written.err();
         }
     }
-    traced.into_iter().map(|(detection, _)| detection).collect()
+    traced
+        .into_iter()
+        .map(|(mut detection, windows)| {
+            let window_hits = windows.iter().map(|window| window.hits);
+            detection.evidence.counted = Some(Counted::of(window_hits, quota));
+            detection
+        })
+        .collect()
 }
 
 fn line_of<'a>(
@@ -184,14 +198,54 @@ mod tests {
     }
 
     #[test]
-    fn without_a_sink_the_detections_pass_unchanged() {
+    fn without_a_sink_the_detections_pass_with_their_windows_counted() {
         let traced = vec![detection(0, &[(0, 5), (1, 7)])];
-        let expected: Vec<Detection> = traced
+        let mut expected: Vec<Detection> = traced
             .iter()
             .map(|(detection, _)| detection.clone())
             .collect();
+        expected[0].evidence.counted = Some(Counted {
+            windows: 1,
+            hits: 7,
+        });
 
-        assert_eq!(record(&[], traced), expected);
+        assert_eq!(record(&[], 24, traced), expected);
+    }
+
+    #[test]
+    fn the_counted_windows_need_not_be_consecutive() {
+        // Windows 2, 5 and 9 with hits, a gap of two windows between the
+        // first two; window 7's 4 hits are short of a quarter of 20.
+        let traced = vec![detection(0, &[(2, 15), (5, 15), (7, 4), (9, 14)])];
+
+        let detections = record(&[], 20, traced);
+
+        assert_eq!(
+            detections[0].evidence.counted,
+            Some(Counted {
+                windows: 3,
+                hits: 44
+            })
+        );
+        assert_eq!(detections[0].evidence.windows, 4);
+        assert_eq!(detections[0].evidence.hits, 48);
+    }
+
+    #[test]
+    fn the_counted_windows_follow_the_quota() {
+        let traced = || vec![detection(0, &[(0, 10), (1, 9), (2, 40)])];
+
+        let quota_20 = record(&[], 20, traced());
+        let quota_40 = record(&[], 40, traced());
+
+        assert_eq!(quota_20[0].evidence.counted.map(|c| c.windows), Some(3));
+        assert_eq!(
+            quota_40[0].evidence.counted,
+            Some(Counted {
+                windows: 2,
+                hits: 50
+            })
+        );
     }
 
     #[test]

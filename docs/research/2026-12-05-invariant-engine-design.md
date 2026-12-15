@@ -797,6 +797,74 @@ evidence would need the counted windows before it could be an opt-in
 rule. On the fresh mixes it added no brief play (on UnmixDB, seen, 55
 and 79), and 2-window answers remain outside every rule tested.
 
+## 19. New recordings at the collection's scale (session 109)
+
+Every NAS-scale registration before session 109 drew its queries from
+the corpus's recordings, so a fresh seed tested new excerpts and speeds
+of recordings the rules were developed on: 125 of 131 clusters in
+session 108's fresh sweeps had served before (0510). Session 109 drew a
+panel of 540 recordings of the collection that no panel or manifest
+names and no verdict names (three relatives-arm clusters named only by
+a verdict excepted, as D5 allows), searched each at NAS scale under clean audio, clipping,
+a 1 kHz high-pass and a blend, at -5% and +4%, in three arms: the
+recording indexed, its whole cluster left out, and its cluster left out
+with its related recordings kept (0511). The union's gain over A58
+transferred (30 damaged answers in 27 of 80 clusters, none lost), and
+it made no detection on absent recordings that A58 did not. But R50,
+A58 and the union each named another file confidently for 3 of 400
+absent recordings, and the ladder, which had no bar, for 2 of them:
+rips, a bootleg and a version with the played title and no qualifying
+verdict, two of them measured shared passages (0512, 0513). These
+unresolved detections passed all three tested rules by far: the
+strongest detections of another file reach 289-306 hits in 3 windows.
+The same panel shows the engine's weak point inside the ladder's
+range: under a 1 kHz high-pass, version 1 answers 38, 35 and 44 of
+160 queries under R50, A58 and the union, the ladder all 160 (0512);
+the filter removes the octaves from 110 to 880 Hz that hold 41% of
+version 0's triplets (0300, 0307).
+
+Two secondary runs on the same panel (0514) leave this unchanged.
+Under quota 40, A58 and the rule of 128 lose more damaged answers than
+under version 1, so the union's gain is larger (70 answers in 51
+clusters), and its absent-arm errors are two of the same pairs. A
+search over 0.80..1.30 changes no confident detection at -5% and +4%.
+
+## 20. The two engines' agreement on file and timing (session 110)
+
+An outside review proposed a third route to confident beside session
+107's joint rule (§17): a version 1 detection of 50 hits in 3 windows
+and a ladder detection of 60 hits on the same file, whose file
+positions (`track_start + speed x (t - start)`) agree within 0.100 s
+at both ends of at least 10 shared seconds. The papers say nothing of
+two engines; the idea is that two different estimators, one on
+triplets of constant-Q event points and one on pairs of STFT peaks,
+would rarely agree on the wrong place by chance.
+
+**What was measured** (0520-0523; the rule registered before any
+control). On UnmixDB's open half, where no related version is
+indexed, the clause adds 459 whole plays to J (0520). On controls
+chosen to break it, it accepts related versions that J does not: The
+Nine's Evol Intent VIP on all nine speeds of NAS sweep 2031, and 297
+acceptances of related files on the shared panels' development halves
+(against the ladder alone there), with the played file left out on 53
+more queries (0521). Where the ladder holds
+a related version at 60 hits or more, both engines align it as closely
+as the played recording; none of the position and speed differences
+measured separates the two (0522).
+
+**What it answers.** Agreement tests whether an alignment is real, and
+both engines already establish that. Chance agreement is not the
+failure to guard against at NAS scale; shared audio is (§8-§10, §17),
+and on shared audio the two engines measure the same thing. A defence
+against related versions needs evidence that differs between them, such
+as the parts of the named file that the query lacks or the parts of
+the query that the named file lacks, which no count of shared hashes in
+either engine gives. The diagnostic beside it (0522) prices a narrower
+use: most of what version 1 adds lies where the ladder already holds a
+detection of 60 hits or more below confidence, a quarter of UnmixDB's
+audio (coverage; a restricted search's runtime and recall are not
+measured).
+
 ## 21. A cheaper search with the same answers (session 111)
 
 The papers say nothing of how a search should be organised; what they
@@ -864,3 +932,43 @@ intermediate ones included, on test groups built for ties (0532).
   chosen by support rather than around the most frequent shift (the
   census of 0533 counts how often it would matter).
 
+## 22. The union in the harness (session 112)
+
+Sessions 109, 110 and 111 take sections 19, 20 and 21. Session 112
+built section 18's union into the harness as an opt-in rule,
+`--invariant-rule a58-or-t3-44`. The engine's evidence now carries,
+for every invariant detection, the number of its chain's windows that
+hold at least 5 scaled hits and those windows' hits (`Counted`, computed
+from the lines the search returns with the detection, at the profile's
+quota). The rule decides both clauses in whole numbers: a window counts
+when 4h >= q, A58 holds when 20H >= 58q in 3 windows or more, T3-44 when
+20S >= 44q over 3 counted windows or more, and the possible tier is 45
+scaled hits. Reports record `counted` beside `hits` and `windows` only
+under the union; with it off, step 1's code wrote reports equal to the
+base build's apart from timings (B1). Replaying
+session 108's fresh runs gave the same detections (the chain files are
+equal as sets of lines), the levels the reports record (per sweep
+detection, per mix play, per `robust` query) equal the union decided on
+the chains by `window_rule.py`, and the totals are 0486's (0540).
+
+Two lessons concern reproducibility rather than the rule. First, an
+invariant report now records how it was made: profile, rule, quota,
+range of speeds, how its queries were played, and its panel (a file
+with its digest, or a set by name; `variant::Made`); `seconds` and `rescore` level a saved report
+again only under the profile and rule it records, and under the union
+only when every detection holds its counted windows. Second, a design
+other than versions 0 and 1 has no rule of its own, so a command that
+levels its detections refuses to run without `--invariant-rule`
+(quota 40 used to borrow version 0's 40,35 silently). The scoring
+scripts that sessions 96-108 kept in scratch directories are in
+`scripts/analysis/` with joins that fail on a missing or duplicate row,
+and they reproduce every total they were used for (0541).
+
+The outside review's count of the union's cost on related versions
+reproduces from session 105's saved chains: on the shared development
+panels with the played file left out, the union names a related
+version on 159 and 124 of 419 queries (version 1, quota 40), against
+147 and 87 under the own rules and 120 and 65 under A58, and all of the
+increase over A58 is T3-44's (0542). The papers give no guidance here
+(section 15): the union trades specificity on shared audio for
+recovery of damaged queries, and it stays opt-in.

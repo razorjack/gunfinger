@@ -90,6 +90,44 @@ impl Collection {
         Ok(LadderPeaks::of(library, store).with(ladder, &self.files, OTHER_LIBRARY_PREFIX))
     }
 
+    /// The collection's files the index holds, by the names the index
+    /// gives them (`second-library/<path>`).
+    pub fn indexed_paths(&self) -> BTreeSet<String> {
+        self.indexed
+            .iter()
+            .map(|asset| prefixed(&asset.path))
+            .collect()
+    }
+
+    /// The collection's indexed files with a current record of the
+    /// engine's front end, by index path, with the length the record
+    /// gives (brief 109: the panel's draw reads it).
+    pub fn indexed_lengths(&self) -> Result<Vec<(String, f64)>, String> {
+        let indexed: std::collections::BTreeMap<&str, &Asset> = self
+            .indexed
+            .iter()
+            .map(|asset| (asset.path.as_str(), asset))
+            .collect();
+        let profile_id = PROFILE.id();
+        Ok(self
+            .store
+            .survey()
+            .map_err(|error| error.to_string())?
+            .into_iter()
+            .filter_map(|stored| match stored {
+                Stored::Record { header, .. }
+                    if header.profile == profile_id
+                        && indexed
+                            .get(header.source.path.as_str())
+                            .is_some_and(|asset| **asset == header.source) =>
+                {
+                    Some((prefixed(&header.source.path), header.duration_seconds))
+                }
+                _ => None,
+            })
+            .collect())
+    }
+
     /// The files a manifest may name: the corpus library's and the
     /// collection's.
     pub fn referable(&self, library: &Library) -> Referable {

@@ -8,6 +8,7 @@ use gunfinger_core::store::PeakStore;
 
 use crate::files::{read_json, stem_or, write_json};
 use crate::harness::{Engine, Harness, Ladder, UNCHANGED_INDEX};
+use crate::invariant::variant::{Made, Panel};
 use crate::library_map::LibraryMap;
 use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::{break_search, holders, identifiability, pair, shared, shared_mixes, versions};
@@ -104,7 +105,7 @@ pub fn shared(harness: &Harness, jobs: usize, args: SharedArgs) -> Result<(), St
         .join("shared")
         .join(format!("{name}-{}", shared::render_key(&plan, views)));
     eprintln!("queries rendered in {}", renders.display());
-    let report = shared::run(
+    let mut report = shared::run(
         &plan,
         &library,
         &harness.store()?,
@@ -124,6 +125,12 @@ pub fn shared(harness: &Harness, jobs: usize, args: SharedArgs) -> Result<(), St
             rarity: harness.search.rarity,
         },
     )?;
+    if harness.search.engine == Engine::Invariant {
+        report.invariant = Some(Made::of_run(
+            "the panel's scenarios",
+            Panel::file(&plan_file)?,
+        ));
+    }
     let report_name = if name.starts_with("shared") {
         name
     } else {

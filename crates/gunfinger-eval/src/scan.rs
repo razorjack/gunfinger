@@ -20,6 +20,7 @@ use crate::clusters::Clusters;
 use crate::manifest::{Referable, Set, Track, load_set};
 use crate::matching::Matching;
 use crate::padding::Padding;
+use crate::positions;
 use crate::rng::Rng;
 use crate::scoring::{Found, FoundPlay, Score, score};
 use crate::titles::SameTitles;
@@ -208,6 +209,8 @@ fn found(index: &Index, detection: &Detection, verified: Option<Verification>) -
         confident: detection.evidence.is_confident(),
         fitted: detection.evidence.pass == Pass::Fitted,
         verified,
+        counted: None,
+        placed: positions::of(detection),
     }
 }
 

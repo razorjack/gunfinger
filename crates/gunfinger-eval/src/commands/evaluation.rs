@@ -1,7 +1,7 @@
 //! The standard evaluation and its relatives: `scan`, `calibrate`,
 //! `robust`, `baseline`, `regress`, `loss` and `memory`.
 
-use gunfinger_core::confidence::Pass;
+use gunfinger_core::confidence::InvariantRule;
 
 use super::sweep::{NO_FILTER_STUDY, run_sweep};
 use crate::files::write_json;
@@ -152,9 +152,12 @@ pub fn calibrate(harness: &Harness, args: CalibrateArgs) -> Result<(), String> {
     let CalibrateArgs { set } = args;
     match harness.search.engine {
         Engine::Ladder => calibrate::run(&harness.reports(), &set, harness.search.matching.rule()),
-        Engine::Invariant => {
-            invariant::margin::run(&harness.reports(), &set, Pass::Invariant.rule())
-        }
+        Engine::Invariant => match gunfinger_core::confidence::invariant_rule() {
+            InvariantRule::Hits(rule) => invariant::margin::run(&harness.reports(), &set, rule),
+            InvariantRule::Union(_) => Err(String::from(
+                "calibrate --engine invariant derives a rule in hits, which the union is not: give --invariant-rule HITS or none",
+            )),
+        },
     }
 }
 

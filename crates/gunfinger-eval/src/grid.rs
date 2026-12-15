@@ -439,6 +439,7 @@ mod tests {
             fitted: true,
             invariant: false,
             verified: None,
+            counted: None,
         }
     }
 
@@ -517,6 +518,7 @@ mod tests {
             fitted: false,
             invariant: false,
             verified: None,
+            counted: None,
         };
 
         assert!(!confident_under(std::slice::from_ref(&found), None));

@@ -20,6 +20,7 @@ use super::{MixResult, PlannedMix, Searcher, search_rendered};
 use crate::clusters::Clusters;
 use crate::files::read_json;
 use crate::invariant::in_place::{Records, searched_with};
+use crate::invariant::variant::{Made, Panel};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::scoring::Level;
@@ -42,6 +43,10 @@ pub struct ExternalMixesReport {
     /// The truth file's name.
     pub truth: String,
     pub ladder: String,
+    /// Under `--engine invariant`, how the report was made
+    /// (`variant::Made`, brief 112).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub invariant: Option<Made>,
     pub indexed_assets: usize,
     pub mixes: Vec<MixResult>,
 }
@@ -113,6 +118,13 @@ pub fn run(
         .invariant
         .map(|records| records.in_place(&index))
         .transpose()?;
+    let invariant = match options.invariant {
+        Some(_) => Some(Made::of_run(
+            "the truth file's mixes as recorded",
+            Panel::file(truth_file)?,
+        )),
+        None => None,
+    };
     let searcher = Searcher {
         index: &index,
         ladder: options.ladder,
@@ -138,6 +150,7 @@ pub fn run(
             .map(|name| name.to_string_lossy().into_owned())
             .unwrap_or_default(),
         ladder: options.ladder_name.to_owned(),
+        invariant,
         indexed_assets: index.assets().len(),
         mixes,
     })

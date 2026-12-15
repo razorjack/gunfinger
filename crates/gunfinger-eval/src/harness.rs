@@ -82,16 +82,20 @@ pub struct SearchOptions {
     /// With --engine invariant, invariant-stats or invariant-nas: a profile
     /// of the invariant engine other than version 1, its default: `v0`
     /// (version 0), or changes of version 0's hash design by name, joined
-    /// by `+` (brief 93; `invariant/variant.rs` lists the names). Each is
-    /// measured under version 0's rule unless --invariant-rule is given
-    /// (`query-dense`, version 1's design, under version 1's). Reports go
-    /// to `reports/engine-invariant/variant-<NAMES>/`.
+    /// by `+` (brief 93; `invariant/variant.rs` lists the names). Version 0
+    /// and version 1's design (`query-dense`) are measured under their own
+    /// rules unless --invariant-rule is given; any other design has none,
+    /// and a command that levels its detections needs --invariant-rule
+    /// (brief 112). Reports go to `reports/engine-invariant/variant-<NAMES>/`.
     #[arg(long, global = true, value_name = "NAMES")]
     pub invariant_variant: Option<String>,
     /// With --engine invariant or invariant-nas: measure under this rule (`HITS` or
     /// `HITS,POSSIBLE`, in 3 windows) in place of the registered one, as
-    /// a variant's rule derived again from the calibration set. Reports
-    /// go to the usual names, so run it in a scratch `--work` directory.
+    /// a variant's rule derived again from the calibration set, or under
+    /// `a58-or-t3-44`, the union "A58 or T3-44" at the profile's quota
+    /// (brief 112; reports then record each detection's counted windows).
+    /// Reports go to the usual names, so run it in a scratch `--work`
+    /// directory.
     #[arg(long, global = true, value_name = "RULE")]
     pub invariant_rule: Option<String>,
     /// With --engine invariant or invariant-nas: fit lines at the ladder's
@@ -115,6 +119,14 @@ pub struct SearchOptions {
     /// Reports, detections and rules do not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub chain_windows: Option<PathBuf>,
+    /// With sweep or scan (either engine) or invariant-nas sweep or scan:
+    /// write each detection's place beside it, the query seconds and file
+    /// seconds of its first and last aligned hits and its exact speed
+    /// (brief 110), so that the two engines' detections of one file can
+    /// be compared in time. Detections and every other field do not
+    /// change.
+    #[arg(long, global = true)]
+    pub positions: bool,
     /// Rungs searched by sweep, scan, robust and regress; the default is
     /// `identify`'s. Reports of other ladders go to `reports/ladder-<name>/`,
     /// so that calibrate and regress read one ladder at a time.
