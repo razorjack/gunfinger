@@ -308,3 +308,18 @@ For the seen data of step 3 there is no bar.
   logs `work/s113/logs/unmix-*.log`, queue `work/s113/logs/queue.log`,
   work lines `work/s113/unmix/*-work.jsonl`, reports under
   `work/s113/unmix/<arm>-<order>/`.
+- 07:07: `work/s113/fresh.sh` (build `s113-b`) in tmux session
+  `s113-fresh`: seed 2130, 64 mixes at 262 tracks: the ladder, version 1
+  full, then S1 and S2 from the ladder's report; logs
+  `work/s113/logs/fresh-*.log`; reports under `work/s113/fresh*/`.
+- D7 (07:20). The registered fresh run (0552) met F1-F3, but F1 rests
+  on the one gain version 1 made over the ladder there. A supplementary
+  measurement, registered here before its mixes are drawn and **without
+  a bar** (its F1-F3 figures are reported, not tested): seed 2131, 64
+  short mixes at 262 tracks with `--playing edge-speeds` (every second
+  play on a turntable 8-10% from native speed, at and past the ladder's
+  edge), the ladder, version 1 with `--invariant-speeds 0.80..1.30
+  --invariant-rule 50,45` (the full search, S1, S2), scored as 0552.
+  It asks how the schedule behaves where the ladder's evidence thins out
+  at its speed edge rather than inside its range. Seeds 2132-2139 stay
+  unused. Then, if time allows, the NAS scans of step 3 (0554).
