@@ -325,6 +325,15 @@ come from the YouTube archivists' folders, 8 from the scene releases,
 
 ## Running now
 
-- From 07:04: `work/s114/build-start.sh` under tmux `s114-build`: a
-  release build of the start head into the worktree's `target/` (log
-  `work/s114/logs/build-start.log`).
+- Done: the start build (07:04-07:05) and `work/s114/check-and-pilot.sh`
+  (tmux `s114-pilot`, 07:13-07:34; logs `work/s114/logs/slice-*.log`,
+  `pilot-*.log`).
+- From 07:34: `work/s114/panel.sh` under tmux `s114-panel` (build
+  `work/bin/s114-b/`, `9ef80e6`): renders (`panel-render`), then two
+  queues at once: `panel-wide` then `panel-v1`; `panel-ladder` then
+  `panel-x55`. Logs `work/s114/logs/panel-*.log`, queue
+  `work/s114/logs/queue.log` (lines "queue-invariant done",
+  "queue-ladder done", "panel done"); reports under
+  `work/s114/panel/reports/`, chain lines `work/s114/panel/chains/`.
+- From 07:40: the review of the scorer and the registration (Codex
+  `gpt-6.2-sol`, high).
