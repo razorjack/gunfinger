@@ -217,7 +217,8 @@ written.
   in hits). `chain_windows::record` counts every invariant detection's
   windows at the front end's quota, with or without `--chain-windows`.
   Reports write `counted` only under the union (`scoring::counted_record`),
-  so every report under any other rule keeps its bytes. `Pass::rule()`
+  so no report under another rule gains a field from the union (step 3
+  adds `invariant` to invariant reports, D5). `Pass::rule()`
   keeps its signature: under the union it returns `INVARIANT_RULE` for
   the invariant pass, which levels nothing (`Evidence::confidence` takes
   the union first); the two harness uses of a rule in hits for this
@@ -287,9 +288,9 @@ written.
   does; on session 108's fresh reports the table is unchanged (the
   mixes rows stay 143 and 145 indexed plays, 63 and 65 brief, 0 wrong).
   Session 96's classes moved to `scripts/analysis/relation_classes.py`;
-  `rule_candidates.py stage1` reproduces every line of session 102's
-  `work/s102/stage1.txt` (the lines added since, "against 50" and
-  `by_run`, beside), and `window_rule.py table` reproduces session 108's
+  `rule_candidates.py table work/s102/stage1.json` reproduces every
+  value of session 102's `work/s102/stage1.txt` (later additions
+  beside: 4 rows "against 50", `by_run` in 11 NAS rows), and `window_rule.py table` reproduces session 108's
   `work/s108/fresh.txt` byte for byte. Session 107's `joint.py` and
   `unmix_joint.py` became `scripts/analysis/joint_rule.py`, whose every
   join is by key and fails on a missing or duplicate row or a count list
@@ -310,9 +311,11 @@ written.
   Taken before commit:
   - The protocol's completeness check: it read the expected draws from
     the report itself. It now holds the protocol's fixed sizes (80 draws
-    per sweep at every speed of its kind, each once; `robust` 65 rows of
-    50 queries with 650 held out, each once; each scan's tracks; each
-    shared panel's results per index), checked against sessions 105's
+    per sweep, its queries 80 times the report's own count of speeds,
+    each file, start and speed once, without checking the speeds
+    against a list; `robust` 65 rows of 50 queries with 650 held out,
+    each once; each scan's tracks; each shared panel's results per
+    index), checked against session 105's
     reports of both profiles. Sweeps and scans from before session 112
     are checked on their top-level profile and rule. The seconds must
     have been made with `--invariant-rule RULE` (read from the step's
@@ -335,8 +338,9 @@ written.
     the report format requires; the docstring says so, and names 0503's
     two crediting conventions it keeps. The band's ends are inclusive
     (1.08 was "past 8%" in floating point; no UnmixDB play lies on an
-    end, so nothing moves). On 0503's and 0504's reports the outputs are
-    unchanged.
+    end, so nothing moves). On 0503's reports the eight outputs are
+    unchanged byte for byte; on 0504's the table is as before this
+    review (the speed rows past 8% by range, 0504's counts).
   - `window_rule.py` reads `docs/same-titles.txt` as `titles.rs` does
     (comments, blank lines, the keyword trimmed, a malformed or repeated
     judgment an error). Its note on scans now states what a scan replay
@@ -358,6 +362,18 @@ written.
     levelled as ladder evidence. Recorded for a later session.
   - The decoy test exercises `counted` with a window mask; the mask that
     `count` passes is `inside`, the same vector that filters `exact`.
+
+- **D9 (06:20): the numbers check (Codex `gpt-6.2-sol`, high).** Every
+  count in 0540-0542 and the documents matches its source. Eight
+  wording findings, all taken: B2 checked the levels the reports record
+  (per sweep detection, per mix play and wrong count, per `robust`
+  query), not every detection's; the chain files are equal as sets of
+  lines, not line for line; `seconds` in B4 runs under the union and is
+  not compared detection by detection; B1 is two reports of step 1's
+  code; the old UnmixDB script's speed rows past 8% differ from the new
+  ones while 0504's published counts match; the joins' and the sweep
+  check's scope stated exactly; the stage-one command and its later
+  additions named; a panel digest applies to file panels only.
 
 ## Running now
 

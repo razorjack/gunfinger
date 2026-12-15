@@ -967,3 +967,22 @@ notes "Session 108"; experiments 0485-0487. On branch
   wrong entry (0487).
 - It is the candidate statement of the rule in `docs/calibration.md`.
   No default changed.
+
+## 2026-12-15: session 112, the union in the harness
+
+Brief `docs/brief-112.md`, notes "Session 112", experiments 0540-0542,
+branch `s112-union-in-harness`.
+
+- "A58 or T3-44" is an opt-in harness rule, `--invariant-rule
+  a58-or-t3-44`; replaying session 108's fresh runs under it gives the
+  same detections, the script's level on each, and 0486's totals; with
+  it off, step 1's code wrote reports equal to the base build's apart
+  from timings (0540).
+- Invariant reports record how they were made; a design without a rule
+  of its own needs `--invariant-rule`; the scoring scripts are in
+  `scripts/analysis/` with key joins and reproduce every earlier total
+  (0541).
+- The outside review's count of the union's cost on related versions
+  reproduces: 159 and 124 of 419 queries against A58's 120 and 65
+  (0542). The union as a default is the user's decision (decisions
+  queue item 14). No default changed.

@@ -398,6 +398,39 @@ external review (`docs/research/2026-11-05-external-review.md`).
   failure is a known related pair at the old range's edge, not a
   detection without a known relation.
 
+### 14. The union "A58 or T3-44" as the invariant engine's rule (since 2026-12-15)
+
+- **Question.** Whether the union becomes the invariant engine's default
+  rule for version 1 (and for quota 40 if item 12 is adopted), in place
+  of the profiles' own rules in hits (50; 100 at 262 tracks and 128 at
+  NAS scale). The ladder and the product are not affected.
+- **Evidence.** It is in the harness, opt-in, as `--invariant-rule
+  a58-or-t3-44` (session 112, 0540): the replay of session 108's fresh
+  runs gives the same detections and session 108's totals exactly. On
+  fresh sweeps, `robust` and mixes it made no detection of no known
+  relation confident, lost none of A58's answers and gained 83 and 112
+  damaged `robust` answers over A58 (0486); against the own rules 39 and
+  42 gained, 1 and 5 lost. The sweeps and the mixes gain nothing, and
+  no brief play on fresh mixes. On UnmixDB's open half (seen) 2,828 and
+  2,694 whole plays against A58's 2,734 and 2,567, no wrong entry
+  (0487). Its cost on related versions (0542, seen): on the shared
+  development panels with the played file left out it names a related
+  version on 159 and 124 of 419 queries, against 147 and 87 under the
+  own rules and 120 and 65 under A58 (the ladder: 105); all of the
+  increase over A58 comes from T3-44. Its setting rests on one observed
+  jump (38 / 33), and the fresh sweeps' strongest detection of no known
+  relation (27) did not test it hard.
+- **What adoption would need.** The union as `INVARIANT_RULE` (or a
+  profile's own rule) in `confidence.rs`, a new version of the profile
+  or a changed version 1 so that earlier results stay reproducible by
+  name, the reports' directories, `docs/calibration.md`, and an ADR if
+  the product ever used this engine.
+- **Recommendation.** Keep it opt-in. Its gains are damaged and blended
+  queries; its cost is more related versions named, which matters for
+  a tracklist and which no bar so far limits. Before a default, a
+  registration that bounds related versions named on panels not yet
+  seen, and a stronger test of the margin than 27 against 44.
+
 ## Decided
 
 (none yet)

@@ -132,6 +132,7 @@ that holds it.
 - "Session 106" (2026-12-14): the NAS-scale bars of refined event points; N1 failed (1.68 against 2.31), N2-N3 held, `refined` left the tree again. `this file`
 - "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
+- "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 
 ## Session 70
 
@@ -5169,3 +5170,93 @@ before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
    sweeps are numerous enough to test the margin. The pairs "The Nine"
    with "Bullet Time (Maldini VIP)" (class (iii), session 105) and with
    "The Nine (Evol Intent VIP)" can go to the user for listening.
+
+## Session 112
+
+Brief `docs/brief-112.md` (the prompt, step 1's acceptance test B1-B5
+written before any code, decisions D1-D8), checklist
+`docs/session-112-checklist.md`, experiments 0540-0542. On branch
+`s112-union-in-harness` from master at `f1c6c8d`, beside sessions 109,
+110 and 111, under a load average of about 80: timings are indicative
+only. It followed the outside advice of 2026-12-15, now
+`docs/research/2026-12-15-outside-advice.md`.
+
+### What changed
+
+- The union "A58 or T3-44" is an opt-in rule, `--invariant-rule
+  a58-or-t3-44` (`f566d29`; brief D2-D4). `Evidence` gains `counted`
+  (the windows holding at least 5 scaled hits and their hits), computed
+  for every invariant detection from the lines the search returns, at
+  the profile's quota; `Union { quota }` decides A58, T3-44 and the
+  possible tier (45 scaled hits) in whole numbers. Under it every report
+  entry of an invariant detection records `counted`; without it nothing
+  is written. `rescore` now takes `--engine invariant` and, like
+  `seconds`, levels a saved report only under the profile and rule it
+  records, and under the union only when every detection holds
+  `counted`; `gaps`, `self-match`, `calibrate --engine invariant` and
+  `seconds --min-span` refuse the union.
+- Invariant reports record how they were made (`variant::Made`, D5):
+  profile, rule, quota, speeds, playback, and the panel (a file with its
+  SHA-256, or a set by name).
+- A design other than versions 0 and 1 has no rule of its own: a
+  command that levels its detections needs `--invariant-rule` (D6).
+  `scripts/invariant-protocol.sh` passes 40,35 for such a design's
+  calibration when the build refuses it, resumes a step only under the
+  same command, and scores only after a completeness check with digests.
+- Scripts (D7, D8): `scripts/analysis/relation_classes.py` (session 96's
+  classes, from `work/s96`), `joint_rule.py` (session 107's joint scoring
+  with key joins); `window_rule.py` credits titles in mixes, reads the
+  same-title file as the harness does, splits the related count by
+  panel; `ladder_count.rs` filters a decoy's `near` by window as its
+  `exact`.
+- Reviews (Codex `gpt-6.2-sol`, high): step 1 (six findings, D4), steps
+  3 and 4 (D8). No fallback was needed.
+
+### Results
+
+- B1-B5 hold (0540; B4 as stated there). With the setting off, step 1's
+  code wrote sweep 2074 and `robust` 2076 equal to the base build's apart
+  from timings. The replay of session 108's fresh runs gives chain files
+  equal as sets of lines, the script's levels wherever the reports record
+  them (per sweep detection, per mix play, per `robust` query), and
+  0486's totals: sweeps 1,072 and 1,077 at 262 tracks, 1,077 and 1,080
+  at NAS scale; `robust` 1,797 and 1,815; mix plays 143 and 145, brief
+  63 and 65; wrong 0. `rescore` under the union keeps every play's
+  level; `seconds` runs under it (not compared detection by detection);
+  each refusal case is refused.
+- The scripts reproduce every earlier total (0541): 0450's stage one,
+  0486's table byte for byte, 0503's eight outputs byte for byte,
+  0504's published counts (its speed band past 8% counted by range: 86
+  plays, pair 21; the old script's rows grouped by distance from 1). No
+  published total moved.
+- The union's cost on related versions reproduces from saved chains
+  (0542): 159 and 124 of 419 queries name a related version, against
+  147 and 87 under the own rules and 120 and 65 under A58 (ladder 105);
+  all of the increase over A58 is T3-44's. Stated in
+  `docs/calibration.md`; decisions queue item 14 asks whether the union
+  becomes a default (recommendation: keep it opt-in).
+
+### Final checks
+
+Running at 06:20: `scripts/check.sh`, both `regress --strict` and the
+identity reports with build `s112-b` (`work/s112/final.sh`).
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s112-a/` (the code of `f566d29`; B1 and the replay)
+   and `work/bin/s112-b/` (with steps 3-4; B4-B5), digests in
+   `work/s112/build-a.txt` and `build-b.txt`.
+2. Stores unchanged: this session only read `work/invariant/peaks-262`,
+   `peaks-nas` and the ladder's NAS store.
+3. Data: `work/s112/replay/` (reports and `chains/`; renders and the
+   copied NAS index deleted), `off-*/` (B1), `b4/` (B4-B5),
+   `joint-old/` and `joint-new/`, `related-T3-44.txt` and
+   `related-T3-38.txt` (0542), `fresh-final.txt`, `stage1-moved.txt`;
+   scripts `b2.py`, `b45.sh`, `joint-new.sh`, the queues; logs
+   `work/s112/logs/`.
+4. No seed was spent; every panel searched was seen.
+5. Next: the user's decision on the union as a default (item 14); a
+   second registration of the union that bounds related versions named
+   on panels not yet seen and tests the margin at NAS scale; the three
+   pre-existing re-levelling paths (`gaps`, `self-match`, `calibrate`,
+   D8) could check the rule a report records.

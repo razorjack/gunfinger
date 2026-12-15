@@ -300,12 +300,26 @@ Each session takes the first item it can do without a pending decision.
     `robust` answers (bar +40); on UnmixDB (seen) +94 and +127 whole
     plays, no wrong entry. It is the candidate statement of the rule in
     `docs/calibration.md`; not built into the harness.
-    Next: the user's decision on quota 40 and on the wider range
-    (decisions queue items 12 and 13); the user's decision on a product
-    use of session 107's joint rule (0505); an opt-in harness rule for
-    "A58 or T3-44" (the counted windows in the invariant search's
-    evidence) and a second registration that tests its margin at NAS
-    scale (0487); the Bullet Time pair by ear (0493).
+    *Session 112 (0540-0542):* the union in the harness, opt-in, as
+    `--invariant-rule a58-or-t3-44` (the counted windows in the
+    evidence, `counted` in the reports under it); the replay of session
+    108's fresh runs gives its detections, levels and totals exactly,
+    and with the setting off step 1's code wrote reports equal to the
+    base build's apart from timings. Invariant reports record how they
+    were made (profile, rule, quota, speeds, playback, and the panel: a
+    file with its SHA-256, or a set by name), and a design without a rule of its own needs
+    `--invariant-rule`. The scoring scripts of sessions 96-108 moved to
+    `scripts/analysis/` with key joins, reproducing every earlier
+    total. The outside review's count of the union's cost reproduces
+    from saved chains: related versions named on 159 and 124 of 419
+    shared-panel queries, against 147 and 87 under the own rules and
+    120 and 65 under A58, all of the increase T3-44's.
+    Next: the user's decisions on quota 40, the wider range and the
+    union as a default (decisions queue items 12, 13 and 14); the
+    user's decision on a product use of session 107's joint rule
+    (0505); a second registration of the union that bounds related
+    versions named on unseen panels and tests its margin at NAS scale
+    (0487, 0542); the Bullet Time pair by ear (0493).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -625,7 +639,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   a search over 0.80-1.30 registered, met for version 1, opt-in
   (session 100); the ladder's pair hashes counted at its alignments,
   and a joint rule of the two engines registered and met, opt-in
-  (session 107).* A
+  (session 107); the union "A58 or T3-44" registered and met (session
+  108) and built as an opt-in harness rule, with its cost on related
+  versions reproduced (session 112).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a

@@ -792,3 +792,44 @@ open half (seen) it gained 94 and 127 whole plays with no wrong entry
 evidence would need the counted windows before it could be an opt-in
 rule. On the fresh mixes it added no brief play (on UnmixDB, seen, 55
 and 79), and 2-window answers remain outside every rule tested.
+
+## 22. The union in the harness (session 112)
+
+Sessions 109, 110 and 111 take sections 19, 20 and 21. Session 112
+built section 18's union into the harness as an opt-in rule,
+`--invariant-rule a58-or-t3-44`. The engine's evidence now carries,
+for every invariant detection, the number of its chain's windows that
+hold at least 5 scaled hits and those windows' hits (`Counted`, computed
+from the lines the search returns with the detection, at the profile's
+quota). The rule decides both clauses in whole numbers: a window counts
+when 4h >= q, A58 holds when 20H >= 58q in 3 windows or more, T3-44 when
+20S >= 44q over 3 counted windows or more, and the possible tier is 45
+scaled hits. Reports record `counted` beside `hits` and `windows` only
+under the union; with it off, step 1's code wrote reports equal to the
+base build's apart from timings (B1). Replaying
+session 108's fresh runs gave the same detections (the chain files are
+equal as sets of lines), the levels the reports record (per sweep
+detection, per mix play, per `robust` query) equal the union decided on
+the chains by `window_rule.py`, and the totals are 0486's (0540).
+
+Two lessons concern reproducibility rather than the rule. First, an
+invariant report now records how it was made: profile, rule, quota,
+range of speeds, how its queries were played, and its panel (a file
+with its digest, or a set by name; `variant::Made`); `seconds` and `rescore` level a saved report
+again only under the profile and rule it records, and under the union
+only when every detection holds its counted windows. Second, a design
+other than versions 0 and 1 has no rule of its own, so a command that
+levels its detections refuses to run without `--invariant-rule`
+(quota 40 used to borrow version 0's 40,35 silently). The scoring
+scripts that sessions 96-108 kept in scratch directories are in
+`scripts/analysis/` with joins that fail on a missing or duplicate row,
+and they reproduce every total they were used for (0541).
+
+The outside review's count of the union's cost on related versions
+reproduces from session 105's saved chains: on the shared development
+panels with the played file left out, the union names a related
+version on 159 and 124 of 419 queries (version 1, quota 40), against
+147 and 87 under the own rules and 120 and 65 under A58, and all of the
+increase over A58 is T3-44's (0542). The papers give no guidance here
+(section 15): the union trades specificity on shared audio for
+recovery of damaged queries, and it stays opt-in.
