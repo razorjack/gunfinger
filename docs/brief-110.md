@@ -280,7 +280,24 @@ sweeps of two fresh seeds at NAS scale and on generated mixes of a fresh
 seed. If G fails in step 3, no setting changes tonight and step 4 is not
 run.
 
+- **D5 (02:25). The NAS-scale reruns start before the review ends.**
+  They are the long pole (about an hour, one run at a time). They run
+  with build `s110-a` (the start commit and the uncommitted code under
+  review, `work/s110/review-1.diff`). The flag only copies fields that
+  each detection already holds, so a fix to the scoring script changes
+  nothing they write; if a fix changes what `--positions` writes, they
+  run again with the committed build and only those runs are reported.
+  The shared panels' runs need no new code and use `s110-0`.
+
 ## Running now
 
-Nothing yet. Build `s110-0` (the start commit) in tmux `s110-build0`,
-log `work/s110/logs/build0.log`.
+- tmux `s110-shared`: `work/s110/shared-wide.sh` (version 1 over
+  0.80..1.30 on both shared development panels, build `s110-0`, jobs 8),
+  logs `work/s110/logs/shared-{1,2}-v1w.log`, reports
+  `work/s110/shared-v1w/reports/engine-invariant/speeds-0.80-1.30/library-other/`.
+- tmux `s110-nas`: `work/s110/nas.sh` (NAS sweep 2031 and the three
+  development scans, the ladder and version 1, build `s110-a`, jobs 8),
+  logs `work/s110/logs/nas-*.log`, reports under `work/s110/nas/reports/`.
+- The review of step 2 and 3's code (Codex `gpt-6.2-sol`, high), diff
+  `work/s110/review-1.diff`.
+- Queue log `work/s110/logs/queue.log`.
