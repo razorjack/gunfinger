@@ -30,6 +30,7 @@ use serde::Serialize;
 
 use crate::clusters::Clusters;
 use crate::manifest::{Referable, Set, load_set};
+use crate::positions::Placed;
 use crate::rng::Rng;
 use crate::scan::{LeaveOut, left_out};
 use crate::scoring::{Found, score, unmatched};
@@ -1022,6 +1023,10 @@ pub struct Detected {
     pub windows: u32,
     pub hits: u32,
     pub confident: bool,
+    /// Where the detection lies in the query and the file, with
+    /// `--positions`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub placed: Option<Placed>,
 }
 
 impl From<&Found> for Detected {
@@ -1034,6 +1039,7 @@ impl From<&Found> for Detected {
             windows: found.windows,
             hits: found.hits,
             confident: found.confident,
+            placed: found.placed.clone(),
         }
     }
 }
@@ -1129,6 +1135,7 @@ pub fn scan_on(
             confident: detection.evidence.is_confident(),
             fitted: false,
             verified: None,
+            placed: crate::positions::of(detection),
         })
         .collect();
     let duration_seconds = audio.samples.len() as f64 / f64::from(PROFILE.sample_rate);
@@ -1366,6 +1373,7 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            placed: None,
         }
     }
 

@@ -482,6 +482,21 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
+    if harness.search.positions {
+        let placed = match command {
+            Command::InvariantNas(args) => matches!(
+                args.run,
+                invariant_scale::Run::Sweep { .. } | invariant_scale::Run::Scan { .. }
+            ),
+            _ => POSITIONS_COMMANDS.contains(&name),
+        };
+        if !placed {
+            return Err(format!(
+                "--positions needs {}, or invariant-nas sweep or scan",
+                listed(&POSITIONS_COMMANDS)
+            ));
+        }
+    }
     if harness.search.engine == Engine::Invariant {
         if !ENGINE_COMMANDS.contains(&name) {
             return Err(format!(
@@ -590,6 +605,10 @@ fn listed(names: &[&str]) -> String {
 /// ladder's pairs at (brief 107); `invariant-nas` counts them too.
 const LADDER_COUNT_COMMANDS: [&str; 5] = ["sweep", "scan", "mixes", "external-mixes", "robust"];
 
+/// The commands whose reports `--positions` adds detections' places to
+/// (brief 110), for either engine; `invariant-nas` sweep and scan too.
+const POSITIONS_COMMANDS: [&str; 2] = ["sweep", "scan"];
+
 /// With --ladder-count, makes the ladder's records of the library's files
 /// the ones this process counts pairs from; `invariant-nas` adds the
 /// collection's itself.
@@ -607,6 +626,9 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     check_global_options(harness, &command)?;
     choose_invariant_variant(harness)?;
     choose_ladder_count(harness, &command)?;
+    if harness.search.positions {
+        crate::positions::write();
+    }
     if let Some(path) = &harness.search.chain_windows {
         crate::chain_windows::open(path)?;
     }
@@ -723,6 +745,30 @@ mod tests {
         assert!(checked(&[&chains[..], &nas[..]].concat()).is_err());
         let sweep = [&nas[..5], &["sweep"]].concat();
         assert_eq!(checked(&[&chains[..], &sweep[..]].concat()), Ok(()));
+    }
+
+    #[test]
+    fn positions_are_written_by_sweeps_and_scans_of_either_engine_only() {
+        assert_eq!(checked(&["--positions", "sweep"]), Ok(()));
+        assert_eq!(checked(&["--positions", "scan", "a-set"]), Ok(()));
+        assert_eq!(
+            checked(&["--positions", "--engine", "invariant", "sweep"]),
+            Ok(())
+        );
+        assert!(checked(&["--positions", "mixes"]).is_err());
+        assert!(checked(&["--positions", "--engine", "invariant", "robust"]).is_err());
+        let nas = [
+            "invariant-nas",
+            "--ladder-peaks-dir",
+            "ladder",
+            "--collection-peaks-dir",
+            "collection",
+        ];
+        assert!(checked(&[&["--positions"][..], &nas[..], &["stats"]].concat()).is_err());
+        assert_eq!(
+            checked(&[&["--positions"][..], &nas[..], &["sweep"]].concat()),
+            Ok(())
+        );
     }
 
     #[test]

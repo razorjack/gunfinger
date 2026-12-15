@@ -28,6 +28,7 @@ use crate::fullest::{self, FullestReport, Ranking, SetAsideLike};
 use crate::library_map::LibraryMap;
 use crate::matching::Matching;
 use crate::padding::{OTHER_LIBRARY_PREFIX, Padding, original_path};
+use crate::positions::{self, Placed};
 use crate::rarity::Rarity;
 use crate::render::{Encoding, Playback, played_excerpt_once};
 use crate::rng::Rng;
@@ -169,6 +170,10 @@ pub struct Outcome {
     /// The hits' rarity, with `--rarity` (`recall` only).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rarity: Option<Rarity>,
+    /// Where the detection lies in the query and the file, with
+    /// `--positions`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub placed: Option<Placed>,
 }
 
 impl Outcome {
@@ -694,6 +699,7 @@ pub fn outcome_of(
         partner: false,
         verified,
         rarity: None,
+        placed: positions::of(detection),
     }
 }
 
@@ -1014,6 +1020,7 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            placed: None,
         }
     }
 

@@ -289,6 +289,33 @@ run.
   run again with the committed build and only those runs are reported.
   The shared panels' runs need no new code and use `s110-0`.
 
+- **D6 (02:30). The review of steps 2 and 3's code** (Codex
+  `gpt-6.2-sol`, high; nine findings). Taken: (1) a scan entry is scored
+  by its own span (a G entry by its shared span) against the tracklist's
+  windows, built as the scorer builds them (`scoring::slots`: each
+  track's start less 90 s to the next start plus 90 s, the references'
+  clusters, same-title credits), into groups (a)-(d) instead of "matches
+  a track or not"; (2) "G0 admits, G rejects" now lists every such file,
+  whether or not J accepts it, and scans list such pairs too; (3) the
+  mix joins check that every mix of the truth is in both reports and that
+  both plan each mix alike; a shared query with a render error in either
+  report is left out and counted after the join, not before; (5) the
+  schedule takes the unsure stretches outside the sure ones before
+  padding and classes a gain by the kind of stretch covering most of its
+  span, not by its midpoint; (6) the spread covers every pair that meets
+  G0's hit conditions and shares any query time, scans included, with
+  the shared seconds beside, and the median is the true median; (7) a
+  listing shows a passing pair first; (8) no slack at the cut-offs (10 s
+  and 0.100 s exactly as registered). Recorded: (4) in UnmixDB every file
+  is its own cluster and no same-title line names one (brief 97, D2), so
+  A's saved levels and the other clauses credit the same file; (9)
+  `regress` prints a changed scan detection with `Debug`, which now shows
+  `placed: None`; with identical reports nothing is printed, so the
+  final checks are unaffected. No finding changes what `--positions`
+  writes (one comment removed), so the NAS runs of `s110-a` stand (D5);
+  no truth-dependent choice of a candidate and no pairing by order across
+  queries was found.
+
 ## Running now
 
 - tmux `s110-shared`: `work/s110/shared-wide.sh` (version 1 over
