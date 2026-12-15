@@ -31,5 +31,5 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 7. Notes "Session 113" with the handoff, status, this checklist;
   numbers check (Codex); `scripts/check.sh`; both `regress --strict`
   under the lock; `git status` clean
-- [ ] 8. WORK-DONE; the merge of master after MERGE-NOW; the checks
-  again; READY-TO-MERGE
+- [x] 8. WORK-DONE; the merge (`s111-search-cost` twice, then master
+  at `cdd0f60`) after MERGE-NOW; the checks again; READY-TO-MERGE

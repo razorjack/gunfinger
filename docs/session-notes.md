@@ -5851,3 +5851,7 @@ master; brief D9):
   a build with the probes.
 - `scripts/check.sh` green on the tree of `291a269` (09:11-09:35, the
   merge staged on `771025d`; `work/s113/logs/check-3.log`).
+- `be4d8e4` merges master at `cdd0f60` (session 111 landed): no
+  conflict, documents only (nothing under `crates/` or `scripts/`
+  differs from `201a0b0`), so the checks above stand for it and
+  `scripts/check.sh` was not rerun, as the orchestrating thread asked.
