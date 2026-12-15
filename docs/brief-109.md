@@ -353,3 +353,9 @@ the absent clusters, 69 of the relatives'), 4,320 queries.
   both with `--chain-windows` (`work/s109/panel/chains/q40-panel.jsonl`,
   `wide-panel.jsonl`); queue line "secondary done" in
   `work/s109/logs/queue.log`. Secondary only (D12).
+- From 04:20: `work/s109/final-a.sh` under tmux `s109-final-a`:
+  `scripts/check.sh` (log `work/s109/logs/check-1.log`), `regress
+  session-78-linux --strict` under the lock (`regress-262-1.log`), and
+  version 1's sweep 2026 and Stakka scan at 262 tracks against session
+  98's identity reports (`work/s109/identity.txt`). The NAS regression
+  waits for the secondaries (at most 2 NAS-scale runs).

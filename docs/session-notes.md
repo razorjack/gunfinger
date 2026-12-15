@@ -5203,10 +5203,13 @@ CPUs 12-15 and 28-31: timings are indicative only.
   A58 and U from the chain lines, the ladder under its own rule, groups
   (a)-(d), session 96's classes, paired gains and losses, distances of
   the strongest unresolved detections to each clause; `--quota`,
-  `--own`, `--range` for the secondaries) and `typical` (the corpus
-  comparison). Test `test_nas_panel.py`.
-- Review (Codex `gpt-6.2-sol`, high) of the code before `5854be9`: seven
-  findings, all taken (brief D10). No fallback was needed.
+  `--own`, `--speeds` for the secondaries, which get no bars) and
+  `typical` (the corpus comparison). Test `test_nas_panel.py`.
+- Reviews (Codex `gpt-6.2-sol`, high): of the code before `5854be9`,
+  seven findings, all taken (brief D10); of the script changes before
+  `1dfc1c1`, eight findings, all taken (D13; 0512 and 0513's
+  typicality percentiles corrected, nothing else moved). No fallback
+  was needed.
 
 ### Results (0510-0513)
 
