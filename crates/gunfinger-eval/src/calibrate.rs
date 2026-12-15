@@ -308,6 +308,7 @@ mod tests {
             verified: None,
             rarity: None,
             counted: None,
+            placed: None,
         }
     }
 

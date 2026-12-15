@@ -94,7 +94,13 @@ anything else:
    alignments, and a joint rule; `docs/brief-107.md`,
    `docs/session-107-checklist.md`), session 108's
    (`docs/brief-108.md`, `docs/session-108-checklist.md`, experiments
-   0485 and up: the union "A58 or T3" on fresh seeds) and session 112's
+   0485 and up: the union "A58 or T3" on fresh seeds), session 109's
+   (`docs/brief-109.md`, `docs/session-109-checklist.md`, experiments
+   0510 and up: a NAS-scale panel of recordings never used as queries,
+   damaged, absent and with relatives; the query ledger);
+   session 110's (`docs/brief-110.md`, `docs/session-110-checklist.md`,
+   experiments 0520 and up: the two engines' agreement on file and
+   timing, tested to disprove it; `--positions`) and session 112's
    (`docs/brief-112.md`, `docs/session-112-checklist.md`, experiments
    0540 and up: the union as `--invariant-rule a58-or-t3-44`, what
    reports record of their configuration, the scoring scripts moved

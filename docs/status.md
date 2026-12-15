@@ -968,6 +968,46 @@ notes "Session 108"; experiments 0485-0487. On branch
 - It is the candidate statement of the rule in `docs/calibration.md`.
   No default changed.
 
+## 2026-12-15: session 109, a NAS-scale panel of new recordings
+
+Brief `docs/brief-109.md`, checklist `docs/session-109-checklist.md`,
+notes "Session 109"; experiments 0510-0514. On branch `s109-nas-panel`.
+
+- The query ledger (`scripts/analysis/query_ledger.py`) reproduced the
+  adviser's exposure count: 125 of 131 clusters of the new draws and 38
+  of 39 held-out ones had served before (0510).
+- `invariant-nas panel` (opt-in) searched 540 recordings never used as
+  queries, one per cluster: 80 present under damage, 400 whose cluster
+  was removed from the index, 60 with their relatives kept (0511, 0512).
+- P1-P4 held: "A58 or T3-44" answers 30 more damaged queries than A58
+  in 27 clusters, 14 more than R50, none lost. A1 failed for R50, A58
+  and U: three absent recordings are confident on a same-titled rip,
+  bootleg or version with no qualifying verdict (the ladder, without a
+  bar, on two of them; 0513). Six pairs in five entries go to the user
+  for listening. No default changed.
+- Secondary (0514): under quota 40 the union's gain is +70 over A58;
+  0.80..1.30 changes no confident detection.
+
+## 2026-12-15: session 110, the two engines' agreement on file and timing, disproved
+
+Brief `docs/brief-110.md`, checklist `docs/session-110-checklist.md`,
+notes "Session 110"; experiments 0520-0523. On branch
+`s110-agreement`, after an outside review of the record.
+
+- The clause G (a version 1 detection of 50 hits in 3 windows and a
+  ladder detection of 60 hits on the same file, 10 s shared, positions
+  within 0.100 s at both ends) was registered before any control. Its
+  replay on UnmixDB's open half reproduces the review's counts exactly:
+  2,838 whole plays against J's 2,379 (0520).
+- On the controls "J or G" accepts related versions that J does not:
+  The Nine's Evol Intent VIP on 9 queries of NAS sweep 2031 and 297
+  acceptances of related files on the shared panels, against clause A
+  alone there (0521). G ends (0523). None of the measured position and
+  speed differences separates related from right files (0522).
+- `--positions` (opt-in) writes each sweep and scan detection's place;
+  `scripts/analysis/agreement.py` scores reports by J, G0, G and the
+  ceiling. No default changed.
+
 ## 2026-12-15: session 112, the union in the harness
 
 Brief `docs/brief-112.md`, notes "Session 112", experiments 0540-0542,

@@ -119,6 +119,14 @@ pub struct SearchOptions {
     /// Reports, detections and rules do not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub chain_windows: Option<PathBuf>,
+    /// With sweep or scan (either engine) or invariant-nas sweep or scan:
+    /// write each detection's place beside it, the query seconds and file
+    /// seconds of its first and last aligned hits and its exact speed
+    /// (brief 110), so that the two engines' detections of one file can
+    /// be compared in time. Detections and every other field do not
+    /// change.
+    #[arg(long, global = true)]
+    pub positions: bool,
     /// Rungs searched by sweep, scan, robust and regress; the default is
     /// `identify`'s. Reports of other ladders go to `reports/ladder-<name>/`,
     /// so that calibrate and regress read one ladder at a time.

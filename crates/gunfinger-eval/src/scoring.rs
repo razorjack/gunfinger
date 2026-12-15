@@ -24,6 +24,7 @@ use serde::{Deserialize, Serialize};
 use crate::clusters::Clusters;
 use crate::invariant::variant::UNION;
 use crate::manifest::{Set, Track};
+use crate::positions::Placed;
 use crate::titles::SameTitles;
 use crate::verifier::Verification;
 
@@ -82,6 +83,10 @@ pub struct Found {
     /// (`counted_record`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub counted: Option<CountedWindows>,
+    /// Where the detection lies in the query and the file, with
+    /// `--positions`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub placed: Option<Placed>,
 }
 
 impl Found {
@@ -587,6 +592,7 @@ mod tests {
             fitted: false,
             verified: None,
             counted: None,
+            placed: None,
         }
     }
 

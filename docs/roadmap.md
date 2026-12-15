@@ -300,6 +300,39 @@ Each session takes the first item it can do without a pending decision.
     `robust` answers (bar +40); on UnmixDB (seen) +94 and +127 whole
     plays, no wrong entry. It is the candidate statement of the rule in
     `docs/calibration.md`; not built into the harness.
+    *Session 109 (0510-0514):* fresh sweep seeds renew excerpts, not
+    recordings: 125 of the last fresh sweeps' 131 clusters had served
+    in rule development, and 6 had not (the adviser's count,
+    reproduced; the query ledger, `scripts/analysis/query_ledger.py`,
+    listed 485 exposed clusters before this session and 1,084 after
+    it). A registered NAS-scale panel of 540 recordings never
+    used as queries (`invariant-nas panel`): on 80 present recordings
+    the union gains 30 damaged answers over A58 in 27 clusters and 14
+    over the rule of 50, none lost (P1-P4 hold); on 400 absent
+    recordings R50, A58 and the union each make another file confident
+    for 3 recordings, the ladder (no bar) for 2 (same-titled rips, a
+    bootleg, a version, with no qualifying verdict), so A1 fails for
+    R50, A58 and the union alike and no zero-event bound follows; the
+    union adds no absent-arm detection over A58. The ladder answers
+    every 1 kHz high-pass query, the union 44 of 160. Secondary (0514): under
+    quota 40 the union gains 70 damaged answers over A58 (51 clusters)
+    and adds 3 absent-arm detections over A58, all of two of the same
+    pairs; version 1 on 0.80..1.30 changes no confident detection.
+    *Session 110 (0520-0523):* the two engines' agreement on file and
+    timing (G: a version 1 detection of 50 hits in 3 windows and a
+    ladder detection of 60 hits on the same file, 10 s shared, positions
+    within 0.100 s at both ends), tested to disprove it after an outside
+    review. Its replay on UnmixDB reproduces exactly (2,838 whole plays
+    against J's 2,379), but on the controls "J or G" accepts related
+    versions J does not: The Nine's Evol Intent VIP on 9 queries of NAS
+    sweep 2031 (ends within 0.017 s) and 297 acceptances of related files
+    on the shared panels (against clause A there); G ends (0523). None of
+    the measured position and speed differences separates related from
+    right files (0522); `--positions` (opt-in) and
+    `scripts/analysis/agreement.py` stay. On UnmixDB 89% of version 1's
+    gains over the ladder lie in the quarter of the audio where the
+    ladder holds a detection of 60 hits or more below confidence
+    (coverage only).
     *Session 112 (0540-0542):* the union in the harness, opt-in, as
     `--invariant-rule a58-or-t3-44` (the counted windows in the
     evidence, `counted` in the reports under it); the replay of session
@@ -319,7 +352,9 @@ Each session takes the first item it can do without a pending decision.
     user's decision on a product use of session 107's joint rule
     (0505); a second registration of the union that bounds related
     versions named on unseen panels and tests its margin at NAS scale
-    (0487, 0542); the Bullet Time pair by ear (0493).
+    (0487, 0542); the Bullet Time pair by ear (0493); the six pairs of
+    0512's five entries by ear, then a second absent panel from the
+    ledger's unexposed clusters with those verdicts applied (0513).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -640,8 +675,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   (session 100); the ladder's pair hashes counted at its alignments,
   and a joint rule of the two engines registered and met, opt-in
   (session 107); the union "A58 or T3-44" registered and met (session
-  108) and built as an opt-in harness rule, with its cost on related
-  versions reproduced (session 112).* A
+  108); a panel of new recordings at NAS scale, where the union's
+  damaged-audio gain transfers and every invariant rule fails the
+  absent arm's null through unresolved same-title pairs (session 109);
+  the two engines' agreement on file and timing registered and failed
+  on related versions (session 110); the union built as an opt-in
+  harness rule, with its cost on related versions reproduced (session
+  112).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -823,12 +863,19 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   inside the range as the ladder, `robust` 2,131 of 2,600 (ladder
   1,875, invariant engine 1,952), the count 0.2 s per NAS query
   against the search's 7.5-7.9 s. On UnmixDB it adds 11 whole plays
-  to the ladder's 2,368 (invariant engine 2,832; 0504). Next: the
-  user's decision on a product use (0505 lists what it would need);
-  a count relative to the query's own pairs for short or sparse
-  plays, registered before use.
+  to the ladder's 2,368 (invariant engine 2,832; 0504).
+  *Session 110 (0520-0523):* agreement of the two engines on file
+  and timing (G) failed its registered test: the VIP and 297
+  acceptances of related files on the shared panels pass it, because
+  both engines align a related version as closely as the played
+  recording (0521, 0522). A count relative to the query's own pairs is
+  closed for UnmixDB's plays (bounded at 109 of the 528 plays I finds
+  and J misses, with 3 windows of 20 pairs; 0520). Next: the user's
+  decision on a product use of J (0505 lists what it would need); a
+  second search limited to the stretches where the ladder holds a
+  detection of 60 hits or more below confidence (0522); for titles, evidence that differs between versions.
   Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383,
-  0390-0393, 0410-0413, 0500-0505; 0001, 0014, 0150.
+  0390-0393, 0410-0413, 0500-0505, 0520-0523; 0001, 0014, 0150.
 
 ## Evaluation
 

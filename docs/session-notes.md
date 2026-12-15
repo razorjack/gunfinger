@@ -132,6 +132,8 @@ that holds it.
 - "Session 106" (2026-12-14): the NAS-scale bars of refined event points; N1 failed (1.68 against 2.31), N2-N3 held, `refined` left the tree again. `this file`
 - "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
+- "Session 109" (2026-12-15): a NAS-scale panel of 540 recordings never used as queries, present damaged, absent and with relatives kept; the union's gain held (P1-P4), the absent arm's null failed for every invariant rule through three unresolved same-title pairs; the query ledger. `this file`
+- "Session 110" (2026-12-15): the two engines' agreement on file and timing, tested to disprove it, fails on related versions; `--positions`, opt-in. `this file`
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 
 ## Session 70
@@ -5170,6 +5172,270 @@ before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
    sweeps are numerous enough to test the margin. The pairs "The Nine"
    with "Bullet Time (Maldini VIP)" (class (iii), session 105) and with
    "The Nine (Evol Intent VIP)" can go to the user for listening.
+
+## Session 109
+
+Brief `docs/brief-109.md` (the prompt, decisions D1-D13, the
+registration and the drawn panel), checklist
+`docs/session-109-checklist.md`, experiments 0510-0514. On branch
+`s109-nas-panel` from master at `f1c6c8d`, on CPUs 0-11 and 16-27
+(12-15 and 28-31 were session 111's), beside sessions 110-112: timings
+are indicative only.
+
+### What changed
+
+- `gunfinger-eval invariant-nas panel` (`crates/gunfinger-eval/src/nas_panel.rs`,
+  `commands/invariant_scale.rs`): a panel of excerpts of the
+  collection's own files, in three arms (`present`, `absent`,
+  `relatives`), rendered under named conditions (`control`,
+  `clipping-12db`, `high-pass-1khz`, `blend--6db`) at named speeds; the
+  left-out arms' clusters are removed from the index whole, and an audit
+  in the report checks that no left-out file is present and every other
+  indexed file is. With `--ladder-index` the ladder's default matcher
+  searches the same renders with its saved NAS index read as it is
+  (refused unless its provenance matches; no store or index written).
+  `--chain-windows` is accepted for the invariant run.
+  `invariant-nas files` writes the indexed files and their lengths.
+  Opt-in; no existing command's output changes.
+- `scripts/analysis/query_ledger.py` (written by a child task, Claude
+  Opus 5.5, from D1 and D2, read before use): `clusters`, `ledger`,
+  `adviser` and `compact` (the committed copy
+  `docs/experiments/data/0510-query-ledger.json`). Test
+  `test_query_ledger.py`.
+- `scripts/analysis/nas_panel.py`: `draw`, `pilot`, `score` (rules R50,
+  A58 and U from the chain lines, the ladder under its own rule, groups
+  (a)-(d), session 96's classes, paired gains and losses, distances of
+  the strongest unresolved detections to each clause; `--quota`,
+  `--own`, `--speeds` for the secondaries, which get no bars) and
+  `typical` (the corpus comparison). Test `test_nas_panel.py`.
+- Reviews (Codex `gpt-6.2-sol`, high): of the code before `5854be9`,
+  seven findings, all taken (brief D10); of the script changes before
+  `1dfc1c1`, eight findings, all taken (D13; 0512 and 0513's
+  typicality percentiles corrected, nothing else moved). No fallback
+  was needed.
+
+### Results (0510-0514)
+
+- The exposure count (0510): the adviser's numbers reproduced exactly
+  (125 of 131 clusters of the new draws recur, 38 of 39 of the
+  left-out). 485 clusters (1,289 files) were exposed before this
+  session; 1,084 clusters (1,990 files) after it (the panel's 540
+  clusters, its relations' clusters, and the pilots' files).
+- The panel (0511, seed 2100, SHA-256 `c0253657fb32...`): 540
+  recordings in 540 clusters, none used as a query before; present 80
+  clusters (640 queries), absent 400 (3,200), relatives 60 (480).
+- The bars (0513): P1 +6.25 points (295 against 265 of 480) holds; P2
+  27 clusters holds; P3 0 holds; P4 +14 holds; A1 fails for R50, A58
+  and U (confident (d) on the absent arm: 15, 13 and 13 detections in
+  3 clusters each; the ladder, a comparator without a bar, 12 in 2); A2
+  0 holds. No zero-event
+  bound; an exact one-sided 95% bound for 3 of 400 is 1.93% (after the
+  run, not registered).
+- Confident detections by group for R50, A58, U and the ladder: on the
+  present arm (a), detections of the played cluster, 479, 463, 496 and
+  620 (in 439, 423, 453 and 565 right queries), (b) and (c) none, (d) 13, 12, 14 and 18; on the absent arm (a), (b) and (c) none,
+  (d) 15, 13, 13 and 12; on the relatives arm (no bar) (d) 131, 118, 138
+  and 127, nothing in (a)-(c).
+- Within 0.92-1.08 the ladder answers 565 of 640 present queries
+  against the union's 453 (every high-pass query against 44).
+- Secondary (0514; no bars): quota 40 under 128, the union 452 present
+  answers (A58 382, R128 366; +70 damaged over A58 in 51 clusters, none
+  lost), absent (d) 15 detections in 2 clusters against A58's 12, all
+  of the Relic and Submarine Tune pairs; version 1 on 0.80..1.30 gives
+  exactly the primary's confident detections at 2.3 times the search
+  time.
+- Before the final commit a numbers check (Codex `gpt-6.2-sol`, high)
+  found no wrong number in the bars or scores; thirteen findings on
+  scope and wording, all taken (brief D14).
+
+### Questions for listening (none answered by agents)
+
+Every unresolved confident detection of the present and absent arms
+(six pairs in five entries), each with ladder support (session 96's
+class (ii)) and no verdict. The relatives arm's 42 pairs (4, 3 and 4
+class (iii) detections under R50, A58 and U) are in
+`work/s109/score-v1.json`, `confident_other`:
+
+1. Present: "Kaos & Siren - Pathogen" (dfect-dnb upload) against the
+   `[ER-1636]` rip `a-siren_and_kaos-pathogen-sour.mp3` and against
+   `3zb-gangstep-dnb/Siren & Kaos - Pathogen.m4a`.
+2. Present: "The Mysterons - Untitled (Track A2)" against "Untitled
+   (Track A1)" (R50 and U only).
+3. Absent: "Technical Itch - Relic" (dfect-dnb upload) against the
+   MSXEP005 scene rip `xx-technical_itch-relic-sour.mp3`.
+4. Absent: "Halogenix - Blej (Synergy Bootleg)" against the CRIT099
+   Velvet EP upload of "Blej".
+5. Absent: "PFM & Tayla - Submarine Tune (Mikes 4 To The Floor Mix)"
+   against "Submarine Tune (Piano Version)".
+
+A verdict of the same recording or the same title on 3-5 would move
+those detections out of group (d) in a rescoring, but by the
+registration A1 stays failed on this panel: the union needs a new
+registration.
+
+### Final checks
+
+Before the merge, with build `s109-b` (the branch's crates with four
+clippy fixes that change no behaviour; digest in `work/s109/build-b.txt`):
+
+- `scripts/check.sh` failed first on those four lints (`check-1`), then
+  passed (`check-2`, exit 0, 59:05 beside other sessions' runs).
+- `regress session-78-linux --strict` (05:40-05:47; also with `s109-a`
+  at 04:18) and `regress session-78-linux-nas --strict` (05:47-06:03)
+  under `work/regress.lock`: every report equal to its baseline's apart
+  from timing.
+- Version 1's sweep 2026 and Stakka scan at 262 tracks (`s109-a`) are
+  the same as session 98's identity reports (`work/s109/identity.txt`).
+- Stores, the NAS index and the NAS share were only read.
+
+After the merge of master (`3c21ca7`; session 110; MERGE-NOW at 06:19):
+no code conflict, documents kept all in session order, the design
+note's section 19 before session 110's 20. With build `s109-final` of
+the merged head (`work/s109/build-final.txt`): `scripts/check.sh`
+passed (06:22-06:46), and `regress session-78-linux --strict`
+(06:22-06:29) and `regress session-78-linux-nas --strict` (06:46-06:58)
+under the lock gave every report equal to its baseline's apart from
+timing. `s109-b` was deleted.
+
+### Handoff for the next session
+
+1. Build `work/bin/s109-a/` (the code of `5854be9`, digest in
+   `work/s109/build-a.txt`) ran every scored run. The pilots' build and
+   renders were deleted.
+2. Stores and indexes unchanged: this session only read
+   `work/invariant/peaks-262`, `peaks-nas`, the ladder's NAS store and
+   `work/indexes/library-nas-dnb-peaks.index`.
+3. To rerun the panel: `work/s109/panel.sh` (renders, then version 1
+   with `--chain-windows` and the ladder at once, about 70 minutes under
+   this night's load), then `nas_panel.py score
+   work/s109/panels/s109-panel-seed-2100.json <invariant report>
+   work/s109/panel/chains/v1-panel.jsonl <out> --ladder <ladder report>`
+   (reports under `work/s109/panel/reports/`); the secondaries:
+   `work/s109/secondary.sh`, scored with `--quota 40 --own 128` or
+   `--speeds 0.80..1.30`. The renders were deleted;
+   `panel.sh` regenerates them from the panel file. A new panel: `nas_panel.py draw
+   --seed <fresh> --present 80 --absent 400 --relatives 60 <out.json>`, after
+   registering it; seeds 2100 (scored) and 2109 (pilot) are used,
+   2101-2108 are not.
+4. To extend the ledger: put a session's panels under
+   `work/sNNN/panels/` (a panel of the collection's own files, as
+   `nas_panel.py` writes it, is recognised by its fields and read by
+   arm), add NAS-scale
+   uses of a sweep seed to `NAS_DECISIONS`, rerun `query_ledger.py
+   ledger` (outputs `work/s109/ledger/` unless `--out`), then
+   `query_ledger.py compact` for the committed copy. What is seen now:
+   1,084 clusters, this session's 540 panel clusters and their kept
+   relatives included.
+5. Data: `work/s109/score-v1.*`, `score-q40.*`, `score-wide.*`,
+   `typical-v1.json`, the
+   ledger in `work/s109/ledger/`, the panels in `work/s109/panels/`,
+   logs in `work/s109/logs/`.
+6. Next: listening on the six pairs above; then, if the user classes
+   them, a new registration for the absent arm on fresh seeds. The ladder's lead on
+   high-pass queries inside 0.92-1.08 (160 against 44) is the largest
+   gap this panel shows.
+
+## Session 110
+
+Brief `docs/brief-110.md` (the prompt, the registration, decisions
+D1-D8), checklist `docs/session-110-checklist.md`, experiments
+0520-0523. On branch `s110-agreement` from master at `f1c6c8d`, beside
+sessions 109, 111 and 112 (load 40-140), on CPUs 0-11 and 16-27 at nice
+15: every time below is indicative only. The work answers an outside
+review of 2026-12-15 (`work/advice/astra-2026-12-15.md`, untracked).
+
+### What changed
+
+- `--positions` (opt-in, harness only; `positions.rs`): each detection
+  of `sweep`, `scan`, `invariant-nas sweep` and `scan` gains `placed`
+  (query and file seconds of its first and last aligned hits, exact
+  speed), for either engine. Without the flag no report changes
+  (`skip_serializing_if`, `serde(default)` for old reports).
+- `scripts/analysis/agreement.py` (test `test_agreement.py`): J, G0, G
+  and the ceiling "A or I" from a pair of reports (UnmixDB, sweeps,
+  shared panels, scans), every accepted file grouped (a)-(d) by the
+  record, the files G0 admits and G rejects with the reason, the two
+  engines' disagreement, and `schedule` (0522 (a)).
+- Review (Codex `gpt-6.2-sol`, high) of both before `e6100ae`: nine
+  findings, seven taken, two recorded (brief D6). No fallback needed.
+
+### Results (0520-0523)
+
+- The replay reproduces every count of the review (0520): J or G 2,838
+  of 3,573 whole plays (J 2,379, ceiling 2,907), G's 459 from 77 files,
+  483 and 459 of the 485 ladder-possible plays, the pair-share screen's
+  95 and its bound of 109; a relative pair count is closed for these
+  plays (109 of the 528 plays I finds and J misses, with 3 windows of
+  20 pairs).
+- G fails its registered test (0521, 0523): "J or G" accepts The Nine
+  (Evol Intent VIP) on all nine speeds of NAS sweep 2031 (ends within
+  0.017 s) and makes 297 acceptances of related files (20 distinct) on
+  the shared panels, where J is clause A alone (brief D3; with the
+  played file left out, 169 of 419 queries against J's 116); none of group (d)
+  on any control. The scans add 2 right entries; sweeps 2026 and 2073
+  add nothing related (J already accepts the Cool Rock remix through
+  clause A; China Cup's files are same-title credits).
+- The positions rejected right files (repeats, rung edges, drift over
+  long plays) and, on panel 2, related files aligned a phrase apart or
+  at a different speed; none of the measured position and speed
+  differences separates related from right files (0522).
+- On UnmixDB, 478 of version 1's 539 gains over the ladder (89%) lie
+  where the ladder holds a detection of 60 hits or more below
+  confidence, 32,198 s of 126,395 padded (0522; coverage only, the
+  runtime and recall of a restricted search are not measured).
+
+- Numbers check (Codex `gpt-6.2-sol`, high) before the final commit:
+  every control output reproduced; corrections to wording and counts in
+  0520-0523 and the summaries (brief D9), none to a result.
+
+### Questions for listening (none answered by agents)
+
+None new. The related files G accepts are documented relations
+already (verdicts and the shared panels' families).
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s110-b/` (`e6100ae`; control 4's NAS sweeps,
+   the final checks). `s110-0` (the start commit; the shared runs) and
+   `s110-a` (the start commit and the code under review; the NAS runs
+   of controls 1 and 3; it writes the same as `s110-b`, brief D5-D6)
+   were deleted. Digests in `work/s110/build-*.txt`.
+2. Stores unchanged: `work/s110/digests-start.txt` (equal to session
+   107's end digests) and `digests-end.txt`.
+3. Data: `work/s110/nas/` (NAS sweeps 2026, 2031, 2073 and the three
+   development scans, both engines, with `--positions`),
+   `work/s110/shared-v1w/` (version 1 over 0.80..1.30 on both shared
+   development panels), the scorer's outputs `work/s110/control-*.txt`
+   and `schedule.txt`, queues `work/s110/*.sh`, logs `work/s110/logs/`.
+   Panels `work/s110/panels/` (copies of seeds 2026, 2031, 2073). The
+   renders and the copied NAS index were deleted (the seeds regenerate
+   them).
+4. Seeds 2110-2119 drew nothing (step 4 was not run).
+5. Next: a second search limited to the stretches where the ladder is
+   unsure, measured for cost and loss (0522); for titles, evidence that
+   differs between versions rather than more shared hashes.
+
+### Final checks
+
+Before the merge, on the branch with build `s110-b` (no file under
+`crates/` changed after `e6100ae`); times indicative.
+
+- `scripts/check.sh` green at `64f250f` (03:18-04:00,
+  `work/s110/logs/check-1.log`); the later commits change documents
+  only.
+- `regress session-78-linux --strict` (05:06-05:11) and `regress
+  session-78-linux-nas --strict` (05:11-05:38) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s110/digests-start.txt` equals `digests-end.txt`).
+- Reviews: Codex `gpt-6.2-sol` (high) for steps 2 and 3's code (brief
+  D6) and the numbers (D9); no fallback was needed.
+- The merge: MERGE-NOW appeared at 05:39 with master still at `f1c6c8d`,
+  this branch's base, so `git merge master` changed nothing. No file
+  under `crates/` or `scripts/` changed after the checks above;
+  `scripts/check.sh` ran again on the final head `49e817a` and passed
+  (05:40-06:19, `work/s110/logs/check-2.log`), and the regressions above
+  stand for the same code.
 
 ## Session 112
 

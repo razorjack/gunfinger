@@ -793,6 +793,74 @@ evidence would need the counted windows before it could be an opt-in
 rule. On the fresh mixes it added no brief play (on UnmixDB, seen, 55
 and 79), and 2-window answers remain outside every rule tested.
 
+## 19. New recordings at the collection's scale (session 109)
+
+Every NAS-scale registration before session 109 drew its queries from
+the corpus's recordings, so a fresh seed tested new excerpts and speeds
+of recordings the rules were developed on: 125 of 131 clusters in
+session 108's fresh sweeps had served before (0510). Session 109 drew a
+panel of 540 recordings of the collection that no panel or manifest
+names and no verdict names (three relatives-arm clusters named only by
+a verdict excepted, as D5 allows), searched each at NAS scale under clean audio, clipping,
+a 1 kHz high-pass and a blend, at -5% and +4%, in three arms: the
+recording indexed, its whole cluster left out, and its cluster left out
+with its related recordings kept (0511). The union's gain over A58
+transferred (30 damaged answers in 27 of 80 clusters, none lost), and
+it made no detection on absent recordings that A58 did not. But R50,
+A58 and the union each named another file confidently for 3 of 400
+absent recordings, and the ladder, which had no bar, for 2 of them:
+rips, a bootleg and a version with the played title and no qualifying
+verdict, two of them measured shared passages (0512, 0513). These
+unresolved detections passed all three tested rules by far: the
+strongest detections of another file reach 289-306 hits in 3 windows.
+The same panel shows the engine's weak point inside the ladder's
+range: under a 1 kHz high-pass, version 1 answers 38, 35 and 44 of
+160 queries under R50, A58 and the union, the ladder all 160 (0512);
+the filter removes the octaves from 110 to 880 Hz that hold 41% of
+version 0's triplets (0300, 0307).
+
+Two secondary runs on the same panel (0514) leave this unchanged.
+Under quota 40, A58 and the rule of 128 lose more damaged answers than
+under version 1, so the union's gain is larger (70 answers in 51
+clusters), and its absent-arm errors are two of the same pairs. A
+search over 0.80..1.30 changes no confident detection at -5% and +4%.
+
+## 20. The two engines' agreement on file and timing (session 110)
+
+An outside review proposed a third route to confident beside session
+107's joint rule (§17): a version 1 detection of 50 hits in 3 windows
+and a ladder detection of 60 hits on the same file, whose file
+positions (`track_start + speed x (t - start)`) agree within 0.100 s
+at both ends of at least 10 shared seconds. The papers say nothing of
+two engines; the idea is that two different estimators, one on
+triplets of constant-Q event points and one on pairs of STFT peaks,
+would rarely agree on the wrong place by chance.
+
+**What was measured** (0520-0523; the rule registered before any
+control). On UnmixDB's open half, where no related version is
+indexed, the clause adds 459 whole plays to J (0520). On controls
+chosen to break it, it accepts related versions that J does not: The
+Nine's Evol Intent VIP on all nine speeds of NAS sweep 2031, and 297
+acceptances of related files on the shared panels' development halves
+(against the ladder alone there), with the played file left out on 53
+more queries (0521). Where the ladder holds
+a related version at 60 hits or more, both engines align it as closely
+as the played recording; none of the position and speed differences
+measured separates the two (0522).
+
+**What it answers.** Agreement tests whether an alignment is real, and
+both engines already establish that. Chance agreement is not the
+failure to guard against at NAS scale; shared audio is (§8-§10, §17),
+and on shared audio the two engines measure the same thing. A defence
+against related versions needs evidence that differs between them, such
+as the parts of the named file that the query lacks or the parts of
+the query that the named file lacks, which no count of shared hashes in
+either engine gives. The diagnostic beside it (0522) prices a narrower
+use: most of what version 1 adds lies where the ladder already holds a
+detection of 60 hits or more below confidence, a quarter of UnmixDB's
+audio (coverage; a restricted search's runtime and recall are not
+measured).
+
 ## 22. The union in the harness (session 112)
 
 Sessions 109, 110 and 111 take sections 19, 20 and 21. Session 112

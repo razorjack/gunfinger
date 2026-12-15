@@ -243,7 +243,7 @@ impl OtherLibrary {
     }
 
     /// Its files as the index names them, their paths prefixed.
-    fn prefixed_assets(&self) -> impl Iterator<Item = Asset> + '_ {
+    pub(crate) fn prefixed_assets(&self) -> impl Iterator<Item = Asset> + '_ {
         self.assets.iter().map(|asset| Asset {
             path: format!("{OTHER_LIBRARY_PREFIX}{}", asset.path),
             ..asset.clone()

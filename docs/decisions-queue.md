@@ -413,7 +413,13 @@ external review (`docs/research/2026-11-05-external-review.md`).
   42 gained, 1 and 5 lost. The sweeps and the mixes gain nothing, and
   no brief play on fresh mixes. On UnmixDB's open half (seen) 2,828 and
   2,694 whole plays against A58's 2,734 and 2,567, no wrong entry
-  (0487). Its cost on related versions (0542, seen): on the shared
+  (0487). On a NAS-scale panel of 540 recordings never used as queries
+  (session 109, 0511-0514) it gained 30 damaged answers over A58 for
+  version 1 and 70 for quota 40, none lost; with the recording's cluster
+  left out it made confident exactly A58's detections of other files for
+  version 1 and 3 more for quota 40, on two pairs already named, and
+  that panel's null failed for every invariant rule through same-titled
+  files without a verdict. Its cost on related versions (0542, seen): on the shared
   development panels with the played file left out it names a related
   version on 159 and 124 of 419 queries, against 147 and 87 under the
   own rules and 120 and 65 under A58 (the ladder: 105); all of the

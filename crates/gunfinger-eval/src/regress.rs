@@ -668,6 +668,7 @@ mod tests {
                     verified: None,
                     rarity: None,
                     counted: None,
+                    placed: None,
                 }],
                 candidates: None,
             }],
@@ -959,6 +960,7 @@ mod tests {
             fitted: true,
             verified: None,
             counted: None,
+            placed: None,
         };
         for field in 0..4 {
             let mut new = old.clone();
