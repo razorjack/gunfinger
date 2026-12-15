@@ -300,6 +300,19 @@ Each session takes the first item it can do without a pending decision.
     `robust` answers (bar +40); on UnmixDB (seen) +94 and +127 whole
     plays, no wrong entry. It is the candidate statement of the rule in
     `docs/calibration.md`; not built into the harness.
+    *Session 110 (0520-0523):* the two engines' agreement on file and
+    timing (G: a version 1 detection of 50 hits in 3 windows and a
+    ladder detection of 60 hits on the same file, 10 s shared, positions
+    within 0.100 s at both ends), tested to disprove it after an outside
+    review. Its replay on UnmixDB reproduces exactly (2,838 whole plays
+    against J's 2,379), but on the controls "J or G" accepts related
+    versions J does not: The Nine's Evol Intent VIP on 9 queries of NAS
+    sweep 2031 (ends within 0.017 s) and 297 related files on the shared
+    panels; G ends (0523). No timing statistic separates related from
+    right files (0522); `--positions` (opt-in) and
+    `scripts/analysis/agreement.py` stay. On UnmixDB 89% of version 1's
+    gains over the ladder lie in the quarter of the audio where the
+    ladder is unsure.
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); the user's decision on a product
     use of session 107's joint rule (0505); an opt-in harness rule for
@@ -625,7 +638,8 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   a search over 0.80-1.30 registered, met for version 1, opt-in
   (session 100); the ladder's pair hashes counted at its alignments,
   and a joint rule of the two engines registered and met, opt-in
-  (session 107).* A
+  (session 107); their agreement on file and timing registered and
+  failed on related versions (session 110).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a
@@ -807,12 +821,18 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   inside the range as the ladder, `robust` 2,131 of 2,600 (ladder
   1,875, invariant engine 1,952), the count 0.2 s per NAS query
   against the search's 7.5-7.9 s. On UnmixDB it adds 11 whole plays
-  to the ladder's 2,368 (invariant engine 2,832; 0504). Next: the
-  user's decision on a product use (0505 lists what it would need);
-  a count relative to the query's own pairs for short or sparse
-  plays, registered before use.
+  to the ladder's 2,368 (invariant engine 2,832; 0504).
+  *Session 110 (0520-0523):* agreement of the two engines on file
+  and timing (G) failed its registered test: the VIP and 297 related
+  files on the shared panels pass it, because both engines align a
+  related version as closely as the played recording (0521, 0522). A
+  count relative to the query's own pairs is closed for UnmixDB's plays
+  (bounded at 109 of the 528 J misses; 0520). Next: the user's
+  decision on a product use of J (0505 lists what it would need); a
+  second search limited to the stretches where the ladder is unsure
+  (0522); for titles, evidence that differs between versions.
   Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383,
-  0390-0393, 0410-0413, 0500-0505; 0001, 0014, 0150.
+  0390-0393, 0410-0413, 0500-0505, 0520-0523; 0001, 0014, 0150.
 
 ## Evaluation
 

@@ -792,3 +792,36 @@ open half (seen) it gained 94 and 127 whole plays with no wrong entry
 evidence would need the counted windows before it could be an opt-in
 rule. On the fresh mixes it added no brief play (on UnmixDB, seen, 55
 and 79), and 2-window answers remain outside every rule tested.
+
+## 20. The two engines' agreement on file and timing (session 110)
+
+An outside review proposed a third route to confident beside session
+107's joint rule (§17): a version 1 detection of 50 hits in 3 windows
+and a ladder detection of 60 hits on the same file, whose file
+positions (`track_start + speed x (t - start)`) agree within 0.100 s
+at both ends of at least 10 shared seconds. The papers say nothing of
+two engines; the idea is that two different estimators, one on
+triplets of constant-Q event points and one on pairs of STFT peaks,
+would rarely agree on the wrong place by chance.
+
+**What was measured** (0520-0523; the rule registered before any
+control). On UnmixDB's open half, where no related version is
+indexed, the clause adds 459 whole plays to J (0520). On controls
+chosen to break it, it accepts related versions that J does not: The
+Nine's Evol Intent VIP on all nine speeds of NAS sweep 2031, and 297
+related files on the shared panels' development halves, with the
+played file left out on 53 more queries (0521). Where the ladder holds
+a related version at 60 hits or more, both engines align it as closely
+as the played recording; neither the positions nor the speeds separate
+the two (0522).
+
+**What it answers.** Agreement tests whether an alignment is real, and
+both engines already establish that. Chance agreement is not the
+failure to guard against at NAS scale; shared audio is (§8-§10, §17),
+and on shared audio the two engines measure the same thing. A defence
+against related versions needs evidence that differs between them, such
+as the parts of the named file that the query lacks or the parts of
+the query that the named file lacks, which no count of shared hashes in
+either engine gives. The diagnostic beside it (0522) prices a narrower
+use: most of what version 1 adds lies where the ladder already holds a
+detection below confidence, a quarter of UnmixDB's audio.

@@ -7,7 +7,7 @@
 |---|---|---|
 | Test of failure: no accepted file of group (c) or (d) under "J or G" that J does not accept, on any control | NAS sweep 2031: The Nine (Evol Intent VIP) on 9 queries; shared panels: 297 related files (138 and 159), 53 more played-left-out queries than J (169 against 116 of 419); scans, sweeps 2026 and 2073: none | **no** |
 | The same for "J or G0" | the same 9 on NAS sweep 2031; shared panels: 324 related files, 56 more played-left-out queries than J (172) | no |
-| Timing earns credit: some file G0 admits and G rejects for the positions alone, of group (c) or (d) | 27 related files on shared panel 2 (We R The Ones), each aligned a phrase apart and passing G on other queries; elsewhere only right files (8, 9 and 17 on the NAS sweep, panel 1 and the scans) | weakly: it rejects repeats, not versions |
+| Timing earns credit: some file G0 admits and G rejects for the positions alone, of group (c) or (d) | 27 related files on shared panel 2 (We R The Ones), each aligned a phrase apart and passing G on other queries; elsewhere only right files (8 and 9 files on the NAS sweep and panel 1, 17 pairs in the scans) | weakly: it rejects repeats, not versions |
 | Step 4 (fresh seeds 2110-2119) | not run: G failed in step 3 | |
 
 **Outcome: G ends as a rule that may name a title.** No setting was changed after a control was read, and none is tuned tonight (the prompt). Nothing enters `docs/calibration.md`; no default, rule or product behaviour changes. What stays: `--positions` (opt-in, harness only; sweep and scan reports gain each detection's place and exact speed, nothing else changes) and `scripts/analysis/agreement.py`, which score any pair of reports by J, G0, G and the ceiling.
