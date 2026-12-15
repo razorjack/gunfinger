@@ -313,7 +313,10 @@ Each session takes the first item it can do without a pending decision.
     version that no verdict relates), so A1 fails for R50, A58 and the
     union alike and no zero-event bound follows; the union adds no
     absent-arm detection over A58. The ladder answers every 1 kHz
-    high-pass query, version 1 44 of 160.
+    high-pass query, version 1 44 of 160. Secondary (0514): under
+    quota 40 the union gains 70 damaged answers over A58 (51 clusters)
+    and adds 3 absent-arm detections over A58, all of two of the same
+    pairs; version 1 on 0.80..1.30 changes no confident detection.
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); the user's decision on a product
     use of session 107's joint rule (0505); an opt-in harness rule for

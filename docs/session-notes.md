@@ -5173,9 +5173,9 @@ before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
 
 ## Session 109
 
-Brief `docs/brief-109.md` (the prompt, decisions D1-D12, the
+Brief `docs/brief-109.md` (the prompt, decisions D1-D13, the
 registration and the drawn panel), checklist
-`docs/session-109-checklist.md`, experiments 0510-0513. On branch
+`docs/session-109-checklist.md`, experiments 0510-0514. On branch
 `s109-nas-panel` from master at `f1c6c8d`, beside sessions 110-112 on
 CPUs 12-15 and 28-31: timings are indicative only.
 
@@ -5211,7 +5211,7 @@ CPUs 12-15 and 28-31: timings are indicative only.
   typicality percentiles corrected, nothing else moved). No fallback
   was needed.
 
-### Results (0510-0513)
+### Results (0510-0514)
 
 - The exposure count (0510): the adviser's numbers reproduced exactly
   (125 of 131 clusters of the new draws recur, 38 of 39 of the
@@ -5234,6 +5234,12 @@ CPUs 12-15 and 28-31: timings are indicative only.
   and 127, nothing in (a)-(c).
 - Within 0.92-1.08 the ladder answers 565 of 640 present queries
   against the union's 453 (every high-pass query against 44).
+- Secondary (0514; no bars): quota 40 under 128, the union 452 present
+  answers (A58 382, R128 366; +70 damaged over A58 in 51 clusters, none
+  lost), absent (d) 15 detections in 2 clusters against A58's 12, all
+  of the Relic and Submarine Tune pairs; version 1 on 0.80..1.30 gives
+  exactly the primary's confident detections at 2.3 times the search
+  time.
 
 ### Questions for listening (none answered by agents)
 
@@ -5270,7 +5276,9 @@ registration.
    this night's load), then `nas_panel.py score
    work/s109/panels/s109-panel-seed-2100.json <invariant report>
    work/s109/panel/chains/v1-panel.jsonl <out> --ladder <ladder report>`
-   (reports under `work/s109/panel/reports/`). The renders were deleted;
+   (reports under `work/s109/panel/reports/`); the secondaries:
+   `work/s109/secondary.sh`, scored with `--quota 40 --own 128` or
+   `--speeds 0.80..1.30`. The renders were deleted;
    `panel.sh` regenerates them from the panel file. A new panel: `nas_panel.py draw
    --seed <fresh> --present 80 --absent 400 --relatives 60`, after
    registering it; seeds 2100 (scored) and 2109 (pilot) are used,
@@ -5283,7 +5291,8 @@ registration.
    `query_ledger.py compact` for the committed copy. What is seen now:
    1,084 clusters, this session's 540 panel clusters and their kept
    relatives included.
-5. Data: `work/s109/score-v1.json` and `.txt`, `typical-v1.json`, the
+5. Data: `work/s109/score-v1.*`, `score-q40.*`, `score-wide.*`,
+   `typical-v1.json`, the
    ledger in `work/s109/ledger/`, the panels in `work/s109/panels/`,
    logs in `work/s109/logs/`.
 6. Next: listening on the five pairs above; then, if the user classes

@@ -816,3 +816,9 @@ threshold. The same panel shows the engine's weak point inside the
 ladder's range: under a 1 kHz high-pass, version 1 answers 44 of 160
 queries and the ladder all 160 (0512), as the low octaves hold most of
 its triplets (0307).
+
+Two secondary runs on the same panel (0514) leave this unchanged.
+Under quota 40, A58 and the rule of 128 lose more damaged answers than
+under version 1, so the union's gain is larger (70 answers in 51
+clusters), and its absent-arm errors are two of the same pairs. A
+search over 0.80..1.30 changes no confident detection at -5% and +4%.

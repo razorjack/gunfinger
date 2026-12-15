@@ -170,7 +170,10 @@ confidently for 2-3 of 400 absent recordings (same-titled rips, a
 bootleg, a version, none in the verdicts). The registered null (no
 confident unresolved detection) failed for every rule, so this panel
 gives no zero-event bound; the union's evidence on new recordings is
-its gain, not its null.
+its gain, not its null. Secondary (0514): under quota 40 the union
+answered 292 of the 480 damaged queries against A58's 222, and made 3
+more absent-arm detections confident than A58, on two of the same
+pairs.
 
 ### Version 0's rule (session 91)
 

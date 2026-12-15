@@ -359,3 +359,14 @@ the absent clusters, 69 of the relatives'), 4,320 queries.
   version 1's sweep 2026 and Stakka scan at 262 tracks against session
   98's identity reports (`work/s109/identity.txt`). The NAS regression
   waits for the secondaries (at most 2 NAS-scale runs).
+- 04:33: `final-a.sh` done: `regress session-78-linux --strict` exit 0;
+  version 1's sweep 2026 and Stakka SAME as session 98's;
+  `scripts/check.sh` failed on four clippy lints in the new code
+  (fixed without a change of behaviour; `check-2` passed, 59:05). Build
+  `work/bin/s109-b/` (the fixed tree, `work/s109/build-b.txt`).
+- 05:30: the wide-range secondary done (1:30:59). From 05:41:
+  `work/s109/final-c.sh` under tmux `s109-final-c`: both regressions
+  with `s109-b` under the lock (`regress-262-2.log`, `regress-nas-2.log`).
+- 05:57: the quota-40 secondary done (1:51:28); both secondaries
+  scored (`work/s109/score-q40.*`, `score-wide.*`) and written up in
+  0514. The panel's renders deleted after it.

@@ -984,3 +984,5 @@ notes "Session 109"; experiments 0510-0513. On branch `s109-nas-panel`.
   U and the ladder: three absent recordings are confident on a
   same-titled rip, bootleg or version that no record relates (0513).
   Five pairs go to the user for listening. No default changed.
+- Secondary (0514): under quota 40 the union's gain is +70 over A58;
+  0.80..1.30 changes no confident detection.
