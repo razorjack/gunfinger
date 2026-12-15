@@ -8,6 +8,7 @@
 //! assets, and with `--engine` not given nothing here runs.
 
 use std::collections::BTreeMap;
+use std::time::Instant;
 
 use gunfinger_core::index::Index;
 use gunfinger_core::invariant::{self, FrontEnd};
@@ -90,16 +91,23 @@ impl InPlace<'_> {
         let samples = audio
             .mono()
             .ok_or("the invariant engine searches the downmix only")?;
+        let profile = self.front_end.profile();
+        let started = Instant::now();
         let events = self.front_end.events(samples, jobs);
-        let fingerprints = invariant::fingerprints(&events, self.front_end.profile());
+        let fingerprints = invariant::fingerprints(&events, profile);
+        let query = crate::stretches::Query {
+            seconds: samples.len() as f64 / f64::from(profile.sample_rate),
+            analysis_seconds: started.elapsed().as_secs_f64(),
+        };
         Ok(crate::chain_windows::record(
             self.index.assets(),
-            invariant::search_traced(
+            crate::stretches::search_traced(
                 &self.index,
                 &fingerprints,
-                self.front_end.profile(),
+                profile,
                 &variant::search_options(),
                 jobs,
+                query,
             ),
         ))
     }

@@ -54,6 +54,7 @@ mod set_aside;
 mod shared;
 mod shared_mixes;
 mod stereo;
+mod stretches;
 mod survival;
 mod sweep;
 mod synthetic;

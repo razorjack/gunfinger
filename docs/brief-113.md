@@ -190,7 +190,9 @@ counted, not estimated.
   The full search's joint answer is "A or I" (0520's ceiling).
 - A play is found jointly when the ladder's scorer has it confident, or
   a detection meeting I of its file overlaps it in mix time (as in 0520
-  and 0522). On UnmixDB the plays counted are its whole plays (3,573);
+  and 0522; on generated mixes "its file" is credited as the harness's
+  scorer credits a play: the file's duplicate cluster or a same-title
+  credit, D6). On UnmixDB the plays counted are its whole plays (3,573);
   for the generated mixes, every play of an indexed track (the harness's
   count; a held-out track's play cannot be found).
 - **Gains over the ladder**: the plays the full search's I finds and the
@@ -272,3 +274,29 @@ For the seen data of step 3 there is no bar.
   `regress --strict`), and the full search runs again with this
   session's build so that the three arms share a build; its detections
   are checked against 0504's.
+- D5 (06:58). The review of step 2's code (Codex `gpt-6.2-sol`, high;
+  no fallback needed) made seven findings, all taken before the commit:
+  (1) F3's comparison in the script now counts a (c) or (d) pair as new
+  when the full search's joint answer does not accept that file in that
+  mix at all, as the bar is written, and prints beside it the stricter
+  count against the full search's own (c) and (d) pairs; (2) one rule
+  for crediting a play (D6); (3) the script writes spans to the
+  millisecond, so that the harness's parser and Python read the same
+  number at a window's edge, and a span whose end divides to 0 no longer
+  underflows the window count; (4) the harness cuts each span to the
+  query's decoded length before it fills gaps, so that a span past the
+  end never makes the windows before it a gap; (5) with neither option
+  the search is called as before, with no label lookup (one clock read
+  and a division stay in `answer`'s timer, a few nanoseconds; reports
+  hold the same fields); (6) the scorer joins mixes by name, `--first`
+  takes the ladder's first mixes, and the truth's file is checked play
+  by play; (7) the scorer prints the analysis in proportion to the audio
+  searched beside the measured one, and `fingerprints_searched` is
+  documented to include lookups a bucket limit sets aside (version 1
+  sets none aside).
+- D6 (06:58). Credit of a play by an invariant detection: the play's
+  file, its duplicate cluster or a same-title credit (ADR 0022), as the
+  harness's mixes scorer credits the ladder's detections, so that "the
+  ladder confident" and "I finds it" are counted alike. On UnmixDB every
+  file is its own cluster and no same-title line names one, so this is
+  the file alone, as in 0520 and 0522.

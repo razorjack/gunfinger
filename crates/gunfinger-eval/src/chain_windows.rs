@@ -76,6 +76,12 @@ pub fn labelled<T>(label: &Path, search: impl FnOnce() -> T) -> T {
     result
 }
 
+/// The label of the search running on this thread, when its command set
+/// one.
+pub fn label() -> Option<String> {
+    LABEL.with(|cell| cell.borrow().clone())
+}
+
 #[derive(Serialize)]
 struct Line<'a> {
     label: Option<String>,
