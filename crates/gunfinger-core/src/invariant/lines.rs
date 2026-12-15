@@ -18,6 +18,7 @@
 //! trying every slope, and a wide range of slopes costs little more than
 //! the ladder's (brief 100).
 
+use super::probe::{self, Counter, Stage};
 use super::profile::Profile;
 use crate::index::AssetId;
 use crate::profile::Profile as LadderProfile;
@@ -104,23 +105,43 @@ pub(super) fn lines(
     fit: Fit,
     pitch: PitchRule,
 ) -> Vec<Line> {
+    if probe::ENABLED {
+        count_hits_agreeing_with_no_slope(hits, slopes);
+    }
+    let timer = probe::start(Stage::Sort);
     hits.sort_unstable();
+    timer.stop();
     let mut lines = Vec::new();
     for group in hits.chunk_by(|a, b| (a.asset, a.window) == (b.asset, b.window)) {
+        let timer = probe::start(Stage::Group);
         let mut left = group.to_vec();
+        timer.stop();
+        probe::count(Counter::Groups, 1);
+        probe::count(
+            Counter::GroupsOfThree,
+            usize::from(left.len() >= MIN_LINE_HITS),
+        );
+        probe::count(Counter::Allocations, 1);
         for _ in 0..MAX_LINES_PER_ASSET {
             // Fewer hits hold no line, at any slope.
             if left.len() < MIN_LINE_HITS {
                 break;
             }
+            probe::count(Counter::LinesSought, 1);
+            let timer = probe::start(Stage::Admitted);
             let tried = match fit {
                 Fit::EverySlope => None,
                 Fit::AdmittedSlopes => Some(admitted_slopes(&left, slopes)),
             };
+            timer.stop();
             let tried = tried.as_deref().unwrap_or(slopes);
-            let Some(alignment) = best_alignment(&left, tried, pitch, profile) else {
+            let timer = probe::start(Stage::Fit);
+            let alignment = best_alignment(&left, tried, pitch, profile);
+            timer.stop();
+            let Some(alignment) = alignment else {
                 break;
             };
+            let timer = probe::start(Stage::LineOf);
             lines.push(line_of(&left, &alignment, profile));
             let mut taken = vec![false; left.len()];
             for &member in &alignment.members {
@@ -128,9 +149,24 @@ pub(super) fn lines(
             }
             let mut taken = taken.into_iter();
             left.retain(|_| !taken.next().unwrap_or(false));
+            timer.stop();
+            probe::count(Counter::LinesFound, 1);
+            probe::count(Counter::Allocations, 1);
         }
     }
     lines
+}
+
+/// Counts the hits whose spans agree with none of `slopes`, which no line
+/// can hold (`Counter::HitsAgreeingWithNoSlope`); with the probes only.
+fn count_hits_agreeing_with_no_slope(hits: &[Hit], slopes: &[f64]) {
+    let timer = probe::start(Stage::ProbeOnly);
+    let alone = hits
+        .iter()
+        .filter(|hit| !slopes.iter().any(|&slope| spans_agree(hit, slope)))
+        .count();
+    probe::count(Counter::HitsAgreeingWithNoSlope, alone);
+    timer.stop();
 }
 
 /// Hits lying on one line of slope `slope` with one shift of pitch.
@@ -201,12 +237,14 @@ fn admitted_slopes(hits: &[Hit], slopes: &[f64]) -> Vec<f64> {
             }
         }
     }
-    slopes
+    let admitted: Vec<f64> = slopes
         .iter()
         .zip(admitting)
         .filter(|&(_, count)| count >= MIN_LINE_HITS)
         .map(|(&slope, _)| slope)
-        .collect()
+        .collect();
+    probe::count(Counter::Allocations, 1 + usize::from(!admitted.is_empty()));
+    admitted
 }
 
 /// Whether a hit's own time factor agrees with `slope`: its span in the
@@ -258,6 +296,8 @@ fn alignment_among(
     admits: impl Fn(i32) -> bool,
     playback: Option<Playback>,
 ) -> Alignment {
+    let sampled = probe::sample();
+    let timer = probe::start_sampled(Stage::FitOffsets, sampled);
     let mut offsets: Vec<(f64, usize)> = hits
         .iter()
         .enumerate()
@@ -266,6 +306,13 @@ fn alignment_among(
         .map(|(position, hit)| (offset(hit, slope), position))
         .collect();
     offsets.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+    timer.stop();
+    probe::count(Counter::SlopesTried, 1);
+    probe::count(Counter::SampledSlopes, usize::from(sampled));
+    probe::count(Counter::SpanTests, hits.len());
+    probe::count(Counter::SpansAgreeing, offsets.len());
+    probe::count(Counter::Allocations, usize::from(!offsets.is_empty()));
+    let timer = probe::start_sampled(Stage::FitClusters, sampled);
     let mut best = Alignment {
         slope,
         members: Vec::new(),
@@ -284,11 +331,22 @@ fn alignment_among(
             continue;
         }
         last_end = end;
+        probe::count(Counter::Clusters, 1);
+        probe::count(
+            Counter::ClustersUnderThree,
+            usize::from(end - start < MIN_LINE_HITS),
+        );
+        probe::count(
+            Counter::ClustersUnderBest,
+            usize::from(end - start < best.members.len()),
+        );
+        probe::count(Counter::Allocations, 2);
         let found = of_one_shift(hits, &offsets[start..end], slope, playback);
         if found.is_better_than(&best) {
             best = found;
         }
     }
+    timer.stop();
     best
 }
 

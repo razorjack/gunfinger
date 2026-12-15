@@ -1252,6 +1252,12 @@ pub struct Cost {
     pub mean_search_seconds: f64,
     pub median_total_seconds: f64,
     pub slowest_total_seconds: f64,
+    /// The search alone, per query (session 111): the median (of an even
+    /// count, the mean of the two middle values), the 95th percentile
+    /// (nearest rank) and each query's, in the renders' order.
+    pub median_search_seconds: f64,
+    pub p95_search_seconds: f64,
+    pub search_seconds: Vec<f64>,
 }
 
 /// The renders of the first `queries` indexed draws, for either engine's
@@ -1285,7 +1291,7 @@ pub fn cost(
 ) -> Result<Cost, String> {
     let mut decode_seconds = 0.0;
     let mut analysis_seconds = None;
-    let mut search_seconds = 0.0;
+    let mut search_seconds = Vec::new();
     let mut totals = Vec::new();
     for (_, _, path) in renders {
         let started = Instant::now();
@@ -1296,10 +1302,12 @@ pub fn cost(
         if let Some(analysis) = analysis {
             *analysis_seconds.get_or_insert(0.0) += analysis;
         }
-        search_seconds += rest;
+        search_seconds.push(rest);
         totals.push(analysis.unwrap_or(0.0) + rest);
     }
     totals.sort_by(f64::total_cmp);
+    let mut searches = search_seconds.clone();
+    searches.sort_by(f64::total_cmp);
     let count = renders.len().max(1) as f64;
     Ok(Cost {
         engine: engine.to_owned(),
@@ -1307,10 +1315,33 @@ pub fn cost(
         excerpt_seconds: sweep::EXCERPT_SECONDS,
         mean_decode_seconds: decode_seconds / count,
         mean_analysis_seconds: analysis_seconds.map(|seconds| seconds / count),
-        mean_search_seconds: search_seconds / count,
+        mean_search_seconds: search_seconds.iter().sum::<f64>() / count,
         median_total_seconds: totals.get(totals.len() / 2).copied().unwrap_or(0.0),
         slowest_total_seconds: totals.last().copied().unwrap_or(0.0),
+        median_search_seconds: median(&searches),
+        p95_search_seconds: nearest_rank(&searches, 0.95),
+        search_seconds,
     })
+}
+
+/// The middle of `sorted`, the mean of the two middle values of an even
+/// count; 0 for none.
+fn median(sorted: &[f64]) -> f64 {
+    match sorted.len() {
+        0 => 0.0,
+        count if count % 2 == 1 => sorted[count / 2],
+        count => (sorted[count / 2 - 1] + sorted[count / 2]) / 2.0,
+    }
+}
+
+/// The value at quantile `quantile` of `sorted` by the nearest rank: the
+/// smallest value at least that share of the values do not exceed.
+fn nearest_rank(sorted: &[f64], quantile: f64) -> f64 {
+    let rank = (quantile * sorted.len() as f64).ceil() as usize;
+    sorted
+        .get(rank.clamp(1, sorted.len().max(1)) - 1)
+        .copied()
+        .unwrap_or(0.0)
 }
 
 /// The invariant engine's side of `cost`: its index of the sweep's
