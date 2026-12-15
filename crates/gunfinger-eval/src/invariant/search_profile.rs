@@ -62,6 +62,30 @@ pub fn path_in(work: &Path) -> PathBuf {
     work.join("search-profile.json")
 }
 
+/// Whether `path` names the file `write_if_probed` writes in `work`,
+/// however either is spelled (`..`, symbolic links).
+pub fn is_written_to(work: &Path, path: &Path) -> bool {
+    let profile = path_in(work);
+    path == profile || resolved(path).is_some_and(|path| Some(path) == resolved(&profile))
+}
+
+/// `path` with every link and `..` resolved: the file itself when it
+/// exists, otherwise its directory's resolved path and its name.
+fn resolved(path: &Path) -> Option<PathBuf> {
+    if let Ok(full) = std::fs::canonicalize(path) {
+        return Some(full);
+    }
+    let directory = match path.parent() {
+        Some(parent) if !parent.as_os_str().is_empty() => parent,
+        _ => Path::new("."),
+    };
+    Some(
+        std::fs::canonicalize(directory)
+            .ok()?
+            .join(path.file_name()?),
+    )
+}
+
 /// Writes what the probes counted since the last `probe::take` to
 /// `path_in(work)`, in a build with the probes and when a search was
 /// counted; does nothing in any other build. A command's searches add to
@@ -74,5 +98,28 @@ pub fn write_if_probed(work: &Path) -> Result<(), String> {
             write_json(&path_in(work), &StageProfile::of(&profile))
         }
         _ => Ok(()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_profile_is_recognised_however_it_is_spelled() {
+        let base = std::env::temp_dir().join(format!("gunfinger-profile-{}", std::process::id()));
+        let work = base.join("run");
+        let _ = std::fs::remove_dir_all(&base);
+        std::fs::create_dir_all(&work).unwrap();
+        std::os::unix::fs::symlink(&work, base.join("link")).unwrap();
+        assert!(is_written_to(&work, &work.join("search-profile.json")));
+        assert!(is_written_to(
+            &work,
+            &base.join("run/../run/search-profile.json")
+        ));
+        assert!(is_written_to(&work, &base.join("link/search-profile.json")));
+        assert!(!is_written_to(&work, &work.join("chains.jsonl")));
+        assert!(!is_written_to(&work, &base.join("search-profile.json")));
+        std::fs::remove_dir_all(&base).unwrap();
     }
 }

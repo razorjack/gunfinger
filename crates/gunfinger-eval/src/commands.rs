@@ -660,7 +660,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         crate::positions::write();
     }
     if let Some(path) = &harness.search.chain_windows {
-        if probe::ENABLED && *path == search_profile::path_in(&harness.paths.work) {
+        if probe::ENABLED && search_profile::is_written_to(&harness.paths.work, path) {
             return Err(format!(
                 "{} is where this build writes its search profile; give --chain-windows another file",
                 path.display()
