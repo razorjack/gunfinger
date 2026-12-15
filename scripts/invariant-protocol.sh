@@ -1,7 +1,10 @@
 #!/bin/sh
 # The invariant engine's 262-track protocol for one profile (brief 93), in
 # one scratch work directory, resumable: a step whose log ends in "exit 0"
-# is not run again.
+# and that was run with the same command is not run again, and a step run
+# with another command stops the queue (brief 112). The table is written
+# only when every report it reads is whole and was made under the profile
+# and the derived rule (`invariant_protocol.py --check-complete`).
 #
 #   scripts/invariant-protocol.sh PROFILE WORK BUILD [JOBS]
 #
@@ -11,8 +14,10 @@
 # BUILD a directory holding `gunfinger-eval`; JOBS the threads each run
 # uses (default: every thread).
 #
-# 1. The calibration set under the registered rule, in WORK/cal (a report
-#    directory of its own, so that `calibrate` reads nothing else):
+# 1. The calibration set under the registered rule (version 1's or version
+#    0's; for a design without a rule of its own version 0's, 40,35, given
+#    by name), in WORK/cal (a report directory of its own, so that
+#    `calibrate` reads nothing else):
 #    Stakka's leave-outs 3 and 11 (seed 2026), the Stakka scan, sweep seed
 #    2026; then `calibrate --engine invariant`.
 # 2. The rule derived from it by experiment 0304's procedure, without
@@ -115,14 +120,21 @@ setup() {
   touch "$W/setup.done" || exit 1
 }
 
-# step NAME ARGS...: one run with its log, /usr/bin/time -v and an exit line.
+# step NAME ARGS...: one run with its log, /usr/bin/time -v and an exit line;
+# the command is kept beside the log, and a resumed step is skipped only
+# when it finished with the same command.
 step() {
   name=$1
   shift
   if [ -f "$L/$name.log" ] && [ "$(tail -n 1 "$L/$name.log")" = "exit 0" ]; then
-    echo "done already: $name"
-    return 0
+    if [ -f "$L/$name.cmd" ] && [ "$(cat "$L/$name.cmd")" = "$*" ]; then
+      echo "done already: $name"
+      return 0
+    fi
+    echo "$name finished with another command (see $L/$name.cmd); use another directory" >&2
+    exit 2
   fi
+  printf '%s\n' "$*" > "$L/$name.cmd" || exit 1
   echo "start $name $(date -Is)" | tee -a "$L/queue.log"
   /usr/bin/time -v "$@" > "$L/$name.log" 2>&1
   code=$?
@@ -149,10 +161,20 @@ calibration() {
   step "$tag-sweep-2026" "$E" $C "$@" sweep --seed 2026 || exit 1
 }
 
-calibration cal "$W/cal"
+# A design without a rule of its own (any but version 1's and version 0's,
+# however it is spelled) ran its calibration under version 0's 40,35; since
+# session 112 the harness refuses to level it without a rule, so the rule is
+# given by name exactly when the build refuses, and an older build runs as it
+# did. The probe names a set that does not exist; `calibrate` writes no file,
+# so it either stops at the refusal or prints a margin and changes nothing.
+CAL_RULE=""
+if "$E" --work "$W/cal" $F calibrate --set no-such-set 2>&1 | grep -q 'has no rule of its own'; then
+  CAL_RULE="--invariant-rule 40,35"
+fi
+calibration cal "$W/cal" $CAL_RULE
 # A build from before session 96 runs version 0 where `v1` passes no option.
 python3 -B scripts/analysis/invariant_protocol.py --check-profile "$W/cal" "$PROFILE" || exit 1
-step cal-margin "$E" --work "$W/cal" $F calibrate --set $S || exit 1
+step cal-margin "$E" --work "$W/cal" $F $CAL_RULE calibrate --set $S || exit 1
 RULE=$(python3 -B scripts/analysis/invariant_protocol.py --derive-rule "$L/cal-margin.log") || exit 1
 identity rule.txt "$RULE"
 echo "rule $RULE" | tee -a "$L/queue.log"
@@ -174,5 +196,6 @@ done
 O="--other-peaks-dir work/s85/stores/other --invariant-other-peaks-dir work/s91/invariant-other"
 step shared-1 "$E" $G $R $O shared docs/panels/shared-material-seed-2026-development.json || exit 1
 step shared-2 "$E" $G $R $O shared docs/panels/shared-material-2-seed-2026-development.json || exit 1
+python3 -B scripts/analysis/invariant_protocol.py --check-complete "$W" "$PROFILE" "$RULE" || exit 1
 python3 -B scripts/analysis/invariant_protocol.py "$W" > "$W/table.md" || exit 1
 echo "protocol done $(date -Is)" | tee -a "$L/queue.log"

@@ -905,4 +905,43 @@ mod tests {
 
         assert_eq!(EventPoint::from(&peak), point(1234, 77, -12.5));
     }
+
+    /// The time-order bit says `t3 - t2 > t2 - t1`, that is `2 p < w` for
+    /// `p = t2 - t1` and `w = t3 - t1`; the ratio's level `round(63 p / w)`
+    /// is at most 31 exactly when `126 p + w < 64 w`, the same condition.
+    /// So the bit is a function of the ratio, and the 25 bits of a hash
+    /// hold at most 24 bits of information (session 111, step 4a). Every span a
+    /// triplet can have, and every place of its middle point after the
+    /// anchor (a partner always lies after the anchor; it may share the
+    /// third point's step).
+    #[test]
+    fn the_time_order_bit_is_the_ratio_at_most_31() {
+        for whole in MIN_SPAN_STEPS..=BOX_STEPS {
+            for part in 1..=whole {
+                let fields = triplet([(0, 100, -5.0), (part, 110, -6.0), (whole, 120, -7.0)])
+                    .fields(&PROFILE);
+                assert_eq!(
+                    fields.later_gap_longer,
+                    fields.ratio <= 31,
+                    "t2 - t1 = {part}, t3 - t1 = {whole}, ratio {}",
+                    fields.ratio
+                );
+            }
+        }
+    }
+
+    /// The bit is part of a bucket, and `Index::near` reads only the
+    /// buckets `TripletHash::buckets` names, so a near lookup reads the ratios
+    /// within its window on its own side of the levels 31 and 32 only: a
+    /// query at level 30 or 31 never meets a posting at 32 or 33 that
+    /// agrees in every other field, and the reverse, though the window of
+    /// ±2 levels spans them.
+    #[test]
+    fn a_near_lookup_does_not_cross_from_level_31_to_32() {
+        let at = |part: u32| triplet([(0, 100, -5.0), (part, 110, -6.0), (64, 120, -7.0)]);
+        let (below, above) = (at(31).hash(&PROFILE), at(33).hash(&PROFILE));
+        assert_eq!((below.ratio(), above.ratio()), (31, 32));
+        // The buckets differ in the time-order bit alone.
+        assert_eq!((below.bucket() ^ above.bucket()).count_ones(), 1);
+    }
 }

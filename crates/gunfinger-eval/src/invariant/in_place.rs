@@ -101,6 +101,7 @@ impl InPlace<'_> {
         };
         Ok(crate::chain_windows::record(
             self.index.assets(),
+            profile.hash.quota,
             crate::stretches::search_traced(
                 &self.index,
                 &fingerprints,

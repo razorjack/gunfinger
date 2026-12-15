@@ -968,6 +968,26 @@ notes "Session 108"; experiments 0485-0487. On branch
 - It is the candidate statement of the rule in `docs/calibration.md`.
   No default changed.
 
+## 2026-12-15: session 109, a NAS-scale panel of new recordings
+
+Brief `docs/brief-109.md`, checklist `docs/session-109-checklist.md`,
+notes "Session 109"; experiments 0510-0514. On branch `s109-nas-panel`.
+
+- The query ledger (`scripts/analysis/query_ledger.py`) reproduced the
+  adviser's exposure count: 125 of 131 clusters of the new draws and 38
+  of 39 held-out ones had served before (0510).
+- `invariant-nas panel` (opt-in) searched 540 recordings never used as
+  queries, one per cluster: 80 present under damage, 400 whose cluster
+  was removed from the index, 60 with their relatives kept (0511, 0512).
+- P1-P4 held: "A58 or T3-44" answers 30 more damaged queries than A58
+  in 27 clusters, 14 more than R50, none lost. A1 failed for R50, A58
+  and U: three absent recordings are confident on a same-titled rip,
+  bootleg or version with no qualifying verdict (the ladder, without a
+  bar, on two of them; 0513). Six pairs in five entries go to the user
+  for listening. No default changed.
+- Secondary (0514): under quota 40 the union's gain is +70 over A58;
+  0.80..1.30 changes no confident detection.
+
 ## 2026-12-15: session 110, the two engines' agreement on file and timing, disproved
 
 Brief `docs/brief-110.md`, checklist `docs/session-110-checklist.md`,
@@ -987,6 +1007,44 @@ notes "Session 110"; experiments 0520-0523. On branch
 - `--positions` (opt-in) writes each sweep and scan detection's place;
   `scripts/analysis/agreement.py` scores reports by J, G0, G and the
   ceiling. No default changed.
+
+## 2026-12-15: session 111, the invariant engine's search made cheaper
+
+Brief `docs/brief-111.md`, checklist `docs/session-111-checklist.md`,
+notes "Session 111"; experiments 0530-0534. On branch
+`s111-search-cost`.
+
+- A profile by stage (opt-in, the cargo feature `search-profile`) put
+  most of a NAS-scale query's search in the line fit (0530). Three cuts
+  that keep every line, chain and detection (0532): a span table, no
+  scoring of clusters that cannot win, each slope's hits listed once.
+- Version 1 over 0.80..1.30, one thread, NAS scale: 0.99 s per 30 s
+  query against the base's 3.00 s; default range 0.60 s against
+  2.06 s; peak memory unchanged; reports equal to the base's on every
+  seen panel and on the fresh seed 2120 (0534).
+- The hash's time-order bit is set exactly when the ratio's level is at
+  most 31: 24 bits, not 25
+  (0531). A pitch band chosen by support would move one NAS-scale
+  detection across the rule, a copy of the right recording (0533).
+
+## 2026-12-15: session 112, the union in the harness
+
+Brief `docs/brief-112.md`, notes "Session 112", experiments 0540-0542,
+branch `s112-union-in-harness`.
+
+- "A58 or T3-44" is an opt-in harness rule, `--invariant-rule
+  a58-or-t3-44`; replaying session 108's fresh runs under it gives the
+  same detections, the script's level on each, and 0486's totals; with
+  it off, step 1's code wrote reports equal to the base build's apart
+  from timings (0540).
+- Invariant reports record how they were made; a design without a rule
+  of its own needs `--invariant-rule`; the scoring scripts are in
+  `scripts/analysis/` with key joins and reproduce every earlier total
+  (0541).
+- The outside review's count of the union's cost on related versions
+  reproduces: 159 and 124 of 419 queries against A58's 120 and 65
+  (0542). The union as a default is the user's decision (decisions
+  queue item 14). No default changed.
 
 ## 2026-12-15: session 113, a second search limited to the ladder's unconfident stretches
 

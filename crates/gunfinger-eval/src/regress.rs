@@ -667,6 +667,7 @@ mod tests {
                     partner: false,
                     verified: None,
                     rarity: None,
+                    counted: None,
                     placed: None,
                 }],
                 candidates: None,
@@ -958,6 +959,7 @@ mod tests {
             confident: true,
             fitted: true,
             verified: None,
+            counted: None,
             placed: None,
         };
         for field in 0..4 {

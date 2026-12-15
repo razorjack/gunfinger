@@ -85,6 +85,7 @@ impl Play {
                 .map(|segment| segment.evidence.hits)
                 .sum(),
             pass: self.strongest().evidence.pass,
+            counted: None,
         }
     }
 

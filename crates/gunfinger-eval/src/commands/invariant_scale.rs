@@ -1,23 +1,32 @@
 //! `invariant-nas`: the invariant engine's runs at the scale of a larger
 //! collection (session 92), beside the ladder's NAS-scale runs.
 
-use std::path::PathBuf;
+use std::cell::RefCell;
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 use gunfinger_core::decode::{Excerpt, decode};
 use gunfinger_core::index::saved;
+use gunfinger_core::indexing::load_records;
 use gunfinger_core::invariant::hash::Neighbours;
 use gunfinger_core::invariant::{self, FrontEnd};
+use gunfinger_core::parallel::map_in_order;
+use gunfinger_core::profile::Profile as LadderProfile;
 use serde::Serialize;
 
 use crate::files::write_json;
 use crate::harness::Harness;
 use crate::invariant::scale::{self, Collection, SweepCensus};
+use crate::invariant::search_profile::StageProfile;
 use crate::invariant::{
     self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE, variant,
 };
 use crate::invariant::{ladder_count, specificity};
+use crate::library_map::LibraryMap;
 use crate::manifest::load_set;
+use crate::nas_panel::{self, Arm, Panel, PanelDetection, PanelQuery, PanelReport, Render};
+use crate::padding::{OtherLibrary, Padding, Replay};
 use crate::sweep::{Plan, Speeds};
 
 #[derive(clap::Args)]
@@ -83,6 +92,35 @@ pub enum Run {
         #[arg(long, value_name = "FILE")]
         ladder_index: Option<PathBuf>,
     },
+    /// The collection's indexed files with a current record, each with
+    /// the length its record gives, as JSON (brief 109: the panel's draw).
+    Files {
+        #[arg(long, value_name = "FILE")]
+        out: PathBuf,
+    },
+    /// A panel of excerpts of the collection's own files (brief 109):
+    /// each excerpt under each of the panel's conditions at each of its
+    /// speeds, searched on the index less the files the panel leaves out,
+    /// after checking that the index holds every other file of the
+    /// collection (`panel-<name>.json`; renders in `nas-panel/<name>/`).
+    Panel {
+        /// The panel, as the draw wrote it.
+        #[arg(long, value_name = "FILE")]
+        panel: PathBuf,
+        /// The collection's root, which the panel's files are decoded
+        /// from. Only read.
+        #[arg(long, value_name = "DIR")]
+        collection_root: PathBuf,
+        /// Search with the ladder's matcher (--ladder and the matching
+        /// options) instead, on this saved index of the corpus and the
+        /// collection, only read; the report goes to the ladder's reports
+        /// of the collection.
+        #[arg(long, value_name = "FILE")]
+        ladder_index: Option<PathBuf>,
+        /// Make the renders and stop.
+        #[arg(long)]
+        render_only: bool,
+    },
     /// Seconds per 30 s query, one query at a time: the analysis on one
     /// thread, the search on one thread and on every job.
     Cost {
@@ -92,7 +130,24 @@ pub enum Run {
         /// speed.
         #[arg(long, default_value_t = 10)]
         queries: usize,
+        /// Which searches are timed: on one thread, on every job, or both.
+        #[arg(long, value_enum, default_value_t = Threads::Both)]
+        threads: Threads,
+        /// Times the same queries again on the same index with lines
+        /// fitted over this range of speeds (`--invariant-speeds`'s form,
+        /// or `ladder`), after the range the run was given; may be
+        /// repeated (session 111).
+        #[arg(long, value_name = "RANGE")]
+        also_speeds: Vec<String>,
     },
+}
+
+/// The searches `invariant-nas cost` times.
+#[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Threads {
+    One,
+    Every,
+    Both,
 }
 
 pub fn invariant_nas(
@@ -253,8 +308,102 @@ pub fn invariant_nas(
             print_census("the mix", &report.census);
             print_missing(&report.missing);
         }
-        Run::Cost { seed, queries } => {
+        Run::Files { out } => {
+            let lengths: Vec<FileLength> = collection
+                .indexed_lengths()?
+                .into_iter()
+                .map(|(asset, duration_seconds)| FileLength {
+                    asset,
+                    duration_seconds,
+                })
+                .collect();
+            write_json(out, &lengths)?;
+            println!(
+                "{} of the collection's {} indexed files have a current record; wrote {}",
+                lengths.len(),
+                collection.indexed_paths().len(),
+                out.display()
+            );
+        }
+        Run::Panel {
+            panel,
+            collection_root,
+            ladder_index,
+            render_only,
+        } => {
+            let panel_sha256 = crate::digest::of_file(panel)?;
+            let panel = Panel::load(panel)?;
+            let indexed = collection.indexed_paths();
+            panel.check(&indexed)?;
+            let renders = panel.renders(&work.join("nas-panel").join(&panel.name))?;
+            let failures: Vec<String> = map_in_order(&renders, jobs, |render| {
+                nas_panel::render_once(&panel, render, collection_root).err()
+            })
+            .into_iter()
+            .flatten()
+            .collect();
+            if let Some(first) = failures.first() {
+                return Err(format!(
+                    "{} renders failed, such as: {first}",
+                    failures.len()
+                ));
+            }
+            println!(
+                "panel {}: {} excerpts, {} renders",
+                panel.name,
+                panel.excerpts.len(),
+                renders.len()
+            );
+            if *render_only {
+                return Ok(());
+            }
+            let report = match ladder_index {
+                None => {
+                    let built = scale::build(&corpus, &collection, &panel.excluded, jobs)?;
+                    drop(corpus);
+                    panel_on_invariant(args, &panel, &renders, &indexed, &built, jobs)?
+                }
+                Some(saved) => {
+                    drop(corpus);
+                    panel_on_ladder(
+                        harness,
+                        args,
+                        &collection,
+                        &panel,
+                        &renders,
+                        &indexed,
+                        saved,
+                        jobs,
+                    )?
+                }
+            };
+            let path = match ladder_index {
+                None => reports.join(format!("panel-{}.json", panel.name)),
+                Some(_) => scale::reports_of(work, &collection.name)
+                    .join(format!("panel-{}.json", panel.name)),
+            };
+            let report = PanelReport {
+                panel_sha256,
+                ..report
+            };
+            write_json(&path, &report)?;
+            print_panel(&report);
+            println!("wrote {}", path.display());
+        }
+        Run::Cost {
+            seed,
+            queries,
+            threads,
+            also_speeds,
+        } => {
             check_panel(harness, *seed)?;
+            let mut ranges = vec![variant::search_options().speeds];
+            for text in also_speeds {
+                ranges.push(match text.as_str() {
+                    "ladder" => invariant::SpeedRange::Ladder,
+                    _ => variant::speeds(text)?,
+                });
+            }
             let clusters = collection.clusters(work)?;
             let plan = Plan::for_seed(&corpus, &clusters, *seed, &harness.paths.panels)?;
             let built = scale::build(&corpus, &collection, &plan.held_out, jobs)?;
@@ -262,9 +411,18 @@ pub fn invariant_nas(
             let renders = engine::cost_renders(&library, &plan.draws, work, *seed, *queries, jobs)?;
             let profile = variant::profile();
             let front_end = FrontEnd::new(profile);
-            let search = search_options(args, &built.index);
-            let timed = |search_jobs: usize| {
-                engine::cost(
+            let timed = |search: &invariant::Options, search_jobs: usize| {
+                let speeds = search
+                    .speeds
+                    .design()
+                    .unwrap_or_else(|| String::from("ladder"));
+                // A wrapper may move the process to other processors on
+                // this line (`work/s111/cost.sh`); the pause lets it do so
+                // before the first query is timed.
+                println!("timing: search on {search_jobs} threads, speeds {speeds}");
+                std::thread::sleep(std::time::Duration::from_secs(2));
+                let probed = RefCell::new(None::<invariant::probe::SearchProfile>);
+                let cost = engine::cost(
                     &format!("invariant, search on {search_jobs} threads"),
                     &renders,
                     PROFILE.sample_rate,
@@ -278,17 +436,44 @@ pub fn invariant_nas(
                             &built.index,
                             &fingerprints,
                             &profile,
-                            &search,
+                            search,
                             search_jobs,
                         );
-                        (Some(analysis), started.elapsed().as_secs_f64())
+                        let search_seconds = started.elapsed().as_secs_f64();
+                        if let Some(query) = invariant::probe::take() {
+                            probed.borrow_mut().get_or_insert_default().add(&query);
+                        }
+                        (Some(analysis), search_seconds)
                     },
-                )
+                )?;
+                Ok::<_, String>((cost, probed.into_inner().as_ref().map(StageProfile::of)))
             };
+            let mut timings = Vec::new();
+            for speeds in ranges {
+                let search = invariant::Options {
+                    speeds,
+                    ..search_options(args, &built.index)
+                };
+                let (one_thread, profile) = match threads {
+                    Threads::One | Threads::Both => {
+                        let (cost, profile) = timed(&search, 1)?;
+                        (Some(cost), profile)
+                    }
+                    Threads::Every => (None, None),
+                };
+                let every_job = match threads {
+                    Threads::Every | Threads::Both => Some(timed(&search, jobs)?.0),
+                    Threads::One => None,
+                };
+                timings.push(RangeCost {
+                    search: Changes::of(&search),
+                    one_thread,
+                    every_job,
+                    one_thread_profile: profile,
+                });
+            }
             let report = NasCost {
-                search: Changes::of(&search),
-                one_thread: timed(1)?,
-                every_job: timed(jobs)?,
+                timings,
                 jobs,
                 indexed_assets: built.index.assets().len(),
                 missing: built.missing,
@@ -297,17 +482,22 @@ pub fn invariant_nas(
                 &reports.join(format!("query-cost-seed-{seed}.json")),
                 &report,
             )?;
-            for cost in [&report.one_thread, &report.every_job] {
-                println!(
-                    "{}: {} queries of {:.0} s, one at a time, the analysis on one thread: analysis {:.4} s, search {:.4} s; total median {:.4} s, slowest {:.4} s",
-                    cost.engine,
-                    cost.queries,
-                    cost.excerpt_seconds,
-                    cost.mean_analysis_seconds.unwrap_or(0.0),
-                    cost.mean_search_seconds,
-                    cost.median_total_seconds,
-                    cost.slowest_total_seconds
-                );
+            for timing in &report.timings {
+                let speeds = timing.search.speeds.as_deref().unwrap_or("ladder");
+                for cost in timing.one_thread.iter().chain(&timing.every_job) {
+                    println!(
+                        "{}, speeds {speeds}: {} queries of {:.0} s, one at a time, the analysis on one thread: analysis {:.4} s, search {:.4} s (median {:.4} s, 95th percentile {:.4} s); total median {:.4} s, slowest {:.4} s",
+                        cost.engine,
+                        cost.queries,
+                        cost.excerpt_seconds,
+                        cost.mean_analysis_seconds.unwrap_or(0.0),
+                        cost.mean_search_seconds,
+                        cost.median_search_seconds,
+                        cost.p95_search_seconds,
+                        cost.median_total_seconds,
+                        cost.slowest_total_seconds
+                    );
+                }
             }
             println!(
                 "{} assets indexed; a 30 s query has 3 or 4 windows, so at most that many threads search it",
@@ -317,6 +507,206 @@ pub fn invariant_nas(
         }
     }
     Ok(())
+}
+
+/// The panel searched by the invariant engine on `built`, each render
+/// analysed and searched on one thread, its chains written to
+/// `--chain-windows`'s lines under the render's path.
+fn panel_on_invariant(
+    args: &InvariantNasArgs,
+    panel: &Panel,
+    renders: &[Render],
+    indexed: &BTreeSet<String>,
+    built: &scale::Built,
+    jobs: usize,
+) -> Result<PanelReport, String> {
+    if let Some(first) = built.missing.first() {
+        return Err(format!(
+            "{} of the collection's indexed files have no invariant record, such as {first}; the panel needs every one",
+            built.missing.len()
+        ));
+    }
+    let index = &built.index;
+    let assets: Vec<&str> = index
+        .assets()
+        .iter()
+        .map(|asset| asset.path.as_str())
+        .collect();
+    let audit = nas_panel::audit(panel, indexed, &assets)?;
+    let search = search_options(args, index);
+    let profile = variant::profile();
+    let front_end = FrontEnd::new(profile);
+    let searched: Vec<Result<(PanelQuery, f64), String>> = map_in_order(renders, jobs, |render| {
+        let audio = decode(&render.path, PROFILE.sample_rate, Excerpt::default())
+            .map_err(|error| error.to_string())?;
+        let started = Instant::now();
+        let detections = crate::chain_windows::labelled(&render.path, || {
+            let events = front_end.events(&audio.samples, 1);
+            let fingerprints = invariant::fingerprints(&events, &profile);
+            crate::chain_windows::record(
+                index.assets(),
+                profile.hash.quota,
+                invariant::search_traced(index, &fingerprints, &profile, &search, 1),
+            )
+        });
+        let seconds = started.elapsed().as_secs_f64();
+        let detections = detections
+            .iter()
+            .map(|detection| PanelDetection::of(&index.asset(detection.asset).path, detection))
+            .collect();
+        Ok((PanelQuery::of(panel, render, detections), seconds))
+    });
+    let (queries, seconds) = collected(searched)?;
+    Ok(PanelReport {
+        panel: panel.name.clone(),
+        panel_sha256: String::new(),
+        engine: "invariant",
+        configuration: format!("{}; {}", variant::design_label(), variant::profile_label()),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
+        indexed_assets: index.assets().len(),
+        index_build_seconds: built.build_seconds,
+        audit,
+        mean_search_seconds: seconds,
+        queries,
+    })
+}
+
+/// The panel searched by the ladder's matcher on its saved index of the
+/// corpus and the collection, read as it is (`Replay`, brief 88) with the
+/// panel's files left out; no store or index is written.
+#[allow(clippy::too_many_arguments)]
+fn panel_on_ladder(
+    harness: &Harness,
+    args: &InvariantNasArgs,
+    collection: &Collection,
+    panel: &Panel,
+    renders: &[Render],
+    indexed: &BTreeSet<String>,
+    saved: &Path,
+    jobs: usize,
+) -> Result<PanelReport, String> {
+    let work = &harness.paths.work;
+    let map =
+        LibraryMap::load(&scale::reports_of(work, &collection.name).join("library-map.json"))?;
+    let other = OtherLibrary::from_store(
+        engine::existing_store(&args.ladder_peaks_dir)?,
+        &map.stood_for(),
+    )?;
+    let profile = LadderProfile::CURRENT;
+    let library = harness.library()?;
+    let (records, _) = load_records(
+        &library,
+        &engine::existing_store(&harness.paths.peaks_dir)?,
+        &profile,
+        &BTreeSet::new(),
+    );
+    // A replayed index is read by its own provenance; the panel needs the
+    // index of today's corpus records and collection files.
+    let provenance = saved::provenance(saved)
+        .map_err(|error| format!("cannot read {}: {error}", saved.display()))?;
+    let expected: Vec<gunfinger_core::library::Asset> = records
+        .iter()
+        .map(|record| record.header.source.clone())
+        .chain(other.prefixed_assets())
+        .collect();
+    if provenance.profile != profile.id()
+        || provenance.hash_design != gunfinger_core::hash::design()
+        || provenance.sources != expected
+    {
+        return Err(format!(
+            "{} is not the index of today's corpus records and the collection's files under the current profile and hash",
+            saved.display()
+        ));
+    }
+    let padding = Padding {
+        other: Some(other),
+        replay: Some(Replay {
+            index: Some(saved.to_owned()),
+            left_out: BTreeSet::new(),
+        }),
+        ..Padding::default()
+    };
+    let started = Instant::now();
+    let matching = &harness.search.matching;
+    let index = matching.index(padding.index(&records, &profile, &panel.excluded)?);
+    let index_build_seconds = started.elapsed().as_secs_f64();
+    drop(records);
+    let assets: Vec<&str> = index
+        .assets()
+        .iter()
+        .map(|asset| asset.path.as_str())
+        .collect();
+    let audit = nas_panel::audit(panel, indexed, &assets)?;
+    let rungs = harness.rungs();
+    let searched: Vec<Result<(PanelQuery, f64), String>> = map_in_order(renders, jobs, |render| {
+        let audio = decode(&render.path, profile.sample_rate, Excerpt::default())
+            .map_err(|error| error.to_string())?;
+        let started = Instant::now();
+        let detections = matching.search(&index, &audio.samples, &profile, &rungs, 1);
+        let seconds = started.elapsed().as_secs_f64();
+        let detections = detections
+            .iter()
+            .map(|detection| PanelDetection::of(&index.asset(detection.asset).path, detection))
+            .collect();
+        Ok((PanelQuery::of(panel, render, detections), seconds))
+    });
+    let (queries, seconds) = collected(searched)?;
+    Ok(PanelReport {
+        panel: panel.name.clone(),
+        panel_sha256: String::new(),
+        engine: "ladder",
+        configuration: matching.name().unwrap_or_else(|| String::from("default")),
+        rule: gunfinger_core::confidence::Pass::Fitted.rule().to_string(),
+        indexed_assets: index.assets().len(),
+        index_build_seconds,
+        audit,
+        mean_search_seconds: seconds,
+        queries,
+    })
+}
+
+/// The queries in order, with the mean of their search seconds.
+fn collected(
+    searched: Vec<Result<(PanelQuery, f64), String>>,
+) -> Result<(Vec<PanelQuery>, f64), String> {
+    let mut queries = Vec::with_capacity(searched.len());
+    let mut total = 0.0;
+    for searched in searched {
+        let (query, seconds) = searched?;
+        queries.push(query);
+        total += seconds;
+    }
+    let mean = total / queries.len().max(1) as f64;
+    Ok((queries, mean))
+}
+
+fn print_panel(report: &PanelReport) {
+    println!(
+        "{} on {} assets ({} of the collection, {} left out; index {:.0} s), rule {}: {} queries, {:.2} s of search each",
+        report.engine,
+        report.indexed_assets,
+        report.audit.collection_loaded,
+        report.audit.left_out,
+        report.index_build_seconds,
+        report.rule,
+        report.queries.len(),
+        report.mean_search_seconds
+    );
+    for arm in [Arm::Present, Arm::Absent, Arm::Relatives] {
+        let queries: Vec<&PanelQuery> = report
+            .queries
+            .iter()
+            .filter(|query| query.arm == arm)
+            .collect();
+        let confident = queries
+            .iter()
+            .filter(|query| query.detections.iter().any(|detection| detection.confident))
+            .count();
+        println!(
+            "  {arm:?}: {} queries, {confident} with a confident detection under the run's rule (unscored)",
+            queries.len()
+        );
+    }
 }
 
 /// The changes the options name, with the bucket limit read off `index`,
@@ -373,6 +763,12 @@ impl Changes {
 }
 
 #[derive(Serialize)]
+struct FileLength {
+    asset: String,
+    duration_seconds: f64,
+}
+
+#[derive(Serialize)]
 struct HashSpecificity {
     profile: String,
     invariant_assets: usize,
@@ -421,13 +817,26 @@ struct NasScan {
 
 #[derive(Serialize)]
 struct NasCost {
-    search: Changes,
-    one_thread: Cost,
-    /// The search on `jobs` threads, one window of the query each.
-    every_job: Cost,
+    /// The range the run was given, then each of `--also-speeds`.
+    timings: Vec<RangeCost>,
     jobs: usize,
     indexed_assets: usize,
     missing: Vec<String>,
+}
+
+/// The cost of the queries under one range of speeds.
+#[derive(Serialize)]
+struct RangeCost {
+    search: Changes,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    one_thread: Option<Cost>,
+    /// The search on `jobs` threads, one window of the query each.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    every_job: Option<Cost>,
+    /// The one-thread searches by stage, summed over the queries, in a
+    /// build with the feature `search-profile` (`invariant::probe`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    one_thread_profile: Option<StageProfile>,
 }
 
 /// The seed's panel must exist: drawn here, it would be drawn with the

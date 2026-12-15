@@ -307,6 +307,7 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
             placed: None,
         }
     }

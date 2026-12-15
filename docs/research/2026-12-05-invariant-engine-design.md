@@ -274,6 +274,10 @@ current for it, nor the reverse. Event points are the source of truth
 | 8-6 | `f3 > f1`, `f3 > f2`, `f1 > f2` |
 | 5-0 | `round(63 (t2 - t1)/(t3 - t1))` |
 
+Bit 12 is a function of bits 5-0: the earlier gap is the shorter
+exactly when the ratio's level is at most 31, so the 25 bits hold at
+most 24 bits of information (session 111, 0531, section 21).
+
 **Index.** Bits 24-6 name one of 524,288 buckets through an offsets
 table (`u32`, 2.1 MB at any size). The ratio sits in the posting, a
 bucket's postings are ordered by it, and a near-exact lookup is the run
@@ -793,6 +797,38 @@ evidence would need the counted windows before it could be an opt-in
 rule. On the fresh mixes it added no brief play (on UnmixDB, seen, 55
 and 79), and 2-window answers remain outside every rule tested.
 
+## 19. New recordings at the collection's scale (session 109)
+
+Every NAS-scale registration before session 109 drew its queries from
+the corpus's recordings, so a fresh seed tested new excerpts and speeds
+of recordings the rules were developed on: 125 of 131 clusters in
+session 108's fresh sweeps had served before (0510). Session 109 drew a
+panel of 540 recordings of the collection that no panel or manifest
+names and no verdict names (three relatives-arm clusters named only by
+a verdict excepted, as D5 allows), searched each at NAS scale under clean audio, clipping,
+a 1 kHz high-pass and a blend, at -5% and +4%, in three arms: the
+recording indexed, its whole cluster left out, and its cluster left out
+with its related recordings kept (0511). The union's gain over A58
+transferred (30 damaged answers in 27 of 80 clusters, none lost), and
+it made no detection on absent recordings that A58 did not. But R50,
+A58 and the union each named another file confidently for 3 of 400
+absent recordings, and the ladder, which had no bar, for 2 of them:
+rips, a bootleg and a version with the played title and no qualifying
+verdict, two of them measured shared passages (0512, 0513). These
+unresolved detections passed all three tested rules by far: the
+strongest detections of another file reach 289-306 hits in 3 windows.
+The same panel shows the engine's weak point inside the ladder's
+range: under a 1 kHz high-pass, version 1 answers 38, 35 and 44 of
+160 queries under R50, A58 and the union, the ladder all 160 (0512);
+the filter removes the octaves from 110 to 880 Hz that hold 41% of
+version 0's triplets (0300, 0307).
+
+Two secondary runs on the same panel (0514) leave this unchanged.
+Under quota 40, A58 and the rule of 128 lose more damaged answers than
+under version 1, so the union's gain is larger (70 answers in 51
+clusters), and its absent-arm errors are two of the same pairs. A
+search over 0.80..1.30 changes no confident detection at -5% and +4%.
+
 ## 20. The two engines' agreement on file and timing (session 110)
 
 An outside review proposed a third route to confident beside session
@@ -828,6 +864,114 @@ use: most of what version 1 adds lies where the ladder already holds a
 detection of 60 hits or more below confidence, a quarter of UnmixDB's
 audio (coverage; a restricted search's runtime and recall are not
 measured).
+
+## 21. A cheaper search with the same answers (session 111)
+
+The papers say nothing of how a search should be organised; what they
+fix (the hits, the alignment on a line, the thresholds) is what any
+reorganisation must leave unchanged. Session 111 profiled the search at
+the NAS collection's size by stage (opt-in probes, the cargo feature
+`search-profile`, compiled out otherwise; 0530) and cut it three times,
+each change checked to give the base's reports and the chain lines of
+its detections on every seen panel, and every line of the old fit,
+intermediate ones included, on test groups built for ties (0532).
+
+- **Where the time went.** Two thirds to three quarters in the line
+  fit, about half of that in collecting and sorting each slope's
+  offsets and half in scoring clusters; 11-18% in sorting a window's
+  hits; lookups and chains under 1%. Two thirds of the hits (ladder's
+  range; 47% over 0.80..1.30) agree with no slope searched, and 99% of
+  the clusters scored hold fewer than 3 hits.
+- **A, a span table.** Per pair of spans, the first and last slope the
+  span predicate admits, built from the same floating-point expression;
+  no hit is made of a posting no slope admits. The slopes a pair admits
+  form one run because the scaled span rises with the slope.
+- **B, clusters that cannot win.** A cluster of fewer raw hits than a
+  line needs, than the best alignment of the slopes before or than the
+  best cluster so far is not scored; a cluster of equal size still is,
+  since it may win on its spread.
+- **C, each slope's hits listed once.** The table's runs give each
+  slope its admitted hits in order, so an alignment no longer tests
+  every hit at every slope.
+- **The cost** (0534; two A B B A blocks, the machine shared). Version
+  1 over 0.80..1.30 on one thread at NAS scale: a 30 s query's search
+  0.99 s against the base's 3.00 s (median of run medians); over the
+  default range 0.60 s against 2.06 s, its 95th percentile 0.42 times
+  the base's; quota 40, 1.33 s against 4.67 s; peak memory unchanged.
+  The fit's share stays at 60-65%: what remains is the work of trying
+  each slope on the few hits it admits.
+- **The bit budget** (0531). The time-order bit (bit 12) equals
+  "the ratio's level is at most 31" for every triplet the engine forms
+  (tested over every span), so a hash carries at most 24 bits, not 25.
+  At a near lookup the bit stops the ratio's window between levels 31
+  and 32: a query at 30-33 reads three or four levels, not five.
+- **The pitch band** (0533, a census on seen sweeps, no change). The
+  band of 3 bins with the most hits holds more than the band around
+  the most frequent shift in 5.36% of the lines found at 262 tracks and
+  4.75% at NAS scale, nearly always one hit more; it would move no
+  detection across the rule at 262 tracks and one at NAS scale (48 to
+  50 hits, a copy of the query's own recording).
+- **Not tried, though they keep every answer:** a radix sort of a
+  window's hits by asset (a second buffer of a window's hits: 20-30 MB
+  per thread on average after A, which leaves 2.3-3.8 M hits of 28
+  bytes per query over 3-4 windows, and more for the largest windows;
+  if it halved the sort's 15-18% share after C, it would save about a
+  twelfth of the search); each hit's run of slopes stored in the hit
+  (part of the slope lists' eighth).
+- **Changes that would cut more but alter results** (none tried; each
+  needs a registration and the protocol's runs): a 6-byte posting
+  without the ratio and the anchor's band, read from a directory of
+  full keys (index bytes, not search time; the bin would be read
+  relative to the band, and neighbour lookups would need the band
+  restored); a hash without the time-order bit and a ratio window
+  carried across the middle levels (0531: the bit only splits each
+  bucket by the ratio's half, and a lookup at levels 30-33 meets fewer
+  postings than its window); a second pass or a first filter by count
+  before the fit (0392: chance alone gives about 61 hits per asset and
+  window, so a count filter cannot work at this size); a pitch band
+  chosen by support rather than around the most frequent shift (the
+  census of 0533 counts how often it would matter).
+
+## 22. The union in the harness (session 112)
+
+Sessions 109, 110 and 111 take sections 19, 20 and 21. Session 112
+built section 18's union into the harness as an opt-in rule,
+`--invariant-rule a58-or-t3-44`. The engine's evidence now carries,
+for every invariant detection, the number of its chain's windows that
+hold at least 5 scaled hits and those windows' hits (`Counted`, computed
+from the lines the search returns with the detection, at the profile's
+quota). The rule decides both clauses in whole numbers: a window counts
+when 4h >= q, A58 holds when 20H >= 58q in 3 windows or more, T3-44 when
+20S >= 44q over 3 counted windows or more, and the possible tier is 45
+scaled hits. Reports record `counted` beside `hits` and `windows` only
+under the union; with it off, step 1's code wrote reports equal to the
+base build's apart from timings (B1). Replaying
+session 108's fresh runs gave the same detections (the chain files are
+equal as sets of lines), the levels the reports record (per sweep
+detection, per mix play, per `robust` query) equal the union decided on
+the chains by `window_rule.py`, and the totals are 0486's (0540).
+
+Two lessons concern reproducibility rather than the rule. First, an
+invariant report now records how it was made: profile, rule, quota,
+range of speeds, how its queries were played, and its panel (a file
+with its digest, or a set by name; `variant::Made`); `seconds` and `rescore` level a saved report
+again only under the profile and rule it records, and under the union
+only when every detection holds its counted windows. Second, a design
+other than versions 0 and 1 has no rule of its own, so a command that
+levels its detections refuses to run without `--invariant-rule`
+(quota 40 used to borrow version 0's 40,35 silently). The scoring
+scripts that sessions 96-108 kept in scratch directories are in
+`scripts/analysis/` with joins that fail on a missing or duplicate row,
+and they reproduce every total they were used for (0541).
+
+The outside review's count of the union's cost on related versions
+reproduces from session 105's saved chains: on the shared development
+panels with the played file left out, the union names a related
+version on 159 and 124 of 419 queries (version 1, quota 40), against
+147 and 87 under the own rules and 120 and 65 under A58, and all of the
+increase over A58 is T3-44's (0542). The papers give no guidance here
+(section 15): the union trades specificity on shared audio for
+recovery of damaged queries, and it stays opt-in.
 
 ## 23. A second search limited to the ladder's unsure stretches (session 113)
 

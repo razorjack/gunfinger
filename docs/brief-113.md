@@ -351,3 +351,4 @@ For the seen data of step 3 there is no bar.
   `check.sh` passed at `7a6555a`. WORK-DONE written; waiting for
   `work/s113/MERGE-NOW` (by 10:35 at the latest).
 - 08:40: MERGE-NOW; the orchestrator asks for a merge of `s111-search-cost` (`4bf1fae`, holding sessions 109, 110, 112 and master) in place of master.
+- 08:46: the merge of `s111-search-cost` resolved and staged (code conflicts in `commands.rs`, `invariant.rs`, `in_place.rs`, both sides kept; documents kept all in session order); its review (Codex) running; `check.sh 2` on the merged tree in tmux `s113-check2` (log `work/s113/logs/check-2.log`).

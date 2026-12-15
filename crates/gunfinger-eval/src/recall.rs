@@ -1302,6 +1302,7 @@ mod tests {
                     partner: false,
                     verified: None,
                     rarity: None,
+                    counted: None,
                     placed: None,
                 })
                 .collect(),
@@ -1457,6 +1458,7 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
             placed: None,
         };
         assert!(is_partner(
@@ -1496,6 +1498,7 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
             placed: None,
         };
         assert!(is_partner(&detection("version.opus", false), &partner));
@@ -1751,6 +1754,7 @@ mod tests {
                         partner,
                         verified: None,
                         rarity: None,
+                        counted: None,
                         placed: None,
                     })
                     .collect(),

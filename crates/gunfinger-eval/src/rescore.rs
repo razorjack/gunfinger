@@ -118,14 +118,14 @@ pub fn rescored_path(path: &Path) -> Result<PathBuf, String> {
     Ok(path.with_file_name(format!("{stem}{RESCORED}.json")))
 }
 
-/// Rescores the report at `path` and writes it beside it.
+/// Rescores `report`, read from `path`, and writes it beside `path`.
 pub fn rescore_file(
     path: &Path,
+    mut report: Value,
     clusters: &Clusters,
     titles: &SameTitles,
 ) -> Result<(PathBuf, Rescored), String> {
     let out = rescored_path(path)?;
-    let mut report: Value = read_json(path)?;
     let rescored = rescore(&mut report, clusters, titles)
         .map_err(|error| format!("{}: {error}", path.display()))?;
     write_json(&out, &report)?;
@@ -333,6 +333,7 @@ mod tests {
             fitted: true,
             invariant: false,
             verified: None,
+            counted: None,
         }
     }
 

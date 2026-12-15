@@ -24,6 +24,7 @@ use serde::{Deserialize, Serialize};
 use crate::clusters::Clusters;
 use crate::invariant::in_place::{Records, search_either, searched_with};
 use crate::invariant::ladder_count::{self, LadderCount};
+use crate::invariant::variant::{Made, Panel};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::platform::Platform;
@@ -32,7 +33,7 @@ use crate::render::{
     render_stereo_samples, rms,
 };
 use crate::rng::Rng;
-use crate::scoring::Level;
+use crate::scoring::{CountedWindows, Level, counted_record};
 use crate::stereo::{FrontEnd, QueryAudio, QueryChannels, decode_stereo, side_to_mid_db};
 use crate::sweep::{Draw, EXCERPT_SECONDS, Plan};
 use crate::tempo::{ENVELOPE_RATE, beat_period, best_lag, onset_envelope};
@@ -366,6 +367,10 @@ pub struct RobustReport {
     /// (`stereo::QueryChannels`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub query_channels: Option<String>,
+    /// Under `--engine invariant`, how the report was made
+    /// (`variant::Made`, brief 112).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub invariant: Option<Made>,
     pub rows: Vec<Row>,
     pub queries: Vec<QueryResult>,
 }
@@ -422,6 +427,10 @@ pub struct WrongFound {
     pub level: Level,
     pub hits: u32,
     pub windows: u32,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 /// A detection of a robust query with the peak verifier's measures.
@@ -438,6 +447,10 @@ pub struct RobustFound {
     /// detection's alignment (`invariant::ladder_count`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ladder_count: Option<LadderCount>,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -572,6 +585,7 @@ pub fn run(
                 speed: detection.speed.0,
                 verified,
                 ladder_count,
+                counted: counted_record(&detection.evidence),
             };
             if let Some(verifier) = &verifier {
                 result.verified.push(found(
@@ -599,6 +613,20 @@ pub fn run(
         .into_iter()
         .collect::<Result<Vec<QueryResult>, String>>()?;
     let rows = summarise(&conditions, &queries);
+    let invariant = match invariant {
+        Some(_) => {
+            let panel = panels.join(format!("sweep-seed-{seed}.json"));
+            Some(Made::of_run(
+                &if only.is_empty() {
+                    String::from("robust's conditions")
+                } else {
+                    format!("robust's conditions: {}", only.join(", "))
+                },
+                Panel::file(&panel)?,
+            ))
+        }
+        None => None,
+    };
     Ok(RobustReport {
         seed,
         ladder: ladder_name.to_owned(),
@@ -607,6 +635,7 @@ pub fn run(
         indexed_assets: index.assets().len(),
         query_channels: (query_channels != QueryChannels::Downmix)
             .then(|| query_channels.name().to_owned()),
+        invariant,
         rows,
         queries,
     })
@@ -685,6 +714,7 @@ fn count(
                 level: level.into(),
                 hits: detection.evidence.hits,
                 windows: detection.evidence.windows,
+                counted: counted_record(&detection.evidence),
             })
         }
     }

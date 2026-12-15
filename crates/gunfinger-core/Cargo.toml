@@ -10,6 +10,11 @@ publish.workspace = true
 realfft = "3"
 thiserror = "2"
 
+[features]
+# Counters and timers of the invariant engine's search by stage
+# (`invariant::probe`, session 111); without it they compile to nothing.
+search-profile = []
+
 [dev-dependencies]
 proptest = "1"
 

@@ -14,7 +14,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use gunfinger_core::confidence::{Confidence, Evidence};
+use gunfinger_core::confidence::{Confidence, Evidence, InvariantRule};
 use gunfinger_core::index::AssetId;
 use gunfinger_core::plays;
 use gunfinger_core::search::Detection;
@@ -24,7 +24,7 @@ use serde::Serialize;
 use crate::clusters::Clusters;
 use crate::manifest::Set;
 use crate::mixes::{MixFound, PlannedMix};
-use crate::scoring::{Found, stored_evidence};
+use crate::scoring::{CountedWindows, Found, stored_evidence};
 
 /// The confident rule detections are levelled by.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -39,7 +39,10 @@ pub enum Rule {
 impl Rule {
     pub fn name(self) -> String {
         match self {
-            Rule::Windows => String::from("3 windows"),
+            Rule::Windows => match gunfinger_core::confidence::invariant_rule() {
+                InvariantRule::Union(_) => String::from(crate::invariant::variant::UNION),
+                InvariantRule::Hits(_) => String::from("3 windows"),
+            },
             Rule::MinSpan(seconds) => format!("span {seconds:.0} s"),
         }
     }
@@ -70,11 +73,19 @@ pub struct Segment {
     pub fitted: bool,
     /// Counted by the invariant engine (brief 91).
     pub invariant: bool,
+    /// Under the union, its counted windows.
+    pub counted: Option<CountedWindows>,
 }
 
 impl Segment {
     fn evidence(&self) -> Evidence {
-        stored_evidence(self.windows, self.hits, self.fitted, self.invariant)
+        stored_evidence(
+            self.windows,
+            self.hits,
+            self.fitted,
+            self.invariant,
+            self.counted,
+        )
     }
 }
 
@@ -220,6 +231,7 @@ impl From<&MixFound> for Segment {
             hits: found.hits,
             fitted: found.fitted,
             invariant: found.invariant,
+            counted: found.counted,
         }
     }
 }
@@ -236,6 +248,7 @@ impl From<&Found> for Segment {
             hits: found.hits,
             fitted: found.fitted,
             invariant: false,
+            counted: None,
         }
     }
 }
@@ -482,6 +495,7 @@ mod tests {
             hits,
             fitted: true,
             invariant: false,
+            counted: None,
         }
     }
 

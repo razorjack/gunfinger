@@ -13,6 +13,7 @@ use serde::Deserialize;
 
 use crate::calibrate::{Calibration, Sample, describe, report_files};
 use crate::files::read_json;
+use crate::invariant::variant;
 use crate::sweep::SweepReport;
 
 /// The fields of an invariant scan report (`InvariantScan`) the margin
@@ -48,6 +49,7 @@ fn evidence(windows: u32, hits: u32) -> Evidence {
         windows,
         hits,
         pass: Pass::Invariant,
+        counted: None,
     }
 }
 
@@ -55,6 +57,7 @@ const NO_EVIDENCE: Evidence = Evidence {
     windows: 0,
     hits: 0,
     pass: Pass::Invariant,
+    counted: None,
 };
 
 pub fn run(reports: &Path, development_set: &str, rule: Rule) -> Result<(), String> {
@@ -77,16 +80,30 @@ fn collect(sweeps: &[PathBuf], scans: &[PathBuf]) -> Result<Calibration, String>
         same_title_credits: 0,
     };
     for path in sweeps {
-        add_sweep(&mut calibration, &read_json(path)?);
+        add_sweep(&mut calibration, &made_under_hits(path)?);
     }
     for path in scans {
         let name = path
             .file_name()
             .map(|name| name.to_string_lossy().into_owned())
             .unwrap_or_default();
-        add_scan(&mut calibration, &name, &read_json(path)?);
+        add_scan(&mut calibration, &name, &made_under_hits(path)?);
     }
     Ok(calibration)
+}
+
+/// The report at `path`, refused when the union levelled it: its levels,
+/// and a scan's credited detections, follow another rule than the one in
+/// hits this derives.
+fn made_under_hits<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {
+    let report: serde_json::Value = read_json(path)?;
+    if variant::made_under_union(&report) {
+        return Err(format!(
+            "{} was levelled by the union; calibrate reads reports made under a rule in hits",
+            path.display()
+        ));
+    }
+    serde_json::from_value(report).map_err(|error| format!("{}: {error}", path.display()))
 }
 
 /// As `Calibration::add_sweep`, with the invariant engine's evidence; a

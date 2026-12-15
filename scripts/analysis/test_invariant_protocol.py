@@ -2,7 +2,10 @@ import os
 import tempfile
 import unittest
 
-from invariant_protocol import derive_rule, headline, label_matches, reports_dir
+from invariant_protocol import (
+    ROBUST_QUERIES, ROBUST_ROWS, SWEEP_DRAWS, check_complete, derive_rule, expected_reports, headline, label_matches,
+    problems_of, reports_dir, rule_text,
+)
 
 
 MARGIN = """rule: hits >= 40 and windows >= 3
@@ -95,6 +98,72 @@ class LabelMatches(unittest.TestCase):
         self.assertTrue(label_matches(base, 'query-dense+quota-40'))
         self.assertFalse(label_matches(nearest, 'query-dense+quota-40'))
         self.assertTrue(label_matches('events-v0 rate=8000 step=64', 'v0'))
+
+
+
+class Complete(unittest.TestCase):
+    PROFILE = 'events-v0 rate=8000 triplets-v0 quota=20/s query-quota=none'
+
+    def made(self, rule='50,45'):
+        return {'profile': self.PROFILE, 'rule': rule_text(rule)}
+
+    def sweep(self, draws=SWEEP_DRAWS, speeds=(-4.0, 4.0)):
+        queries = [{'asset': f'{n}.mp3', 'start_seconds': 1.0, 'speed_percent': speed}
+                   for n in range(draws) for speed in speeds]
+        return {'invariant': self.made(), 'per_speed': [{} for _ in speeds], 'queries': queries}
+
+    def robust(self):
+        queries = [{'condition': f'c{row}', 'speed': 1.0, 'number': n, 'held_out': n < 10}
+                   for row in range(ROBUST_ROWS) for n in range(ROBUST_QUERIES)]
+        rows = [{'indexed': ROBUST_QUERIES - 10} for _ in range(ROBUST_ROWS)]
+        return {'invariant': self.made(), 'rows': rows, 'queries': queries}
+
+    def test_a_whole_sweep_made_under_the_profile_and_rule_passes(self):
+        self.assertEqual(problems_of('sweep', self.sweep(), 'v1', '50,45'), [])
+
+    def test_a_sweep_missing_a_draw_or_a_row_or_made_otherwise_is_refused(self):
+        self.assertTrue(problems_of('sweep', self.sweep(draws=SWEEP_DRAWS - 1), 'v1', '50,45'))
+        partial = self.sweep()
+        partial['queries'].pop()
+        self.assertTrue(problems_of('sweep', partial, 'v1', '50,45'))
+        doubled = self.sweep()
+        doubled['queries'][-1] = dict(doubled['queries'][-2])
+        self.assertTrue(problems_of('sweep', doubled, 'v1', '50,45'))
+        other = self.sweep()
+        other['invariant'] = self.made('40,35')
+        self.assertTrue(problems_of('sweep', other, 'v1', '50,45'))
+        unknown = self.sweep()
+        del unknown['invariant']
+        self.assertTrue(problems_of('sweep', unknown, 'v1', '50,45'))
+
+    def test_robust_without_its_held_out_queries_is_refused(self):
+        self.assertEqual(problems_of('robust', self.robust(), 'v1', '50,45'), [])
+        cut = self.robust()
+        cut['queries'] = [q for q in cut['queries'] if not q['held_out']]
+        self.assertTrue(problems_of('robust', cut, 'v1', '50,45'))
+
+    def test_a_scan_or_shared_report_short_of_its_rows_is_refused(self):
+        scan = {'invariant': self.made(), 'tracks': [{}] * 10}
+        self.assertTrue(problems_of('scan', scan, 'v1', '50,45', 'stakka-skynet-knowledge'))
+        scan['tracks'] = [{}] * 11
+        self.assertEqual(problems_of('scan', scan, 'v1', '50,45', 'stakka-skynet-knowledge'), [])
+        shared = {'invariant': self.made(), 'results': [
+            {'scenario': 1, 'query': 'q', 'start_seconds': 0.0, 'index': 'everything'}]}
+        self.assertTrue(problems_of('shared', shared, 'v1', '50,45', '2'))
+
+    def test_a_report_cut_short_or_missing_stops_the_table(self):
+        with tempfile.TemporaryDirectory() as work:
+            for kind, path, _ in expected_reports(work, 'v1'):
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, 'w') as file:
+                    file.write('{"queries": [')
+            with self.assertRaises(SystemExit) as stopped:
+                check_complete(work, 'v1', '50,45')
+            self.assertIn('not whole', str(stopped.exception))
+            os.remove(expected_reports(work, 'v1')[0][1])
+            with self.assertRaises(SystemExit) as stopped:
+                check_complete(work, 'v1', '50,45')
+            self.assertIn('missing', str(stopped.exception))
 
 
 if __name__ == '__main__':

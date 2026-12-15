@@ -15,6 +15,7 @@ pub mod events;
 pub mod hash;
 pub mod index;
 mod lines;
+pub mod probe;
 pub mod profile;
 pub mod transform;
 
@@ -33,7 +34,8 @@ use crate::search::{self, Detection, Line, WINDOW_SECONDS};
 use crate::speed;
 use events::extract_events_in;
 use hash::{EventPoint, Neighbours, TripletHash, triplets};
-use lines::{Fit, Hit};
+use lines::{Fit, Hit, SpanTable};
+use probe::{Counter, Stage};
 use transform::{Transform, step_count};
 
 /// Steps analysed by one worker at a time: 16 s.
@@ -320,19 +322,33 @@ pub fn search_traced(
     check_quota(index, profile);
     options.check(profile);
     let (slopes, fit) = options.speeds.slopes();
+    let timer = probe::start(Stage::SpanTable);
+    let spans = SpanTable::new(&slopes);
+    timer.stop();
+    let timer = probe::start(Stage::Windows);
     let windows = windows_of(fingerprints, profile);
+    timer.stop();
+    let gains = probe::line_gains();
     let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
-        let mut hits = hits_of(index, fingerprints, *window, options.bucket_limit);
-        lines::lines(&mut hits, profile, &slopes, fit, options.pitch)
+        let mut hits = hits_of(index, fingerprints, *window, options.bucket_limit, &spans);
+        let lines = lines::lines(&mut hits, profile, &spans, fit, options.pitch);
+        gains.collect_this_threads();
+        probe::flush();
+        lines
     })
     .into_iter()
     .flatten()
     .collect();
+    let timer = probe::start(Stage::Chains);
     // Each window's lines are in asset order; the chains read them by
     // asset, then window. The sort is stable, so the lines of one asset
     // and window keep their order, strongest first.
     lines.sort_by_key(|line| (line.asset, line.window));
-    search::traced_detections_of(&lines, Pass::Invariant)
+    let detections = search::traced_detections_of(&lines, Pass::Invariant);
+    timer.stop();
+    gains.count_detections(&detections);
+    probe::flush();
+    detections
 }
 
 /// The fingerprints of each window of query time that holds any, in
@@ -350,20 +366,35 @@ fn windows_of<'f>(
     windows.into_iter().collect()
 }
 
-/// The hits of the fingerprints of one window, leaving out the buckets
-/// of more postings than `bucket_limit`.
+/// The hits of the fingerprints of one window that can lie on a line at
+/// one of the slopes searched (`spans`), leaving out the buckets of more
+/// postings than `bucket_limit`.
 fn hits_of(
     index: &Index,
     fingerprints: &[&Fingerprint],
     window: u32,
     bucket_limit: Option<usize>,
+    spans: &SpanTable,
 ) -> Vec<Hit> {
     let mut hits = Vec::new();
     for fingerprint in fingerprints {
-        if is_set_aside(index, fingerprint, bucket_limit) {
+        probe::count(Counter::Fingerprints, 1);
+        let timer = probe::start(Stage::Lookups);
+        let near =
+            (!is_set_aside(index, fingerprint, bucket_limit)).then(|| index.near(fingerprint.hash));
+        timer.stop();
+        let Some(near) = near else {
             continue;
-        }
-        for posting in index.near(fingerprint.hash) {
+        };
+        probe::count(Counter::Lookups, 1);
+        let read = near.len();
+        probe::count(Counter::Postings, read);
+        let timer = probe::start(Stage::Materialise);
+        let before = hits.len();
+        for posting in near {
+            if !spans.admits_any(fingerprint.span, posting.span()) {
+                continue;
+            }
             hits.push(Hit {
                 asset: posting.asset(),
                 window,
@@ -374,6 +405,10 @@ fn hits_of(
                 shift_bins: i32::from(fingerprint.bin) - posting.bin() as i32,
             });
         }
+        let made = hits.len() - before;
+        probe::count(Counter::Hits, made);
+        probe::count(Counter::HitsAgreeingWithNoSlope, read - made);
+        timer.stop();
     }
     hits
 }
@@ -657,16 +692,16 @@ mod tests {
         let on_four = search(&index, &fingerprints, &SMALL, 4);
 
         // Version 0's search: every hit of the query at once.
-        let slopes: Vec<f64> = speed::ladder().iter().map(|rung| rung.speed().0).collect();
+        let spans = SpanTable::new(&ladder_speeds());
         let mut every_hit: Vec<Hit> = windows_of(&fingerprints, &SMALL)
             .iter()
-            .flat_map(|(window, fingerprints)| hits_of(&index, fingerprints, *window, None))
+            .flat_map(|(window, fingerprints)| hits_of(&index, fingerprints, *window, None, &spans))
             .collect();
         let at_once = search::detections_of(
             &lines::lines(
                 &mut every_hit,
                 &SMALL,
-                &slopes,
+                &spans,
                 Fit::EverySlope,
                 PitchRule::Free,
             ),
@@ -827,15 +862,22 @@ mod tests {
         let limit = index.fullest_cut(0.5).unwrap();
         let window = windows_of(&fingerprints, &SMALL);
 
-        let kept = hits_of(&index, &window[0].1, window[0].0, Some(limit));
-        let every = hits_of(&index, &window[0].1, window[0].0, None);
+        let spans = SpanTable::new(&ladder_speeds());
+        let kept = hits_of(&index, &window[0].1, window[0].0, Some(limit), &spans);
+        let every = hits_of(&index, &window[0].1, window[0].0, None, &spans);
 
         assert!(kept.len() < every.len());
         let looked_up: usize = window[0]
             .1
             .iter()
             .filter(|fingerprint| index.bucket_size(fingerprint.hash) <= limit)
-            .map(|fingerprint| index.near(fingerprint.hash).len())
+            .map(|fingerprint| {
+                index
+                    .near(fingerprint.hash)
+                    .iter()
+                    .filter(|posting| spans.admits_any(fingerprint.span, posting.span()))
+                    .count()
+            })
             .sum();
         assert_eq!(kept.len(), looked_up);
     }
