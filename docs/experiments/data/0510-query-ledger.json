@@ -43,6 +43,7 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
@@ -120,6 +121,10 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -179,6 +184,8 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
@@ -218,6 +225,7 @@
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -256,6 +264,8 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -295,6 +305,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -382,6 +393,8 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -419,6 +432,8 @@
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
@@ -457,6 +472,7 @@
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
@@ -481,6 +497,7 @@
 "work/s105/panels/sweep-seed-2071.json: held out (not drawn) (0482 T3-38 (fresh),0485 union setting M (seen))",
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -513,6 +530,8 @@
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
@@ -552,6 +571,7 @@
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
@@ -589,6 +609,7 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: held out (not drawn)",
@@ -631,6 +652,8 @@
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
@@ -680,6 +703,7 @@
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-900.json: held out (not drawn)",
@@ -746,6 +770,8 @@
 "work/s107/panels/sweep-seed-2033.json: held-out draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: held-out draw",
@@ -784,6 +810,8 @@
 "work/s106/panels/sweep-seed-2080.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s106/panels/sweep-seed-2081.json: held out (not drawn) (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
@@ -817,6 +845,7 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -857,6 +886,8 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
@@ -899,6 +930,8 @@
 "work/s107/panels/sweep-seed-2033.json: held out (not drawn) (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -947,6 +980,9 @@
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
@@ -995,6 +1031,8 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-900.json: held out (not drawn)",
@@ -1064,6 +1102,8 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -1128,6 +1168,8 @@
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: held-out draw",
@@ -1166,6 +1208,7 @@
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
 "work/s35/panels/sweep-seed-3531.json: held-out draw",
@@ -1222,6 +1265,9 @@
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
@@ -1282,6 +1328,10 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -1334,6 +1384,8 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -1390,6 +1442,9 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -1438,6 +1493,7 @@
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
@@ -1482,6 +1538,8 @@
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
 "work/s35/panels/sweep-seed-900.json: indexed draw",
 "work/s37/panels/sweep-seed-3701.json: held-out draw",
@@ -1531,6 +1589,8 @@
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: held out (not drawn)",
@@ -1571,6 +1631,7 @@
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -1615,6 +1676,7 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -1653,6 +1715,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3522.json: held out (not drawn)",
@@ -1725,6 +1788,7 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
 "work/s35/panels/sweep-seed-900.json: held-out draw",
@@ -1754,6 +1818,7 @@
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -1788,6 +1853,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
@@ -1823,6 +1889,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -1856,6 +1923,9 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
@@ -1892,6 +1962,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -1923,6 +1994,7 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -1961,6 +2033,7 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -1994,6 +2067,9 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -2024,6 +2100,8 @@
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: held out (not drawn)",
@@ -2059,6 +2137,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -2131,6 +2210,8 @@
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3522.json: held-out draw",
 "work/s37/panels/sweep-seed-3701.json: held out (not drawn)",
@@ -2165,6 +2246,8 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
 "work/s37/panels/sweep-seed-3701.json: held out (not drawn)",
@@ -2196,6 +2279,7 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -2225,6 +2309,7 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: held out (not drawn)",
@@ -2300,6 +2385,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
 "work/s35/panels/sweep-seed-3522.json: held-out draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
@@ -2327,6 +2413,8 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -2368,6 +2456,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
@@ -2407,6 +2497,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
 "work/s37/panels/sweep-seed-3701.json: indexed draw",
@@ -2437,6 +2528,9 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: held-out draw",
@@ -2466,6 +2560,9 @@
 "work/s105/panels/sweep-seed-2070.json: held out (not drawn) (0482 T3-38 (fresh),0485 union setting M (seen))",
 "work/s106/panels/sweep-seed-2080.json: held out (not drawn) (0491 refined N2-N4 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
@@ -2500,6 +2597,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
@@ -2533,6 +2631,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
@@ -2564,6 +2663,8 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -2599,6 +2700,7 @@
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -2637,6 +2739,8 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -2669,6 +2773,7 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -2731,6 +2836,9 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s38/panels/sweep-seed-3801.json: indexed draw",
@@ -2786,6 +2894,7 @@
 "work/s104/panels/sweep-seed-2067.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s105/panels/sweep-seed-2070.json: indexed draw (0482 T3-38 (fresh),0485 union setting M (seen))",
 "work/s105/panels/sweep-seed-2072.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -2825,6 +2934,7 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -2857,6 +2967,7 @@
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
@@ -2892,6 +3003,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -2927,6 +3040,9 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -2966,6 +3082,7 @@
 "work/s106/panels/sweep-seed-2080.json: held-out draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -3003,6 +3120,7 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -3049,6 +3167,10 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -3086,6 +3208,7 @@
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
@@ -3132,6 +3255,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -3200,6 +3325,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: held-out draw",
@@ -3236,6 +3362,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -3269,6 +3396,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -3300,6 +3428,9 @@
 "work/s107/panels/sweep-seed-2033.json: held out (not drawn) (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -3338,6 +3469,7 @@
 "work/s106/panels/sweep-seed-2080.json: held out (not drawn) (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -3369,6 +3501,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
@@ -3438,6 +3571,8 @@
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
@@ -3468,6 +3603,7 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
@@ -3500,6 +3636,7 @@
 "work/s107/panels/sweep-seed-2033.json: indexed draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -3534,6 +3671,7 @@
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -3568,6 +3706,7 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -3608,6 +3747,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3531.json: held out (not drawn)",
@@ -3642,6 +3782,7 @@
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -3691,6 +3832,7 @@
 "work/s106/panels/sweep-seed-2081.json: held-out draw (0491 refined N2-N4 (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -3736,6 +3878,9 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
@@ -3763,6 +3908,7 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
@@ -3794,6 +3940,8 @@
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -3861,6 +4009,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -3893,6 +4042,7 @@
 "work/s105/panels/sweep-seed-2073.json: indexed draw",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: held out (not drawn)",
@@ -3926,6 +4076,8 @@
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
 "work/s35/panels/sweep-seed-3522.json: held out (not drawn)",
@@ -3962,6 +4114,7 @@
 "work/s106/panels/sweep-seed-2080.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
 "work/s35/panels/sweep-seed-3531.json: held out (not drawn)",
@@ -4029,6 +4182,7 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s48/panels/sweep-seed-2030.json: held out (not drawn)",
 "work/s48/panels/sweep-seed-2032.json: held-out draw (0381 confirmation candidate (fresh),0391 classes and rule derived (seen),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
@@ -4067,6 +4221,8 @@
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
 "work/s37/panels/sweep-seed-3701.json: held out (not drawn)",
@@ -4100,6 +4256,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -4136,6 +4293,7 @@
 "work/s105/panels/sweep-seed-2073.json: held out (not drawn)",
 "work/s106/panels/sweep-seed-2081.json: held-out draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -4220,6 +4378,7 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
@@ -4272,6 +4431,9 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -4307,6 +4469,8 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
@@ -4339,6 +4503,7 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
@@ -4376,6 +4541,8 @@
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -4412,6 +4579,7 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -4521,6 +4689,7 @@
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -4550,6 +4719,9 @@
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
@@ -4594,6 +4766,7 @@
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -4624,6 +4797,7 @@
 "work/s107/panels/sweep-seed-2033.json: indexed draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2090.json: held-out draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -4659,6 +4833,7 @@
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -4702,6 +4877,7 @@
 "work/s107/panels/sweep-seed-2033.json: indexed draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -4730,6 +4906,7 @@
 "work/s104/panels/sweep-seed-2067.json: held-out draw (0491 refined N2-N4 (fresh))",
 "work/s105/panels/sweep-seed-2071.json: held out (not drawn) (0482 T3-38 (fresh),0485 union setting M (seen))",
 "work/s107/panels/sweep-seed-2033.json: held out (not drawn) (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3532.json: held-out draw",
 "work/s35/panels/sweep-seed-900.json: held out (not drawn)",
 "work/s37/panels/sweep-seed-3741.json: indexed draw",
@@ -4763,6 +4940,7 @@
 "work/s107/panels/sweep-seed-2033.json: held-out draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -4801,6 +4979,8 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -4935,6 +5115,7 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
@@ -5007,6 +5188,8 @@
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -5105,6 +5288,7 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
@@ -5174,6 +5358,9 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3531.json: held out (not drawn)",
@@ -5210,6 +5397,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -5278,6 +5466,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: held out (not drawn)",
@@ -5311,6 +5500,9 @@
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -5349,6 +5541,8 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: held out (not drawn)",
@@ -5411,6 +5605,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: held out (not drawn)",
@@ -5446,6 +5641,7 @@
 "work/s105/panels/sweep-seed-2073.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
@@ -5476,6 +5672,7 @@
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
 "work/s35/panels/sweep-seed-3522.json: held out (not drawn)",
@@ -5502,6 +5699,7 @@
 "work/s104/panels/sweep-seed-2065.json: indexed draw",
 "work/s104/panels/sweep-seed-2067.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s106/panels/sweep-seed-2080.json: indexed draw (0491 refined N2-N4 (fresh))",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-900.json: held-out draw",
 "work/s37/panels/sweep-seed-3741.json: indexed draw",
@@ -5533,6 +5731,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: held out (not drawn)",
@@ -5599,6 +5798,8 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
 "work/s35/panels/sweep-seed-900.json: held out (not drawn)",
@@ -5625,6 +5826,7 @@
 "work/s106/panels/sweep-seed-2081.json: held-out draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2033.json: held-out draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
 "work/s37/panels/sweep-seed-3701.json: held-out draw",
@@ -5654,6 +5856,7 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -5690,6 +5893,8 @@
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -5723,6 +5928,8 @@
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
@@ -5767,6 +5974,7 @@
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -5802,6 +6010,7 @@
 "work/s106/panels/sweep-seed-2080.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
 "work/s35/panels/sweep-seed-3522.json: held-out draw",
@@ -5869,6 +6078,8 @@
 "work/s105/panels/sweep-seed-2071.json: indexed draw (0482 T3-38 (fresh),0485 union setting M (seen))",
 "work/s106/panels/sweep-seed-2081.json: held-out draw (0491 refined N2-N4 (fresh))",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -5903,6 +6114,8 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: held-out draw",
@@ -5956,6 +6169,8 @@
 "work/s105/panels/sweep-seed-2073.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
@@ -6035,6 +6250,7 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -6075,6 +6291,7 @@
 "work/s104/panels/sweep-seed-2067.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s104/panels/sweep-seed-2068.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s105/panels/sweep-seed-2073.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -6100,6 +6317,7 @@
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -6130,6 +6348,7 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -6162,6 +6381,7 @@
 "work/s107/panels/sweep-seed-2033.json: indexed draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -6196,6 +6416,9 @@
 "work/s106/panels/sweep-seed-2081.json: held-out draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
@@ -6318,6 +6541,8 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -6353,6 +6578,8 @@
 "work/s106/panels/sweep-seed-2081.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2033.json: held out (not drawn) (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -6393,6 +6620,8 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -6431,6 +6660,8 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
@@ -6470,6 +6701,8 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -6505,6 +6738,7 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -6542,6 +6776,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -6574,6 +6810,8 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -6617,6 +6855,7 @@
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
@@ -6651,6 +6890,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -6686,6 +6927,8 @@
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
@@ -6723,6 +6966,9 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3532.json: held-out draw",
@@ -6753,6 +6999,8 @@
 "work/s107/panels/sweep-seed-2033.json: held out (not drawn) (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
@@ -6790,6 +7038,7 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
@@ -6883,6 +7132,7 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
@@ -6913,6 +7163,8 @@
 "work/s106/panels/sweep-seed-2081.json: held out (not drawn) (0491 refined N2-N4 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3521.json: held-out draw",
@@ -6995,6 +7247,7 @@
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
@@ -7023,6 +7276,8 @@
 "work/s107/panels/sweep-seed-2033.json: held-out draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -7051,6 +7306,7 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
@@ -7086,6 +7342,8 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -7123,6 +7381,8 @@
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
@@ -7152,6 +7412,7 @@
 "work/s103/panels/sweep-seed-2061.json: indexed draw (0461 band lookup (fresh))",
 "work/s104/panels/sweep-seed-2064.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -7187,6 +7448,8 @@
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
 "work/s38/panels/sweep-seed-3801.json: held out (not drawn)",
@@ -7215,6 +7478,9 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-900.json: indexed draw",
@@ -7246,6 +7512,7 @@
 "work/s107/panels/sweep-seed-2033.json: held out (not drawn) (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: held-out draw",
@@ -7273,6 +7540,8 @@
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
@@ -7302,6 +7571,8 @@
 "work/s107/panels/sweep-seed-2091.json: held out (not drawn) (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: held out (not drawn)",
@@ -7332,6 +7603,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: held-out draw",
@@ -7364,6 +7637,8 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
@@ -7400,6 +7675,9 @@
 "work/s105/panels/sweep-seed-2073.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held out (not drawn)",
@@ -7429,6 +7707,8 @@
 "work/s105/panels/sweep-seed-2073.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2033.json: indexed draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: held-out draw",
@@ -7459,6 +7739,7 @@
 "work/s105/panels/sweep-seed-2072.json: indexed draw",
 "work/s105/panels/sweep-seed-2073.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: held-out draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
@@ -7504,6 +7785,8 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -7541,6 +7824,8 @@
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
@@ -7576,6 +7861,7 @@
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3522.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-900.json: held out (not drawn)",
@@ -7610,6 +7896,8 @@
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -7647,6 +7935,8 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -7709,6 +7999,7 @@
 "work/s105/panels/sweep-seed-2071.json: indexed draw (0482 T3-38 (fresh),0485 union setting M (seen))",
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -7745,6 +8036,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
@@ -7816,6 +8109,7 @@
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held out (not drawn)",
@@ -7853,6 +8147,9 @@
 "work/s106/panels/sweep-seed-2080.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2033.json: indexed draw (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2093.json: held-out draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -7885,6 +8182,8 @@
 "work/s107/panels/sweep-seed-2092.json: held-out draw",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held-out draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: held out (not drawn)",
@@ -8000,6 +8299,7 @@
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
@@ -8029,6 +8329,7 @@
 "work/s106/panels/sweep-seed-2080.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s106/panels/sweep-seed-2081.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -8061,6 +8362,7 @@
 "work/s106/panels/sweep-seed-2081.json: indexed draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -8100,6 +8402,8 @@
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3521.json: indexed draw",
@@ -8128,6 +8432,7 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held-out draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -8164,6 +8469,8 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: indexed draw",
@@ -8196,6 +8503,8 @@
 "work/s105/panels/sweep-seed-2073.json: held-out draw",
 "work/s107/panels/sweep-seed-2092.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3531.json: indexed draw",
@@ -8271,6 +8580,9 @@
 "work/s107/panels/sweep-seed-2093.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2077.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2130.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3503.json: held-out draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
@@ -8310,6 +8622,9 @@
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: held out (not drawn)",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: held-out draw",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: held-out draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -8347,6 +8662,9 @@
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held-out draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-900.json: held out (not drawn)"
 ],
@@ -8372,6 +8690,7 @@
 "work/s107/panels/sweep-seed-2090.json: indexed draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3532.json: indexed draw",
 "work/s35/panels/sweep-seed-900.json: indexed draw",
@@ -8407,6 +8726,8 @@
 "work/s107/panels/sweep-seed-2091.json: indexed draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
 "work/s35/panels/sweep-seed-3532.json: held-out draw",
@@ -8474,6 +8795,7 @@
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
 "work/s107/panels/sweep-seed-2092.json: held out (not drawn)",
 "work/s107/panels/sweep-seed-2093.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held-out draw",
 "work/s35/panels/sweep-seed-3512.json: held-out draw",
 "work/s35/panels/sweep-seed-3513.json: indexed draw",
 "work/s35/panels/sweep-seed-3522.json: held out (not drawn)",
@@ -8597,6 +8919,7 @@
 "work/s107/panels/sweep-seed-2033.json: held out (not drawn) (0393 rule of 67 R1-R3 (fresh),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s107/panels/sweep-seed-2090.json: held out (not drawn) (0503 joint rule J1-J4, inside (fresh))",
 "work/s107/panels/sweep-seed-2091.json: held-out draw (0503 joint rule J1-J4, wide (fresh))",
+"work/s111/panels/sweep-seed-2120.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: held-out draw",
 "work/s48/panels/sweep-seed-2032.json: held out (not drawn) (0381 confirmation candidate (fresh),0391 classes and rule derived (seen),0410/0412 quota, seen margins,0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen),0490 refined N1 (seen))",
 "work/s65/panels/sweep-seed-2036.json: indexed draw (0413 quota 40 confirmation (fresh),0450 one-rule candidates (seen),0480/0481 window rule stage one (seen),0485 union setting M (seen))",
@@ -8623,6 +8946,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2075.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
+"work/s113/panels/sweep-seed-2130.json: indexed draw",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: held out (not drawn)",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3512.json: indexed draw",
@@ -8662,6 +8987,7 @@
 "work/s106/panels/sweep-seed-2080.json: held-out draw (0491 refined N2-N4 (fresh))",
 "work/s107/panels/sweep-seed-2090.json: held-out draw (0503 joint rule J1-J4, inside (fresh))",
 "work/s108/panels/sweep-seed-2074.json: held out (not drawn) (0486 union A58 or T3-44 (fresh))",
+"work/s113/panels/sweep-seed-2131.json: indexed draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
 "work/s35/panels/sweep-seed-3511.json: indexed draw",
@@ -8699,6 +9025,8 @@
 "work/s108/panels/sweep-seed-2074.json: indexed draw (0486 union A58 or T3-44 (fresh))",
 "work/s108/panels/sweep-seed-2076.json: indexed draw",
 "work/s108/panels/sweep-seed-2077.json: indexed draw",
+"work/s111/panels/sweep-seed-2120.json: held out (not drawn)",
+"work/s113/panels/sweep-seed-2131.json: held-out draw",
 "work/s35/panels/sweep-seed-3501.json: indexed draw",
 "work/s35/panels/sweep-seed-3502.json: indexed draw",
 "work/s35/panels/sweep-seed-3503.json: indexed draw",
@@ -9241,11 +9569,23 @@
 "work/s33/panels/recall-seed-2026.json: indexed draw"
 ]
 },
+"second-library/[METPLA 005] Ill Logic & DJ Raf - White Noise EP - 2006)/C_-_Ill_Logic_&_DJ_Raf_-_The_Republic.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/[NERVE 019] - [2006] - Cartridge vs Pyro & Jesta -- Edge City # Cho/A. Cartridge -- Edge City.mp3": {
 "members": 3,
 "recall panel": [
 "docs/panels/recall-seed-2026.json: held-out draw",
 "work/s33/panels/recall-seed-2026.json: held-out draw"
+]
+},
+"second-library/[RUFF 57] Various - Analog Steroids (CD)/12_-_skinnah_-_hyperbole.mp3": {
+"members": 4,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/[SHADOW 158CD] - [2002] - Deep Blue - The Helicopter Tune/01 - Deep Blue - The Helicopter Tune (Cause 4 Concern Mix).mp3": {
@@ -9327,6 +9667,18 @@
 "work/s33/panels/recall-seed-2026.json: indexed draw"
 ]
 },
+"second-library/__full_scene/1999/1999-08/1999-08-07/photek-ptk06-1995-sour/b-photek-rings_around_saturn-sour.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__full_scene/1999/1999-08/1999-08-13/cyba_space_feat._shanie_-_the_abstract-1999-sour/02_-_ray_keith_-_spirit_of_love-sour.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__full_scene/1999/1999-08/1999-08-20/skynet_and_stakka-point_of_arrival-1999-sour/02-skynet_and_stakka_-_hal-sour.mp3": {
 "members": 1,
 "recall panel": [
@@ -9350,6 +9702,18 @@
 "members": 2,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__full_scene/1999/1999-09/1999-09-11/tnt-kar02-199x-sour/a-tnt-2_degrees-kar02-199x-sour.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__full_scene/1999/1999-09/1999-09-25/stevie_hyper_d_wit_dfrnt-lvls-the-next-step-1999-sour/g3-good_times_roll-1999-sour.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__full_scene/1999/1999-10/1999-10-05/renegade_hardware-armageddon-rh2000cd-1999-promo-sour/08-usual_suspects-killa_bees_(optical_and_fierce_remix)-sour.mp3": {
@@ -9695,6 +10059,12 @@
 "work/s33/panels/recall-seed-2026.json: held-out draw"
 ]
 },
+"second-library/__full_scene/dnb_scene - 2000 - Part 1/2000-02/moving_fusion-atlantis_ep-ramm27-2000-sour/a-moving_fusion-atlantis-sour.mp3": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__full_scene/dnb_scene - 2000 - Part 1/2000-02/moving_shadow-flytronix-archive-1998-sour/b-flytronix-offshore_drift-sour.mp3": {
 "members": 1,
 "recall panel": [
@@ -9772,6 +10142,18 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: relatives excerpt"
+]
+},
+"second-library/__full_scene/dnb_scene - 2000 - Part 1/2000-05/oracabessa_rec-western_end_remixes-ora12006-2000-sour/b-mr_vegas-western_end_(sniper_dub)-sour.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__full_scene/dnb_scene - 2000 - Part 1/2000-05/ryme_tyme-teknoid-nut024-2000-sour/aa-ryme_tyme-whitelabel.mp3": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__full_scene/dnb_scene - 2000 - Part 1/2000-05/true_playaz-dj_zinc-tpr007-1997-sour/aa-dj_zinc-damn-sour.mp3": {
@@ -10021,6 +10403,12 @@
 "work/s33/panels/recall-seed-2026.json: indexed draw"
 ]
 },
+"second-library/__full_scene/dnb_scene - 2000 - Part 2/2000-08/magnetic-a_la_magnetica-hemp_25cd-1998-sour/01-magnetic-takeshi_beats-sour.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__full_scene/dnb_scene - 2000 - Part 2/2000-08/metalheadz-rufige_kru-meth037-2000-sour/a-rufige-kru-stormtroopa-vip-sour.mp3": {
 "members": 3,
 "nas panel": [
@@ -10055,6 +10443,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__full_scene/dnb_scene - 2000 - Part 2/2000-08/tube-alive-he124-1997-sour/03-tube-piece_by_piece-sour.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__full_scene/dnb_scene - 2000 - Part 2/2000-09/digitaluk-sonartribe-duk005-1998-sour/a-sonartribe-night_acoustic_(matrix_remix)-sour.mp3": {
 "members": 1,
 "nas panel": [
@@ -10082,6 +10476,12 @@
 "shared-mixes panel": [
 "docs/panels/shared-mixes-s21-rips.json: family member",
 "docs/panels/shared-mixes-s21.json: family member"
+]
+},
+"second-library/__full_scene/dnb_scene - 2000 - Part 2/2000-09/v-recordings-dj_die-v-015-1996-sour/aa-dj_die-soul-sour.mp3": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__full_scene/dnb_scene - 2000 - Part 2/2000-09/va-hardcore_junglistic_fever_volume_1-1994-sour/113-teego-plenty_lovin-sour.mp3": {
@@ -10128,6 +10528,12 @@
 "members": 2,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__full_scene/dnb_scene - 2000 - Part 3/2000-10/east_side-bustin_up_styles_ep-east36-2000-sour/c-a_sides-rocksteady-sour.mp3": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__full_scene/dnb_scene - 2000 - Part 3/2000-10/flex-l_double-lr01-1995-sour/a-l_double-little_rollers_volume_1_(mix1)-sour.mp3": {
@@ -10302,6 +10708,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__full_scene/dnb_scene - 2000 - Part 3/2000-12/true_intent-subversive-true002-2000-sour/a-subversive-the_real_(remix)-sour.mp3": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__full_scene/dnb_scene - 2000 - Part 3/2000-12/twisted_anger-dread_come_2_conquer-dread30-2000-sour/e-twisted_anger-route_66-sour.mp3": {
 "members": 2,
 "nas panel": [
@@ -10341,7 +10753,8 @@
 "second-library/__youtube_archivists/3zb-gangstep-dnb/3X • Konverge ｜ Darkest Hour EP ｜ DSCI4 • miniMix.m4a": {
 "members": 2,
 "nas panel": [
-"work/s109/panels/s109-panel-seed-2100.json: relative kept"
+"work/s109/panels/s109-panel-seed-2100.json: relative kept",
+"work/s114/panels/s114-panel-seed-2140.json: relation of a present excerpt"
 ]
 },
 "second-library/__youtube_archivists/3zb-gangstep-dnb/Abstact - Calibre Control.opus": {
@@ -10355,6 +10768,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/3zb-gangstep-dnb/Aeromatic & DroneHead - Portal.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/3zb-gangstep-dnb/Bad Company - The Nine (Yabol 2004 Remix).opus": {
@@ -10384,6 +10803,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/3zb-gangstep-dnb/Chris SU - Check Mate.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/3zb-gangstep-dnb/Crash - Parking Betoniarek.opus": {
@@ -10550,6 +10975,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/3zb-gangstep-dnb/Konverge • Sketch Offender.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/3zb-gangstep-dnb/Konverge • The Future.m4a": {
 "members": 1,
 "nas panel": [
@@ -10566,6 +10997,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/3zb-gangstep-dnb/Myshkin - Arrogance.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/3zb-gangstep-dnb/Neurotix - Long Gone Remix.m4a": {
@@ -10612,6 +11049,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/3zb-gangstep-dnb/Rat Dog - When I Think.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/3zb-gangstep-dnb/Ridla • Roswell.m4a": {
 "members": 1,
 "nas panel": [
@@ -10643,6 +11086,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/3zb-gangstep-dnb/Smokey Joe - Run Dem.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/3zb-gangstep-dnb/Sonic - Change.m4a": {
 "members": 3,
 "dev manifest": [
@@ -10665,6 +11114,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/3zb-gangstep-dnb/The Musical Scientist - Backshine.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/3zb-gangstep-dnb/The Untouchables ‎- War.m4a": {
@@ -10743,6 +11198,24 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/abstract-math/Derrick - Hector (Max NRG Remix).opus": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/abstract-math/Dusk Till Dawn - Moving On.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/abstract-math/Genotype - Rare Groove.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/abstract-math/Implant - Smoke.opus": {
 "members": 1,
 "nas panel": [
@@ -10797,6 +11270,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/abstract-math/Sunchase - Urbad.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/abstract-math/Supply & Demand - Never Say Never.m4a": {
 "members": 1,
 "nas panel": [
@@ -10807,6 +11286,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/abstract-math/System Critical - Infinite Movement.opus": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/abstract-math/The Sect - Glitch.opus": {
@@ -10852,6 +11337,12 @@
 "work/s33/panels/recall-seed-2026.json: indexed draw"
 ]
 },
+"second-library/__youtube_archivists/alien5ive/CITRUS RECORDINGS PROMO [ CITRUS 031 ： TEKNIK & MENACE & TREI - between the eyes - ] drum and bass.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/alien5ive/CITRUS RECORDINGS [ CITRUS 015 ： NOISIA - masada - ] drum and bass.m4a": {
 "members": 2,
 "nas panel": [
@@ -10882,6 +11373,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: relative kept"
 ]
 },
+"second-library/__youtube_archivists/alien5ive/CRITICAL RECORDINGS [ CRIT 007 ：  SYS X - L razor - ] drum and bass.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/alien5ive/CYBERFUNK [ CFNK002 ： MEFJUS & XTRAH - fever - ] drum and bass.opus": {
 "members": 1,
 "nas panel": [
@@ -10894,10 +11391,22 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/alien5ive/DSCI4 RECORDINGS [ DSCI4 E.P. 002 ： BSE - asphyxiation - ] drum and bass.m4a": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/alien5ive/EAST SIDE RECORDS [ EAST 22 ：  SHAPE SHIFTER - decompression - ] jungle dog style.opus": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/alien5ive/EXPRESSIONS [ EXPRESS 003 ： MYKRA - chimes - ] drum and bass.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/alien5ive/FOKUZ LIMITED RECORDINGS [ FKZLTD 029 ： KRONE -   the source - ] drum and bass.m4a": {
@@ -10914,10 +11423,28 @@
 "work/s33/panels/recall-seed-2026.json: indexed draw"
 ]
 },
+"second-library/__youtube_archivists/alien5ive/FULL FORCE RECORDINGS [ FF 013 ： N PHONIX - ephyra rmx - ] drum and bass.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/alien5ive/FULL FORCE RECORDINGS [ FFLP1_3 ： CHOOK feat. BASSRK - grayskull - ] drum and bass.opus": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/alien5ive/INC. PC CRACKTRO of undercover-agents and lightforce in 2010.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/alien5ive/JOKER RECORDS [ JOKER 41 ： THE DYNAMIC DUO - sounds of the wickedness - ] jungle.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/alien5ive/METALHEADZ [ META066 ： KID DRAMA - enforcer - ] drum and bass.opus": {
@@ -10953,6 +11480,9 @@
 },
 "second-library/__youtube_archivists/alien5ive/RENEGADE HARDWARE [ RH 75 ： SPOR - ignition - ] drum and bass.opus": {
 "members": 1,
+"nas panel": [
+"work/s114/panels/s114-pilot-seed-2149.json: present excerpt"
+],
 "recall panel": [
 "docs/panels/recall-seed-2026.json: indexed draw",
 "work/s33/panels/recall-seed-2026.json: indexed draw"
@@ -10983,10 +11513,40 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/alien5ive/without music： VJ Shader Effect - Visual for Raves & Events - Flight Over White  Fluffy  Meadows -.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/butch-french/303 Project - James Bond.opus": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/butch-french/4 Producers - Laser Ataque.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/butch-french/Asymmetric - Sick Funk.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/butch-french/BTK & Spleen Feat. Kaidar - Take That (VIP Mix).m4a": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/butch-french/Barbitura - Barbitura(ru ready 4 diz？).m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/butch-french/Cam - I Wanna Know.opus": {
@@ -11032,6 +11592,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/butch-french/Dykast - Punchout.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/butch-french/Eddy Woo - Tsunami (Remix).m4a": {
 "members": 2,
 "recall panel": [
@@ -11061,6 +11627,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/butch-french/Item & T.Mas - Signal.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/butch-french/Jaimeson - Complete ( Danny Fresh Full 12 Mix).m4a": {
@@ -11219,6 +11791,18 @@
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
 ]
 },
+"second-library/__youtube_archivists/cryptic-jungle/DJ Wally & MC Panik - Toast.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/cryptic-jungle/Elementz Of Noize - Chillin' On The Funk.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/cryptic-jungle/Elementz Of Noize ft. MC Det - Stick Up!.m4a": {
 "members": 2,
 "nas panel": [
@@ -11229,6 +11813,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/cryptic-jungle/JC ft. D. Natural - For The Jungerlist.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/cryptic-jungle/JL - Desperado.m4a": {
@@ -11253,6 +11843,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: relatives excerpt"
+]
+},
+"second-library/__youtube_archivists/cryptic-jungle/Mainframe - Big Pops' Chinchilla.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/cryptic-jungle/Makai - Beneath The Mask (12＂ Version).m4a": {
@@ -11334,10 +11930,22 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/dfect-dnb/Acid_Lab - Masquerade.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dfect-dnb/Alpha Omega - Landscapes.opus": {
 "members": 2,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/dfect-dnb/Amit - Skull Puncher.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/dfect-dnb/Ancronix - Lightly Salted.m4a": {
@@ -11413,6 +12021,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/dfect-dnb/Champa B - Handle Of Reality.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dfect-dnb/Champa B - Out Of Your Head.m4a": {
 "members": 1,
 "nas panel": [
@@ -11425,6 +12039,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/dfect-dnb/DKay & Lee - Extazzy.m4a": {
+"members": 3,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dfect-dnb/DKay & Verse - Off The Rails.m4a": {
 "members": 1,
 "nas panel": [
@@ -11435,6 +12055,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/dfect-dnb/Dom & Hive - Chaos Theory.m4a": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/dfect-dnb/Double O - Blackula.m4a": {
@@ -11465,6 +12091,12 @@
 "members": 2,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/dfect-dnb/Dylan & Facs - Blowpipe.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/dfect-dnb/Dylan - Oracle.opus": {
@@ -11546,6 +12178,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/dfect-dnb/Infamy - Perplexed.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dfect-dnb/Infamy - Rebecca.m4a": {
 "members": 1,
 "nas panel": [
@@ -11589,16 +12227,34 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/dfect-dnb/Junglord - Streets Of Manchester.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dfect-dnb/Kaos & Siren - Pathogen.m4a": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
 ]
 },
+"second-library/__youtube_archivists/dfect-dnb/Kid Lib - Greater Wonders.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dfect-dnb/Kiljoy - Ghosts Of Old.m4a": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: relatives excerpt"
+]
+},
+"second-library/__youtube_archivists/dfect-dnb/Krusha & Tek Infektion - Violent Content.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/dfect-dnb/Kryptic Minds & Leon Switch - More Like You (Unknown Error RMX).m4a": {
@@ -11650,6 +12306,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
 ]
 },
+"second-library/__youtube_archivists/dfect-dnb/Matrix - Big Brother (Twisted Individual RMX).m4a": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dfect-dnb/Mechanizm - Killa Amen.m4a": {
 "members": 1,
 "nas panel": [
@@ -11667,6 +12329,12 @@
 "recall panel": [
 "docs/panels/recall-seed-2026.json: held-out draw",
 "work/s33/panels/recall-seed-2026.json: held-out draw"
+]
+},
+"second-library/__youtube_archivists/dfect-dnb/NeuroN KiLLa - Entity.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/dfect-dnb/Newkiller - U 92 (FFF Remix).m4a": {
@@ -11711,6 +12379,12 @@
 "recall panel": [
 "docs/panels/recall-seed-2026.json: indexed draw",
 "work/s33/panels/recall-seed-2026.json: indexed draw"
+]
+},
+"second-library/__youtube_archivists/dfect-dnb/Presha - Mainliner.m4a": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/dfect-dnb/Pressure Rise - Changes (Tech Itch & Decoder RMX).m4a": {
@@ -11821,6 +12495,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/dfect-dnb/Stranjah - Wot U Want.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dfect-dnb/Technical Itch - Extraction.m4a": {
 "members": 1,
 "nas panel": [
@@ -11849,6 +12529,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: relatives excerpt"
+]
+},
+"second-library/__youtube_archivists/dfect-dnb/Total Science - Condor.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/dfect-dnb/Trace & Fresh - Mutated (Version X).m4a": {
@@ -11900,6 +12586,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/dnbfreak0/Current Value - Cybernetic Future.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/dnbfreak0/Hiroyuki Oda - Thirty  (Nhato 'n' Bass Remix).m4a": {
 "members": 1,
 "nas panel": [
@@ -11935,6 +12627,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/easy-t-dnb/DJ SS - Breakbeat Pressure.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/easy-t-dnb/From The Man Like The Pennywise - Suspension Of Disbelief.m4a": {
@@ -11979,6 +12677,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/easy-t-dnb/The Vanguard Project - From Inside.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/error-bat/I：Gor - Absolute True Force.opus": {
 "members": 1,
 "nas panel": [
@@ -12003,6 +12707,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: relatives excerpt"
 ]
 },
+"second-library/__youtube_archivists/hld77777/Dancemaster - Kan U Feel It (Grand Larceny).opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/hld77777/Eze-G & Badd 102 - Dub Exodus.m4a": {
 "members": 1,
 "nas panel": [
@@ -12019,6 +12729,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: relatives excerpt"
+]
+},
+"second-library/__youtube_archivists/hld77777/Ghostrider & Special K - Killin (Saigon).m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/hld77777/Joint Project - Spiritual Guidance (Soapbar).m4a": {
@@ -12087,6 +12803,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/hld77777/X-Clusive - No War Business (Bomb Mix - Strictly Underground Records).m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/i-witness-dnb/Aaliyah - Rock The Boat (Clipz Remix 1).m4a": {
 "members": 1,
 "nas panel": [
@@ -12110,6 +12832,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/i-witness-dnb/Aquasky - Bodyshock Remix.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/i-witness-dnb/Artificial Intelligence - Close.m4a": {
@@ -12186,6 +12914,18 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/i-witness-dnb/Beta 2 & Zero Tolerance - 3rd Bass.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/i-witness-dnb/Beta 2 & Zero Tolerance - The Beaten Track.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/i-witness-dnb/Beta 2 - Sweet As.opus": {
@@ -12447,10 +13187,22 @@
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
 ]
 },
+"second-library/__youtube_archivists/i-witness-dnb/Esc - Nebula Warfare [Premiere].m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/i-witness-dnb/Exocet - Demon Seed (Pacific Edit).opus": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/i-witness-dnb/Flame - The Tube.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/i-witness-dnb/Frenchi ⧸ Proktah - Scarabeus.opus": {
@@ -12526,6 +13278,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: relatives excerpt"
 ]
 },
+"second-library/__youtube_archivists/i-witness-dnb/Kanye West & Jay Z - Niggas In Paris (Sub Zero Drum & Bass Bootleg).opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/i-witness-dnb/Kemal & Rob Data - Star Trails (Synergy Remix).m4a": {
 "members": 1,
 "shared panel": [
@@ -12585,6 +13343,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/i-witness-dnb/M-Zine - Sandee.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/i-witness-dnb/Makai - Beneath The Mask (Alternate Mix).opus": {
 "members": 2,
 "nas panel": [
@@ -12603,7 +13367,8 @@
 "second-library/__youtube_archivists/i-witness-dnb/Mampi Swift - Blaxploitation.opus": {
 "members": 1,
 "nas panel": [
-"work/s109/panels/s109-panel-seed-2100.json: present excerpt"
+"work/s109/panels/s109-panel-seed-2100.json: present excerpt",
+"work/s114/panels/s114-pilot-seed-2149.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/i-witness-dnb/Marky & XRS - LK (Danny Byrd Bootleg).opus": {
@@ -12666,6 +13431,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/i-witness-dnb/Outrage - Route 808.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/i-witness-dnb/P Zeus - Next Chapter [Free].opus": {
@@ -12797,6 +13568,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/i-witness-dnb/Section 63 - Obey [Premiere].opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/i-witness-dnb/Simon Bassline Smith & Drumsound - Beeswax (Teebee Remix).m4a": {
 "members": 2,
 "nas panel": [
@@ -12827,10 +13604,22 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/i-witness-dnb/Survey - Momentum.opus": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/i-witness-dnb/Survival - Keep It Coming.opus": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/i-witness-dnb/The Fix - Rock Stars.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/i-witness-dnb/The Panacea - Dream Vision.m4a": {
@@ -12861,6 +13650,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/i-witness-dnb/Tyr Kohout - Techniverse [Premiere].opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/i-witness-dnb/Universal Project - Tempest.m4a": {
@@ -12928,6 +13723,12 @@
 "recall panel": [
 "docs/panels/recall-seed-2026.json: indexed draw",
 "work/s33/panels/recall-seed-2026.json: indexed draw"
+]
+},
+"second-library/__youtube_archivists/i-witness-dnb/it is Jev - Heat.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/just-another-archivist/E-Z Rollers – Bikini Beach [Good Looking Records – GLR089W ⧸ A] 2013.m4a": {
@@ -13039,6 +13840,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/klaudia-kowol/(Drum'n'Bass) (Drum'n'Bass) Mystif - High Class (Drum'n'Bass) (Drum'n'Bass).m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/klaudia-kowol/(Drum'n'Bass) (Drum'n'Bass) Nec - Squash (Edit) (Drum'n'Bass) (Drum'n'Bass).opus": {
 "members": 1,
 "nas panel": [
@@ -13096,7 +13903,8 @@
 "second-library/__youtube_archivists/klaudia-kowol/(Drum'n'Bass) (Drum'n'Bass) The Junglites - Climax (Drum'n'Bass) (Drum'n'Bass).m4a": {
 "members": 1,
 "nas panel": [
-"work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+"work/s109/panels/s109-panel-seed-2100.json: absent excerpt",
+"work/s114/panels/s114-pilot-seed-2149.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/klaudia-kowol/(Drum'n'Bass) (Drum'n'Bass) Unison – Marine Codes (Drum'n'Bass) (Drum'n'Bass).m4a": {
@@ -13123,6 +13931,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
 ]
 },
+"second-library/__youtube_archivists/klaudia-kowol/Byzar - Avantye.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/klaudia-kowol/Creecha - Eye Balls (741Hz).opus": {
 "members": 1,
 "nas panel": [
@@ -13138,7 +13952,8 @@
 "second-library/__youtube_archivists/klaudia-kowol/Kamikaze - Nn.m4a": {
 "members": 1,
 "nas panel": [
-"work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+"work/s109/panels/s109-panel-seed-2100.json: absent excerpt",
+"work/s114/panels/s114-pilot-seed-2149.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/klaudia-kowol/System & Croix - 1126 - Remaster 2019.opus": {
@@ -13165,6 +13980,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/michal-slabosz/Furious Anger - The Hostage.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/michal-slabosz/Kon.Rad - Mistaken Identity.m4a": {
 "members": 1,
 "dev manifest": [
@@ -13183,6 +14004,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
 ]
 },
+"second-library/__youtube_archivists/michal-slabosz/Specimen A - Somebooty.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/michal-slabosz/The Sect - Acid Storm.m4a": {
 "members": 1,
 "nas panel": [
@@ -13193,6 +14020,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/old-skool-jungle-dnb/Dollar Don Paul - Rough Rider (Mix 2).m4a": {
+"members": 2,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/old-skool-jungle-dnb/Heavyweight - Another World.m4a": {
@@ -13217,6 +14050,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: relatives excerpt"
+]
+},
+"second-library/__youtube_archivists/old-skool-jungle-dnb/Mighty Diamonds - Phenomenon One (Original Ruff).m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/old-skool-jungle-dnb/Mobb Deep Vs Urban Takover - Cool Rock Shook Ones.m4a": {
@@ -13316,10 +14155,22 @@
 "work/s33/panels/recall-seed-2026.json: held-out draw"
 ]
 },
+"second-library/__youtube_archivists/rootzdnb/Dom ft. Rob Playford - Alternate Worlds.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/rootzdnb/Double O - Swordsman.m4a": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/rootzdnb/Es.tereo - Flying Disc.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/rootzdnb/Esc & Askel - Time.opus": {
@@ -13403,6 +14254,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/rootzdnb/Law - Trapped In Paradise.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/rootzdnb/Lenzman ft. Satl - Combo.opus": {
 "members": 1,
 "nas panel": [
@@ -13431,6 +14288,18 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/rootzdnb/Model - Flight.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/rootzdnb/N.Phect - Slith.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/rootzdnb/Nymfo - Pathfinder (Instrumental).opus": {
@@ -13503,6 +14372,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/rootzdnb/Skee Mask - BB Care.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/rootzdnb/Suburban Architecture - Turning Point (4hero Remix).opus": {
@@ -13608,6 +14483,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: relative kept"
 ]
 },
+"second-library/__youtube_archivists/the-hifi-junglist/Bunny Rugs - Rumours (Taxi ⧸ Tabou1 MOV10019 B1) RSD 2016.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/the-hifi-junglist/D Kay & Kasra - Spider (All Sounds Electric - Critical Recordings CRITLP01 E) 2007.opus": {
 "members": 1,
 "nas panel": [
@@ -13672,6 +14553,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/the-hifi-junglist/Orbital - Chime (Oh'Zone Records ZONE 001 A) 1989.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/the-hifi-junglist/Orbital - Omen (12＂) (FFRR FCD 145 track 2) 1990.opus": {
@@ -13790,6 +14677,12 @@
 "work/s33/panels/recall-seed-2026.json: indexed draw"
 ]
 },
+"second-library/__youtube_archivists/unxplored-dnb/Asend & Ultravibe - What Kind Of World (Bad Behaviour Remix).opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/unxplored-dnb/Barcode - New Dance (Jazz Step Mix).m4a": {
 "members": 1,
 "nas panel": [
@@ -13812,6 +14705,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/unxplored-dnb/Cherry Flan - Seduce (Club Mix).opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/unxplored-dnb/DJ 007 - Gal Give Up.m4a": {
@@ -13905,6 +14804,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/unxplored-dnb/Head Hunter - Soundtrack.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/unxplored-dnb/ICR - Shinumade Tatakau.m4a": {
 "members": 1,
 "nas panel": [
@@ -13954,6 +14859,12 @@
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
 ]
 },
+"second-library/__youtube_archivists/unxplored-dnb/MA4 - Bull Terrier.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/unxplored-dnb/Majistrate - Fury.opus": {
 "members": 1,
 "nas panel": [
@@ -13982,6 +14893,12 @@
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/unxplored-dnb/Oscar Da Grouch - Jungle Tools Version 3.5 - B4.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/unxplored-dnb/PCP - Sport'93.m4a": {
@@ -14139,10 +15056,28 @@
 "work/s33/panels/recall-seed-2026.json: indexed draw"
 ]
 },
+"second-library/__youtube_archivists/unxplored-dnb/Zombie - Species War.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
 "second-library/__youtube_archivists/weedsurfer/Absurd - Rape.m4a": {
 "members": 1,
 "nas panel": [
 "work/s109/panels/s109-panel-seed-2100.json: absent excerpt"
+]
+},
+"second-library/__youtube_archivists/weedsurfer/Bulletproof & Riddle - Mindframe.opus": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
+]
+},
+"second-library/__youtube_archivists/weedsurfer/Cause 4 Concern - Lifelike.m4a": {
+"members": 1,
+"nas panel": [
+"work/s114/panels/s114-panel-seed-2140.json: present excerpt"
 ]
 },
 "second-library/__youtube_archivists/weedsurfer/Flame + XZ32 + Atom - Breakbone  (Flame VIP).m4a": {

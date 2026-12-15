@@ -368,3 +368,9 @@ come from the YouTube archivists' folders, 8 from the scene releases,
   `work/s114/panel/reports/`, chain lines `work/s114/panel/chains/`.
 - Done by 07:39: the review of the scorer and the registration (D9).
 - Renders done 07:34-07:39; the two queues started 07:39.
+- From 07:40: `work/s114/final-a1.sh` under tmux `s114-final1`:
+  `scripts/check.sh` (log `work/s114/logs/check-1.log`) beside
+  `regress session-78-linux --strict` under the lock
+  (`regress-262-1.log`), build `s114-b`. `final-a2.sh` (the slice
+  repeated with `s114-b`, then `regress session-78-linux-nas --strict`)
+  waits for the panel runs.
