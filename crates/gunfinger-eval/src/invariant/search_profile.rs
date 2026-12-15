@@ -62,28 +62,14 @@ pub fn path_in(work: &Path) -> PathBuf {
     work.join("search-profile.json")
 }
 
-/// Whether `path` names the file `write_if_probed` writes in `work`,
-/// however either is spelled (`..`, symbolic links).
-pub fn is_written_to(work: &Path, path: &Path) -> bool {
-    let profile = path_in(work);
-    path == profile || resolved(path).is_some_and(|path| Some(path) == resolved(&profile))
-}
-
-/// `path` with every link and `..` resolved: the file itself when it
-/// exists, otherwise its directory's resolved path and its name.
-fn resolved(path: &Path) -> Option<PathBuf> {
-    if let Ok(full) = std::fs::canonicalize(path) {
-        return Some(full);
+/// Whether `a` and `b` name one existing file, however each is spelled
+/// (links, `..`, letter case on a volume that ignores it).
+fn same_file(a: &Path, b: &Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    match (std::fs::metadata(a), std::fs::metadata(b)) {
+        (Ok(a), Ok(b)) => a.dev() == b.dev() && a.ino() == b.ino(),
+        _ => false,
     }
-    let directory = match path.parent() {
-        Some(parent) if !parent.as_os_str().is_empty() => parent,
-        _ => Path::new("."),
-    };
-    Some(
-        std::fs::canonicalize(directory)
-            .ok()?
-            .join(path.file_name()?),
-    )
 }
 
 /// Writes what the probes counted since the last `probe::take` to
@@ -91,11 +77,19 @@ fn resolved(path: &Path) -> Option<PathBuf> {
 /// counted; does nothing in any other build. A command's searches add to
 /// one total, so a sweep's file holds the profile and census of all its
 /// queries; `invariant-nas cost` takes the total after each query and
-/// keeps its profiles in its report, so it leaves nothing to write.
-pub fn write_if_probed(work: &Path) -> Result<(), String> {
+/// keeps its profiles in its report, so it leaves nothing to write. It
+/// refuses to write over `chain_windows`, the file of `--chain-windows`.
+pub fn write_if_probed(work: &Path, chain_windows: Option<&Path>) -> Result<(), String> {
     match probe::take() {
         Some(profile) if profile.count(Counter::Fingerprints) > 0 => {
-            write_json(&path_in(work), &StageProfile::of(&profile))
+            let path = path_in(work);
+            if chain_windows.is_some_and(|chains| same_file(&path, chains)) {
+                return Err(format!(
+                    "{} is the file of --chain-windows; the search profile was not written",
+                    path.display()
+                ));
+            }
+            write_json(&path, &StageProfile::of(&profile))
         }
         _ => Ok(()),
     }
@@ -106,20 +100,23 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_profile_is_recognised_however_it_is_spelled() {
-        let base = std::env::temp_dir().join(format!("gunfinger-profile-{}", std::process::id()));
-        let work = base.join("run");
-        let _ = std::fs::remove_dir_all(&base);
-        std::fs::create_dir_all(&work).unwrap();
-        std::os::unix::fs::symlink(&work, base.join("link")).unwrap();
-        assert!(is_written_to(&work, &work.join("search-profile.json")));
-        assert!(is_written_to(
-            &work,
-            &base.join("run/../run/search-profile.json")
-        ));
-        assert!(is_written_to(&work, &base.join("link/search-profile.json")));
-        assert!(!is_written_to(&work, &work.join("chains.jsonl")));
-        assert!(!is_written_to(&work, &base.join("search-profile.json")));
+    fn one_file_is_recognised_however_it_is_reached() {
+        let base = std::env::temp_dir()
+            .canonicalize()
+            .unwrap()
+            .join(format!("gunfinger-profile-{}", std::process::id()));
+        std::fs::create_dir_all(base.join("run")).unwrap();
+        let chains = base.join("run/chains.jsonl");
+        std::fs::write(&chains, "").unwrap();
+        std::fs::write(base.join("run/other.jsonl"), "").unwrap();
+        std::os::unix::fs::symlink(&chains, base.join("run/search-profile.json")).unwrap();
+        let checks = [
+            same_file(&base.join("run/search-profile.json"), &chains),
+            same_file(&base.join("run/../run/chains.jsonl"), &chains),
+            !same_file(&base.join("run/other.jsonl"), &chains),
+            !same_file(&base.join("run/absent.json"), &chains),
+        ];
         std::fs::remove_dir_all(&base).unwrap();
+        assert_eq!(checks, [true; 4]);
     }
 }

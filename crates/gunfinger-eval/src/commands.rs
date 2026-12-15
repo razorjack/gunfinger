@@ -660,7 +660,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         crate::positions::write();
     }
     if let Some(path) = &harness.search.chain_windows {
-        if probe::ENABLED && search_profile::is_written_to(&harness.paths.work, path) {
+        if probe::ENABLED && *path == search_profile::path_in(&harness.paths.work) {
             return Err(format!(
                 "{} is where this build writes its search profile; give --chain-windows another file",
                 path.display()
@@ -718,7 +718,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
     }?;
     // The probes' total over the command's searches, in a build with them.
-    search_profile::write_if_probed(&harness.paths.work)?;
+    search_profile::write_if_probed(&harness.paths.work, harness.search.chain_windows.as_deref())?;
     crate::chain_windows::finish()
 }
 

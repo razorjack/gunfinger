@@ -247,8 +247,28 @@ difference, however small, drops it.
   claims to narrow (A and B profiled together; the fresh check is K's
   alone; exported chain lines, not every line); every finding taken in
   `f1cbfe2` and 0534.
+- D13 (08:35). The orchestrating thread released the merge at 08:33
+  and changed step 8: merge session 112's branch `s112-union-in-harness`
+  (`29e474f`, which holds master `e2039e6` with sessions 109 and 110)
+  rather than master alone. Merge `4bf1fae`: documents keep every
+  session's text in session order (the design note's 19, 20, 21, 22);
+  code conflicted only in `invariant_scale.rs` (both sides kept). The
+  merge's review (Codex, high) found that a probed run's refusal of a
+  `--chain-windows` path at its profile compared spellings; `32290a8`
+  resolved the paths, its review found cases still missed (letter case,
+  a dangling link, a missing directory before `..`), so the next commit
+  compares file identity (device and inode) when the profile is written
+  and refuses to write over the chain file, keeping the early check by
+  spelling; and that the census cannot test counted-window
+  rules (a limit stated in 0533). Session 112 adds a configuration
+  record to invariant reports, so the merged build's identity runs are
+  compared with the base's and with a build of `29e474f`.
 
 ## Running now
 
-- (08:16) Nothing. Every run is done and written up (0530-0534).
-  Next: `WORK-DONE`, then wait for `MERGE-NOW` (deadline 10:35).
+- (08:40) `s111-merge` (`work/s111/merge-checks.sh`): builds
+  `s111-final` (the merged head) and `s111-s112` (`29e474f`),
+  `scripts/check.sh` (`check-2`), both regressions under the lock, the
+  262-track sweep of seed 2026 and the NAS sweep of seed 2031 with both
+  builds, compared into `work/s111/merged-identity.txt`. Progress:
+  `work/s111/logs/queue.log`.
