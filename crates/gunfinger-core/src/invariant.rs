@@ -328,9 +328,11 @@ pub fn search_traced(
     let timer = probe::start(Stage::Windows);
     let windows = windows_of(fingerprints, profile);
     timer.stop();
+    let gains = probe::line_gains();
     let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
         let mut hits = hits_of(index, fingerprints, *window, options.bucket_limit, &spans);
         let lines = lines::lines(&mut hits, profile, &spans, fit, options.pitch);
+        gains.collect_this_threads();
         probe::flush();
         lines
     })
@@ -344,6 +346,7 @@ pub fn search_traced(
     lines.sort_by_key(|line| (line.asset, line.window));
     let detections = search::traced_detections_of(&lines, Pass::Invariant);
     timer.stop();
+    gains.count_detections(&detections);
     probe::flush();
     detections
 }

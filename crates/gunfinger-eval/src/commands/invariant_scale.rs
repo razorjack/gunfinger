@@ -2,7 +2,6 @@
 //! collection (session 92), beside the ladder's NAS-scale runs.
 
 use std::cell::RefCell;
-use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::time::Instant;
 
@@ -15,6 +14,7 @@ use serde::Serialize;
 use crate::files::write_json;
 use crate::harness::Harness;
 use crate::invariant::scale::{self, Collection, SweepCensus};
+use crate::invariant::search_profile::StageProfile;
 use crate::invariant::{
     self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE, variant,
 };
@@ -513,42 +513,6 @@ struct RangeCost {
     /// build with the feature `search-profile` (`invariant::probe`).
     #[serde(skip_serializing_if = "Option::is_none")]
     one_thread_profile: Option<StageProfile>,
-}
-
-/// `invariant::probe::SearchProfile` by name. The sampled stages are
-/// timed on one alignment in `probe::SAMPLE_EVERY`: their seconds here
-/// are scaled to every alignment.
-#[derive(Serialize)]
-struct StageProfile {
-    seconds: BTreeMap<&'static str, f64>,
-    counts: BTreeMap<&'static str, u64>,
-}
-
-impl StageProfile {
-    fn of(profile: &invariant::probe::SearchProfile) -> StageProfile {
-        use invariant::probe::{Counter, Stage};
-        let sampled = profile.count(Counter::SampledSlopes);
-        let scale = if sampled == 0 {
-            0.0
-        } else {
-            profile.count(Counter::SlopesTried) as f64 / sampled as f64
-        };
-        let seconds = Stage::ALL
-            .iter()
-            .map(|&stage| {
-                let seconds = profile.seconds(stage);
-                match stage {
-                    Stage::FitOffsets | Stage::FitClusters => (stage.name(), seconds * scale),
-                    _ => (stage.name(), seconds),
-                }
-            })
-            .collect();
-        let counts = Counter::ALL
-            .iter()
-            .map(|&counter| (counter.name(), profile.count(counter)))
-            .collect();
-        StageProfile { seconds, counts }
-    }
 }
 
 /// The seed's panel must exist: drawn here, it would be drawn with the

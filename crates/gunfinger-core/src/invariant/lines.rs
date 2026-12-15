@@ -128,7 +128,7 @@ pub(super) fn lines(
             Counter::GroupsOfThree,
             usize::from(left.len() >= MIN_LINE_HITS),
         );
-        for _ in 0..MAX_LINES_PER_ASSET {
+        for sought in 0..MAX_LINES_PER_ASSET {
             // Fewer hits hold no line, at any slope.
             if left.len() < MIN_LINE_HITS {
                 break;
@@ -152,6 +152,7 @@ pub(super) fn lines(
                 &mut offsets,
             );
             timer.stop();
+            count_bands(alignment.as_ref(), &left, sought == 0);
             let Some(alignment) = alignment else {
                 break;
             };
@@ -171,6 +172,46 @@ pub(super) fn lines(
     lines
 }
 
+/// The pitch band census (session 111, step 4b; with the probes only): a
+/// line whose cluster holds a band of more hits than the one it keeps,
+/// and a line sought in vain where a cluster held a band of
+/// `MIN_LINE_HITS`.
+#[cfg(feature = "search-profile")]
+fn count_bands(alignment: Option<&Alignment>, hits: &[Hit], first_of_group: bool) {
+    let widest_seen = probe::take_band();
+    let Some(alignment) = alignment else {
+        if widest_seen >= MIN_LINE_HITS {
+            probe::count(Counter::BandSoughtAcrossThree, 1);
+            probe::count(Counter::BandWindowsAcrossThree, usize::from(first_of_group));
+        }
+        return;
+    };
+    let gain = alignment.widest_band - alignment.members.len();
+    if gain > 0 {
+        probe::count(Counter::BandLinesWider, 1);
+        probe::count(Counter::BandExtraHits, gain);
+        probe::count(
+            match gain {
+                1 => Counter::BandGainOne,
+                2 => Counter::BandGainTwo,
+                3 | 4 => Counter::BandGainThreeToFour,
+                _ => Counter::BandGainFiveOrMore,
+            },
+            1,
+        );
+        let first = &hits[alignment.members[0]];
+        probe::note_line_gain(probe::LineGain {
+            asset: first.asset.0,
+            window: first.window,
+            hits: alignment.members.len() as u32,
+            gain: gain as u32,
+        });
+    }
+}
+
+#[cfg(not(feature = "search-profile"))]
+fn count_bands(_: Option<&Alignment>, _: &[Hit], _: bool) {}
+
 /// Hits lying on one line of slope `slope` with one shift of pitch.
 struct Alignment {
     slope: f64,
@@ -183,6 +224,11 @@ struct Alignment {
     /// How the hits were played, when the pitch rule decided it; otherwise
     /// it is read from the shift.
     playback: Option<Playback>,
+    /// The most hits of the cluster within one band of `2 *
+    /// SHIFT_TOLERANCE_BINS + 1` bins, wherever centred: the pitch band
+    /// census's measure, with the probes only.
+    #[cfg(feature = "search-profile")]
+    widest_band: usize,
 }
 
 impl Alignment {
@@ -473,6 +519,8 @@ fn alignment_among(
         shift_bins: 0,
         spread: 0.0,
         playback,
+        #[cfg(feature = "search-profile")]
+        widest_band: 0,
     };
     let mut end = 0;
     let mut last_end = 0;
@@ -495,7 +543,9 @@ fn alignment_among(
             continue;
         }
         probe::count(Counter::ClustersScored, 1);
-        probe::count(Counter::Allocations, 2);
+        // Two for the shift's filter, and with the probes one for the
+        // census's band.
+        probe::count(Counter::Allocations, 3);
         let found = of_one_shift(hits, &offsets[start..end], speed, playback);
         if found.is_better_than(&best) {
             best = found;
@@ -514,6 +564,10 @@ fn of_one_shift(
     playback: Option<Playback>,
 ) -> Alignment {
     let shift_bins = most_frequent_shift(cluster.iter().map(|&(_, hit)| hits[hit].shift_bins));
+    #[cfg(feature = "search-profile")]
+    let widest_band = widest_band(cluster.iter().map(|&(_, hit)| hits[hit].shift_bins));
+    #[cfg(feature = "search-profile")]
+    probe::note_band(widest_band);
     let aligned: Vec<(f64, usize)> = cluster
         .iter()
         .copied()
@@ -528,7 +582,27 @@ fn of_one_shift(
             _ => 0.0,
         },
         members: aligned.into_iter().map(|(_, hit)| hit).collect(),
+        #[cfg(feature = "search-profile")]
+        widest_band,
     }
+}
+
+#[cfg(any(test, feature = "search-profile"))]
+/// The most of `shifts` that lie within one band of `2 *
+/// SHIFT_TOLERANCE_BINS + 1` bins: the band a line would keep if its
+/// centre were chosen by the hits it holds (the pitch band census).
+fn widest_band(shifts: impl Iterator<Item = i32>) -> usize {
+    let mut sorted: Vec<i32> = shifts.collect();
+    sorted.sort_unstable();
+    let mut widest = 0;
+    let mut first = 0;
+    for last in 0..sorted.len() {
+        while sorted[last] - sorted[first] > 2 * SHIFT_TOLERANCE_BINS {
+            first += 1;
+        }
+        widest = widest.max(last - first + 1);
+    }
+    widest
 }
 
 /// Where a hit puts the reference at query time 0 on a line of slope
@@ -1409,6 +1483,16 @@ mod tests {
         let found = as_before(&hits, &SLOPES);
         let summary: Vec<(u32, f64)> = found.iter().map(|line| (line.hits, line.offset)).collect();
         assert_eq!(summary, [(6, 2500.0), (4, 3000.0), (4, 3500.0)]);
+    }
+
+    #[test]
+    fn the_widest_band_is_counted_wherever_it_is_centred() {
+        // The outside review's case: a band around 10 holds three.
+        assert_eq!(widest_band([0, 9, 10, 11].into_iter()), 3);
+        assert_eq!(widest_band([4, 4, 5, 3, 4].into_iter()), 5);
+        assert_eq!(widest_band([-3, 0, 3, 6].into_iter()), 1);
+        assert_eq!(widest_band([2, 4, 4, 6].into_iter()), 3);
+        assert_eq!(widest_band(std::iter::empty()), 0);
     }
 
     #[test]

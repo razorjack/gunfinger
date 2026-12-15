@@ -14,8 +14,10 @@ mod shared;
 mod sweep;
 
 use clap::Subcommand;
+use gunfinger_core::invariant::probe;
 
 use crate::harness::{Engine, Harness, Ladder};
+use crate::invariant::search_profile;
 use crate::stereo::FrontEnd;
 
 #[derive(Subcommand)]
@@ -608,6 +610,12 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     choose_invariant_variant(harness)?;
     choose_ladder_count(harness, &command)?;
     if let Some(path) = &harness.search.chain_windows {
+        if probe::ENABLED && *path == search_profile::path_in(&harness.paths.work) {
+            return Err(format!(
+                "{} is where this build writes its search profile; give --chain-windows another file",
+                path.display()
+            ));
+        }
         crate::chain_windows::open(path)?;
     }
     match command {
@@ -659,6 +667,8 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
     }?;
+    // The probes' total over the command's searches, in a build with them.
+    search_profile::write_if_probed(&harness.paths.work)?;
     crate::chain_windows::finish()
 }
 

@@ -6,6 +6,7 @@ pub mod in_place;
 pub mod ladder_count;
 pub mod margin;
 pub mod scale;
+pub mod search_profile;
 pub mod specificity;
 pub mod survival;
 pub mod variant;
