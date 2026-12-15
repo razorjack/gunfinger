@@ -316,15 +316,24 @@ run.
   no truth-dependent choice of a candidate and no pairing by order across
   queries was found.
 
+- **D7 (03:00). Control 4 needs two more seen NAS sweeps.** Sweep 2031
+  holds The Nine with its Evol Intent VIP and Bullet Time (Maldini VIP),
+  but neither China Cup nor Cool Rock Stuff. The record's queries of
+  those are sweep 2026 (Aphrodite - Cool Rock Stuff held out, its remix
+  indexed; 0391) and sweep 2073 (both China Cup files held out; session
+  105's panel). Both are rerun at NAS scale for both engines with
+  `--positions` (build `s110-b`), after the scans, one run at a time
+  (`work/s110/nas4.sh`). G has already failed (controls 1 and 2), so
+  step 4 is not run (the registration); this is measurement only.
+- **D8 (03:00). The shared panels' counts use version 1 over 0.80..1.30**
+  (D2); the saved run at the ladder's range gives the same counts (4 of
+  605 results of panel 1 differ, none changes a count).
+
 ## Running now
 
-- tmux `s110-shared`: `work/s110/shared-wide.sh` (version 1 over
-  0.80..1.30 on both shared development panels, build `s110-0`, jobs 8),
-  logs `work/s110/logs/shared-{1,2}-v1w.log`, reports
-  `work/s110/shared-v1w/reports/engine-invariant/speeds-0.80-1.30/library-other/`.
-- tmux `s110-nas`: `work/s110/nas.sh` (NAS sweep 2031 and the three
-  development scans, the ladder and version 1, build `s110-a`, jobs 8),
-  logs `work/s110/logs/nas-*.log`, reports under `work/s110/nas/reports/`.
-- The review of step 2 and 3's code (Codex `gpt-6.2-sol`, high), diff
-  `work/s110/review-1.diff`.
-- Queue log `work/s110/logs/queue.log`.
+- tmux `s110-nas`: `work/s110/nas.sh` (the three development scans
+  left), then tmux `s110-nas4`: `work/s110/nas4.sh` (sweeps 2026 and 2073,
+  both engines); logs `work/s110/logs/nas-*.log`, queue
+  `work/s110/logs/queue.log`, reports under `work/s110/nas/reports/`.
+- Done: the shared panels' runs (`work/s110/shared-v1w/`), NAS sweep
+  2031 (controls 1 and 2 written in 0521).
