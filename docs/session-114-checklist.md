@@ -11,7 +11,7 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 
 ## Steps
 
-- [ ] 2. The harness: conditions with their own speeds (pitch ride,
+- [x] 2. The harness: conditions with their own speeds (pitch ride,
   loud noise, beatmatched blends, key lock, needle skip, plays beyond
   8%), `--conditions`, the ladder's extra rungs recorded; tests; session
   109's panel reproduced byte for byte on a slice; pilot on seen

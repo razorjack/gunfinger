@@ -118,6 +118,11 @@ pub enum Run {
         /// Make the renders and stop.
         #[arg(long)]
         render_only: bool,
+        /// Search only the renders of these conditions (comma-separated
+        /// names of the panel's); every render is still made. The report
+        /// lists them.
+        #[arg(long, value_delimiter = ',', value_name = "NAMES")]
+        conditions: Vec<String>,
     },
     /// Seconds per 30 s query, one query at a time: the analysis on one
     /// thread, the search on one thread and on every job.
@@ -148,6 +153,19 @@ pub fn invariant_nas(
     if args.set_aside_fullest.is_some() && variant::profile().hash.neighbours != Neighbours::None {
         return Err(String::from(
             "--set-aside-fullest limits the one bucket a lookup reads; a design with neighbouring lookups reads several: leave out one or the other",
+        ));
+    }
+    if harness.search.extra_rungs > 0
+        && !matches!(
+            args.run,
+            Run::Panel {
+                ladder_index: Some(_),
+                ..
+            }
+        )
+    {
+        return Err(String::from(
+            "--extra-rungs extends the ladder's rungs: invariant-nas takes it only with panel --ladder-index",
         ));
     }
     if harness.search.ladder_count && !matches!(args.run, Run::Sweep { .. } | Run::Scan { .. }) {
@@ -311,12 +329,14 @@ pub fn invariant_nas(
             collection_root,
             ladder_index,
             render_only,
+            conditions,
         } => {
             let panel_sha256 = crate::digest::of_file(panel)?;
             let panel = Panel::load(panel)?;
             let indexed = collection.indexed_paths();
             panel.check(&indexed)?;
             let renders = panel.renders(&work.join("nas-panel").join(&panel.name))?;
+            nas_panel::of_conditions(&panel, &renders, conditions)?;
             let failures: Vec<String> = map_in_order(&renders, jobs, |render| {
                 nas_panel::render_once(&panel, render, collection_root).err()
             })
@@ -338,6 +358,7 @@ pub fn invariant_nas(
             if *render_only {
                 return Ok(());
             }
+            let renders = nas_panel::of_conditions(&panel, &renders, conditions)?;
             let report = match ladder_index {
                 None => {
                     let built = scale::build(&corpus, &collection, &panel.excluded, jobs)?;
@@ -358,13 +379,26 @@ pub fn invariant_nas(
                     )?
                 }
             };
+            // A search of part of the conditions gets its own name, so that
+            // it never replaces the report of the whole panel.
+            let file = match conditions.len() {
+                0 => format!("panel-{}.json", panel.name),
+                count => format!("panel-{}-{count}-conditions.json", panel.name),
+            };
             let path = match ladder_index {
-                None => reports.join(format!("panel-{}.json", panel.name)),
-                Some(_) => scale::reports_of(work, &collection.name)
-                    .join(format!("panel-{}.json", panel.name)),
+                None => reports.join(file),
+                Some(_) => {
+                    let dir = scale::reports_of(work, &collection.name);
+                    let dir = match harness.search.extra_rungs {
+                        0 => dir,
+                        extra => dir.join(format!("extra-rungs-{extra}")),
+                    };
+                    dir.join(file)
+                }
             };
             let report = PanelReport {
                 panel_sha256,
+                conditions_searched: (!conditions.is_empty()).then(|| conditions.clone()),
                 ..report
             };
             write_json(&path, &report)?;
@@ -443,7 +477,7 @@ pub fn invariant_nas(
 fn panel_on_invariant(
     args: &InvariantNasArgs,
     panel: &Panel,
-    renders: &[Render],
+    renders: &[&Render],
     indexed: &BTreeSet<String>,
     built: &scale::Built,
     jobs: usize,
@@ -481,7 +515,7 @@ fn panel_on_invariant(
             .iter()
             .map(|detection| PanelDetection::of(&index.asset(detection.asset).path, detection))
             .collect();
-        Ok((PanelQuery::of(panel, render, detections), seconds))
+        Ok((PanelQuery::of(panel, render, seconds, detections), seconds))
     });
     let (queries, seconds) = collected(searched)?;
     Ok(PanelReport {
@@ -492,6 +526,8 @@ fn panel_on_invariant(
         rule: gunfinger_core::confidence::Pass::Invariant
             .rule()
             .to_string(),
+        rungs: None,
+        conditions_searched: None,
         indexed_assets: index.assets().len(),
         index_build_seconds: built.build_seconds,
         audit,
@@ -509,7 +545,7 @@ fn panel_on_ladder(
     args: &InvariantNasArgs,
     collection: &Collection,
     panel: &Panel,
-    renders: &[Render],
+    renders: &[&Render],
     indexed: &BTreeSet<String>,
     saved: &Path,
     jobs: usize,
@@ -577,7 +613,7 @@ fn panel_on_ladder(
             .iter()
             .map(|detection| PanelDetection::of(&index.asset(detection.asset).path, detection))
             .collect();
-        Ok((PanelQuery::of(panel, render, detections), seconds))
+        Ok((PanelQuery::of(panel, render, seconds, detections), seconds))
     });
     let (queries, seconds) = collected(searched)?;
     Ok(PanelReport {
@@ -586,12 +622,39 @@ fn panel_on_ladder(
         engine: "ladder",
         configuration: matching.name().unwrap_or_else(|| String::from("default")),
         rule: gunfinger_core::confidence::Pass::Fitted.rule().to_string(),
+        rungs: (harness.search.extra_rungs > 0)
+            .then(|| rungs_label(&rungs, harness.search.extra_rungs)),
+        conditions_searched: None,
         indexed_assets: index.assets().len(),
         index_build_seconds,
         audit,
         mean_search_seconds: seconds,
         queries,
     })
+}
+
+/// The ladder's rungs when `--extra-rungs` extends them: how many, past
+/// either end, the speeds they span and how many rungs of each playback.
+fn rungs_label(rungs: &[gunfinger_core::speed::Rung], extra: u32) -> String {
+    let speeds = |key_locked: bool| -> Vec<f64> {
+        rungs
+            .iter()
+            .filter(|rung| matches!(rung, gunfinger_core::speed::Rung::KeyLocked(_)) == key_locked)
+            .map(|rung| rung.speed().0)
+            .collect()
+    };
+    let span = |speeds: &[f64]| match (speeds.first(), speeds.last()) {
+        (Some(slowest), Some(fastest)) => {
+            format!("{} rungs {slowest:.3}..{fastest:.3}", speeds.len())
+        }
+        _ => String::from("0 rungs"),
+    };
+    format!(
+        "{}; extra-rungs={extra} (past either end); turntable {}; key lock {}",
+        gunfinger_core::speed::design(),
+        span(&speeds(false)),
+        span(&speeds(true))
+    )
 }
 
 /// The queries in order, with the mean of their search seconds.
@@ -790,5 +853,19 @@ fn print_missing(missing: &[String]) {
             "{} of the collection's indexed files have no invariant record and are left out, such as {first}",
             missing.len()
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::harness::Ladder;
+
+    #[test]
+    fn the_extra_rungs_are_named_with_the_speeds_they_span() {
+        let label = rungs_label(&Ladder::Both.rungs(55), 55);
+        assert!(label.ends_with(
+            "extra-rungs=55 (past either end); turntable 151 rungs 0.700..1.300; key lock 151 rungs 0.700..1.300"
+        ));
     }
 }

@@ -47,9 +47,9 @@ const HELD_OUT: usize = 10;
 /// native speed, both between rungs.
 pub(crate) const BASE_SPEEDS: [f64; 2] = [0.95, 1.03];
 /// Seconds of source skipped by the needle at mid-excerpt.
-const SKIP_SECONDS: f64 = 2.0;
+pub(crate) const SKIP_SECONDS: f64 = 2.0;
 /// The pitch ride: speed rises by this much over the excerpt.
-const RAMP: f64 = 0.02;
+pub(crate) const RAMP: f64 = 0.02;
 /// A ride inside the excerpt (`Condition::Ride`) changes the speed over
 /// this long, as the short ramps that lose a side of a long play do
 /// (experiment 0176).
@@ -935,7 +935,7 @@ fn wow(source: &Path, start: f64, speed: f64, hz: f64) -> Result<Vec<f32>, Strin
 /// would take the partner more than `PARTNER_RANGE` from its native speed,
 /// it plays at the excerpt's `speed` unmatched, as in `Blend`; stderr says
 /// so, naming the query by `label`.
-fn beatmatched_partner(
+pub(crate) fn beatmatched_partner(
     samples: &[f32],
     (source, start): (&Path, f64),
     speed: f64,
@@ -1059,7 +1059,7 @@ fn delayed(samples: &[f32], by: usize) -> Vec<f32> {
 
 /// Pink noise (Paul Kellet's economy filter over white noise) at `snr_db`
 /// below the music's RMS level.
-fn with_noise(samples: &[f32], snr_db: f64, rng: &mut Rng) -> Vec<f32> {
+pub(crate) fn with_noise(samples: &[f32], snr_db: f64, rng: &mut Rng) -> Vec<f32> {
     let (mut b0, mut b1, mut b2) = (0.0, 0.0, 0.0);
     let noise: Vec<f64> = (0..samples.len())
         .map(|_| {
@@ -1119,7 +1119,7 @@ fn replaced(samples: &[f32], speech: &[f32], span: (f64, f64)) -> Vec<f32> {
 }
 
 /// The needle jumps forward `SKIP_SECONDS` of output at mid-excerpt.
-fn skip(longer: &[f32]) -> Vec<f32> {
+pub(crate) fn skip(longer: &[f32]) -> Vec<f32> {
     let middle = seconds_to_index(EXCERPT_SECONDS / 2.0);
     let jump = seconds_to_index(SKIP_SECONDS);
     longer[..middle]
@@ -1132,7 +1132,7 @@ fn skip(longer: &[f32]) -> Vec<f32> {
 /// Native-speed audio played with a speed rising linearly from `from` to
 /// `to` over the excerpt: output time `t` holds source time
 /// `from * t + (to - from) * t^2 / (2 T)`.
-fn ramp(native: &[f32], from: f64, to: f64) -> Vec<f32> {
+pub(crate) fn ramp(native: &[f32], from: f64, to: f64) -> Vec<f32> {
     resampled(native, |t| {
         from * t + (to - from) * t * t / (2.0 * EXCERPT_SECONDS)
     })

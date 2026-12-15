@@ -125,7 +125,192 @@ Rules for this session:
 
 ## Decisions
 
-(Each decision is added here as it is taken.)
+- **D1. The ledger and the draw's exclusions.** `query_ledger.py
+  ledger` rerun at 07:10 into `work/s114/ledger-start/` lists the same
+  1,084 exposed clusters as session 109's final ledger (sessions 110,
+  111 and 113 added only sweep panels of corpus recordings, already
+  exposed). The draw reads that ledger (`--exposed`); the panel file
+  records it (`exposed_from`). Session 109's rules of eligibility
+  (brief 109, D3) apply unchanged: one excerpt of 30 s per cluster,
+  starting uniformly between 15% of the file and 85% less 30 s.
+- **D2. The conditions, each `robust`'s recipe under its own name**
+  (`robust.rs`; the panel renders them through the same functions,
+  made visible to the crate, with no change to `robust`'s behaviour):
+  `control`; `pitch-ride-2pct` (`Ramp`: native-speed audio resampled so
+  that the speed rises linearly from the base speed to 2% above it over
+  the 30 s); `pink-noise-snr-0db` (the loud level of 0307, where the
+  invariant engine answered 12 of 80 and the ladder none; the noise is
+  seeded by the panel's seed XOR the excerpt's number shifted by 8, as
+  `robust` seeds it with its own seed); `beatmatched-0db` and
+  `beatmatched--6db` (`robust` offers beatmatching, so the blends are
+  beatmatched: the partner is the next excerpt of the panel, brought to
+  the excerpt's tempo with its beats on the excerpt's, or played at the
+  excerpt's speed unmatched where no tempo is found, as `robust` does);
+  `needle-skip-2s` (2 s of output dropped at mid-excerpt); `key-lock-5pct`
+  and `key-lock+5pct` (`atempo` at 0.95 and 1.05, `robust`'s key lock);
+  and beyond 8%, `speed-15pct`, `speed-10pct`, `speed+10pct`,
+  `speed+15pct` (turntable, `robust`'s `Speed`) and `key-lock-15pct`,
+  `key-lock-10pct`, `key-lock+10pct`, `key-lock+15pct`. Every condition
+  except the key-locked and turntable plays is rendered at `robust`'s
+  base speeds, 0.95 and 1.03 (a pitch ride from 0.95 to 0.97 and from
+  1.03 to 1.05, inside the default range); those plays at their own
+  speed only. 22 queries per excerpt: 14 inside 0.92-1.08, 8 beyond.
+  Every render is encoded as MP3 at 128 kbit/s after the limiter, as
+  session 109's. What had to be added: the panel's parsing, rendering
+  and checks of these names (an own speed must lie in -20%..+30%, the
+  widest range searched), the panel's `seed` for the noise, and nothing
+  in `robust` beyond visibility.
+- **D3. The systems.** Version 1 (`query-dense`, quota 20) on the
+  default range, searching the 14 inside queries of each excerpt
+  (`--conditions`, the report lists them); version 1 with
+  `--invariant-speeds 0.80..1.30` on all 22; both with
+  `--chain-windows`, scored under R50, A58 and U ("A58 or T3-44") from
+  the same detections. The ladder's default matcher (both ladders, 82
+  rungs) on all 22. The ladder with `--extra-rungs 55` (both ladders
+  extended symmetrically to 0.70..1.30, 302 rungs; its slow side
+  reaches 0.70, past the invariant engine's 0.80) on its saved NAS
+  index, read as it is: the rungs change only the query's analysis.
+  The panel command passed `--extra-rungs` to the ladder's matcher
+  already; the report now records the rungs (`rungs`) and goes to
+  `extra-rungs-55/` beside the default ladder's, and `invariant-nas`
+  refuses `--extra-rungs` anywhere but `panel --ladder-index`.
+- **D4. Seconds per query.** Each query's report row now records its
+  analysis and search seconds (`search_seconds`, decoding left out, as
+  the mean already was), so that the costs can be compared on the same
+  queries when two systems searched different parts of the panel.
+- **D5. The byte-for-byte check** (step 2): session 109's panel cut to
+  its first 4 present excerpts (32 queries, `work/s114/check/slice.json`)
+  rendered and searched by build `s109-final` and build `s114-a`, each
+  in its own work directory: renders compared by SHA-256, reports and
+  chain lines compared after removing the fields that record time
+  (`index_build_seconds`, `mean_search_seconds`, the new
+  `search_seconds`) and the work directory's prefix in render paths.
+  Result (07:22, `work/s114/check/compare.txt`): 32 of 32 renders
+  identical, both reports and the 32 chain lines identical apart from
+  those fields; the only new field in a row is `search_seconds`.
+- **D6. The pilot** (seen recordings: `nas_panel.py pilot --design
+  s114 --seed 2149 --present 4`, 4 exposed clusters with no corpus
+  file, 88 queries; build `s114-a`, 6 jobs per run, two runs at once,
+  load average 55-65). Seconds of analysis and search per query (mean
+  over the run's queries, each query on one thread) and wall time:
+  the ladder 7.49 s (2:11 wall), the ladder with 55 extra rungs 30.51 s
+  (8:44, 4.1 times the default ladder), version 1 on 0.80..1.30 14.64 s
+  (8:04, index 243 s). Every condition rendered; one excerpt's partner
+  could not be beatmatched (164 and 136 bpm) and played unmatched, as
+  `robust` does. Projected for 100 clusters with 12 jobs (about 0.6
+  times the wall per query of 6 jobs, under this load): version 1 on
+  0.80..1.30 over 2,200 queries about 60 minutes and on the default
+  range over 1,400 about 20, one after the other; the default ladder
+  over 2,200 about 30 minutes, and the extended ladder over 2,200 about
+  130, or over the 800 queries beyond 8% about 47.
+- **D7. The size and the first cut.** 100 clusters (the prompt's
+  preferred size). The extended ladder over every condition would end
+  near 10:35, past the write-up, so the cut order's first cut is taken:
+  **the ladder with extra rungs searches only the 8 conditions beyond
+  8%** (`--conditions`, its report lists them). Its comparisons inside
+  the default range are then not judged (the registration says so), and
+  the default ladder is the ladder of the same range there. If both
+  queues end by 09:15, the extended ladder also searches the pitch
+  ride, the noise and the two blends (8 queries per excerpt, about 45
+  minutes), reported as secondary; otherwise not.
+- **D8. The review of the harness code** (Codex `gpt-6.2-sol`, high;
+  no fallback needed): four findings and two notes, all taken before
+  the commit. (1) A search of part of the conditions now writes
+  `panel-<name>-<n>-conditions.json`, so it never replaces a whole
+  panel's report. (2) A draw of another design than session 109's
+  needs `--exposed` (the old ledger is no longer a silent default).
+  (3) A needle skip whose decode is shorter than 17 s is a render error
+  instead of a panic. (4) The panel's condition names must be written
+  as the harness writes them (`speed+010pct` is refused), and
+  `--conditions` is checked before rendering. `rustfmt` applied; the
+  module comment names the conditions' own speeds. The reviewer found
+  every registered recipe matching `robust`, no change to session 109's
+  recipes, order or serialisation apart from `search_seconds`, and the
+  systems on the same render paths. The fixes do not touch the old
+  conditions' renders or the whole panel's report path; the slice check
+  is repeated with the committed build in the final checks.
+
+## The registration (written before the draw of the scored panel)
+
+**The panel.** `nas_panel.py draw --design s114 --seed 2140 --present
+100 --absent 0 --relatives 0 --exposed
+work/s114/ledger-start/ledger.json` into
+`work/s114/panels/s114-panel-seed-2140.json`, run once; its SHA-256 and
+counts are committed before any of its queries is searched, and the
+seed is not changed after it is seen. A present arm only: 100 clusters
+that no panel has used as a query (D1), one excerpt each, 22 queries
+per excerpt (D2).
+
+**The systems** (D3), on the same renders: version 1 on the default
+range (inside conditions; `inv`), version 1 on 0.80..1.30 (all
+conditions; `wide`), each under R50, A58 and U from one run with
+`--chain-windows`; the ladder's default matcher (`ladder`, 82 rungs);
+the ladder with 55 extra rungs (`x55`, 0.70..1.30, 302 rungs). U is
+fixed as the best invariant rule for the paired comparisons (0512: U
+answers at least as many damaged queries as R50 and A58, losing none).
+Scored by `scripts/analysis/engines_panel.py` (reviewed before its
+numbers are read).
+
+**Right, and the groups.** As session 109 fixed them (brief 109, D6):
+a query is right under a system when it has a confident detection of
+group (a) (the played cluster) or (b) (a same-title credit); on a
+blend the partner's recording is `partner`, neither right nor wrong;
+(c) a `different` verdict, (d) anything else, unresolved. Errors are
+counted by group for every system, and every confident (c) and (d)
+detection is listed by name for the user, with no verdict written.
+
+**The margin.** For each family, the difference between U and the
+ladder it is compared with, in percentage points of the family's
+queries (gains less losses, per query; clusters ahead, behind and level
+shown beside). A difference of at least 2 points in the predicted
+direction confirms a directional prediction; at least 2 points the
+other way reverses it; less is "no difference shown". A prediction of
+level is confirmed when the difference is under 2 points either way,
+and reversed (with the side named) otherwise.
+
+**The comparisons.** Inside the default range, two per family: U on
+the default range against the default ladder (the same range,
+0.92-1.08), and U on 0.80..1.30 against the ladder of 0.70..1.30 (the
+same wide range, the ladder's reaching further on the slow side).
+Beyond 8%: U on 0.80..1.30 against the ladder of 0.70..1.30 (the
+primary), and against the default ladder.
+
+**The predictions, from the record** (rows of 0307 at rule 40 on 40
+indexed corpus recordings at 0.95 and 1.03; 0432 on 60 indexed corpus
+recordings; 0503 and 0512 at NAS scale):
+
+| Family (queries per excerpt) | Predicted | From |
+|---|---|---|
+| control (2) | level | 0307: 80 and 80 of 80; 0512: clean 158 (U) against 160 of 160 |
+| pitch ride of 2% (2) | invariant ahead | 0307: 80 against 24 of 80 |
+| pink noise at 0 dB SNR (2) | invariant ahead | 0307: 12 against 0 of 80 |
+| beatmatched blend at 0 dB (2) | ladder ahead | 0307: 20 against 28 of 80 (rule 40); 0503 points the other way on blends at 0 dB (28 for the invariant engine alone against 22 for the pair, rule 50, a fresh seed of corpus recordings), so the record is split and the condition-exact experiment is registered |
+| beatmatched blend at -6 dB (2) | invariant ahead | 0307: 72 against 69 of 80; 0512 (plain blend at -6 dB, NAS scale): U 147 against 138 of 160 |
+| key lock at -5% and +5% (2) | level | 0307: 80 and 80 of 80 |
+| needle skip of 2 s (2) | ladder ahead | 0307: 0 against 31 of 80 |
+| turntable at -15, -10, +10, +15% (4) | ladder of 0.70..1.30 ahead | 0432 at these four speeds: 240 against 235 of 240 for version 1 (2.1 points) |
+| key lock at -15, -10, +10, +15% (4) | level against the ladder of 0.70..1.30 | 0432 at these four speeds: 223 (ladder) against 224 of 240 (version 1) |
+| both families beyond 8%, against the default ladder | invariant ahead | 0503: NAS seed 2091 (turntable, +-10..30%), the default ladder 20 of 480 against version 1's 460 |
+
+Inside the default range the same direction is predicted for both
+comparisons: the extra rungs lie outside the speeds these renders were
+played at, and 0514 found version 1's confident detections inside the
+range unchanged on 0.80..1.30.
+
+**What each outcome means.** A family confirmed for the invariant
+engine against the ladder of the same range is a condition where the
+second engine adds answers that more rungs do not. A family confirmed
+for the ladder, or reversed against the invariant engine, is a
+condition where the second engine adds nothing. Level families say the
+second engine is not needed there. The costs (seconds of analysis and
+search per query, from the reports, on a shared machine) are reported
+beside, with what each system searched. No default changes.
+
+**Sizes and cuts** (from the pilot, D6 and D7): 100 clusters, 2,200
+queries. The first cut of the prompt's order is taken: the ladder with
+extra rungs searches the 8 conditions beyond 8% only (800 queries), so
+the comparison of U on 0.80..1.30 against it inside the default range
+is not judged unless the secondary run of D7 happens. No other cut.
 
 ## Running now
 

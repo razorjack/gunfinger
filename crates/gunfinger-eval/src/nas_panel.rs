@@ -5,7 +5,8 @@
 //! index leaves out. Three arms: `present` (the recording stays in the
 //! index), `absent` (its whole cluster is left out) and `relatives` (its
 //! cluster is left out and its related versions stay). Every excerpt is
-//! played under each of the panel's conditions at each of its speeds. The
+//! played under each of the panel's conditions at each of its speeds, or
+//! at the condition's own speed where it sets one (brief 114). The
 //! report lists every detection with its hits and windows; scoring by
 //! clusters, titles and relations is left to the analysis script, which
 //! reads the panel file's own fields beside these.
@@ -21,7 +22,10 @@ use serde::{Deserialize, Serialize};
 use crate::files::read_json;
 use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::render::{self, Encoding, Playback, Recipe, encode, limited, render_samples};
-use crate::robust::{HIGH_PASS_1K, clipped, mixed};
+use crate::rng::Rng;
+use crate::robust::{
+    HIGH_PASS_1K, RAMP, SKIP_SECONDS, beatmatched_partner, clipped, mixed, ramp, skip, with_noise,
+};
 use crate::sweep::EXCERPT_SECONDS;
 
 /// The panel file, as the draw wrote it. Fields the harness does not read
@@ -29,6 +33,9 @@ use crate::sweep::EXCERPT_SECONDS;
 #[derive(Deserialize)]
 pub struct Panel {
     pub name: String,
+    /// The draw's seed; it also seeds the noise of a noise condition.
+    #[serde(default)]
+    pub seed: Option<u64>,
     pub conditions: Vec<String>,
     pub speeds_percent: Vec<f64>,
     /// Index paths (`second-library/<path>`) left out of the index.
@@ -73,34 +80,76 @@ impl Arm {
     }
 }
 
-/// A condition the excerpt is played under, after the speed change: the
-/// nearest of `robust`'s recipes, rendered the same way.
+/// A condition the excerpt is played under: one of `robust`'s recipes,
+/// under its name, rendered the same way. The key-locked and turntable
+/// plays set their own speed (in percent) and are rendered at it alone;
+/// every other condition is rendered at each of the panel's speeds.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Condition {
     Control,
     Clipping,
     HighPass,
-    Blend { partner_db: i32 },
+    Blend {
+        partner_db: i32,
+    },
+    /// The partner at the excerpt's tempo, its beats on the excerpt's.
+    Beatmatched {
+        partner_db: i32,
+    },
+    /// The speed rises by `RAMP` over the excerpt from the panel's speed.
+    PitchRide,
+    /// Pink noise this far below the excerpt's RMS level.
+    PinkNoise {
+        snr_db: i32,
+    },
+    NeedleSkip,
+    KeyLock {
+        percent: i32,
+    },
+    Turntable {
+        percent: i32,
+    },
 }
 
 impl Condition {
     pub fn parse(name: &str) -> Result<Condition, String> {
-        match name {
-            "control" => Ok(Condition::Control),
-            "clipping-12db" => Ok(Condition::Clipping),
-            "high-pass-1khz" => Ok(Condition::HighPass),
-            _ => name
-                .strip_prefix("blend-")
-                .and_then(|rest| rest.strip_suffix("db"))
+        let level = |prefix: &str, suffix: &str| -> Option<i32> {
+            name.strip_prefix(prefix)
+                .and_then(|rest| rest.strip_suffix(suffix))
                 .and_then(|level| level.parse().ok())
-                .filter(|&partner_db: &i32| partner_db <= 0)
+        };
+        let percent = |prefix: &str| -> Option<i32> {
+            name.strip_prefix(prefix)
+                .and_then(|rest| rest.strip_suffix("pct"))
+                .filter(|number| number.starts_with(['+', '-']))
+                .and_then(|number| number.parse().ok())
+                .filter(|&percent: &i32| percent != 0)
+        };
+        let parsed = match name {
+            "control" => Some(Condition::Control),
+            "clipping-12db" => Some(Condition::Clipping),
+            "high-pass-1khz" => Some(Condition::HighPass),
+            "pitch-ride-2pct" => Some(Condition::PitchRide),
+            "needle-skip-2s" => Some(Condition::NeedleSkip),
+            _ => level("blend-", "db")
+                .filter(|&partner_db| partner_db <= 0)
                 .map(|partner_db| Condition::Blend { partner_db })
-                .ok_or_else(|| {
-                    format!(
-                        "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz and blend-<level>db, the partner's level relative to the excerpt's at most 0 (`robust`'s names: blend--6db, blend-0db)"
-                    )
-                }),
-        }
+                .or_else(|| {
+                    level("beatmatched-", "db")
+                        .filter(|&partner_db| partner_db <= 0)
+                        .map(|partner_db| Condition::Beatmatched { partner_db })
+                })
+                .or_else(|| {
+                    level("pink-noise-snr-", "db").map(|snr_db| Condition::PinkNoise { snr_db })
+                })
+                .or_else(|| percent("key-lock").map(|percent| Condition::KeyLock { percent }))
+                .or_else(|| percent("speed").map(|percent| Condition::Turntable { percent })),
+        };
+        parsed.ok_or_else(|| {
+            format!(
+                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names)"
+            )
+        })
     }
 
     pub fn name(self) -> String {
@@ -109,22 +158,69 @@ impl Condition {
             Condition::Clipping => String::from("clipping-12db"),
             Condition::HighPass => String::from("high-pass-1khz"),
             Condition::Blend { partner_db } => format!("blend-{partner_db}db"),
+            Condition::Beatmatched { partner_db } => format!("beatmatched-{partner_db}db"),
+            Condition::PitchRide => String::from("pitch-ride-2pct"),
+            Condition::PinkNoise { snr_db } => format!("pink-noise-snr-{snr_db}db"),
+            Condition::NeedleSkip => String::from("needle-skip-2s"),
+            Condition::KeyLock { percent } => format!("key-lock{percent:+}pct"),
+            Condition::Turntable { percent } => format!("speed{percent:+}pct"),
+        }
+    }
+
+    /// The speed a key-locked or turntable play sets for itself, in
+    /// percent; the others take the panel's speeds.
+    pub fn own_speed_percent(self) -> Option<f64> {
+        match self {
+            Condition::KeyLock { percent } | Condition::Turntable { percent } => {
+                Some(f64::from(percent))
+            }
+            _ => None,
+        }
+    }
+
+    fn has_partner(self) -> bool {
+        matches!(
+            self,
+            Condition::Blend { .. } | Condition::Beatmatched { .. }
+        )
+    }
+
+    fn playback(self, speed_percent: f64) -> Playback {
+        let ratio = 1.0 + speed_percent / 100.0;
+        match self {
+            Condition::KeyLock { .. } => Playback::KeyLocked(ratio),
+            _ => Playback::Turntable(ratio),
         }
     }
 }
 
-/// The panel's renders lie inside the ladder's range.
+/// The panel's speeds lie inside the ladder's range.
 const MOST_SPEED_PERCENT: f64 = 8.0;
+/// A condition's own speed lies inside the widest range searched,
+/// 0.80..1.30.
+const OWN_SPEED_PERCENT: (f64, f64) = (-20.0, 30.0);
 
 impl Panel {
     pub fn load(path: &Path) -> Result<Panel, String> {
         read_json(path)
     }
 
+    /// The panel's conditions, each under its own name as `name` writes
+    /// it, so that `--conditions` and the renders agree on names.
     pub fn conditions(&self) -> Result<Vec<Condition>, String> {
         self.conditions
             .iter()
-            .map(|name| Condition::parse(name))
+            .map(|name| {
+                let condition = Condition::parse(name)?;
+                if condition.name() == *name {
+                    Ok(condition)
+                } else {
+                    Err(format!(
+                        "the panel names {name}; write it as {}",
+                        condition.name()
+                    ))
+                }
+            })
             .collect()
     }
 
@@ -151,6 +247,31 @@ impl Panel {
         if conditions.is_empty() || self.speeds_percent.is_empty() {
             return Err(String::from("the panel names no condition or no speed"));
         }
+        let names: BTreeSet<String> = conditions.iter().map(|c| c.name()).collect();
+        if names.len() != conditions.len() {
+            return Err(String::from("the panel names a condition twice"));
+        }
+        if let Some(condition) = conditions.iter().find(|condition| {
+            condition
+                .own_speed_percent()
+                .is_some_and(|speed| speed < OWN_SPEED_PERCENT.0 || speed > OWN_SPEED_PERCENT.1)
+        }) {
+            return Err(format!(
+                "the condition {} lies outside {:+}% to {:+}%",
+                condition.name(),
+                OWN_SPEED_PERCENT.0,
+                OWN_SPEED_PERCENT.1
+            ));
+        }
+        if self.seed.is_none()
+            && conditions
+                .iter()
+                .any(|condition| matches!(condition, Condition::PinkNoise { .. }))
+        {
+            return Err(String::from(
+                "the panel's noise condition needs the panel's seed",
+            ));
+        }
         if let Some(speed) = self
             .speeds_percent
             .iter()
@@ -175,9 +296,7 @@ impl Panel {
                 "the panel leaves out {path}, which the collection does not index"
             ));
         }
-        let blends = conditions
-            .iter()
-            .any(|condition| matches!(condition, Condition::Blend { .. }));
+        let blends = conditions.iter().any(|condition| condition.has_partner());
         for (position, excerpt) in self.excerpts.iter().enumerate() {
             if excerpt.number != position {
                 return Err(format!(
@@ -234,14 +353,19 @@ impl Panel {
         Ok(())
     }
 
-    /// Every render: each excerpt under each condition at each speed, in
-    /// that order, at `dir/<condition>/<number>-<speed>.mp3`.
+    /// Every render: each excerpt under each condition at each speed (a
+    /// condition's own speed alone where it sets one), in that order, at
+    /// `dir/<condition>/<number>-<speed>.mp3`.
     pub fn renders(&self, dir: &Path) -> Result<Vec<Render>, String> {
         let conditions = self.conditions()?;
         let mut renders = Vec::new();
         for excerpt in 0..self.excerpts.len() {
             for &condition in &conditions {
-                for &speed_percent in &self.speeds_percent {
+                let speeds = match condition.own_speed_percent() {
+                    Some(speed) => vec![speed],
+                    None => self.speeds_percent.clone(),
+                };
+                for speed_percent in speeds {
                     renders.push(Render {
                         excerpt,
                         condition,
@@ -286,8 +410,8 @@ pub fn source(root: &Path, asset: &str) -> Result<PathBuf, String> {
 pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), String> {
     let excerpt = &panel.excerpts[render.excerpt];
     let main = source(root, &excerpt.asset)?;
-    let partner = match (&excerpt.partner, render.condition) {
-        (Some(partner), Condition::Blend { .. }) => {
+    let partner = match &excerpt.partner {
+        Some(partner) if render.condition.has_partner() => {
             Some((source(root, &partner.asset)?, partner.start_seconds))
         }
         _ => None,
@@ -296,34 +420,69 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
     if let Some((path, _)) = &partner {
         sources.push(path);
     }
-    let steps = format!(
+    let noise_seed = match render.condition {
+        Condition::PinkNoise { .. } => panel.seed.map(|seed| seed ^ ((render.excerpt as u64) << 8)),
+        _ => None,
+    };
+    let mut steps = format!(
         "nas panel {:?} at speed {:?} %, from {:?} s, partner from {:?} s",
         render.condition,
         render.speed_percent,
         excerpt.start_seconds,
         partner.as_ref().map(|(_, start)| *start)
     );
+    if let Some(seed) = noise_seed {
+        steps.push_str(&format!(", noise seed {seed}"));
+    }
     let recipe = Recipe::new(&sources, steps)?;
     render::once(&render.path, &recipe, || {
         if let Some(dir) = render.path.parent() {
             fs::create_dir_all(dir).map_err(|error| error.to_string())?;
         }
-        let playback = Playback::Turntable(1.0 + render.speed_percent / 100.0);
-        let filter = (render.condition == Condition::HighPass).then_some(HIGH_PASS_1K);
-        let samples = render_samples(
-            &main,
-            excerpt.start_seconds,
-            EXCERPT_SECONDS,
-            playback,
-            filter,
-        )?;
+        let speed = 1.0 + render.speed_percent / 100.0;
+        let playback = render.condition.playback(render.speed_percent);
+        let start = excerpt.start_seconds;
+        // As `robust` renders its `Ramp` and `Skip`: the ride resamples
+        // native-speed audio, the skip drops seconds of a longer render.
+        let samples = match render.condition {
+            Condition::PitchRide => {
+                let needed = EXCERPT_SECONDS * (speed + RAMP / 2.0) + 1.0;
+                let native = render_samples(&main, start, needed, Playback::Turntable(1.0), None)?;
+                ramp(&native, speed, speed + RAMP)
+            }
+            Condition::NeedleSkip => {
+                let longer =
+                    render_samples(&main, start, EXCERPT_SECONDS + SKIP_SECONDS, playback, None)?;
+                let seconds = longer.len() as f64 / f64::from(render::RENDER_RATE);
+                if seconds < EXCERPT_SECONDS / 2.0 + SKIP_SECONDS {
+                    return Err(format!(
+                        "excerpt {} decodes to {seconds:.1} s, too short for the needle skip",
+                        render.excerpt
+                    ));
+                }
+                skip(&longer)
+            }
+            condition => {
+                let filter = (condition == Condition::HighPass).then_some(HIGH_PASS_1K);
+                render_samples(&main, start, EXCERPT_SECONDS, playback, filter)?
+            }
+        };
+        let label = format!("{} {:04}", render.condition.name(), render.excerpt);
         let samples = match (render.condition, &partner) {
             (Condition::Clipping, _) => clipped(&samples),
+            (Condition::PinkNoise { snr_db }, _) => {
+                let seed = noise_seed.ok_or("the noise condition needs the panel's seed")?;
+                with_noise(&samples, f64::from(snr_db), &mut Rng::new(seed))
+            }
             (Condition::Blend { partner_db }, Some((path, start))) => {
                 let partner = render_samples(path, *start, EXCERPT_SECONDS, playback, None)?;
                 mixed(&samples, &partner, f64::from(partner_db))
             }
-            (Condition::Blend { .. }, None) => {
+            (Condition::Beatmatched { partner_db }, Some((path, start))) => {
+                let partner = beatmatched_partner(&samples, (path, *start), speed, &label)?;
+                mixed(&samples, &partner, f64::from(partner_db))
+            }
+            (Condition::Blend { .. } | Condition::Beatmatched { .. }, None) => {
                 return Err(format!(
                     "excerpt {} has no partner for the blend",
                     render.excerpt
@@ -407,6 +566,13 @@ pub struct PanelReport {
     /// matcher.
     pub configuration: String,
     pub rule: String,
+    /// The ladder's rungs, when `--extra-rungs` extends them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rungs: Option<String>,
+    /// The conditions searched, when `--conditions` names a part of the
+    /// panel's.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conditions_searched: Option<Vec<String>>,
     pub indexed_assets: usize,
     pub index_build_seconds: f64,
     pub audit: Audit,
@@ -424,6 +590,8 @@ pub struct PanelQuery {
     /// The render searched, which names the query in `--chain-windows`'s
     /// lines.
     pub render: String,
+    /// The query's analysis and search, decoding left out.
+    pub search_seconds: f64,
     /// Every detection, strongest first, as the search returns them.
     pub detections: Vec<PanelDetection>,
 }
@@ -453,7 +621,12 @@ impl PanelDetection {
 }
 
 impl PanelQuery {
-    pub fn of(panel: &Panel, render: &Render, detections: Vec<PanelDetection>) -> PanelQuery {
+    pub fn of(
+        panel: &Panel,
+        render: &Render,
+        search_seconds: f64,
+        detections: Vec<PanelDetection>,
+    ) -> PanelQuery {
         let excerpt = &panel.excerpts[render.excerpt];
         PanelQuery {
             number: excerpt.number,
@@ -462,9 +635,26 @@ impl PanelQuery {
             condition: render.condition.name(),
             speed_percent: render.speed_percent,
             render: render.path.display().to_string(),
+            search_seconds,
             detections,
         }
     }
+}
+
+/// The renders of the conditions `only` names (all when it is empty),
+/// refusing a name the panel does not play.
+pub fn of_conditions<'a>(
+    panel: &Panel,
+    renders: &'a [Render],
+    only: &[String],
+) -> Result<Vec<&'a Render>, String> {
+    if let Some(name) = only.iter().find(|name| !panel.conditions.contains(name)) {
+        return Err(format!("the panel plays no condition {name}"));
+    }
+    Ok(renders
+        .iter()
+        .filter(|render| only.is_empty() || only.contains(&render.condition.name()))
+        .collect())
 }
 
 #[cfg(test)]
@@ -474,6 +664,7 @@ mod tests {
     fn panel(excluded: &[&str], excerpts: Vec<PanelExcerpt>) -> Panel {
         Panel {
             name: String::from("test-panel"),
+            seed: None,
             conditions: vec![String::from("control"), String::from("blend--6db")],
             speeds_percent: vec![-5.0, 4.0],
             excluded: excluded.iter().map(ToString::to_string).collect(),
@@ -521,6 +712,130 @@ mod tests {
         );
         assert!(Condition::parse("blend-6db").is_err());
         assert!(Condition::parse("echo").is_err());
+        for name in [
+            "beatmatched-0db",
+            "beatmatched--6db",
+            "pitch-ride-2pct",
+            "pink-noise-snr-0db",
+            "pink-noise-snr-10db",
+            "needle-skip-2s",
+            "key-lock-5pct",
+            "key-lock+5pct",
+            "key-lock-15pct",
+            "speed+10pct",
+            "speed-15pct",
+        ] {
+            assert_eq!(Condition::parse(name).unwrap().name(), name);
+        }
+        assert_eq!(
+            Condition::parse("key-lock-15pct"),
+            Ok(Condition::KeyLock { percent: -15 })
+        );
+        assert_eq!(
+            Condition::parse("speed+10pct").unwrap().own_speed_percent(),
+            Some(10.0)
+        );
+        assert_eq!(
+            Condition::parse("pitch-ride-2pct")
+                .unwrap()
+                .own_speed_percent(),
+            None
+        );
+        assert!(matches!(
+            Condition::parse("key-lock-5pct").unwrap().playback(-5.0),
+            Playback::KeyLocked(tempo) if (tempo - 0.95).abs() < 1e-12
+        ));
+        assert!(matches!(
+            Condition::parse("speed+15pct").unwrap().playback(15.0),
+            Playback::Turntable(speed) if (speed - 1.15).abs() < 1e-12
+        ));
+        for name in [
+            "beatmatched-6db",
+            "key-lock5pct",
+            "speed+0pct",
+            "speed+2.5pct",
+            "key-lock-x",
+        ] {
+            assert!(Condition::parse(name).is_err(), "{name}");
+        }
+        let mut padded = panel(&[], vec![]);
+        padded.conditions = vec![String::from("speed+010pct")];
+        assert!(
+            padded
+                .check(&indexed(&[]))
+                .unwrap_err()
+                .contains("write it as speed+10pct")
+        );
+    }
+
+    #[test]
+    fn own_speeds_render_once_and_must_lie_in_the_widest_range() {
+        let all = indexed(&[A, B]);
+        let mut wide = panel(
+            &[],
+            vec![
+                excerpt(0, Arm::Present, A, B),
+                excerpt(1, Arm::Present, B, A),
+            ],
+        );
+        wide.conditions = vec![
+            String::from("control"),
+            String::from("key-lock+5pct"),
+            String::from("speed-15pct"),
+            String::from("beatmatched--6db"),
+        ];
+        assert_eq!(wide.check(&all), Ok(()));
+        let renders = wide.renders(Path::new("/r")).unwrap();
+        assert_eq!(renders.len(), 2 * (2 + 1 + 1 + 2));
+        assert_eq!(
+            renders[2].path,
+            Path::new("/r/key-lock+5pct/0000-+5.00.mp3")
+        );
+        assert_eq!(renders[3].path, Path::new("/r/speed-15pct/0000--15.00.mp3"));
+        assert_eq!(renders[3].speed_percent, -15.0);
+        assert_eq!(
+            renders[5].path,
+            Path::new("/r/beatmatched--6db/0000-+4.00.mp3")
+        );
+
+        let mut too_slow = panel(&[], vec![]);
+        too_slow.conditions = vec![String::from("speed-25pct")];
+        assert!(too_slow.check(&all).unwrap_err().contains("outside"));
+
+        let mut twice = panel(&[], vec![]);
+        twice.conditions = vec![String::from("control"), String::from("control")];
+        assert!(twice.check(&all).unwrap_err().contains("twice"));
+
+        let mut noise = panel(&[], vec![]);
+        noise.conditions = vec![String::from("pink-noise-snr-0db")];
+        assert!(noise.check(&all).unwrap_err().contains("seed"));
+        noise.seed = Some(2140);
+        assert_eq!(noise.check(&all), Ok(()));
+
+        let mut beatmatched_alone = panel(&[], vec![excerpt(0, Arm::Present, A, B)]);
+        beatmatched_alone.conditions = vec![String::from("beatmatched-0db")];
+        beatmatched_alone.excerpts[0].partner = None;
+        assert!(
+            beatmatched_alone
+                .check(&all)
+                .unwrap_err()
+                .contains("no partner")
+        );
+    }
+
+    #[test]
+    fn a_part_of_the_conditions_is_searched_by_name() {
+        let mut both = panel(&[], vec![excerpt(0, Arm::Present, A, B)]);
+        both.conditions = vec![String::from("control"), String::from("speed+10pct")];
+        let renders = both.renders(Path::new("/r")).unwrap();
+        assert_eq!(of_conditions(&both, &renders, &[]).unwrap().len(), 3);
+        let fast = of_conditions(&both, &renders, &[String::from("speed+10pct")]).unwrap();
+        assert_eq!(fast.len(), 1);
+        assert_eq!(fast[0].speed_percent, 10.0);
+        assert!(matches!(
+            of_conditions(&both, &renders, &[String::from("echo")]),
+            Err(error) if error.contains("no condition echo")
+        ));
     }
 
     #[test]

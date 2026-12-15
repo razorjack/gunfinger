@@ -44,6 +44,36 @@ MIXED_FOLDER_SHARE = 0.30
 SHARED_PASSAGE = 0.40
 CONDITIONS = ['control', 'clipping-12db', 'high-pass-1khz', 'blend--6db']
 SPEEDS = [-5.0, 4.0]
+# Session 114's design (brief 114, D2): `robust`'s recipes under their
+# names, at `robust`'s base speeds; key-locked and turntable plays at
+# their own speed only.
+DESIGNS = {
+    's109': {'conditions': CONDITIONS, 'speeds': SPEEDS},
+    's114': {
+        'conditions': ['control', 'pitch-ride-2pct', 'pink-noise-snr-0db',
+                       'beatmatched-0db', 'beatmatched--6db', 'needle-skip-2s',
+                       'key-lock-5pct', 'key-lock+5pct',
+                       'speed-15pct', 'speed-10pct', 'speed+10pct', 'speed+15pct',
+                       'key-lock-15pct', 'key-lock-10pct', 'key-lock+10pct', 'key-lock+15pct'],
+        'speeds': [-5.0, 3.0],
+    },
+}
+
+
+def own_speed(condition):
+    """The speed in percent a key-locked or turntable play sets for
+    itself, as the harness reads its name; None for the others."""
+    for prefix in ('key-lock', 'speed'):
+        rest = condition[len(prefix):]
+        if condition.startswith(prefix) and rest[:1] in '+-' and rest.endswith('pct'):
+            return float(rest[:-3])
+    return None
+
+
+def query_plan(conditions, speeds):
+    """(condition, speed) for each query of an excerpt, in render order."""
+    return [(c, v) for c in conditions
+            for v in ([own_speed(c)] if own_speed(c) is not None else speeds)]
 
 
 def ineligible_paths(candidates):
@@ -196,38 +226,45 @@ def draw(seed, sizes, lengths, of, members, exposed, related, ineligible,
     return excerpts, excluded
 
 
-def load_inputs():
+def load_inputs(exposed=EXPOSED):
     lengths = {item['asset']: item['duration_seconds'] for item in ql.read_json(FILES)}
     of, members = ql.load_clusters([os.path.join(ROOT, p) for p in ql.CLUSTER_FILES])
-    ledger = ql.read_json(EXPOSED)
+    ledger = ql.read_json(exposed)
     verdicts = ql.verdict_lines(VERDICTS)
     pairs = ql.read_json(LIBRARY_WIDE_PAIRS)['pairs']
     return lengths, of, members, exposure_kinds(ledger), relations(verdicts, pairs, of)
 
 
 def cmd_draw(args, pilot=False):
-    lengths, of, members, exposed, related = load_inputs()
+    if args.exposed is None and args.design != 's109':
+        sys.exit(f'--design {args.design} needs --exposed: the ledger of its own session')
+    lengths, of, members, exposed, related = load_inputs(args.exposed or EXPOSED)
     ineligible = ineligible_paths(ql.read_json(CANDIDATES_0065))
     sizes = {'present': args.present, 'absent': args.absent, 'relatives': args.relatives}
     excerpts, excluded = draw(args.seed, sizes, lengths, of, members, exposed, related,
                               ineligible, set(lengths), pilot=pilot)
-    name = f"s109-{'pilot' if pilot else 'panel'}-seed-{args.seed}"
+    design = DESIGNS[args.design]
+    name = f"{args.design}-{'pilot' if pilot else 'panel'}-seed-{args.seed}"
     panel = {
         'name': name,
         'seed': args.seed,
         'drawn_by': 'scripts/analysis/nas_panel.py ' + ('pilot' if pilot else 'draw'),
         'sizes': sizes,
-        'conditions': CONDITIONS,
-        'speeds_percent': SPEEDS,
+        'conditions': design['conditions'],
+        'speeds_percent': design['speeds'],
         'excluded': excluded,
         'excerpts': excerpts,
     }
+    if args.design != 's109':
+        panel['design'] = args.design
+        panel['exposed_from'] = os.path.relpath(os.path.abspath(args.exposed), ROOT)
     with open(args.out, 'w') as f:
         json.dump(panel, f, indent=1, ensure_ascii=False)
         f.write('\n')
     counts = {arm: sum(1 for e in excerpts if e['arm'] == arm) for arm in sizes}
+    plan = query_plan(design['conditions'], design['speeds'])
     print(f'{name}: {counts}, {len(excluded)} files left out, '
-          f'{len(excerpts) * len(CONDITIONS) * len(SPEEDS)} queries; wrote {args.out}')
+          f'{len(excerpts) * len(plan)} queries; wrote {args.out}')
 
 
 # Scoring.
@@ -753,6 +790,10 @@ def main(argv=None):
         p.add_argument('--present', type=int, default=3 if name == 'pilot' else 80)
         p.add_argument('--absent', type=int, default=3 if name == 'pilot' else 400)
         p.add_argument('--relatives', type=int, default=0 if name == 'pilot' else 60)
+        p.add_argument('--design', choices=sorted(DESIGNS), default='s109')
+        p.add_argument('--exposed', default=None,
+                       help="the ledger's ledger.json whose clusters the draw leaves out "
+                            "(session 109's by default, for its own design only)")
         p.add_argument('out')
     p = sub.add_parser('score')
     p.add_argument('panel')
