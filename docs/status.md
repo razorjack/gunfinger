@@ -981,8 +981,9 @@ notes "Session 110"; experiments 0520-0523. On branch
   2,838 whole plays against J's 2,379 (0520).
 - On the controls "J or G" accepts related versions that J does not:
   The Nine's Evol Intent VIP on 9 queries of NAS sweep 2031 and 297
-  related files on the shared panels (0521). G ends (0523). No position
-  or speed statistic separates related from right files (0522).
+  acceptances of related files on the shared panels, against clause A
+  alone there (0521). G ends (0523). None of the measured position and
+  speed differences separates related from right files (0522).
 - `--positions` (opt-in) writes each sweep and scan detection's place;
   `scripts/analysis/agreement.py` scores reports by J, G0, G and the
   ceiling. No default changed.

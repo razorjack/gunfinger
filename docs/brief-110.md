@@ -329,6 +329,25 @@ run.
   (D2); the saved run at the ladder's range gives the same counts (4 of
   605 results of panel 1 differ, none changes a count).
 
+- **D9 (05:15). The numbers check** (Codex `gpt-6.2-sol`, high; no
+  usage limit). Every control output and the replay reproduced. Taken:
+  0520's bound states its condition (3 windows of 20 pairs; the plays I
+  finds and J misses); 0521 names each control's build, counts the
+  shared panels' 297 as acceptances (query and file pairs, 20 distinct
+  files), gives the 2 of 440 differing results of panel 2, splits panel
+  2's 33 related rejections (32 by position, 1 by overlap; the 27
+  outside J in We R The Ones, the 6 others J accepts) and panel 1's 9
+  (7, 2), corrects the Alien Girl and -5% details, and adds sweep 2026's
+  35 additions and 12 rejections of right files and sweep 2073's 18
+  under the ceiling; 0522 labels the 60-hit floor of "unsure", says the
+  schedule estimates coverage only, gives the position maxima and limits
+  the timing conclusion to the statistics measured; 0523 counts every
+  rejection by the positions (43 right, 32 related) and the overlap (3,
+  1); the summaries follow. No result or test outcome changes. The
+  reviewer's own replay of the schedule with every ladder detection
+  below confidence is not reported as a number of this session, since
+  no reviewed script computes it.
+
 ## Running now
 
 - tmux `s110-regress1`: `work/s110/regress.sh final1` (both `regress

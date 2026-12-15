@@ -307,12 +307,14 @@ Each session takes the first item it can do without a pending decision.
     review. Its replay on UnmixDB reproduces exactly (2,838 whole plays
     against J's 2,379), but on the controls "J or G" accepts related
     versions J does not: The Nine's Evol Intent VIP on 9 queries of NAS
-    sweep 2031 (ends within 0.017 s) and 297 related files on the shared
-    panels; G ends (0523). No timing statistic separates related from
+    sweep 2031 (ends within 0.017 s) and 297 acceptances of related files
+    on the shared panels (against clause A there); G ends (0523). None of
+    the measured position and speed differences separates related from
     right files (0522); `--positions` (opt-in) and
     `scripts/analysis/agreement.py` stay. On UnmixDB 89% of version 1's
     gains over the ladder lie in the quarter of the audio where the
-    ladder is unsure.
+    ladder holds a detection of 60 hits or more below confidence
+    (coverage only).
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); the user's decision on a product
     use of session 107's joint rule (0505); an opt-in harness rule for
@@ -823,14 +825,15 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   against the search's 7.5-7.9 s. On UnmixDB it adds 11 whole plays
   to the ladder's 2,368 (invariant engine 2,832; 0504).
   *Session 110 (0520-0523):* agreement of the two engines on file
-  and timing (G) failed its registered test: the VIP and 297 related
-  files on the shared panels pass it, because both engines align a
-  related version as closely as the played recording (0521, 0522). A
-  count relative to the query's own pairs is closed for UnmixDB's plays
-  (bounded at 109 of the 528 J misses; 0520). Next: the user's
+  and timing (G) failed its registered test: the VIP and 297
+  acceptances of related files on the shared panels pass it, because
+  both engines align a related version as closely as the played
+  recording (0521, 0522). A count relative to the query's own pairs is
+  closed for UnmixDB's plays (bounded at 109 of the 528 plays I finds
+  and J misses, with 3 windows of 20 pairs; 0520). Next: the user's
   decision on a product use of J (0505 lists what it would need); a
-  second search limited to the stretches where the ladder is unsure
-  (0522); for titles, evidence that differs between versions.
+  second search limited to the stretches where the ladder holds a
+  detection of 60 hits or more below confidence (0522); for titles, evidence that differs between versions.
   Evidence: 0299-0309, 0320, 0330-0335, 0340-0345, 0360-0365, 0380-0383,
   0390-0393, 0410-0413, 0500-0505, 0520-0523; 0001, 0014, 0150.
 

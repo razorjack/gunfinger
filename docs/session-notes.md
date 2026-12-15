@@ -5201,20 +5201,28 @@ review of 2026-12-15 (`work/advice/astra-2026-12-15.md`, untracked).
   of 3,573 whole plays (J 2,379, ceiling 2,907), G's 459 from 77 files,
   483 and 459 of the 485 ladder-possible plays, the pair-share screen's
   95 and its bound of 109; a relative pair count is closed for these
-  plays.
+  plays (109 of the 528 plays I finds and J misses, with 3 windows of
+  20 pairs).
 - G fails its registered test (0521, 0523): "J or G" accepts The Nine
   (Evol Intent VIP) on all nine speeds of NAS sweep 2031 (ends within
-  0.017 s) and 297 related files on the shared panels (with the played
-  file left out, 169 of 419 queries against J's 116); none of group (d)
+  0.017 s) and makes 297 acceptances of related files (20 distinct) on
+  the shared panels, where J is clause A alone (brief D3; with the
+  played file left out, 169 of 419 queries against J's 116); none of group (d)
   on any control. The scans add 2 right entries; sweeps 2026 and 2073
   add nothing related (J already accepts the Cool Rock remix through
   clause A; China Cup's files are same-title credits).
 - The positions rejected right files (repeats, rung edges, drift over
-  long plays) and, on panel 2, related files aligned a phrase apart; no
-  timing statistic separates related from right files (0522).
+  long plays) and, on panel 2, related files aligned a phrase apart or
+  at a different speed; none of the measured position and speed
+  differences separates related from right files (0522).
 - On UnmixDB, 478 of version 1's 539 gains over the ladder (89%) lie
   where the ladder holds a detection of 60 hits or more below
-  confidence, 32,198 s of 126,395 padded (0522).
+  confidence, 32,198 s of 126,395 padded (0522; coverage only, the
+  runtime and recall of a restricted search are not measured).
+
+- Numbers check (Codex `gpt-6.2-sol`, high) before the final commit:
+  every control output reproduced; corrections to wording and counts in
+  0520-0523 and the summaries (brief D9), none to a result.
 
 ### Questions for listening (none answered by agents)
 

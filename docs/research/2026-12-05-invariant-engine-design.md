@@ -809,11 +809,12 @@ control). On UnmixDB's open half, where no related version is
 indexed, the clause adds 459 whole plays to J (0520). On controls
 chosen to break it, it accepts related versions that J does not: The
 Nine's Evol Intent VIP on all nine speeds of NAS sweep 2031, and 297
-related files on the shared panels' development halves, with the
-played file left out on 53 more queries (0521). Where the ladder holds
+acceptances of related files on the shared panels' development halves
+(against the ladder alone there), with the played file left out on 53
+more queries (0521). Where the ladder holds
 a related version at 60 hits or more, both engines align it as closely
-as the played recording; neither the positions nor the speeds separate
-the two (0522).
+as the played recording; none of the position and speed differences
+measured separates the two (0522).
 
 **What it answers.** Agreement tests whether an alignment is real, and
 both engines already establish that. Chance agreement is not the
@@ -824,4 +825,6 @@ as the parts of the named file that the query lacks or the parts of
 the query that the named file lacks, which no count of shared hashes in
 either engine gives. The diagnostic beside it (0522) prices a narrower
 use: most of what version 1 adds lies where the ladder already holds a
-detection below confidence, a quarter of UnmixDB's audio.
+detection of 60 hits or more below confidence, a quarter of UnmixDB's
+audio (coverage; a restricted search's runtime and recall are not
+measured).
