@@ -94,7 +94,10 @@ anything else:
    alignments, and a joint rule; `docs/brief-107.md`,
    `docs/session-107-checklist.md`) and session 108's
    (`docs/brief-108.md`, `docs/session-108-checklist.md`, experiments
-   0485 and up: the union "A58 or T3" on fresh seeds);
+   0485 and up: the union "A58 or T3" on fresh seeds) and session
+   111's (`docs/brief-111.md`, `docs/session-111-checklist.md`,
+   experiments 0530 and up: the search made cheaper with every line,
+   chain and detection unchanged; opt-in probes by stage);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
