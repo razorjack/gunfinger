@@ -350,9 +350,7 @@ run.
 
 ## Running now
 
-- tmux `s110-regress1`: `work/s110/regress.sh final1` (both `regress
-  --strict` under the shared lock, build `s110-b`), logs
-  `work/s110/logs/final1-regress-{262,nas}.log`.
-- The numbers check of 0520-0523 (Codex `gpt-6.2-sol`, high).
-- Done: every control and diagnostic run (`work/s110/logs/queue.log`);
-  `scripts/check.sh` at `64f250f` passed (`work/s110/logs/check-1.log`).
+Nothing. Every run, `scripts/check.sh` and both `regress --strict` runs
+finished (notes "Session 110", "Final checks"). WORK-DONE written at
+05:40; waiting for `work/s110/MERGE-NOW` (by 10:35 at the latest, then
+merge what master holds).
