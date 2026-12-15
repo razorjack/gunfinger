@@ -5287,6 +5287,15 @@ clippy fixes that change no behaviour; digest in `work/s109/build-b.txt`):
   the same as session 98's identity reports (`work/s109/identity.txt`).
 - Stores, the NAS index and the NAS share were only read.
 
+After the merge of master (`3c21ca7`; session 110; MERGE-NOW at 06:19):
+no code conflict, documents kept all in session order, the design
+note's section 19 before session 110's 20. With build `s109-final` of
+the merged head (`work/s109/build-final.txt`): `scripts/check.sh`
+passed (06:22-06:46), and `regress session-78-linux --strict`
+(06:22-06:29) and `regress session-78-linux-nas --strict` (06:46-06:58)
+under the lock gave every report equal to its baseline's apart from
+timing. `s109-b` was deleted.
+
 ### Handoff for the next session
 
 1. Build `work/bin/s109-a/` (the code of `5854be9`, digest in

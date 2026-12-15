@@ -390,3 +390,7 @@ the absent clusters, 69 of the relatives'), 4,320 queries.
 - 05:57: the quota-40 secondary done (1:51:28); both secondaries
   scored (`work/s109/score-q40.*`, `score-wide.*`) and written up in
   0514. The panel's renders deleted after it.
+- 06:06: WORK-DONE (`a120826`). 06:19: MERGE-NOW; master (session
+  110) merged as `3c21ca7`, documents only in conflict. From 06:21
+  `work/s109/final-d.sh` (tmux `s109-final-d`): build `s109-final`,
+  `scripts/check.sh` and both regressions, all passed by 06:58.
