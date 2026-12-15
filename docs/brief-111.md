@@ -235,13 +235,19 @@ difference, however small, drops it.
   B, C and the census, compiled out) without the feature: the code the
   branch ends with. It runs the identity panels and the cost blocks;
   `s111-census` is the same commit with the probes, for step 4b.
+- D11 (06:20). The census finished before the cost blocks, so its
+  experiment is 0533 and the cost table with the fresh seed 2120 is
+  0534 (experiments number in the order written).
 
 ## Running now
 
-- (05:45) Timed: the cost blocks with K (`work/s111/costblocks.sh`:
+- (06:08) Timed: the cost blocks with K (`work/s111/costblocks.sh`:
   bar1, bar2, q40, thr), then the block `chk` of `s111-base` against
   `s111-a` (old arm's arguments), all from `s111-screens`; logs
-  `work/s111/logs/{bar,q40,thr,chk}*`. Untimed: `s111-untimed` (K's
-  identity panels, the census, the fresh seed 2120). Progress:
-  `work/s111/logs/queue.log`. Drafts in the worktree: 0532, design
-  note section 21 (cost to fill).
+  `work/s111/logs/{bar,q40,thr,chk}*`. Untimed: `s111-untimed` (the
+  census at NAS scale, then the fresh seed 2120), then `s111-final`
+  (`work/s111/final.sh`: both regressions under the lock, the identity
+  against session 98's reports into `work/s111/identity.txt`, digests).
+  Progress: `work/s111/logs/queue.log`. The census at 262 tracks is
+  done (`work/s111/census-262/search-profile.json`). Drafts in the
+  worktree: design note section 21 (cost to fill).
