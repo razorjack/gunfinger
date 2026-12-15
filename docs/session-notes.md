@@ -5173,13 +5173,13 @@ before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
 
 ## Session 111
 
-Brief `docs/brief-111.md` (the prompt, the state at the start, the
-bars, the plan, decisions D1-D11), checklist
-`docs/session-111-checklist.md`, experiments 0530-0534. On branch
-`s111-search-cost` from master at `f1c6c8d`, beside sessions 109, 110
-and 112. The machine was shared (load average 55-130 on the other
-cores); timed runs had CPUs 12-15 and 28-31 alone, one-thread searches
-pinned to CPU 13.
+Brief `docs/brief-111.md` (the prompt, the state at the start, the bars,
+the plan, decisions D1-D11), checklist `docs/session-111-checklist.md`,
+experiments 0530-0534. On branch `s111-search-cost` from master at
+`f1c6c8d`, beside sessions 109, 110 and 112. The machine was shared
+(load averages of 55-130 seen with `uptime` on the other cores); timed
+runs had CPUs 12-15 and 28-31 alone, one-thread searches pinned to CPU
+13.
 
 ### What changed
 
@@ -5224,16 +5224,15 @@ pinned to CPU 13.
   `nocny-trans-vertical-2002-08-23`, and the old fit's lines on every
   tie fixture and seeded group. Screens, each on top of the ones before:
   A 0.67 and 0.82 of the search (default range and 0.80..1.30), B 0.62
-  and 0.68, C 0.70 and 0.59. Stopped at C (D9).
+  and 0.67, C 0.70 and 0.59. Stopped at C (D9).
 - The cost (0534; `s111-a` against `s111-K`, two A B B A blocks, one
   thread pinned to CPU 13): over 0.80..1.30 a median of 0.987 s per
   30 s query against 2.995 s (0.330; runs 0.980-1.016 and
   2.848-3.024), bar 0.80, held; over the default range 0.595 s against
   2.065 s, 95th percentile 2.329 s against 5.609 s, held; peak memory
-  5.03 GB for both, held. Beside: quota 40 1.326 s against 4.672 s;
-  8 threads on CPUs 12-15, 0.263 s against 0.857 s and 0.418 s against
-  1.220 s. The machine was shared (load average 55-130 on the other
-  cores).
+  5.15 GB for both, held. Beside: quota 40 1.326 s against 4.672 s;
+  8 jobs on CPUs 12-15, 0.263 s against 0.857 s and 0.418 s against
+  1.220 s.
 - The fresh seed 2120 (0534): K's NAS sweep of version 1 equals the
   base's, report and chain lines (720 searches, 9,991 detections).
 - The time-order bit (0531): equal to "ratio at most 31" for all 8,136
@@ -5289,7 +5288,7 @@ The merge's checks follow when `MERGE-NOW` appears.
 5. Next: nothing the rule work needs; the search now costs about 1 s per
    30 s query at NAS scale over 0.80..1.30. Cuts that keep every answer
    and were not tried: a radix sort of a window's hits by asset (a
-   second buffer of about 65 MB per thread) and each hit's run of
+   second buffer of 20-30 MB per thread on average) and each hit's run of
    slopes stored in the hit. Changes that would alter results (a 6-byte
    posting, a hash without the time-order bit, a second pass, a band
    chosen by support) are listed in the design note's section 21, each

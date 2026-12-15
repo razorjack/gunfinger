@@ -980,8 +980,9 @@ notes "Session 111"; experiments 0530-0534. On branch
   scoring of clusters that cannot win, each slope's hits listed once.
 - Version 1 over 0.80..1.30, one thread, NAS scale: 0.99 s per 30 s
   query against the base's 3.00 s; default range 0.60 s against
-  2.07 s; peak memory unchanged; reports equal to the base's on every
+  2.06 s; peak memory unchanged; reports equal to the base's on every
   seen panel and on the fresh seed 2120 (0534).
-- The hash's time-order bit is the ratio's top half: 24 bits, not 25
+- The hash's time-order bit is set exactly when the ratio's level is at
+  most 31: 24 bits, not 25
   (0531). A pitch band chosen by support would move one NAS-scale
   detection across the rule, a copy of the right recording (0533).

@@ -227,7 +227,9 @@ difference, however small, drops it.
   slope admits, sorted, clusters scanned: the work of trying every
   slope itself), 15-18% in the sort of a window's hits and 12-14% in
   the slope lists. An identity-preserving radix sort by asset would
-  need a second buffer of a window's hits (about 65 MB per thread) for
+  need a second buffer of a window's hits (about 65 MB per thread; the
+  numbers review corrected this at 08:00 to 20-30 MB on average after
+  A, which counts 2.3-3.8 M hits per query over 3-4 windows) for
   a gain of perhaps a twelfth, against bar C3's 5% of memory; storing
   each hit's run of slopes would save part of the lists' 12%. Both go
   to step 5's list; no change D.

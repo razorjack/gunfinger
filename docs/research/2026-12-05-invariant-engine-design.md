@@ -804,13 +804,13 @@ fix (the hits, the alignment on a line, the thresholds) is what any
 reorganisation must leave unchanged. Session 111 profiled the search at
 the NAS collection's size by stage (opt-in probes, the cargo feature
 `search-profile`, compiled out otherwise; 0530) and cut it three times,
-each change checked to give the base's lines, chains and detections on
-every seen panel and the old fit's lines on test groups built for ties
-(0532).
+each change checked to give the base's reports and the chain lines of
+its detections on every seen panel, and every line of the old fit,
+intermediate ones included, on test groups built for ties (0532).
 
 - **Where the time went.** Two thirds to three quarters in the line
   fit, about half of that in collecting and sorting each slope's
-  offsets and half in scoring clusters; a sixth in sorting a window's
+  offsets and half in scoring clusters; 11-18% in sorting a window's
   hits; lookups and chains under 1%. Two thirds of the hits (ladder's
   range; 47% over 0.80..1.30) agree with no slope searched, and 99% of
   the clusters scored hold fewer than 3 hits.
@@ -828,7 +828,7 @@ every seen panel and the old fit's lines on test groups built for ties
 - **The cost** (0534; two A B B A blocks, the machine shared). Version
   1 over 0.80..1.30 on one thread at NAS scale: a 30 s query's search
   0.99 s against the base's 3.00 s (median of run medians); over the
-  default range 0.60 s against 2.07 s, its 95th percentile 0.41 times
+  default range 0.60 s against 2.06 s, its 95th percentile 0.42 times
   the base's; quota 40, 1.33 s against 4.67 s; peak memory unchanged.
   The fit's share stays at 60-65%: what remains is the work of trying
   each slope on the few hits it admits.
@@ -839,14 +839,17 @@ every seen panel and the old fit's lines on test groups built for ties
   and 32: a query at 30-33 reads three or four levels, not five.
 - **The pitch band** (0533, a census on seen sweeps, no change). The
   band of 3 bins with the most hits holds more than the band around
-  the most frequent shift in 5.4% of the lines found at 262 tracks and
-  4.8% at NAS scale, nearly always one hit more; it would move no
+  the most frequent shift in 5.36% of the lines found at 262 tracks and
+  4.75% at NAS scale, nearly always one hit more; it would move no
   detection across the rule at 262 tracks and one at NAS scale (48 to
   50 hits, a copy of the query's own recording).
 - **Not tried, though they keep every answer:** a radix sort of a
-  window's hits by asset (a second buffer of the window's hits, about
-  65 MB per thread, for perhaps a twelfth of the search); each hit's run
-  of slopes stored in the hit (part of the slope lists' eighth).
+  window's hits by asset (a second buffer of a window's hits: 20-30 MB
+  per thread on average after A, which leaves 2.3-3.8 M hits of 28
+  bytes per query over 3-4 windows, and more for the largest windows;
+  if it halved the sort's 15-18% share after C, it would save about a
+  twelfth of the search); each hit's run of slopes stored in the hit
+  (part of the slope lists' eighth).
 - **Changes that would cut more but alter results** (none tried; each
   needs a registration and the protocol's runs): a 6-byte posting
   without the ratio and the anchor's band, read from a directory of

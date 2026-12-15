@@ -6,7 +6,7 @@
 | | 262 tracks, seed 2026 | NAS, seed 2031 |
 |---|--:|--:|
 | (asset, window) groups; lines sought; lines found | 440,979; 408,170; 21,539 | 83,103,749; 72,661,826; 1,906,030 |
-| Lines whose widest band holds more hits | 1,154 (**5.36%**) | 90,510 (**4.75%**) |
+| Lines whose fullest 3-bin band holds more hits | 1,154 (**5.36%**) | 90,510 (**4.75%**) |
 | by 1 hit; 2; 3-4; 5 or more | 1,062; 74; 17; 1 | 86,292; 3,987; 226; 5 |
 | Extra hits in all | 1,270 | 94,983 |
 | Lines sought in vain with a band of 3 hits | 5,111 | 685,435 |
@@ -17,7 +17,7 @@
 | Lines matched to no single detection | 1 | 267 |
 
 - The largest gains in a detection are 5 hits (262: 146 to 151 hits; NAS: 160 and 251, all already confident). Most lines that gain gain one hit.
-- The one NAS detection moved across the rule holds 48 hits in 3 windows; both detections of that size in the run are other files of the query's own title (Ed Rush, Optical & Fierce "Alien Girl" on query 011 at +8%, and Cause 4 Concern "Synergy" on query 015 at +0%), so the band would add a copy of the right recording, not a detection of no known relation.
+- The one NAS detection moved across the rule holds 48 hits in 3 windows; both detections of that size in the run are other files of the query's own title (Ed Rush, Optical & Fierce "Alien Girl" on query 011 at +8%, and Cause 4 Concern "Synergy" on query 015 at +0%), so whichever of the two gained, the band would add a copy of the right recording, not a detection of no known relation (the census cannot tell which, nor what a search with the band rule changed would report).
 - Windows across 3 hits: in 0.77% and 0.59% of all groups no line is found and yet one band holds 3 hits. The 720 searches hold only a few thousand windows of right pairs, so nearly all of the 488,261 at NAS scale belong to chance pairs (0392: about 61 raw hits by chance per pair with hits; this run's census of indexed queries gives a mean of 57.6). A band chosen by support would add chance lines as well as right ones.
 
 **Conclusion.** On seen data a band chosen by support would hold more hits in about 5% of the lines found, nearly always one more; it would move no detection across the rule at 262 tracks and one at NAS scale, a copy of the right recording. The gain is small and the cost in chance lines is unmeasured, so a registered variant would need the chance side (class (iii) maxima) before it could help. Rests on 79 distinct recordings at 262 tracks and 79 at NAS scale (each sweep's 80 files).
