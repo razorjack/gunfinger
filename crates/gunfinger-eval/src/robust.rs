@@ -32,7 +32,7 @@ use crate::render::{
     render_stereo_samples, rms,
 };
 use crate::rng::Rng;
-use crate::scoring::Level;
+use crate::scoring::{CountedWindows, Level, counted_record};
 use crate::stereo::{FrontEnd, QueryAudio, QueryChannels, decode_stereo, side_to_mid_db};
 use crate::sweep::{Draw, EXCERPT_SECONDS, Plan};
 use crate::tempo::{ENVELOPE_RATE, beat_period, best_lag, onset_envelope};
@@ -422,6 +422,10 @@ pub struct WrongFound {
     pub level: Level,
     pub hits: u32,
     pub windows: u32,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 /// A detection of a robust query with the peak verifier's measures.
@@ -438,6 +442,10 @@ pub struct RobustFound {
     /// detection's alignment (`invariant::ladder_count`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ladder_count: Option<LadderCount>,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -572,6 +580,7 @@ pub fn run(
                 speed: detection.speed.0,
                 verified,
                 ladder_count,
+                counted: counted_record(&detection.evidence),
             };
             if let Some(verifier) = &verifier {
                 result.verified.push(found(
@@ -685,6 +694,7 @@ fn count(
                 level: level.into(),
                 hits: detection.evidence.hits,
                 windows: detection.evidence.windows,
+                counted: counted_record(&detection.evidence),
             })
         }
     }

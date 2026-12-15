@@ -334,11 +334,11 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
 ];
 
 /// The commands that run the invariant engine under `--engine invariant`
-/// (ADR 0026; `seconds` reads the reports it wrote). The engine's own
+/// (ADR 0026; `seconds` and `rescore` read the reports it wrote). The engine's own
 /// commands (`invariant-store`, `invariant-stats`, `event-density`,
 /// `event-survival`, `invariant-nas`) take no
 /// engine.
-const ENGINE_COMMANDS: [&str; 9] = [
+const ENGINE_COMMANDS: [&str; 10] = [
     "sweep",
     "scan",
     "query-cost",
@@ -347,6 +347,7 @@ const ENGINE_COMMANDS: [&str; 9] = [
     "mixes",
     "external-mixes",
     "seconds",
+    "rescore",
     "shared",
 ];
 
@@ -568,7 +569,7 @@ fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
         None => None,
     };
     let rule = match &harness.search.invariant_rule {
-        Some(text) => Some(crate::invariant::variant::rule(text)?),
+        Some(text) => Some(crate::invariant::variant::given_rule(text)?),
         None => None,
     };
     if let Some(text) = &harness.search.invariant_speeds {

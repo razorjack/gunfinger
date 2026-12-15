@@ -20,7 +20,10 @@ A CONFIG marked `"fresh": true` is evaluated only under its registered
 settings. Standard library only; reads reports, writes nothing.
 
 Scaled hits a_i = h_i x 20 / quota per line of the chain, A their sum,
-P = end_seconds - start_seconds.
+P = end_seconds - start_seconds. A58 and T3 (and so AT) are decided in
+exact arithmetic, as the harness's `--invariant-rule a58-or-t3-44`
+decides them: a window counts when 4 x h_i >= quota, and a sum of hits
+H reaches S scaled hits when 20 x H >= S x quota.
   B    hits >= the configuration's own rule, in 3 windows
   A58  A >= 58, in 3 windows
   W3   the third-strongest window's a_i >= w
@@ -38,6 +41,7 @@ speed). Mixes rows have no such list.
 """
 import json
 import math
+from fractions import Fraction
 import os
 import re
 import sys
@@ -99,6 +103,12 @@ def statistic(cand, det, quota):
     raise ValueError(cand)
 
 
+def reaches(hits, setting, quota):
+    """Whether hits x 20 / quota reaches `setting` scaled hits, by
+    cross-multiplication in exact rationals (the harness's `Union`)."""
+    return 20 * hits >= Fraction(setting) * quota
+
+
 def passes(cand, setting, det, quota, own):
     if cand == 'B':
         return det['windows'] >= 3 and det['hits'] >= own
@@ -106,6 +116,11 @@ def passes(cand, setting, det, quota, own):
         return passes('T3', setting['T3'], det, quota, own) or passes('W2', setting['W2'], det, quota, own)
     if cand == 'AT':
         return passes('A58', 58, det, quota, own) or passes('T3', setting, det, quota, own)
+    if cand == 'A58':
+        return len(det['lines']) >= 3 and reaches(sum(det['lines']), setting, quota)
+    if cand == 'T3':
+        counted = [h for h in det['lines'] if 4 * h >= quota]
+        return len(counted) >= 3 and reaches(sum(counted), setting, quota)
     s = statistic(cand, det, quota)
     return s > 0 and s >= setting - 1e-9
 

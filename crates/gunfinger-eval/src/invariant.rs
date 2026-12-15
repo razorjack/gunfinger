@@ -32,7 +32,7 @@ use crate::clusters::Clusters;
 use crate::manifest::{Referable, Set, load_set};
 use crate::rng::Rng;
 use crate::scan::{LeaveOut, left_out};
-use crate::scoring::{Found, score, unmatched};
+use crate::scoring::{CountedWindows, Found, counted_record, score, unmatched};
 use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, Speeds, SweepReport};
 use crate::titles::SameTitles;
 use ladder_count::LadderCount;
@@ -601,6 +601,7 @@ fn answer(
     let fingerprints = invariant::fingerprints(&events, front_end.profile());
     let detections = crate::chain_windows::record(
         index.assets(),
+        front_end.profile().hash.quota,
         invariant::search_traced(index, &fingerprints, front_end.profile(), search, jobs),
     );
     Answer {
@@ -800,9 +801,7 @@ pub fn sweep_on(
     Ok(InvariantSweep {
         design: variant::design_label(),
         profile: variant::profile_label(),
-        rule: gunfinger_core::confidence::Pass::Invariant
-            .rule()
-            .to_string(),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
         margin: margin(&queries),
         mean_fingerprints: mean(&|answer| answer.fingerprints as f64),
         mean_analysis_seconds: mean(&|answer| answer.analysis_seconds),
@@ -1022,6 +1021,10 @@ pub struct Detected {
     pub windows: u32,
     pub hits: u32,
     pub confident: bool,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 impl From<&Found> for Detected {
@@ -1034,6 +1037,7 @@ impl From<&Found> for Detected {
             windows: found.windows,
             hits: found.hits,
             confident: found.confident,
+            counted: found.counted,
         }
     }
 }
@@ -1129,6 +1133,7 @@ pub fn scan_on(
             confident: detection.evidence.is_confident(),
             fitted: false,
             verified: None,
+            counted: counted_record(&detection.evidence),
         })
         .collect();
     let duration_seconds = audio.samples.len() as f64 / f64::from(PROFILE.sample_rate);
@@ -1145,9 +1150,7 @@ pub fn scan_on(
         set: set_name.to_owned(),
         design: variant::design_label(),
         profile: variant::profile_label(),
-        rule: gunfinger_core::confidence::Pass::Invariant
-            .rule()
-            .to_string(),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
         duration_seconds,
         left_out_tracks,
         left_out_assets: left_out_assets.into_iter().collect(),
@@ -1366,6 +1369,7 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
         }
     }
 

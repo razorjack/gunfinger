@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use gunfinger_core::confidence::InvariantRule;
 use gunfinger_core::decode::{Excerpt, decode};
 use gunfinger_core::gaps::{Estimate, estimate, length_range};
 use gunfinger_core::index::Index;
@@ -21,12 +22,13 @@ use crate::families::{self, Families, Joins};
 use crate::files::{read_json, write_json};
 use crate::harness::{Engine, Harness};
 use crate::invariant::in_place::INVARIANT;
-use crate::invariant::variant::Made;
+use crate::invariant::variant::{Made, made_under_union};
 use crate::library_map::LibraryMap;
 use crate::manifest::Referable;
 use crate::matching::Matching;
 use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::padding::OtherLibrary;
+use crate::scoring::check_counted;
 use crate::{gaps, manifest, mixes, rescore, scan, seconds, shared_mixes};
 
 #[derive(clap::Args)]
@@ -103,7 +105,10 @@ pub fn rescore(harness: &Harness, args: RescoreArgs) -> Result<(), String> {
     let clusters = harness.clusters()?;
     let titles = harness.same_titles()?;
     for path in &reports {
-        let (out, rescored) = rescore::rescore_file(path, &clusters, &titles)?;
+        let report: serde_json::Value = read_json(path)?;
+        made_as_now(&report, harness.search.engine, &Made::now())
+            .map_err(|problem| format!("{}: {problem}", path.display()))?;
+        let (out, rescored) = rescore::rescore_file(path, report, &clusters, &titles)?;
         rescore::print(path, &out, &rescored);
         if summary && !rescored.grid {
             rescore::print_mixes_summary(&out)?;
@@ -244,16 +249,22 @@ pub fn seconds(harness: &Harness, args: SecondsArgs) -> Result<(), String> {
         min_span: min_spans,
         boundaries,
     } = args;
+    if !min_spans.is_empty()
+        && matches!(
+            gunfinger_core::confidence::invariant_rule(),
+            InvariantRule::Union(_)
+        )
+    {
+        return Err(String::from(
+            "--min-span puts a span in place of 3 windows in a rule in hits, which the union is not: give no --min-span under it",
+        ));
+    }
     let rules: Vec<seconds::Rule> = std::iter::once(seconds::Rule::Windows)
         .chain(min_spans.iter().map(|&span| seconds::Rule::MinSpan(span)))
         .collect();
-    for path in &reports {
-        let report: serde_json::Value = read_json(path)?;
-        made_as_now(&report, harness.search.engine, &Made::now())
-            .map_err(|problem| format!("{}: {problem}", path.display()))?;
-    }
     let clusters = harness.clusters()?;
-    for (path, kind, judged) in judged_reports(harness, &reports, &clusters, margin)? {
+    let provenance = Provenance::AsMade(harness.search.engine);
+    for (path, kind, judged) in judged_reports(harness, &reports, &clusters, margin, provenance)? {
         let scored: Vec<seconds::Scored> = judged
             .iter()
             .flat_map(|mix| {
@@ -315,7 +326,8 @@ pub fn gaps(harness: &Harness, args: GapsArgs) -> Result<(), String> {
     } = args;
     let clusters = harness.clusters()?;
     let mut every: Vec<gaps::Listing> = Vec::new();
-    for (path, kind, judged) in judged_reports(harness, &reports, &clusters, margin)? {
+    let reports_read = judged_reports(harness, &reports, &clusters, margin, Provenance::NotUnion)?;
+    for (path, kind, judged) in reports_read {
         let listings: Vec<gaps::Listing> = judged
             .iter()
             .map(|mix| {
@@ -396,16 +408,46 @@ struct Judged {
     audio: Option<PathBuf>,
 }
 
-/// Reads `reports`, each with the mixes it holds and their truth.
+/// What a reader of saved reports checks of how each was made, on the
+/// report it scores.
+#[derive(Clone, Copy)]
+enum Provenance {
+    /// Levelled under this process's engine, profile and rule: they must
+    /// be the report's (`made_as_now`).
+    AsMade(Engine),
+    /// Levelled under the process's rule in hits whatever the report
+    /// records, as `gaps` and `self-match` do: a report the union levelled
+    /// is refused.
+    NotUnion,
+}
+
+impl Provenance {
+    fn check(self, report: &serde_json::Value) -> Result<(), String> {
+        match self {
+            Provenance::AsMade(engine) => made_as_now(report, engine, &Made::now()),
+            Provenance::NotUnion if made_under_union(report) => Err(String::from(
+                "levelled by the union, which this command does not apply: read it with `seconds --engine invariant` and the options it was made with",
+            )),
+            Provenance::NotUnion => Ok(()),
+        }
+    }
+}
+
+/// Reads `reports`, each with the mixes it holds and their truth, each
+/// checked by `provenance` as read.
 fn judged_reports(
     harness: &Harness,
     reports: &[PathBuf],
     clusters: &Clusters,
     margin: f64,
+    provenance: Provenance,
 ) -> Result<Vec<(PathBuf, ReportKind, Vec<Judged>)>, String> {
     let mut loaded = Vec::new();
     for path in reports {
         let report: serde_json::Value = read_json(path)?;
+        provenance
+            .check(&report)
+            .map_err(|problem| format!("{}: {problem}", path.display()))?;
         loaded.push((path, report));
     }
     let referable = if loaded.iter().any(|(_, report)| report.get("set").is_some()) {
@@ -540,10 +582,12 @@ fn judged(
     }
 }
 
-/// Whether `seconds`, under `engine` and this process's invariant profile
-/// and rule (`now`), scores `report`'s detections as they were made: it
-/// levels them under its own rule, so an invariant mixes report must
-/// record the profile and rule it was made under and they must be these.
+/// Whether `seconds` or `rescore`, under `engine` and this process's
+/// invariant profile and rule (`now`), scores `report`'s detections as
+/// they were made: it levels them under its own rule, so an invariant
+/// mixes report must record the profile and rule it was made under and
+/// they must be these, and under the union every invariant detection must
+/// record its counted windows.
 fn made_as_now(report: &serde_json::Value, engine: Engine, now: &Made) -> Result<(), String> {
     let invariant = report.get("ladder").and_then(serde_json::Value::as_str) == Some(INVARIANT);
     match (engine, invariant) {
@@ -559,7 +603,9 @@ fn made_as_now(report: &serde_json::Value, engine: Engine, now: &Made) -> Result
                 .get("invariant")
                 .and_then(|made| serde_json::from_value(made.clone()).ok());
             match made {
-                Some(made) if &made == now => Ok(()),
+                Some(made) if &made == now => {
+                    counted_everywhere(report, gunfinger_core::confidence::invariant_rule())
+                }
                 Some(made) => Err(format!(
                     "made under {} with {}, and these options give {} with {}: give the --invariant-variant and --invariant-rule it was made with",
                     made.profile, made.rule, now.profile, now.rule
@@ -569,6 +615,54 @@ fn made_as_now(report: &serde_json::Value, engine: Engine, now: &Made) -> Result
                 )),
             }
         }
+    }
+}
+
+/// Fails when `rule` is the union and a detection of `report`, a report
+/// of the invariant engine (any object holding its `hits` and `windows`),
+/// records no counted windows or counted windows that do not fit in its
+/// totals (`scoring::check_counted`). Every detection is checked, whatever
+/// its `invariant` flag says, since a flag lost from a report would make it
+/// a ladder detection.
+fn counted_everywhere(report: &serde_json::Value, rule: InvariantRule) -> Result<(), String> {
+    match report {
+        serde_json::Value::Object(fields) => {
+            if fields.contains_key("hits") && fields.contains_key("windows") {
+                let counted = fields
+                    .get("counted")
+                    .map(|counted| serde_json::from_value(counted.clone()))
+                    .transpose()
+                    .map_err(|error| format!("a detection's counted windows: {error}"))?;
+                let asset = fields
+                    .get("asset")
+                    .and_then(serde_json::Value::as_str)
+                    .unwrap_or("an unnamed file");
+                let total = |name: &str| fields.get(name).and_then(serde_json::Value::as_u64);
+                check_counted(rule, true, counted, asset)?;
+                if let Some(counted) = counted {
+                    let fits = |within: Option<u64>, value: u32| {
+                        within.is_some_and(|within| u64::from(value) <= within)
+                    };
+                    if !fits(total("windows"), counted.windows)
+                        || !fits(total("hits"), counted.hits)
+                    {
+                        return Err(format!(
+                            "a detection of {asset} records more counted windows or hits than it holds"
+                        ));
+                    }
+                }
+            }
+            // A detection's own counted windows hold `hits` and
+            // `windows` too, and are no detection.
+            fields
+                .iter()
+                .filter(|(name, _)| name.as_str() != "counted")
+                .try_for_each(|(_, value)| counted_everywhere(value, rule))
+        }
+        serde_json::Value::Array(values) => values
+            .iter()
+            .try_for_each(|value| counted_everywhere(value, rule)),
+        _ => Ok(()),
     }
 }
 
@@ -694,7 +788,14 @@ fn match_gaps_against_themselves(
         None
     };
     let ladder = harness.rungs();
-    for (path, kind, judged) in judged_reports(harness, reports, &clusters, options.margin)? {
+    let reports_read = judged_reports(
+        harness,
+        reports,
+        &clusters,
+        options.margin,
+        Provenance::NotUnion,
+    )?;
+    for (path, kind, judged) in reports_read {
         let mut gaps: Vec<ListedGap> = Vec::new();
         for mix in &judged {
             let Some(audio) = &mix.audio else { continue };
@@ -918,5 +1019,44 @@ mod tests {
         assert!(made_as_now(&invariant(None), Engine::Invariant, &now).is_err());
         assert!(made_as_now(&invariant(Some(&now)), Engine::Ladder, &now).is_err());
         assert!(made_as_now(&ladder, Engine::Invariant, &now).is_err());
+    }
+
+    #[test]
+    fn under_the_union_every_invariant_detection_needs_its_counted_windows() {
+        let union = InvariantRule::Union(gunfinger_core::confidence::Union { quota: 20 });
+        let hits = InvariantRule::Hits(gunfinger_core::confidence::INVARIANT_RULE);
+        let report = |counted: Option<serde_json::Value>| {
+            let mut detection = serde_json::json!({
+                "asset": "a.mp3", "windows": 3, "hits": 46, "invariant": true
+            });
+            if let Some(counted) = counted {
+                detection["counted"] = counted;
+            }
+            serde_json::json!({
+                "ladder": INVARIANT,
+                "mixes": [{ "detections": [
+                    { "asset": "b.mp3", "windows": 3, "hits": 400,
+                      "counted": { "windows": 3, "hits": 400 } },
+                    detection
+                ] }]
+            })
+        };
+        let counted = serde_json::json!({ "windows": 3, "hits": 44 });
+
+        assert!(counted_everywhere(&report(Some(counted)), union).is_ok());
+        let missing = counted_everywhere(&report(None), union);
+        assert!(missing.is_err_and(|error| error.contains("a.mp3")));
+        assert!(counted_everywhere(&report(None), hits).is_ok());
+        let malformed = serde_json::json!({ "windows": "three" });
+        assert!(counted_everywhere(&report(Some(malformed)), union).is_err());
+        let flag_lost = serde_json::json!({
+            "ladder": INVARIANT,
+            "mixes": [{ "detections": [{ "asset": "c.mp3", "windows": 3, "hits": 46 }] }]
+        });
+        assert!(counted_everywhere(&flag_lost, union).is_err());
+        let too_many = serde_json::json!({ "windows": 4, "hits": 44 });
+        assert!(counted_everywhere(&report(Some(too_many)), union).is_err());
+        let too_strong = serde_json::json!({ "windows": 3, "hits": 47 });
+        assert!(counted_everywhere(&report(Some(too_strong)), union).is_err());
     }
 }

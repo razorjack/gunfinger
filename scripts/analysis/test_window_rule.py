@@ -44,6 +44,31 @@ class Statistics(unittest.TestCase):
 
 
 class Union(unittest.TestCase):
+    def test_the_harness_unit_cases(self):
+        # The cases of the harness's own tests (confidence.rs): 57 and 58
+        # scaled hits on the total, 43 and 44 on the counted windows, at
+        # quota 20 and 40; two counted windows never pass T3.
+        self.assertFalse(passes('AT', 44, det([27, 27, 3]), 20, 50))
+        self.assertTrue(passes('AT', 44, det([27, 28, 3]), 20, 50))
+        self.assertFalse(passes('AT', 44, det([54, 54, 7]), 40, 100))
+        self.assertTrue(passes('AT', 44, det([54, 55, 7]), 40, 100))
+        self.assertFalse(passes('AT', 44, det([15, 14, 14, 3]), 20, 50))
+        self.assertTrue(passes('AT', 44, det([15, 15, 14, 3]), 20, 50))
+        self.assertFalse(passes('AT', 44, det([30, 29, 28, 9]), 40, 100))
+        self.assertTrue(passes('AT', 44, det([30, 29, 29, 9]), 40, 100))
+        self.assertFalse(passes('AT', 44, det([26, 30, 1]), 20, 50))
+        # a window at exactly a quarter of the quota counts; one hit fewer does not
+        self.assertTrue(passes('T3', 44, det([5, 20, 19]), 20, 50))
+        self.assertFalse(passes('T3', 24, det([4, 20, 19]), 20, 50))
+
+    def test_exact_arithmetic_where_floats_drift(self):
+        # A58 reached exactly over a long chain at a quota whose scaled
+        # hits are no binary fractions (brief 112's review): 20 x 3,000,000
+        # = 58 x 1,034,482.75..., so quota 1,034,482 passes, 1,034,483 not.
+        lines = [3] * 1_000_000
+        self.assertTrue(passes('A58', 58, det(lines), 1_034_482, 50))
+        self.assertFalse(passes('A58', 58, det(lines), 1_034_483, 50))
+
     def test_a58_or_t3(self):
         # A58 alone: 60 scaled hits over 3 windows, one of them under T3's floor
         a58 = det([30, 26, 4])

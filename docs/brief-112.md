@@ -205,6 +205,55 @@ written.
 
 ## Decisions
 
+- **D1 (03:40): the base build is `work/bin/s106-final/`.** It was
+  built from `eb04b16`, whose crates equal `f1c6c8d`'s (`git diff
+  eb04b16 f1c6c8d -- crates` is empty); B1 compares with it. A build of
+  the branch head started at 03:00 overlapped the first edits of
+  `confidence.rs` in the same `target/`, so it is not used.
+- **D2 (04:10): the union's code (step 1).** `Evidence` gains `counted:
+  Option<Counted>` (core `confidence.rs`); `Union { quota }` levels
+  `Pass::Invariant` evidence when `--invariant-rule a58-or-t3-44` is
+  given (`InvariantRule::Union`, chosen once per process beside a rule
+  in hits). `chain_windows::record` counts every invariant detection's
+  windows at the front end's quota, with or without `--chain-windows`.
+  Reports write `counted` only under the union (`scoring::counted_record`),
+  so every report under any other rule keeps its bytes. `Pass::rule()`
+  keeps its signature: under the union it returns `INVARIANT_RULE` for
+  the invariant pass, which levels nothing (`Evidence::confidence` takes
+  the union first); the two harness uses of a rule in hits for this
+  engine, `calibrate --engine invariant` and `seconds --min-span`,
+  refuse the union, and the reports' `rule` strings name the union
+  (`invariant_rule()`).
+- **D3 (04:10): `rescore` checks how an invariant report was made.**
+  It levelled an invariant mixes report under the process's default
+  rule whatever the report recorded (a quota 40 report made under 100
+  would have been rescored at 50). It now takes `--engine invariant`
+  and refuses a report whose recorded profile or rule differs from the
+  options', as `seconds` does (`made_as_now`); under the union both
+  also refuse a report with an invariant detection lacking `counted`.
+
+- **D4 (03:45): step 1's review (Codex `gpt-6.2-sol`, high), six
+  findings, all taken before commit and before any replay.** (1)
+  `rescore` and `seconds` checked one read of a report and scored
+  another: each now checks and scores the same read. (2) `gaps`,
+  `self-match` and `calibrate --engine invariant` would relevel a
+  report the union levelled under a rule in hits: they refuse it
+  (`variant::made_under_union`). (3) The counted check trusted the
+  `invariant` flag it was protecting: under the union every detection
+  of an invariant report must record `counted`, and counted windows or
+  hits above the detection's totals are refused. (4) `seconds` names its
+  rule `a58-or-t3-44` under the union, `robust`'s stereo entries record
+  `counted`; the missing configuration of `external-mixes`, `robust` and
+  `shared` reports is step 3's. (5) The products are taken in `u128`
+  and the counted sum saturates, so no quota a `usize` holds overflows.
+  (6) `window_rule.py` decides A58 and T3 in exact rationals (`reaches`),
+  as the harness does, with the harness's unit cases and a long chain
+  where floats drift as tests. The reviewer found no rounding
+  disagreement at quotas 20 and 40, gaps and several runs of windows
+  counted correctly, and no change of any report's bytes with the
+  setting off by reading. Build `work/bin/s112-a/` (`gunfinger-eval`
+  `bbe3b09f...`).
+
 ## Running now
 
 03:15: the base build (`target/`, log

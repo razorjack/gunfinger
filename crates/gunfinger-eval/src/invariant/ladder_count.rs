@@ -512,6 +512,7 @@ mod tests {
                 windows: 2,
                 hits: 40,
                 pass: Pass::Invariant,
+                counted: None,
             },
         }
     }

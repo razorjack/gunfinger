@@ -90,8 +90,11 @@ pub struct SearchOptions {
     pub invariant_variant: Option<String>,
     /// With --engine invariant or invariant-nas: measure under this rule (`HITS` or
     /// `HITS,POSSIBLE`, in 3 windows) in place of the registered one, as
-    /// a variant's rule derived again from the calibration set. Reports
-    /// go to the usual names, so run it in a scratch `--work` directory.
+    /// a variant's rule derived again from the calibration set, or under
+    /// `a58-or-t3-44`, the union "A58 or T3-44" at the profile's quota
+    /// (brief 112; reports then record each detection's counted windows).
+    /// Reports go to the usual names, so run it in a scratch `--work`
+    /// directory.
     #[arg(long, global = true, value_name = "RULE")]
     pub invariant_rule: Option<String>,
     /// With --engine invariant or invariant-nas: fit lines at the ladder's

@@ -61,7 +61,7 @@ use crate::render::{
     Encoding, Playback, RENDER_RATE, Recipe, encode, limited, render_excerpt, render_samples, rms,
 };
 use crate::robust::{COMBINED_ENCODING, render_combined};
-use crate::scoring::Level;
+use crate::scoring::{CountedWindows, Level, counted_record};
 use crate::sweep::EXCERPT_SECONDS;
 use crate::verifier::{Verification, Verifier};
 
@@ -193,6 +193,10 @@ pub struct SharedFound {
     /// The hits' rarity, with `--rarity`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rarity: Option<Rarity>,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 /// How a query is cut from the played file.
@@ -474,6 +478,7 @@ impl QuerySearcher<'_> {
             rarity: samples.filter(|_| self.options.rarity).and_then(|samples| {
                 rarity::measure(&self.index, detection, samples, &Profile::CURRENT)
             }),
+            counted: counted_record(&detection.evidence),
         }
     }
 }

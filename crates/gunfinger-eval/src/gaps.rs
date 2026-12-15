@@ -417,6 +417,7 @@ mod tests {
             hits: 1_500,
             fitted: true,
             invariant: false,
+            counted: None,
         }
     }
 

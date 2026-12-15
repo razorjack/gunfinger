@@ -31,6 +31,7 @@ use crate::padding::{OTHER_LIBRARY_PREFIX, Padding, original_path};
 use crate::rarity::Rarity;
 use crate::render::{Encoding, Playback, played_excerpt_once};
 use crate::rng::Rng;
+use crate::scoring::{CountedWindows, counted_record};
 use crate::titles::SameTitles;
 use crate::verifier::{Verification, Verifier};
 
@@ -169,6 +170,10 @@ pub struct Outcome {
     /// The hits' rarity, with `--rarity` (`recall` only).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rarity: Option<Rarity>,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 impl Outcome {
@@ -694,6 +699,7 @@ pub fn outcome_of(
         partner: false,
         verified,
         rarity: None,
+        counted: counted_record(&detection.evidence),
     }
 }
 
@@ -1001,6 +1007,26 @@ mod tests {
         assert!(!written.contains("rarity"), "{written}");
     }
 
+    #[test]
+    fn an_outcome_without_counted_windows_writes_no_field() {
+        let outcome = confident("a.mp3", true, false);
+        let text = serde_json::to_string(&outcome).unwrap();
+        assert!(!text.contains("counted"), "{text}");
+
+        let counted = Outcome {
+            counted: Some(CountedWindows {
+                windows: 3,
+                hits: 44,
+            }),
+            ..confident("a.mp3", true, false)
+        };
+        let text = serde_json::to_string(&counted).unwrap();
+        assert!(
+            text.contains(r#""counted":{"windows":3,"hits":44}"#),
+            "{text}"
+        );
+    }
+
     fn confident(asset: &str, correct: bool, same_title: bool) -> Outcome {
         Outcome {
             asset: asset.to_owned(),
@@ -1014,6 +1040,7 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
         }
     }
 

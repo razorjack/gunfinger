@@ -33,7 +33,7 @@ use crate::render::{
 };
 use crate::rng::Rng;
 use crate::robust::{Fault, faulted};
-use crate::scoring::{Level, stored_evidence};
+use crate::scoring::{CountedWindows, Level, counted_record, stored_evidence};
 use crate::shared::Roots;
 use crate::sweep::Plan;
 use crate::tempo::{Structure, beat_period, onset_envelope};
@@ -532,6 +532,10 @@ pub struct MixFound {
     /// The peak verifier's measures, with `--verify`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub verified: Option<Verification>,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 impl MixFound {
@@ -547,11 +551,19 @@ impl MixFound {
             fitted: detection.evidence.pass == Pass::Fitted,
             invariant: detection.evidence.pass == Pass::Invariant,
             verified,
+            counted: counted_record(&detection.evidence),
         }
     }
 
     pub fn confidence(&self) -> Confidence {
-        stored_evidence(self.windows, self.hits, self.fitted, self.invariant).confidence()
+        stored_evidence(
+            self.windows,
+            self.hits,
+            self.fitted,
+            self.invariant,
+            self.counted,
+        )
+        .confidence()
     }
 
     fn overlaps(&self, play: &PlannedPlay) -> bool {
@@ -2199,6 +2211,7 @@ mod tests {
             fitted: false,
             invariant: false,
             verified: None,
+            counted: None,
         }
     }
 

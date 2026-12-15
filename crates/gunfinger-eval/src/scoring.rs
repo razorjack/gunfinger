@@ -16,10 +16,13 @@
 use std::collections::BTreeSet;
 use std::fmt;
 
-use gunfinger_core::confidence::{Confidence, Evidence, Pass};
+use gunfinger_core::confidence::{
+    Confidence, Counted, Evidence, InvariantRule, Pass, invariant_rule,
+};
 use serde::{Deserialize, Serialize};
 
 use crate::clusters::Clusters;
+use crate::invariant::variant::UNION;
 use crate::manifest::{Set, Track};
 use crate::titles::SameTitles;
 use crate::verifier::Verification;
@@ -75,6 +78,10 @@ pub struct Found {
     /// The peak verifier's measures, with `--verify`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub verified: Option<Verification>,
+    /// Under the union, the invariant engine's counted windows
+    /// (`counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 impl Found {
@@ -90,21 +97,83 @@ pub fn evidence(windows: u32, hits: u32, fitted: bool) -> Evidence {
         windows,
         hits,
         pass: if fitted { Pass::Fitted } else { Pass::Ladder },
+        counted: None,
     }
 }
 
 /// Evidence as reports that may hold the invariant engine's detections
-/// store it (brief 91): its own pass when `invariant`, otherwise
-/// `evidence`.
-pub fn stored_evidence(windows: u32, hits: u32, fitted: bool, invariant: bool) -> Evidence {
+/// store it (brief 91): its own pass, with the windows the union counts
+/// when the report records them, when `invariant`; otherwise `evidence`.
+pub fn stored_evidence(
+    windows: u32,
+    hits: u32,
+    fitted: bool,
+    invariant: bool,
+    counted: Option<CountedWindows>,
+) -> Evidence {
     if invariant {
         Evidence {
             windows,
             hits,
             pass: Pass::Invariant,
+            counted: counted.map(Counted::from),
         }
     } else {
         evidence(windows, hits, fitted)
+    }
+}
+
+/// The windows of an invariant detection's chain that the union counts
+/// (`confidence::Counted`), as reports record them beside the detection's
+/// `hits` (its total) and `windows` (the windows with hits): how many,
+/// and their hits (brief 112).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CountedWindows {
+    pub windows: u32,
+    pub hits: u32,
+}
+
+impl From<CountedWindows> for Counted {
+    fn from(record: CountedWindows) -> Counted {
+        Counted {
+            windows: record.windows,
+            hits: record.hits,
+        }
+    }
+}
+
+/// What a report records of `evidence`'s counted windows: only under the
+/// union (`InvariantRule::Union`), so that a report under any other rule
+/// keeps the bytes it had before the union existed.
+pub fn counted_record(evidence: &Evidence) -> Option<CountedWindows> {
+    recorded_under(invariant_rule(), evidence)
+}
+
+fn recorded_under(rule: InvariantRule, evidence: &Evidence) -> Option<CountedWindows> {
+    match rule {
+        InvariantRule::Union(_) => evidence.counted.map(|counted| CountedWindows {
+            windows: counted.windows,
+            hits: counted.hits,
+        }),
+        InvariantRule::Hits(_) => None,
+    }
+}
+
+/// Fails when `rule`, the rule a saved report's detections are levelled
+/// by, is the union and a detection of `asset` that the invariant engine
+/// counted (`invariant`) records no counted windows: such a detection is
+/// never levelled as if the counted clause had passed or failed.
+pub fn check_counted(
+    rule: InvariantRule,
+    invariant: bool,
+    counted: Option<CountedWindows>,
+    asset: &str,
+) -> Result<(), String> {
+    match (rule, invariant, counted) {
+        (InvariantRule::Union(_), true, None) => Err(format!(
+            "a detection of {asset} records no counted windows, which the union (--invariant-rule {UNION}) needs: rerun the report under it"
+        )),
+        _ => Ok(()),
     }
 }
 
@@ -406,9 +475,72 @@ mod tests {
 
     #[test]
     fn stored_evidence_keeps_the_invariant_engines_pass_apart() {
-        assert_eq!(stored_evidence(3, 40, false, true).pass, Pass::Invariant);
-        assert_eq!(stored_evidence(3, 40, true, false), evidence(3, 40, true));
-        assert_eq!(stored_evidence(3, 40, false, false), evidence(3, 40, false));
+        assert_eq!(
+            stored_evidence(3, 40, false, true, None).pass,
+            Pass::Invariant
+        );
+        assert_eq!(
+            stored_evidence(3, 40, true, false, None),
+            evidence(3, 40, true)
+        );
+        assert_eq!(
+            stored_evidence(3, 40, false, false, None),
+            evidence(3, 40, false)
+        );
+        let counted = CountedWindows {
+            windows: 3,
+            hits: 44,
+        };
+        assert_eq!(
+            stored_evidence(3, 46, false, true, Some(counted)).counted,
+            Some(Counted {
+                windows: 3,
+                hits: 44
+            })
+        );
+        assert_eq!(
+            stored_evidence(3, 46, false, false, Some(counted)).counted,
+            None
+        );
+    }
+
+    #[test]
+    fn reports_record_counted_windows_under_the_union_only() {
+        let evidence = Evidence {
+            windows: 3,
+            hits: 46,
+            pass: Pass::Invariant,
+            counted: Some(Counted {
+                windows: 3,
+                hits: 44,
+            }),
+        };
+        let union = InvariantRule::Union(gunfinger_core::confidence::Union { quota: 20 });
+        let hits = InvariantRule::Hits(gunfinger_core::confidence::INVARIANT_RULE);
+
+        assert_eq!(
+            recorded_under(union, &evidence),
+            Some(CountedWindows {
+                windows: 3,
+                hits: 44
+            })
+        );
+        assert_eq!(recorded_under(hits, &evidence), None);
+    }
+
+    #[test]
+    fn a_saved_detection_without_counted_windows_is_refused_under_the_union() {
+        let union = InvariantRule::Union(gunfinger_core::confidence::Union { quota: 40 });
+        let hits = InvariantRule::Hits(gunfinger_core::confidence::INVARIANT_RULE);
+        let counted = Some(CountedWindows {
+            windows: 3,
+            hits: 90,
+        });
+
+        assert!(check_counted(union, true, None, "a.mp3").is_err());
+        assert!(check_counted(union, true, counted, "a.mp3").is_ok());
+        assert!(check_counted(union, false, None, "a.mp3").is_ok());
+        assert!(check_counted(hits, true, None, "a.mp3").is_ok());
     }
 
     fn track(position: u32, start: u64, references: &[&str]) -> Track {
@@ -454,6 +586,7 @@ mod tests {
             confident,
             fitted: false,
             verified: None,
+            counted: None,
         }
     }
 

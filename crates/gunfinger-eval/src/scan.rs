@@ -208,6 +208,7 @@ fn found(index: &Index, detection: &Detection, verified: Option<Verification>) -
         confident: detection.evidence.is_confident(),
         fitted: detection.evidence.pass == Pass::Fitted,
         verified,
+        counted: None,
     }
 }
 
