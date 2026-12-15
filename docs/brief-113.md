@@ -300,3 +300,11 @@ For the seen data of step 3 there is no bar.
   ladder confident" and "I finds it" are counted alike. On UnmixDB every
   file is its own cluster and no same-title line names one, so this is
   the file alone, as in 0520 and 0522.
+
+## Running now
+
+- 06:49: `work/s113/unmix.sh` (build `s113-b`, `d825b93`) in tmux
+  session `s113-unmix`: UnmixDB's open half, full, S1, S2, S2, S1, full;
+  logs `work/s113/logs/unmix-*.log`, queue `work/s113/logs/queue.log`,
+  work lines `work/s113/unmix/*-work.jsonl`, reports under
+  `work/s113/unmix/<arm>-<order>/`.
