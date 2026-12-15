@@ -15,7 +15,10 @@ pub enum Stage {
     Windows,
     /// `Index::near` and the bucket limit's test, per fingerprint.
     Lookups,
-    /// A hit made of every posting a lookup read.
+    /// The table of the slopes each pair of spans admits (`SpanTable`).
+    SpanTable,
+    /// A hit made of each posting a lookup read whose spans some slope
+    /// admits.
     Materialise,
     /// A window's hits sorted by asset and window, then every field.
     Sort,
@@ -34,14 +37,13 @@ pub enum Stage {
     LineOf,
     /// The lines sorted and chained across windows.
     Chains,
-    /// What the probe alone costs: counts that need work of their own.
-    ProbeOnly,
 }
 
 impl Stage {
     pub const ALL: [Stage; 12] = [
         Stage::Windows,
         Stage::Lookups,
+        Stage::SpanTable,
         Stage::Materialise,
         Stage::Sort,
         Stage::Group,
@@ -51,13 +53,13 @@ impl Stage {
         Stage::FitClusters,
         Stage::LineOf,
         Stage::Chains,
-        Stage::ProbeOnly,
     ];
 
     pub fn name(self) -> &'static str {
         match self {
             Stage::Windows => "windows",
             Stage::Lookups => "lookups",
+            Stage::SpanTable => "span_table",
             Stage::Materialise => "materialise",
             Stage::Sort => "sort",
             Stage::Group => "group",
@@ -67,7 +69,6 @@ impl Stage {
             Stage::FitClusters => "fit_clusters_sampled",
             Stage::LineOf => "line_of",
             Stage::Chains => "chains",
-            Stage::ProbeOnly => "probe_only",
         }
     }
 }
@@ -78,10 +79,11 @@ pub enum Counter {
     Fingerprints,
     /// Lookups made (those the bucket limit leaves out are not).
     Lookups,
-    /// Postings the lookups read, each a hit.
+    /// Postings the lookups read, and the hits made of them.
     Postings,
-    /// Hits whose spans agree with no slope tried by the search (step 3's
-    /// span table would leave them out).
+    Hits,
+    /// Postings whose spans agree with no slope of the search's grid, of
+    /// which no hit is made (`SpanTable`): `Postings` less `Hits`.
     HitsAgreeingWithNoSlope,
     /// (asset, window) groups, and those of `MIN_LINE_HITS` hits or more.
     Groups,
@@ -111,10 +113,11 @@ pub enum Counter {
 }
 
 impl Counter {
-    pub const ALL: [Counter; 16] = [
+    pub const ALL: [Counter; 17] = [
         Counter::Fingerprints,
         Counter::Lookups,
         Counter::Postings,
+        Counter::Hits,
         Counter::HitsAgreeingWithNoSlope,
         Counter::Groups,
         Counter::GroupsOfThree,
@@ -135,6 +138,7 @@ impl Counter {
             Counter::Fingerprints => "fingerprints",
             Counter::Lookups => "lookups",
             Counter::Postings => "postings",
+            Counter::Hits => "hits",
             Counter::HitsAgreeingWithNoSlope => "hits_agreeing_with_no_slope",
             Counter::Groups => "groups",
             Counter::GroupsOfThree => "groups_of_three",

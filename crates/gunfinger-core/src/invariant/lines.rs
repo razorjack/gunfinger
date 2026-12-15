@@ -105,9 +105,6 @@ pub(super) fn lines(
     fit: Fit,
     pitch: PitchRule,
 ) -> Vec<Line> {
-    if probe::ENABLED {
-        count_hits_agreeing_with_no_slope(hits, slopes);
-    }
     let timer = probe::start(Stage::Sort);
     hits.sort_unstable();
     timer.stop();
@@ -155,18 +152,6 @@ pub(super) fn lines(
         }
     }
     lines
-}
-
-/// Counts the hits whose spans agree with none of `slopes`, which no line
-/// can hold (`Counter::HitsAgreeingWithNoSlope`); with the probes only.
-fn count_hits_agreeing_with_no_slope(hits: &[Hit], slopes: &[f64]) {
-    let timer = probe::start(Stage::ProbeOnly);
-    let alone = hits
-        .iter()
-        .filter(|hit| !slopes.iter().any(|&slope| spans_agree(hit, slope)))
-        .count();
-    probe::count(Counter::HitsAgreeingWithNoSlope, alone);
-    timer.stop();
 }
 
 /// Hits lying on one line of slope `slope` with one shift of pitch.
@@ -251,8 +236,85 @@ fn admitted_slopes(hits: &[Hit], slopes: &[f64]) -> Vec<f64> {
 /// reference lies within `SPAN_TOLERANCE_STEPS` of its span in the query
 /// times the slope.
 fn spans_agree(hit: &Hit, slope: f64) -> bool {
-    let scaled = slope * f64::from(hit.query_span);
-    (f64::from(hit.reference_span) - scaled).abs() <= SPAN_TOLERANCE_STEPS
+    spans_agree_at(hit.query_span, hit.reference_span, slope)
+}
+
+fn spans_agree_at(query_span: u32, reference_span: u32, slope: f64) -> bool {
+    let scaled = slope * f64::from(query_span);
+    (f64::from(reference_span) - scaled).abs() <= SPAN_TOLERANCE_STEPS
+}
+
+/// The spans the table covers: what a posting's 8-bit field can hold.
+const TABLE_SPANS: u32 = 256;
+
+/// For every pair of spans, a query's and a reference's, the first and
+/// last of the slopes searched that `spans_agree` admits (session 111). A
+/// hit whose pair no slope admits lies on no line at any of them, so it
+/// need not be made: `alignment_among` keeps only hits whose spans agree
+/// with its slope, and leaving such a hit out keeps the order of the rest
+/// and so every tie.
+///
+/// The slopes a pair admits are consecutive in a grid ordered slowest
+/// first: `slope * query_span` does not fall as the slope rises
+/// (floating-point multiplication by a positive number is monotone), so
+/// neither does its difference from the reference's span, and the slopes
+/// within the tolerance form one run.
+pub(super) struct SpanTable {
+    /// `ranges[query_span * TABLE_SPANS + reference_span]`: the positions
+    /// in the grid of the first and last slope admitted.
+    ranges: Vec<Option<(u16, u16)>>,
+}
+
+impl SpanTable {
+    /// The table of `slopes`, slowest first. Each slope is tested only at
+    /// the reference spans near its scaled query span: within the
+    /// tolerance and a step more on each side, so that rounding leaves
+    /// none out, and `spans_agree_at` decides each.
+    pub(super) fn new(slopes: &[f64]) -> SpanTable {
+        assert!(
+            slopes.len() <= usize::from(u16::MAX),
+            "a grid of slopes this long"
+        );
+        let spans = TABLE_SPANS as usize;
+        let mut ranges = vec![None; spans * spans];
+        for query_span in 0..TABLE_SPANS {
+            for (position, &slope) in slopes.iter().enumerate() {
+                let scaled = slope * f64::from(query_span);
+                let widest = SPAN_TOLERANCE_STEPS + 1.0;
+                let lowest = (scaled - widest).ceil().max(0.0);
+                let highest = (scaled + widest).floor().min(f64::from(TABLE_SPANS - 1));
+                if lowest > highest {
+                    continue;
+                }
+                for reference_span in lowest as u32..=highest as u32 {
+                    if spans_agree_at(query_span, reference_span, slope) {
+                        let position = position as u16;
+                        let range =
+                            &mut ranges[(query_span * TABLE_SPANS + reference_span) as usize];
+                        *range = Some(
+                            range.map_or((position, position), |(first, _)| (first, position)),
+                        );
+                    }
+                }
+            }
+        }
+        SpanTable { ranges }
+    }
+
+    /// The positions of the first and last slope that a hit of these
+    /// spans agrees with, if any; both spans below `TABLE_SPANS`.
+    fn range(&self, query_span: u32, reference_span: u32) -> Option<(u16, u16)> {
+        self.ranges[(query_span * TABLE_SPANS + reference_span) as usize]
+    }
+
+    /// Whether some slope admits a hit of these spans. Spans beyond the
+    /// table's (which no triplet has) are always admitted, as they were
+    /// before the table.
+    pub(super) fn admits_any(&self, query_span: u32, reference_span: u32) -> bool {
+        query_span >= TABLE_SPANS
+            || reference_span >= TABLE_SPANS
+            || self.range(query_span, reference_span).is_some()
+    }
 }
 
 /// The largest set of `hits` aligned at `slope`. With `PitchRule::Tied`
@@ -856,6 +918,159 @@ mod tests {
             assert!(every.len() >= 10, "{pitch:?}: {} lines", every.len());
             assert_eq!(every, admitted, "{pitch:?}");
         }
+    }
+
+    /// The grids of both ranges of speeds searched at NAS scale: the
+    /// ladder's 41 and 0.80..1.30.
+    fn both_grids() -> [Vec<f64>; 2] {
+        let ladder = crate::speed::ladder()
+            .iter()
+            .map(|rung| rung.speed().0)
+            .collect();
+        let wide = crate::invariant::SpeedGrid::new(0.80, 1.30)
+            .unwrap()
+            .speeds();
+        [ladder, wide]
+    }
+
+    #[test]
+    fn the_span_table_holds_exactly_the_slopes_that_spans_agree_admits() {
+        for slopes in both_grids() {
+            let table = SpanTable::new(&slopes);
+            for query_span in 0..TABLE_SPANS {
+                for reference_span in 0..TABLE_SPANS {
+                    let admitted: Vec<usize> = (0..slopes.len())
+                        .filter(|&at| spans_agree_at(query_span, reference_span, slopes[at]))
+                        .collect();
+                    let expected = admitted
+                        .first()
+                        .zip(admitted.last())
+                        .map(|(&first, &last)| (first as u16, last as u16));
+                    assert_eq!(
+                        table.range(query_span, reference_span),
+                        expected,
+                        "spans {query_span} and {reference_span}, {} slopes",
+                        slopes.len()
+                    );
+                    // One run of consecutive slopes.
+                    if let Some((&first, &last)) = admitted.first().zip(admitted.last()) {
+                        assert_eq!(admitted.len(), last - first + 1);
+                    }
+                    assert_eq!(
+                        table.admits_any(query_span, reference_span),
+                        expected.is_some()
+                    );
+                }
+            }
+            assert!(table.admits_any(TABLE_SPANS, 0) && table.admits_any(0, TABLE_SPANS));
+        }
+    }
+
+    #[test]
+    fn a_span_on_the_tolerance_is_admitted_and_one_past_it_is_not() {
+        // 90 steps at speed 1 against 92 and 88: exactly 2 steps apart.
+        let slopes = [0.996, 1.0, 1.004];
+        let table = SpanTable::new(&slopes);
+        assert_eq!(table.range(90, 92), Some((1, 2)));
+        assert_eq!(table.range(90, 88), Some((0, 1)));
+        assert_eq!(table.range(90, 93), None);
+        // Somewhere on both grids a pair lies on the tolerance to the last
+        // bit at a slope other than 1; the table admits it there.
+        for slopes in both_grids() {
+            let table = SpanTable::new(&slopes);
+            let on_the_edge = (16..=128_u32)
+                .flat_map(|query| (0..TABLE_SPANS).map(move |reference| (query, reference)))
+                .flat_map(|(query, reference)| {
+                    slopes
+                        .iter()
+                        .enumerate()
+                        .map(move |(at, &slope)| (query, reference, at, slope))
+                })
+                .filter(|&(query, reference, _, slope)| {
+                    slope != 1.0
+                        && (f64::from(reference) - slope * f64::from(query)).abs()
+                            == SPAN_TOLERANCE_STEPS
+                })
+                .collect::<Vec<_>>();
+            assert!(!on_the_edge.is_empty());
+            for (query, reference, at, _) in on_the_edge {
+                let (first, last) = table.range(query, reference).unwrap();
+                assert!((usize::from(first)..=usize::from(last)).contains(&at));
+            }
+        }
+    }
+
+    /// Groups of seeded hits: plays at speeds across 0.75-1.35 and chance
+    /// hits with every span a posting can hold, several assets and windows,
+    /// with ties (repeated hits, equal offsets) and spans on the tolerance.
+    fn seeded_hits(seed: u64) -> Vec<Hit> {
+        let mut state = seed;
+        let mut next = |below: u32| {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            ((state >> 33) % u64::from(below)) as u32
+        };
+        let mut hits = Vec::new();
+        for asset in 0..8 {
+            for window in 0..3 {
+                let speed = 0.75 + 0.6 * f64::from(next(1000)) / 1000.0;
+                let start = 4000.0 + f64::from(next(40));
+                for _ in 0..(2 + next(14)) {
+                    let query_step = window * 1250 + next(1250);
+                    let query_span = 16 + next(113);
+                    let mut found = Hit {
+                        asset: AssetId(asset),
+                        window,
+                        ..hit(query_step, query_span, speed, start, next(5) as i32 - 2)
+                    };
+                    // A span moved onto or just past the tolerance.
+                    found.reference_span = (found.reference_span + next(5)).saturating_sub(2);
+                    hits.push(found);
+                    if next(6) == 0 {
+                        hits.push(found);
+                    }
+                }
+                for _ in 0..next(40) {
+                    hits.push(Hit {
+                        asset: AssetId(asset),
+                        window,
+                        query_step: window * 1250 + next(1250),
+                        reference_step: 3990 + next(60),
+                        query_span: 16 + next(113),
+                        reference_span: next(256),
+                        shift_bins: next(13) as i32 - 6,
+                    });
+                }
+            }
+        }
+        hits
+    }
+
+    #[test]
+    fn hits_that_no_slope_admits_change_no_line() {
+        let mut found = 0;
+        for slopes in both_grids() {
+            let table = SpanTable::new(&slopes);
+            for seed in 0..40 {
+                let hits = seeded_hits(seed);
+                let admitted: Vec<Hit> = hits
+                    .iter()
+                    .copied()
+                    .filter(|hit| table.admits_any(hit.query_span, hit.reference_span))
+                    .collect();
+                assert!(admitted.len() < hits.len());
+                for fit in [Fit::EverySlope, Fit::AdmittedSlopes] {
+                    for pitch in [PitchRule::Free, PitchRule::Tied] {
+                        let every = lines(&mut hits.clone(), &PROFILE, &slopes, fit, pitch);
+                        let fewer = lines(&mut admitted.clone(), &PROFILE, &slopes, fit, pitch);
+                        assert_eq!(every, fewer, "seed {seed}, {fit:?}, {pitch:?}");
+                        found += every.len();
+                    }
+                }
+            }
+        }
+        assert!(found > 2000, "{found} lines");
     }
 
     #[test]
