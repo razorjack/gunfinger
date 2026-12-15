@@ -134,6 +134,7 @@ that holds it.
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
 - "Session 109" (2026-12-15): a NAS-scale panel of 540 recordings never used as queries, present damaged, absent and with relatives kept; the union's gain held (P1-P4), the absent arm's null failed for every invariant rule through three unresolved same-title pairs; the query ledger. `this file`
 - "Session 110" (2026-12-15): the two engines' agreement on file and timing, tested to disprove it, fails on related versions; `--positions`, opt-in. `this file`
+- "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
 
 ## Session 70
 
@@ -5435,3 +5436,106 @@ Before the merge, on the branch with build `s110-b` (no file under
   `scripts/check.sh` ran again on the final head `49e817a` and passed
   (05:40-06:19, `work/s110/logs/check-2.log`), and the regressions above
   stand for the same code.
+
+## Session 114
+
+Brief `docs/brief-114.md` (the prompt, decisions D1-D9, the
+registration and the drawn panel), checklist
+`docs/session-114-checklist.md`, experiments 0560-0562. On branch
+`s114-engines-on-new-recordings` from master at `e2039e6`, on CPUs 0-11
+and 16-27 beside sessions 111-113: every time is indicative only.
+
+### What changed
+
+- `invariant-nas panel` plays `robust`'s `pitch-ride-2pct`,
+  `pink-noise-snr-<n>db` (seeded by the panel's `seed`),
+  `beatmatched-<level>db`, `needle-skip-2s`, and `key-lock<+-n>pct` and
+  `speed<+-n>pct` at their own speed (-20% to +30%); `--conditions`
+  searches part of a panel (its report is named
+  `panel-<name>-<n>-conditions.json` and lists them); each query row
+  records `search_seconds`; with `--ladder-index`, `--extra-rungs K`
+  reaches the ladder's matcher, the report records the rungs (`rungs`)
+  and goes to `extra-rungs-<K>/`; `invariant-nas` refuses
+  `--extra-rungs` elsewhere. `robust`'s render helpers are visible to
+  the crate; its behaviour is unchanged. Session 109's panel reproduces
+  byte for byte apart from time fields (brief D5, with builds `s114-a`
+  and `s114-b`: `work/s114/check/compare.txt`, `compare-b.txt`).
+- `nas_panel.py draw --design s114 --exposed <ledger.json>`;
+  `scripts/analysis/engines_panel.py` scores the four systems by family
+  (test `test_engines_panel.py`).
+- Reviews (Codex `gpt-6.2-sol`, high; no fallback needed): of the
+  harness before `9ef80e6`, four findings taken (D8); of the scorer and
+  the registration before `2c4ee7e`, seven taken (D9); NUMBERS_CHECK.
+
+### Results (0560-0562)
+
+- The panel: 100 recordings in 100 clusters, none used as a query
+  before; 2,200 queries (0560). The ledger now lists 1,184 exposed
+  clusters (2,108 files).
+- By family, U against the ladder of the same range (0561, 0562):
+  pitch ride +70 points, noise at 0 dB +22, beatmatched 0 dB +12.5
+  (prediction reversed), beatmatched -6 dB -1.5, control and key lock
+  inside 0, needle skip -36; beyond 8% against the ladder of 302 rungs,
+  turntable -1.25 and key lock +1.0. Six predictions confirmed, two not
+  shown, one reversed.
+- Costs (seconds of analysis and search per query, build `s114-b`,
+  shared machine): version 1 6.01 s on the default range and 13.55 s on
+  0.80..1.30, the ladder 13.64 s on 82 rungs and 36.27 s on 302.
+- Secondary (D7, 0562): on the pitch ride, the noise and both blends
+  the ladder with 55 extra rungs answers exactly what the default
+  ladder answers (25.52 s per query against 14.44), so each verdict
+  holds against a ladder of the same wide range.
+
+### Questions for listening (none answered by agents)
+
+Confident group (d) detections, unresolved, no verdict written:
+
+1. "Konverge - Sketch Offender"
+   (`__youtube_archivists/3zb-gangstep-dnb/Konverge • Sketch Offender.opus`)
+   against "3X • Konverge ｜ Darkest Hour EP ｜ DSCI4 • miniMix" (same
+   folder): every invariant rule, 12-20 detections; the ladder on 2.
+   A minimix holding the track is a real match to shared audio.
+2. "Champa B - Handle Of Reality" against "Champa B - Haunted Spaces"
+   (both `__youtube_archivists/dfect-dnb/`): 6-10 invariant detections;
+   the ladder on 2, the extended ladder on 3.
+3. "Kid Lib - Greater Wonders" (dfect-dnb), blended at 0 dB over
+   "Sketch Offender", against the same minimix: 2 invariant
+   detections, through the partner's audio.
+
+### Final checks
+
+Before the merge, with build `s114-b` (`9ef80e6`; no code changed
+after it):
+
+- `scripts/check.sh` passed (07:40-08:26, beside the panel runs).
+- `regress session-78-linux --strict` (07:40-07:50) and `regress
+  session-78-linux-nas --strict` (08:48-09:23) under
+  `work/regress.lock`: every report equal to its baseline's apart from
+  timing (720 of 720 sweep queries identical in both).
+- Session 109's panel on a slice reproduced with `s114-b` as with
+  `s114-a` (`work/s114/check/compare-b.txt`).
+- Stores, the NAS index and the NAS share were only read.
+
+### Handoff for the next session
+
+1. Build `work/bin/s114-b/` (the code of `9ef80e6`, digest in
+   `work/s114/build-b.txt`) ran every scored run; `s114-a` (the pilot
+   and the first slice check) was deleted.
+2. Stores and indexes unchanged: this session only read
+   `work/invariant/peaks-262`, `peaks-nas`, the ladder's NAS store and
+   `work/indexes/library-nas-dnb-peaks.index`.
+3. To rerun: `work/s114/panel.sh` (renders, then the two queues),
+   `work/s114/secondary.sh`, then `work/s114/score.sh`
+   (`engines_panel.py` on the reports under `work/s114/panel/reports/`
+   and the chain lines in `work/s114/panel/chains/`). The renders were
+   deleted; `panel.sh` makes them again from the panel file.
+4. The ledger: `work/s114/ledger/` (1,184 clusters), the compact copy
+   committed. Seeds 2140 (scored) and 2149 (pilot) are used; 2141-2148
+   are not.
+5. Data: `work/s114/score-primary.*`, `score-secondary.*`, the panels in
+   `work/s114/panels/`, logs in `work/s114/logs/`.
+6. Next: the three pairs above by ear; a panel of new recordings with
+   longer plays (60 s or more), so that the needle skip's loss is
+   measured where a play reaches its windows; and the extended ladder's
+   cost against session 111's faster invariant search, timed alone.
+

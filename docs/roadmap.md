@@ -333,6 +333,18 @@ Each session takes the first item it can do without a pending decision.
     gains over the ladder lie in the quarter of the audio where the
     ladder holds a detection of 60 hits or more below confidence
     (coverage only).
+    *Session 114 (0560-0562):* on 100 recordings never used as queries
+    at NAS scale, against a ladder of the same range: the invariant
+    engine wins under a 2% pitch ride (+70 points), pink noise at 0 dB
+    (+22) and equal-level beatmatched blends (+12.5, the one reversed
+    prediction), is level on control, key lock inside 8% and blends at
+    -6 dB, and loses every needle skip the ladder answers (-36). Beyond
+    8% the ladder with 55 extra rungs (0.70..1.30, 302 rungs) answers
+    as many plays as version 1 on 0.80..1.30 (776 against 775 of 800)
+    at 2.6 times its search time per query; version 1 adds 20 confident
+    detections of unresolved files inside the range against the
+    ladder's 4, in 3 clusters. The engine's place is a second stage
+    for named conditions (design note 24).
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); the user's decision on a product
     use of session 107's joint rule (0505); an opt-in harness rule for
@@ -340,7 +352,8 @@ Each session takes the first item it can do without a pending decision.
     evidence) and a second registration that tests its margin at NAS
     scale (0487); the Bullet Time pair by ear (0493); the six pairs of
     0512's five entries by ear, then a second absent panel from the ledger's unexposed
-    clusters with those verdicts applied (0513).
+    clusters with those verdicts applied (0513); the three pairs of 0561's
+    group (d) by ear (0561).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

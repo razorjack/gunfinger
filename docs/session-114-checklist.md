@@ -16,19 +16,21 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   8%), `--conditions`, the ladder's extra rungs recorded; tests; session
   109's panel reproduced byte for byte on a slice; pilot on seen
   recordings; review (Codex); commit
-- [ ] 1. The predictions, margins and panel registered and committed
+- [x] 1. The predictions, margins and panel registered and committed
   before any query of the panel is searched; the draw (seed 2140)
-- [ ] The runs, once each: version 1 (default range, inside conditions;
+- [x] The runs, once each: version 1 (default range, inside conditions;
   0.80..1.30, all conditions; both with `--chain-windows`), the ladder's
   default matcher, the ladder with extra rungs
-- [ ] 3. The scorer, reviewed before its numbers are read; the table by
+- [x] 3. The scorer, reviewed before its numbers are read; the table by
   family and system; each prediction judged
-- [ ] 4. The outcome: roadmap's "The invariant engine", design note
+- [x] 4. The outcome: roadmap's "The invariant engine", design note
   section 24
-- [ ] 5. Experiments 0560 (predictions and panel), 0561 (runs by
+- [x] 5. Experiments 0560 (predictions and panel), 0561 (runs by
   family), 0562 (outcome with the costs)
-- [ ] 6. Notes "Session 114", status, ledger extended (compact copy),
+- [~] 6. Notes "Session 114", status, ledger extended (compact copy),
   checklist; numbers check (review); `scripts/check.sh`; both
   `regress --strict` under the lock
 - [ ] 7. WORK-DONE; merge of master on MERGE-NOW; checks;
   READY-TO-MERGE
+- [x] Secondary (D7): the extended ladder on the pitch ride, the noise
+  and the two blends (both queues ended by 09:15)

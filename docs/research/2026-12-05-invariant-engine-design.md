@@ -860,3 +860,40 @@ use: most of what version 1 adds lies where the ladder already holds a
 detection of 60 hits or more below confidence, a quarter of UnmixDB's
 audio (coverage; a restricted search's runtime and recall are not
 measured).
+
+## 24. Where each engine wins on new recordings, against a ladder of the same range (session 114)
+
+Every case the record gave for the invariant engine (a pitch ride,
+loud noise, blends, key lock beyond 8%) rested on the corpus's
+recordings, and the speeds beyond 8% had been compared with the
+default ladder, which more rungs also extend (the outside review of
+2026-12-15). Session 114 registered the record's own prediction for
+each family of conditions (0560) and searched 100 recordings of the
+collection that no panel had used as a query, at NAS scale, with
+version 1 on the default range and on 0.80..1.30, the default ladder
+and the ladder with 55 extra rungs past either end (0.70..1.30, 302
+rungs), all on the same renders (0561).
+
+Inside the ladder's range the invariant engine's advantages held where
+the cause is in its design: the alignment tries each window's hits at
+every slope, so a pitch that moves by 2% within the excerpt is still
+one line (198 of 200 against the ladder's 58), and triplets of
+constant-Q event points keep more evidence under pink noise at 0 dB
+(44 against 0) and under an equal-level beatmatched blend (90 against
+65). These are not speeds the ladder lacks a rung for, so more rungs
+cannot reach them. The needle skip, which 0307 traced to a chain split
+into two spans that each miss a third window, still costs every answer
+(0 against 72), and on a blend at -6 dB the engines are level. Beyond 8% the extended ladder answers as many plays
+as version 1 on 0.80..1.30 (776 against 775 of 800, turntable and key
+lock together), so on this panel the wider range alone does not
+distinguish the engines; what distinguishes them there is cost: 36.3 s
+of analysis and search per query for 302 rungs against 14.0 s for
+version 1's wider search, on a shared machine, with version 1's
+second index (about 7.5 GiB) held beside the ladder's (0562).
+
+The place this leaves the engine is a second stage behind the ladder
+for named conditions (pitch rides, loud noise, equal-level blends),
+not a replacement and not a substitute for rungs. Its extra confident
+detections of unresolved files are the open cost: 20 inside the range
+against the ladder's 4, all in 3 clusters, among them a minimix that
+holds the played track.

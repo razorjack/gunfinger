@@ -374,3 +374,22 @@ come from the YouTube archivists' folders, 8 from the scene releases,
   (`regress-262-1.log`), build `s114-b`. `final-a2.sh` (the slice
   repeated with `s114-b`, then `regress session-78-linux-nas --strict`)
   waits for the panel runs.
+- 08:26: `final-a1.sh` done: `scripts/check.sh` exit 0 (07:40-08:26),
+  `regress session-78-linux --strict` every report equal to its
+  baseline's apart from timing (720 of 720 sweep queries identical).
+- 08:43 and 09:05: both queues done, every log `exit 0`; scored at
+  09:06 (`work/s114/score-primary.*`, 0561).
+- From 08:44: `work/s114/final-a2.sh` under tmux `s114-final2`: the
+  slice repeated with `s114-b` (SAME, `work/s114/check/compare-b.txt`),
+  then `regress session-78-linux-nas --strict` under the lock
+  (`regress-nas-1.log`).
+- From 09:06: D7's secondary (both queues ended by 09:15):
+  `work/s114/secondary.sh` under tmux `s114-secondary`, the extended
+  ladder on the pitch ride, the noise and the two blends (log
+  `panel-x55-inside.log`); scored by `work/s114/score.sh`.
+- 09:23: `final-a2.sh` done: `regress session-78-linux-nas --strict`
+  every report equal to its baseline's apart from timing.
+- 09:35: the secondary done (`exit 0`); scored (`score-secondary.*`).
+- From 09:40: the numbers check (Codex `gpt-6.2-sol`, high) of
+  0560-0562 and the documents against the outputs.
+

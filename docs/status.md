@@ -1007,3 +1007,25 @@ notes "Session 110"; experiments 0520-0523. On branch
 - `--positions` (opt-in) writes each sweep and scan detection's place;
   `scripts/analysis/agreement.py` scores reports by J, G0, G and the
   ceiling. No default changed.
+
+## 2026-12-15: session 114, where each engine wins on new recordings, against a ladder of the same range
+
+Brief `docs/brief-114.md`, checklist `docs/session-114-checklist.md`,
+notes "Session 114"; experiments 0560-0562. On branch
+`s114-engines-on-new-recordings`, after an outside review of the record.
+
+- Predictions from the record, registered before the draw: 100
+  recordings never used as queries, 22 queries each (`robust`'s
+  recipes), searched at NAS scale by version 1 (default range and
+  0.80..1.30), the default ladder and the ladder with 55 extra rungs
+  (0.70..1.30) on the same renders (0560).
+- The invariant engine wins under a 2% pitch ride (+70 points), noise
+  at 0 dB (+22) and equal-level blends (+12.5, a reversed prediction);
+  it is level on control, key lock inside 8% and blends at -6 dB, and
+  loses every needle skip the ladder answers (-36; 0561).
+- Beyond 8% the ladder with 302 rungs answers as many plays as version
+  1 on 0.80..1.30 (776 against 775 of 800) at 2.6 times its search time
+  per query (0562). Version 1 makes 20 confident detections of
+  unresolved files inside the range, the ladder 4, in 3 clusters; they
+  go to the user for listening. No default changed.
+
