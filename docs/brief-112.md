@@ -363,7 +363,7 @@ written.
   - The decoy test exercises `counted` with a window mask; the mask that
     `count` passes is `inside`, the same vector that filters `exact`.
 
-- **D9 (06:20): the numbers check (Codex `gpt-6.2-sol`, high).** Every
+- **D9 (06:10): the numbers check (Codex `gpt-6.2-sol`, high).** Every
   count in 0540-0542 and the documents matches its source. Eight
   wording findings, all taken: B2 checked the levels the reports record
   (per sweep detection, per mix play and wrong count, per `robust`
@@ -389,4 +389,5 @@ of the steps 3-4 code in tmux `s112-test`, log
 replay is done (B2 holds, `work/s112/b2.txt`); final checks with build
 `s112-b` in tmux `s112-final` (`work/s112/final.sh`: both regressions
 under the lock, the identity reports, store digests), log
-`work/s112/logs/final.log`; the numbers check (Codex) running.
+`work/s112/logs/final.log`; the numbers check (Codex) running. 06:42:
+all final checks pass (notes "Session 112"); nothing runs.

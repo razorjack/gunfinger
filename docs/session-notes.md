@@ -5238,8 +5238,23 @@ only. It followed the outside advice of 2026-12-15, now
 
 ### Final checks
 
-Running at 06:20: `scripts/check.sh`, both `regress --strict` and the
-identity reports with build `s112-b` (`work/s112/final.sh`).
+- `scripts/check.sh` on `47d565c` passes (`exit 0`, 30:38;
+  `work/s112/logs/check-1.log`; a first start without a job limit was
+  stopped after a few seconds and restarted with `CARGO_BUILD_JOBS=8`);
+  the commits after it change documents only. `cargo test` of the steps
+  3-4 code passed before their commit (`work/s112/logs/test-b.log`,
+  44:36; a first run in the background reached the 30-minute limit).
+- Build `s112-b` (the code of `c359e89`), `work/s112/final.sh`:
+  `regress session-78-linux --strict` (06:05-06:07) and `regress
+  session-78-linux-nas --strict` (06:07-06:20) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- The invariant default's identity reports (version 1 and version 0 by
+  name, sweep 2026 and the Stakka scan at 262 tracks, version 1's NAS
+  sweep 2031) equal session 98's apart from timings and the new
+  `invariant` record, which `work/s112/same112.py` sets aside and names
+  (`work/s112/identity-s112-b.txt`).
+- Store digests (`work/s112/digests-end-s112-b.txt`) equal session 106's
+  final ones.
 
 ### Handoff for the next session
 
