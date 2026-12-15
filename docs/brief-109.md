@@ -275,3 +275,12 @@ What each outcome means:
   listening, and the union cannot stand as the candidate statement
   without a new registration.
 - The relatives arm has no bar. It is reported as a stress test.
+
+## Running now
+
+- 02:31: the code review (Codex `gpt-6.2-sol`, high) of the uncommitted
+  harness arm and scripts; a second pilot on seen recordings
+  (`work/s109/pilot.sh`, tmux `s109-pilot2`, logs
+  `work/s109/logs/pilot2-*.log`) to test the scoring end to end. Next:
+  fixes, commit, the draw (`nas_panel.py draw --seed 2100 ...`), its
+  digest committed, then `work/s109/panel.sh` under tmux `s109-panel`.
