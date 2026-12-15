@@ -324,3 +324,10 @@ For the seen data of step 3 there is no bar.
   at its speed edge rather than inside its range. Seeds 2132-2139 stay
   unused. Then, if time allows, the NAS scans of step 3 (0554).
 - 07:14: `work/s113/edge.sh` in tmux `s113-edge` (D7, seed 2131); logs `work/s113/logs/edge-*.log`.
+- 07:22: `work/s113/dev.sh` in tmux `s113-dev` (the NAS scans of
+  `stakka-skynet-knowledge`, `razorjack-2003-03-29` and
+  `nocny-trans-vertical-2002-08-23`: S1, S2, full; 8 jobs; logs
+  `work/s113/logs/nas-*.log`, reports `work/s113/nas/<arm>/`), and
+  `work/s113/check.sh 1` in tmux `s113-check` (log
+  `work/s113/logs/check-1.log`).
+- 08:17: `work/s113/regress.sh final1` in tmux `s113-regress` (both `regress --strict` under the lock, build `s113-b`); logs `work/s113/logs/final1-regress-*.log`. `check.sh` 1 passed (exit 0, 45:34).
