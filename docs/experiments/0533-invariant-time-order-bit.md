@@ -1,0 +1,16 @@
+# 0533: the hash's time-order bit is a function of its ratio
+
+**Question** (brief 111, step 4a; a test, no run). The outside review read that the time-order bit `later_gap_longer` (`t3 - t2 > t2 - t1`) is implied by the ratio field `round(63 (t2 - t1) / (t3 - t1))`: the earlier gap is the shorter exactly when the ratio's level is at most 31. Does it hold for every triplet the engine can form, and what does the bit do at a near lookup?
+**Method.** Algebra, then two tests in `crates/gunfinger-core/src/invariant/hash.rs` (commit `e7157e4`). With `p = t2 - t1` and `w = t3 - t1`, the level is `floor((126 p + w) / (2 w))` (`ratio_level`, halves up). It is at most 31 exactly when `126 p + w < 64 w`, that is `2 p < w`, which is `t3 - t2 > t2 - t1`. `the_time_order_bit_is_the_ratio_at_most_31` checks it through `Triplet::fields` for every span `w` from 16 to 128 steps (`MIN_SPAN_STEPS` to `BOX_STEPS`) and every middle point `p` from 1 to `w` (a partner always lies after the anchor and may share the third point's step): 8,136 triplets. `a_near_lookup_does_not_cross_from_level_31_to_32` checks that two triplets equal but for a ratio of 31 against 32 fall in buckets that differ in that bit alone. No recording is involved.
+
+| | Result |
+|---|---|
+| Triplets tested; bit equal to `ratio <= 31` | 8,136; all |
+| Information in a hash, on paper | at most **24 bits**, not 25: 18 bits of bucket fields that the ratio does not decide, and the ratio's 6 |
+| Buckets a near lookup can read | 2^19 named, but the bit halves each bucket's ratios: levels 0-31 in one, 32-63 in the other |
+
+- **At a near lookup** (`Index::near`: the query's bucket, ratios within ±2 levels, never past the field) the bit acts as a second end of the field at the middle. A query at level 30 or 31 never reads postings at 32 or 33, and one at 32 or 33 never reads 30 or 31, though the window of ±2 spans them; a query at 31 reads 29-31 (three levels, not five), at 30 reads 28-31, at 32 reads 32-34, at 33 reads 32-35. Elsewhere the bit changes nothing. So the window is narrower for the 4 middle levels of 64: a query and a reference of one triplet whose middle points lie on either side of half-way (one step of error can put them there) are never met.
+- **What the bit costs and buys.** It adds no information to an exact key and splits the same set of postings into two buckets by the ratio's half; the index's offsets table is twice the size it needs (2^19 + 1 entries instead of 2^18 + 1, 2.1 MB against 1.0 MB) and no lookup reads fewer postings for it beyond the middle levels' clipped window.
+- **Not changed.** The hash, the index and the store are as they were (the prompt's rule); a hash without the bit, with the window carried across the middle, would change which postings a lookup meets and so the results: it goes to the design note's list of changes that would alter results (section 21).
+
+**Conclusion.** The claim holds: the 25-bit hash carries at most 24 bits of information, the time-order bit being the ratio's top half, and at a near lookup it stops the ratio's window at the boundary between levels 31 and 32. The design note's bit budget is corrected in its section 21 and beside its hash table. Rests on no recordings (an exhaustive test of every span).

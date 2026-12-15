@@ -222,10 +222,25 @@ difference, however small, drops it.
   run like every build's. A block of `s111-base` against `s111-a` on
   the old arm's figures is run if time allows.
 
+- D9 (04:40). The changes stop at C. After A, B and C the probe build
+  spends 60-65% in the fit's per-slope work (offsets of the 6-7 hits a
+  slope admits, sorted, clusters scanned: the work of trying every
+  slope itself), 15-18% in the sort of a window's hits and 12-14% in
+  the slope lists. An identity-preserving radix sort by asset would
+  need a second buffer of a window's hits (about 65 MB per thread) for
+  a gain of perhaps a twelfth, against bar C3's 5% of memory; storing
+  each hit's run of slopes would save part of the lists' 12%. Both go
+  to step 5's list; no change D.
+- D10 (04:40). The kept build is `s111-K`, commit `3854b51` (changes A,
+  B, C and the census, compiled out) without the feature: the code the
+  branch ends with. It runs the identity panels and the cost blocks;
+  `s111-census` is the same commit with the probes, for step 4b.
+
 ## Running now
 
-- (03:45) `s111-screens`: timing blocks base/A then A/B
-  (`work/s111/screens.sh`, logs `work/s111/logs/scr*`); `s111-idAnas`
-  then `s111-idBnas` (NAS identity panels of A, then B); change C
-  (uncommitted in the worktree) under review by Codex. Progress:
-  `work/s111/logs/queue.log`.
+- (04:45) Timed: `s111-screens` (blocks A/B then B/C, logs
+  `work/s111/logs/scr*`), then the cost blocks
+  (`work/s111/costblocks.sh`, K=K) start by hand. Untimed:
+  `s111-idC` (C's identity panels), then `s111-untimed`
+  (`work/s111/untimed.sh`: K's identity panels, the census, the fresh
+  seed 2120). Progress: `work/s111/logs/queue.log`.
