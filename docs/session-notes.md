@@ -132,6 +132,7 @@ that holds it.
 - "Session 106" (2026-12-14): the NAS-scale bars of refined event points; N1 failed (1.68 against 2.31), N2-N3 held, `refined` left the tree again. `this file`
 - "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
+- "Session 111" (2026-12-15): the invariant engine's search made cheaper with every line, chain and detection unchanged; a third of the base's time over 0.80..1.30 at NAS scale. `this file`
 
 ## Session 70
 
@@ -5169,3 +5170,127 @@ before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
    sweeps are numerous enough to test the margin. The pairs "The Nine"
    with "Bullet Time (Maldini VIP)" (class (iii), session 105) and with
    "The Nine (Evol Intent VIP)" can go to the user for listening.
+
+## Session 111
+
+Brief `docs/brief-111.md` (the prompt, the state at the start, the
+bars, the plan, decisions D1-D11), checklist
+`docs/session-111-checklist.md`, experiments 0530-0534. On branch
+`s111-search-cost` from master at `f1c6c8d`, beside sessions 109, 110
+and 112. The machine was shared (load average 55-130 on the other
+cores); timed runs had CPUs 12-15 and 28-31 alone, one-thread searches
+pinned to CPU 13.
+
+### What changed
+
+- `crates/gunfinger-core/src/invariant/probe.rs` (new): opt-in probes
+  of the invariant search by stage (times and counts), behind the cargo
+  feature `search-profile` of `gunfinger-core` (forwarded by
+  `gunfinger-eval`); without it nothing is compiled. A probed run writes
+  `search-profile.json` into its work directory
+  (`gunfinger-eval/src/invariant/search_profile.rs`). `scripts/check.sh`
+  also runs clippy with the feature.
+- The NAS command's `cost` arm records each query's search seconds
+  (median and 95th percentile beside the mean), takes `--threads
+  one|every|both` and `--also-speeds RANGE` (several ranges timed on
+  one index), and pauses 2 s at each `timing:` line so a wrapper can pin
+  the threads.
+- Three cuts to the search, each giving the base's lines, chains and
+  detections (0532): A, a span table (`lines::SpanTable`): no hit is
+  made of a posting whose spans no slope admits; B, clusters of offsets
+  that cannot win are not scored; C, each slope's admitted hits listed
+  once from the table (`lines::BySlope`). The old fit stays in the tests
+  as an oracle (`invariant/lines/oracle.rs`).
+- The pitch band census (0533), with the probes only.
+- Tests: the time-order bit against the ratio (0531), the span table
+  against the predicate for every pair of spans, the fit against the
+  oracle on tie fixtures and seeded groups.
+- Reviews: Codex `gpt-6.2-sol` (high) for each step's code before its
+  commit (the probes, A, B, C, the census) and for the numbers; every
+  finding taken. No fallback was needed.
+
+### Results
+
+- The profile (0530; probe build, 90 queries of seed 2031, NAS
+  scale, one thread): a query's search averaged 3.31 s (default range),
+  4.76 s (0.80..1.30) and 6.20 s (quota 40). The line fit took 67-73%,
+  the sort of a window's hits 11-18%, lookups and chains under 1%. Two
+  thirds of the hits (47% over 0.80..1.30) agreed with no slope, and
+  99% of the clusters scored held fewer than 3 hits.
+- The cuts (0532): A, B and C each give the base's reports and chain
+  lines on the 262-track sweep of seed 2026 (sweep speeds, half-bin,
+  key lock, wide), the NAS sweep of seed 2031 (version 1, version 1
+  over 0.80..1.30, quota 40) and the NAS scan of
+  `nocny-trans-vertical-2002-08-23`, and the old fit's lines on every
+  tie fixture and seeded group. Screens, each on top of the ones before:
+  A 0.67 and 0.82 of the search (default range and 0.80..1.30), B 0.62
+  and 0.68, C 0.70 and 0.59. Stopped at C (D9).
+- The cost (0534; `s111-a` against `s111-K`, two A B B A blocks, one
+  thread pinned to CPU 13): over 0.80..1.30 a median of 0.987 s per
+  30 s query against 2.995 s (0.330; runs 0.980-1.016 and
+  2.848-3.024), bar 0.80, held; over the default range 0.595 s against
+  2.065 s, 95th percentile 2.329 s against 5.609 s, held; peak memory
+  5.03 GB for both, held. Beside: quota 40 1.326 s against 4.672 s;
+  8 threads on CPUs 12-15, 0.263 s against 0.857 s and 0.418 s against
+  1.220 s. The machine was shared (load average 55-130 on the other
+  cores).
+- The fresh seed 2120 (0534): K's NAS sweep of version 1 equals the
+  base's, report and chain lines (720 searches, 9,991 detections).
+- The time-order bit (0531): equal to "ratio at most 31" for all 8,136
+  triplets the engine can form; a hash holds at most 24 bits. The
+  design note's statement is corrected.
+- The pitch band census (0533): a band of 3 bins chosen by support
+  holds more hits in 5.36% (262 tracks) and 4.75% (NAS) of the lines
+  found, nearly always one more; it moves no detection across 50 hits
+  in 3 windows at 262 tracks and one at NAS scale (48 + 2, another file
+  of the query's own title).
+
+### Final checks
+
+All with `s111-K`, whose code equals the branch head's before the
+merge (the later commits change documents only), at nice 15 on the
+other sessions' CPUs (`work/s111/final.sh`):
+
+- `regress session-78-linux --strict` (06:32-06:35) and `regress
+  session-78-linux-nas --strict` (06:35-06:43) under
+  `work/regress.lock`: every report equal to its baseline's apart from
+  timing. The start regressions with `s111-base` were identical too.
+- The default's reports equal to session 98's apart from timings
+  (`work/s111/identity.txt`): version 1 sweep 2026 and Stakka, version
+  0 sweep 2026 and Stakka at 262 tracks, version 1 NAS sweep 2031.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s111/digests-start.txt`, taken at 06:07, equals
+  `digests-end.txt`).
+- `scripts/check.sh` green at `e5b9df6` (`exit 0`, 23:14;
+  `work/s111/logs/check-1.log`).
+
+The merge's checks follow when `MERGE-NOW` appears.
+
+### Handoff for the next session
+
+1. Build `work/bin/s111-K/` (commit `3854b51`, the code the branch
+   ends with before the merge) is the cheaper search; after the merge,
+   `work/bin/s111-final/` (the merged branch).
+2. To rerun the profile: build with the feature (`work/s111/build.sh
+   NAME COMMIT search-profile`, or `cargo build --release -p
+   gunfinger-eval --features search-profile`), then run any search; the
+   work directory gets `search-profile.json`
+   (`work/s111/scripts/profile_table.py` prints it by stage,
+   `census.py` the band census). For cost:
+   `invariant-nas ... cost --threads one --also-speeds 0.80..1.30`
+   through `work/s111/cost.sh` (pins the threads to CPU 13), blocks
+   with `work/s111/block.sh`, read with `work/s111/scripts/blocks.py`.
+3. Stores unchanged (`work/s111/digests-start.txt` and
+   `digests-end.txt`).
+4. Data: `work/s111/id-*` (identity panels per build), `census-262`,
+   `census-nas`, `fresh-base`, `fresh-K`, `cost/` and logs
+   `work/s111/logs/`; panels `work/s111/panels/` (seed 2120, now seen;
+   2121-2129 unused).
+5. Next: nothing the rule work needs; the search now costs about 1 s per
+   30 s query at NAS scale over 0.80..1.30. Cuts that keep every answer
+   and were not tried: a radix sort of a window's hits by asset (a
+   second buffer of about 65 MB per thread) and each hit's run of
+   slopes stored in the hit. Changes that would alter results (a 6-byte
+   posting, a hash without the time-order bit, a second pass, a band
+   chosen by support) are listed in the design note's section 21, each
+   needing a registration.

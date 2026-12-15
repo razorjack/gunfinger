@@ -241,13 +241,8 @@ difference, however small, drops it.
 
 ## Running now
 
-- (06:08) Timed: the cost blocks with K (`work/s111/costblocks.sh`:
-  bar1, bar2, q40, thr), then the block `chk` of `s111-base` against
-  `s111-a` (old arm's arguments), all from `s111-screens`; logs
-  `work/s111/logs/{bar,q40,thr,chk}*`. Untimed: `s111-untimed` (the
-  census at NAS scale, then the fresh seed 2120), then `s111-final`
-  (`work/s111/final.sh`: both regressions under the lock, the identity
-  against session 98's reports into `work/s111/identity.txt`, digests).
-  Progress: `work/s111/logs/queue.log`. The census at 262 tracks is
-  done (`work/s111/census-262/search-profile.json`). Drafts in the
-  worktree: design note section 21 (cost to fill).
+- (07:45) Timed: the block `chk` of `s111-base` against `s111-a` (the
+  old arm's arguments) from `s111-screens`, the last timed run; logs
+  `work/s111/logs/chk-*`. Every other run is done and written up
+  (0530-0534; 0534's line on `chk` waits for it). Next: the numbers
+  review, `WORK-DONE`, then `MERGE-NOW`.

@@ -274,6 +274,10 @@ current for it, nor the reverse. Event points are the source of truth
 | 8-6 | `f3 > f1`, `f3 > f2`, `f1 > f2` |
 | 5-0 | `round(63 (t2 - t1)/(t3 - t1))` |
 
+Bit 12 is a function of bits 5-0: the earlier gap is the shorter
+exactly when the ratio's level is at most 31, so the 25 bits hold at
+most 24 bits of information (session 111, 0531, section 21).
+
 **Index.** Bits 24-6 name one of 524,288 buckets through an offsets
 table (`u32`, 2.1 MB at any size). The ratio sits in the posting, a
 bucket's postings are ordered by it, and a near-exact lookup is the run
@@ -792,3 +796,68 @@ open half (seen) it gained 94 and 127 whole plays with no wrong entry
 evidence would need the counted windows before it could be an opt-in
 rule. On the fresh mixes it added no brief play (on UnmixDB, seen, 55
 and 79), and 2-window answers remain outside every rule tested.
+
+## 21. A cheaper search with the same answers (session 111)
+
+The papers say nothing of how a search should be organised; what they
+fix (the hits, the alignment on a line, the thresholds) is what any
+reorganisation must leave unchanged. Session 111 profiled the search at
+the NAS collection's size by stage (opt-in probes, the cargo feature
+`search-profile`, compiled out otherwise; 0530) and cut it three times,
+each change checked to give the base's lines, chains and detections on
+every seen panel and the old fit's lines on test groups built for ties
+(0532).
+
+- **Where the time went.** Two thirds to three quarters in the line
+  fit, about half of that in collecting and sorting each slope's
+  offsets and half in scoring clusters; a sixth in sorting a window's
+  hits; lookups and chains under 1%. Two thirds of the hits (ladder's
+  range; 47% over 0.80..1.30) agree with no slope searched, and 99% of
+  the clusters scored hold fewer than 3 hits.
+- **A, a span table.** Per pair of spans, the first and last slope the
+  span predicate admits, built from the same floating-point expression;
+  no hit is made of a posting no slope admits. The slopes a pair admits
+  form one run because the scaled span rises with the slope.
+- **B, clusters that cannot win.** A cluster of fewer raw hits than a
+  line needs, than the best alignment of the slopes before or than the
+  best cluster so far is not scored; a cluster of equal size still is,
+  since it may win on its spread.
+- **C, each slope's hits listed once.** The table's runs give each
+  slope its admitted hits in order, so an alignment no longer tests
+  every hit at every slope.
+- **The cost** (0534; two A B B A blocks, the machine shared). Version
+  1 over 0.80..1.30 on one thread at NAS scale: a 30 s query's search
+  0.99 s against the base's 3.00 s (median of run medians); over the
+  default range 0.60 s against 2.07 s, its 95th percentile 0.41 times
+  the base's; quota 40, 1.33 s against 4.67 s; peak memory unchanged.
+  The fit's share stays at 60-65%: what remains is the work of trying
+  each slope on the few hits it admits.
+- **The bit budget** (0531). The time-order bit (bit 12) equals
+  "the ratio's level is at most 31" for every triplet the engine forms
+  (tested over every span), so a hash carries at most 24 bits, not 25.
+  At a near lookup the bit stops the ratio's window between levels 31
+  and 32: a query at 30-33 reads three or four levels, not five.
+- **The pitch band** (0533, a census on seen sweeps, no change). The
+  band of 3 bins with the most hits holds more than the band around
+  the most frequent shift in 5.4% of the lines found at 262 tracks and
+  4.8% at NAS scale, nearly always one hit more; it would move no
+  detection across the rule at 262 tracks and one at NAS scale (48 to
+  50 hits, a copy of the query's own recording).
+- **Not tried, though they keep every answer:** a radix sort of a
+  window's hits by asset (a second buffer of the window's hits, about
+  65 MB per thread, for perhaps a twelfth of the search); each hit's run
+  of slopes stored in the hit (part of the slope lists' eighth).
+- **Changes that would cut more but alter results** (none tried; each
+  needs a registration and the protocol's runs): a 6-byte posting
+  without the ratio and the anchor's band, read from a directory of
+  full keys (index bytes, not search time; the bin would be read
+  relative to the band, and neighbour lookups would need the band
+  restored); a hash without the time-order bit and a ratio window
+  carried across the middle levels (0531: the bit only splits each
+  bucket by the ratio's half, and a lookup at levels 30-33 meets fewer
+  postings than its window); a second pass or a first filter by count
+  before the fit (0392: chance alone gives about 61 hits per asset and
+  window, so a count filter cannot work at this size); a pitch band
+  chosen by support rather than around the most frequent shift (the
+  census of 0533 counts how often it would matter).
+

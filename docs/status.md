@@ -967,3 +967,21 @@ notes "Session 108"; experiments 0485-0487. On branch
   wrong entry (0487).
 - It is the candidate statement of the rule in `docs/calibration.md`.
   No default changed.
+
+## 2026-12-15: session 111, the invariant engine's search made cheaper
+
+Brief `docs/brief-111.md`, checklist `docs/session-111-checklist.md`,
+notes "Session 111"; experiments 0530-0534. On branch
+`s111-search-cost`.
+
+- A profile by stage (opt-in, the cargo feature `search-profile`) put
+  most of a NAS-scale query's search in the line fit (0530). Three cuts
+  that keep every line, chain and detection (0532): a span table, no
+  scoring of clusters that cannot win, each slope's hits listed once.
+- Version 1 over 0.80..1.30, one thread, NAS scale: 0.99 s per 30 s
+  query against the base's 3.00 s; default range 0.60 s against
+  2.07 s; peak memory unchanged; reports equal to the base's on every
+  seen panel and on the fresh seed 2120 (0534).
+- The hash's time-order bit is the ratio's top half: 24 bits, not 25
+  (0531). A pitch band chosen by support would move one NAS-scale
+  detection across the rule, a copy of the right recording (0533).

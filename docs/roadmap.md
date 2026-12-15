@@ -300,6 +300,27 @@ Each session takes the first item it can do without a pending decision.
     `robust` answers (bar +40); on UnmixDB (seen) +94 and +127 whole
     plays, no wrong entry. It is the candidate statement of the rule in
     `docs/calibration.md`; not built into the harness.
+    *Session 111 (0530-0534):* the search made cheaper with every line,
+    chain and detection unchanged. A profile by stage (opt-in probes,
+    the cargo feature `search-profile`) put 67-73% of a NAS-scale
+    query's search in the line fit and 11-18% in sorting a window's
+    hits; two thirds of the hits agreed with no slope and 99% of the
+    clusters scored held fewer than 3 hits (0530). Three cuts, each
+    giving the base's reports and chain lines on every seen panel and
+    on the fresh seed 2120 at NAS scale (0532, 0534): a span table, so
+    that no hit is made of a posting no slope admits; no scoring of a
+    cluster that cannot win; each slope's hits listed once. Version 1
+    over 0.80..1.30 on one thread: median 0.99 s per 30 s query against
+    the base's 3.00 s (two A B B A blocks, the machine shared); the
+    default range 0.60 s against 2.07 s, quota 40 1.33 s against
+    4.67 s; peak memory unchanged (0534). The hash's time-order bit is
+    the ratio's top half, so a hash holds at most 24 bits (0531). A
+    pitch band chosen by support would hold more hits in about 5% of
+    the lines and move one detection across the rule at NAS scale, a
+    copy of the right recording (0533). Next for the search: nothing
+    the rule work needs; two cuts that keep every answer (a radix sort
+    by asset, each hit's run of slopes) and the changes that would
+    alter results are listed in the design note's section 21.
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); the user's decision on a product
     use of session 107's joint rule (0505); an opt-in harness rule for
