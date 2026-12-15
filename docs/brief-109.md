@@ -1,0 +1,168 @@
+# Session 109 brief: a NAS-scale panel of new recordings, damaged, absent and with relatives
+
+Written on 2026-12-15, so the plan survives context compaction. Work
+autonomously and never stop to ask. Where a decision is needed, take the
+conservative option, write it down here and continue.
+
+## Read after every compaction
+
+1. `docs/brief.md` (never edit it), `AGENTS.md` and
+   `docs/session-rules.md` ("The invariant engine" above all).
+2. This file, and `docs/session-109-checklist.md` (progress).
+3. `docs/calibration.md`; experiments 0391, 0393, 0480-0487; the notes
+   "Session 96" and "Session 105" to "Session 108"; the adviser's report
+   `/home/razorjack/Projects/opensource/gunfinger/work/advice/astra-2026-12-15.md`
+   ("Ranked sessions" item 3; "Registration, statistical power and audit
+   findings").
+4. "Running now" at the end of this file: what runs and where its log is.
+
+## The prompt (verbatim)
+
+Start session 109 of Gunfinger: a NAS-scale panel whose queries are recordings never used as queries before, played damaged, with their recording absent from the index, and with relatives left in. It belongs to tonight's run of the invariant-engine work (ADR 0026), which follows an outside review of the record.
+
+Where the work stands (notes "Session 104" to "Session 108"; `docs/calibration.md`; the design note's sections 12 to 18): the invariant engine's version 1 (`query-dense`, quota 20) is the default profile with a rule of 50 hits in 3 windows; A58 is the common statement of the rule (hits x 20 / quota of at least 58 on a chain with hits in 3 windows), and the union "A58 or T3-44" (session 108) is the candidate statement, scored from reports written with `--chain-windows` by `scripts/analysis/window_rule.py`. Every registration at NAS scale so far has been decided on sweeps of fresh seeds, and several by a single detection (the margin over session 96's class (iii)).
+
+What the outside review found, and what this session is for. An outside adviser (another model, read-only) read the record on 2026-12-15; its report is `/home/razorjack/Projects/opensource/gunfinger/work/advice/astra-2026-12-15.md` (untracked; read "Ranked sessions" item 3, and all of "Registration, statistical power and audit findings"). Its counts marked "replay" are exploratory: reproduce one before you rest anything on it. Its finding for you: the NAS sweeps draw their queries from the corpus's roughly 262 tracks, so a fresh seed gives new excerpts and speeds of recordings already seen. Of 131 recording clusters in session 108's two fresh NAS sweeps, 125 had appeared in rule development, and 38 of 39 left-out clusters recur. A fresh seed therefore tests transformations, and says little about new recordings, new relatives or absent recordings; and zero errors in a few dozen independent families bounds the error rate weakly (zero in 39 leaves a one-sided 95% bound of 7.4%, zero in 131 of 2.3%, by 1 - 0.05^(1/n)). The NAS command has no arm for damaged queries (`crates/gunfinger-eval/src/commands/invariant_scale.rs`). This session builds the missing panel and runs it once.
+
+You run unattended: the user cannot answer or listen to anything. Never stop to ask. Where a decision is needed, take the conservative option, write it down in the brief and continue. An orchestrating thread launched you and will read your final message and session notes.
+
+Where you work: a git worktree on branch `s109-nas-panel`, made from master at `f1c6c8d` (sessions 104 to 108 merged). Never write a tracked file of the main checkout and never commit on master. Untracked data lives in the main checkout only: use absolute paths under `/home/razorjack/Projects/opensource/gunfinger/` for `work/` and `corpus/` (the notes of sessions 105 to 108 say how they pointed the harness at them). Your scratch directory is `/home/razorjack/Projects/opensource/gunfinger/work/s109/`; builds go to your worktree's own `target/` and to `work/bin/s109-*/` there. Other sessions work tonight in their own worktrees: session 110 (the two engines' agreement on file and timing; it owns any change to the sweep summaries' detection fields and to `ladder_count.rs`), session 111 (search cost with identical output; it owns every file under `crates/gunfinger-core/src/invariant/` and `crates/gunfinger-core/src/invariant.rs`), and from about 04:00 session 112 (the union rule built into the harness; it owns `crates/gunfinger-eval/src/invariant/variant.rs`, the rule and what reports record of their configuration). You own the new NAS-scale arm (`commands/invariant_scale.rs`, `invariant/scale.rs` and new files). Keep out of the others' files where you can, to keep the merges small; leave their scratch directories and tmux sessions (`s110-`, `s111-`, `s112-`) alone.
+
+The machine and its load: Fedora Linux 45, AMD Ryzen 9 5950X (16 cores, 32 threads; CPU n and n+16 share a core), 64 GB RAM. The cores are split tonight so that session 111 can time searches: CPUs 12-15 and 28-31 are for session 111's timed runs alone. Start every build, check and run of yours as `taskset -c 0-11,16-27 nice -n 15 ...`, with at most 12 jobs, and keep at most 2 NAS-scale runs going at once. Timings of yours are indicative only.
+
+Time box: started about 02:30 on 2026-12-15. Aim to have every run finished and written up by about 10:00; everything, the merge included, ends by 11:00. The deadline is soft for a step in progress, but start no run that cannot finish and be written up by then, and record what you cut. Do a timing pilot before you fix the panel's size, and start the decoding and renders early: they are the long pole.
+
+Environment (check each; the handoffs of sessions 106 to 108 have the commands):
+- Rust: `export PATH="$HOME/.cargo/bin:$PATH"`; `RUSTUP_TOOLCHAIN=1.98.0` for `scripts/check.sh` and builds. FFmpeg 9.0.2, Python 3, `/usr/bin/time`. zsh does not split a command held in a variable: run queues from `sh` scripts.
+- Baselines `session-78-linux` and `session-78-linux-nas`; run every `regress` as `flock /home/razorjack/Projects/opensource/gunfinger/work/regress.lock <the command>` (other sessions take the same lock).
+- The invariant stores: `work/invariant/peaks-262/` and `work/invariant/peaks-nas/` (40,666 records), never rewritten. The ladder's saved NAS index `work/indexes/library-nas-dnb-peaks.index` is read only. The NAS share is `/mnt/atlas` (an automount; read, never written). The collection's clusters of duplicates: `work/reports/duplicate-clusters.json`.
+- Fresh seeds, should you draw any panel by seed: 2100 to 2109. New panel files stay out of `docs/panels/` and out of the main checkout's tracked directories: keep them under `work/s109/panels/`.
+- tmux: join the standing server (`gunfinger-tmux.service`, session `keepalive`) with `tmux new-session -d -s s109-...`. Never kill `keepalive`, never run `tmux kill-server`; kill only sessions you started, by name.
+- The account's usage limit can pause you. Before each long wait, write into the brief what is running and where its log is.
+- Never read anything under `work/panako/`. Engine code comes from papers and our own code only (ADR 0026).
+
+First: read CLAUDE.md and what this session needs from its reading list (`AGENTS.md`'s wording rule and layout, `docs/session-rules.md`, `docs/calibration.md`, the notes "Session 96" for the classes and "Session 105" to "Session 108", experiments 0391, 0393, 0480-0487, the adviser's sections named above). Write `docs/brief-109.md` (this prompt verbatim, the state at the start, the plan with times, each decision as you take it) and `docs/session-109-checklist.md`; in CLAUDE.md, add your documents to item 16's list of sessions without editing the sentence that names the current session. Commit on your branch. Experiments number 0510-0519.
+
+Steps:
+
+1. The exposure count. Reproduce the adviser's count from the saved panels and reports (which recording clusters have served as queries, in which panels, seeds and roles, and which decisions rested on them), with a script under `scripts/analysis/` and a unit test. State the count you get beside the adviser's. Keep the ledger itself where the corpus's privacy allows (counts and cluster identifiers in the tree as the committed panels already name them; anything else under `work/s109/`). This ledger is meant to last: later sessions add to it, so say in the notes how.
+
+2. The panel, registered before any of its queries is searched. Queries are 30 s excerpts decoded from recordings of the NAS collection that belong to no cluster used as a query before (step 1), one excerpt per cluster, chosen by a seeded draw written down first; use the harness's existing rules for which files are eligible, for padding and for exclusion, and say what they are. Three arms, never pooled:
+   - **Present, damaged.** The recording stays in the index. Each excerpt is played under a small fixed set of conditions at speeds inside 0.92-1.08: clean, and the damage kinds of `robust` that sessions 105 and 108 found the window rule to matter for (clipping, a high-pass, a blend with another new recording, or what the existing recipes offer nearest to these). Aim for at least 60 clusters.
+   - **Absent.** The recording's whole cluster is removed from the index before the search (the mechanism the NAS sweep uses for its left-out draws, or its extension), and the same conditions are played. Every confident detection here is an error or a relative. Aim for at least 100 clusters, more if the pilot allows: this arm sets the bound on the error rate. Audit, and record, that the removed files were absent and that every other record loaded.
+   - **Relatives kept.** A deliberately enriched set: recordings with a known related version in the collection (the shared panels' families and the relation records the harness already holds; never a guess from a filename), with the played file removed and its relatives left in. Report it separately as a stress test; it estimates no rate.
+   The primary configuration is version 1 with the default range of speeds. From the same detections (run once with `--chain-windows`) score three rules: 50 hits in 3 windows, A58, and "A58 or T3-44". Beside them, the ladder under its own rule on the same queries, if the harness can search them at NAS scale without writing any ladder store or index; if it cannot in the time, say so. Quota 40 and the range 0.80..1.30 are secondary: run them only if the primary is written up and time remains.
+   What counts as an error is fixed before the run and does not depend on either engine: a confident detection is (a) the played recording or its cluster, (b) a same-title credit under ADR 0022, (c) a relation the record already documents, or (d) unresolved. Unresolved detections stay in a conservative error total for every system; a ladder witness is shown in its own column and moves nothing between these groups (session 96's classes are reported beside, as before). Agents write no verdicts: list every unresolved confident detection by name for the user's listening.
+   The bars, with numbers, written before the run (these are the adviser's; tighten them if the record gives reason, do not loosen them): for the union against A58 on the present arm's damaged queries, at least 2 percentage points more right answers, gains in at least 5 clusters, no clean answer of A58's lost, and a net change of zero or more against the rule of 50; on the absent arm, no confident unresolved detection under any of the three rules, and no confident detection of a documented different version under the union that the rule of 50 does not also make. State what each outcome would mean: for the union as the candidate rule, and for the error bound (report 1 - 0.05^(1/n) with n the number of absent clusters, and say why it is an idealisation).
+
+3. The harness. Add what the panel needs as an opt-in arm of the NAS command or a neighbour of it (excerpts decoded from named files, the conditions, the removal of clusters, `--chain-windows`), with tests; nothing existing changes its output. Review before commit (below), then the scored runs, once each.
+
+4. Scoring and reading. Per arm and rule: right, missed, wrong by group (a) to (d), counted per cluster as well as per query, with paired gains and losses between rules named by cluster. The strongest unresolved detection per arm and its distance to each clause of each rule. For the present arm, how the weakest right answers and the strongest other detections compare with those of the corpus recordings' sweeps (is the corpus typical of the collection?).
+
+5. The outcome by the registration, written into the roadmap's "The invariant engine" item, the design note (a new section 19) and `docs/calibration.md` (the union's evidence on new recordings, either way). No default changes.
+
+6. Experiments, at most 40 lines each, each written before the next starts, each stating how many distinct recordings and clusters it rests on: the exposure count; the panel's registration; the runs by arm; the outcome.
+
+7. Documents: a "Session 109" section at the end of `docs/session-notes.md` with its index line and a handoff (how to rerun the panel, how to extend the ledger, what is seen now); a short entry in `docs/status.md`; the checklist. `scripts/check.sh` green on your branch; both `regress --strict` runs identical under the `flock`; `git status` clean.
+
+8. The merge. When your work is committed, write `/home/razorjack/Projects/opensource/gunfinger/work/s109/WORK-DONE` holding your branch's head commit, then wait for the file `/home/razorjack/Projects/opensource/gunfinger/work/s109/MERGE-NOW`, which the orchestrating thread writes when master is at rest. When it exists, merge master into your branch; conflicts in the documents several sessions append to are resolved by keeping all, in the order of the session numbers, with no conflict marker left (renumber your design-note section after the others' if needed); conflicts in code keep both sides' behaviour and are shown to the reviewer; run `scripts/check.sh` and both `regress --strict` runs; then write `/home/razorjack/Projects/opensource/gunfinger/work/s109/READY-TO-MERGE` holding your branch's head commit, and end with your final message. If `MERGE-NOW` has not appeared by 10:35, merge what master holds then, do the same checks, write the file and say so.
+
+Your final message: the exposure count; the panel's sizes by arm (queries and clusters); each bar with its number and whether it held; the error totals by group for each rule and for the ladder; every unresolved confident detection by name; the error bound; what you cut; and what you would do next.
+
+The review (the standing rule): when a step's code is written and before it is committed, start one reviewing agent with `delegate_task` on the Codex provider, model `gpt-6.2-sol`, `reasoningEffort` `high` (call `orchestrator_capabilities` once first). Its brief: read-only; start no agents of its own; read the diff and `docs/brief-109.md`; never open anything under `corpus/` or `work/panako/`; look for defects in the removal of clusters (a removed recording still in the index, a distractor missing), in the draw (a cluster seen before let in), in the scoring's groups and denominators, for any way a bar or setting could have been shaped by the panel's own results, and for breaches of the house style; report findings with file and line. If the Codex provider reports a usage limit, run the same review with Claude Opus 5.5 at `effort` `high` and say so in the notes. A last check of the experiment files' numbers against the reports before the final commit follows the same rule.
+
+Rules for this session:
+- `docs/session-rules.md` binds as well; where it and this list differ, this list wins for this session.
+- No push. Commit on your branch with the configured identity. Never rewrite history. Check `git status` before every commit and never use `git add -A`. No AI attribution in any commit: no `Co-Authored-By` line and no mention of an assistant or model.
+- Neither engine's behaviour changes; the invariant engine's default profile and rule do not change. No new crates, no SIMD, no `unsafe`.
+- Long runs start detached under tmux with their own log, `/usr/bin/time -v` and an exit line; check the log's exit line afterwards. Start tmux session names with `s109-`.
+- The held-out test set (`ed-rush-optical-essential-mix`) is out of every step: do not open its manifest, its ledger or any report of it, do not pass it to any command, and never run test evaluation 5. Never identify, decode or index `EM_1999_02_07_-_Ed_Rush_Optical.mp3` at the NAS root. Run nothing on the candidate mixes of experiment 0065. The NAS is read, never written. The validation halves of the shared panels stay unsearched, and so does UnmixDB's kept half (sets 123, 230 and 275). Name every development set explicitly.
+- Agents never write verdicts or listening answers; manifests and committed panels do not change. `corpus/` is private and never committed.
+- Repository text follows `AGENTS.md`'s wording rule. No em dashes (spaced en dashes in prose, ASCII in code). When you record anything the user said, paraphrase it; never quote the user's raw words.
+- Leave alone every process this session did not start. Delete renders, indexes and builds you no longer need. Commit after each step that changes tracked files.
+
+## The state at the start (02:12)
+
+- Branch `s109-nas-panel` at `f1c6c8d`, clean. Load average about 2.
+- Version 1 is the default profile under 50 hits in 3 windows; A58 and
+  "A58 or T3-44" are scored from chain lines by
+  `scripts/analysis/window_rule.py` (0485-0487). The NAS command
+  (`invariant-nas`) has `stats`, `sweep`, `scan`, `specificity` and
+  `cost`; `sweep` removes the held-out clusters of a corpus sweep panel
+  (`scale::build`'s `excluded`, by prefixed name). No arm searches
+  excerpts of collection files, and none renders damage.
+- Clusters. `work/reports/duplicate-clusters.json` holds the 262-track
+  corpus's clusters (17 with duplicates);
+  `work/reports/library-nas-dnb-peaks/duplicate-clusters.json` (the NAS
+  clusters in use, `c4d3da2e7e37...`) holds the corpus recordings with
+  their NAS rips (284 clusters, 1,004 files) and 39 clusters of NAS
+  files alone. Rips of other NAS recordings are clustered only in
+  session 86's scratch file `work/s86/clusters/library-wide.json`
+  (0295: 4,880 clusters with duplicates, 11,157 files, every old join
+  kept, the same criterion run over every file of the index). The
+  prompt's description of the first file as the collection's clusters
+  is corrected here (D1).
+- Timing from session 108's logs (machine shared): `invariant-nas
+  sweep` of 720 queries with 10 jobs took 12:26, the index built in
+  151 s, 5.9 s of search per query with every thread busy; the
+  ladder's NAS sweep of the same queries 11:11 with 10 jobs. Peak memory
+  7.0 GB and 5.0 GB.
+
+## Plan with times
+
+| Until | What |
+|---|---|
+| 02:45 | Brief, checklist, CLAUDE.md; commit |
+| 04:00 | Step 1, the ledger (a child task writes the script and its test from this brief's D2; I review its output); step 3, the harness arm, in parallel |
+| 04:30 | Pilot on seen recordings (timing); review of the code (Codex); fixes; commit |
+| 05:00 | Step 2: the draw, the panel and the bars committed before any of its queries is searched; renders start |
+| 07:00 | The scored runs, once each: version 1 with `--chain-windows`, then the ladder (at most 2 NAS-scale runs at once) |
+| 08:30 | Step 4, the scoring script (reviewed before its numbers are read), experiments 0510-0513 |
+| 09:30 | Step 5 and 7: roadmap, design note 19, calibration, notes, status; numbers check (review) |
+| 10:00 | Final checks: `check.sh`, both `regress --strict`; WORK-DONE |
+| 11:00 | The merge on MERGE-NOW; READY-TO-MERGE |
+
+Secondary configurations (quota 40, the range 0.80..1.30) run only if
+the primary is written up by about 08:30 and the machine allows.
+
+## Decisions
+
+- **D1. The clusters this session removes and scores by.** The union
+  (by shared members) of the NAS clusters in use and session 86's
+  library-wide clusters. The clusters in use alone leave the rips of
+  every recording outside the corpus unclustered, so an absent query
+  would find its own other rip and count it as unresolved; session 86's
+  clusters apply the same criterion (an alignment covering 80% of the
+  shorter file, verdicts by ear applied) to every file of the index and
+  keep every old join (0295). They were made before this session and
+  do not depend on its queries. A rip both files miss stays in the
+  index; its detection then counts as unresolved, which is
+  conservative.
+- **D2. What counts as exposed (the ledger).** A recording cluster has
+  served as a query, or been inspected, when it holds (1) a corpus
+  library file (every corpus recording has been indexed and searched
+  by the development protocol), (2) a file named in a panel file
+  (`docs/panels/*.json`, `work/s*/panels/*.json`: sweep draws and
+  held-out sets, the recall panel, both shared-material panels whole,
+  validation halves included, read for their file lists only, and the
+  shared-mixes panels), (3) a file the three development sets'
+  manifests reference (`stakka-skynet-knowledge`,
+  `razorjack-2003-03-29`, `nocny-trans-vertical-2002-08-23`; the test
+  set's manifest is never opened), or (4) a file named in
+  `docs/pair-verdicts.txt` or `docs/same-titles.txt` (inspected by
+  ear). The diagnostic searches of every file (`clusters
+  --library-wide`, `parts`) are not counted as queries: by that reading
+  every cluster would be exposed. The adviser's count is reproduced
+  separately from the sweeps it names.
+- **D3. Eligibility (the harness's rules).** A file is eligible when
+  the invariant collection store holds its record and the NAS
+  collection indexes it (`Collection`'s indexed files: not a copy a
+  corpus file stands for), its record lasts at least 60 s (the sweep's
+  `2 x EXCERPT_SECONDS`), and the store's track limit (17:00) admits it.
+  Excluded besides: every file experiment 0065 lists as too long; every
+  file in a folder 0065 scores at 0.30 or more joined boundaries (its
+  mixed-CD candidates start at 0.75; releases that hold a mixed disc
+  score 0.35-0.52, so 0.30 is the conservative cut); every file directly
+  at the NAS root (`EM_1999_02_07_-_Ed_Rush_Optical.mp3` lives there);
+  everything under `sety/`. The excerpt starts uniformly between 15% of
+  the file's length and 85% less 30 s, as the sweep's draws do.
