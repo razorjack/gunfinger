@@ -266,9 +266,5 @@ difference, however small, drops it.
 
 ## Running now
 
-- (08:40) `s111-merge` (`work/s111/merge-checks.sh`): builds
-  `s111-final` (the merged head) and `s111-s112` (`29e474f`),
-  `scripts/check.sh` (`check-2`), both regressions under the lock, the
-  262-track sweep of seed 2026 and the NAS sweep of seed 2031 with both
-  builds, compared into `work/s111/merged-identity.txt`. Progress:
-  `work/s111/logs/queue.log`.
+- (10:00) Nothing. The merge's checks passed (notes "Session 111",
+  "Final checks"); `READY-TO-MERGE` follows.

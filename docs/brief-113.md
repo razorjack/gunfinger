@@ -372,3 +372,5 @@ For the seen data of step 3 there is no bar.
   `check.sh 3` on that tree (`work/s113/logs/check-3.log`); the
   regressions of build `s113-final` (the first merge) stand, since the
   change touches only a build with the probes.
+- 09:47: both regressions of `s113-final` identical; `check.sh 3` green; waiting for `work/s111/MERGED` (until 10:15).
+- 10:03: master (`cdd0f60`) merged, documents only; READY-TO-MERGE written.

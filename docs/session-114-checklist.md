@@ -30,7 +30,7 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 6. Notes "Session 114", status, ledger extended (compact copy),
   checklist; numbers check (review); `scripts/check.sh`; both
   `regress --strict` under the lock
-- [ ] 7. WORK-DONE; merge of master on MERGE-NOW; checks;
+- [x] 7. WORK-DONE; merge of master on MERGE-NOW; checks;
   READY-TO-MERGE
 - [x] Secondary (D7): the extended ladder on the pitch ride, the noise
   and the two blends (both queues ended by 09:15)

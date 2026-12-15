@@ -423,4 +423,12 @@ come from the YouTube archivists' folders, 8 from the scene releases,
   every report equal to its baseline's apart from timing.
 - 09:35: the secondary done (`exit 0`); scored (`score-secondary.*`).
 - 09:36-09:42: the numbers check (D10); the panel's renders deleted after it.
+- 09:42: WORK-DONE (`fb24f58`). 09:44: MERGE-NOW, with the session
+  111 and 113 branches to merge in place of master: `7e2411f`
+  (`s111-search-cost`; one code conflict in the panel arm, reviewed:
+  no finding) and `814b2f9` (`s113-scheduled-search`).
+- From 09:46: `work/s114/final-merge.sh` (tmux `s114-finalmerge`):
+  build `s114-final`, `scripts/check.sh`, both `regress --strict` under
+  the lock; all passed by 10:10.
+- 10:11: master at `e4bfeb7` merged (documents only); READY-TO-MERGE.
 

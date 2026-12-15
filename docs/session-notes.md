@@ -5540,13 +5540,32 @@ other sessions' CPUs (`work/s111/final.sh`):
 - `scripts/check.sh` green at `e5b9df6` (`exit 0`, 23:14;
   `work/s111/logs/check-1.log`).
 
-The merge's checks follow when `MERGE-NOW` appears.
+After the merge (D13): session 112's branch `s112-union-in-harness`
+(`29e474f`, holding master `e2039e6` with sessions 109 and 110) merged
+as `4bf1fae`, documents kept in session order, code conflicting only
+in `invariant_scale.rs` (both sides kept); the review's two fixes of
+the profile's write (`32290a8`, `201a0b0`); then master `4ae8c44`
+(session 112's last commits, documents only) as `1171c47`. Checks with
+`s111-final` (`201a0b0`; every later commit changes documents only):
+
+- `scripts/check.sh` green at `201a0b0` (`exit 0`, 39:55;
+  `work/s111/logs/check-2.log`).
+- `regress session-78-linux --strict` (09:24-09:50, most of it waiting
+  for the lock) and `regress session-78-linux-nas --strict`
+  (09:50-09:59): every report equal to its baseline's apart from
+  timing.
+- Identity (`work/s111/merged-identity.txt`): the 262-track sweep of
+  seed 2026 and the NAS sweep of seed 2031, version 1, equal to a build
+  of `29e474f` in every report and chain line; against `s111-base` the
+  chain lines are equal and the reports differ only in session 112's
+  configuration record (the key `invariant`).
 
 ### Handoff for the next session
 
-1. Build `work/bin/s111-K/` (commit `3854b51`, the code the branch
-   ends with before the merge) is the cheaper search; after the merge,
-   `work/bin/s111-final/` (the merged branch).
+1. Build `work/bin/s111-final/` (`201a0b0`, the merged branch's code)
+   is the one to use; `work/bin/s111-K/` (`3854b51`) is the cheaper
+   search before the merge, `work/bin/s111-census/` the same commit
+   with the probes.
 2. To rerun the profile: build with the feature (`work/s111/build.sh
    NAME COMMIT search-profile`, or `cargo build --release -p
    gunfinger-eval --features search-profile`), then run any search; the
@@ -5561,7 +5580,10 @@ The merge's checks follow when `MERGE-NOW` appears.
 4. Data: `work/s111/id-*` (identity panels per build), `census-262`,
    `census-nas`, `fresh-base`, `fresh-K`, `cost/` and logs
    `work/s111/logs/`; panels `work/s111/panels/` (seed 2120, now seen;
-   2121-2129 unused).
+   2121-2129 unused). The renders and the build sources were deleted
+   (the seeds regenerate the renders); builds `s111-base`, `s111-a`,
+   `s111-A`, `s111-B`, `s111-C` and the probe builds were deleted, and
+   `s111-final`, `s111-K` and `s111-census` stay.
 5. Next: nothing the rule work needs; the search now costs about 1 s per
    30 s query at NAS scale over 0.80..1.30. Cuts that keep every answer
    and were not tried: a radix sort of a window's hits by asset (a
@@ -5802,9 +5824,42 @@ Before the merge, on the branch with build `s113-b` (no file under
 - Reviews: Codex `gpt-6.2-sol` (high) for step 2's code (brief D5) and
   the numbers (D8); no fallback was needed.
 
+The merge (the orchestrator asked for `s111-search-cost` in place of
+master; brief D9):
+
+- `771025d` merges `s111-search-cost` at `4bf1fae` (sessions 109, 110,
+  111 and 112). Code conflicts in `commands.rs`, `invariant.rs` and
+  `invariant/in_place.rs`, both sides kept: `--chain-windows` as on
+  that branch (the panel arm included); `--stretches` and
+  `--search-work` only where the search goes through
+  `stretches::search_traced` (not `invariant-nas panel`, whose search
+  calls the core directly); session 111's quota passed to
+  `chain_windows::record`. Documents kept all in session order; the
+  design note's section stays 23, after sessions 111 and 112's 21 and
+  22.
+- `291a269` merges the branch again at `201a0b0`; session 111's guard
+  against writing the probes' profile over the `--chain-windows` file
+  now covers `--search-work` and `--stretches` too. Three reviews
+  (Codex `gpt-6.2-sol`, high) of the resolution; the last listed three
+  further files a `search-profile` build's profile could replace (a
+  `--same-titles` or `--set-aside-from` file, or a file behind a
+  symlink named `search-profile.json` in the work directory), a limit
+  of that writer for later work.
+- Build `work/bin/s113-final/` (the code of `771025d`). `regress
+  session-78-linux --strict` (08:59-09:08, after the lock) and `regress
+  session-78-linux-nas --strict` (09:08-09:47) under the lock: every
+  report equal to its baseline's apart from timing. They stand for `291a269`, whose later change reaches only
+  a build with the probes.
+- `scripts/check.sh` green on the tree of `291a269` (09:11-09:35, the
+  merge staged on `771025d`; `work/s113/logs/check-3.log`).
+- `be4d8e4` merges master at `cdd0f60` (session 111 landed): no
+  conflict, documents only (nothing under `crates/` or `scripts/`
+  differs from `201a0b0`), so the checks above stand for it and
+  `scripts/check.sh` was not rerun, as the orchestrating thread asked.
+
 ## Session 114
 
-Brief `docs/brief-114.md` (the prompt, decisions D1-D9, the
+Brief `docs/brief-114.md` (the prompt, decisions D1-D10, the
 registration and the drawn panel), checklist
 `docs/session-114-checklist.md`, experiments 0560-0562. On branch
 `s114-engines-on-new-recordings` from master at `e2039e6`, on CPUs 0-11
@@ -5890,11 +5945,37 @@ after it):
   `s114-a` (`work/s114/check/compare-b.txt`).
 - Stores, the NAS index and the NAS share were only read.
 
+The merge (MERGE-NOW at 09:44; the orchestrating thread asked for the
+session 111 and 113 branches in place of master):
+
+- `7e2411f` merges `s111-search-cost` at `1171c47` (sessions 111 and
+  112 on master). One code conflict, in the panel arm's
+  `panel_on_invariant`: session 112's `invariant_rule()` kept with this
+  session's `rungs` and `conditions_searched`; reviewed (Codex
+  `gpt-6.2-sol`, high): both sides' behaviour kept, no finding.
+  Documents kept in session order. `engines_panel.py` reproduces both
+  scores exactly under session 112's `window_rule.py` (the render
+  digests taken from the saved scores, the renders being deleted). The
+  costs now say that version 1 was timed on the search before session
+  111's cuts; no number changed.
+- `814b2f9` merges `s113-scheduled-search` at `291a269`: no code
+  conflict; the design note's section 23 before 24.
+- With build `s114-final` of `814b2f9` (`work/s114/build-final.txt`):
+  `scripts/check.sh` passed (09:46-10:04), `regress session-78-linux
+  --strict` (09:46-09:53) and `regress session-78-linux-nas --strict`
+  (10:04-10:10) under the lock gave every report equal to its
+  baseline's apart from timing.
+- Then master at `e4bfeb7` (sessions 111 and 113 landed) merged:
+  documents only (nothing under `crates/` or `scripts/` changed against
+  `814b2f9`), so the checks above stand for it, as the orchestrating
+  thread asked.
+
 ### Handoff for the next session
 
-1. Build `work/bin/s114-b/` (the code of `9ef80e6`, digest in
-   `work/s114/build-b.txt`) ran every scored run; `s114-a` (the pilot
-   and the first slice check) was deleted.
+1. Builds `work/bin/s114-b/` (the code of `9ef80e6`, digest in
+   `work/s114/build-b.txt`) ran every scored run, and `s114-final`
+   (the merged head) the final checks; `s114-a` (the pilot and the
+   first slice check) was deleted.
 2. Stores and indexes unchanged: this session only read
    `work/invariant/peaks-262`, `peaks-nas`, the ladder's NAS store and
    `work/indexes/library-nas-dnb-peaks.index`.
