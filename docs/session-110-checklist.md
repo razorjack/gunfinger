@@ -34,5 +34,5 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 8. Notes "Session 110" with the handoff, status, this checklist;
   numbers check (Codex); `scripts/check.sh`; both `regress --strict`
   under the lock; `git status` clean
-- [ ] 9. WORK-DONE; the merge of master after MERGE-NOW; the checks
+- [x] 9. WORK-DONE; the merge of master after MERGE-NOW; the checks
   again; READY-TO-MERGE

@@ -350,7 +350,6 @@ run.
 
 ## Running now
 
-Nothing. Every run, `scripts/check.sh` and both `regress --strict` runs
-finished (notes "Session 110", "Final checks"). WORK-DONE written at
-05:40; waiting for `work/s110/MERGE-NOW` (by 10:35 at the latest, then
-merge what master holds).
+Nothing. MERGE-NOW appeared at 05:39; master was still at `f1c6c8d`, so
+the merge was empty; `scripts/check.sh` passed again on the final head
+(notes "Session 110", "Final checks"); READY-TO-MERGE written.

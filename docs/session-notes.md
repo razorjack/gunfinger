@@ -5266,3 +5266,9 @@ Before the merge, on the branch with build `s110-b` (no file under
   (`work/s110/digests-start.txt` equals `digests-end.txt`).
 - Reviews: Codex `gpt-6.2-sol` (high) for steps 2 and 3's code (brief
   D6) and the numbers (D9); no fallback was needed.
+- The merge: MERGE-NOW appeared at 05:39 with master still at `f1c6c8d`,
+  this branch's base, so `git merge master` changed nothing. No file
+  under `crates/` or `scripts/` changed after the checks above;
+  `scripts/check.sh` ran again on the final head `49e817a` and passed
+  (05:40-06:19, `work/s110/logs/check-2.log`), and the regressions above
+  stand for the same code.
