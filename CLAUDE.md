@@ -100,7 +100,10 @@ anything else:
    damaged, absent and with relatives; the query ledger);
    session 110's (`docs/brief-110.md`, `docs/session-110-checklist.md`,
    experiments 0520 and up: the two engines' agreement on file and
-   timing, tested to disprove it; `--positions`);
+   timing, tested to disprove it; `--positions`); session 114's
+   (`docs/brief-114.md`, `docs/session-114-checklist.md`, experiments
+   0560 and up: where each engine wins on new recordings, against a
+   ladder of the same range, with the costs);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
