@@ -390,4 +390,6 @@ replay is done (B2 holds, `work/s112/b2.txt`); final checks with build
 `s112-b` in tmux `s112-final` (`work/s112/final.sh`: both regressions
 under the lock, the identity reports, store digests), log
 `work/s112/logs/final.log`; the numbers check (Codex) running. 06:42:
-all final checks pass (notes "Session 112"); nothing runs.
+all final checks pass (notes "Session 112"); nothing runs. 06:43:
+`WORK-DONE` holds `419a56e`; waiting for `MERGE-NOW` (a background
+wait in this session, until 10:35).
