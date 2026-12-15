@@ -973,6 +973,55 @@ increase over A58 is T3-44's (0542). The papers give no guidance here
 (section 15): the union trades specificity on shared audio for
 recovery of damaged queries, and it stays opt-in.
 
+## 23. A second search limited to the ladder's unsure stretches (session 113)
+
+The papers describe one engine searching a whole query. Behind the
+ladder, the invariant engine is wanted only where the ladder does not
+answer, so its search can be limited to those stretches of a mix,
+chosen from the ladder's own report: S1, where the ladder holds a
+detection of 60 hits or more below confidence, and S2, everything its
+confident detections leave; each padded by 10 s, merged, and searched
+on the mix's own 10 s windows with the whole mix's event points, so
+that each searched window's lines are the full search's (0550; the
+harness's `--stretches`, with `--search-work` counting what a search
+reads).
+
+**What was measured** (0551-0555). Inside the ladder's speeds, S1
+keeps nearly everything version 1 adds: on UnmixDB's open half 479 of
+the 492 gains within 0.92-1.08 (485 of 539 in all, for a quarter of
+the postings; its losses are plays the ladder did not detect or
+detected weakly or away from version 1's span); on fresh drum and bass
+mixes the one gain there, for 4.6%. Past the ladder's speed edge
+(plays at 8-10%) the ladder's evidence drops under 60 hits or
+vanishes, and S1 keeps 49 of 140. S2 kept every gain on every set,
+because no gain's span lay mostly under confident ladder plays; it
+reads 64-86% of the postings on those sets, more where the ladder
+misses more.
+On the three development mixes at NAS scale the ladder is confident
+over nearly all of each mix: S2 searched 4.2% of the audio and read
+3.4% of the postings (25 s of search against the full search's 532 s),
+and the full search found no play the ladder misses, only four more
+files of a play it already names, which a schedule that skips
+confident stretches does not list (it reached only their first 19 s;
+0554).
+
+**What it means for a second stage.** The invariant engine's gain over
+the ladder is not spread over the mix: it lies where the ladder is not
+confident, so a second stage that searches only there loses nothing
+measured (S2) and costs in proportion to what the ladder leaves. How
+much that saves depends on the material: on a drum and bass set the
+ladder covers most of the mix and S2 is small; on mixes the ladder
+handles poorly (other genres, damage, speeds past 8%) it is most of
+the mix. S1 is cheaper still but depends on the ladder having half-seen
+the play, which holds inside its speeds and fails past them. Neither
+schedule changed what was wrong: every file the scheduled searches
+accepted, the full search accepted too, so a scheduled stage inherits
+the full search's exposure to related versions (§17, §20), which these
+sets, with few related versions indexed, hardly test.
+The harness analyses the whole mix in every arm; a product stage would
+analyse only the stretches, which these runs estimate in proportion to
+the audio and do not measure.
+
 ## 24. Where each engine wins on new recordings, against a ladder of the same range (session 114)
 
 Every case the record gave for the invariant engine (a pitch ride,

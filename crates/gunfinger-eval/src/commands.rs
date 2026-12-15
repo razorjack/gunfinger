@@ -354,7 +354,8 @@ const ENGINE_COMMANDS: [&str; 10] = [
 ];
 
 /// The commands whose searches name their query in `--chain-windows`'s
-/// lines (`chain_windows::labelled`).
+/// lines (`chain_windows::labelled`), the label `--stretches` and
+/// `--search-work` read too.
 const CHAIN_COMMANDS: [&str; 6] = [
     "sweep",
     "scan",
@@ -486,6 +487,26 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
         if !labelled {
             return Err(format!(
                 "--chain-windows needs --engine invariant with {}, or invariant-nas sweep, scan or panel without --ladder-index",
+                listed(&CHAIN_COMMANDS)
+            ));
+        }
+    }
+    // The searches that go through `stretches::search_traced`: the panel's
+    // search (`invariant-nas panel`) does not, so it takes neither flag.
+    let restrictable = match command {
+        Command::InvariantNas(args) => matches!(
+            args.run,
+            invariant_scale::Run::Sweep { .. } | invariant_scale::Run::Scan { .. }
+        ),
+        _ => invariant && CHAIN_COMMANDS.contains(&name),
+    };
+    for (given, flag) in [
+        (harness.search.stretches.is_some(), "--stretches"),
+        (harness.search.search_work.is_some(), "--search-work"),
+    ] {
+        if given && !restrictable {
+            return Err(format!(
+                "{flag} needs --engine invariant with {}, or invariant-nas sweep or scan",
                 listed(&CHAIN_COMMANDS)
             ));
         }
@@ -668,6 +689,12 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         }
         crate::chain_windows::open(path)?;
     }
+    if let Some(path) = &harness.search.stretches {
+        crate::stretches::open_stretches(path)?;
+    }
+    if let Some(path) = &harness.search.search_work {
+        crate::stretches::open_work(path)?;
+    }
     match command {
         Command::Validate(args) => library::validate(harness, args),
         Command::Survival(args) => library::survival(harness, args),
@@ -718,8 +745,16 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
     }?;
     // The probes' total over the command's searches, in a build with them.
-    search_profile::write_if_probed(&harness.paths.work, harness.search.chain_windows.as_deref())?;
-    crate::chain_windows::finish()
+    search_profile::write_if_probed(
+        &harness.paths.work,
+        &[
+            ("--chain-windows", harness.search.chain_windows.as_deref()),
+            ("--search-work", harness.search.search_work.as_deref()),
+            ("--stretches", harness.search.stretches.as_deref()),
+        ],
+    )?;
+    crate::chain_windows::finish()?;
+    crate::stretches::finish()
 }
 
 #[cfg(test)]
@@ -807,6 +842,44 @@ mod tests {
             checked(&[&["--positions"][..], &nas[..], &["sweep"]].concat()),
             Ok(())
         );
+    }
+
+    #[test]
+    fn stretches_and_search_work_go_only_to_the_invariant_searches_that_name_their_query() {
+        for flag in ["--stretches", "--search-work"] {
+            let invariant = [flag, "s.json", "--engine", "invariant"];
+            assert_eq!(
+                checked(&[&invariant[..], &["mixes"]].concat()),
+                Ok(()),
+                "{flag}"
+            );
+            assert_eq!(
+                checked(&[&invariant[..], &["scan", "a-set"]].concat()),
+                Ok(()),
+                "{flag}"
+            );
+            assert!(checked(&[flag, "s.json", "mixes"]).is_err(), "{flag}");
+            assert!(
+                checked(&[&invariant[..], &["query-cost"]].concat()).is_err(),
+                "{flag}"
+            );
+            let nas = [
+                "invariant-nas",
+                "--ladder-peaks-dir",
+                "ladder",
+                "--collection-peaks-dir",
+                "collection",
+            ];
+            assert_eq!(
+                checked(&[&[flag, "s.json"][..], &nas[..], &["scan", "a-set"]].concat()),
+                Ok(()),
+                "{flag}"
+            );
+            assert!(
+                checked(&[&[flag, "s.json"][..], &nas[..], &["cost"]].concat()).is_err(),
+                "{flag}"
+            );
+        }
     }
 
     #[test]

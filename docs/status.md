@@ -1046,6 +1046,27 @@ branch `s112-union-in-harness`.
   (0542). The union as a default is the user's decision (decisions
   queue item 14). No default changed.
 
+## 2026-12-15: session 113, a second search limited to the ladder's unconfident stretches
+
+Brief `docs/brief-113.md`, checklist `docs/session-113-checklist.md`,
+notes "Session 113"; experiments 0550-0555. On branch
+`s113-scheduled-search`, after an outside review of the record.
+
+- `--stretches` (opt-in) limits an invariant search to the 10 s windows
+  of a query's stretches; `--search-work` counts what each search reads.
+  The stretches come from the ladder's report only
+  (`scripts/analysis/schedule.py`): S1, its detections of 60 hits or
+  more below confidence; S2, everything its confident detections leave;
+  padded 10 s (0550).
+- No gain of the full search lay mostly under a confident ladder play: S2 kept
+  all 680 gains measured, reading 77% of the postings on UnmixDB's open
+  half, 64% and 86% on fresh mixes, 3.4% on the development mixes at
+  NAS scale. S1 kept 485 of 539 on UnmixDB (25% of the postings) and 49
+  of 140 past 8% (0551-0554).
+- The registered bars held on fresh seed 2130, F1 on a single gain
+  (0552). No schedule accepted a file the full search did not. No
+  default changed (0555).
+
 ## 2026-12-15: session 114, where each engine wins on new recordings, against a ladder of the same range
 
 Brief `docs/brief-114.md`, checklist `docs/session-114-checklist.md`,

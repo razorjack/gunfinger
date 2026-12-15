@@ -78,14 +78,19 @@ fn same_file(a: &Path, b: &Path) -> bool {
 /// one total, so a sweep's file holds the profile and census of all its
 /// queries; `invariant-nas cost` takes the total after each query and
 /// keeps its profiles in its report, so it leaves nothing to write. It
-/// refuses to write over `chain_windows`, the file of `--chain-windows`.
-pub fn write_if_probed(work: &Path, chain_windows: Option<&Path>) -> Result<(), String> {
+/// refuses to write over any of `files`, those other options of the same
+/// run write or read (`--chain-windows`, `--search-work`, `--stretches`),
+/// each named by its option.
+pub fn write_if_probed(work: &Path, files: &[(&str, Option<&Path>)]) -> Result<(), String> {
     match probe::take() {
         Some(profile) if profile.count(Counter::Fingerprints) > 0 => {
             let path = path_in(work);
-            if chain_windows.is_some_and(|chains| same_file(&path, chains)) {
+            if let Some((option, _)) = files
+                .iter()
+                .find(|(_, file)| file.is_some_and(|file| same_file(&path, file)))
+            {
                 return Err(format!(
-                    "{} is the file of --chain-windows; the search profile was not written",
+                    "{} is the file of {option}; the search profile was not written",
                     path.display()
                 ));
             }

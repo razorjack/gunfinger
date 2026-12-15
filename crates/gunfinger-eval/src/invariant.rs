@@ -602,10 +602,21 @@ fn answer(
     let analysis_seconds = started.elapsed().as_secs_f64();
     let started = Instant::now();
     let fingerprints = invariant::fingerprints(&events, front_end.profile());
+    let query = crate::stretches::Query {
+        seconds: samples.len() as f64 / f64::from(front_end.profile().sample_rate),
+        analysis_seconds: analysis_seconds + started.elapsed().as_secs_f64(),
+    };
     let detections = crate::chain_windows::record(
         index.assets(),
         front_end.profile().hash.quota,
-        invariant::search_traced(index, &fingerprints, front_end.profile(), search, jobs),
+        crate::stretches::search_traced(
+            index,
+            &fingerprints,
+            front_end.profile(),
+            search,
+            jobs,
+            query,
+        ),
     );
     Answer {
         detections,

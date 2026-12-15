@@ -119,6 +119,21 @@ pub struct SearchOptions {
     /// Reports, detections and rules do not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub chain_windows: Option<PathBuf>,
+    /// Where --chain-windows applies: search each query's windows of 10 s
+    /// that the stretches PATH gives it reach (a JSON file of `queries`,
+    /// each a `query`, the audio file searched, and its `spans` of query
+    /// time in seconds), with the event points of the whole query, so that
+    /// each searched window's lines are the full search's (`stretches.rs`,
+    /// brief 113). Reports go to the usual names, so run it in a scratch
+    /// `--work` directory.
+    #[arg(long, global = true, value_name = "PATH")]
+    pub stretches: Option<PathBuf>,
+    /// Where --chain-windows applies: write what every invariant search
+    /// reads to PATH, a new file, one JSON line per search (windows, audio
+    /// seconds, fingerprints and postings read, the seconds of its analysis
+    /// and search; `stretches.rs`). Reports do not change.
+    #[arg(long, global = true, value_name = "PATH")]
+    pub search_work: Option<PathBuf>,
     /// With sweep or scan (either engine) or invariant-nas sweep or scan:
     /// write each detection's place beside it, the query seconds and file
     /// seconds of its first and last aligned hits and its exact speed

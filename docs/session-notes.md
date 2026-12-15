@@ -136,6 +136,7 @@ that holds it.
 - "Session 110" (2026-12-15): the two engines' agreement on file and timing, tested to disprove it, fails on related versions; `--positions`, opt-in. `this file`
 - "Session 111" (2026-12-15): the invariant engine's search made cheaper with every line, chain and detection unchanged; a third of the base's time over 0.80..1.30 at NAS scale. `this file`
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
+- "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
 
 ## Session 70
@@ -5693,6 +5694,113 @@ brief D10; two findings in the panel arm taken in `29e474f`):
    on panels not yet seen and tests the margin at NAS scale; the three
    pre-existing re-levelling paths (`gaps`, `self-match`, `calibrate`,
    D8) could check the rule a report records.
+
+## Session 113
+
+Brief `docs/brief-113.md` (the prompt, the definitions and bars of step
+1, decisions D1-D7), checklist `docs/session-113-checklist.md`,
+experiments 0550-0555. On branch `s113-scheduled-search` from master at
+`dcf19ec`, beside sessions 109, 111 and 112 (load 40-110), on CPUs 0-11
+and 16-27 at nice 15: every time below is indicative only; the counted
+work (windows, fingerprints, postings) is not. Every search time
+here was measured on the search before session 111's changes, which
+make it about three times faster with identical results.
+
+### What changed
+
+- `--stretches PATH` and `--search-work PATH` (opt-in, harness only;
+  `stretches.rs`): every invariant search of `mixes`, `external-mixes`,
+  `sweep`, `scan`, `robust`, `shared` (with `--engine invariant`) and
+  `invariant-nas sweep` and `scan` looks up only the fingerprints of
+  the 10 s windows its query's stretches select (runs of at most 2
+  windows between selected ones filled, so no chain crosses a window
+  left out), with the whole query's event points; and writes per search
+  the windows, audio seconds, fingerprints and postings it read and its
+  analysis and search seconds. `chain_windows::label` exposes the
+  query's label. Without either flag the search is called as before and
+  no report changes (a smoke run's reports byte-identical).
+- `scripts/analysis/schedule.py` (test `test_schedule.py`): `spans`
+  writes S1 and S2 from the ladder's report only; `score` scores mixes
+  reports (plays found jointly, gains kept and lost by cause, entries by
+  group, work); `score-scan` scores a development mix's scans.
+- Review (Codex `gpt-6.2-sol`, high) of both before `d825b93`: seven
+  findings, all taken (brief D5). No fallback was needed.
+
+### Results (0550-0555)
+
+| Set (plays) | Ladder | Full search, joint | S1 kept / gains, audio | S2 kept / gains, audio |
+|---|--:|--:|--:|--:|
+| UnmixDB open half, seen (3,573) | 2,368 | 2,907 | 485 / 539, 27.6% | 539 / 539, 78.3% |
+| Fresh mixes 2130, 262 tracks (615) | 585 | 586 | 1 / 1, 4.6% | 1 / 1, 65.3% |
+| Edge speeds 2131, 262 tracks (585) | 398 | 538 | 49 / 140, 17.0% | 140 / 140, 86.7% |
+
+- No arm accepted a file of group (c) or (d) anywhere; every accepted
+  entry is the played recording's (UnmixDB indexes no related version,
+  the generated mixes a few, such as Clockwork and its Stakka remix).
+- UnmixDB: all 478 gains of 0522's unsure class are kept by S1 (the
+  edges cost nothing there); S1's 54 losses are of the gap class (18
+  cut at an edge, 36 in gaps; the ladder has no detection of the file
+  for 33, a weak one for 18, a possible one away from version 1's span
+  for 3); within 0.92-1.08 S1 keeps 479 of 492; postings read 25.4% (S1)
+  and 77.0% (S2) of the full search's; search time 21% and 50% (mean of
+  the A B B A pair; load fell from 110 to 40 during the runs).
+- Fresh run: F1-F3 hold, F1 on the single gain the full search made.
+- Edge speeds (D7, no bar): every gain is a play at 8-10%; S1 keeps the
+  49 the ladder holds as possible and loses the 91 it holds as weak or
+  not at all.
+- The three development mixes at NAS scale (seen): S2 searched 428 s of
+  10,148 and read 3.4% of the postings (search 25 s against 532 s); the
+  full search added no play, only four more files of Future Cut - The
+  Specialist under the ladder's confident play in
+  `razorjack-2003-03-29`, which no schedule lists (they reach its
+  first 19 s only, where version 1 holds 2 windows; 0554).
+- The outcome (0555): S2 kept every gain measured (680 plays), at the
+  share of the mix the ladder does not answer; nothing enters the
+  product.
+
+### Questions for listening (none answered by agents)
+
+None new.
+
+### Handoff for the next session
+
+1. Build `work/bin/s113-b/` (`d825b93`; every scored run and the final
+   checks; digest in `work/s113/build-b.txt`). `s113-a` (the code under
+   review, the smoke run only) deleted.
+2. Stores unchanged: this session only read `work/invariant/peaks-262`,
+   `peaks-nas`, the ladder's NAS store and session 97's UnmixDB stores.
+3. Data: `work/s113/unmix/` (UnmixDB arms `full-1`, `s1-1`, `s2-1`,
+   `s2-2`, `s1-2`, `full-2`, spans `s1.json`, `s2.json`, work lines
+   `*-work.jsonl`), `work/s113/fresh*/` (seed 2130), `work/s113/edge*/`
+   (seed 2131), `work/s113/nas/` (the development scans by arm, spans,
+   work lines); scorer outputs `work/s113/*-score.txt`; queues
+   `work/s113/*.sh`, logs `work/s113/logs/`, scripts
+   `work/s113/scripts/`. The renders of seeds 2130 and 2131 were deleted
+   (their plans stay beside the reports; the seeds regenerate them).
+4. Seeds 2130 and 2131 are now seen; 2132-2139 were not used.
+5. Next: the user's decision on a product use of a second stage over
+   S2 (it would need the analysis restricted to the stretches, the
+   rule, an ADR); the analysis's cost when restricted is estimated in
+   proportion to the audio, not measured; S2 on mixes with related
+   versions indexed (the shared panels' mixes) would test whether the
+   schedule changes the exposure to related versions.
+
+### Final checks
+
+Before the merge, on the branch with build `s113-b` (no file under
+`crates/` changed after `d825b93`); times indicative.
+
+- `scripts/check.sh` green at `7a6555a` (07:21-08:07, 45:34, 4 build
+  jobs beside the NAS scans; `work/s113/logs/check-1.log`); the later
+  commits change documents only.
+- `regress session-78-linux --strict` (08:17-08:21) and `regress
+  session-78-linux-nas --strict` (08:21-08:36) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- Without the new flags no report changes: a smoke run's reports with
+  and without `--search-work` byte-identical; the full search's
+  UnmixDB detections equal 0504's and its NAS scans session 110's.
+- Reviews: Codex `gpt-6.2-sol` (high) for step 2's code (brief D5) and
+  the numbers (D8); no fallback was needed.
 
 ## Session 114
 
