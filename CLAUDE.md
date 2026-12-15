@@ -97,7 +97,10 @@ anything else:
    0485 and up: the union "A58 or T3" on fresh seeds) and session 110's
    (`docs/brief-110.md`, `docs/session-110-checklist.md`, experiments
    0520 and up: the two engines' agreement on file and timing, tested
-   to disprove it; `--positions`);
+   to disprove it; `--positions`) and session 113's
+   (`docs/brief-113.md`, `docs/session-113-checklist.md`, experiments
+   0550 and up: a second search limited to the ladder's unsure
+   stretches; `--stretches`, `--search-work`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
