@@ -15,7 +15,10 @@ CONFIG names, per configuration, its quota, its own rule (hits), its
 calibration runs and its evaluation runs (see work/s102/stage1.json).
 RULES is `NAME=T,...` to evaluate frozen thresholds instead of deriving
 them. The classes of other detections are session 96's
-(`work/s96/classes.py`), imported unchanged. Standard library only;
+(`relation_classes.py`, moved from `work/s96/classes.py` in session 112).
+Relative paths in CONFIG, and the relations the classes read, resolve
+against the data root: `GUNFINGER_ROOT`, or the current directory (run it
+from the main checkout, where `work/` lives). Standard library only;
 reads reports, writes nothing.
 
 Every candidate keeps the window condition: a detection can be confident
@@ -32,7 +35,7 @@ import math
 import os
 import sys
 
-ROOT = '/home/razorjack/Projects/opensource/gunfinger'
+ROOT = os.environ.get('GUNFINGER_ROOT', os.getcwd())
 CANDIDATES = ['B', 'B1', 'A', 'D', 'DA']
 RATIOS = {'D', 'DA'}
 FLOOR_A = 25
@@ -135,9 +138,9 @@ def is_right(d):
 
 
 def classes_module():
-    sys.path.insert(0, os.path.join(ROOT, 'work/s96'))
-    import classes
-    return classes
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import relation_classes
+    return relation_classes
 
 
 # Runs with classes: (calibration and NAS evaluation). A query is
@@ -421,7 +424,7 @@ def eval_mixes(cand, t, queries, quota, own):
 def build(config):
     c = load(config)
     configs = c['configurations']
-    rel = classes_module().Relations()
+    rel = classes_module().Relations.under(ROOT)
     data = {}
     for name, cfg in configs.items():
         data[name] = dict(calibration=classed_runs(rel, cfg['calibration']) if 'calibration' in cfg else [])

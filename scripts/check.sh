@@ -5,6 +5,9 @@ cd "$(dirname "$0")/.."
 
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
+# The invariant engine's opt-in search profile (`invariant::probe`),
+# compiled only with its feature.
+cargo clippy -p gunfinger-core -p gunfinger-eval --all-targets --features gunfinger-eval/search-profile -- -D warnings
 
 # The other supported platform's code (ADR 0020), type-checked without
 # linking when that target's standard library is installed (AGENTS.md).

@@ -65,6 +65,7 @@ mod tests {
                 windows: 3,
                 hits: 120,
                 pass: Pass::Ladder,
+                counted: None,
             },
         };
 
@@ -92,6 +93,7 @@ mod tests {
             confident: true,
             fitted: false,
             verified: None,
+            counted: None,
             placed: None,
         };
 

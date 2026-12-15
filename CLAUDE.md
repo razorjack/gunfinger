@@ -100,7 +100,14 @@ anything else:
    damaged, absent and with relatives; the query ledger);
    session 110's (`docs/brief-110.md`, `docs/session-110-checklist.md`,
    experiments 0520 and up: the two engines' agreement on file and
-   timing, tested to disprove it; `--positions`); session 114's
+   timing, tested to disprove it; `--positions`), session 111's
+   (`docs/brief-111.md`, `docs/session-111-checklist.md`, experiments
+   0530 and up: the search made cheaper with every line, chain and
+   detection unchanged; opt-in probes by stage) and session 112's
+   (`docs/brief-112.md`, `docs/session-112-checklist.md`, experiments
+   0540 and up: the union as `--invariant-rule a58-or-t3-44`, what
+   reports record of their configuration, the scoring scripts moved
+   into `scripts/analysis/`); session 114's
    (`docs/brief-114.md`, `docs/session-114-checklist.md`, experiments
    0560 and up: where each engine wins on new recordings, against a
    ladder of the same range, with the costs);

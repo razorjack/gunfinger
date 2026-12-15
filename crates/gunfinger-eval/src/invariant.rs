@@ -6,6 +6,7 @@ pub mod in_place;
 pub mod ladder_count;
 pub mod margin;
 pub mod scale;
+pub mod search_profile;
 pub mod specificity;
 pub mod survival;
 pub mod variant;
@@ -29,11 +30,12 @@ use gunfinger_core::store::{PeakRecord, PeakStore, Stored};
 use serde::Serialize;
 
 use crate::clusters::Clusters;
+use crate::invariant::variant::{Made, Panel};
 use crate::manifest::{Referable, Set, load_set};
 use crate::positions::Placed;
 use crate::rng::Rng;
 use crate::scan::{LeaveOut, left_out};
-use crate::scoring::{Found, score, unmatched};
+use crate::scoring::{CountedWindows, Found, counted_record, score, unmatched};
 use crate::sweep::{self, Draw, Outcome, Plan, Query, SPEEDS_PERCENT, Speeds, SweepReport};
 use crate::titles::SameTitles;
 use ladder_count::LadderCount;
@@ -602,6 +604,7 @@ fn answer(
     let fingerprints = invariant::fingerprints(&events, front_end.profile());
     let detections = crate::chain_windows::record(
         index.assets(),
+        front_end.profile().hash.quota,
         invariant::search_traced(index, &fingerprints, front_end.profile(), search, jobs),
     );
     Answer {
@@ -619,6 +622,8 @@ pub struct InvariantSweep {
     pub design: String,
     pub profile: String,
     pub rule: String,
+    /// How the report was made (`variant::Made`, brief 112).
+    pub invariant: Made,
     #[serde(flatten)]
     pub sweep: SweepReport,
     pub margin: Margin,
@@ -636,6 +641,14 @@ pub struct InvariantSweep {
     /// query's one thread beside its search.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mean_ladder_count_seconds: Option<f64>,
+}
+
+/// How a sweep's queries were played, as its reports record it.
+fn sweep_playback(speeds: Speeds) -> String {
+    let name = clap::ValueEnum::to_possible_value(&speeds)
+        .map(|value| value.get_name().to_owned())
+        .unwrap_or_default();
+    format!("sweep --speeds {name}")
 }
 
 /// How far the right answers' evidence lies above the rest's, as
@@ -801,9 +814,15 @@ pub fn sweep_on(
     Ok(InvariantSweep {
         design: variant::design_label(),
         profile: variant::profile_label(),
-        rule: gunfinger_core::confidence::Pass::Invariant
-            .rule()
-            .to_string(),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
+        invariant: Made::of_run(
+            &sweep_playback(options.speeds),
+            Panel::file(
+                &options
+                    .panels
+                    .join(format!("sweep-seed-{}.json", options.seed)),
+            )?,
+        ),
         margin: margin(&queries),
         mean_fingerprints: mean(&|answer| answer.fingerprints as f64),
         mean_analysis_seconds: mean(&|answer| answer.analysis_seconds),
@@ -973,6 +992,8 @@ pub struct InvariantScan {
     pub design: String,
     pub profile: String,
     pub rule: String,
+    /// How the report was made (`variant::Made`, brief 112).
+    pub invariant: Made,
     pub duration_seconds: f64,
     /// Labels of the tracks whose whole clusters were left out of the
     /// index, and the files left out.
@@ -1023,6 +1044,10 @@ pub struct Detected {
     pub windows: u32,
     pub hits: u32,
     pub confident: bool,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
     /// Where the detection lies in the query and the file, with
     /// `--positions`.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1039,6 +1064,7 @@ impl From<&Found> for Detected {
             windows: found.windows,
             hits: found.hits,
             confident: found.confident,
+            counted: found.counted,
             placed: found.placed.clone(),
         }
     }
@@ -1135,6 +1161,7 @@ pub fn scan_on(
             confident: detection.evidence.is_confident(),
             fitted: false,
             verified: None,
+            counted: counted_record(&detection.evidence),
             placed: crate::positions::of(detection),
         })
         .collect();
@@ -1152,9 +1179,8 @@ pub fn scan_on(
         set: set_name.to_owned(),
         design: variant::design_label(),
         profile: variant::profile_label(),
-        rule: gunfinger_core::confidence::Pass::Invariant
-            .rule()
-            .to_string(),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
+        invariant: Made::of_run("the set's recording", Panel::set(set_name)),
         duration_seconds,
         left_out_tracks,
         left_out_assets: left_out_assets.into_iter().collect(),
@@ -1259,6 +1285,12 @@ pub struct Cost {
     pub mean_search_seconds: f64,
     pub median_total_seconds: f64,
     pub slowest_total_seconds: f64,
+    /// The search alone, per query (session 111): the median (of an even
+    /// count, the mean of the two middle values), the 95th percentile
+    /// (nearest rank) and each query's, in the renders' order.
+    pub median_search_seconds: f64,
+    pub p95_search_seconds: f64,
+    pub search_seconds: Vec<f64>,
 }
 
 /// The renders of the first `queries` indexed draws, for either engine's
@@ -1292,7 +1324,7 @@ pub fn cost(
 ) -> Result<Cost, String> {
     let mut decode_seconds = 0.0;
     let mut analysis_seconds = None;
-    let mut search_seconds = 0.0;
+    let mut search_seconds = Vec::new();
     let mut totals = Vec::new();
     for (_, _, path) in renders {
         let started = Instant::now();
@@ -1303,10 +1335,12 @@ pub fn cost(
         if let Some(analysis) = analysis {
             *analysis_seconds.get_or_insert(0.0) += analysis;
         }
-        search_seconds += rest;
+        search_seconds.push(rest);
         totals.push(analysis.unwrap_or(0.0) + rest);
     }
     totals.sort_by(f64::total_cmp);
+    let mut searches = search_seconds.clone();
+    searches.sort_by(f64::total_cmp);
     let count = renders.len().max(1) as f64;
     Ok(Cost {
         engine: engine.to_owned(),
@@ -1314,10 +1348,33 @@ pub fn cost(
         excerpt_seconds: sweep::EXCERPT_SECONDS,
         mean_decode_seconds: decode_seconds / count,
         mean_analysis_seconds: analysis_seconds.map(|seconds| seconds / count),
-        mean_search_seconds: search_seconds / count,
+        mean_search_seconds: search_seconds.iter().sum::<f64>() / count,
         median_total_seconds: totals.get(totals.len() / 2).copied().unwrap_or(0.0),
         slowest_total_seconds: totals.last().copied().unwrap_or(0.0),
+        median_search_seconds: median(&searches),
+        p95_search_seconds: nearest_rank(&searches, 0.95),
+        search_seconds,
     })
+}
+
+/// The middle of `sorted`, the mean of the two middle values of an even
+/// count; 0 for none.
+fn median(sorted: &[f64]) -> f64 {
+    match sorted.len() {
+        0 => 0.0,
+        count if count % 2 == 1 => sorted[count / 2],
+        count => (sorted[count / 2 - 1] + sorted[count / 2]) / 2.0,
+    }
+}
+
+/// The value at quantile `quantile` of `sorted` by the nearest rank: the
+/// smallest value at least that share of the values do not exceed.
+fn nearest_rank(sorted: &[f64], quantile: f64) -> f64 {
+    let rank = (quantile * sorted.len() as f64).ceil() as usize;
+    sorted
+        .get(rank.clamp(1, sorted.len().max(1)) - 1)
+        .copied()
+        .unwrap_or(0.0)
 }
 
 /// The invariant engine's side of `cost`: its index of the sweep's
@@ -1373,6 +1430,7 @@ mod tests {
             partner: false,
             verified: None,
             rarity: None,
+            counted: None,
             placed: None,
         }
     }

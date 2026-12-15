@@ -1,6 +1,9 @@
 import unittest
 
-from window_rule import SWEEP_LABEL, derive, det_of, passes, robust_queries, statistic, sweep_lines
+from window_rule import (
+    SWEEP_LABEL, derive, det_of, eval_mixes, mix_queries, parse_same_titles, passes, robust_queries, statistic,
+    sweep_lines,
+)
 from rule_candidates import Clusters
 
 
@@ -44,6 +47,31 @@ class Statistics(unittest.TestCase):
 
 
 class Union(unittest.TestCase):
+    def test_the_harness_unit_cases(self):
+        # The cases of the harness's own tests (confidence.rs): 57 and 58
+        # scaled hits on the total, 43 and 44 on the counted windows, at
+        # quota 20 and 40; two counted windows never pass T3.
+        self.assertFalse(passes('AT', 44, det([27, 27, 3]), 20, 50))
+        self.assertTrue(passes('AT', 44, det([27, 28, 3]), 20, 50))
+        self.assertFalse(passes('AT', 44, det([54, 54, 7]), 40, 100))
+        self.assertTrue(passes('AT', 44, det([54, 55, 7]), 40, 100))
+        self.assertFalse(passes('AT', 44, det([15, 14, 14, 3]), 20, 50))
+        self.assertTrue(passes('AT', 44, det([15, 15, 14, 3]), 20, 50))
+        self.assertFalse(passes('AT', 44, det([30, 29, 28, 9]), 40, 100))
+        self.assertTrue(passes('AT', 44, det([30, 29, 29, 9]), 40, 100))
+        self.assertFalse(passes('AT', 44, det([26, 30, 1]), 20, 50))
+        # a window at exactly a quarter of the quota counts; one hit fewer does not
+        self.assertTrue(passes('T3', 44, det([5, 20, 19]), 20, 50))
+        self.assertFalse(passes('T3', 24, det([4, 20, 19]), 20, 50))
+
+    def test_exact_arithmetic_where_floats_drift(self):
+        # A58 reached exactly over a long chain at a quota whose scaled
+        # hits are no binary fractions (brief 112's review): 20 x 3,000,000
+        # = 58 x 1,034,482.75..., so quota 1,034,482 passes, 1,034,483 not.
+        lines = [3] * 1_000_000
+        self.assertTrue(passes('A58', 58, det(lines), 1_034_482, 50))
+        self.assertFalse(passes('A58', 58, det(lines), 1_034_483, 50))
+
     def test_a58_or_t3(self):
         # A58 alone: 60 scaled hits over 3 windows, one of them under T3's floor
         a58 = det([30, 26, 4])
@@ -106,7 +134,7 @@ class Joins(unittest.TestCase):
                                                strongest_wrong_hits=0)])
         line = dict(label='w/robust/seed-2026/control/000-0.950.mp3',
                     detections=[found('a.mp3', [95, 5]), found('a.mp3', [25, 25, 25])])
-        q = robust_queries(report, [line], Clusters([]), 100)[0]
+        q = robust_queries(report, [line], Clusters([]), 100, pairs=[])[0]
         self.assertEqual([d['lines'] for d in q['dets']], [[95, 5], [25, 25, 25]])
         self.assertTrue(passes('W3', 20, q['dets'][1], 20, 50))
 
@@ -125,6 +153,52 @@ class Joins(unittest.TestCase):
         ]
         joined = sweep_lines(report, lines)
         self.assertEqual([j['label'] for j in joined], ['s/000--8.mp3', 's/000-+8.mp3', 's/001--8.mp3'])
+
+
+class SameTitles(unittest.TestCase):
+    def test_judgments_are_read_as_the_harness_reads_them(self):
+        text = '# a comment\n\n same-title\ta.mp3\tb.mp3\nsame-title\tc.mp3\td.mp3\r\n'
+        self.assertEqual(parse_same_titles(text, 't'), [('a.mp3', 'b.mp3'), ('c.mp3', 'd.mp3')])
+        for wrong in ['same-title\ta.mp3\n', 'other\ta.mp3\tb.mp3\n', 'same-title\ta.mp3\ta.mp3\n',
+                      'same-title\ta.mp3\tb.mp3\nsame-title\tb.mp3\ta.mp3\n']:
+            with self.assertRaises(SystemExit):
+                parse_same_titles(wrong, 't')
+
+
+class Mixes(unittest.TestCase):
+    def mix(self, detections):
+        truth = lambda asset, start, end: dict(truth=dict(asset=asset, held_out=False, start_seconds=start,
+                                                          end_seconds=end))
+        report = dict(mixes=[dict(mix=dict(name='mix-00'), detections=detections,
+                                  score=dict(plays=[truth('a.mp3', 0, 60), truth('b.mp3', 60, 120)],
+                                             false_candidates=[]))])
+        lines = [dict(label='w/mixes/seed-1/mix-00.mp3', detections=[
+            dict(asset=d['asset'], hits=d['hits'], windows=d['windows'], start_seconds=d['start_seconds'],
+                 end_seconds=d['end_seconds'], speed=1.0, lines=[[i, h, 0.0, 9.0] for i, h in enumerate(d['h'])])
+            for d in detections])]
+        return report, lines
+
+    def found(self, asset, start, end, h):
+        return dict(asset=asset, hits=sum(h), windows=len(h), start_seconds=start, end_seconds=end, h=h)
+
+    def test_a_file_judged_to_carry_the_plays_title_is_right_as_the_harness_credits_it(self):
+        report, lines = self.mix([self.found('a-other-title.mp3', 5, 50, [30, 30, 30])])
+        clusters = Clusters([])
+        credited = mix_queries(report, lines, clusters, pairs=[('a.mp3', 'a-other-title.mp3')])
+        plain = mix_queries(report, lines, clusters, pairs=[])
+        self.assertEqual(eval_mixes('AT', 44, credited, 20, 50)['right'], 1)
+        self.assertEqual(eval_mixes('AT', 44, credited, 20, 50)['wrong'], 0)
+        self.assertEqual(eval_mixes('AT', 44, plain, 20, 50)['right'], 0)
+        self.assertEqual(eval_mixes('AT', 44, plain, 20, 50)['wrong'], 1)
+
+    def test_a_lower_chain_that_passes_beside_a_higher_that_fails(self):
+        # 110 hits in 2 windows fail both clauses; 44 hits in 3 counted
+        # windows pass T3: the play is right.
+        report, lines = self.mix([self.found('b.mp3', 61, 80, [60, 50]),
+                                  self.found('b.mp3', 81, 115, [15, 15, 14])])
+        queries = mix_queries(report, lines, Clusters([]), pairs=[])
+        self.assertEqual(eval_mixes('AT', 44, queries, 20, 50)['right'], 1)
+        self.assertEqual(eval_mixes('A58', 58, queries, 20, 50)['right'], 0)
 
 
 if __name__ == '__main__':

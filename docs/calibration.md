@@ -127,7 +127,7 @@ candidate statement; T3-38 is not one. The rule on 2 windows tested
 no known relation through at NAS scale, one with windows of 41 and 36
 hits over 19 s (0481); other 2-window statistics are untested.
 
-### A58 or T3-44 (session 108, the candidate statement)
+### A58 or T3-44 (session 108, the candidate statement; opt-in in the harness since session 112)
 
 The candidate statement of the rule for version 1 and the quota of 40
 at every size, in place of A58 alone, not a constant in the code: a
@@ -153,12 +153,7 @@ more); both clauses need 3 windows, so no 2-window answer; the
 margin rests on one observed jump, and the fresh sweeps' strongest
 detection of no known relation (27) did not test it hard; at NAS scale
 quota 40 names a VIP of the played title (The Nine (Evol Intent VIP))
-confidently on two more queries than A58. Building it as an opt-in
-harness rule needs the counted windows' number and sum in the invariant
-search's evidence (`Evidence` holds only hits and windows) and a rule
-form chosen beside `--invariant-rule`; adopting it would also need an
-ADR if the product ever used this engine, and the user's decision. No
-default changed.
+confidently on two more queries than A58.
 
 On new recordings (session 109; 0511-0513): on a registered NAS-scale
 panel of 540 recordings never used as queries, the union answered 295
@@ -175,6 +170,37 @@ its gain, not its null. Secondary (0514): under quota 40 the union
 answered 292 of the 480 damaged queries against A58's 222, and made 3
 more absent-arm detections confident than A58, on two of the same
 pairs.
+
+Its cost on related versions (session 112, reproduced from session
+105's saved chains, seen; 0542). On the shared development panels with
+the played file left out (250 and 169 queries over nine families,
+`window_rule.py`, `related_by_panel`), the queries on which some
+detection of a related version passes:
+
+| Rule | Version 1, panel 1 + 2 | Quota 40, panel 1 + 2 |
+|---|--:|--:|
+| Own rule (50; 100) | 104 + 43 = 147 | 77 + 10 = 87 |
+| A58 | 91 + 29 = 120 | 62 + 3 = 65 |
+| A58 or T3-44 | 108 + 51 = 159 | 95 + 29 = 124 |
+| T3-38 | 112 + 58 = 170 | 114 + 53 = 167 |
+
+The ladder names a related version on 105 (0343). The union names one
+on more queries than either profile's own rule, and for the quota of 40
+on 37 more than its own rule and 59 more than A58; every query it adds
+over A58 comes from its second clause (T3-44 alone gives the same
+counts). These panels are built to contain shared audio, so the counts
+are no estimate of wrong entries in a mix, but the union's specificity
+on related versions is below A58's at both profiles, which session
+108's bars on fresh sweeps could not show.
+
+Since session 112 it is an opt-in harness rule, `--invariant-rule
+a58-or-t3-44`, at the quota of the profile in use: the invariant
+search's evidence carries the counted windows (their number and hits),
+reports under it record them as `counted`, and the replay of session
+108's fresh runs reproduces 0486 exactly (0540). Adopting it as a
+default would need the user's decision (decisions queue item 14), a
+new version of the profile or a changed version 1, and an ADR if the
+product ever used this engine. No default changed.
 
 ### Version 0's rule (session 91)
 

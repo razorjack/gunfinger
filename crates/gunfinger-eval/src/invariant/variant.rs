@@ -2,14 +2,22 @@
 //! Without `--invariant-variant` the commands run version 1, the default
 //! (`Profile::VERSION_1`), under `INVARIANT_RULE`. `--invariant-variant`
 //! names version 0 (`v0`) or values of the hash's design
-//! (`hash::Design`), each a change of version 0's, joined by `+`; such a
-//! profile is measured under version 0's rule (`INVARIANT_RULE_VERSION_0`)
-//! unless it is version 1's design or `--invariant-rule` gives the rule it
-//! derived again from the calibration set.
+//! (`hash::Design`), each a change of version 0's, joined by `+`. Version 0
+//! is measured under its rule (`INVARIANT_RULE_VERSION_0`) and version 1's
+//! design under `INVARIANT_RULE` unless `--invariant-rule` gives the rule
+//! derived again from the calibration set; any other design has no rule
+//! of its own and needs `--invariant-rule` wherever its detections are
+//! levelled (brief 112). `--invariant-rule a58-or-t3-44`
+//! (`UNION`) levels the detections by the union "A58 or T3-44" at the
+//! profile's quota (`confidence::Union`, brief 112) in place of a rule in
+//! hits.
 
+use std::path::Path;
 use std::sync::OnceLock;
 
-use gunfinger_core::confidence::{self, INVARIANT_RULE_VERSION_0, MIN_WINDOWS, Rule};
+use gunfinger_core::confidence::{
+    self, INVARIANT_RULE_VERSION_0, InvariantRule, MIN_WINDOWS, Rule, Union,
+};
 use gunfinger_core::invariant::hash::{Design, Neighbours};
 use gunfinger_core::invariant::{Options, Profile, SpeedGrid, SpeedRange};
 
@@ -71,13 +79,33 @@ fn quota(name: &str) -> Result<usize, String> {
     }
 }
 
+/// The name of the union "A58 or T3-44" for `--invariant-rule`.
+pub const UNION: &str = "a58-or-t3-44";
+
+/// A rule `--invariant-rule` gives: one in hits, or the union, whose quota
+/// is the profile's.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Given {
+    Hits(Rule),
+    Union,
+}
+
+/// A rule given as `HITS` (possible from 5 hits fewer, version 0's tier
+/// width) or `HITS,POSSIBLE`, in `MIN_WINDOWS` windows, or as `UNION`.
+pub fn given_rule(text: &str) -> Result<Given, String> {
+    if text.trim() == UNION {
+        return Ok(Given::Union);
+    }
+    rule(text).map(Given::Hits)
+}
+
 /// A rule given as `HITS` (possible from 5 hits fewer, version 0's tier
 /// width) or `HITS,POSSIBLE`, in `MIN_WINDOWS` windows.
 pub fn rule(text: &str) -> Result<Rule, String> {
     let number = |part: &str| {
         part.trim()
             .parse::<u32>()
-            .map_err(|_| format!("`{text}` is no rule: give HITS or HITS,POSSIBLE"))
+            .map_err(|_| format!("`{text}` is no rule: give HITS, HITS,POSSIBLE or {UNION}"))
     };
     let (min_hits, min_possible_hits) = match text.split_once(',') {
         Some((hits, possible)) => (number(hits)?, number(possible)?),
@@ -143,13 +171,40 @@ pub fn search_options() -> Options {
 
 static CHOSEN: OnceLock<Profile> = OnceLock::new();
 
+/// Whether a command levels the invariant engine's detections, so that
+/// it needs a rule.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Levels {
+    Detections,
+    Nothing,
+}
+
 /// Makes the profile with `design`, when given, the one this process's
-/// invariant commands use, and `rule` the invariant engine's rule: when
-/// none is given, version 0's for any design but version 1's, so that
-/// version 0 and the variants of brief 93 keep the rule they were measured
-/// under.
-pub fn choose(design: Option<Design>, rule: Option<Rule>) -> Result<(), String> {
-    let rule = rule.or_else(|| rule_of_design(design?));
+/// invariant commands use, and `rule` the invariant engine's rule (the
+/// union at that profile's quota). Without a rule, version 1's design is
+/// measured under its default and version 0's under its own
+/// (`INVARIANT_RULE_VERSION_0`); any other design has no rule of its own
+/// (quota 40's rules differ with the library's size, 0411 and 0413), so a
+/// command that levels detections (`levels`) fails and asks for one
+/// rather than borrowing version 0's (brief 112, D6).
+pub fn choose(design: Option<Design>, rule: Option<Given>, levels: Levels) -> Result<(), String> {
+    let quota = design.map_or(Profile::VERSION_1.hash.quota, |design| design.quota);
+    let rule = match (rule, design) {
+        (Some(Given::Hits(rule)), _) => Some(InvariantRule::Hits(rule)),
+        (Some(Given::Union), _) => Some(InvariantRule::Union(Union { quota })),
+        (None, None) => None,
+        (None, Some(design)) => match rule_of_design(design) {
+            RuleOfDesign::Default => None,
+            RuleOfDesign::Own(rule) => Some(InvariantRule::Hits(rule)),
+            RuleOfDesign::None if levels == Levels::Detections => {
+                return Err(format!(
+                    "the design `{}` has no rule of its own: give --invariant-rule (HITS, HITS,POSSIBLE or {UNION}; version 0's is 40,35, quota 40's were 100 at 262 tracks and 128 at NAS scale, docs/calibration.md)",
+                    design.id()
+                ));
+            }
+            RuleOfDesign::None => None,
+        },
+    };
     if let Some(design) = design {
         CHOSEN
             .set(Profile {
@@ -165,10 +220,25 @@ pub fn choose(design: Option<Design>, rule: Option<Rule>) -> Result<(), String> 
     Ok(())
 }
 
-/// The rule a named design is measured under without `--invariant-rule`:
-/// none to choose for version 1's design, whose rule is the default.
-fn rule_of_design(design: Design) -> Option<Rule> {
-    (design != Design::VERSION_1).then_some(INVARIANT_RULE_VERSION_0)
+/// The rule a named design is measured under without `--invariant-rule`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum RuleOfDesign {
+    /// Version 1's design: the engine's default, `INVARIANT_RULE`.
+    Default,
+    /// Version 0's design: `INVARIANT_RULE_VERSION_0`.
+    Own(Rule),
+    /// Any other design, which has none.
+    None,
+}
+
+fn rule_of_design(design: Design) -> RuleOfDesign {
+    if design == Design::VERSION_1 {
+        RuleOfDesign::Default
+    } else if design == Design::VERSION_0 {
+        RuleOfDesign::Own(INVARIANT_RULE_VERSION_0)
+    } else {
+        RuleOfDesign::None
+    }
 }
 
 /// Whether a variant (`v0` among them) was chosen for this process.
@@ -192,24 +262,125 @@ pub fn design_label() -> String {
     }
 }
 
-/// The profile and rule a report of the invariant engine was made under,
-/// for a report that records neither otherwise (`mixes`; session 96), so
-/// that `seconds` levels its detections as they were made.
+/// How a report of the invariant engine was made (sessions 96 and 112):
+/// the profile and rule its detections were levelled under, which
+/// `seconds` and `rescore` check before they level them again, and, since
+/// session 112, the reference's quota, the range of speeds the lines were
+/// fitted over, how the queries were played and the panel they were drawn
+/// from. A report from before session 112 lacks the last four, which read
+/// as unknown and are never inferred.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Made {
     pub profile: String,
     pub rule: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quota: Option<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub speeds: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub playback: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub panel: Option<Panel>,
 }
 
-impl Made {
-    /// This process's profile and rule.
-    pub fn now() -> Made {
-        Made {
-            profile: profile_label(),
-            rule: confidence::Pass::Invariant.rule().to_string(),
+/// The panel a report's queries come from: a file with its SHA-256, or a
+/// development set by name (its manifest never changes).
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Panel {
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256: Option<String>,
+}
+
+impl Panel {
+    /// The panel file at `path`, as it is now.
+    pub fn file(path: &Path) -> Result<Panel, String> {
+        Ok(Panel {
+            name: path.display().to_string(),
+            sha256: Some(crate::digest::of_file(path)?),
+        })
+    }
+
+    /// A development set's manifest, by the set's name.
+    pub fn set(name: &str) -> Panel {
+        Panel {
+            name: format!("set {name}"),
+            sha256: None,
         }
     }
 }
+
+impl Made {
+    /// This process's profile, rule, quota and range of speeds; how the
+    /// queries were played and their panel are the command's (`of_run`).
+    pub fn now() -> Made {
+        Made {
+            profile: profile_label(),
+            rule: confidence::invariant_rule().to_string(),
+            quota: Some(profile().hash.quota),
+            speeds: Some(speeds_label()),
+            playback: None,
+            panel: None,
+        }
+    }
+
+    /// `now`, with how a command played its queries and their panel.
+    pub fn of_run(playback: &str, panel: Panel) -> Made {
+        Made {
+            playback: Some(playback.to_owned()),
+            panel: Some(panel),
+            ..Made::now()
+        }
+    }
+
+    /// Whether detections levelled as `self` records are levelled as
+    /// `other` would level them: the same profile and rule (the rule names
+    /// the union's quota).
+    pub fn levels_as(&self, other: &Made) -> bool {
+        self.profile == other.profile && self.rule == other.rule
+    }
+
+    /// Every field, `unknown` where the report does not record it.
+    pub fn describe(&self) -> String {
+        let unknown = || String::from("unknown");
+        format!(
+            "profile {}; quota {}; speeds {}; playback {}; rule {}; panel {}",
+            self.profile,
+            self.quota.map_or_else(unknown, |quota| quota.to_string()),
+            self.speeds.clone().unwrap_or_else(unknown),
+            self.playback.clone().unwrap_or_else(unknown),
+            self.rule,
+            self.panel
+                .as_ref()
+                .map_or_else(unknown, |panel| match &panel.sha256 {
+                    Some(sha256) => format!("{} ({sha256})", panel.name),
+                    None => panel.name.clone(),
+                }),
+        )
+    }
+}
+
+/// The range of speeds this process fits lines over, as reports record it.
+fn speeds_label() -> String {
+    search_options()
+        .speeds
+        .design()
+        .unwrap_or_else(|| String::from("the ladder's, 0.92..1.08"))
+}
+
+/// Whether `report`, a saved report of the invariant engine, records that
+/// the union levelled it (its `rule`, or its `invariant` record's): a
+/// reader that levels detections under a rule in hits refuses it.
+pub fn made_under_union(report: &serde_json::Value) -> bool {
+    let rule = report
+        .get("rule")
+        .or_else(|| report.get("invariant").and_then(|made| made.get("rule")));
+    rule.and_then(serde_json::Value::as_str)
+        .is_some_and(|rule| rule.starts_with(UNION_RULE_PREFIX))
+}
+
+/// How `confidence::Union` states itself, up to its quota.
+const UNION_RULE_PREFIX: &str = "confident: A58 or T3-44 at quota ";
 
 /// The profile's identifier as reports record it: the event points', with
 /// the chosen design's after it when that is not version 0's.
@@ -296,17 +467,20 @@ mod tests {
     }
 
     #[test]
-    fn a_named_design_keeps_the_rule_it_was_measured_under() {
+    fn only_versions_0_and_1_have_a_rule_of_their_own() {
         assert_eq!(
             rule_of_design(Design::VERSION_0),
-            Some(INVARIANT_RULE_VERSION_0)
-        );
-        assert_eq!(
-            rule_of_design(design("neighbours-band").unwrap()),
-            Some(INVARIANT_RULE_VERSION_0)
+            RuleOfDesign::Own(INVARIANT_RULE_VERSION_0)
         );
         assert_eq!(design("query-dense").unwrap(), Design::VERSION_1);
-        assert_eq!(rule_of_design(Design::VERSION_1), None);
+        assert_eq!(rule_of_design(Design::VERSION_1), RuleOfDesign::Default);
+        for names in ["neighbours-band", "query-dense+quota-40", "quota-40"] {
+            assert_eq!(
+                rule_of_design(design(names).unwrap()),
+                RuleOfDesign::None,
+                "{names}"
+            );
+        }
     }
 
     #[test]
@@ -334,5 +508,29 @@ mod tests {
         assert_eq!(rule("40,35").unwrap().min_possible_hits, 35);
         assert!(rule("35,40").is_err());
         assert!(rule("many").is_err());
+        assert!(rule(UNION).is_err());
+    }
+
+    #[test]
+    fn a_report_made_under_the_union_says_so() {
+        let union = Union { quota: 40 }.to_string();
+        let hits = confidence::INVARIANT_RULE.to_string();
+
+        assert!(made_under_union(&serde_json::json!({ "rule": union })));
+        assert!(made_under_union(
+            &serde_json::json!({ "invariant": { "profile": "p", "rule": union } })
+        ));
+        assert!(!made_under_union(&serde_json::json!({ "rule": hits })));
+        assert!(!made_under_union(&serde_json::json!({ "seed": 1 })));
+    }
+
+    #[test]
+    fn the_union_is_given_by_its_name() {
+        assert_eq!(given_rule("a58-or-t3-44"), Ok(Given::Union));
+        assert_eq!(given_rule("50,45"), Ok(Given::Hits(rule("50,45").unwrap())));
+        for refused in ["a58-or-t3-43", "union", "A58-or-T3-44", "58"] {
+            assert_ne!(given_rule(refused), Ok(Given::Union), "{refused}");
+        }
+        assert!(given_rule("a58-or-t3-43").is_err());
     }
 }

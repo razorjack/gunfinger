@@ -94,6 +94,7 @@ impl InPlace<'_> {
         let fingerprints = invariant::fingerprints(&events, self.front_end.profile());
         Ok(crate::chain_windows::record(
             self.index.assets(),
+            self.front_end.profile().hash.quota,
             invariant::search_traced(
                 &self.index,
                 &fingerprints,

@@ -134,6 +134,8 @@ that holds it.
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
 - "Session 109" (2026-12-15): a NAS-scale panel of 540 recordings never used as queries, present damaged, absent and with relatives kept; the union's gain held (P1-P4), the absent arm's null failed for every invariant rule through three unresolved same-title pairs; the query ledger. `this file`
 - "Session 110" (2026-12-15): the two engines' agreement on file and timing, tested to disprove it, fails on related versions; `--positions`, opt-in. `this file`
+- "Session 111" (2026-12-15): the invariant engine's search made cheaper with every line, chain and detection unchanged; a third of the base's time over 0.80..1.30 at NAS scale. `this file`
+- "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
 
 ## Session 70
@@ -5437,6 +5439,261 @@ Before the merge, on the branch with build `s110-b` (no file under
   (05:40-06:19, `work/s110/logs/check-2.log`), and the regressions above
   stand for the same code.
 
+## Session 111
+
+Brief `docs/brief-111.md` (the prompt, the state at the start, the bars,
+the plan, decisions D1-D11), checklist `docs/session-111-checklist.md`,
+experiments 0530-0534. On branch `s111-search-cost` from master at
+`f1c6c8d`, beside sessions 109, 110 and 112. The machine was shared
+(load averages of 55-130 seen with `uptime` on the other cores); timed
+runs had CPUs 12-15 and 28-31 alone, one-thread searches pinned to CPU
+13.
+
+### What changed
+
+- `crates/gunfinger-core/src/invariant/probe.rs` (new): opt-in probes
+  of the invariant search by stage (times and counts), behind the cargo
+  feature `search-profile` of `gunfinger-core` (forwarded by
+  `gunfinger-eval`); without it nothing is compiled. A probed run writes
+  `search-profile.json` into its work directory
+  (`gunfinger-eval/src/invariant/search_profile.rs`); it refuses a
+  `--chain-windows` path spelled as the profile's at the start, and at
+  the end it does not write the profile over the chain file (compared
+  by device and inode). `scripts/check.sh` also runs clippy with the
+  feature.
+- The NAS command's `cost` arm records each query's search seconds
+  (median and 95th percentile beside the mean), takes `--threads
+  one|every|both` and `--also-speeds RANGE` (several ranges timed on
+  one index), and pauses 2 s at each `timing:` line so a wrapper can pin
+  the threads.
+- Three cuts to the search, each giving the base's reports and the
+  chain lines of its detections (0532): A, a span table (`lines::SpanTable`): no hit is
+  made of a posting whose spans no slope admits; B, clusters of offsets
+  that cannot win are not scored; C, each slope's admitted hits listed
+  once from the table (`lines::BySlope`). The old fit stays in the tests
+  as an oracle (`invariant/lines/oracle.rs`).
+- The pitch band census (0533), with the probes only.
+- Tests: the time-order bit against the ratio (0531), the span table
+  against the predicate for every pair of spans, the fit against the
+  oracle on tie fixtures and seeded groups.
+- Reviews: Codex `gpt-6.2-sol` (high) for each step's code before its
+  commit (the probes, A, B, C, the census) and for the numbers, every
+  finding taken; for the merge and the two fixes of the profile's write
+  that followed it (brief D13). Not taken, from the last review: the
+  profile write can still meet the chain file if a directory is renamed
+  during the run, and like every report `write_json` follows a link
+  planted at the profile's path; both need someone changing the work
+  directory under a running probed build. No fallback was needed.
+
+### Results
+
+- The profile (0530; probe build, 90 queries of seed 2031, NAS
+  scale, one thread): a query's search averaged 3.31 s (default range),
+  4.76 s (0.80..1.30) and 6.20 s (quota 40). The line fit took 67-73%,
+  the sort of a window's hits 11-18%, lookups and chains under 1%. Two
+  thirds of the hits (47% over 0.80..1.30) agreed with no slope, and
+  99% of the clusters scored held fewer than 3 hits.
+- The cuts (0532): A, B and C each give the base's reports and chain
+  lines on the 262-track sweep of seed 2026 (sweep speeds, half-bin,
+  key lock, wide), the NAS sweep of seed 2031 (version 1, version 1
+  over 0.80..1.30, quota 40) and the NAS scan of
+  `nocny-trans-vertical-2002-08-23`, and the old fit's lines on every
+  tie fixture and seeded group. Screens, each on top of the ones before:
+  A 0.67 and 0.82 of the search (default range and 0.80..1.30), B 0.62
+  and 0.67, C 0.70 and 0.59. Stopped at C (D9).
+- The cost (0534; `s111-a` against `s111-K`, two A B B A blocks, one
+  thread pinned to CPU 13): over 0.80..1.30 a median of 0.987 s per
+  30 s query against 2.995 s (0.330; runs 0.980-1.016 and
+  2.848-3.024), bar 0.80, held; over the default range 0.595 s against
+  2.065 s, 95th percentile 2.329 s against 5.609 s, held; peak memory
+  5.15 GB for both, held. Beside: quota 40 1.326 s against 4.672 s;
+  8 jobs on CPUs 12-15, 0.263 s against 0.857 s and 0.418 s against
+  1.220 s.
+- The fresh seed 2120 (0534): K's NAS sweep of version 1 equals the
+  base's, report and chain lines (720 searches, 9,991 detections).
+- The time-order bit (0531): equal to "ratio at most 31" for all 8,136
+  triplets the engine can form; a hash holds at most 24 bits. The
+  design note's statement is corrected.
+- The pitch band census (0533): a band of 3 bins chosen by support
+  holds more hits in 5.36% (262 tracks) and 4.75% (NAS) of the lines
+  found, nearly always one more; it moves no detection across 50 hits
+  in 3 windows at 262 tracks and one at NAS scale (48 + 2, another file
+  of the query's own title).
+
+### Final checks
+
+All with `s111-K`, whose code equals the branch head's before the
+merge (the later commits change documents only), at nice 15 on the
+other sessions' CPUs (`work/s111/final.sh`):
+
+- `regress session-78-linux --strict` (06:32-06:35) and `regress
+  session-78-linux-nas --strict` (06:35-06:43) under
+  `work/regress.lock`: every report equal to its baseline's apart from
+  timing. The start regressions with `s111-base` were identical too.
+- The default's reports equal to session 98's apart from timings
+  (`work/s111/identity.txt`): version 1 sweep 2026 and Stakka, version
+  0 sweep 2026 and Stakka at 262 tracks, version 1 NAS sweep 2031.
+- Stores and `docs/pair-verdicts.txt` unchanged
+  (`work/s111/digests-start.txt`, taken at 06:07, equals
+  `digests-end.txt`).
+- `scripts/check.sh` green at `e5b9df6` (`exit 0`, 23:14;
+  `work/s111/logs/check-1.log`).
+
+The merge's checks follow when `MERGE-NOW` appears.
+
+### Handoff for the next session
+
+1. Build `work/bin/s111-K/` (commit `3854b51`, the code the branch
+   ends with before the merge) is the cheaper search; after the merge,
+   `work/bin/s111-final/` (the merged branch).
+2. To rerun the profile: build with the feature (`work/s111/build.sh
+   NAME COMMIT search-profile`, or `cargo build --release -p
+   gunfinger-eval --features search-profile`), then run any search; the
+   work directory gets `search-profile.json`
+   (`work/s111/scripts/profile_table.py` prints it by stage,
+   `census.py` the band census). For cost:
+   `invariant-nas ... cost --threads one --also-speeds 0.80..1.30`
+   through `work/s111/cost.sh` (pins the threads to CPU 13), blocks
+   with `work/s111/block.sh`, read with `work/s111/scripts/blocks.py`.
+3. Stores unchanged (`work/s111/digests-start.txt` and
+   `digests-end.txt`).
+4. Data: `work/s111/id-*` (identity panels per build), `census-262`,
+   `census-nas`, `fresh-base`, `fresh-K`, `cost/` and logs
+   `work/s111/logs/`; panels `work/s111/panels/` (seed 2120, now seen;
+   2121-2129 unused).
+5. Next: nothing the rule work needs; the search now costs about 1 s per
+   30 s query at NAS scale over 0.80..1.30. Cuts that keep every answer
+   and were not tried: a radix sort of a window's hits by asset (a
+   second buffer of 20-30 MB per thread on average) and each hit's run of
+   slopes stored in the hit. Changes that would alter results (a 6-byte
+   posting, a hash without the time-order bit, a second pass, a band
+   chosen by support) are listed in the design note's section 21, each
+   needing a registration.
+
+## Session 112
+
+Brief `docs/brief-112.md` (the prompt, step 1's acceptance test B1-B5
+written before any code, decisions D1-D8), checklist
+`docs/session-112-checklist.md`, experiments 0540-0542. On branch
+`s112-union-in-harness` from master at `f1c6c8d`, beside sessions 109,
+110 and 111, under a load average of about 80: timings are indicative
+only. It followed the outside advice of 2026-12-15, now
+`docs/research/2026-12-15-outside-advice.md`.
+
+### What changed
+
+- The union "A58 or T3-44" is an opt-in rule, `--invariant-rule
+  a58-or-t3-44` (`f566d29`; brief D2-D4). `Evidence` gains `counted`
+  (the windows holding at least 5 scaled hits and their hits), computed
+  for every invariant detection from the lines the search returns, at
+  the profile's quota; `Union { quota }` decides A58, T3-44 and the
+  possible tier (45 scaled hits) in whole numbers. Under it every report
+  entry of an invariant detection records `counted`; without it nothing
+  is written. `rescore` now takes `--engine invariant` and, like
+  `seconds`, levels a saved report only under the profile and rule it
+  records, and under the union only when every detection holds
+  `counted`; `gaps`, `self-match`, `calibrate --engine invariant` and
+  `seconds --min-span` refuse the union.
+- Invariant reports record how they were made (`variant::Made`, D5):
+  profile, rule, quota, speeds, playback, and the panel (a file with its
+  SHA-256, or a set by name).
+- A design other than versions 0 and 1 has no rule of its own: a
+  command that levels its detections needs `--invariant-rule` (D6).
+  `scripts/invariant-protocol.sh` passes 40,35 for such a design's
+  calibration when the build refuses it, resumes a step only under the
+  same command, and scores only after a completeness check with digests.
+- Scripts (D7, D8): `scripts/analysis/relation_classes.py` (session 96's
+  classes, from `work/s96`), `joint_rule.py` (session 107's joint scoring
+  with key joins); `window_rule.py` credits titles in mixes, reads the
+  same-title file as the harness does, splits the related count by
+  panel; `ladder_count.rs` filters a decoy's `near` by window as its
+  `exact`.
+- Reviews (Codex `gpt-6.2-sol`, high): step 1 (six findings, D4), steps
+  3 and 4 (D8). No fallback was needed.
+
+### Results
+
+- B1-B5 hold (0540; B4 as stated there). With the setting off, step 1's
+  code wrote sweep 2074 and `robust` 2076 equal to the base build's apart
+  from timings. The replay of session 108's fresh runs gives chain files
+  equal as sets of lines, the script's levels wherever the reports record
+  them (per sweep detection, per mix play, per `robust` query), and
+  0486's totals: sweeps 1,072 and 1,077 at 262 tracks, 1,077 and 1,080
+  at NAS scale; `robust` 1,797 and 1,815; mix plays 143 and 145, brief
+  63 and 65; wrong 0. `rescore` under the union keeps every play's
+  level; `seconds` runs under it (not compared detection by detection);
+  each refusal case is refused.
+- The scripts reproduce every earlier total (0541): 0450's stage one,
+  0486's table byte for byte, 0503's eight outputs byte for byte,
+  0504's published counts (its speed band past 8% counted by range: 86
+  plays, pair 21; the old script's rows grouped by distance from 1). No
+  published total moved.
+- The union's cost on related versions reproduces from saved chains
+  (0542): 159 and 124 of 419 queries name a related version, against
+  147 and 87 under the own rules and 120 and 65 under A58 (ladder 105);
+  all of the increase over A58 is T3-44's. Stated in
+  `docs/calibration.md`; decisions queue item 14 asks whether the union
+  becomes a default (recommendation: keep it opt-in).
+
+### Final checks
+
+- `scripts/check.sh` on `47d565c` passes (`exit 0`, 30:38;
+  `work/s112/logs/check-1.log`; a first start without a job limit was
+  stopped after a few seconds and restarted with `CARGO_BUILD_JOBS=8`);
+  the commits after it change documents only. `cargo test` of the steps
+  3-4 code passed before their commit (`work/s112/logs/test-b.log`,
+  44:36; a first run in the background reached the 30-minute limit).
+- Build `s112-b` (the code of `c359e89`), `work/s112/final.sh`:
+  `regress session-78-linux --strict` (06:05-06:07) and `regress
+  session-78-linux-nas --strict` (06:07-06:20) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- The invariant default's identity reports (version 1 and version 0 by
+  name, sweep 2026 and the Stakka scan at 262 tracks, version 1's NAS
+  sweep 2031) equal session 98's apart from timings and the new
+  `invariant` record, which `work/s112/same112.py` sets aside and names
+  (`work/s112/identity-s112-b.txt`).
+- Store digests (`work/s112/digests-end-s112-b.txt`) equal session 106's
+  final ones.
+
+After the merge of master (`eca09bc`, sessions 109 and 110; every code
+conflict a field added on both sides, `counted` beside `placed`, both
+kept; session 109's panel arm given the quota, the D6 classification and
+`counted` under the union; documents in session order), reviewed (Codex,
+brief D10; two findings in the panel arm taken in `29e474f`):
+
+- step 1's replay again on the merged build `work/bin/s112-final/`
+  (07:04-08:39, `work/s112/replay-merged`): B2 holds as before, every
+  chain file equal and every total 0486's (`work/s112/b2-merged.txt`);
+- `scripts/check.sh` on `29e474f` passes (`exit 0`, 48:11;
+  `work/s112/logs/check-2.log`);
+- `regress session-78-linux --strict` (08:39-08:42) and `regress
+  session-78-linux-nas --strict` (08:42-08:59) with `s112-final` under
+  `work/regress.lock`: every report equal to its baseline's apart from
+  timing.
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s112-final/` (the merge, `eca09bc`, before
+   `29e474f`, which changes the panel arm only; digests in
+   `work/s112/build-final.txt`); `s112-a` (the code of `f566d29`, B1 and
+   the first replay) and `s112-b` (`c359e89`, B4-B5 and the final checks
+   before the merge) were deleted, their digests kept in
+   `work/s112/build-a.txt` and `build-b.txt`.
+2. Stores unchanged: this session only read `work/invariant/peaks-262`,
+   `peaks-nas` and the ladder's NAS store.
+3. Data: `work/s112/replay/` and `replay-merged/` (reports and
+   `chains/`; renders and the copied NAS index deleted), `off-*/` (B1), `b4/` (B4-B5),
+   `joint-old/` and `joint-new/`, `related-T3-44.txt` and
+   `related-T3-38.txt` (0542), `fresh-final.txt`, `stage1-moved.txt`;
+   scripts `b2.py`, `b45.sh`, `joint-new.sh`, the queues; logs
+   `work/s112/logs/`.
+4. No seed was spent; every panel searched was seen.
+5. Next: the user's decision on the union as a default (item 14); a
+   second registration of the union that bounds related versions named
+   on panels not yet seen and tests the margin at NAS scale; the three
+   pre-existing re-levelling paths (`gaps`, `self-match`, `calibrate`,
+   D8) could check the rule a report records.
+
 ## Session 114
 
 Brief `docs/brief-114.md` (the prompt, decisions D1-D9, the
@@ -5485,7 +5742,9 @@ and 16-27 beside sessions 111-113: every time is indicative only.
   on the default range (1,400 inside queries) and 13.55 s on 0.80..1.30
   (2,200), the ladder 13.64 s on 82 rungs (2,200) and 36.27 s on 302
   (800 beyond 8%). On the same 800 beyond queries version 1 took
-  13.96 s.
+  13.96 s. These are the older invariant search's times: session 111's
+  search, merged after these runs, gives the same results about three
+  times faster (0534).
 - The blends hold 32 of 200 renders per level whose partner played
   unmatched (a shift of more than 10% needed); D10 gives the split.
 - Secondary (D7, 0562): on the pitch ride, the noise and both blends

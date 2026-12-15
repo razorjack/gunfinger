@@ -1,6 +1,7 @@
 //! `invariant-nas`: the invariant engine's runs at the scale of a larger
 //! collection (session 92), beside the ladder's NAS-scale runs.
 
+use std::cell::RefCell;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
@@ -17,6 +18,7 @@ use serde::Serialize;
 use crate::files::write_json;
 use crate::harness::Harness;
 use crate::invariant::scale::{self, Collection, SweepCensus};
+use crate::invariant::search_profile::StageProfile;
 use crate::invariant::{
     self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE, variant,
 };
@@ -133,7 +135,24 @@ pub enum Run {
         /// speed.
         #[arg(long, default_value_t = 10)]
         queries: usize,
+        /// Which searches are timed: on one thread, on every job, or both.
+        #[arg(long, value_enum, default_value_t = Threads::Both)]
+        threads: Threads,
+        /// Times the same queries again on the same index with lines
+        /// fitted over this range of speeds (`--invariant-speeds`'s form,
+        /// or `ladder`), after the range the run was given; may be
+        /// repeated (session 111).
+        #[arg(long, value_name = "RANGE")]
+        also_speeds: Vec<String>,
     },
+}
+
+/// The searches `invariant-nas cost` times.
+#[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Threads {
+    One,
+    Every,
+    Both,
 }
 
 pub fn invariant_nas(
@@ -405,8 +424,20 @@ pub fn invariant_nas(
             print_panel(&report);
             println!("wrote {}", path.display());
         }
-        Run::Cost { seed, queries } => {
+        Run::Cost {
+            seed,
+            queries,
+            threads,
+            also_speeds,
+        } => {
             check_panel(harness, *seed)?;
+            let mut ranges = vec![variant::search_options().speeds];
+            for text in also_speeds {
+                ranges.push(match text.as_str() {
+                    "ladder" => invariant::SpeedRange::Ladder,
+                    _ => variant::speeds(text)?,
+                });
+            }
             let clusters = collection.clusters(work)?;
             let plan = Plan::for_seed(&corpus, &clusters, *seed, &harness.paths.panels)?;
             let built = scale::build(&corpus, &collection, &plan.held_out, jobs)?;
@@ -414,9 +445,18 @@ pub fn invariant_nas(
             let renders = engine::cost_renders(&library, &plan.draws, work, *seed, *queries, jobs)?;
             let profile = variant::profile();
             let front_end = FrontEnd::new(profile);
-            let search = search_options(args, &built.index);
-            let timed = |search_jobs: usize| {
-                engine::cost(
+            let timed = |search: &invariant::Options, search_jobs: usize| {
+                let speeds = search
+                    .speeds
+                    .design()
+                    .unwrap_or_else(|| String::from("ladder"));
+                // A wrapper may move the process to other processors on
+                // this line (`work/s111/cost.sh`); the pause lets it do so
+                // before the first query is timed.
+                println!("timing: search on {search_jobs} threads, speeds {speeds}");
+                std::thread::sleep(std::time::Duration::from_secs(2));
+                let probed = RefCell::new(None::<invariant::probe::SearchProfile>);
+                let cost = engine::cost(
                     &format!("invariant, search on {search_jobs} threads"),
                     &renders,
                     PROFILE.sample_rate,
@@ -430,17 +470,44 @@ pub fn invariant_nas(
                             &built.index,
                             &fingerprints,
                             &profile,
-                            &search,
+                            search,
                             search_jobs,
                         );
-                        (Some(analysis), started.elapsed().as_secs_f64())
+                        let search_seconds = started.elapsed().as_secs_f64();
+                        if let Some(query) = invariant::probe::take() {
+                            probed.borrow_mut().get_or_insert_default().add(&query);
+                        }
+                        (Some(analysis), search_seconds)
                     },
-                )
+                )?;
+                Ok::<_, String>((cost, probed.into_inner().as_ref().map(StageProfile::of)))
             };
+            let mut timings = Vec::new();
+            for speeds in ranges {
+                let search = invariant::Options {
+                    speeds,
+                    ..search_options(args, &built.index)
+                };
+                let (one_thread, profile) = match threads {
+                    Threads::One | Threads::Both => {
+                        let (cost, profile) = timed(&search, 1)?;
+                        (Some(cost), profile)
+                    }
+                    Threads::Every => (None, None),
+                };
+                let every_job = match threads {
+                    Threads::Every | Threads::Both => Some(timed(&search, jobs)?.0),
+                    Threads::One => None,
+                };
+                timings.push(RangeCost {
+                    search: Changes::of(&search),
+                    one_thread,
+                    every_job,
+                    one_thread_profile: profile,
+                });
+            }
             let report = NasCost {
-                search: Changes::of(&search),
-                one_thread: timed(1)?,
-                every_job: timed(jobs)?,
+                timings,
                 jobs,
                 indexed_assets: built.index.assets().len(),
                 missing: built.missing,
@@ -449,17 +516,22 @@ pub fn invariant_nas(
                 &reports.join(format!("query-cost-seed-{seed}.json")),
                 &report,
             )?;
-            for cost in [&report.one_thread, &report.every_job] {
-                println!(
-                    "{}: {} queries of {:.0} s, one at a time, the analysis on one thread: analysis {:.4} s, search {:.4} s; total median {:.4} s, slowest {:.4} s",
-                    cost.engine,
-                    cost.queries,
-                    cost.excerpt_seconds,
-                    cost.mean_analysis_seconds.unwrap_or(0.0),
-                    cost.mean_search_seconds,
-                    cost.median_total_seconds,
-                    cost.slowest_total_seconds
-                );
+            for timing in &report.timings {
+                let speeds = timing.search.speeds.as_deref().unwrap_or("ladder");
+                for cost in timing.one_thread.iter().chain(&timing.every_job) {
+                    println!(
+                        "{}, speeds {speeds}: {} queries of {:.0} s, one at a time, the analysis on one thread: analysis {:.4} s, search {:.4} s (median {:.4} s, 95th percentile {:.4} s); total median {:.4} s, slowest {:.4} s",
+                        cost.engine,
+                        cost.queries,
+                        cost.excerpt_seconds,
+                        cost.mean_analysis_seconds.unwrap_or(0.0),
+                        cost.mean_search_seconds,
+                        cost.median_search_seconds,
+                        cost.p95_search_seconds,
+                        cost.median_total_seconds,
+                        cost.slowest_total_seconds
+                    );
+                }
             }
             println!(
                 "{} assets indexed; a 30 s query has 3 or 4 windows, so at most that many threads search it",
@@ -507,6 +579,7 @@ fn panel_on_invariant(
             let fingerprints = invariant::fingerprints(&events, &profile);
             crate::chain_windows::record(
                 index.assets(),
+                profile.hash.quota,
                 invariant::search_traced(index, &fingerprints, &profile, &search, 1),
             )
         });
@@ -523,9 +596,7 @@ fn panel_on_invariant(
         panel_sha256: String::new(),
         engine: "invariant",
         configuration: format!("{}; {}", variant::design_label(), variant::profile_label()),
-        rule: gunfinger_core::confidence::Pass::Invariant
-            .rule()
-            .to_string(),
+        rule: gunfinger_core::confidence::invariant_rule().to_string(),
         rungs: None,
         conditions_searched: None,
         indexed_assets: index.assets().len(),
@@ -809,13 +880,26 @@ struct NasScan {
 
 #[derive(Serialize)]
 struct NasCost {
-    search: Changes,
-    one_thread: Cost,
-    /// The search on `jobs` threads, one window of the query each.
-    every_job: Cost,
+    /// The range the run was given, then each of `--also-speeds`.
+    timings: Vec<RangeCost>,
     jobs: usize,
     indexed_assets: usize,
     missing: Vec<String>,
+}
+
+/// The cost of the queries under one range of speeds.
+#[derive(Serialize)]
+struct RangeCost {
+    search: Changes,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    one_thread: Option<Cost>,
+    /// The search on `jobs` threads, one window of the query each.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    every_job: Option<Cost>,
+    /// The one-thread searches by stage, summed over the queries, in a
+    /// build with the feature `search-profile` (`invariant::probe`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    one_thread_profile: Option<StageProfile>,
 }
 
 /// The seed's panel must exist: drawn here, it would be drawn with the

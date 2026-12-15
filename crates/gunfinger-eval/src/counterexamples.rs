@@ -1111,6 +1111,7 @@ mod tests {
             fitted: true,
             invariant: false,
             verified: None,
+            counted: None,
         }
     }
 

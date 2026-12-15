@@ -1008,6 +1008,44 @@ notes "Session 110"; experiments 0520-0523. On branch
   `scripts/analysis/agreement.py` scores reports by J, G0, G and the
   ceiling. No default changed.
 
+## 2026-12-15: session 111, the invariant engine's search made cheaper
+
+Brief `docs/brief-111.md`, checklist `docs/session-111-checklist.md`,
+notes "Session 111"; experiments 0530-0534. On branch
+`s111-search-cost`.
+
+- A profile by stage (opt-in, the cargo feature `search-profile`) put
+  most of a NAS-scale query's search in the line fit (0530). Three cuts
+  that keep every line, chain and detection (0532): a span table, no
+  scoring of clusters that cannot win, each slope's hits listed once.
+- Version 1 over 0.80..1.30, one thread, NAS scale: 0.99 s per 30 s
+  query against the base's 3.00 s; default range 0.60 s against
+  2.06 s; peak memory unchanged; reports equal to the base's on every
+  seen panel and on the fresh seed 2120 (0534).
+- The hash's time-order bit is set exactly when the ratio's level is at
+  most 31: 24 bits, not 25
+  (0531). A pitch band chosen by support would move one NAS-scale
+  detection across the rule, a copy of the right recording (0533).
+
+## 2026-12-15: session 112, the union in the harness
+
+Brief `docs/brief-112.md`, notes "Session 112", experiments 0540-0542,
+branch `s112-union-in-harness`.
+
+- "A58 or T3-44" is an opt-in harness rule, `--invariant-rule
+  a58-or-t3-44`; replaying session 108's fresh runs under it gives the
+  same detections, the script's level on each, and 0486's totals; with
+  it off, step 1's code wrote reports equal to the base build's apart
+  from timings (0540).
+- Invariant reports record how they were made; a design without a rule
+  of its own needs `--invariant-rule`; the scoring scripts are in
+  `scripts/analysis/` with key joins and reproduce every earlier total
+  (0541).
+- The outside review's count of the union's cost on related versions
+  reproduces: 159 and 124 of 419 queries against A58's 120 and 65
+  (0542). The union as a default is the user's decision (decisions
+  queue item 14). No default changed.
+
 ## 2026-12-15: session 114, where each engine wins on new recordings, against a ladder of the same range
 
 Brief `docs/brief-114.md`, checklist `docs/session-114-checklist.md`,

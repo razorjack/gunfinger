@@ -333,6 +333,42 @@ Each session takes the first item it can do without a pending decision.
     gains over the ladder lie in the quarter of the audio where the
     ladder holds a detection of 60 hits or more below confidence
     (coverage only).
+    *Session 111 (0530-0534):* the search made cheaper with every line,
+    chain and detection unchanged. A profile by stage (opt-in probes,
+    the cargo feature `search-profile`) put 67-73% of a NAS-scale
+    query's search in the line fit and 11-18% in sorting a window's
+    hits; two thirds of the hits (default range) agreed with no slope
+    and 99% of the clusters scored held fewer than 3 hits (0530). Three
+    cuts, each giving the base's reports and chain lines on every seen
+    panel, the kept build also on the fresh seed 2120 at NAS scale
+    (0532, 0534): a span table, so that no hit is made of a posting no
+    slope admits; no scoring of a cluster that cannot win; each slope's
+    hits listed once. Version 1 over 0.80..1.30 on one thread: median
+    0.99 s per 30 s query against the base's 3.00 s (two A B B A blocks,
+    the machine shared); the default range 0.60 s against 2.06 s, quota
+    40 1.33 s against 4.67 s; peak memory unchanged (0534). The hash's
+    time-order bit is set exactly when the ratio's level is at most 31,
+    so a hash holds at most 24 bits (0531). A pitch band chosen by
+    support would hold more hits in about 5% of the lines and move one
+    detection across the rule at NAS scale, a copy of the right
+    recording (0533). Next for the search: nothing the rule work needs;
+    two cuts that keep every answer (a radix sort by asset, each hit's
+    run of slopes) and the changes that would alter results are listed
+    in the design note's section 21.
+    *Session 112 (0540-0542):* the union in the harness, opt-in, as
+    `--invariant-rule a58-or-t3-44` (the counted windows in the
+    evidence, `counted` in the reports under it); the replay of session
+    108's fresh runs gives its detections, levels and totals exactly,
+    and with the setting off step 1's code wrote reports equal to the
+    base build's apart from timings. Invariant reports record how they
+    were made (profile, rule, quota, speeds, playback, and the panel: a
+    file with its SHA-256, or a set by name), and a design without a rule of its own needs
+    `--invariant-rule`. The scoring scripts of sessions 96-108 moved to
+    `scripts/analysis/` with key joins, reproducing every earlier
+    total. The outside review's count of the union's cost reproduces
+    from saved chains: related versions named on 159 and 124 of 419
+    shared-panel queries, against 147 and 87 under the own rules and
+    120 and 65 under A58, all of the increase T3-44's.
     *Session 114 (0560-0562):* on 100 recordings never used as queries
     at NAS scale, against a ladder of the same range: the invariant
     engine wins under a 2% pitch ride (+70 points), pink noise at 0 dB
@@ -341,20 +377,21 @@ Each session takes the first item it can do without a pending decision.
     -6 dB, and loses every needle skip the ladder answers (-36). Beyond
     8% the ladder with 55 extra rungs (0.70..1.30, 302 rungs) answers
     as many plays as version 1 on 0.80..1.30 (776 against 775 of 800)
-    at 2.6 times its search time per query, and on the pitch ride,
+    at 2.6 times its search time per query (version 1 timed before
+    session 111's cuts, about three times faster), and on the pitch ride,
     noise and blends it answers what the default ladder answers.
     Version 1 makes 20 confident detections of unresolved files inside
     the range against the ladder's 4 (4 shared), in 3 clusters. The
     record supports a second stage for named conditions, untested
     (design note 24).
-    Next: the user's decision on quota 40 and on the wider range
-    (decisions queue items 12 and 13); the user's decision on a product
-    use of session 107's joint rule (0505); an opt-in harness rule for
-    "A58 or T3-44" (the counted windows in the invariant search's
-    evidence) and a second registration that tests its margin at NAS
-    scale (0487); the Bullet Time pair by ear (0493); the six pairs of
-    0512's five entries by ear, then a second absent panel from the ledger's unexposed
-    clusters with those verdicts applied (0513); the three pairs of 0561's
+    Next: the user's decisions on quota 40, the wider range and the
+    union as a default (decisions queue items 12, 13 and 14); the
+    user's decision on a product use of session 107's joint rule
+    (0505); a second registration of the union that bounds related
+    versions named on unseen panels and tests its margin at NAS scale
+    (0487, 0542); the Bullet Time pair by ear (0493); the six pairs of
+    0512's five entries by ear, then a second absent panel from the
+    ledger's unexposed clusters with those verdicts applied (0513); the three pairs of 0561's
     group (d) by ear (0561).
 
 Demoted until new evidence addresses their recorded failures: another
@@ -675,11 +712,14 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   a search over 0.80-1.30 registered, met for version 1, opt-in
   (session 100); the ladder's pair hashes counted at its alignments,
   and a joint rule of the two engines registered and met, opt-in
-  (session 107); a panel of new recordings at NAS scale, where the
-  union's damaged-audio gain transfers and every invariant rule fails
-  the absent arm's null through unresolved same-title pairs (session
-  109); the two engines' agreement on file and timing registered and
-  failed on related versions (session 110).* A
+  (session 107); the union "A58 or T3-44" registered and met (session
+  108); a panel of new recordings at NAS scale, where the union's
+  damaged-audio gain transfers and every invariant rule fails the
+  absent arm's null through unresolved same-title pairs (session 109);
+  the two engines' agreement on file and timing registered and failed
+  on related versions (session 110); the union built as an opt-in
+  harness rule, with its cost on related versions reproduced (session
+  112).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a

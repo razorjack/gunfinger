@@ -604,6 +604,10 @@ pub struct PanelDetection {
     pub hits: u32,
     pub windows: u32,
     pub speed_percent: f64,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`, brief 112).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub counted: Option<crate::scoring::CountedWindows>,
 }
 
 impl PanelDetection {
@@ -616,6 +620,7 @@ impl PanelDetection {
             hits: detection.evidence.hits,
             windows: detection.evidence.windows,
             speed_percent: (detection.speed.0 - 1.0) * 100.0,
+            counted: crate::scoring::counted_record(&detection.evidence),
         }
     }
 }

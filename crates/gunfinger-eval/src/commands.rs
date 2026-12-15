@@ -14,8 +14,10 @@ mod shared;
 mod sweep;
 
 use clap::Subcommand;
+use gunfinger_core::invariant::probe;
 
 use crate::harness::{Engine, Harness, Ladder};
+use crate::invariant::search_profile;
 use crate::stereo::FrontEnd;
 
 #[derive(Subcommand)]
@@ -334,11 +336,11 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
 ];
 
 /// The commands that run the invariant engine under `--engine invariant`
-/// (ADR 0026; `seconds` reads the reports it wrote). The engine's own
+/// (ADR 0026; `seconds` and `rescore` read the reports it wrote). The engine's own
 /// commands (`invariant-store`, `invariant-stats`, `event-density`,
 /// `event-survival`, `invariant-nas`) take no
 /// engine.
-const ENGINE_COMMANDS: [&str; 9] = [
+const ENGINE_COMMANDS: [&str; 10] = [
     "sweep",
     "scan",
     "query-cost",
@@ -347,6 +349,7 @@ const ENGINE_COMMANDS: [&str; 9] = [
     "mixes",
     "external-mixes",
     "seconds",
+    "rescore",
     "shared",
 ];
 
@@ -581,20 +584,42 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
 }
 
 /// Makes the invariant variant and rule the options name this process's
-/// (`invariant::variant`); without them nothing is chosen.
-fn choose_invariant_variant(harness: &Harness) -> Result<(), String> {
+/// (`invariant::variant`); without them nothing is chosen. A command
+/// levels the engine's detections when it runs or reads them under
+/// `--engine invariant` (not `query-cost`, which times searches), and
+/// `invariant-nas` when it sweeps, scans or searches a panel with its own
+/// engine (not `--render-only`).
+fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), String> {
+    let levels = match command {
+        Command::InvariantNas(args) => matches!(
+            args.run,
+            invariant_scale::Run::Sweep { .. }
+                | invariant_scale::Run::Scan { .. }
+                | invariant_scale::Run::Panel {
+                    ladder_index: None,
+                    render_only: false,
+                    ..
+                }
+        ),
+        _ => harness.search.engine == Engine::Invariant && command.name() != "query-cost",
+    };
+    let levels = if levels {
+        crate::invariant::variant::Levels::Detections
+    } else {
+        crate::invariant::variant::Levels::Nothing
+    };
     let design = match &harness.search.invariant_variant {
         Some(names) => Some(crate::invariant::variant::design(names)?),
         None => None,
     };
     let rule = match &harness.search.invariant_rule {
-        Some(text) => Some(crate::invariant::variant::rule(text)?),
+        Some(text) => Some(crate::invariant::variant::given_rule(text)?),
         None => None,
     };
     if let Some(text) = &harness.search.invariant_speeds {
         crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
     }
-    crate::invariant::variant::choose(design, rule)
+    crate::invariant::variant::choose(design, rule, levels)
 }
 
 /// `a, b and c`.
@@ -629,12 +654,18 @@ fn choose_ladder_count(harness: &Harness, command: &Command) -> Result<(), Strin
 
 pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), String> {
     check_global_options(harness, &command)?;
-    choose_invariant_variant(harness)?;
+    choose_invariant_variant(harness, &command)?;
     choose_ladder_count(harness, &command)?;
     if harness.search.positions {
         crate::positions::write();
     }
     if let Some(path) = &harness.search.chain_windows {
+        if probe::ENABLED && *path == search_profile::path_in(&harness.paths.work) {
+            return Err(format!(
+                "{} is where this build writes its search profile; give --chain-windows another file",
+                path.display()
+            ));
+        }
         crate::chain_windows::open(path)?;
     }
     match command {
@@ -686,6 +717,8 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
     }?;
+    // The probes' total over the command's searches, in a build with them.
+    search_profile::write_if_probed(&harness.paths.work, harness.search.chain_windows.as_deref())?;
     crate::chain_windows::finish()
 }
 

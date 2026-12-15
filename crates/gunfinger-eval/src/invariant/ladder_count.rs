@@ -219,9 +219,9 @@ pub fn count(detection: &Detection, samples: &[f32], reference: &Reference) -> O
                 from + shift >= 0.0 && to + shift <= reference.frames
             })
             .collect();
-        (counted(&query, &record, &by_hash, shift), inside)
+        (counted(&query, &record, &by_hash, shift, &inside), inside)
     };
-    let (aligned, _) = at(0.0);
+    let aligned = counted(&query, &record, &by_hash, 0.0, &vec![true; query.len()]);
     let decoys: Vec<(Counted, Vec<bool>)> = CHANCE_SHIFTS_SECONDS
         .iter()
         .map(|&shift| at(shift))
@@ -380,8 +380,8 @@ fn query_pairs(
         .collect()
 }
 
-/// The exact count of each window and the near count over them all, with
-/// the reference moved `shift` frames.
+/// The exact count of each window and the near count over the windows of
+/// `near_from`, with the reference moved `shift` frames.
 struct Counted {
     exact: Vec<u32>,
     near: u32,
@@ -389,17 +389,21 @@ struct Counted {
 
 /// Each window placed by its own offset (`offset`), then its pairs
 /// matched one to one with the record's, the windows in order and each
-/// reference pair matched at most once over all of them.
+/// reference pair matched at most once over all of them. Near matches are
+/// then looked for among the pairs left in the windows `near_from` marks:
+/// a decoy's near count, like its exact count, leaves out the windows
+/// whose moved passage leaves the recording.
 fn counted(
     query: &[WindowPairs],
     record: &[Pair],
     by_hash: &HashMap<PairHash, Vec<usize>>,
     shift: f64,
+    near_from: &[bool],
 ) -> Counted {
     let mut status = vec![Status::Unmatched; record.len()];
     let mut exact = Vec::with_capacity(query.len());
     let mut unmatched: Vec<Pair> = Vec::new();
-    for window in query {
+    for (window, &near_from) in query.iter().zip(near_from) {
         let offset = offset(&window.pairs, record, by_hash, shift).unwrap_or(0.0);
         let placed: Vec<Pair> = window
             .pairs
@@ -411,7 +415,9 @@ fn counted(
             .collect();
         let left = pairs::take(&placed, by_hash, record, &mut status, MATCH_FRAMES);
         exact.push((placed.len() - left.len()) as u32);
-        unmatched.extend(left.into_iter().copied());
+        if near_from {
+            unmatched.extend(left.into_iter().copied());
+        }
     }
     let unmatched: Vec<&Pair> = unmatched.iter().collect();
     pairs::take_near(&unmatched, by_hash, record, &mut status, MATCH_FRAMES);
@@ -512,6 +518,7 @@ mod tests {
                 windows: 2,
                 hits: 40,
                 pass: Pass::Invariant,
+                counted: None,
             },
         }
     }
@@ -643,13 +650,52 @@ mod tests {
             },
         ];
 
-        let aligned = counted(&query, &record, &by_hash, 0.0);
-        let shifted = counted(&query, &record, &by_hash, 300.0);
+        let aligned = counted(&query, &record, &by_hash, 0.0, &[true, true]);
+        let shifted = counted(&query, &record, &by_hash, 300.0, &[true, true]);
 
         // The repeated pair of the second window finds its reference pair
         // taken.
         assert_eq!(aligned.exact, [6, 6]);
         assert_eq!(shifted.exact, [0, 0]);
+    }
+
+    #[test]
+    fn near_matches_are_counted_only_in_the_windows_inside_the_recording() {
+        let point = |frame: f64, bin: f32| Point { frame, bin };
+        // Anchors 4 bins apart, so that no record hash neighbours another.
+        let hash = |at: usize, delta_frames: f64| {
+            pair_hash(
+                point(0.0, 30.0 + 4.0 * at as f32),
+                point(delta_frames, 25.0 + 4.0 * at as f32),
+            )
+        };
+        let record_hashes: Vec<PairHash> = (0..6).map(|at| hash(at, 12.0)).collect();
+        let near_hashes: Vec<PairHash> = (0..3).map(|at| hash(at, 13.0)).collect();
+        let record = pairs_at(&record_hashes, 1000.0, 20.0);
+        let by_hash = pairs::by_hash(&record);
+        // The first window holds only hashes one step from the record's,
+        // the second the record's own.
+        let query = vec![
+            WindowPairs {
+                window: 0,
+                pairs: pairs_at(&near_hashes, 1000.0, 20.0),
+                passage: (1000.0, 1060.0),
+            },
+            WindowPairs {
+                window: 1,
+                pairs: pairs_at(&record_hashes[3..], 1060.0, 20.0),
+                passage: (1060.0, 1120.0),
+            },
+        ];
+
+        let both = counted(&query, &record, &by_hash, 0.0, &[true, true]);
+        let second = counted(&query, &record, &by_hash, 0.0, &[false, true]);
+
+        assert_eq!((both.exact.as_slice(), both.near), ([0, 3].as_slice(), 3));
+        assert_eq!(
+            (second.exact.as_slice(), second.near),
+            ([0, 3].as_slice(), 0)
+        );
     }
 
     #[test]

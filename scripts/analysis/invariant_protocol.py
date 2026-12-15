@@ -13,9 +13,15 @@
         The directory the invariant engine's reports of PROFILE go to.
     invariant_protocol.py --check-profile WORK PROFILE
         Fails when WORK's sweep of seed 2026 was made under another profile.
+    invariant_protocol.py --check-complete WORK PROFILE RULE
+        Fails unless every report the table reads is present, whole and made
+        under PROFILE and RULE (`HITS,POSSIBLE`), with every row the run
+        writes (brief 112): a partial report is never scored.
 
 Standard library only. Reads reports; writes nothing.
 """
+import collections
+import hashlib
 import json
 import math
 import os
@@ -287,6 +293,139 @@ def rows(panels):
     return out
 
 
+def expected_reports(work, profile):
+    """(kind, path, what) of every report `invariant_panels` reads; `what`
+    names the scan's set or the shared panel."""
+    r = reports_dir(work, profile)
+    out = [('sweep', os.path.join(r, name), None) for name in
+           ['sweep-seed-2026.json', 'sweep-seed-2027.json', 'sweep-seed-2028.json', 'sweep-seed-2029.json',
+            'sweep-seed-2026-half-bin.json', 'sweep-seed-2026-key-lock.json']]
+    out.append(('robust', os.path.join(r, 'robust-seed-2026.json'), None))
+    out.append(('mixes', os.path.join(r, 'mixes-seed-2026.json'), None))
+    out.append(('seconds', os.path.join(seconds_dir(work, profile), 'mixes-seed-2026.json'), None))
+    out += [('scan', os.path.join(r, f'scan-{name}.json'), name) for name in SCANS]
+    out += [('scan', os.path.join(r, f'scan-stakka-skynet-knowledge-leave-out-{n}-seed-2026.json'),
+             'stakka-skynet-knowledge') for n in (3, 11)]
+    out += [('shared', os.path.join(r, 'library-other', f'{SHARED[p]}.json'), p) for p in ('1', '2')]
+    return out
+
+
+# The protocol's sizes, fixed by its seeds and panels (sessions 93-105's
+# reports of every profile have them): each sweep draws 80 passages and
+# plays each at every speed of its kind; `robust` has 65 conditions and
+# speeds of 50 queries, 650 of them held out; each scan lists every track
+# of its set; the shared panels hold their scenarios under each index.
+SWEEP_DRAWS = 80
+MIXES = 16
+ROBUST_ROWS, ROBUST_QUERIES, ROBUST_HELD_OUT = 65, 50, 650
+SCAN_TRACKS = {'stakka-skynet-knowledge': 11, 'razorjack-2003-03-29': 12,
+               'nocny-trans-vertical-2002-08-23': 18}
+SHARED_RESULTS = {'1': {'everything': 250, 'played left out': 250, 'source left out': 105},
+                  '2': {'everything': 169, 'played left out': 169, 'source left out': 102}}
+
+
+def rule_text(rule):
+    """The harness's statement of a rule `HITS,POSSIBLE` in 3 windows."""
+    hits, possible = rule.split(',')
+    return f'confident: {hits} hits in 3 windows; possible: {possible} hits'
+
+
+def problems_of(kind, report, profile, rule, what=None):
+    """Why `report` of `kind` is not a whole report made under PROFILE and
+    RULE; empty when it is. A `seconds` file records no configuration:
+    `check_complete` reads the command that made it."""
+    out = []
+    made = report.get('invariant') if isinstance(report, dict) else None
+    if not isinstance(made, dict) and isinstance(report, dict) and 'profile' in report and 'rule' in report:
+        # Sweeps and scans from before session 112 record these two alone.
+        made = {'profile': report['profile'], 'rule': report['rule']}
+    if kind != 'seconds':
+        if not isinstance(made, dict):
+            out.append('it records no configuration (`invariant`): no profile or rule to check')
+        else:
+            if made.get('rule') != rule_text(rule):
+                out.append(f"made under the rule `{made.get('rule')}`")
+            if not label_matches(made.get('profile', ''), profile):
+                out.append(f"made under the profile `{made.get('profile')}`")
+    if kind == 'sweep':
+        queries = report['queries']
+        draws = {(q['asset'], q['start_seconds']) for q in queries}
+        played = {(q['asset'], q['start_seconds'], q['speed_percent']) for q in queries}
+        speeds = len(report['per_speed'])
+        if len(draws) != SWEEP_DRAWS or len(played) != len(queries) or len(queries) != SWEEP_DRAWS * speeds:
+            out.append(f'{len(queries)} queries ({len(played)} distinct), not {SWEEP_DRAWS} draws at {speeds} speeds')
+    elif kind == 'robust':
+        queries = report['queries']
+        per_row = collections.Counter((q['condition'], q['speed']) for q in queries)
+        distinct = {(q['condition'], q['speed'], q['number']) for q in queries}
+        held_out = sum(1 for q in queries if q['held_out'])
+        indexed = len(queries) - held_out
+        if (len(report['rows']) != ROBUST_ROWS or len(per_row) != ROBUST_ROWS
+                or set(per_row.values()) != {ROBUST_QUERIES} or len(distinct) != len(queries)
+                or held_out != ROBUST_HELD_OUT or indexed != sum(row['indexed'] for row in report['rows'])):
+            out.append(f'{len(queries)} queries ({len(distinct)} distinct, {held_out} held out) in '
+                       f'{len(report["rows"])} rows, not {ROBUST_ROWS} rows of {ROBUST_QUERIES} with '
+                       f'{ROBUST_HELD_OUT} held out')
+    elif kind == 'mixes' and len({mix['mix']['name'] for mix in report['mixes']}) != MIXES:
+        out.append(f"{len(report['mixes'])} mixes, not {MIXES} distinct")
+    elif kind == 'seconds' and len({mix['name'] for mix in report}) != MIXES:
+        out.append(f'seconds of {len({mix["name"] for mix in report})} mixes, not {MIXES}')
+    elif kind == 'scan' and len(report.get('tracks', [])) != SCAN_TRACKS[what]:
+        out.append(f"{len(report.get('tracks', []))} tracks, not the set's {SCAN_TRACKS[what]}")
+    elif kind == 'shared':
+        results = collections.Counter(row['index'] for row in report.get('results', []))
+        distinct = {(row['scenario'], row['query'], row['start_seconds'], row['index'])
+                    for row in report.get('results', [])}
+        if dict(results) != SHARED_RESULTS[what] or len(distinct) != sum(results.values()):
+            out.append(f'results {dict(results)}, not {SHARED_RESULTS[what]}')
+    return out
+
+
+def digests_file(work):
+    return os.path.join(work, 'checked.sha256')
+
+
+def check_complete(work, profile, rule):
+    """Fails, naming each problem, unless every report the table reads is
+    present, parses whole and passes `problems_of`, and the seconds were
+    made with the rule given. Writes the digest of each report it checked
+    to `checked.sha256`, which the table compares before it reads them."""
+    problems, digests = [], []
+    for kind, path, what in expected_reports(work, profile):
+        try:
+            with open(path, 'rb') as file:
+                data = file.read()
+            report = json.loads(data)
+        except FileNotFoundError:
+            problems.append(f'{path}: missing')
+            continue
+        except json.JSONDecodeError as error:
+            problems.append(f'{path}: not whole ({error})')
+            continue
+        digests.append(f'{hashlib.sha256(data).hexdigest()}  {path}')
+        problems += [f'{path}: {problem}' for problem in problems_of(kind, report, profile, rule, what)]
+    command = os.path.join(work, 'logs', 'seconds.cmd')
+    if not os.path.exists(command) or f'--invariant-rule {rule} ' not in open(command).read():
+        problems.append(f'{command}: the seconds were not made with --invariant-rule {rule}')
+    if problems:
+        raise SystemExit('the protocol is not complete:\n' + '\n'.join(problems))
+    with open(digests_file(work), 'w') as file:
+        file.write('\n'.join(digests) + '\n')
+
+
+def check_digests(work):
+    """Fails when a report changed since `check_complete` passed; a work
+    directory checked before session 112 has no digests to compare."""
+    path = digests_file(work)
+    if not os.path.exists(path):
+        return
+    for line in open(path):
+        digest, report = line.rstrip('\n').split('  ', 1)
+        with open(report, 'rb') as file:
+            if hashlib.sha256(file.read()).hexdigest() != digest:
+                raise SystemExit(f'{report} changed after the protocol was checked')
+
+
 def table(work, v0, ladder, regress):
     profile_file = os.path.join(work, 'profile.txt')
     profile = open(profile_file).read().strip() if os.path.exists(profile_file) else 'v0'
@@ -294,6 +433,7 @@ def table(work, v0, ladder, regress):
     build = open(os.path.join(work, 'build.txt')).read().split()[0][:12] if os.path.exists(os.path.join(work, 'build.txt')) else '-'
     v0_rule = open(os.path.join(v0, 'rule.txt')).read().strip() if os.path.exists(os.path.join(v0, 'rule.txt')) else '-'
     check_profile(work, profile)
+    check_digests(work)
     if os.path.isdir(v0):
         check_profile(v0, 'v0')
     columns = [(f'{profile} (rule {rule}; build {build})', rows(invariant_panels(work, profile))),
@@ -319,6 +459,9 @@ def main(argv):
         return 0
     if argv[:1] == ['--check-profile']:
         check_profile(argv[1], argv[2])
+        return 0
+    if argv[:1] == ['--check-complete']:
+        check_complete(argv[1], argv[2], argv[3])
         return 0
     if argv[:1] == ['--reports']:
         print(reports_dir(argv[1], argv[2]))

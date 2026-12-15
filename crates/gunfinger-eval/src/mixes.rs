@@ -25,6 +25,7 @@ use crate::clusters::Clusters;
 use crate::files::read_json;
 use crate::invariant::in_place::{InPlace, Records, search_either, searched_with};
 use crate::invariant::ladder_count::{self, LadderCount};
+use crate::invariant::variant::{Made, Panel};
 use crate::matching::Matching;
 use crate::padding::Padding;
 use crate::render::{
@@ -33,7 +34,7 @@ use crate::render::{
 };
 use crate::rng::Rng;
 use crate::robust::{Fault, faulted};
-use crate::scoring::{Level, stored_evidence};
+use crate::scoring::{CountedWindows, Level, counted_record, stored_evidence};
 use crate::shared::Roots;
 use crate::sweep::Plan;
 use crate::tempo::{Structure, beat_period, onset_envelope};
@@ -532,6 +533,10 @@ pub struct MixFound {
     /// The peak verifier's measures, with `--verify`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub verified: Option<Verification>,
+    /// Under the union, the invariant engine's counted windows
+    /// (`scoring::counted_record`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub counted: Option<CountedWindows>,
 }
 
 impl MixFound {
@@ -547,11 +552,19 @@ impl MixFound {
             fitted: detection.evidence.pass == Pass::Fitted,
             invariant: detection.evidence.pass == Pass::Invariant,
             verified,
+            counted: counted_record(&detection.evidence),
         }
     }
 
     pub fn confidence(&self) -> Confidence {
-        stored_evidence(self.windows, self.hits, self.fitted, self.invariant).confidence()
+        stored_evidence(
+            self.windows,
+            self.hits,
+            self.fitted,
+            self.invariant,
+            self.counted,
+        )
+        .confidence()
     }
 
     fn overlaps(&self, play: &PlannedPlay) -> bool {
@@ -1357,7 +1370,7 @@ pub struct MixesReport {
     /// Under `--engine invariant`, the profile and rule the detections were
     /// made under (session 96).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub invariant: Option<crate::invariant::variant::Made>,
+    pub invariant: Option<Made>,
     pub indexed_assets: usize,
     pub mixes: Vec<MixResult>,
     /// With `Options::residual`: the cases of proposal 4's pilot.
@@ -1827,6 +1840,32 @@ pub fn run(
             Some(residual::run(&planned, &results, &context)?)
         }
     };
+    let invariant = if options.ladder_name == crate::invariant::in_place::INVARIANT {
+        let kind_name = clap::ValueEnum::to_possible_value(&kind)
+            .map(|value| value.get_name().to_owned())
+            .unwrap_or_default();
+        let mut playback = format!("mixes --kind {kind_name}");
+        if let Some(label) = playing.label() {
+            playback.push_str(&format!(" --playing {label}"));
+        }
+        if let Some(fault) = options.kind.stereo_fault() {
+            playback.push_str(&format!(" --stereo-fault {}", fault.name()));
+        }
+        if kind.beatmatches() {
+            let shared = Panel::file(&options.panels.join(SHARED_PANEL))?;
+            playback.push_str(&format!(
+                ", drawing on {} (sha256 {})",
+                shared.name,
+                shared.sha256.unwrap_or_default()
+            ));
+        }
+        let panel = options
+            .panels
+            .join(format!("sweep-seed-{}.json", options.seed));
+        Some(Made::of_run(&playback, Panel::file(&panel)?))
+    } else {
+        None
+    };
     Ok(MixesReport {
         seed: options.seed,
         kind,
@@ -1839,8 +1878,7 @@ pub fn run(
         stereo_fault: options.kind.stereo_fault().map(Fault::name),
         playing: playing.label().map(str::to_owned),
         ladder: options.ladder_name.to_owned(),
-        invariant: (options.ladder_name == crate::invariant::in_place::INVARIANT)
-            .then(crate::invariant::variant::Made::now),
+        invariant,
         indexed_assets: index.assets().len(),
         mixes: results,
         residual,
@@ -2199,6 +2237,7 @@ mod tests {
             fitted: false,
             invariant: false,
             verified: None,
+            counted: None,
         }
     }
 
