@@ -19,3 +19,11 @@
 # questions, and four decisions", decision 4): judged different by ear on
 # 2026-10-22 because the hi-hats differ for a few bars; the same title.
 same-title	extra/b-bad_company-china_cup.mp3	second-library/__youtube_archivists/sicknote-classic-dnb/ƆƐI3C - China Cup.opus
+
+# 2026-12-15, our decision (docs/status.md, "the listening of the
+# invariant engine's unresolved pairs"): each pair judged by ear to be
+# another version under one title, so naming either while the other plays
+# is right.
+same-title	second-library/__youtube_archivists/rootzdnb/PFM & Tayla - Submarine Tune (Mikes 4 To The Floor Mix).opus	second-library/__youtube_archivists/rootzdnb/PFM & Tayla - Submarine Tune (Piano Version).opus
+same-title	second-library/__youtube_archivists/dfect-dnb/Kaos & Siren - Pathogen.m4a	second-library/__youtube_archivists/3zb-gangstep-dnb/Siren & Kaos - Pathogen.m4a
+same-title	second-library/__youtube_archivists/hld77777/The Mysterons - Untitled (Track A2).m4a	second-library/__youtube_archivists/hld77777/The Mysterons - Untitled (Track A1).m4a

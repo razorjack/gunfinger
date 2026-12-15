@@ -98,3 +98,13 @@ same	extra/[A]_-_Mudslide.mp3	second-library/__youtube_archivists/3zb-gangstep-d
 same	second-library/__youtube_archivists/alien5ive/1210 RECs [ 1210 005 ： CAUSE4CONCERN - psyke - ] drum and bass.m4a	second-library/[2002] - [1210 005] - 1210-Cause_4_Concern-1210_005-2002-sour/aa-cause_4_concern-psyke-sour.mp3
 same	second-library/__youtube_archivists/i-witness-dnb/Rob F & Impulse - Fallout.opus	second-library/shadow_law-sinthetix-slr001-2002-sour/aa-sinthetix-fallout-sour.mp3
 different	extra/2. Konflict - Pendulum.mp3	second-library/1998 - WAQT004 - Paragliders - Share Of Bitterness - 192/2. Paragliders - Share Of Bitterness (Konflict Remix).mp3
+same	second-library/__youtube_archivists/dfect-dnb/Technical Itch - Relic.opus	second-library/__full_scene/dnb_scene - 2000 - Part 2/2000-08/technical_itch-the_never_after_ep-msxep005-2000-sour/xx-technical_itch-relic-sour.mp3
+same	second-library/__youtube_archivists/dfect-dnb/Kaos & Siren - Pathogen.m4a	second-library/[ER-1636] - 2000 - Siren & Kaos vs. Brian Darc - Pathogen, Weapon X/a-siren_and_kaos-pathogen-sour.mp3
+different	second-library/__youtube_archivists/i-witness-dnb/Halogenix - Blej (Synergy Bootleg).m4a	second-library/__youtube_archivists/alien5ive/CRITICAL RECORDINGS [ CRIT099, VELVET EP ： HALOGENIX - blej - ] drum and bass.opus
+different	second-library/__youtube_archivists/rootzdnb/PFM & Tayla - Submarine Tune (Mikes 4 To The Floor Mix).opus	second-library/__youtube_archivists/rootzdnb/PFM & Tayla - Submarine Tune (Piano Version).opus
+different	second-library/__youtube_archivists/dfect-dnb/Kaos & Siren - Pathogen.m4a	second-library/__youtube_archivists/3zb-gangstep-dnb/Siren & Kaos - Pathogen.m4a
+different	second-library/__youtube_archivists/hld77777/The Mysterons - Untitled (Track A2).m4a	second-library/__youtube_archivists/hld77777/The Mysterons - Untitled (Track A1).m4a
+different	second-library/__youtube_archivists/3zb-gangstep-dnb/Konverge • Sketch Offender.opus	second-library/__youtube_archivists/3zb-gangstep-dnb/3X • Konverge ｜ Darkest Hour EP ｜ DSCI4 • miniMix.m4a
+different	Bad Company - The Nine.mp3	second-library/__youtube_archivists/i-witness-dnb/Bad Company - Bullet Time (Maldini VIP) [CUT].m4a
+different	extra/APH038-Aphrodite - 2001/aa-aphrodite-karma_sutra-bpm.mp3	second-library/__youtube_archivists/the-hifi-junglist/Aphrodite - Hazey Bass (Aphrodite Recordings APH40 B) 2001.m4a
+different	second-library/__youtube_archivists/dfect-dnb/Champa B - Handle Of Reality.m4a	second-library/__youtube_archivists/dfect-dnb/Champa B - Haunted Spaces.m4a

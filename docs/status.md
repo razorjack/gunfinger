@@ -34,6 +34,7 @@ and decisions, which later sessions cite:
 - "2026-10-31: a listening pack of what is still open". `docs/history/status-2026-10-23-to-10-31.md`
 - "2026-10-31: the listening of the 2026-10-31 packs". `docs/history/status-2026-10-23-to-10-31.md`
 - "2026-10-31: the last answer, and the user's decisions and views". `docs/history/status-2026-10-23-to-10-31.md`
+- "2026-12-15: the listening of the invariant engine's unresolved pairs", below.
 
 ## 2026-11-02: the user's answers on a quiet track under an identified one
 
@@ -1089,3 +1090,44 @@ notes "Session 114"; experiments 0560-0562. On branch
   unresolved files inside the range, the ladder 4 (4 shared), in 3
   clusters; they go to the user for listening. No default changed.
 
+## 2026-12-15: the listening of the invariant engine's unresolved pairs
+
+The user answered a pack of ten questions by ear (answer log records
+122-133) and approved the lines that follow from the answers.
+
+- **Verdicts** (`docs/pair-verdicts.txt`, ten lines). `same`: Technical
+  Itch - Relic and its MSXEP005 rip (one has a cut or a skip); Kaos &
+  Siren - Pathogen and the ER-1636 rip. `different`: Blej and its
+  Synergy Bootleg (the same drum and synth layers, other music);
+  Submarine Tune's two mixes (alike but for a few seconds after 5:30);
+  Pathogen and 3zb-gangstep-dnb's upload; the Mysterons' A1 and A2;
+  Sketch Offender and the minimix (which plays another version); The
+  Nine and Bullet Time (Maldini VIP) [CUT]; Karma Sutra and Hazey Bass;
+  Champa B's Handle Of Reality and Haunted Spaces.
+- **Same titles** (`docs/same-titles.txt`, three lines): Submarine Tune,
+  Pathogen's other upload, the Mysterons' pair.
+- **On the pairs.** Karma Sutra and Hazey Bass share the bass sample,
+  breaks and much else and feel alike, but are two tracks, so no title
+  credit. Champa B's two tracks hold one identical minute (A 1:30-2:52,
+  B 3:34-4:55 by the alignment) with different music before and after;
+  the question was answered unsure and settled as `different` from the
+  user's description. The user suspects that the [CUT] upload of Bullet
+  Time was taken from a DJ mix that blends The Nine in. The alignments
+  fit that (one stretch of 21 s, B 1:44-2:05, at -3.5%), but a sample is
+  not ruled out.
+- **What it changes.** Notes added to 0484, 0493, 0513 and 0562; no
+  registration's outcome moves. Refined event points would have met N1
+  (3.16 against 2.31), so their stores are kept (decisions queue item
+  12). Of session 109's three absent recordings with an error, one
+  stays: Blej's bootleg.
+- **Clusters.** `clusters --from-peaks --reuse-pairs`: 286 clusters (284
+  before), the two new ones being Relic's and Pathogen's two files; no
+  other cluster changed. Before and after are in
+  `work/listening-2026-12-15/`.
+- **Regressions** (build `s114-final`): `regress session-78-linux` and
+  `session-78-linux-nas` report no changed report and the same
+  calibration figures; only the inputs differ (verdicts, same titles
+  and, at NAS scale, clusters), so `--strict` against those baselines
+  now fails by design. The same reports are saved as the baselines
+  `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas`:
+  later sessions compare against these.

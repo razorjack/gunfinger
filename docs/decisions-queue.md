@@ -364,6 +364,10 @@ external review (`docs/research/2026-11-05-external-review.md`).
   `work/invariant/peaks-262-refined/` (27 MB), with
   `work/s101/invariant-other-refined/` (11 MB); deleting the three
   directories frees the space and affects nothing in the tree.
+  *2026-12-15:* keep them for now. The pair that decided N1 shares audio
+  by ear, and with it counted as related the same reports give 3.16
+  against quota 40's 2.50 (0493, added note). Whether to register the
+  refined points again on new recordings is the user's decision.
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 

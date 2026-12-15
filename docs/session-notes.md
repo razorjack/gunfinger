@@ -5994,3 +5994,14 @@ session 111 and 113 branches in place of master):
    measured where a play reaches its windows; and the extended ladder's
    cost against session 111's faster invariant search, timed alone.
 
+### After the session: the listening of 2026-12-15
+
+The named pairs of sessions 109 and 114, The Nine against Bullet Time
+(sessions 98, 100 and 106) and Karma Sutra against Hazey Bass (session
+94) are answered (`docs/status.md`, "the listening of the invariant
+engine's unresolved pairs"). Not asked: the relatives arm of session
+109, and session 94's Dead Fall and CQ, 2000 and Stab 2 Def, and Payback
+and On Time. Verdicts, same titles and
+the NAS clusters changed, so `regress --strict` now takes the baselines
+`listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas` in
+place of `session-78-linux` and `session-78-linux-nas`.
