@@ -132,6 +132,7 @@ that holds it.
 - "Session 106" (2026-12-14): the NAS-scale bars of refined event points; N1 failed (1.68 against 2.31), N2-N3 held, `refined` left the tree again. `this file`
 - "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
+- "Session 110" (2026-12-15): the two engines' agreement on file and timing, tested to disprove it, fails on related versions; `--positions`, opt-in. `this file`
 
 ## Session 70
 
@@ -5169,3 +5170,73 @@ before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
    sweeps are numerous enough to test the margin. The pairs "The Nine"
    with "Bullet Time (Maldini VIP)" (class (iii), session 105) and with
    "The Nine (Evol Intent VIP)" can go to the user for listening.
+
+## Session 110
+
+Brief `docs/brief-110.md` (the prompt, the registration, decisions
+D1-D8), checklist `docs/session-110-checklist.md`, experiments
+0520-0523. On branch `s110-agreement` from master at `f1c6c8d`, beside
+sessions 109, 111 and 112 (load 40-140), on CPUs 0-11 and 16-27 at nice
+15: every time below is indicative only. The work answers an outside
+review of 2026-12-15 (`work/advice/astra-2026-12-15.md`, untracked).
+
+### What changed
+
+- `--positions` (opt-in, harness only; `positions.rs`): each detection
+  of `sweep`, `scan`, `invariant-nas sweep` and `scan` gains `placed`
+  (query and file seconds of its first and last aligned hits, exact
+  speed), for either engine. Without the flag no report changes
+  (`skip_serializing_if`, `serde(default)` for old reports).
+- `scripts/analysis/agreement.py` (test `test_agreement.py`): J, G0, G
+  and the ceiling "A or I" from a pair of reports (UnmixDB, sweeps,
+  shared panels, scans), every accepted file grouped (a)-(d) by the
+  record, the files G0 admits and G rejects with the reason, the two
+  engines' disagreement, and `schedule` (0522 (a)).
+- Review (Codex `gpt-6.2-sol`, high) of both before `e6100ae`: nine
+  findings, seven taken, two recorded (brief D6). No fallback needed.
+
+### Results (0520-0523)
+
+- The replay reproduces every count of the review (0520): J or G 2,838
+  of 3,573 whole plays (J 2,379, ceiling 2,907), G's 459 from 77 files,
+  483 and 459 of the 485 ladder-possible plays, the pair-share screen's
+  95 and its bound of 109; a relative pair count is closed for these
+  plays.
+- G fails its registered test (0521, 0523): "J or G" accepts The Nine
+  (Evol Intent VIP) on all nine speeds of NAS sweep 2031 (ends within
+  0.017 s) and 297 related files on the shared panels (with the played
+  file left out, 169 of 419 queries against J's 116); none of group (d)
+  on any control. The scans add 2 right entries; sweeps 2026 and 2073
+  add nothing related (J already accepts the Cool Rock remix through
+  clause A; China Cup's files are same-title credits).
+- The positions rejected right files (repeats, rung edges, drift over
+  long plays) and, on panel 2, related files aligned a phrase apart; no
+  timing statistic separates related from right files (0522).
+- On UnmixDB, 478 of version 1's 539 gains over the ladder (89%) lie
+  where the ladder holds a detection of 60 hits or more below
+  confidence, 32,198 s of 126,395 padded (0522).
+
+### Questions for listening (none answered by agents)
+
+None new. The related files G accepts are documented relations
+already (verdicts and the shared panels' families).
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s110-0/` (the start commit; the shared runs),
+   `s110-a` (the start commit and the code under review; the NAS runs
+   of controls 1 and 3; it writes the same as `s110-b`, brief D5-D6),
+   `s110-b` (`e6100ae`; control 4's NAS sweeps, the final checks).
+   Digests in `work/s110/build-*.txt`.
+2. Stores unchanged: `work/s110/digests-start.txt` (equal to session
+   107's end digests) and `digests-end.txt`.
+3. Data: `work/s110/nas/` (NAS sweeps 2026, 2031, 2073 and the three
+   development scans, both engines, with `--positions`),
+   `work/s110/shared-v1w/` (version 1 over 0.80..1.30 on both shared
+   development panels), the scorer's outputs `work/s110/control-*.txt`
+   and `schedule.txt`, queues `work/s110/*.sh`, logs `work/s110/logs/`.
+   Panels `work/s110/panels/` (copies of seeds 2026, 2031, 2073).
+4. Seeds 2110-2119 drew nothing (step 4 was not run).
+5. Next: a second search limited to the stretches where the ladder is
+   unsure, measured for cost and loss (0522); for titles, evidence that
+   differs between versions rather than more shared hashes.

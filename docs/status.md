@@ -967,3 +967,22 @@ notes "Session 108"; experiments 0485-0487. On branch
   wrong entry (0487).
 - It is the candidate statement of the rule in `docs/calibration.md`.
   No default changed.
+
+## 2026-12-15: session 110, the two engines' agreement on file and timing, disproved
+
+Brief `docs/brief-110.md`, checklist `docs/session-110-checklist.md`,
+notes "Session 110"; experiments 0520-0523. On branch
+`s110-agreement`, after an outside review of the record.
+
+- The clause G (a version 1 detection of 50 hits in 3 windows and a
+  ladder detection of 60 hits on the same file, 10 s shared, positions
+  within 0.100 s at both ends) was registered before any control. Its
+  replay on UnmixDB's open half reproduces the review's counts exactly:
+  2,838 whole plays against J's 2,379 (0520).
+- On the controls "J or G" accepts related versions that J does not:
+  The Nine's Evol Intent VIP on 9 queries of NAS sweep 2031 and 297
+  related files on the shared panels (0521). G ends (0523). No position
+  or speed statistic separates related from right files (0522).
+- `--positions` (opt-in) writes each sweep and scan detection's place;
+  `scripts/analysis/agreement.py` scores reports by J, G0, G and the
+  ceiling. No default changed.
