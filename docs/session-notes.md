@@ -5455,15 +5455,18 @@ runs had CPUs 12-15 and 28-31 alone, one-thread searches pinned to CPU
   feature `search-profile` of `gunfinger-core` (forwarded by
   `gunfinger-eval`); without it nothing is compiled. A probed run writes
   `search-profile.json` into its work directory
-  (`gunfinger-eval/src/invariant/search_profile.rs`). `scripts/check.sh`
-  also runs clippy with the feature.
+  (`gunfinger-eval/src/invariant/search_profile.rs`); it refuses a
+  `--chain-windows` path spelled as the profile's at the start, and at
+  the end it does not write the profile over the chain file (compared
+  by device and inode). `scripts/check.sh` also runs clippy with the
+  feature.
 - The NAS command's `cost` arm records each query's search seconds
   (median and 95th percentile beside the mean), takes `--threads
   one|every|both` and `--also-speeds RANGE` (several ranges timed on
   one index), and pauses 2 s at each `timing:` line so a wrapper can pin
   the threads.
-- Three cuts to the search, each giving the base's lines, chains and
-  detections (0532): A, a span table (`lines::SpanTable`): no hit is
+- Three cuts to the search, each giving the base's reports and the
+  chain lines of its detections (0532): A, a span table (`lines::SpanTable`): no hit is
   made of a posting whose spans no slope admits; B, clusters of offsets
   that cannot win are not scored; C, each slope's admitted hits listed
   once from the table (`lines::BySlope`). The old fit stays in the tests
@@ -5473,8 +5476,13 @@ runs had CPUs 12-15 and 28-31 alone, one-thread searches pinned to CPU
   against the predicate for every pair of spans, the fit against the
   oracle on tie fixtures and seeded groups.
 - Reviews: Codex `gpt-6.2-sol` (high) for each step's code before its
-  commit (the probes, A, B, C, the census) and for the numbers; every
-  finding taken. No fallback was needed.
+  commit (the probes, A, B, C, the census) and for the numbers, every
+  finding taken; for the merge and the two fixes of the profile's write
+  that followed it (brief D13). Not taken, from the last review: the
+  profile write can still meet the chain file if a directory is renamed
+  during the run, and like every report `write_json` follows a link
+  planted at the profile's path; both need someone changing the work
+  directory under a running probed build. No fallback was needed.
 
 ### Results
 
