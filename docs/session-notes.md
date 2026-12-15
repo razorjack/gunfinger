@@ -5352,8 +5352,8 @@ None new.
    (seed 2131), `work/s113/nas/` (the development scans by arm, spans,
    work lines); scorer outputs `work/s113/*-score.txt`; queues
    `work/s113/*.sh`, logs `work/s113/logs/`, scripts
-   `work/s113/scripts/`. The renders of seeds 2130 and 2131 stay (small;
-   the seeds regenerate them).
+   `work/s113/scripts/`. The renders of seeds 2130 and 2131 were deleted
+   (their plans stay beside the reports; the seeds regenerate them).
 4. Seeds 2130 and 2131 are now seen; 2132-2139 were not used.
 5. Next: the user's decision on a product use of a second stage over
    S2 (it would need the analysis restricted to the stretches, the
