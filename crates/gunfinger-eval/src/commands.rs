@@ -471,13 +471,18 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
         let labelled = match command {
             Command::InvariantNas(args) => matches!(
                 args.run,
-                invariant_scale::Run::Sweep { .. } | invariant_scale::Run::Scan { .. }
+                invariant_scale::Run::Sweep { .. }
+                    | invariant_scale::Run::Scan { .. }
+                    | invariant_scale::Run::Panel {
+                        ladder_index: None,
+                        ..
+                    }
             ),
             _ => invariant && CHAIN_COMMANDS.contains(&name),
         };
         if !labelled {
             return Err(format!(
-                "--chain-windows needs --engine invariant with {}, or invariant-nas sweep or scan",
+                "--chain-windows needs --engine invariant with {}, or invariant-nas sweep, scan or panel without --ladder-index",
                 listed(&CHAIN_COMMANDS)
             ));
         }

@@ -29,6 +29,7 @@ mod manifest;
 mod matching;
 mod memory;
 mod mixes;
+mod nas_panel;
 mod padding;
 mod pair;
 mod pair_review;
