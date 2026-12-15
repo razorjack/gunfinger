@@ -300,12 +300,28 @@ Each session takes the first item it can do without a pending decision.
     `robust` answers (bar +40); on UnmixDB (seen) +94 and +127 whole
     plays, no wrong entry. It is the candidate statement of the rule in
     `docs/calibration.md`; not built into the harness.
+    *Session 109 (0510-0513):* fresh sweep seeds renew excerpts, not
+    recordings: 125 of the last fresh sweeps' 131 clusters had served
+    in rule development (the adviser's count, reproduced; the query
+    ledger, `scripts/analysis/query_ledger.py`, lists 485 exposed
+    clusters). A registered NAS-scale panel of 540 recordings never
+    used as queries (`invariant-nas panel`): on 80 present recordings
+    the union gains 30 damaged answers over A58 in 27 clusters and 14
+    over the rule of 50, none lost (P1-P4 hold); on 400 absent
+    recordings every rule, the ladder included, makes another file
+    confident for 2-3 recordings (same-titled rips, a bootleg, a
+    version that no verdict relates), so A1 fails for R50, A58 and the
+    union alike and no zero-event bound follows; the union adds no
+    absent-arm detection over A58. The ladder answers every 1 kHz
+    high-pass query, version 1 44 of 160.
     Next: the user's decision on quota 40 and on the wider range
     (decisions queue items 12 and 13); the user's decision on a product
     use of session 107's joint rule (0505); an opt-in harness rule for
     "A58 or T3-44" (the counted windows in the invariant search's
     evidence) and a second registration that tests its margin at NAS
-    scale (0487); the Bullet Time pair by ear (0493).
+    scale (0487); the Bullet Time pair by ear (0493); the five pairs of
+    0512 by ear, then a second absent panel from the ledger's unexposed
+    clusters with those verdicts applied (0513).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
@@ -625,7 +641,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   a search over 0.80-1.30 registered, met for version 1, opt-in
   (session 100); the ladder's pair hashes counted at its alignments,
   and a joint rule of the two engines registered and met, opt-in
-  (session 107).* A
+  (session 107); a panel of new recordings at NAS scale, where the
+  union's damaged-audio gain transfers and every rule fails the absent
+  arm's null through unrecorded relatives (session 109).* A
   second engine (`--engine invariant` in the harness; ADR 0026, the
   design note `docs/research/2026-12-05-invariant-engine-design.md`):
   a constant-Q transform, event points, hashes of three points that a

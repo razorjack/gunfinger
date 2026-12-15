@@ -792,3 +792,27 @@ open half (seen) it gained 94 and 127 whole plays with no wrong entry
 evidence would need the counted windows before it could be an opt-in
 rule. On the fresh mixes it added no brief play (on UnmixDB, seen, 55
 and 79), and 2-window answers remain outside every rule tested.
+
+## 19. New recordings at the collection's scale (session 109)
+
+Every NAS-scale registration before session 109 drew its queries from
+the corpus's recordings, so a fresh seed tested new excerpts and speeds
+of recordings the rules were developed on: 125 of 131 clusters in
+session 108's fresh sweeps had served before (0510). Session 109 drew a
+panel of 540 recordings of the collection that no panel, manifest or
+verdict names, searched each at NAS scale under clean audio, clipping,
+a 1 kHz high-pass and a blend, at -5% and +4%, in three arms: the
+recording indexed, its whole cluster left out, and its cluster left out
+with its related recordings kept (0511). The union's gain over A58
+transferred (30 damaged answers in 27 of 80 clusters, none lost), and
+it made no detection on absent recordings that A58 did not. But every
+rule, the ladder's included, named another file confidently for 2-3 of
+400 absent recordings: rips, a bootleg and a version with the played
+title that no verdict relates (0512, 0513). On the collection the
+error that a rule on the windows cannot remove is a related recording
+the record does not know, not chance: the strongest detections of
+another file there reach 289-306 hits in 3 windows, far above any
+threshold. The same panel shows the engine's weak point inside the
+ladder's range: under a 1 kHz high-pass, version 1 answers 44 of 160
+queries and the ladder all 160 (0512), as the low octaves hold most of
+its triplets (0307).

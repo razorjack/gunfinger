@@ -160,6 +160,18 @@ form chosen beside `--invariant-rule`; adopting it would also need an
 ADR if the product ever used this engine, and the user's decision. No
 default changed.
 
+On new recordings (session 109; 0511-0513): on a registered NAS-scale
+panel of 540 recordings never used as queries, the union answered 295
+of 480 damaged queries of 80 indexed recordings against A58's 265 and
+the rule of 50's 281, with no answer lost; with the recording's whole
+cluster left out, it made confident exactly A58's detections of other
+files, and R50, A58, the union and the ladder each named another file
+confidently for 2-3 of 400 absent recordings (same-titled rips, a
+bootleg, a version, none in the verdicts). The registered null (no
+confident unresolved detection) failed for every rule, so this panel
+gives no zero-event bound; the union's evidence on new recordings is
+its gain, not its null.
+
 ### Version 0's rule (session 91)
 
 Version 0 (`--invariant-variant v0`) keeps its provisional rule,
