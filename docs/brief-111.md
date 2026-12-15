@@ -238,9 +238,10 @@ difference, however small, drops it.
 
 ## Running now
 
-- (04:45) Timed: `s111-screens` (blocks A/B then B/C, logs
-  `work/s111/logs/scr*`), then the cost blocks
-  (`work/s111/costblocks.sh`, K=K) start by hand. Untimed:
-  `s111-idC` (C's identity panels), then `s111-untimed`
-  (`work/s111/untimed.sh`: K's identity panels, the census, the fresh
-  seed 2120). Progress: `work/s111/logs/queue.log`.
+- (05:45) Timed: the cost blocks with K (`work/s111/costblocks.sh`:
+  bar1, bar2, q40, thr), then the block `chk` of `s111-base` against
+  `s111-a` (old arm's arguments), all from `s111-screens`; logs
+  `work/s111/logs/{bar,q40,thr,chk}*`. Untimed: `s111-untimed` (K's
+  identity panels, the census, the fresh seed 2120). Progress:
+  `work/s111/logs/queue.log`. Drafts in the worktree: 0532, design
+  note section 21 (cost to fill).
