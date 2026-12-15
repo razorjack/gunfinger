@@ -5538,13 +5538,32 @@ other sessions' CPUs (`work/s111/final.sh`):
 - `scripts/check.sh` green at `e5b9df6` (`exit 0`, 23:14;
   `work/s111/logs/check-1.log`).
 
-The merge's checks follow when `MERGE-NOW` appears.
+After the merge (D13): session 112's branch `s112-union-in-harness`
+(`29e474f`, holding master `e2039e6` with sessions 109 and 110) merged
+as `4bf1fae`, documents kept in session order, code conflicting only
+in `invariant_scale.rs` (both sides kept); the review's two fixes of
+the profile's write (`32290a8`, `201a0b0`); then master `4ae8c44`
+(session 112's last commits, documents only) as `1171c47`. Checks with
+`s111-final` (`201a0b0`; every later commit changes documents only):
+
+- `scripts/check.sh` green at `201a0b0` (`exit 0`, 39:55;
+  `work/s111/logs/check-2.log`).
+- `regress session-78-linux --strict` (09:24-09:50, most of it waiting
+  for the lock) and `regress session-78-linux-nas --strict`
+  (09:50-09:59): every report equal to its baseline's apart from
+  timing.
+- Identity (`work/s111/merged-identity.txt`): the 262-track sweep of
+  seed 2026 and the NAS sweep of seed 2031, version 1, equal to a build
+  of `29e474f` in every report and chain line; against `s111-base` the
+  chain lines are equal and the reports differ only in session 112's
+  configuration record (the key `invariant`).
 
 ### Handoff for the next session
 
-1. Build `work/bin/s111-K/` (commit `3854b51`, the code the branch
-   ends with before the merge) is the cheaper search; after the merge,
-   `work/bin/s111-final/` (the merged branch).
+1. Build `work/bin/s111-final/` (`201a0b0`, the merged branch's code)
+   is the one to use; `work/bin/s111-K/` (`3854b51`) is the cheaper
+   search before the merge, `work/bin/s111-census/` the same commit
+   with the probes.
 2. To rerun the profile: build with the feature (`work/s111/build.sh
    NAME COMMIT search-profile`, or `cargo build --release -p
    gunfinger-eval --features search-profile`), then run any search; the
@@ -5559,7 +5578,10 @@ The merge's checks follow when `MERGE-NOW` appears.
 4. Data: `work/s111/id-*` (identity panels per build), `census-262`,
    `census-nas`, `fresh-base`, `fresh-K`, `cost/` and logs
    `work/s111/logs/`; panels `work/s111/panels/` (seed 2120, now seen;
-   2121-2129 unused).
+   2121-2129 unused). The renders and the build sources were deleted
+   (the seeds regenerate the renders); builds `s111-base`, `s111-a`,
+   `s111-A`, `s111-B`, `s111-C` and the probe builds were deleted, and
+   `s111-final`, `s111-K` and `s111-census` stay.
 5. Next: nothing the rule work needs; the search now costs about 1 s per
    30 s query at NAS scale over 0.80..1.30. Cuts that keep every answer
    and were not tried: a radix sort of a window's hits by asset (a
