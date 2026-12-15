@@ -240,11 +240,15 @@ difference, however small, drops it.
 - D11 (06:20). The census finished before the cost blocks, so its
   experiment is 0533 and the cost table with the fresh seed 2120 is
   0534 (experiments number in the order written).
+- D12 (08:00). The numbers review (Codex `gpt-6.2-sol`, high) found
+  roundings, peak memory given as KiB / 1e6 instead of GB, the sampling
+  period (17, not 16), the bit's polarity in "top half", the radix
+  sort's buffer (20-30 MB per thread on average after A, not 65 MB) and
+  claims to narrow (A and B profiled together; the fresh check is K's
+  alone; exported chain lines, not every line); every finding taken in
+  `f1cbfe2` and 0534.
 
 ## Running now
 
-- (07:45) Timed: the block `chk` of `s111-base` against `s111-a` (the
-  old arm's arguments) from `s111-screens`, the last timed run; logs
-  `work/s111/logs/chk-*`. Every other run is done and written up
-  (0530-0534; 0534's line on `chk` waits for it). Next: the numbers
-  review, `WORK-DONE`, then `MERGE-NOW`.
+- (08:16) Nothing. Every run is done and written up (0530-0534).
+  Next: `WORK-DONE`, then wait for `MERGE-NOW` (deadline 10:35).

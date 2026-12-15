@@ -19,8 +19,7 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 4a. `later_gap_longer` against the ratio, exhaustive test (in `e7157e4`); experiment 0531
 - [x] 4b. The pitch band census (opt-in, `3854b51`), 262 seed 2026 and NAS seed 2031; experiment 0533
 - [x] 5. The outcome: roadmap, design note section 21
-- [~] 6. Experiments 0530 and up, each written before the next (0530-0533 done; 0534 the cost
-  table and the fresh seed 2120)
-- [~] 7. Notes "Session 111", status, checklist; check.sh (green at `e5b9df6`); both
+- [x] 6. Experiments 0530-0534, each written before the next; numbers reviewed (D12)
+- [x] 7. Notes "Session 111", status, checklist; check.sh (green at `e5b9df6`); both
   regressions (identical); identity against session 98 (equal); `git status` clean
 - [ ] 8. `WORK-DONE`, the merge, checks, `READY-TO-MERGE`
