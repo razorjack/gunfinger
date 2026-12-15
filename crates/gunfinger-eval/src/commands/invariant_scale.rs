@@ -342,7 +342,7 @@ pub fn invariant_nas(
                 None => {
                     let built = scale::build(&corpus, &collection, &panel.excluded, jobs)?;
                     drop(corpus);
-                    panel_on_invariant(args, &panel, &renders, &indexed, built, jobs)?
+                    panel_on_invariant(args, &panel, &renders, &indexed, &built, jobs)?
                 }
                 Some(saved) => {
                     drop(corpus);
@@ -445,7 +445,7 @@ fn panel_on_invariant(
     panel: &Panel,
     renders: &[Render],
     indexed: &BTreeSet<String>,
-    built: scale::Built,
+    built: &scale::Built,
     jobs: usize,
 ) -> Result<PanelReport, String> {
     if let Some(first) = built.missing.first() {

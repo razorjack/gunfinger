@@ -980,9 +980,10 @@ notes "Session 109"; experiments 0510-0513. On branch `s109-nas-panel`.
   queries, one per cluster: 80 present under damage, 400 whose cluster
   was removed from the index, 60 with their relatives kept (0511, 0512).
 - P1-P4 held: "A58 or T3-44" answers 30 more damaged queries than A58
-  in 27 clusters, 14 more than R50, none lost. A1 failed for R50, A58,
-  U and the ladder: three absent recordings are confident on a
-  same-titled rip, bootleg or version that no record relates (0513).
-  Five pairs go to the user for listening. No default changed.
+  in 27 clusters, 14 more than R50, none lost. A1 failed for R50, A58
+  and U: three absent recordings are confident on a same-titled rip,
+  bootleg or version with no qualifying verdict (the ladder, without a
+  bar, on two of them; 0513). Six pairs in five entries go to the user
+  for listening. No default changed.
 - Secondary (0514): under quota 40 the union's gain is +70 over A58;
   0.80..1.30 changes no confident detection.

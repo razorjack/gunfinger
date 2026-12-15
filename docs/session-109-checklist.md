@@ -26,7 +26,7 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 5. Outcome: roadmap, design note section 19, calibration
 - [x] 6. Experiments 0510 (exposure), 0511 (registration), 0512 (runs),
   0513 (outcome), 0514 (secondaries)
-- [~] 7. Notes "Session 109", status, checklist; numbers check
+- [x] 7. Notes "Session 109", status, checklist; numbers check
   (review); `scripts/check.sh`; both `regress --strict` under the lock
 - [ ] 8. WORK-DONE; merge of master on MERGE-NOW; checks;
   READY-TO-MERGE

@@ -666,7 +666,8 @@ def print_summary(out):
         else:
             print(f"  {out['rule_labels'].get(r, r)}: none of {b['clusters']} absent clusters with a confident (c) or (d) detection; one-sided 95% bound {b['bound_if_none']:.4f}")
     for arm, s in out['strongest_unresolved'].items():
-        print(f"  strongest unresolved, {arm}: {s['asset']} on {s['played']} ({s['condition']}, {s['speed_percent']:+}%): {s['distances']}")
+        distances = {out['rule_labels'].get(k, k): v for k, v in s['distances'].items()}
+        print(f"  strongest unresolved, {arm}: {s['asset']} on {s['played']} ({s['condition']}, {s['speed_percent']:+}%): {distances}")
 
 
 # Is the corpus typical of the collection?

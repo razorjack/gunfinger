@@ -273,6 +273,26 @@ the primary is written up by about 08:30 and the machine allows.
   150 against 149, median 262.5 against 263.5; before, 153 against 150
   and 263 against 264), and were corrected there. The primary scores,
   bars and the 1,084 exposed clusters did not change.
+- **D14. The numbers check before the final commit** (Codex
+  `gpt-6.2-sol`, high; experiments 0510-0514 and the session's
+  documents against the outputs, and the four clippy fixes): no wrong
+  bar value, score or count; no finding on the code. Thirteen findings
+  on scope and wording, all taken: the zero-event bound needs no
+  confident (c) or (d) detection under the rule, which A1 and A2 alone
+  do not imply (0511 corrected with a note); A1 is stated for the three
+  invariant rules, the ladder's result beside it as a comparator's; the
+  pairs are called unresolved (no qualifying verdict), not unrelated;
+  on the relatives arm U passes one pair A58 never passes (Technical
+  Itch - Shift, two uploads); the listening list holds six pairs in
+  five entries, and the relatives arm's 42 pairs are pointed to; the
+  high-pass counts are given per rule (38, 35, 44) and 0307's share is
+  41% of triplets, not most; Pathogen's ER-1636 range under U starts at
+  49 hits; the corpus comparison gives both rates (6.25 points of 480
+  damaged queries, 3.19 of 2,600 `robust` queries); the ledger's
+  counts are dated (485 clusters and 1,289 files before, 1,084 and
+  1,990 after); the quota-40 memory is 13.1 GiB; the load range was
+  dropped; the draw command names its output; the notes name this
+  session's CPUs.
 
 ## The registration (written before the draw of the scored panel)
 

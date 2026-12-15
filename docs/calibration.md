@@ -165,10 +165,11 @@ panel of 540 recordings never used as queries, the union answered 295
 of 480 damaged queries of 80 indexed recordings against A58's 265 and
 the rule of 50's 281, with no answer lost; with the recording's whole
 cluster left out, it made confident exactly A58's detections of other
-files, and R50, A58, the union and the ladder each named another file
-confidently for 2-3 of 400 absent recordings (same-titled rips, a
-bootleg, a version, none in the verdicts). The registered null (no
-confident unresolved detection) failed for every rule, so this panel
+files, and R50, A58 and the union each named another file confidently
+for 3 of 400 absent recordings, the ladder (no bar) for 2 of them
+(same-titled rips, a bootleg, a version, none in the verdicts). The
+registered null (no confident unresolved detection) failed for every
+invariant rule, so this panel
 gives no zero-event bound; the union's evidence on new recordings is
 its gain, not its null. Secondary (0514): under quota 40 the union
 answered 292 of the 480 damaged queries against A58's 222, and made 3

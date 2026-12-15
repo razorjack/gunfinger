@@ -154,7 +154,7 @@ impl Panel {
         if let Some(speed) = self
             .speeds_percent
             .iter()
-            .find(|speed| !(speed.abs() <= MOST_SPEED_PERCENT))
+            .find(|speed| speed.is_nan() || speed.abs() > MOST_SPEED_PERCENT)
         {
             return Err(format!(
                 "the panel's speed {speed}% lies outside +-{MOST_SPEED_PERCENT}%"
@@ -476,7 +476,7 @@ mod tests {
             name: String::from("test-panel"),
             conditions: vec![String::from("control"), String::from("blend--6db")],
             speeds_percent: vec![-5.0, 4.0],
-            excluded: excluded.iter().map(|path| path.to_string()).collect(),
+            excluded: excluded.iter().map(ToString::to_string).collect(),
             excerpts,
         }
     }
@@ -496,7 +496,7 @@ mod tests {
     }
 
     fn indexed(paths: &[&str]) -> BTreeSet<String> {
-        paths.iter().map(|path| path.to_string()).collect()
+        paths.iter().map(ToString::to_string).collect()
     }
 
     const A: &str = "second-library/a.mp3";

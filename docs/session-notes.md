@@ -132,7 +132,7 @@ that holds it.
 - "Session 106" (2026-12-14): the NAS-scale bars of refined event points; N1 failed (1.68 against 2.31), N2-N3 held, `refined` left the tree again. `this file`
 - "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
-- "Session 109" (2026-12-15): a NAS-scale panel of 540 recordings never used as queries, present damaged, absent and with relatives kept; the union's gain held (P1-P4), the absent arm's null failed for every rule through three unrelated same-title pairs; the query ledger. `this file`
+- "Session 109" (2026-12-15): a NAS-scale panel of 540 recordings never used as queries, present damaged, absent and with relatives kept; the union's gain held (P1-P4), the absent arm's null failed for every invariant rule through three unresolved same-title pairs; the query ledger. `this file`
 
 ## Session 70
 
@@ -5176,8 +5176,9 @@ before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
 Brief `docs/brief-109.md` (the prompt, decisions D1-D13, the
 registration and the drawn panel), checklist
 `docs/session-109-checklist.md`, experiments 0510-0514. On branch
-`s109-nas-panel` from master at `f1c6c8d`, beside sessions 110-112 on
-CPUs 12-15 and 28-31: timings are indicative only.
+`s109-nas-panel` from master at `f1c6c8d`, on CPUs 0-11 and 16-27
+(12-15 and 28-31 were session 111's), beside sessions 110-112: timings
+are indicative only.
 
 ### What changed
 
@@ -5216,20 +5217,21 @@ CPUs 12-15 and 28-31: timings are indicative only.
 - The exposure count (0510): the adviser's numbers reproduced exactly
   (125 of 131 clusters of the new draws recur, 38 of 39 of the
   left-out). 485 clusters (1,289 files) were exposed before this
-  session; 1,084 after it (the panel's 540 clusters, its 66 kept
-  relatives' clusters, and the pilots' files).
+  session; 1,084 clusters (1,990 files) after it (the panel's 540
+  clusters, its relations' clusters, and the pilots' files).
 - The panel (0511, seed 2100, SHA-256 `c0253657fb32...`): 540
   recordings in 540 clusters, none used as a query before; present 80
   clusters (640 queries), absent 400 (3,200), relatives 60 (480).
 - The bars (0513): P1 +6.25 points (295 against 265 of 480) holds; P2
-  27 clusters holds; P3 0 holds; P4 +14 holds; A1 fails for every rule
-  (confident (d) on the absent arm: R50 15, A58 13, U 13 detections in
-  3 clusters each; the ladder 12 in 2); A2 0 holds. No zero-event
+  27 clusters holds; P3 0 holds; P4 +14 holds; A1 fails for R50, A58
+  and U (confident (d) on the absent arm: 15, 13 and 13 detections in
+  3 clusters each; the ladder, a comparator without a bar, 12 in 2); A2
+  0 holds. No zero-event
   bound; an exact one-sided 95% bound for 3 of 400 is 1.93% (after the
   run, not registered).
 - Confident detections by group for R50, A58, U and the ladder: on the
-  present arm (a), the right answers, 479, 463, 496 and 620, (b) and (c)
-  none, (d) 13, 12, 14 and 18; on the absent arm (a), (b) and (c) none,
+  present arm (a), detections of the played cluster, 479, 463, 496 and
+  620 (in 439, 423, 453 and 565 right queries), (b) and (c) none, (d) 13, 12, 14 and 18; on the absent arm (a), (b) and (c) none,
   (d) 15, 13, 13 and 12; on the relatives arm (no bar) (d) 131, 118, 138
   and 127, nothing in (a)-(c).
 - Within 0.92-1.08 the ladder answers 565 of 640 present queries
@@ -5240,11 +5242,17 @@ CPUs 12-15 and 28-31: timings are indicative only.
   of the Relic and Submarine Tune pairs; version 1 on 0.80..1.30 gives
   exactly the primary's confident detections at 2.3 times the search
   time.
+- Before the final commit a numbers check (Codex `gpt-6.2-sol`, high)
+  found no wrong number in the bars or scores; thirteen findings on
+  scope and wording, all taken (brief D14).
 
 ### Questions for listening (none answered by agents)
 
-Every unresolved confident detection, each with ladder support (session
-96's class (ii)) and no verdict:
+Every unresolved confident detection of the present and absent arms
+(six pairs in five entries), each with ladder support (session 96's
+class (ii)) and no verdict. The relatives arm's 42 pairs (4, 3 and 4
+class (iii) detections under R50, A58 and U) are in
+`work/s109/score-v1.json`, `confident_other`:
 
 1. Present: "Kaos & Siren - Pathogen" (dfect-dnb upload) against the
    `[ER-1636]` rip `a-siren_and_kaos-pathogen-sour.mp3` and against
@@ -5263,6 +5271,21 @@ those detections out of group (d) in a rescoring, but by the
 registration A1 stays failed on this panel: the union needs a new
 registration.
 
+### Final checks
+
+Before the merge, with build `s109-b` (the branch's crates with four
+clippy fixes that change no behaviour; digest in `work/s109/build-b.txt`):
+
+- `scripts/check.sh` failed first on those four lints (`check-1`), then
+  passed (`check-2`, exit 0, 59:05 under a load average of 60-85).
+- `regress session-78-linux --strict` (05:40-05:47; also with `s109-a`
+  at 04:18) and `regress session-78-linux-nas --strict` (05:47-06:03)
+  under `work/regress.lock`: every report equal to its baseline's apart
+  from timing.
+- Version 1's sweep 2026 and Stakka scan at 262 tracks (`s109-a`) are
+  the same as session 98's identity reports (`work/s109/identity.txt`).
+- Stores, the NAS index and the NAS share were only read.
+
 ### Handoff for the next session
 
 1. Build `work/bin/s109-a/` (the code of `5854be9`, digest in
@@ -5280,7 +5303,7 @@ registration.
    `work/s109/secondary.sh`, scored with `--quota 40 --own 128` or
    `--speeds 0.80..1.30`. The renders were deleted;
    `panel.sh` regenerates them from the panel file. A new panel: `nas_panel.py draw
-   --seed <fresh> --present 80 --absent 400 --relatives 60`, after
+   --seed <fresh> --present 80 --absent 400 --relatives 60 <out.json>`, after
    registering it; seeds 2100 (scored) and 2109 (pilot) are used,
    2101-2108 are not.
 4. To extend the ledger: put a session's panels under
@@ -5295,7 +5318,7 @@ registration.
    `typical-v1.json`, the
    ledger in `work/s109/ledger/`, the panels in `work/s109/panels/`,
    logs in `work/s109/logs/`.
-6. Next: listening on the five pairs above; then, if the user classes
+6. Next: listening on the six pairs above; then, if the user classes
    them, a new registration for the absent arm on fresh seeds. The ladder's lead on
    high-pass queries inside 0.92-1.08 (160 against 44) is the largest
    gap this panel shows.
