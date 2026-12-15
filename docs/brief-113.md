@@ -352,3 +352,23 @@ For the seen data of step 3 there is no bar.
   `work/s113/MERGE-NOW` (by 10:35 at the latest).
 - 08:40: MERGE-NOW; the orchestrator asks for a merge of `s111-search-cost` (`4bf1fae`, holding sessions 109, 110, 112 and master) in place of master.
 - 08:46: the merge of `s111-search-cost` resolved and staged (code conflicts in `commands.rs`, `invariant.rs`, `in_place.rs`, both sides kept; documents kept all in session order); its review (Codex) running; `check.sh 2` on the merged tree in tmux `s113-check2` (log `work/s113/logs/check-2.log`).
+- D9 (08:58). The review of the merge's code (Codex `gpt-6.2-sol`,
+  high) found the merged tree correct apart from session 111's profile
+  writer, which in a `search-profile` build could write its file over
+  the `--chain-windows` file (fixed meanwhile on `s111-search-cost` by
+  `201a0b0`) or over the new `--search-work` file. The merge was
+  committed (`771025d`), `s111-search-cost` at `201a0b0` merged again,
+  and its check generalised: `write_if_probed` refuses the files of
+  `--chain-windows`, `--search-work` and `--stretches` (the second
+  review found the input file of `--stretches` open to the same
+  overwrite), each named in the message. Reviewed a third time before
+  the commit: the fix holds; the reviewer listed three further files a
+  probed build's profile could still replace (a `--same-titles` file, a
+  `--set-aside-from` file, or a file reached through a symlink named
+  `search-profile.json` in the work directory). They belong to session
+  111's profile writer in general, reach only a `search-profile` build
+  run with such a path, and are recorded in the notes for that work,
+  not changed here;
+  `check.sh 3` on that tree (`work/s113/logs/check-3.log`); the
+  regressions of build `s113-final` (the first merge) stand, since the
+  change touches only a build with the probes.

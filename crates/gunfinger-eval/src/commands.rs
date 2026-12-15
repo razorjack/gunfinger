@@ -745,7 +745,14 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
     }?;
     // The probes' total over the command's searches, in a build with them.
-    search_profile::write_if_probed(&harness.paths.work)?;
+    search_profile::write_if_probed(
+        &harness.paths.work,
+        &[
+            ("--chain-windows", harness.search.chain_windows.as_deref()),
+            ("--search-work", harness.search.search_work.as_deref()),
+            ("--stretches", harness.search.stretches.as_deref()),
+        ],
+    )?;
     crate::chain_windows::finish()?;
     crate::stretches::finish()
 }
