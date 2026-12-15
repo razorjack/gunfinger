@@ -312,6 +312,17 @@ extra rungs searches the 8 conditions beyond 8% only (800 queries), so
 the comparison of U on 0.80..1.30 against it inside the default range
 is not judged unless the secondary run of D7 happens. No other cut.
 
+### The drawn panel (before any of its queries was searched)
+
+`work/s114/panels/s114-panel-seed-2140.json`, SHA-256
+`a8b0886f1694320c99cd5504cc17c1eb51126fa2fc35e927931296645448a79a`:
+100 excerpts of 100 files in 100 clusters, all present, none in the
+ledger of D1 and none of session 109's panel; no file left out of the
+index; 2,200 queries (1,400 inside 0.92-1.08, 800 beyond 8%). 90 files
+come from the YouTube archivists' folders, 8 from the scene releases,
+2 from other releases. Searched by build `s114-b` (the code of
+`9ef80e6`, `work/s114/build-b.txt`).
+
 ## Running now
 
 - From 07:04: `work/s114/build-start.sh` under tmux `s114-build`: a
