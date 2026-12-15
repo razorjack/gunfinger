@@ -332,7 +332,7 @@ For the seen data of step 3 there is no bar.
   `work/s113/logs/check-1.log`).
 - 08:17: `work/s113/regress.sh final1` in tmux `s113-regress` (both `regress --strict` under the lock, build `s113-b`); logs `work/s113/logs/final1-regress-*.log`. `check.sh` 1 passed (exit 0, 45:34).
 - 08:19: numbers check (Codex `gpt-6.2-sol`, high) of 0550-0555 and the summaries, running.
-- D8 (08:35). The numbers check (Codex `gpt-6.2-sol`, high; no fallback
+- D8 (08:30). The numbers check (Codex `gpt-6.2-sol`, high; no fallback
   needed) found every scorer output reproduced and 0550 and 0552
   consistent; eight findings on wording and qualification, all taken,
   none changing a result or a bar: "no gain under a confident play" now
@@ -347,3 +347,6 @@ For the seen data of step 3 there is no bar.
   recordings (Clockwork and its Stakka remix); the postings shares are
   quoted as measured (64.5-86.0%); 0554 gains the proportional analysis
   estimate and S2's summed search 24.9 s; D7's time is its commit's.
+- 08:36: both regressions done, every report equal to its baseline's;
+  `check.sh` passed at `7a6555a`. WORK-DONE written; waiting for
+  `work/s113/MERGE-NOW` (by 10:35 at the latest).

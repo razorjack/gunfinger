@@ -5364,4 +5364,17 @@ None new.
 
 ### Final checks
 
-FINAL_CHECKS
+Before the merge, on the branch with build `s113-b` (no file under
+`crates/` changed after `d825b93`); times indicative.
+
+- `scripts/check.sh` green at `7a6555a` (07:21-08:07, 45:34, 4 build
+  jobs beside the NAS scans; `work/s113/logs/check-1.log`); the later
+  commits change documents only.
+- `regress session-78-linux --strict` (08:17-08:21) and `regress
+  session-78-linux-nas --strict` (08:21-08:36) under `work/regress.lock`:
+  every report equal to its baseline's apart from timing.
+- Without the new flags no report changes: a smoke run's reports with
+  and without `--search-work` byte-identical; the full search's
+  UnmixDB detections equal 0504's and its NAS scans session 110's.
+- Reviews: Codex `gpt-6.2-sol` (high) for step 2's code (brief D5) and
+  the numbers (D8); no fallback was needed.
