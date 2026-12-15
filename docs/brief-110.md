@@ -331,9 +331,9 @@ run.
 
 ## Running now
 
-- tmux `s110-nas`: `work/s110/nas.sh` (the three development scans
-  left), then tmux `s110-nas4`: `work/s110/nas4.sh` (sweeps 2026 and 2073,
-  both engines); logs `work/s110/logs/nas-*.log`, queue
-  `work/s110/logs/queue.log`, reports under `work/s110/nas/reports/`.
-- Done: the shared panels' runs (`work/s110/shared-v1w/`), NAS sweep
-  2031 (controls 1 and 2 written in 0521).
+- tmux `s110-regress1`: `work/s110/regress.sh final1` (both `regress
+  --strict` under the shared lock, build `s110-b`), logs
+  `work/s110/logs/final1-regress-{262,nas}.log`.
+- The numbers check of 0520-0523 (Codex `gpt-6.2-sol`, high).
+- Done: every control and diagnostic run (`work/s110/logs/queue.log`);
+  `scripts/check.sh` at `64f250f` passed (`work/s110/logs/check-1.log`).
