@@ -967,3 +967,20 @@ notes "Session 108"; experiments 0485-0487. On branch
   wrong entry (0487).
 - It is the candidate statement of the rule in `docs/calibration.md`.
   No default changed.
+
+## 2026-12-15: session 109, a NAS-scale panel of new recordings
+
+Brief `docs/brief-109.md`, checklist `docs/session-109-checklist.md`,
+notes "Session 109"; experiments 0510-0513. On branch `s109-nas-panel`.
+
+- The query ledger (`scripts/analysis/query_ledger.py`) reproduced the
+  adviser's exposure count: 125 of 131 clusters of the new draws and 38
+  of 39 held-out ones had served before (0510).
+- `invariant-nas panel` (opt-in) searched 540 recordings never used as
+  queries, one per cluster: 80 present under damage, 400 whose cluster
+  was removed from the index, 60 with their relatives kept (0511, 0512).
+- P1-P4 held: "A58 or T3-44" answers 30 more damaged queries than A58
+  in 27 clusters, 14 more than R50, none lost. A1 failed for R50, A58,
+  U and the ladder: three absent recordings are confident on a
+  same-titled rip, bootleg or version that no record relates (0513).
+  Five pairs go to the user for listening. No default changed.

@@ -132,6 +132,7 @@ that holds it.
 - "Session 106" (2026-12-14): the NAS-scale bars of refined event points; N1 failed (1.68 against 2.31), N2-N3 held, `refined` left the tree again. `this file`
 - "Session 107" (2026-12-14): the two engines together; the ladder's pair hashes counted at the invariant engine's alignments and a joint rule, met at both sizes, opt-in. `this file`
 - "Session 108" (2026-12-14): the union "A58 or T3-44", its setting fixed from seen data, met its registration on fresh seeds at both sizes and is the candidate statement of the invariant engine's rule. `this file`
+- "Session 109" (2026-12-15): a NAS-scale panel of 540 recordings never used as queries, present damaged, absent and with relatives kept; the union's gain held (P1-P4), the absent arm's null failed for every rule through three unrelated same-title pairs; the query ledger. `this file`
 
 ## Session 70
 
@@ -5169,3 +5170,84 @@ before them), `scripts/check.sh` passes again (`exit 0`, 21:50;
    sweeps are numerous enough to test the margin. The pairs "The Nine"
    with "Bullet Time (Maldini VIP)" (class (iii), session 105) and with
    "The Nine (Evol Intent VIP)" can go to the user for listening.
+
+## Session 109
+
+Brief `docs/brief-109.md` (the prompt, decisions D1-D12, the
+registration and the drawn panel), checklist
+`docs/session-109-checklist.md`, experiments 0510-0513. On branch
+`s109-nas-panel` from master at `f1c6c8d`, beside sessions 110-112 on
+CPUs 12-15 and 28-31: timings are indicative only.
+
+### What changed
+
+- `gunfinger-eval invariant-nas panel` (`crates/gunfinger-eval/src/nas_panel.rs`,
+  `commands/invariant_scale.rs`): a panel of excerpts of the
+  collection's own files, in three arms (`present`, `absent`,
+  `relatives`), rendered under named conditions (`control`,
+  `clipping-12db`, `high-pass-1khz`, `blend--6db`) at named speeds; the
+  left-out arms' clusters are removed from the index whole, and an audit
+  in the report checks that no left-out file is present and every other
+  indexed file is. With `--ladder-index` the ladder's default matcher
+  searches the same renders with its saved NAS index read as it is
+  (refused unless its provenance matches; no store or index written).
+  `--chain-windows` is accepted for the invariant run.
+  `invariant-nas files` writes the indexed files and their lengths.
+  Opt-in; no existing command's output changes.
+- `scripts/analysis/query_ledger.py` (written by a child task, Claude
+  Opus 5.5, from D1 and D2, read before use): `clusters`, `ledger`,
+  `adviser` and `compact` (the committed copy
+  `docs/experiments/data/0510-query-ledger.json`). Test
+  `test_query_ledger.py`.
+- `scripts/analysis/nas_panel.py`: `draw`, `pilot`, `score` (rules R50,
+  A58 and U from the chain lines, the ladder under its own rule, groups
+  (a)-(d), session 96's classes, paired gains and losses, distances of
+  the strongest unresolved detections to each clause; `--quota`,
+  `--own`, `--range` for the secondaries) and `typical` (the corpus
+  comparison). Test `test_nas_panel.py`.
+- Review (Codex `gpt-6.2-sol`, high) of the code before `5854be9`: seven
+  findings, all taken (brief D10). No fallback was needed.
+
+### Results (0510-0513)
+
+- The exposure count (0510): the adviser's numbers reproduced exactly
+  (125 of 131 clusters of the new draws recur, 38 of 39 of the
+  left-out). 485 clusters (1,289 files) were exposed before this
+  session; 1,084 after it (the panel's 540 clusters, its 66 kept
+  relatives' clusters, and the pilots' files).
+- The panel (0511, seed 2100, SHA-256 `c0253657fb32...`): 540
+  recordings in 540 clusters, none used as a query before; present 80
+  clusters (640 queries), absent 400 (3,200), relatives 60 (480).
+- The bars (0513): P1 +6.25 points (295 against 265 of 480) holds; P2
+  27 clusters holds; P3 0 holds; P4 +14 holds; A1 fails for every rule
+  (confident (d) on the absent arm: R50 15, A58 13, U 13 detections in
+  3 clusters each; the ladder 12 in 2); A2 0 holds. No zero-event
+  bound; an exact one-sided 95% bound for 3 of 400 is 1.93% (after the
+  run, not registered).
+- Confident detections by group for R50, A58, U and the ladder: on the
+  present arm (a), the right answers, 479, 463, 496 and 620, (b) and (c)
+  none, (d) 13, 12, 14 and 18; on the absent arm (a), (b) and (c) none,
+  (d) 15, 13, 13 and 12; on the relatives arm (no bar) (d) 131, 118, 138
+  and 127, nothing in (a)-(c).
+- Within 0.92-1.08 the ladder answers 565 of 640 present queries
+  against the union's 453 (every high-pass query against 44).
+
+### Questions for listening (none answered by agents)
+
+Every unresolved confident detection, each with ladder support (session
+96's class (ii)) and no verdict:
+
+1. Present: "Kaos & Siren - Pathogen" (dfect-dnb upload) against the
+   `[ER-1636]` rip `a-siren_and_kaos-pathogen-sour.mp3` and against
+   `3zb-gangstep-dnb/Siren & Kaos - Pathogen.m4a`.
+2. Present: "The Mysterons - Untitled (Track A2)" against "Untitled
+   (Track A1)" (R50 and U only).
+3. Absent: "Technical Itch - Relic" (dfect-dnb upload) against the
+   MSXEP005 scene rip `xx-technical_itch-relic-sour.mp3`.
+4. Absent: "Halogenix - Blej (Synergy Bootleg)" against the CRIT099
+   Velvet EP upload of "Blej".
+5. Absent: "PFM & Tayla - Submarine Tune (Mikes 4 To The Floor Mix)"
+   against "Submarine Tune (Piano Version)".
+
+A verdict of the same recording or the same title on 3-5 moves those
+detections out of group (d) and changes A1's count.

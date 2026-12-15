@@ -249,6 +249,11 @@ the primary is written up by about 08:30 and the machine allows.
   commit): end to end through the scorer. Its absent arm already showed
   a confident group (d) detection: a remix of the played recording,
   a pair on no record. Nothing in the registration was changed.
+- **D12. The secondaries** (04:05, after 0512 and 0513 were committed):
+  quota 40 under its NAS rule (128; A58 and T3-44 scaled to 116 and 88)
+  and version 1 on 0.80..1.30 (rule 50) run once each on the same panel
+  and renders, scored by the same script, and reported as secondary:
+  no bar is judged on them and nothing in the outcome moves.
 
 ## The registration (written before the draw of the scored panel)
 
@@ -319,3 +324,13 @@ the absent clusters, 69 of the relatives'), 4,320 queries.
   at once; logs `work/s109/logs/panel-*.log`, queue
   `work/s109/logs/queue.log`; reports under `work/s109/panel/reports/`,
   chain lines `work/s109/panel/chains/v1-panel.jsonl`.
+- Done: `panel.sh` finished at 04:01 (all three steps exit 0); scored
+  and written up in 0512 and 0513.
+- From 04:05: `work/s109/secondary.sh` under tmux `s109-secondary`
+  (same build and renders): quota 40 under its NAS rule
+  (`--invariant-variant query-dense+quota-40 --invariant-rule 128,123`,
+  log `work/s109/logs/panel-q40.log`) and version 1 on 0.80..1.30
+  (`--invariant-speeds 0.80..1.30`, log `work/s109/logs/panel-wide.log`),
+  both with `--chain-windows` (`work/s109/panel/chains/q40-panel.jsonl`,
+  `wide-panel.jsonl`); queue line "secondary done" in
+  `work/s109/logs/queue.log`. Secondary only (D12).
