@@ -223,6 +223,32 @@ the primary is written up by about 08:30 and the machine allows.
   400, relatives up to 60, so about 4,300 queries, about 30 and 50
   minutes. Seed 2100. The bound for 400 absent clusters with no error
   would be 1 - 0.05^(1/400) = 0.75%.
+- **D10. The review of the code** (Codex `gpt-6.2-sol`, high; no
+  fallback needed): seven findings, all taken before the commit. (1)
+  The ladder's replayed index is now refused unless its recorded
+  profile, hash design and sources equal today's corpus records and
+  collection files. (2) The panel file lists each excerpt's cluster; the
+  harness refuses a left-out arm whose cluster has a member outside the
+  collection or a member the index keeps, and the scorer stops on any
+  detection, confident or not and under any rule or the ladder, of a
+  left-out arm's played or partner cluster. (3) Reports record the
+  panel file's SHA-256; the scorer refuses a report of another panel
+  file, engine or configuration (version 1 at quota 20 on the default
+  range; the ladder's default matcher) or one whose queries are not the
+  panel's, each once, in order, and checks each chain line's speed. (4)
+  The bound is printed per rule only when no absent cluster has a
+  confident (c) or (d) detection, and names that event. (5) The draw
+  checks exposure for the played cluster only (a kept relative may have
+  served as a query), and stops unless it fills exactly 80 present and
+  400 absent clusters. (6) Session 96's classes are reported beside the
+  groups, and the column of measured passages reads the relation's
+  source. (7) The ladder's corpus store is opened without creating it,
+  render names carry the speed to a hundredth and colliding names are
+  refused; the docstring of the groups was corrected.
+- **D11. The second pilot** (seen recordings, after the registration's
+  commit): end to end through the scorer. Its absent arm already showed
+  a confident group (d) detection: a remix of the played recording,
+  a pair on no record. Nothing in the registration was changed.
 
 ## The registration (written before the draw of the scored panel)
 
@@ -276,11 +302,20 @@ What each outcome means:
   without a new registration.
 - The relatives arm has no bar. It is reported as a stress test.
 
+### The drawn panel (before any of its queries was searched)
+
+`work/s109/panels/s109-panel-seed-2100.json`, SHA-256
+`c0253657fb323169f3f2b8ded1e5238adca1ebcce89f3347e0906672413d23c4`:
+540 excerpts of 540 files in 540 clusters (present 80, absent 400,
+relatives 60, of which 57 by a measured shared passage and 3 by a
+`different` verdict), 535 files left out of the index (466 members of
+the absent clusters, 69 of the relatives'), 4,320 queries.
+
 ## Running now
 
-- 02:31: the code review (Codex `gpt-6.2-sol`, high) of the uncommitted
-  harness arm and scripts; a second pilot on seen recordings
-  (`work/s109/pilot.sh`, tmux `s109-pilot2`, logs
-  `work/s109/logs/pilot2-*.log`) to test the scoring end to end. Next:
-  fixes, commit, the draw (`nas_panel.py draw --seed 2100 ...`), its
-  digest committed, then `work/s109/panel.sh` under tmux `s109-panel`.
+- From 02:51: `work/s109/panel.sh` under tmux `s109-panel` (build
+  `work/bin/s109-a/`, `5854be9`): renders (`panel-render`), then version
+  1 with `--chain-windows` (`panel-v1`) and the ladder (`panel-ladder`)
+  at once; logs `work/s109/logs/panel-*.log`, queue
+  `work/s109/logs/queue.log`; reports under `work/s109/panel/reports/`,
+  chain lines `work/s109/panel/chains/v1-panel.jsonl`.
