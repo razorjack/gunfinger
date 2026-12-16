@@ -22,10 +22,17 @@ PC = {'base': f'{P}/chains/base.jsonl', 'pooled-3': f'{P}/chains/cand.jsonl'}
 def ok(h, w, t):
     return h >= t and w >= 3
 
+_SHARED = {}
+
+def shared_results(who, name):
+    if (who, name) not in _SHARED:
+        _SHARED[(who, name)] = json.load(open(f'{SH[who]}/{name}.json'))['results']
+    return _SHARED[(who, name)]
+
 def shared(who, t):
     n = other = 0
     for name in ['shared-material-seed-2026-development', 'shared-material-2-seed-2026-development']:
-        for q in json.load(open(f'{SH[who]}/{name}.json'))['results']:
+        for q in shared_results(who, name):
             if q['index'] != 'played left out':
                 continue
             n += any(d['role'] == 'related' and ok(d['hits'], d['windows'], t) for d in q['detections'])
@@ -108,5 +115,17 @@ def main():
             bb = {p for p in b[1] if p[0] == arm}; cc = {p for p in c[1] if p[0] == arm}
             print(f"base at {tb} against pooled-3 at {tc}: {arm}-arm pairs of another file added {len(cc - bb)}, dropped {len(bb - cc)}")
         print(f"base at {tb} against pooled-3 at {tc}: relatives-arm pairs added {len(c[2] - b[2])}, dropped {len(b[2] - c[2])}; present right {sum(b[0].values())}, {sum(c[0].values())}; high-pass {b[0]['high-pass-1khz']}, {c[0]['high-pass-1khz']}")
+    print()
+    print('== Equal cost: for the base at H, pooled-3 (and the pair) at the lowest integer H naming no more related versions on the shared panels; the NAS panel at the same two rules')
+    print('base H, related, robust, high-pass | pooled-3 H, related, robust, high-pass | pair robust, high-pass | NAS present base, pooled-3 | NAS high-pass base, pooled-3')
+    rel_c = {t: shared('pooled-3', t)[0] for t in range(60, 301)}
+    for tb in range(80, 161, 5):
+        rb = shared('base', tb)[0]
+        tc = min(t for t in rel_c if rel_c[t] <= rb)
+        nb, nc = panel_at(pan['base'], tb)[0], panel_at(pan['pooled-3'], tc)[0]
+        r = [robust(rob[w], t) for w, t in (('base', tb), ('pooled-3', tc), ('pair', tc))]
+        h = [robust(rob[w], t, 'high-pass-1khz') for w, t in (('base', tb), ('pooled-3', tc), ('pair', tc))]
+        print(f"{tb}, {rb}, {r[0]}, {h[0]} | {tc}, {rel_c[tc]}, {r[1]} ({r[1] - r[0]:+d}), {h[1]} ({h[1] - h[0]:+d}) | {r[2]} ({r[2] - r[0]:+d}), {h[2]} ({h[2] - h[0]:+d}) | "
+              f"{sum(nb.values())}, {sum(nc.values())} ({sum(nc.values()) - sum(nb.values()):+d}) | {nb['high-pass-1khz']}, {nc['high-pass-1khz']} ({nc['high-pass-1khz'] - nb['high-pass-1khz']:+d})")
 
 main()

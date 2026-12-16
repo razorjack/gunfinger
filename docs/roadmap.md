@@ -500,9 +500,10 @@ Each session takes the first item it can do without a pending decision.
     (0652). A store of refined places serves a whole profile with
     identical results (`--invariant-refined-records`, 0653), so the next
     NAS store should hold refined pooled places (decisions queue item
-    17); the NAS registration is in 0655. At an equal count of related
-    versions named, pooled-3's gain is mostly a lower threshold, a
-    better separation only under the high-pass (0656), so 0655's
+    17); the NAS registration is in 0655. At the base's count of related
+    versions named (87, matched at or below), pooled-3's overall gain is
+    a lower threshold (`robust` -12, the NAS panel -18) and under the
+    high-pass a better separation (+14, +21; 0656), so 0655's
     registration derives each front end's rule from seen data first.
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session

@@ -6894,9 +6894,14 @@ section 33, decisions queue item 17.
   `work/s123/logs/m3-python.log`); `e983c32`'s checks and regress runs
   hold for the code.
 - 0656 (seen data, no bar; `data/0656-curve.py`): pooled-3's answers
-  against related versions named over hits rules 60-200. The curves
-  cross: above the base's where more than about 100 related versions are
-  named, below at the base's point (rule 100, 87); under the high-pass
-  above at every equal count. 0655's registration corrected: each front
+  against related versions named, each base rule matched by pooled-3's
+  lowest integer rule naming no more. At the base's point (rule 100, 87;
+  pooled-3 rule 117) `robust` -12 and the NAS panel -18, the high-pass
+  +14 and +21; ahead above that count, behind below it; the `robust`
+  high-pass ahead at every equal count, the NAS panel's high-pass level
+  or 3-5 behind where the shared panels' counts stand still. The numbers
+  review (Codex `gpt-6.2-sol`, high) found the first version matched on
+  a 5-hit grid (rule 120: -27, -36) and asked for integer rules, which
+  this version uses. 0655's registration corrected: each front
   end's own rule derived on the shared panels first, two-sided counts,
   no bar that a uniform rise of every hit must fail.

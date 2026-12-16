@@ -1515,10 +1515,12 @@ frame for the bins from 880 Hz would make pooled-3 about as cheap as the
 base but changes 0.5% of points, so it is a front end of its own (0654).
 
 Compared at an equal count of related versions named on the shared
-panels' development halves (0656, seen data), pooled-3's gain is mostly
-a lower threshold: to name no more than the base's 87 under rule 100 it
-needs rule 120, and then answers 27 fewer `robust` queries and 36 fewer
-present queries in session 121's NAS panel. Under the high-pass it
-keeps more at every equal count (+12 and +16 at that point). A
-registration of either front end therefore fixes its own, higher rule
-from seen data first (0655, corrected).
+panels' development halves (0656, seen data), pooled-3's overall gain
+at the base's operating point is a lower threshold: to name no more
+than the base's 87 under rule 100 it needs rule 117, and then answers 12
+fewer `robust` queries and 18 fewer present queries in session 121's NAS
+panel. Under the high-pass it keeps more (+14 and +21 at that point),
+and on the `robust` curve at every equal count. Above the base's count
+pooled-3 is ahead, below it behind. A registration of either front end
+therefore fixes its own, higher rule from seen data first (0655,
+corrected).
