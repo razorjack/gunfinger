@@ -8,7 +8,7 @@ use std::ops::Range;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
-use super::{KeyLockPeaks, Query, RungMask};
+use super::{KeyLockPeaks, Query};
 use crate::hash::{MAX_DELTA_FRAMES, Point, for_each_pair};
 use crate::index::{AssetId, Index, MAX_FRAMES, Posting};
 use crate::parallel::map_in_order_with;
@@ -304,9 +304,8 @@ fn front_partition(postings: &[Posting], end: usize) -> usize {
 const BLOCK_WINDOWS: u32 = 12;
 
 /// The distinct lines of every rung (`distinct`), sorted by asset and
-/// window, or with `mask` of the rungs it chooses in each window.
-/// `progress` gets the parts of the search finished and their number after
-/// each.
+/// window. `progress` gets the parts of the search finished and their
+/// number after each.
 ///
 /// The query is searched a block of windows at a time on every rung, each
 /// block and rung a job for the next free worker thread. Once every rung
@@ -320,71 +319,22 @@ pub(super) fn on_ladder(
     query: Query,
     profile: &Profile,
     ladder: &[Rung],
-    mask: Option<&RungMask>,
     jobs: usize,
     progress: impl Fn(usize, usize) + Sync,
 ) -> Vec<Line> {
-    in_blocks(
-        index,
-        query,
-        profile,
-        ladder,
-        mask,
-        jobs,
-        BLOCK_WINDOWS,
-        progress,
-    )
+    in_blocks(index, query, profile, ladder, jobs, BLOCK_WINDOWS, progress)
 }
 
-/// The number of windows a query is searched in.
-pub(super) fn windows_of(query: Query, profile: &Profile) -> u32 {
-    (query.frames(profile) / profile.frames(WINDOW_SECONDS)) as u32 + 1
-}
-
-/// The runs of consecutive windows in `block` that `mask` chooses for
-/// `rung`, of a query of `windows` windows. A run that reaches the last of
-/// them ends where the block ends, so that a block whose every window is
-/// chosen is searched as one run, exactly as without a mask.
-fn chosen_runs(
-    mask: Option<&RungMask>,
-    rung: usize,
-    block: Range<u32>,
-    windows: u32,
-) -> Vec<Range<u32>> {
-    let Some(mask) = mask else {
-        return vec![block];
-    };
-    let last = block.end.min(windows);
-    let mut runs: Vec<Range<u32>> = Vec::new();
-    for window in block.start..last {
-        if !mask.chooses(window, rung) {
-            continue;
-        }
-        match runs.last_mut() {
-            Some(run) if run.end == window => run.end = window + 1,
-            _ => runs.push(window..window + 1),
-        }
-    }
-    if let Some(run) = runs.last_mut()
-        && run.end == last
-    {
-        run.end = block.end;
-    }
-    runs
-}
-
-#[allow(clippy::too_many_arguments)]
 fn in_blocks(
     index: &Index,
     query: Query,
     profile: &Profile,
     ladder: &[Rung],
-    mask: Option<&RungMask>,
     jobs: usize,
     block_windows: u32,
     progress: impl Fn(usize, usize) + Sync,
 ) -> Vec<Line> {
-    let windows = windows_of(query, profile);
+    let windows = (query.frames(profile) / profile.frames(WINDOW_SECONDS)) as u32 + 1;
     let blocks = windows.div_ceil(block_windows);
     let groups = rung_groups(ladder, profile);
     let work: Vec<_> = (0..blocks)
@@ -415,18 +365,15 @@ fn in_blocks(
                 first + block_windows
             };
             for rung in rungs.clone() {
-                let mut lines = Vec::new();
-                for run in chosen_runs(mask, rung, first..end, windows) {
-                    lines.extend(in_windows(
-                        index,
-                        query,
-                        profile,
-                        ladder[rung],
-                        run,
-                        hits,
-                        &mut cached,
-                    ));
-                }
+                let lines = in_windows(
+                    index,
+                    query,
+                    profile,
+                    ladder[rung],
+                    first..end,
+                    hits,
+                    &mut cached,
+                );
                 let complete = {
                     let mut block = lock(&unmerged[*block as usize]);
                     block.rungs[rung] = Some(lines);
@@ -1327,91 +1274,6 @@ pub(super) mod tests {
     }
 
     #[test]
-    fn a_mask_runs_its_chosen_windows_and_ends_the_last_with_the_block() {
-        let mut mask = RungMask::every(2);
-        for window in [1, 2, 5] {
-            mask.choose(window, [1]);
-        }
-        let pairs = |runs: Vec<Range<u32>>| -> Vec<(u32, u32)> {
-            runs.into_iter().map(|run| (run.start, run.end)).collect()
-        };
-        let runs = |rung, block, windows| pairs(chosen_runs(Some(&mask), rung, block, windows));
-        assert_eq!(runs(0, 0..12, 9), [(0, 1), (3, 5), (6, 12)]);
-        assert_eq!(runs(1, 0..12, 9), [(0, 12)]);
-        assert_eq!(runs(0, 0..u32::MAX, 9), [(0, 1), (3, 5), (6, u32::MAX)]);
-        assert_eq!(runs(0, 4..6, 9), [(4, 5)]);
-        assert_eq!(pairs(chosen_runs(None, 0, 3..7, 9)), [(3, 7)]);
-        let mut none = RungMask::none(2);
-        none.choose_all(7);
-        assert_eq!(pairs(chosen_runs(Some(&none), 0, 0..12, 8)), [(7, 12)]);
-        assert!(chosen_runs(Some(&none), 0, 0..6, 8).is_empty());
-    }
-
-    #[test]
-    fn a_masked_search_finds_the_whole_searchs_lines_of_the_chosen_windows_and_rungs() {
-        let profile = Profile::CURRENT;
-        let rate = profile.sample_rate;
-        let original = test_audio::track(80.0, rate);
-        let index = Index::build(&[test_audio::record("original.wav", &original)]).unwrap();
-        let played = test_audio::played(&original, 1.006, 20.3, 45.0, rate);
-        let query = Query::Samples(Signal::Mono(&played));
-        // Key-locked rungs next to each other share a hop, and so the
-        // analysis a worker keeps between the runs of one block.
-        let ladder: Vec<Rung> = [1.0, 1.004, 1.008]
-            .into_iter()
-            .flat_map(|speed| {
-                [
-                    Rung::Turntable(SpeedRatio(speed)),
-                    Rung::KeyLocked(SpeedRatio(speed)),
-                ]
-            })
-            .chain([
-                Rung::KeyLocked(SpeedRatio(1.004)),
-                Rung::KeyLocked(SpeedRatio(1.008)),
-            ])
-            .collect();
-        let mut mask = RungMask::every(ladder.len());
-        mask.choose(1, [1, 3, 6]);
-        mask.choose(2, Vec::new());
-        mask.choose(3, [2, 3, 7]);
-        let expected = distinct(
-            ladder
-                .iter()
-                .enumerate()
-                .flat_map(|(place, &rung)| {
-                    in_windows(
-                        &index,
-                        query,
-                        &profile,
-                        rung,
-                        0..u32::MAX,
-                        &mut WindowHits::new(index.assets().len()),
-                        &mut KeyLockPeaks::default(),
-                    )
-                    .into_iter()
-                    .filter(|line| mask.chooses(line.window, place))
-                    .collect::<Vec<_>>()
-                })
-                .collect(),
-        );
-        assert!(expected.iter().any(|line| line.window == 1));
-        assert!(expected.iter().all(|line| line.window != 2));
-        for block_windows in [1, 2, 4] {
-            let blocks = in_blocks(
-                &index,
-                query,
-                &profile,
-                &ladder,
-                Some(&mask),
-                3,
-                block_windows,
-                |_, _| {},
-            );
-            assert!(blocks == expected, "blocks of {block_windows} windows");
-        }
-    }
-
-    #[test]
     fn searching_in_blocks_finds_the_lines_of_searching_the_whole_query() {
         let profile = Profile::CURRENT;
         let rate = profile.sample_rate;
@@ -1458,7 +1320,6 @@ pub(super) mod tests {
                     query,
                     &profile,
                     &ladder,
-                    None,
                     3,
                     block_windows,
                     |_, _| {},

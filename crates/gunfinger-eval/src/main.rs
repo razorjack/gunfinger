@@ -47,7 +47,6 @@ mod rescore;
 mod residual;
 mod rng;
 mod robust;
-mod rung_schedule;
 mod scan;
 mod scoring;
 mod second_records;

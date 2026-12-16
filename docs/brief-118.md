@@ -213,3 +213,23 @@ loading apart. Where it differs is written as a decision below.
   workflow (both processes whole) is reported beside; R2 says how an
   addition is classed; R1 and R2 also bind the 262-track mixes (B); the
   outcome records R3 (75%) apart from the session's 50%.
+- **D12 (04:15) The variant leaves the tree.** R3 failed (0603, 0605),
+  so by tonight's rules the schedule leaves the tree before the merge:
+  `search::RungMask` and `search::search_scheduled`, the mask in
+  `search/lines.rs`, `--rung-schedule` and `--rung-work`
+  (`rung_schedule.rs`) and `scripts/analysis/rung_schedule.py` with its
+  test. They are in `bb5ae19` (the code of `aea206c`, the build
+  `s118-a` of every registered run, and the scorers). Session 119 needs
+  no option of this session, since nothing passed. The branch's code
+  under `crates/` and `scripts/` equals master's (`afc29e8`), so the
+  ladder's regression is not rerun; the tests of both crates passed on
+  the code under test (`work/s118/logs/tests-1.log`).
+- **D13 (04:15) UnmixDB's open half is not run.** It had no bar, the
+  outcome is decided by R3 on run A, and with the invariant engine's
+  539 plays the ladder misses there (0522) the fallback would search
+  most of them again on every rung; it would add cost, not decide
+  anything.
+
+## Running now (04:15)
+
+Nothing. Every run finished (`work/s118/logs/queue.log`).

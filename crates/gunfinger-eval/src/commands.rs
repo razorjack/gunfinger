@@ -583,19 +583,6 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             listed(&SECOND_RECORDS_COMMANDS)
         ));
     }
-    if harness.search.rung_schedule.is_some() {
-        if invariant || !RUNG_SCHEDULE_COMMANDS.contains(&name) {
-            return Err(format!(
-                "--rung-schedule schedules the ladder's matcher in {}",
-                listed(&RUNG_SCHEDULE_COMMANDS)
-            ));
-        }
-        if !harness.search.matching.gap_search().is_off() {
-            return Err(String::from(
-                "--rung-schedule is not combined with --gap-rungs or --gap-key-lock",
-            ));
-        }
-    }
     let gap_search = harness.search.matching.gap_search();
     if !gap_search.is_off() && !GAP_SEARCH_COMMANDS.contains(&name) {
         return Err(format!(
@@ -665,10 +652,6 @@ fn listed(names: &[&str]) -> String {
     }
 }
 
-/// The commands whose ladder searches go through
-/// `Matching::search_audio` with their query labelled
-/// (`chain_windows::labelled`), which `--rung-schedule` needs.
-const RUNG_SCHEDULE_COMMANDS: [&str; 3] = ["scan", "mixes", "external-mixes"];
 /// The commands whose invariant detections `--ladder-count` counts the
 /// ladder's pairs at (brief 107); `invariant-nas` counts them too.
 const LADDER_COUNT_COMMANDS: [&str; 5] = ["sweep", "scan", "mixes", "external-mixes", "robust"];
@@ -711,12 +694,6 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     }
     if let Some(path) = &harness.search.search_work {
         crate::stretches::open_work(path)?;
-    }
-    if let Some(path) = &harness.search.rung_schedule {
-        crate::rung_schedule::open_schedule(path)?;
-    }
-    if let Some(path) = &harness.search.rung_work {
-        crate::rung_schedule::open_work(path)?;
     }
     match command {
         Command::Validate(args) => library::validate(harness, args),
@@ -777,8 +754,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         ],
     )?;
     crate::chain_windows::finish()?;
-    crate::stretches::finish()?;
-    crate::rung_schedule::finish()
+    crate::stretches::finish()
 }
 
 #[cfg(test)]
