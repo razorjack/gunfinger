@@ -199,3 +199,13 @@ Your final message: the bound from step 1, the design as built, each bar and its
   scores the saved reports. Version 1's pass is recorded as a lead for
   a new registration on fresh recordings; it is not rescued on this
   panel.
+- D14 (the Two Faced entry, 05:15, at the master thread's request).
+  Before the entry in razorjack's mix was written up as wrong, its line
+  was placed in the file (`--positions` rerun of the scan with
+  `s120-d`, `work/s120/positions.sh`) and compared with the first
+  pass's play of the same upload and session 110's ladder scan. It
+  continues the play's second line to within 0.001 s, so 0623 records
+  it as aligned with the known play of the outgoing record, unresolved
+  by ear, with the slot as the scorer's limit; no verdict written.
+- D15 (the numbers check, Codex `gpt-6.2-sol`, high). Eight findings,
+  all taken (session notes, "Session 120").

@@ -138,6 +138,7 @@ that holds it.
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 - "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
+- "Session 120" (2026-12-16): the second record under a blend: a second pass without the first record's event points fails its gain under the base and passes under version 1, with no first-pass change and no new error; the code left the tree. `this file`
 
 ## Session 70
 
@@ -6005,3 +6006,91 @@ and On Time. Verdicts, same titles and
 the NAS clusters changed, so `regress --strict` now takes the baselines
 `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas` in
 place of `session-78-linux` and `session-78-linux-nas`.
+
+## Session 120
+
+Brief `docs/brief-120.md` (the session's file, decisions D1-D13),
+checklist `docs/session-120-checklist.md`, experiments 0620-0623. On
+branch `s120-second-record` from master at `afc29e8`, run unattended on
+the night of 2026-12-16 beside sessions 115-118, on CPUs 0-11 and 16-27:
+every time is indicative only.
+
+### What was measured
+
+- **The bound** (0620, seen): with a louder record's event points taken
+  out at its true place, a blend's quieter record gains 18%, 35% and
+  51% true hits at 0, -6 and -10 dB (the base), at a cost of 2-8% of
+  its own found points. Above the stop line.
+- **The second pass** (D3): a confident detection's stored points are
+  mapped through each window's own line, coinciding query points (2
+  steps, 1 bin) removed, triplets formed again, only changed windows
+  searched, the pass levelled by itself. Its own file is left out;
+  other uploads of it are the first record again (D4).
+- **The registered panel** (0621, 0622): 427 new recordings at NAS
+  scale, five arms of blends at 0, -6 and -10 dB, plain and
+  beatmatched. The base fails B1 (4 of 8) and B2 (6 of 10); version 1,
+  the secondary, passes all five bars (14, 23). No first-pass change and
+  no new wrong or related detection under either, in any arm.
+- **The development mixes** (0623, seen, the base): the first pass
+  equals the plain scan's; the union identifies no missed track, moves
+  one play per mix by 1.5-17.6 s (two more by under a second), adds
+  11-18 s of two records at once per mix and one entry the slots count
+  as wrong: Tee Bee - Two Faced in a React CD upload (the reference's
+  cluster) at 19:11-20:04 of razorjack's mix, which continues the first
+  pass's play of it where the tracklist's note says Two Faced still
+  plays under Omni Trio - Kinetic; the slot ends at 18:53 (0623). The
+  passes took 1.3-2.2 times the first search's time.
+
+### What changed in the tree
+
+- The second pass, the bound's measurement (`event-survival
+  --second-record`), `invariant-nas panel --second-record` and `scan
+  --second-record`, and the chain windows' line fields left the tree
+  after the failed registration; they are in `3cb5bbe` (reviewed three
+  times by Codex `gpt-6.2-sol`, high: brief D7 and D12).
+- Stays: a panel's partner may carry its own arm and cluster
+  (`nas_panel.rs`, `Partner::arm`, checked as an excerpt's cluster; a
+  test), so that a blend can have one record left out;
+  `scripts/analysis/second_record_panel.py` draws such panels and
+  scores the second pass's saved reports.
+
+### Reviews
+
+Codex `gpt-6.2-sol` at high effort reviewed the code before the first
+commit (`0f3ac76`), the scorer and registration before it, and the scan
+form before `3cb5bbe`; every finding but one was taken (brief D7, D12).
+The numbers check before the final commit (Codex, read-only) found
+the panel's counts, digest, bars and the scan table right and eight
+other mismatches, all fixed: 0622's "a third of the blends" (the first
+pass finds either record in 54 and 61 of 100 at 0 dB), its post hoc
+counts of the other record (37-41, 37-38 and 25-28 passes detect it in
+the second pass alone), the passes from a played file (55 and 62, 70
+and 75 with other uploads), the median 723.5 fingerprints; 0620's clean
+rate (14.6-19.6 hits/s) and one -10 dB loss; 0623's two plays moved by
+under a second and 11-18 s of two records.
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s120-c/` (`0f3ac76`, the panel's runs) and
+   `s120-d/` (`3cb5bbe`, the mixes' scans); digests in
+   `work/s120/build-*.txt`. `s120-a` and `s120-b` were deleted.
+2. Stores and indexes unchanged: the session read
+   `work/invariant/peaks-262`, `peaks-nas` and the ladder's NAS store.
+3. To rerun the panel: check out `3cb5bbe`, build, then
+   `work/s120/panel.sh` and `second_record_panel.py score PANEL REPORT
+   OUT --without REPORT --system base|v1` (scores in
+   `work/s120/score-*.json`, `.txt`); the renders were deleted and
+   `panel.sh` makes them again.
+4. Seeds 2200 (scored panel) and 2209 (pilot, seen) are used; 2201-2208
+   are not. The panel's 427 clusters are new recordings now exposed;
+   session 119 extends the ledger for the night.
+5. For the user: "B-Key & DJ E - Archive" found while its VIP plays
+   (an inherited first-pass detection, `louder-out` arm, under both
+   systems: no verdict, no measured relation); and whether Tee Bee - Two
+   Faced still plays at 19:11-20:04 of razorjack's mix under Omni Trio -
+   Kinetic, where the second pass's entry continues the first pass's
+   play (0623; unresolved by ear, no verdict written).
+6. Next: the second pass registered again under version 1 on fresh
+   recordings (`3cb5bbe` holds the code); and, for session 119, the
+   observation that version 1's first pass finds more of each blend
+   than the base's on this panel (0622, post hoc).
