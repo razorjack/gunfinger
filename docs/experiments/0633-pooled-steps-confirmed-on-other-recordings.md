@@ -13,4 +13,4 @@
 - **The mechanism again.** Half a step off the grid the top octave loses 9.9% of its points against the base's 31.4% (on the grid both 4.3%).
 - **The one loss.** The low-pass at 2 kHz loses 3.2% here and 1.3% on the screening's recordings: an inference, not traced: below 2 kHz the gain of pooling is smaller and the filter removes the octave where it is largest.
 
-**Conclusion.** `pooled-3` passes S1-S5 on recordings the screening did not use, with gains of the same size; it goes to the 262-track protocol (0634). Limits: 24 recordings, one excerpt each, lossless renders; true hits at the true alignment, not a search's detections.
+**Conclusion.** `pooled-3` passes S1-S5 on recordings the screening did not use, with gains of the same size; it goes to the 262-track protocol (0635). Limits: 24 recordings, one excerpt each, lossless renders; true hits at the true alignment, not a search's detections.

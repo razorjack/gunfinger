@@ -234,3 +234,73 @@ intended base of session 119 is quota 40 under the union.
 - Uncommitted in the worktree: the removal of `Upper::LongerAtoms` and
   `atoms-B` (failed S1), and a clippy semicolon in `lost_points.rs`;
   both need the second review.
+- D9 (05:40, the orchestrating thread's change of plan). The NAS store of
+  `pooled-3` starts at once, before the protocol's result:
+  `work/s121/nas-store.sh` in tmux `s121-nas-store`, into
+  `work/invariant/peaks-nas-pooled3`, on CPUs 12-15 and 28-31 at normal
+  priority with 8 jobs (session 118 has ended), log
+  `work/s121/logs/nas-store.log`. No speed-up with identical output was
+  possible in half an hour: every bin is pooled, so restricting the
+  extra analyses to the upper bins would change the lower bins' energies.
+  The store build is not routed through `nas-slot.sh`: it streams one
+  file per job and holds little memory (checked below), and a slot held
+  for hours would block the other sessions' panels. A NAS panel is
+  registered now (0634, seed 2216, from `exposed-117.json`), scored by
+  `scripts/analysis/upper_panel.py`; `invariant-nas` gains
+  `--invariant-front-end` (a rule is required), built as `s121-d`.
+  Experiment numbers move: 0634 is the NAS registration, 0635 the
+  protocol, 0636 the NAS panel.
+- D10 (the second review: Codex `gpt-6.2-sol`, high, on the removal,
+  `invariant-nas`'s front end, `upper_panel.py`, the 0634 registration and
+  the protocol's scripts; seven findings). Taken: (1) `score262.py`
+  checks rule, quota and front end on every report it reads (the robust
+  report keeps its record elsewhere than the sweep's); (2) a held-out
+  `robust` query with a same-title credit counts as confident, and the
+  robust queries with a wrong confident detection are listed; (3) N5's
+  median is the median (the mean of the two middle values for an even
+  count), and a zero base median allows no rise; (4) N6's allowance is
+  not rounded, as registered; (5) `run.sh` returns the step's status
+  (the store logs both end in `exit 0`, checked, so `stores.done` was
+  right this time; `q262.sh` itself is not edited while it runs);
+  (6) 0634 says that five relatives were exposed before by a verdict only
+  and 14 qualify by a measured relation, whose detections count as group
+  (d). Admitted: (7) the shared panels' first search (P6, seen data)
+  started at 05:53 when the bars were committed (0630) but the scoring
+  program was not; it is committed with this decision
+  (`data/0635-score_shared.py`, session 104's program with the paths
+  changed) before any of its numbers is read. The same holds for the
+  protocol's `data/0635-score262.py`, whose runs started at 05:52.
+- D11 (the NAS store's rate, 06:06). 0.28 files per second after the
+  survey of the sources (28 records in 100 s): link-bound, not
+  CPU-bound. The NAS is mounted over Wi-Fi (about 6 MB/s in all, shared
+  with every session's NAS reads) and CPUs 12-15 and 28-31 sit mostly
+  idle. At this rate the store ends in about 40 hours, not by 10:30, so
+  the NAS panel (0634) is handed over unless the rate changes. The
+  store keeps running, resumable (`work/s121/NAS-STORE-ETA`). Session
+  104's refined store took 5.4 hours for the same files. The orchestrating
+  thread was told at 06:07.
+- D12 (the store restarted over the cable, 06:40; the thread's request
+  at 06:10). The store was stopped at 06:11 (251 records), and with it
+  this session's protocol and shared-panel runs, which read the corpus
+  library on the same share. Session 119's render ended at 06:14; no
+  process held a file on the share; the automount dropped at 06:30. The
+  store restarted at 06:30 with build `s121-f`: the connection to port
+  445 runs from 192.168.88.250 (the cable). The panel's 581 files come
+  first, then the others in a seeded order (2217); a second writer
+  (6 jobs, nice 15, seed 2218) started at 06:33 because the first is
+  CPU-bound on CPUs 12-15 and 28-31 while the link carries about
+  5 MB/s. Both writers skip a file whose current record exists, and
+  records are written through a rename. Rate 1.12 files per second at
+  06:38: about 9,000 files at the 08:45 freeze, the whole store near
+  16:30. The protocol's queue resumed at 06:33 from its first unfinished
+  run (`base-union-robust-2214`; the killed run's partial cache was
+  deleted), the shared panels at 06:33 from `cand-shared-1`. The panel
+  (0634, amended) searches the frozen list on both systems
+  (`--collection-files`, commit `724633f`, reviewed by Codex gpt-6.2-sol,
+  high: seven findings; fixed: a current record of every listed file is
+  required, reports are named by a digest of the list, saved ladder
+  indexes are refused, `--first` keeps whitespace and names unmatched
+  lines; checked at the freeze instead: every one of the 581 files and
+  every kept relative is in the list, because `--first` orders the
+  queue only; not applicable: a source replaced while it is decoded,
+  since the NAS files do not change during the run).

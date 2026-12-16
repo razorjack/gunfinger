@@ -465,24 +465,6 @@ mod tests {
     }
 
     #[test]
-    fn longer_atoms_stop_shrinking_at_their_bin_and_read_a_sinusoid_as_one() {
-        let longer = Profile {
-            upper: Upper::LongerAtoms { from_bin: 72 },
-            ..SMALL
-        };
-        assert_eq!(longer.atom_samples(100), SMALL.atom_samples(72));
-        assert_eq!(longer.atom_samples(40), SMALL.atom_samples(40));
-        assert_ne!(longer.id(), SMALL.id());
-
-        let bin = 120;
-        let samples = sine(SMALL.frequency(bin as f64), 1.0, &SMALL, 2.0);
-        let energies = steps_of(&longer, &samples, 125..126).remove(0);
-
-        assert_eq!(loudest(&energies), bin);
-        assert!((energies[bin] - 1.0).abs() < 0.01, "{}", energies[bin]);
-    }
-
-    #[test]
     fn a_kernel_keeps_only_its_main_lobe_and_nearest_side_lobes() {
         let transform = Transform::new(&Profile::VERSION_0);
 

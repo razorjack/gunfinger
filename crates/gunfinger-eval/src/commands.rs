@@ -648,8 +648,8 @@ fn levels_invariant_detections(harness: &Harness, command: &Command) -> bool {
 }
 
 /// The commands that take --invariant-front-end without --engine
-/// invariant (brief 121; `invariant-nas` from brief 123, so that a store
-/// of the collection under another front end can be read).
+/// invariant (brief 121; `invariant-nas` from briefs 121 and 123, so that
+/// a store of the collection under another front end can be read).
 const INVARIANT_FRONT_END_COMMANDS: [&str; 4] = [
     "invariant-stats",
     "invariant-store",
@@ -659,8 +659,9 @@ const INVARIANT_FRONT_END_COMMANDS: [&str; 4] = [
 
 /// With --invariant-front-end, makes the front end it names the one this
 /// process's invariant commands use (`invariant::front_end`). A command
-/// that levels detections needs --invariant-rule, since a front end has
-/// no rule of its own.
+/// that levels detections (`levels_invariant_detections`: under
+/// `--engine invariant` other than `query-cost`, and `invariant-nas` when it
+/// levels) needs --invariant-rule, since a front end has no rule of its own.
 fn choose_front_end(harness: &Harness, command: &Command) -> Result<(), String> {
     let Some(names) = &harness.search.invariant_front_end else {
         return Ok(());

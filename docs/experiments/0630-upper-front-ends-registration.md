@@ -19,4 +19,4 @@
 - **Selection.** Four candidates on 24 recordings: the scorer prints a bootstrap over recordings of each high-pass gain; C1 on other recordings decides whether the winner's gain is more than selection.
 - Rests on: 24 recordings (screening), 24 others (C1); the protocol's panels are counted when run.
 
-**Conclusion.** Registered before any scored run; results in 0631 (why upper points are lost, base), 0632 (screening), 0633 (confirmation) and 0634 onwards (protocol).
+**Conclusion.** Registered before any scored run; results in 0631 (why upper points are lost, base), 0632 (screening), 0633 (confirmation) and 0635 onwards (protocol); the NAS-scale panel added at the orchestrating thread's request is registered in 0634.

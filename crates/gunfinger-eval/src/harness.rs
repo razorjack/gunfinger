@@ -89,8 +89,8 @@ pub struct SearchOptions {
     /// (brief 112). Reports go to `reports/engine-invariant/variant-<NAMES>/`.
     #[arg(long, global = true, value_name = "NAMES")]
     pub invariant_variant: Option<String>,
-    /// With --engine invariant, invariant-stats, invariant-store or
-    /// event-density: event points made by another front end than version
+    /// With --engine invariant, invariant-stats, invariant-store,
+    /// event-density or invariant-nas: event points made by another front end than version
     /// 0's, by name, joined by `+` (brief 121; `invariant/front_end.rs`
     /// lists the names). Its records are a store of their own: give
     /// --invariant-peaks-dir. A command that levels detections needs
