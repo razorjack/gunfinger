@@ -248,21 +248,35 @@ windows, scaled) and by T3, as in 0641; nothing is derived from it.
   base-from-refined `robust` identity run dropped by D6, which is
   reported as not run.
 
-## Running now (06:42)
+- D9 (a third queue, 06:50). The base's `robust` took over 17 minutes
+  under the load, so the refined arm and the identity runs move to
+  `work/s123/q262c.sh` (tmux `s123-q262c`), which starts when the
+  screening ends and takes its 4 jobs; `q262b.sh` keeps the base,
+  pooled-3 and the pair. Still at most 8 jobs in all.
 
-- Commit `5e25e68` (build `work/bin/s123-b`, the same binary as the
-  committed code). The pair's store finished at 06:18
-  (`work/s123/logs/store-262.log`).
-- tmux `s123-screen`: `JOBS=4 sh work/s123/screen.sh` (sets S then C;
-  logs `work/s123/logs/screen-S.log`, `screen-C.log`; the table goes to
-  `work/s123/additivity.md`).
-- tmux `s123-q262` until the base's `robust` ends, then `s123-q262b`
-  (`JOBS=4 sh work/s123/q262b.sh`; D6). Logs
-  `work/s123/logs/<arm>-<run>.log`, chains in `work/s123/chains/`. Score
-  with `python3 -B work/s123/score262.py` from the main checkout, after
-  review 2.
-- Queue: `work/s123/logs/queue.log`. Both scripts skip finished steps,
+- D10 (the protocol cut to the time, 06:54). Under the load a `robust`
+  run of 3,250 searches advanced at about 60 searches a minute, so the
+  base's `robust` (stopped at 06:54 after 1,460, not used) would have
+  needed about an hour, and pooled-3's and the pair's longer. The
+  primary comparison is the pair against pooled-3, so two queues of 4
+  jobs run `robust` first: `work/s123/qB.sh` (pooled-3's `robust`, its
+  sweeps and mixes, then refined's sweeps and mixes and the base's
+  mixes) and `qC.sh` (after the screening: the pair's `robust`, sweeps
+  and mixes, then the identity runs on sweep 2212 and mixes 2215).
+  Refined's and the base's `robust` are not run here; under the union the
+  base's comes from session 121's run if it finishes and this build's
+  sweeps match session 121's (D4); under A40 or T3-36 there is none. No
+  bar changes; what was not run is reported as not run.
+
+## Running now (06:55)
+
+- Commit `22cdb09` and later document commits (build `work/bin/s123-b`).
+- tmux `s123-screen`: set C of the screening (log
+  `work/s123/logs/screen-C.log`; then `work/s123/additivity.md`).
+- tmux `s123-qB` and `s123-qC` (D10); logs `work/s123/logs/<arm>-<run>.log`,
+  chains in `work/s123/chains/`. Score with `python3 -B
+  work/s123/score262.py` from the main checkout (reviewed, D8).
+- Queue: `work/s123/logs/queue.log`. The scripts skip finished steps,
   so a stopped queue resumes by running its script again.
 - Probes (not committed): `work/s123/probe/time-probe.*` (D2) and
-  `cost-probe.*` (step 4: one FFT for the three analyses, and a short
-  frame from bin 216).
+  `cost-probe.*` (step 4).
