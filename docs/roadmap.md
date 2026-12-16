@@ -396,6 +396,14 @@ Each session takes the first item it can do without a pending decision.
     the range against the ladder's 4 (4 shared), in 3 clusters. The
     record supports a second stage for named conditions, untested
     (design note 24).
+    *Session 115 (0570-0574):* refined event points registered again
+    on 500 new recordings under the union at quota 40: +97 damaged
+    answers (+91 at the half-bin speed), no clean loss, no new related
+    version, but 8 new unresolved query-file pairs (bar 0), on
+    relations the base also reports (it drops 10; a one-sided bar,
+    0574); +83 at quota 20 (0573). The code left the tree again; the
+    stores stay for a joint registration with pooled-3 (design note
+    25).
     *Session 116 (0580-0583):* pooling two segments of lines across one
     break (`breaks.py` over `--break-lines`, offline) held every
     registered bar on 423 new recordings at quota 40: 95 of 100 midpoint

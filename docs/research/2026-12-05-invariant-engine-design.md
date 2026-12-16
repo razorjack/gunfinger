@@ -1068,6 +1068,45 @@ It would carry the engine's confident detections of unresolved files:
 20 inside the range against the ladder's 4 (4 shared), in 3 clusters,
 among them a minimix of the played track's EP.
 
+## 25. Finer places on new recordings, under the union (session 115)
+
+The listening of 2026-12-15 made the pair that failed `refined` at NAS
+scale (§16) a documented relation, so the variant was registered again,
+on new recordings (0570, 0571). Session 115 restored its code on the
+tree of sessions 107-114, reproduced session 106's seen NAS sweep
+exactly and left the base's search unchanged, then searched 500
+recordings of the collection that no panel had used (200 present, 300
+with the whole cluster left out), 20 queries each, with the base
+`query-dense+quota-40` and the candidate on the same renders, both under
+the union "A58 or T3-44" at quota 40 (0572).
+
+Finer places do what §14 and §16 said, on new recordings and in answers,
+not only in hits: under six of the eight damaged conditions the
+candidate answers more queries played at a half-bin speed (+91 net of
+1,800 at -3.31%; the needle skip and pitch ride do not move), and
+almost nothing changes at a nearly whole-bin speed (+5 at +3%). 0442 gave the likely mechanism, not tested here: refined differences
+stay in their class when a half-bin shift moves a whole-bin difference
+across a rounding edge. No clean answer was
+lost, no related version was added, and the shared panels' related
+versions fell under the union (117 against 124).
+
+The variant failed on one bar, by design strict: the candidate made 8
+confident unresolved query-file pairs that the base did not, though the
+base made 10 the candidate did not, and every one of the 8 is a file
+pair the base also reports on other queries of the same recording (an
+Archive VIP, a halftime edit of Dead Limit, an extended mix of Energy).
+On these recordings the candidate traded unresolved pairs rather than
+adding relations; the panel does not show what caused each change. Under the registration
+the code left the tree again (`fae87cb`); its commits are `3c66ca3`
+(on today's tree) and `f994921`. At quota 20 the same comparison
+against version 1 gave +83 damaged answers with the same pattern
+(0573). The bar was one-sided, counting the pairs a change adds and not
+those it drops, so two systems with one error rate could each fail it
+against the other (0574). Session 121's pooled-3 corrects another error
+of the same front end (the time grid's phase, worst in the top octave); the two together,
+under a two-sided count of unresolved file pairs, are the next
+registration.
+
 ## 26. Evidence across a break in a play, and the phase of the windows (session 116)
 
 The papers chain matches along one line per alignment and say nothing

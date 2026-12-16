@@ -110,10 +110,13 @@ anything else:
    into `scripts/analysis/`), session 113's
    (`docs/brief-113.md`, `docs/session-113-checklist.md`, experiments
    0550 and up: a second search limited to the ladder's unsure
-   stretches; `--stretches`, `--search-work`) and session 114's
+   stretches; `--stretches`, `--search-work`), session 114's
    (`docs/brief-114.md`, `docs/session-114-checklist.md`, experiments
    0560 and up: where each engine wins on new recordings, against a
-   ladder of the same range, with the costs), session 116's
+   ladder of the same range, with the costs), session 115's
+   (`docs/brief-115.md`, `docs/session-115-checklist.md`, experiments
+   0570 and up: refined event points registered again on new
+   recordings, under the union), session 116's
    (`docs/brief-116.md`, `docs/session-116-checklist.md`, experiments
    0580 and up: evidence across a break in a play, and the phase of the
    windows; `--break-lines`, `--second-grid`), session 117's
