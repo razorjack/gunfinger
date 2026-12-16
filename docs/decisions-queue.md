@@ -441,6 +441,38 @@ external review (`docs/research/2026-11-05-external-review.md`).
   registration that bounds related versions named on panels not yet
   seen, and a stronger test of the margin than 27 against 44.
 
+### 15. The invariant engine as the ladder's first pass (sketch, since 2026-12-16)
+
+- **The question.** Should `identify` run the invariant engine first
+  and search the ladder, window by window, only on the rungs near its
+  confident answers, every rung elsewhere? The ladder's rule would still
+  decide every answer, so no title would rest on the invariant engine.
+- **The evidence** (session 118, 0600-0605). The ladder kept every
+  confident play on 806 plays (the development mixes at NAS scale and at
+  262 tracks, 64 new generated mixes), at least 99.77% of the confident
+  seconds, and added nothing. The cascade's search cost 75.8% of the
+  ladder's at NAS scale with quota 40 and 61% with version 1, against
+  a registered 75% and a budget of half; at 262 tracks it saved
+  nothing. The schedule left the tree (`bb5ae19`).
+- **An ADR sketch, if the cost ever passed.** Context: the ladder's
+  search is 99.7% per rung at NAS scale. Decision: a second store of
+  event points (about 0.9 MB per hour of audio) and a saved invariant
+  index beside the ladder's, both loaded by `identify`; the invariant
+  pass under its union rule names rungs (nearest rung and 3 either
+  side, both ladders, a spread of 3 windows, edges on every rung) and
+  files; the ladder searches those rungs and, where a named file is
+  not confirmed, its windows again on every rung. Consequences: two
+  indexes in memory (5.1 GB and 5.7-10.9 GB at NAS scale), a saved
+  invariant index to build and check against the files (none exists;
+  building one takes about 850 CPU s), a worst case of about 1.2-1.3
+  times today's search on a mix neither engine knows, and the union
+  rule in the product's code, used only to choose rungs.
+- **Recommendation.** Do not adopt. The saving (a quarter of the
+  ladder's search with quota 40, two fifths with version 1) does not
+  pay for a second store, a second index and its memory. Reopen only with a first pass that costs well
+  under a fifth of the ladder's search, registered on data these runs
+  did not use.
+
 ## Decided
 
 (none yet)
