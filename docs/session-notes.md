@@ -6951,9 +6951,8 @@ committed in `bb6fe7a` before any scored query.
   Registered: `work/s124/panels/s124-panel-seed-2240.json` (SHA-256 in
   0661), renders, reports and lines under `work/s124/panel/`, scores in
   `work/s124/score-panel.json` and `.txt`; scripts `seen.sh`,
-  `seen-control.sh`, `panel.sh`, `score.sh`, `final.sh`, logs in
-  `work/s124/logs/`. The renders (about 1.6 GB) can go once session 119
-  has merged.
+  `seen-control.sh`, `panel.sh`, `score.sh`, `final.sh`, `checks.sh`,
+  logs in `work/s124/logs/`.
 - **Reviews.** Codex `gpt-6.2-sol` at high effort for the code and the
   scorer before `bb6fe7a` (taken: the identity check keyed by excerpt,
   full-precision pass counts, the null excused only by the control, M3
@@ -6963,6 +6962,16 @@ committed in `bb6fe7a` before any scored query.
 - **Result.** The ladder's pooling met M1-M4 (0662). With the same
   pooling, the ladder answers 364 of 400 randomly placed breaks and the
   invariant engine 245; the gain across breaks is the pooling's (0663).
+- **The night's last merge.** Master (`cf933ae`, sessions 115-123) and
+  `s119-composed` (`58dd4c9`) merged into this branch, documents in
+  session order; dated notes point to 0662-0663 where the composed
+  result read as a lead over the ladder across breaks. Full checks of
+  the merged state `eb831a8` with build `work/bin/s124-merged`:
+  `scripts/check.sh` exit 0, both `regress --strict` runs
+  (`listening-2026-12-15-linux` and `-nas`, the latter with
+  `--other-peaks-dir`) equal to their baselines apart from timing;
+  logs `work/s124/logs/merged-*.log`. The registered renders were
+  deleted after `READY-TO-MERGE`; reports, lines and scores stay.
 - **Open.** Decisions queue item 18 (the ladder's pooling in the
   product); a registered test of it on real mixes; the ladder's misses
   at 9-13 and 17-21 s, where one side likely holds a single window (a second

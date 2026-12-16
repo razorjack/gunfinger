@@ -170,3 +170,21 @@ Your final message: the ladder's headroom on seen data, the rule, each bar, the 
   ladder's stops by place; 0663's clusters (5 and 68) and "new as
   queries"; the diagnostic's checks of duplicate, missing or other-quota
   lines (the rescore is byte-identical).
+- 10:00: the orchestrator made this branch the night's last merge.
+  Merged master (`cf933ae`, sessions 115-123; `caee5f7`) and
+  `s119-composed` (`58dd4c9`, session 119's 0618; `eb831a8`), documents
+  in session order; the ladder's pooling is decisions queue item 18
+  (items 15-17 are sessions 118, 119 and 123's). Dated notes point to
+  0662-0663 where the composed result read as a lead over the ladder
+  across breaks (`a112db5`). The ledger already holds session 121's and
+  this session's panels (session 119 extended it at 08:32). From 10:03:
+  `work/s124/checks.sh` in tmux `s124-checks`: the merged build
+  (`work/bin/s124-merged`), both `regress --strict` runs, then
+  `scripts/check.sh`.
+- 10:31: the full checks of the merged state `eb831a8` passed: both
+  `regress --strict` runs with build `work/bin/s124-merged` equal to
+  their baselines apart from timing (10:04-10:08 and 10:08-10:23, the
+  NAS one with 4,997 and 4,162 detections identical on the two scans
+  it holds), and `scripts/check.sh` exit 0 (10:04-10:31); logs
+  `work/s124/logs/merged-*.log`. Then `work/s124/READY-TO-MERGE`, and
+  the registered renders deleted.

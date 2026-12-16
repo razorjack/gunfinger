@@ -14,3 +14,4 @@
 - [x] Documents: design note section 34, roadmap, session notes, status, decisions queue, CLAUDE.md item 16
 - [x] fmt, clippy, tests of gunfinger-eval; `regress listening-2026-12-15-linux --strict` (the ladder's path is touched)
 - [x] WORK-DONE
+- [x] The night's last merge (master and s119-composed), dated notes, full checks, READY-TO-MERGE
