@@ -6722,3 +6722,28 @@ section 33, decisions queue item 17.
   condition, a timing in D2). After review 2 the scorer gained three fixes of
   its own: chain files compared as sorted lines, the longest arm prefix,
   and session 121's reports read only where D14 allows.
+
+### The second merge (08:35-09:32)
+
+- `e498cc5` merges `s121-upper-octaves` as it stands (`9cc08eb`) and
+  `e983c32` merges master (`3e43a14`: session 119 with sessions 115-120
+  and 122). Conflicts in code kept both sides (the commits' messages);
+  `refined` stays opt-in although master removed it (fae87cb), since
+  master's net change to the refined code is nil. Documents in session
+  order; this session's decisions queue item is 17 after master's 15
+  and 16.
+- Checks at `e983c32` (build `work/bin/s123-m2`, sha256 `11dd1304...`):
+  `scripts/check.sh` exit 0 (46 min under load; log
+  `work/s123/logs/m2-check.log`); `regress listening-2026-12-15-linux
+  --strict` and `regress listening-2026-12-15-linux-nas --strict` (with
+  `--other-peaks-dir`) every report equal to its baseline's apart from
+  timing (`m2-regress-262.log`, `m2-regress-nas.log`).
+- Review of both merges by Codex `gpt-6.2-sol` at high effort, read-only:
+  no regression from either merge; the refined code, the records
+  identifier and their tests survive; the ladder's code is master's. One
+  finding in session 121's code (`9cc08eb`), left for session 121, whose
+  code is final: `--collection-files` checks a listed record's header
+  only, so a record with a valid header and a truncated payload passes
+  `Collection::open`, the index build counts it missing, and `stats`,
+  `sweep` or `scan` can finish on fewer files than the frozen list (the
+  panel refuses missing records).
