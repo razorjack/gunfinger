@@ -24,7 +24,8 @@ use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::render::{self, Encoding, Playback, Recipe, encode, limited, render_samples};
 use crate::rng::Rng;
 use crate::robust::{
-    HIGH_PASS_1K, RAMP, SKIP_SECONDS, beatmatched_partner, clipped, mixed, ramp, skip, with_noise,
+    BROADCAST, HIGH_PASS_1K, RAMP, SKIP_SECONDS, beatmatched_partner, clipped, mixed, ramp, skip,
+    with_noise,
 };
 use crate::sweep::EXCERPT_SECONDS;
 
@@ -89,6 +90,8 @@ pub enum Condition {
     Control,
     Clipping,
     HighPass,
+    /// `robust`'s compressors and limiter (brief 115).
+    Broadcast,
     Blend {
         partner_db: i32,
     },
@@ -129,6 +132,7 @@ impl Condition {
             "control" => Some(Condition::Control),
             "clipping-12db" => Some(Condition::Clipping),
             "high-pass-1khz" => Some(Condition::HighPass),
+            "broadcast" => Some(Condition::Broadcast),
             "pitch-ride-2pct" => Some(Condition::PitchRide),
             "needle-skip-2s" => Some(Condition::NeedleSkip),
             _ => level("blend-", "db")
@@ -147,7 +151,7 @@ impl Condition {
         };
         parsed.ok_or_else(|| {
             format!(
-                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names)"
+                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names)"
             )
         })
     }
@@ -157,6 +161,7 @@ impl Condition {
             Condition::Control => String::from("control"),
             Condition::Clipping => String::from("clipping-12db"),
             Condition::HighPass => String::from("high-pass-1khz"),
+            Condition::Broadcast => String::from("broadcast"),
             Condition::Blend { partner_db } => format!("blend-{partner_db}db"),
             Condition::Beatmatched { partner_db } => format!("beatmatched-{partner_db}db"),
             Condition::PitchRide => String::from("pitch-ride-2pct"),
@@ -463,7 +468,11 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
                 skip(&longer)
             }
             condition => {
-                let filter = (condition == Condition::HighPass).then_some(HIGH_PASS_1K);
+                let filter = match condition {
+                    Condition::HighPass => Some(HIGH_PASS_1K),
+                    Condition::Broadcast => Some(BROADCAST),
+                    _ => None,
+                };
                 render_samples(&main, start, EXCERPT_SECONDS, playback, filter)?
             }
         };
@@ -706,6 +715,7 @@ mod tests {
             "control",
             "clipping-12db",
             "high-pass-1khz",
+            "broadcast",
             "blend--6db",
             "blend-0db",
         ] {

@@ -9,14 +9,15 @@
 //!
 //! Event points are stored as the ladder engine's peaks are (`store`), in
 //! a store of their own: the step in `Peak::frame`, the bin in `Peak::bin`
-//! (both whole numbers: version 0 keeps the papers' integer coordinates),
-//! the level in `Peak::magnitude`.
+//! (both whole numbers in version 0, which keeps the papers' integer
+//! coordinates; refined between them under `Refinement::Parabola`), the
+//! level in `Peak::magnitude`.
 
 use std::ops::Range;
 
-use super::profile::Profile;
+use super::profile::{MAX_OFFSET, Profile, Refinement};
 use super::transform::{Transform, step_count};
-use crate::peaks::{MAGNITUDE_STEPS_PER_DB, Peak};
+use crate::peaks::{BIN_STEPS, FRAME_STEPS, MAGNITUDE_STEPS_PER_DB, Peak, vertex_offset};
 
 /// Added to a level in dB against a full-scale sinusoid to give the
 /// stored magnitude, which the store keeps from -20 to 107.5: levels from
@@ -24,7 +25,8 @@ use crate::peaks::{MAGNITUDE_STEPS_PER_DB, Peak};
 pub const LEVEL_ORIGIN_DB: f32 = 100.0;
 
 /// The event points of `samples` in the time steps `steps`, ordered by
-/// step and then by bin: those whose tile is centred in `steps`, wherever
+/// whole step and then by whole bin (`by_whole_place`): those whose tile
+/// is centred in `steps`, wherever
 /// the refinement moves them. Only the steps their tiles reach are
 /// analysed, so audio can be analysed a stretch at a time, and the
 /// stretches' points together are the whole's.
@@ -40,8 +42,21 @@ pub fn extract_events_in(
     let mut picker = EventPicker::new(profile, first, steps);
     transform.for_each_step(samples, first..end, |energies| picker.push(energies));
     let mut events = picker.finish();
-    events.sort_by(|a, b| a.frame.total_cmp(&b.frame).then(a.bin.total_cmp(&b.bin)));
+    events.sort_by(by_whole_place);
     events
+}
+
+/// The order of event points: by whole step, then by whole bin, as version
+/// 0's points are ordered, so that a refined point's offsets never change
+/// which point comes first and with it which triplets a quota keeps; then
+/// by the refined place.
+pub fn by_whole_place(a: &Peak, b: &Peak) -> std::cmp::Ordering {
+    a.frame
+        .round()
+        .total_cmp(&b.frame.round())
+        .then(a.bin.round().total_cmp(&b.bin.round()))
+        .then(a.frame.total_cmp(&b.frame))
+        .then(a.bin.total_cmp(&b.bin))
 }
 
 /// Streams steps through a ring just tall enough for one tile.
@@ -63,8 +78,10 @@ impl<'p> EventPicker<'p> {
     /// A picker whose first step pushed is `first`: step 0, or
     /// `wanted.start - tile_steps`.
     fn new(profile: &'p Profile, first: usize, wanted: Range<usize>) -> Self {
-        // The refinement reads two steps either side of a point.
+        // The move reads two steps either side of a point, the refinement
+        // below the grid three.
         debug_assert!(profile.tile_steps >= 2);
+        debug_assert!(profile.refinement == Refinement::Whole || profile.tile_steps >= 3);
         EventPicker {
             profile,
             floor_energy: 10.0_f32.powf(profile.floor_db / 10.0),
@@ -118,9 +135,13 @@ impl<'p> EventPicker<'p> {
                 // A neighbour's own energy is below the point's, and may
                 // be below the floor; the floor is the least level kept.
                 let level = (10.0 * energy.log10()).max(self.profile.floor_db);
+                let (step_offset, bin_offset) = match self.profile.refinement {
+                    Refinement::Whole => (0.0, 0.0),
+                    Refinement::Parabola => self.below_the_grid(step, bin),
+                };
                 self.events.push(Peak {
-                    frame: step as f64,
-                    bin: bin as f32,
+                    frame: step as f64 + f64::from(step_offset),
+                    bin: bin as f32 + bin_offset,
                     magnitude: quantise(level + LEVEL_ORIGIN_DB, MAGNITUDE_STEPS_PER_DB),
                 });
             }
@@ -179,6 +200,35 @@ impl<'p> EventPicker<'p> {
             }
         }
         best
+    }
+
+    /// The offsets in steps and in bins of the vertex of the parabola
+    /// through the logarithms of the 3 x 3 sums at `(step, bin)` and its two
+    /// neighbours along each axis, as the ladder refines its peaks
+    /// (`peaks::vertex_offset`), within `MAX_OFFSET` and kept to the
+    /// store's 1/64. Along an axis whose neighbour lies beyond the grid or
+    /// the audio, or whose parabola is not concave (its vertex a minimum,
+    /// where the 3 x 3 move stopped beside a larger sum), the offset is 0.
+    fn below_the_grid(&self, step: i64, bin: i64) -> (f32, f32) {
+        let level = |step: i64, bin: i64| {
+            self.energy(step, bin)
+                .map(|_| 10.0 * self.mix(step, bin).max(f32::MIN_POSITIVE).log10())
+        };
+        let offset = |before: Option<f32>, after: Option<f32>, steps_per_unit: f32| {
+            let (Some(before), Some(middle), Some(after)) = (before, level(step, bin), after)
+            else {
+                return 0.0;
+            };
+            if before - 2.0 * middle + after >= 0.0 {
+                return 0.0;
+            }
+            let offset = vertex_offset(before, middle, after).clamp(-MAX_OFFSET, MAX_OFFSET);
+            quantise(offset, steps_per_unit).clamp(-MAX_OFFSET, MAX_OFFSET)
+        };
+        (
+            offset(level(step - 1, bin), level(step + 1, bin), FRAME_STEPS),
+            offset(level(step, bin - 1), level(step, bin + 1), BIN_STEPS),
+        )
     }
 
     /// The sum of the energies at a place and its eight neighbours, which
@@ -242,6 +292,89 @@ mod tests {
             .iter()
             .map(|event| (event.frame as u32, event.bin as u32))
             .collect()
+    }
+
+    /// One Hann-shaped burst of `seconds` long centred at a step and a bin
+    /// that need not be whole.
+    fn burst_between(step: f64, bin: f64, seconds: f64) -> Vec<f32> {
+        let rate = f64::from(SMALL.sample_rate);
+        let length = 0.3 * rate;
+        let centre = step * SMALL.step as f64;
+        let frequency = SMALL.frequency(bin);
+        (0..(seconds * rate) as usize)
+            .map(|n| {
+                let offset = n as f64 - centre;
+                if offset.abs() < length / 2.0 {
+                    let window = 0.5 + 0.5 * (2.0 * PI * offset / length).cos();
+                    (0.5 * window * (2.0 * PI * frequency * offset / rate).cos()) as f32
+                } else {
+                    0.0
+                }
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_refined_point_lies_between_bins_where_its_tone_does_and_rounds_to_version_0s() {
+        let refined = Profile {
+            refinement: Refinement::Parabola,
+            ..SMALL
+        };
+        let transform = Transform::new(&SMALL);
+        for (step, bin) in [(100.0, 60.3), (100.4, 60.0), (100.0, 59.75), (99.7, 70.45)] {
+            let samples = burst_between(step, bin, 2.0);
+            let whole = extract_events_in(&samples, &SMALL, &transform, 0..usize::MAX);
+            let fine = extract_events_in(&samples, &refined, &transform, 0..usize::MAX);
+
+            assert_eq!(whole.len(), 1);
+            assert_eq!(fine.len(), 1);
+            let (whole, fine) = (whole[0], fine[0]);
+            assert_eq!(fine.frame.round(), whole.frame);
+            assert_eq!(fine.bin.round(), whole.bin);
+            assert_eq!(fine.magnitude, whole.magnitude);
+            assert!((fine.bin - whole.bin).abs() <= MAX_OFFSET);
+            assert!((fine.frame - whole.frame).abs() <= f64::from(MAX_OFFSET));
+            assert_eq!((fine.bin * BIN_STEPS).fract(), 0.0);
+            assert_eq!((fine.frame * f64::from(FRAME_STEPS)).fract(), 0.0);
+            // Within a tenth of a bin and of a step of the tone.
+            assert!(
+                (f64::from(fine.bin) - bin).abs() < 0.1,
+                "{bin}: {}",
+                fine.bin
+            );
+            assert!((fine.frame - step).abs() < 0.1, "{step}: {}", fine.frame);
+        }
+    }
+
+    #[test]
+    fn points_are_ordered_by_whole_place_whatever_their_offsets() {
+        let peak = |frame: f64, bin: f32| Peak {
+            frame,
+            bin,
+            magnitude: 60.0,
+        };
+        let mut events = [
+            peak(100.0 - 1.0 / 64.0, 80.0),
+            peak(100.0 + 1.0 / 64.0, 40.0),
+            peak(99.0 + 31.0 / 64.0, 10.0),
+            peak(100.0, 40.0 - 31.0 / 64.0),
+        ];
+
+        events.sort_by(by_whole_place);
+
+        let places: Vec<(f64, f32)> = events
+            .iter()
+            .map(|event| (event.frame, event.bin))
+            .collect();
+        assert_eq!(
+            places,
+            [
+                (99.0 + 31.0 / 64.0, 10.0),
+                (100.0, 40.0 - 31.0 / 64.0),
+                (100.0 + 1.0 / 64.0, 40.0),
+                (100.0 - 1.0 / 64.0, 80.0),
+            ]
+        );
     }
 
     #[test]

@@ -1139,11 +1139,7 @@ mod tests {
     const PROFILE: Profile = Profile::VERSION_0;
 
     fn point(step: u32, bin: u16) -> EventPoint {
-        EventPoint {
-            step,
-            bin,
-            level: -20.0,
-        }
+        EventPoint::whole(step, bin, -20.0)
     }
 
     #[test]
