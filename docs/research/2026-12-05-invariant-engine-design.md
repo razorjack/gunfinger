@@ -1211,3 +1211,50 @@ indexes must sit in memory. The schedule left the tree (`bb5ae19` holds
 it). A cheaper first pass, or one that names fewer rungs per window
 (the margin of 3 rungs gives up to 14 rungs per detection), would be a new
 registration on data these runs did not use.
+## 30. The second record under a blend (session 120)
+
+Under a blend the invariant engine keeps a sixth of a record's true
+hits (0340, 0411, 0441), and the quieter record is where both engines
+miss most. An anchor's partners are the two loudest event points of its
+box, so under a blend they are often the louder record's. Once the
+first record is found with its place and speed, its own event points
+are in the store: mapped into the query and taken out, they free those
+partner slots, and the triplets formed again from what remains can be
+searched by themselves. Neither the store nor the audio changes, which
+is how this differs from the ladder's `--second-records` (a second
+record of a file in the index, 0288-0289) and from `identify --under`
+(the first record's audio taken out of the query, ADR 0025, 0283-0284).
+
+At the true places, on the screening's seen blends, taking the louder
+record's points out raised the quieter record's true hits by 18% at
+0 dB, 35% at -6 dB and 51% at -10 dB, at a cost of 2-8% of its own
+found points; it cannot bring back a maximum the louder record hides,
+and only 37%, 21% and 14% of the quieter record's points survive as
+maxima at those levels (0620). As built, the second pass maps a
+confident detection's stored points through each window's own line of
+its chain (turntable lines shift the bins, key-locked lines do not),
+marks the query points within 2 steps and 1 bin, forms the triplets
+again without them, searches only the windows whose triplets changed,
+and levels its detections by themselves under the same rule; its own
+file is left out, and other uploads of it count as the first record
+again.
+
+On 427 new recordings at NAS scale (0621, 0622) it failed its gain on
+the registered primary, the base (quota 40 under the union): both
+records of an equal-level blend were found in 4 more of 200 queries
+(bar 8), and in 6 more of 600 over 0, -6 and -10 dB (bar 10). Version 1
+under the union, the secondary, passed every bar (14 and 23, in 14
+pairs). Neither changed a first-pass answer or added a wrong or related
+detection in any arm, including after a wrong or related first record.
+Version 1's first pass also finds more of each blend than the base's
+(the louder record in 39 and 36 of 100 equal-level blends against 28
+and 28), which an inference from 0441 explains: under a blend the
+base's true hits are 1.42 times version 1's while its rule asks for
+twice as many.
+The bound overstated the gain because it took every quieter record at
+the louder record's true place: the second pass runs only where the
+first pass is confident, which at 0 dB is a third of the blends, and
+where it runs the quieter record usually has too few hits to begin
+with. On the three development mixes (seen) it EXP0623. The code left
+the tree (it is in `3cb5bbe`); the panel's partner of its own arm stays
+in the harness.

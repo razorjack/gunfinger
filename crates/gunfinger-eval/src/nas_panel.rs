@@ -64,6 +64,13 @@ pub struct PanelExcerpt {
 pub struct Partner {
     pub asset: String,
     pub start_seconds: f64,
+    /// The partner's own arm when it differs from the excerpt's (brief
+    /// 120: a blend with one of its two records left out), with its
+    /// cluster, checked as an excerpt's is.
+    #[serde(default)]
+    pub arm: Option<Arm>,
+    #[serde(default)]
+    pub cluster_members: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -452,42 +459,35 @@ impl Panel {
                     excerpt.number
                 ));
             }
-            if excerpt.arm.left_out() {
-                if !excerpt.cluster_members.contains(&excerpt.asset) {
-                    return Err(format!(
-                        "excerpt {position} ({:?}) lists no cluster holding its file",
-                        excerpt.arm
-                    ));
-                }
-                for member in &excerpt.cluster_members {
-                    if !member.starts_with(OTHER_LIBRARY_PREFIX) {
-                        return Err(format!(
-                            "excerpt {position} ({:?}) is of a cluster holding {member}, which is not the collection's and stays in the index",
-                            excerpt.arm
-                        ));
-                    }
-                    if indexed.contains(member) && !self.excluded.contains(member) {
-                        return Err(format!(
-                            "excerpt {position} ({:?}) is of a cluster whose file {member} the index keeps",
-                            excerpt.arm
-                        ));
-                    }
-                }
-            }
-            let mut files = vec![excerpt.asset.as_str()];
+            // Each file played, its arm, and the cluster checked with it: the
+            // excerpt's, and a partner's of its own arm.
+            let mut files = vec![(
+                excerpt.asset.as_str(),
+                excerpt.arm,
+                Some(excerpt.cluster_members.as_slice()),
+            )];
             match &excerpt.partner {
-                Some(partner) => files.push(&partner.asset),
+                Some(partner) => files.push(match partner.arm {
+                    Some(arm) => (
+                        partner.asset.as_str(),
+                        arm,
+                        Some(partner.cluster_members.as_slice()),
+                    ),
+                    None => (partner.asset.as_str(), excerpt.arm, None),
+                }),
                 None if blends => {
                     return Err(format!("excerpt {position} has no partner for the blend"));
                 }
                 None => {}
             }
-            for file in files {
+            for (file, arm, cluster) in files {
+                if let (true, Some(members)) = (arm.left_out(), cluster) {
+                    self.check_left_out(position, arm, file, members, indexed)?;
+                }
                 let left_out = self.excluded.contains(file);
-                if excerpt.arm.left_out() != left_out {
+                if arm.left_out() != left_out {
                     return Err(format!(
-                        "excerpt {position} ({:?}) plays {file}, which the index {}",
-                        excerpt.arm,
+                        "excerpt {position} ({arm:?}) plays {file}, which the index {}",
                         if left_out { "leaves out" } else { "keeps" }
                     ));
                 }
@@ -496,6 +496,36 @@ impl Panel {
                         "excerpt {position} plays {file}, which the collection does not index"
                     ));
                 }
+            }
+        }
+        Ok(())
+    }
+
+    /// Refuses a left-out cluster (`members`, holding `file`) that keeps a
+    /// file in the index.
+    fn check_left_out(
+        &self,
+        position: usize,
+        arm: Arm,
+        file: &str,
+        members: &[String],
+        indexed: &BTreeSet<String>,
+    ) -> Result<(), String> {
+        if !members.iter().any(|member| member == file) {
+            return Err(format!(
+                "excerpt {position} ({arm:?}) lists no cluster holding {file}"
+            ));
+        }
+        for member in members {
+            if !member.starts_with(OTHER_LIBRARY_PREFIX) {
+                return Err(format!(
+                    "excerpt {position} ({arm:?}) is of a cluster holding {member}, which is not the collection's and stays in the index"
+                ));
+            }
+            if indexed.contains(member) && !self.excluded.contains(member) {
+                return Err(format!(
+                    "excerpt {position} ({arm:?}) is of a cluster whose file {member} the index keeps"
+                ));
             }
         }
         Ok(())
@@ -908,6 +938,8 @@ mod tests {
             partner: Some(Partner {
                 asset: partner.to_owned(),
                 start_seconds: 40.0,
+                arm: None,
+                cluster_members: Vec::new(),
             }),
             cluster_members: vec![asset.to_owned()],
         }
@@ -1261,6 +1293,29 @@ mod tests {
                 .unwrap_err()
                 .contains("lists no cluster")
         );
+    }
+
+    /// Brief 120: a blend with one record left out names the partner's own
+    /// arm and cluster, which is checked as an excerpt's.
+    #[test]
+    fn a_partner_of_its_own_arm_is_checked_with_its_cluster() {
+        let all = indexed(&[A, B, C]);
+        let with_partner = |arm: Arm, members: &[&str]| {
+            let mut louder = excerpt(0, Arm::Present, A, B);
+            if let Some(partner) = louder.partner.as_mut() {
+                partner.arm = Some(arm);
+                partner.cluster_members = members.iter().map(ToString::to_string).collect();
+            }
+            louder
+        };
+        let good = panel(&[B, C], vec![with_partner(Arm::Absent, &[B, C])]);
+        assert_eq!(good.check(&all), Ok(()));
+        let kept = panel(&[B], vec![with_partner(Arm::Absent, &[B, C])]);
+        assert!(matches!(kept.check(&all), Err(error) if error.contains("the index keeps")));
+        let unlisted = panel(&[B], vec![with_partner(Arm::Absent, &[])]);
+        assert!(matches!(unlisted.check(&all), Err(error) if error.contains("lists no cluster")));
+        let present = panel(&[B], vec![with_partner(Arm::Present, &[B])]);
+        assert!(matches!(present.check(&all), Err(error) if error.contains("leaves out")));
     }
 
     #[test]
