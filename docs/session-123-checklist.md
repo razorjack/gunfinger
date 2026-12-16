@@ -8,5 +8,5 @@
 - [x] Step 4: the cost (0654)
 - [x] Step 5: the recommendation and the NAS registration for a later session (0655)
 - [x] Review 2 (the protocol scorer) before its numbers are used (D8)
-- [ ] Design note section 33, roadmap, decisions queue, notes, status
-- [ ] Numbers review; fmt, clippy, tests of both crates; WORK-DONE
+- [x] Design note section 33, roadmap, decisions queue, notes, status
+- [x] Numbers review; fmt, clippy, tests of both crates; WORK-DONE

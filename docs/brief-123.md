@@ -95,7 +95,7 @@ conservative option, write it down here and continue.
   coded: a probe (`work/s123/probe/time-probe.txt`, its diff beside it;
   synthetic Hann bursts at 20 sub-step places and five bins, not
   committed) places a burst's time by the plain parabola on pooled values
-  within 0.013 step RMS for bursts of 300 and 60 ms and 0.014 for 30 ms
+  within 0.013, 0.014 and 0.014 step RMS for bursts of 300, 60 and 30 ms (corrected by the numbers review)
   (single analyses: 0.013, 0.014, 0.021), while the winner's offset alone
   is quantised to a third of a step (RMS about 0.096 step). The pair's
   identifier is `... q=brown/36 upper=pooled-3 ... refine=parabola`.

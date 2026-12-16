@@ -10,7 +10,7 @@
 | base, sweep 2212 (720) | identical | identical, 720 searches |
 | this build's base against session 121's, sweeps 2212 and 2213 at both speed sets (2,400); its pooled-3 at the half-bin speeds of 2212 (480) | identical | (no chains in session 121's) |
 
-- **The format's answer: yes.** Every comparison run is identical, 4,336 searches in all (the table's rows), with every detection's chain where both runs kept one. This is what construction predicts (0650): a refined point is the whole point moved by less than half a step and a bin, at the same level and in the same order, and the engine reads every stored place as its rounded step and bin; the core test checks it for version 0's front end and pooled-3 on a synthetic track.
+- **The format's answer: yes.** Every comparison run is identical, 4,336 searches in all (the table's rows), with every detection's chain where both runs kept one. This is what construction predicts (0650): a refined point is the whole point moved by less than half a step and a bin, at the same level and in the same order, and the engine reads every stored place as its rounded step and bin; the core test checks it on a synthetic track for the tests' small profile with one analysis and pooled-3; the reports above check version 0's settings.
 - **What it means for the NAS store.** A store of refined pooled places can serve pooled-3 (with `--invariant-refined-records`) and the pair (without), so the choice between them need not be made before the store is built. `invariant-nas` takes `--invariant-front-end` from this session, so both readings reach the collection's size.
 - **Not run.** `robust` read from the refined stores (D10, D13); the identity there rests on construction and the core test.
 

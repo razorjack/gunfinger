@@ -6151,9 +6151,11 @@ section 33, decisions queue item 15.
    `docs/experiments/data/0651-additivity.py` and
    `0652-score262.py`). Probes (not committed): `work/s123/probe/`.
 4. The protocol was cut to the time under a load near 90 (D10-D14):
-   under the union pooled-3's runs and the base's `robust` and mixes are
-   session 121's (identical builds, D14); refined's 262-track arm and
-   seed 2213 for the pair were not run.
+   under the union pooled-3's `robust` and three of its sweeps, and the
+   base's `robust` and mixes, are session 121's (identical builds, D14);
+   pooled-3's half-bin sweep 2212 and mixes 2215 are this session's.
+   Refined's 262-track arm was not run; the pair's seed 2213 was stopped
+   unfinished and is not used.
 5. For session 119: the pair is not a candidate tonight (AU3 failed,
    0651); what it would need is in 0655. Seeds 2230-2239 are unused; no
    panel was drawn, so the ledger gains nothing.
@@ -6174,6 +6176,11 @@ section 33, decisions queue item 15.
   code, the screening's scorer and the registration; 7 findings, all
   taken, D5), review 2 (the protocol's scorer; 6 findings, all taken,
   D8) and the numbers review before the final commit (experiments
-  against the reports). After review 2 the scorer gained three fixes of
+  against the reports; 11 findings, all taken: two increments' rounding,
+  the low-pass product within 0.02 points rather than exact, shares of
+  the product's gain, indexed sweep queries, which runs are whose, the
+  core test's small profile, the one-FFT saving of 4-10%, the short-frame
+  probe's FFTs, CPU seconds with system time, the panel's control
+  condition, a timing in D2). After review 2 the scorer gained three fixes of
   its own: chain files compared as sorted lines, the longest arm prefix,
   and session 121's reports read only where D14 allows.

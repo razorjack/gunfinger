@@ -1164,16 +1164,16 @@ invariant engine can get.
   parabola places a burst as precisely as on one analysis (0650).
 - In true hits per second the two compose almost multiplicatively on 48
   recordings: +43.6% at the half-bin speeds and +59.5% under the
-  high-pass against the base, 0.96 and 0.97 of the product (0651). The
+  high-pass against the base, 0.96 and 0.97 of the product's gain (0651). The
   registered bar AU3 failed on the 2 kHz low-pass alone, where pooled-3
   loses 2.3% by itself; by the registration the pair does not add up.
 - At 262 tracks under the union the pair answers 1,904 of 2,600 `robust`
   queries, 24 more than pooled-3 (+34, -10) and 77 more than the base,
-  one more mix play, and every sweep query, with no error added or
+  one more mix play, and every indexed sweep query, with no error added or
   dropped in either direction (0652). The registered Q1 failed for want
   of room: every arm answers all of sweep 2212's half-bin queries.
 - A store of refined places serves a profile with whole places with
   identical results (`--invariant-refined-records`, 0650, 0653), so the
   next NAS store can hold refined pooled places and serve both
   (decisions queue item 15). The analysis costs pooled-3's; identical
-  output saves about 10% (0654). No default changed.
+  output saves 4-10% (0654). No default changed.

@@ -1139,10 +1139,10 @@ third of a step either way (0650).
 In true hits per second the two compose almost exactly multiplicatively
 (0651; 48 recordings): +43.6% at the half-bin speeds against a product of
 +45.2%, +59.5% under the high-pass against +61.2%, +19.2% clean
-whole-bin, 0.88-1.09 of the product in every group. The registered bar
+whole-bin; the pair's gain is 0.88-1.09 of the product's gain in every group. The registered bar
 that the pair keep 98% of the better single in every other group failed
 on the 2 kHz low-pass alone, where pooled-3 loses 2.3% by itself and the
-pair is exactly the product.
+pair is the product to within 0.02 points.
 
 The store's format: a refined point is the whole point moved by less
 than half a step and a bin, at the same level and in the same order, and
@@ -1158,9 +1158,9 @@ more `robust` queries than pooled-3 under the union (1,904 of 2,600;
 +34, -10), most at speed 0.95, whose shift falls a third of a bin off
 the grid, and one more mix play, with no confident wrong answer and no
 unresolved file pair added or dropped. The half-bin sweeps leave no
-room at this size: every arm answers all of them.
+room at this size: every arm answers all of their indexed queries.
 
-The analysis' cost is pooled-3's, about 2.5-2.9 times the base's. With
-identical event points one FFT per step saves about 10%; a 512-sample
+The analysis' cost is pooled-3's, about 2.5-3.0 times the base's. With
+identical event points one FFT per step saves 4-10%; a 512-sample
 frame for the bins from 880 Hz would make pooled-3 about as cheap as the
 base but changes 0.5% of points, so it is a front end of its own (0654).
