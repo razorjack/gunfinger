@@ -139,6 +139,7 @@ that holds it.
 - "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
 - "Session 117" (2026-12-16): which triplets the reference keeps, under equalisers and filters: the high-pass hits are lost before the quota (1.16 times with every candidate); an upper zone and an upper reserve fail the screening. `this file`
+- "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 
 ## Session 70
 
@@ -6109,3 +6110,70 @@ With build `s117-final` (commit `4f77b48`, digest in
   numbers before the final commit). No fallback was needed.
 - `s117-a` and the development screening were deleted; `s117-b` and
   `s117-final` are kept.
+
+## Session 123
+
+2026-12-16, branch `s123-pooled-and-refined` from `s121-upper-octaves`
+at `16346b4`. Brief `docs/brief-123.md` (decisions D1-D14), checklist
+`docs/session-123-checklist.md`, experiments 0650-0655, design note
+section 33, decisions queue item 15.
+
+### What changed in the tree
+
+- Session 115's refinement (`3c66ca3`'s engine and harness parts:
+  `Refinement`, the parabola below the grid, the refined hash fields,
+  the index's refinement check, `refined` and `variant::profile_of`) on
+  session 121's branch beside `Upper::PooledSteps`. Left out on purpose:
+  `nas_panel.rs`'s `broadcast` and `refined_panel.py`, which session
+  115's branch keeps in its net change (D1). `Upper::LongerAtoms` stays
+  for session 121's branch to remove.
+- `--invariant-refined-records` (opt-in, `front_end::records_id`): a
+  profile with whole places reads its refined twin's records, rounding
+  each place; writing still uses the profile's own identifier.
+- `invariant-nas` takes `--invariant-front-end` (with `--invariant-rule`
+  where it levels detections; `levels_invariant_detections`), so a
+  pooled store of the collection can be searched; a refined profile
+  with a tile under +-3 steps is refused (`front_end::check`).
+- `lost_points.rs`: clippy's semicolon (session 121 has the same change
+  uncommitted). `peaks::vertex_offset` is `pub(crate)` (from `3c66ca3`);
+  nothing of the ladder's behaviour changes.
+
+### Handoff
+
+1. Stores: `work/invariant/peaks-262-pooled-3-refined` (265 records,
+   identifier `... upper=pooled-3 ... refine=parabola`, 27 MB; build
+   `s123-a`, log `work/s123/logs/store-262.log`). Read only from now on.
+2. Builds: `work/bin/s123-a` (the store) and `work/bin/s123-b` (every
+   scored run; the code of `5e25e68`).
+3. Scored data: `work/s123/screen-S`, `screen-C` (0651), `work/s123/w262`,
+   `wid`, `wid2` and `chains/` (0652, 0653); the scorers
+   `work/s123/additivity.py` and `score262.py` (copied to
+   `docs/experiments/data/0651-additivity.py` and
+   `0652-score262.py`). Probes (not committed): `work/s123/probe/`.
+4. The protocol was cut to the time under a load near 90 (D10-D14):
+   under the union pooled-3's runs and the base's `robust` and mixes are
+   session 121's (identical builds, D14); refined's 262-track arm and
+   seed 2213 for the pair were not run.
+5. For session 119: the pair is not a candidate tonight (AU3 failed,
+   0651); what it would need is in 0655. Seeds 2230-2239 are unused; no
+   panel was drawn, so the ledger gains nothing.
+6. For the next NAS store: decisions queue item 15 and 0655.
+
+### Checks and reviews
+
+- At `5e25e68` (the code is unchanged since; later commits are
+  documents and data): `cargo fmt --check`, clippy with `-D warnings`
+  on `gunfinger-core` and `gunfinger-eval` (all targets), `cargo test
+  --release -p gunfinger-core -p gunfinger-eval` (326, 15, 2 and 580
+  passed) and `scripts/test_invariant_protocol.py` green.
+- `regress listening-2026-12-15-linux --strict` was not run: the ladder's
+  code path changes only by `peaks::vertex_offset`'s visibility, and the
+  new checks in `commands.rs` act only on invariant commands or when
+  `--invariant-refined-records` is given.
+- Reviews by Codex `gpt-6.2-sol` at high effort, read-only: review 1 (the
+  code, the screening's scorer and the registration; 7 findings, all
+  taken, D5), review 2 (the protocol's scorer; 6 findings, all taken,
+  D8) and the numbers review before the final commit (experiments
+  against the reports). After review 2 the scorer gained three fixes of
+  its own: chain files compared as sorted lines, the longest arm prefix,
+  and session 121's reports read only where D14 allows.

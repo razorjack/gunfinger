@@ -409,6 +409,16 @@ Each session takes the first item it can do without a pending decision.
     under the high-pass; untested directions are more candidates above
     the filter, from steadier top-octave points or a band above 3.5 kHz
     (design note 27).
+    *Session 123 (0650-0655):* refined places on pooled-3's energies
+    compose almost multiplicatively in true hits (+43.6% at the half-bin
+    speeds, +59.5% under the high-pass against the base; 0.96 and 0.97 of
+    the product), but the registered screening failed on the 2 kHz
+    low-pass, pooled-3's own loss (0651); at 262 tracks the pair answers
+    24 more `robust` queries than pooled-3 with no error added or dropped
+    (0652). A store of refined places serves a whole profile with
+    identical results (`--invariant-refined-records`, 0653), so the next
+    NAS store should hold refined pooled places (decisions queue item
+    15); the NAS registration is in 0655.
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14); the
     user's decision on a product use of session 107's joint rule

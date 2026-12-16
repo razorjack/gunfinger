@@ -1,0 +1,34 @@
+condition, speed: pair against pooled-3 (+gains -losses); pooled-3 against base
+aac-48k                0.9500: +1 -0; +1 -1
+aac-48k                1.0300: +0 -0; +2 -0
+beatmatched--6db       0.9500: +1 -0; +1 -1
+beatmatched-0db        0.9500: +1 -1; +2 -0
+beatmatched-0db        1.0300: +1 -0; +1 -0
+blend--6db             0.9500: +0 -0; +2 -0
+blend--6db             1.0300: +0 -0; +1 -0
+blend-0db              0.9500: +1 -0; +2 -0
+blend-0db              1.0300: +0 -0; +1 -0
+broadcast              0.9500: +4 -0; +2 -4
+broadcast              1.0300: +2 -0; +0 -1
+clipping-12db          0.9500: +3 -0; +1 -2
+clipping-12db          1.0300: +1 -2; +3 -1
+combined               0.9500: +2 -0; +0 -1
+combined               1.0300: +0 -1; +0 -0
+echo                   0.9500: +2 -1; +5 -0
+echo                   1.0300: +1 -1; +2 -0
+high-pass-1khz         0.9500: +5 -1; +15 -0
+high-pass-1khz         1.0300: +2 -0; +14 -0
+low-pass-800hz         0.9500: +3 -0; +1 -0
+mp3-32k                0.9500: +0 -0; +2 -0
+opus-24k               0.9500: +0 -1; +0 -0
+pink-noise-snr-0db     0.9500: +0 -0; +1 -0
+pink-noise-snr-0db     1.0300: +0 -0; +1 -0
+pink-noise-snr-10db    0.9500: +2 -0; +1 -0
+pink-noise-snr-10db    1.0300: +0 -1; +1 -0
+speech-insert-8s       0.9500: +1 -1; +0 -0
+telephone              0.9500: +0 -0; +1 -0
+voice-over             0.9500: +1 -0; +0 -0
+wow-0.75hz             0.9500: +0 -0; +1 -0
+by speed, pair against pooled-3: {0.95: (27, 5), 1.03: (7, 5)}
+indexed robust queries 2600 recordings 50
+recordings with a change 25

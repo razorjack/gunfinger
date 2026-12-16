@@ -311,15 +311,11 @@ windows, scaled) and by T3, as in 0641; nothing is derived from it.
   as this session's are). This session's own pooled-3 runs, with chains,
   add A40 or T3-36 where they exist and a second identity check.
 
-## Running now (06:55)
+## Running now (08:25)
 
-- Commit `22cdb09` and later document commits (build `work/bin/s123-b`).
-- tmux `s123-screen`: set C of the screening (log
-  `work/s123/logs/screen-C.log`; then `work/s123/additivity.md`).
-- tmux `s123-qD2` and `s123-qC2` (D13; before them `s123-qD`, `s123-qC`); logs `work/s123/logs/<arm>-<run>.log`,
-  chains in `work/s123/chains/`. Score with `python3 -B
-  work/s123/score262.py` from the main checkout (reviewed, D8).
-- Queue: `work/s123/logs/queue.log`. The scripts skip finished steps,
-  so a stopped queue resumes by running its script again.
-- Probes (not committed): `work/s123/probe/time-probe.*` (D2) and
-  `cost-probe.*` (step 4).
+Nothing. The last two queues (`s123-qD2`: the pair's sweep 2213;
+`s123-qC2`: this build's pooled-3 sweep 2212) were stopped unfinished at
+08:20 and are not used (`work/s123/logs/queue.log`). Scores:
+`docs/experiments/data/0652-score262.txt`; the screening:
+`docs/experiments/data/0651-additivity.md`. Probes (not committed):
+`work/s123/probe/time-probe.*` (D2) and `cost-probe.*` (step 4).

@@ -1153,6 +1153,13 @@ fingerprints from its refined twin's store (`--invariant-refined-records`,
 pair, and the choice between them need not be made before the store is
 built.
 
+At 262 tracks (0652, a protocol cut to the time) the pair answers 24
+more `robust` queries than pooled-3 under the union (1,904 of 2,600;
++34, -10), most at speed 0.95, whose shift falls a third of a bin off
+the grid, and one more mix play, with no confident wrong answer and no
+unresolved file pair added or dropped. The half-bin sweeps leave no
+room at this size: every arm answers all of them.
+
 The analysis' cost is pooled-3's, about 2.5-2.9 times the base's. With
 identical event points one FFT per step saves about 10%; a 512-sample
 frame for the bins from 880 Hz would make pooled-3 about as cheap as the

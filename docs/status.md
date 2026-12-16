@@ -1152,3 +1152,28 @@ invariant engine can get.
   bass kill and the low-pass stay in `event-survival --before-quota`; the panel
   command gains `bass-cut-250hz`, `bass-kill-26db`, `low-pass-2khz` and
   `broadcast`. No default changed.
+
+## 2026-12-16: session 123, refined places with pooled steps, and one store for both readings
+
+Brief `docs/brief-123.md`, checklist `docs/session-123-checklist.md`,
+notes "Session 123"; experiments 0650-0655. On branch
+`s123-pooled-and-refined`, one of tonight's sessions on how far the
+invariant engine can get.
+
+- The refinement runs unchanged on pooled-3's energies; the plain
+  parabola places a burst as precisely as on one analysis (0650).
+- In true hits per second the two compose almost multiplicatively on 48
+  recordings: +43.6% at the half-bin speeds and +59.5% under the
+  high-pass against the base, 0.96 and 0.97 of the product (0651). The
+  registered bar AU3 failed on the 2 kHz low-pass alone, where pooled-3
+  loses 2.3% by itself; by the registration the pair does not add up.
+- At 262 tracks under the union the pair answers 1,904 of 2,600 `robust`
+  queries, 24 more than pooled-3 (+34, -10) and 77 more than the base,
+  one more mix play, and every sweep query, with no error added or
+  dropped in either direction (0652). The registered Q1 failed for want
+  of room: every arm answers all of sweep 2212's half-bin queries.
+- A store of refined places serves a profile with whole places with
+  identical results (`--invariant-refined-records`, 0650, 0653), so the
+  next NAS store can hold refined pooled places and serve both
+  (decisions queue item 15). The analysis costs pooled-3's; identical
+  output saves about 10% (0654). No default changed.
