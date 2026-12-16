@@ -406,6 +406,19 @@ Each session takes the first item it can do without a pending decision.
     skips near either end but failed its error bar by one relative per
     configuration (design note 26). Session 119 decides whether pooling
     enters the composition under its stricter count.
+    *Session 117 (0590-0591):* at quota 40 the high-pass loses its true
+    hits before the quota (half the candidates lose their anchor, a
+    quarter the choice of partners; the quota keeps 3.27 of 3.78 that
+    hash alike), so an index of every candidate gives only 1.16 times
+    the true hits and no re-ranking can add more. An upper zone for
+    partners (+7.6% under the high-pass) and a reserve of 8 upper slots
+    (+1.1%) failed the registered +15% and left the tree (commit
+    `42ee611`); the screening's decomposition, the bass kill and the
+    low-pass stay in `event-survival --before-quota`, and four filtered conditions in
+    the panel command. Re-ranking the same candidates has about 16% headroom
+    under the high-pass; untested directions are more candidates above
+    the filter, from steadier top-octave points or a band above 3.5 kHz
+    (design note 27).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14); the
     user's decision on a product use of session 107's joint rule

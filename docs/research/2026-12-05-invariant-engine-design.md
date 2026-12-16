@@ -1120,3 +1120,54 @@ The ladder misses many of the same skips; its saved detections show
 two two-window detections of one file of the played cluster reaching
 240 hits on 55 of its 75 missed midpoint skips, an upper bound for the
 same pooling there (0583). Nothing in the ladder changed.
+## 27. Which triplets the reference keeps, under equalisers and filters (session 117)
+
+A 1 kHz high-pass leaves the engine about 17% of its clean true hits
+(0441), and on new recordings version 1 under the union answered 44 of
+160 high-pass queries against the ladder's 160 (0512). Two choices of
+version 0's reading (O11, O12) were suspected: the quota ranks triplets
+by summed energy, so the low octaves fill it, and an anchor's two
+loudest partners may lie below the band a filter leaves. Session 117
+followed every reference triplet before the quota to the step that
+loses it, at the base `query-dense+quota-40` and the true alignment
+(0590), and screened two changes of the selection against the base
+(0591), on 0441's 24 recordings with a bass kill and a low-pass at
+2 kHz added.
+
+The decomposition puts the high-pass loss before the quota. Of about 50
+candidates per second of query, 25.3 lose their anchor (19.3 of them in
+the three octaves below 880 Hz, where the filter cuts most), 5.8 a
+partner, 11.8 the choice of partners and 3.0 a field of the hash; the
+quota of 40 then keeps 3.27 of the 3.78 that survive. An index of every
+candidate would give 1.16 times the base's true hits under the
+high-pass (1.20 on clean audio), so no re-ranking of the same
+candidates can add more than 16%; the step from quota 20 to 40 already
+took most of it (version 1 has 2.20 times). The octaves from 880 Hz
+hold 89% of what the high-pass keeps, and the top octave loses a third
+of its anchors on clean audio as well. A bass kill loses few more
+anchors than clean audio (8.74 against 7.04 per second) and changes
+many more choices of partners in the low octaves; it keeps 47% of the
+clean true hits, the low-pass 69%, and nearly every middle window under
+either reaches a third of A58's 116 hits at quota 40 (a diagnostic at
+the true alignment, not a search's detection). Under the high-pass no
+window is empty: windows hold a median of 24-27 true hits, and the
+three windows of 15 of 48 renders sum to 116 or more; the loss is a low
+count, not missing windows.
+
+The two changes, each fixed before the run. An upper zone for partners
+(an anchor at 880 Hz or above takes its two loudest partners from the
+zone; a lower anchor still reaches into it) added 7.6% under the
+high-pass and lost 0.9-3.0% elsewhere; a reserve of 8 of the 40 slots
+for the most energetic triplets wholly at 880 Hz or above added 1.1%,
+and replaced a triplet in 6.4% of the seconds observed. Both together
+equal the zone: under the zone the reserve made no replacement. All
+three failed the registered 15% and left the tree; their code is in
+commit `42ee611`. The postings per second were equal to two decimals;
+the zone read 4.7% more postings per lookup.
+
+Directions for the filters, untested: re-ranking the base's candidates
+has at most 16% headroom under the high-pass, so a larger gain would
+need more matching candidates above the filter, from steadier event
+points in the top octave (session 115's refined points are one test)
+or a band above 3.5 kHz, which needs a new store of event points. For
+the bass kill, a choice of low partners that survives a shelf.

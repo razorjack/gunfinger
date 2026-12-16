@@ -116,7 +116,11 @@ anything else:
    ladder of the same range, with the costs), session 116's
    (`docs/brief-116.md`, `docs/session-116-checklist.md`, experiments
    0580 and up: evidence across a break in a play, and the phase of the
-   windows; `--break-lines`, `--second-grid`);
+   windows; `--break-lines`, `--second-grid`), session 117's
+   (`docs/brief-117.md`, `docs/session-117-checklist.md`, experiments
+   0590 and up: which triplets the reference keeps under equalisers and
+   filters; `event-survival --before-quota`; the variants `upper-zone` and
+   `upper-reserve-N` failed and were removed, commit `42ee611`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
