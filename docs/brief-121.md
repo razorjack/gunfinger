@@ -279,3 +279,28 @@ intended base of session 119 is quota 40 under the union.
   store keeps running, resumable (`work/s121/NAS-STORE-ETA`). Session
   104's refined store took 5.4 hours for the same files. The orchestrating
   thread was told at 06:07.
+- D12 (the store restarted over the cable, 06:40; the thread's request
+  at 06:10). The store was stopped at 06:11 (251 records), and with it
+  this session's protocol and shared-panel runs, which read the corpus
+  library on the same share. Session 119's render ended at 06:14; no
+  process held a file on the share; the automount dropped at 06:30. The
+  store restarted at 06:30 with build `s121-f`: the connection to port
+  445 runs from 192.168.88.250 (the cable). The panel's 581 files come
+  first, then the others in a seeded order (2217); a second writer
+  (6 jobs, nice 15, seed 2218) started at 06:33 because the first is
+  CPU-bound on CPUs 12-15 and 28-31 while the link carries about
+  5 MB/s. Both writers skip a file whose current record exists, and
+  records are written through a rename. Rate 1.12 files per second at
+  06:38: about 9,000 files at the 08:45 freeze, the whole store near
+  16:30. The protocol's queue resumed at 06:33 from its first unfinished
+  run (`base-union-robust-2214`; the killed run's partial cache was
+  deleted), the shared panels at 06:33 from `cand-shared-1`. The panel
+  (0634, amended) searches the frozen list on both systems
+  (`--collection-files`, commit `724633f`, reviewed by Codex gpt-6.2-sol,
+  high: seven findings; fixed: a current record of every listed file is
+  required, reports are named by a digest of the list, saved ladder
+  indexes are refused, `--first` keeps whitespace and names unmatched
+  lines; checked at the freeze instead: every one of the 581 files and
+  every kept relative is in the list, because `--first` orders the
+  queue only; not applicable: a source replaced while it is decoded,
+  since the NAS files do not change during the run).
