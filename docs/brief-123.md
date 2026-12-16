@@ -226,6 +226,28 @@ windows, scaled) and by T3, as in 0641; nothing is derived from it.
   want of room if so; the screening (step 2) carries the half-bin
   question.
 
+- D8 (review 2: Codex `gpt-6.2-sol`, high, of `score262.py`, before any
+  of its numbers were used; six findings, all taken). The identity check
+  compares whole reports (timing fields and the panel's file name left
+  out; the panel's digest compared) and, between this session's runs,
+  the chain files line by line, since `robust` reports keep no
+  detections; the sweep join checks each detection's counted windows
+  against its chain; the `robust` join refuses a chain line of another
+  seed or a second line for one query and reproduces the harness's wrong
+  counts; Q3 is read strictly, every confident detection of another file
+  than the played one's cluster or title in a pair run counting as a
+  confident wrong answer, the sweeps' class (ii) included; in `robust` a
+  same-title credit is counted apart, as the harness does (ADR 0022), and
+  a relation recorded for the blend's partner makes a detection group
+  (c); a mix's detection matching no play is paired with the mix; Q4
+  names the added and dropped pairs; the strangers are group (d) only (in
+  sweeps class (iii)), as 0641 excludes recorded relations; Q2's sweep
+  category pools seeds 2212 and 2213 at the sweep speeds, as Q1 pools the
+  half-bin speeds, with each seed printed beside it. The reviewer found
+  the rules' arithmetic exact and the same for every arm, and noted the
+  base-from-refined `robust` identity run dropped by D6, which is
+  reported as not run.
+
 ## Running now (06:42)
 
 - Commit `5e25e68` (build `work/bin/s123-b`, the same binary as the
