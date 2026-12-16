@@ -141,7 +141,9 @@ pub fn run(
 
     let started = Instant::now();
     let audio = matching.decode_query(&set.audio)?;
-    let detections = matching.search_audio(&index, &audio, ladder, jobs);
+    let detections = crate::chain_windows::labelled(&set.audio, || {
+        matching.search_audio(&index, &audio, ladder, jobs)
+    });
     let wall_seconds = started.elapsed().as_secs_f64();
     let plays: Vec<FoundPlay> = plays::group(&detections)
         .iter()

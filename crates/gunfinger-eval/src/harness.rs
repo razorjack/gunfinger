@@ -134,6 +134,23 @@ pub struct SearchOptions {
     /// and search; `stretches.rs`). Reports do not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub search_work: Option<PathBuf>,
+    /// With scan, mixes or external-mixes and the ladder's matcher: search
+    /// each 10 s window of a query on the rungs the schedule PATH chooses
+    /// for it (a JSON file of the `ladder`'s rungs and of `queries`, each a
+    /// `query`, the audio file searched, its `windows`, each a list of rung
+    /// places or `null` for every rung, and its `proposals`, files with
+    /// their windows), every window it does not list on every rung, and a
+    /// proposal's windows again on every rung where the search finds no
+    /// confident detection of its file there (`rung_schedule.rs`, brief
+    /// 118). Reports go to the usual names, so run it in a scratch `--work`
+    /// directory.
+    #[arg(long, global = true, value_name = "PATH")]
+    pub rung_schedule: Option<PathBuf>,
+    /// With --rung-schedule: write what every scheduled search searched to
+    /// PATH, a new file, one JSON line per search (`rung_schedule.rs`).
+    /// Reports do not change.
+    #[arg(long, global = true, value_name = "PATH", requires = "rung_schedule")]
+    pub rung_work: Option<PathBuf>,
     /// With sweep or scan (either engine) or invariant-nas sweep or scan:
     /// write each detection's place beside it, the query seconds and file
     /// seconds of its first and last aligned hits and its exact speed

@@ -323,7 +323,8 @@ impl Matching {
             .decode_query(path, self.profile().sample_rate)
     }
 
-    /// Like `search`, for audio of the front end's.
+    /// Like `search`, for audio of the front end's, or on the rungs of
+    /// `--rung-schedule` (`rung_schedule`).
     pub fn search_audio(
         &self,
         index: &Index,
@@ -332,6 +333,17 @@ impl Matching {
         jobs: usize,
     ) -> Vec<Detection> {
         let profile = self.profile();
+        if let Some(schedule) = crate::rung_schedule::active() {
+            return crate::rung_schedule::search(
+                schedule,
+                index,
+                audio.signal(),
+                &profile,
+                ladder,
+                jobs,
+                self.options(),
+            );
+        }
         let first = search_signal_with(
             index,
             audio.signal(),

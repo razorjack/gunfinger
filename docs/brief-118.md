@@ -163,3 +163,22 @@ loading apart. Where it differs is written as a decision below.
   search's wall time; the bar uses that bound (the invariant side is
   charged at most), its analysis at its measured seconds, and the
   index's building or loading apart.
+- **D8 (03:35) Review 1** (Codex `gpt-6.2-sol`, high; no fallback
+  needed) of the core mask, the harness option and the schedule script,
+  before the code's commit: six findings, all taken. (1) A proposal was
+  confirmed by a confident detection anywhere between its first and last
+  window; it now needs one that shares time with one of its windows (and
+  the window's end no longer overflows). (2) A mixes report was joined to
+  chain lines by mix name alone; each mix's detections must now equal
+  its chain lines' (`external-mixes`, whose audio may be named otherwise,
+  is not scheduled tonight). (3) `ceiling` let a fitted speed past 1.08
+  alias a key-locked rung; fixed, and its docstring says that a
+  detection's windows are those its span touches. (4) `one-rung` failed
+  on mixes; fixed. D7 already takes loading and decoding from the arm
+  with no rung, not from `one-rung`; the invariant analysis may run on
+  several threads, so its CPU is bounded like its search's (8 times the
+  wall time), and its search CPU is measured as the process CPU less
+  that of a run searching no window (`b3.sh`). (5) A first-pass test now
+  compares a masked search's lines with the whole search's lines of the
+  chosen windows and rungs across block edges (blocks of 1, 2 and 4
+  windows) with key-locked rungs sharing a hop. (6) Two comments fixed.

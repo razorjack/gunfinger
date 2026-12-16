@@ -272,6 +272,7 @@ pub fn search_with_progress(
         ladder,
         jobs,
         options,
+        mask: None,
     };
     search.samples(Signal::Mono(samples), progress).detections()
 }
@@ -304,6 +305,7 @@ pub fn search_signal_with(
         ladder,
         jobs,
         options,
+        mask: None,
     };
     search.samples(signal, |_, _| {}).detections()
 }
@@ -325,6 +327,7 @@ pub fn search_peaks(
         ladder,
         jobs,
         options: Options::default(),
+        mask: None,
     };
     search
         .first_pass(Query::Peaks(peaks), |_, _| {})
@@ -447,6 +450,7 @@ pub fn trace_with(
         ladder,
         jobs,
         options,
+        mask: None,
     };
     let Searched { lines, chained } = search.samples(Signal::Mono(samples), progress);
     let (detections, chains) = chained
@@ -472,13 +476,15 @@ pub fn trace_with(
     }
 }
 
-/// One search of `index` on each rung of `ladder`, on `jobs` threads.
+/// One search of `index` on each rung of `ladder`, on `jobs` threads, or
+/// on the rungs `mask` chooses in each window.
 struct Search<'a> {
     index: &'a Index,
     profile: &'a Profile,
     ladder: &'a [Rung],
     jobs: usize,
     options: Options,
+    mask: Option<&'a RungMask>,
 }
 
 /// A detection with the indexes, in the first pass's lines, of the lines
@@ -508,7 +514,21 @@ impl Search<'_> {
     /// The first pass over audio and, with the second pass, each detection
     /// measured again at its fitted speed, keeping its first-pass chain.
     fn samples(&self, samples: Signal, progress: impl Fn(usize, usize) + Sync) -> Searched {
-        let first = self.first_pass(Query::Samples(samples), progress);
+        let lines = lines::on_ladder(
+            self.index,
+            Query::Samples(samples),
+            self.profile,
+            self.ladder,
+            self.mask,
+            self.jobs,
+            progress,
+        );
+        self.of_lines(samples, lines)
+    }
+
+    /// `samples` from the first pass's distinct lines.
+    fn of_lines(&self, samples: Signal, lines: Vec<Line>) -> Searched {
+        let first = self.chained(lines);
         if !self.options.second_pass {
             return first;
         }
@@ -527,9 +547,15 @@ impl Search<'_> {
             query,
             self.profile,
             self.ladder,
+            self.mask,
             self.jobs,
             progress,
         );
+        self.chained(lines)
+    }
+
+    /// The first pass's detections of its lines.
+    fn chained(&self, lines: Vec<Line>) -> Searched {
         let mut chained = chains::detections(
             &lines,
             self.profile,
@@ -541,6 +567,181 @@ impl Search<'_> {
             lines,
             chained: strongest_per_moment(chained, None),
         }
+    }
+}
+
+/// Which rungs of a ladder each window of query time (`WINDOW_SECONDS`,
+/// counted from the start of the query) is searched on: a harness's
+/// schedule (brief 118). Windows past those it lists are searched on every
+/// rung, or on none.
+#[derive(Clone, Debug, PartialEq)]
+pub struct RungMask {
+    rungs: usize,
+    windows: Vec<Vec<bool>>,
+    rest: bool,
+}
+
+impl RungMask {
+    /// Every window on every rung of a ladder of `rungs` rungs.
+    pub fn every(rungs: usize) -> RungMask {
+        RungMask {
+            rungs,
+            windows: Vec::new(),
+            rest: true,
+        }
+    }
+
+    /// No window on any rung.
+    pub fn none(rungs: usize) -> RungMask {
+        RungMask {
+            rungs,
+            windows: Vec::new(),
+            rest: false,
+        }
+    }
+
+    /// Searches `window` on the rungs whose places in the ladder are
+    /// `chosen`, and no other.
+    pub fn choose(&mut self, window: u32, chosen: impl IntoIterator<Item = usize>) {
+        let row = self.row(window);
+        row.fill(false);
+        for rung in chosen {
+            row[rung] = true;
+        }
+    }
+
+    /// Searches `window` on every rung.
+    pub fn choose_all(&mut self, window: u32) {
+        self.row(window).fill(true);
+    }
+
+    fn row(&mut self, window: u32) -> &mut Vec<bool> {
+        let window = window as usize;
+        if self.windows.len() <= window {
+            let rest = vec![self.rest; self.rungs];
+            self.windows.resize(window + 1, rest);
+        }
+        &mut self.windows[window]
+    }
+
+    pub fn chooses(&self, window: u32, rung: usize) -> bool {
+        self.windows
+            .get(window as usize)
+            .map_or(self.rest, |row| row[rung])
+    }
+
+    /// Whether `window` is searched on every rung.
+    pub fn chooses_all(&self, window: u32) -> bool {
+        self.windows
+            .get(window as usize)
+            .map_or(self.rest, |row| row.iter().all(|&chosen| chosen))
+    }
+
+    /// The pairs of a window and a rung searched among the first `windows`
+    /// windows.
+    pub fn searched(&self, windows: u32) -> u64 {
+        (0..windows)
+            .map(|window| {
+                (0..self.rungs)
+                    .filter(|&rung| self.chooses(window, rung))
+                    .count() as u64
+            })
+            .sum()
+    }
+}
+
+/// A scheduled search's detections and what it searched.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Scheduled {
+    pub detections: Vec<Detection>,
+    /// The windows the query is searched in.
+    pub windows: u32,
+    /// The pairs of a window and a rung the mask chose.
+    pub searched: u64,
+    /// The windows searched again on every rung, at `refill`'s request.
+    pub refilled: Vec<u32>,
+    /// The pairs of a window and a rung that search read.
+    pub searched_again: u64,
+}
+
+/// Searches `signal` on the rungs `mask` chooses in each window, then, if
+/// `refill` names windows of the result that the mask did not search on
+/// every rung, searches those windows again on every rung and measures the
+/// query again from the lines of both: the detections are those of one
+/// search with every rung chosen in those windows (brief 118). With every
+/// rung chosen in every window, the detections are `search_signal_with`'s.
+#[allow(clippy::too_many_arguments)]
+pub fn search_scheduled(
+    index: &Index,
+    signal: Signal,
+    profile: &Profile,
+    ladder: &[Rung],
+    jobs: usize,
+    options: Options,
+    mask: &RungMask,
+    refill: impl FnOnce(&[Detection]) -> Vec<u32>,
+) -> Scheduled {
+    let search = Search {
+        index,
+        profile,
+        ladder,
+        jobs,
+        options,
+        mask: Some(mask),
+    };
+    let windows = lines::windows_of(Query::Samples(signal), profile);
+    let searched = mask.searched(windows);
+    let first = search.samples(signal, |_, _| {});
+    let detections: Vec<Detection> = first
+        .chained
+        .iter()
+        .map(|chained| chained.detection.clone())
+        .collect();
+    let mut refilled: Vec<u32> = refill(&detections)
+        .into_iter()
+        .filter(|&window| window < windows && !mask.chooses_all(window))
+        .collect();
+    refilled.sort_unstable();
+    refilled.dedup();
+    if refilled.is_empty() {
+        return Scheduled {
+            detections,
+            windows,
+            searched,
+            refilled,
+            searched_again: 0,
+        };
+    }
+    let mut again = RungMask::none(ladder.len());
+    for &window in &refilled {
+        again.choose_all(window);
+    }
+    let searched_again = again.searched(windows);
+    let new_lines = lines::on_ladder(
+        index,
+        Query::Samples(signal),
+        profile,
+        ladder,
+        Some(&again),
+        jobs,
+        |_, _| {},
+    );
+    let mut lines: Vec<Line> = first
+        .lines
+        .into_iter()
+        .filter(|line| refilled.binary_search(&line.window).is_err())
+        .chain(new_lines)
+        .collect();
+    // Each window's lines come whole from one search, in `distinct`'s
+    // order, so a stable sort gives the order of one search's.
+    lines.sort_by_key(|line| (line.asset, line.window));
+    let again = search.of_lines(signal, lines);
+    Scheduled {
+        detections: again.detections(),
+        windows,
+        searched,
+        refilled,
+        searched_again,
     }
 }
 
@@ -1014,5 +1215,140 @@ mod tests {
         let joined = joined(detections.clone(), Matcher::Fitted.options());
 
         assert_eq!(joined, detections);
+    }
+
+    /// Two records played one after the other, the first at 1.0 and the
+    /// second at 1.008, and a ladder of five rungs.
+    fn two_plays() -> (Index, Vec<f32>, Vec<Rung>) {
+        let profile = Profile::CURRENT;
+        let rate = profile.sample_rate;
+        let first = test_audio::track(70.0, rate);
+        let second: Vec<f32> = test_audio::track(90.0, rate).into_iter().rev().collect();
+        let index = Index::build(&[
+            test_audio::record("first.wav", &first),
+            test_audio::record("second.wav", &second),
+        ])
+        .unwrap();
+        let mut query = test_audio::played(&first, 1.0, 5.0, 50.0, rate);
+        query.extend(test_audio::played(&second, 1.008, 5.0, 50.0, rate));
+        let ladder: Vec<Rung> = [0.996, 1.0, 1.004, 1.008, 1.012]
+            .map(|speed| Rung::Turntable(SpeedRatio(speed)))
+            .to_vec();
+        (index, query, ladder)
+    }
+
+    fn fitted() -> Options {
+        Matcher::Fitted.options()
+    }
+
+    #[test]
+    fn a_schedule_of_every_rung_finds_what_the_search_finds() {
+        let (index, query, ladder) = two_plays();
+        let profile = Profile::CURRENT;
+        let whole = search_with(&index, &query, &profile, &ladder, 2, fitted());
+        assert!(whole.len() >= 2, "{whole:?}");
+
+        let mask = RungMask::every(ladder.len());
+        let scheduled = search_scheduled(
+            &index,
+            Signal::Mono(&query),
+            &profile,
+            &ladder,
+            2,
+            fitted(),
+            &mask,
+            |_| (0..20).collect(),
+        );
+
+        assert_eq!(scheduled.detections, whole);
+        assert_eq!(scheduled.searched, u64::from(scheduled.windows) * 5);
+        assert!(scheduled.refilled.is_empty());
+        assert_eq!(scheduled.searched_again, 0);
+    }
+
+    #[test]
+    fn windows_left_without_rungs_lose_their_lines() {
+        let (index, query, ladder) = two_plays();
+        let profile = Profile::CURRENT;
+        // The second play's windows (5 to 10): on the fastest rung alone,
+        // one step from its speed, in three of them, and on no rung in the
+        // others.
+        let mut mask = RungMask::every(ladder.len());
+        for window in 5..8 {
+            mask.choose(window, [4]);
+        }
+        for window in 8..11 {
+            mask.choose(window, Vec::new());
+        }
+        let scheduled = search_scheduled(
+            &index,
+            Signal::Mono(&query),
+            &profile,
+            &ladder,
+            1,
+            fitted(),
+            &mask,
+            |_| Vec::new(),
+        );
+        let whole = search_with(&index, &query, &profile, &ladder, 1, fitted());
+        let second = |detections: &[Detection]| {
+            detections
+                .iter()
+                .filter(|detection| detection.asset == AssetId(1))
+                .map(|detection| detection.evidence.windows)
+                .max()
+                .unwrap_or(0)
+        };
+
+        assert!(second(&whole) >= 4, "{whole:?}");
+        assert!(second(&scheduled.detections) < second(&whole));
+        assert_eq!(scheduled.searched, u64::from(scheduled.windows) * 5 - 27);
+    }
+
+    #[test]
+    fn windows_searched_again_give_the_search_of_the_larger_schedule() {
+        let (index, query, ladder) = two_plays();
+        let profile = Profile::CURRENT;
+        let mut mask = RungMask::every(ladder.len());
+        for window in 0..10 {
+            mask.choose(window, [1]);
+        }
+        let mut larger = mask.clone();
+        for window in [6, 7, 8] {
+            larger.choose_all(window);
+        }
+        let search = |mask: &RungMask, refill: Vec<u32>| {
+            search_scheduled(
+                &index,
+                Signal::Mono(&query),
+                &profile,
+                &ladder,
+                2,
+                fitted(),
+                mask,
+                move |_| refill,
+            )
+        };
+
+        let refilled = search(&mask, vec![8, 6, 7, 7]);
+        let once = search(&larger, Vec::new());
+
+        assert_eq!(refilled.detections, once.detections);
+        assert_eq!(refilled.refilled, [6, 7, 8]);
+        assert_eq!(refilled.searched_again, 15);
+        assert!(once.refilled.is_empty());
+    }
+
+    #[test]
+    fn a_mask_chooses_rows_it_lists_and_its_rest_elsewhere() {
+        let mut mask = RungMask::every(3);
+        mask.choose(2, [1]);
+        assert!(mask.chooses(0, 2) && mask.chooses(1, 0) && mask.chooses(9, 1));
+        assert!(mask.chooses(2, 1) && !mask.chooses(2, 0) && !mask.chooses_all(2));
+        assert_eq!(mask.searched(4), 3 + 3 + 1 + 3);
+        let mut none = RungMask::none(3);
+        none.choose_all(1);
+        assert!(!none.chooses(0, 0) && none.chooses_all(1) && !none.chooses(5, 2));
+        assert_eq!(none.searched(4), 3);
     }
 }
