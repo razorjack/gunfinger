@@ -1251,6 +1251,52 @@ it). A cheaper first pass, or one that names fewer rungs per window
 (the margin of 3 rungs gives up to 14 rungs per detection), would be a new
 registration on data these runs did not use.
 
+## 29. The changes that passed, composed and measured beside the ladder (session 119)
+
+Of the night's changes, two had passed their own registered bars:
+pooling across one break (session 116: two segments of lines on either
+side of a skip, a cue jump or a loop, counted together when each side
+and their total reach their settings, 79 and 20 scaled hits) and quota
+40's own rule, A40 or T3-36 (session 122). Refined event points (115),
+the triplet selection (117), the cascade on named rungs (118) and the
+second record (120) had not, and stayed out (0610). Pooling entered the
+harness, opt-in, as `--pool-breaks`; on 183,134 decisions it decided as
+`breaks.py` does, after a fix that makes its sums follow Python's
+compensated summation at a rounding's distance from the threshold
+(0612). `--invariant-rule a40-or-t3-36` names the rule.
+
+The composition C (quota 40, A40 or T3-36, pooling) was registered
+against quota 40 under the union and run once on 485 new recordings at
+NAS scale (0611, 0613). Every gain held: 483 answers gained across the
+150 clusters and none lost, 146, 142 and 133 of 150 midpoint skips,
+cue jumps and loops (pooling), and 69 damaged answers from the rule.
+C answered 1,580 of 2,100 present-arm queries against the ladder's
+1,394, but the three midpoint breaks carry that total (+215): without
+them C trails by 29, and the same 2 s skip at 15 s and at 9 s gives
+each engine 205 of 300. The conditions and their weights are the
+panel's, so the total says nothing about ordinary mixes. C failed one
+bar as registered: pooling named Concord Dawn - Morning Light's ChaseR
+Bootleg on the loop, a pair with no measured record of shared audio,
+which the base already names on the same recording's blend at -6 dB.
+Read per query-file detection, as the scorer was frozen, the pair is
+new and K4 fails; read as recording-file pairs, as the registration's
+words also allow, it is not. The rule alone added no pair without a
+record. On whole mixes C found what the union finds and one play more,
+and no wrong entry; the ladder still found five short plays it missed
+(0614).
+
+Accepting C's confident answers first and leaving the rest to the
+ladder would keep the ladder's leads (high-pass, broadcast, the skip at
+9 s) and add C's: 1,813 of 2,100 on the panel, 6 blends lost where C
+names only the partner, at a charge of 31.5-38.7% of the ladder on the
+development mixes and 53-56% on harder material (0615). The first pass
+alone costs 31% of the ladder, so this does not meet decisions queue
+item 15's criterion. The next research base is quota 40 under A40 or
+T3-36 without pooling, both kept opt-in; whether pooling joins it, for
+its 414 break answers against 15 more relatives' pairs, is the user's
+choice (0616). The ladder's own errors on the absent and relatives arms
+are measured in 0617.
+
 ## 30. The second record under a blend (session 120)
 
 Under a blend the invariant engine keeps a sixth of a record's true

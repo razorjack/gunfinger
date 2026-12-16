@@ -384,6 +384,19 @@ external review (`docs/research/2026-11-05-external-review.md`).
   Nothing in the tree reads them; `3c66ca3` restores the code that
   wrote them. To delete them later: `rm -r` the three directories
   above.
+- *2026-12-16 (session 119, 0610-0616):* quota 40 under A40 or T3-36
+  with pooling (C) was registered on 485 new recordings at NAS scale
+  and answered 1,580 of 2,100 present-arm queries against 1,097 for
+  quota 40 under the union, 1,126 for version 1 and 1,394 for the
+  ladder (the three midpoint breaks give +215 of that lead; without
+  them C trails the ladder by 29). It gained 483 answers, lost none,
+  and added no wrong entry on fresh or development mixes. It failed K4
+  as registered on one new pooled detection of a pair with no record
+  of shared audio, which the base names on another condition (0613).
+  The rule alone added 69 damaged answers and no such pair. **Since
+  then:** quota 40 under A40 or T3-36 without pooling is the next
+  research base, opt-in; no default changes until the user decides
+  this item (0616). Pooling is item 16.
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 
@@ -469,6 +482,10 @@ external review (`docs/research/2026-11-05-external-review.md`).
   quota 40 if item 12 is adopted; version 1's T3-44 lies at its
   strangers, and D4's setting for it (A54 alone) would cost 4.7% of
   its present answers on the seen panels.
+  *2026-12-16 (session 119, 0613, 0616):* on 485 new recordings
+  A40 or T3-36 on quota 40 again added only answers (69 damaged ones,
+  none lost) and made no confident pair without a record of shared
+  audio, which supports stating the rule per quota as above.
 
 ### 15. The invariant engine as the ladder's first pass (sketch, since 2026-12-16)
 
@@ -503,6 +520,41 @@ external review (`docs/research/2026-11-05-external-review.md`).
   pay for a second store, a second index and its memory. A proposed criterion for reopening:
   a first pass that costs well under a fifth of the ladder's search,
   registered on data these runs did not use.
+- *2026-12-16 (session 119, 0615):* another order, estimated from
+  saved reports: the composed candidate's confident answers accepted
+  first and the ladder searching only what they leave. On the panel's
+  present arm it would answer 1,813 of 2,100 queries against the
+  ladder's 1,394, losing 6. It would lose 5 short plays of fresh mixes
+  and keep every development line. The estimated charge is 31.5-38.7%
+  of the ladder on the development mixes and 53-56% on harder material.
+  The first pass alone costs 31%, so the criterion above is not met.
+
+### 16. Pooling across a break beside quota 40's rule (since 2026-12-16)
+
+- **Question.** Should the next research base be quota 40 under A40 or
+  T3-36 alone (R), or R with pooling across one break
+  (`--pool-breaks`, opt-in in the harness since session 119)? Both
+  stay opt-in either way; the ladder and the product are not affected.
+- **Evidence** (session 119, 0613, 0616; the same 485 new recordings).
+  Over quota 40 under the union, R gains 69 damaged answers, pooling
+  alone 414 break answers (146, 140 and 128 of 150 midpoint skips, cue
+  jumps and loops), both 483; none loses an answer. New relatives'
+  query-file pairs over the union: R 15, pooling alone 30, both 45;
+  queries of the relatives arm naming a (c) or (d) file: union 77, R
+  87, pooling alone 98, both 108. Pooling makes one detection with no
+  record of shared audio (Concord Dawn - Morning Light named as its
+  ChaseR Bootleg, on the loop), which failed K4 as registered; the
+  union names the same pair on that recording's blend at -6 dB. The
+  ladder's errors on the same arms: 0617.
+- **What adoption would need.** For R: version 2 of the profile (item
+  12) with A40 or T3-36 as its rule (item 14). For pooling as well: the
+  Morning Light pair heard, and a registration of pooling on new
+  recordings with K4 stated as a comparison of recording-file pairs or
+  of query-file detections, chosen beforehand.
+- **Recommendation.** R as the base, as the adviser proposes; pooling
+  kept opt-in until the pair is heard and it is registered again. Its
+  gain is large but limited to breaks, which this panel weights
+  heavily.
 
 ## Decided
 

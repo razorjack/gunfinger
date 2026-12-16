@@ -1213,6 +1213,41 @@ confirm it, under the ladder's own rule (`--rung-schedule`, opt-in).
   against adoption.
 - Reviews: Codex `gpt-6.2-sol` (high), three, no fallback.
 
+## 2026-12-16: session 119, the night's merges and the composed candidate beside the ladder
+
+Brief `docs/brief-119.md`, checklist `docs/session-119-checklist.md`,
+notes "Session 119"; experiments 0610-0616. On branch
+`s119-composed`.
+
+- Sessions 115, 117, 118, 120 and 122 merged, each with the checks.
+  Only pooling (116) and A40 or T3-36 (122) had passed their bars, so
+  only those two were composed (0610).
+- Pooling across a break is in the harness, opt-in (`--pool-breaks`,
+  with `--invariant-rule a40-or-t3-36`). It decides as the registered
+  script on 183,134 decisions (0612).
+- The composition C (quota 40, A40 or T3-36, pooling) was registered
+  (0611) and run once on 485 new recordings at NAS scale, all systems
+  on the same renders (0613). C gained 483 answers and lost none. On
+  the present arm it answered 1,580 of 2,100 queries against 1,097 for
+  quota 40 under the union, 1,126 for version 1 and 1,394 for the
+  ladder. The three midpoint breaks carry that total (+215 against the
+  ladder; without them C trails by 29), and the panel's conditions and
+  weights say nothing about ordinary mixes. C failed K4 as registered:
+  pooling made one new detection, Concord Dawn - Morning Light named as
+  its ChaseR Bootleg, a pair with no record of shared audio that the
+  base already names on another condition of the same recording. So C
+  is not admitted.
+- On fresh mixes C found 284 of 307 plays with no wrong entry (the
+  ladder 289), and on the development mixes all 40 lines (0614).
+  Taking C's answers first and leaving the rest to the ladder is
+  estimated at 1,813 of 2,100 for 31.5-56% of the ladder's search
+  (0615).
+- Recommendation (0616): the rule without pooling as the next research
+  base, both opt-in; whether pooling joins it is the user's choice
+  (decisions queue item 16). No default changed. The query ledger now
+  lists 4,256 exposed clusters. The ladder on the panel's absent and
+  relatives arms is measured in 0617.
+
 ## 2026-12-16: session 120, the second record under a blend
 
 Brief `docs/brief-120.md`, checklist `docs/session-120-checklist.md`,

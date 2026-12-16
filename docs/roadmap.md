@@ -438,6 +438,22 @@ Each session takes the first item it can do without a pending decision.
     at NAS scale (version
     1, quota 20: 61%), failing the registered 75% and the session's 50%
     (design note 28).
+    *Session 119 (0610-0616):* pooling (116) and A40 or T3-36 (122),
+    the two changes whose bars had passed, composed on quota 40, with
+    pooling in the harness as `--pool-breaks` (identical to the script
+    on 183,134 decisions; 0612). Registered and run once on 485 new
+    recordings at NAS scale beside quota 40 under the union, version 1
+    and the ladder: 483 answers gained, none lost, 1,580 of 2,100
+    present-arm queries against the ladder's 1,394 (the three midpoint
+    breaks give +215; without them C trails by 29, and the panel's
+    weights say nothing about ordinary mixes). Every bar held but K4,
+    which failed as registered on one new pooled detection, Concord
+    Dawn - Morning Light named as its ChaseR Bootleg, with no record of
+    shared audio; the base names the same pair on another condition.
+    The rule alone made no such pair. Taking the candidate's confident
+    answers first and leaving the rest to the ladder would answer 1,813
+    of 2,100, for an estimated 31.5-56% of the ladder's search (0615).
+    Design note 29.
     *Session 120 (0620-0623):* a second pass that takes a confident
     detection's stored event points out of the query and forms the
     triplets again: at true places it would raise a blend's quieter
@@ -461,7 +477,10 @@ Each session takes the first item it can do without a pending decision.
     the union; strangers whose titles name no relation reach 41-42
     against its 44 (design note 32).
     Next: the user's decisions on quota 40, the wider range and the
-    union as a default (decisions queue items 12, 13 and 14); the
+    union as a default (decisions queue items 12, 13 and 14; session
+    119: quota 40 under A40 or T3-36 as the next research base, opt-in,
+    0616); whether pooling joins it (item 16); the Morning Light pair of
+    0613 by ear; the
     user's decision on a product use of session 107's joint rule
     (0505) or of a second stage over S2 (0555); a second registration of the union that bounds related
     versions named on unseen panels and tests its margin at NAS scale

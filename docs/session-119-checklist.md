@@ -18,10 +18,11 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   against `breaks.py` on session 116's present arm (0612, review 2's
   fix); `--invariant-rule a40-or-t3-36`
 - [x] 3. Admission on seen data (0610, brief D9)
-- [~] 4. Registration (0611, review 1, `3ebb6f0`); fresh mixes run;
-  the panel's searches wait for the share (D12)
-- [ ] 5. The candidate first, the ladder on what it leaves: from saved
-  reports
-- [ ] 6. The outcome; decisions queue items 12 and 14
-- [ ] 7. Documents, the ledger extended for tonight's panels, the numbers
-  review, full checks, `work/s119/READY-TO-MERGE`
+- [x] 4. Registration (0611, review 1, `3ebb6f0`); fresh mixes and the
+  panel run once (0613, 0614): K4 failed on one pooled pair (D13)
+- [x] 5. The candidate first, the ladder on what it leaves: from saved
+  reports and tonight's runs (0615)
+- [x] 6. The outcome; decisions queue items 12, 14 and 15 (0616)
+- [~] 7. Documents (design note 29, roadmap, notes, status, decisions
+  queue, CLAUDE.md), the ledger extended for tonight's panels (D14), the
+  numbers review, full checks, `work/s119/READY-TO-MERGE`
