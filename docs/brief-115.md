@@ -305,7 +305,7 @@ recordings in nine families (seen).
 ### The drawn panel (before any of its queries was searched)
 
 `refined_panel.py draw --seed 2150 --present 200 --absent 300 --exposed
-.../exposed-115.json`, run once at 03:08:
+.../exposed-115.json`, run once at 03:02:
 `work/s115/panels/s115-panel-seed-2150.json`, SHA-256
 `839872ce1ae56b4e75389d6688aebead3d5ad567331ef65f6fda0f1bd9770842`
 (written into `refined_panel.py` as `REGISTERED_SHA256`): 500
@@ -315,7 +315,16 @@ in the panels sessions 116 and 120 had written by then.
 
 ## Running now
 
-- 02:45 `tmux s115-check`: `work/s115/check.sh`, the base on build
-  `s114-final` (log `work/s115/logs/check-base-m.log`).
-- 02:50 `tmux s115-pilot`: `work/s115/pilot.sh` (logs
-  `work/s115/logs/pilot-*.log`), the pilot on seen recordings.
+- 03:03 `tmux s115-panel`: `work/s115/panel.sh` (renders, then the base
+  and the candidate side by side, then version 1 and
+  `refined+query-dense`); logs `work/s115/logs/panel-*.log`, queue
+  `work/s115/logs/queue.log` ("primary done", "panel done").
+- 03:03 `tmux s115-shared`: `work/s115/shared.sh` (S1, the candidate on
+  the shared development halves); logs `work/s115/logs/shared-*.log`
+  ("shared done").
+- Scoring when they end: `refined_panel.py score
+  work/s115/panels/s115-panel-seed-2150.json --quota 40 --own 128 --base
+  <base report> work/s115/panel/chains/base.jsonl --candidate <candidate
+  report> work/s115/panel/chains/cand.jsonl --registered <out>`;
+  `refined_panel.py shared work/s115/shared-cand work/s115/shared-cand/chains
+  --variant refined+query-dense+quota-40 --quota 40 --own 100`.
