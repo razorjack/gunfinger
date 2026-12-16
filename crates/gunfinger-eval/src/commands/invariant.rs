@@ -10,7 +10,7 @@ use gunfinger_core::profile::Profile as LadderProfile;
 
 use crate::files::write_json;
 use crate::harness::{Engine, Harness, UNCHANGED_INDEX};
-use crate::invariant::{self, Recheck, survival};
+use crate::invariant::{self, Recheck, blend_bound, survival};
 use crate::scan::LeaveOut;
 use crate::sweep::{Plan, Speeds};
 
@@ -61,6 +61,13 @@ pub struct EventSurvivalArgs {
     /// 100; the report's name then ends in `-wide`).
     #[arg(long, value_enum, default_value_t = SurvivalSpeeds::Sweep)]
     pub speeds: SurvivalSpeeds,
+    /// Measure blends instead (brief 120, step 1): each excerpt with the
+    /// next one drawn under it at 0, -6 and -10 dB, plain or beatmatched,
+    /// and the quieter record's true hits with the louder record's event
+    /// points kept, left out of the partners and removed
+    /// (`event-survival-seed-<SEED>-second-record.json`).
+    #[arg(long, conflicts_with = "speeds")]
+    pub second_record: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
@@ -169,6 +176,7 @@ pub fn event_survival(
         files,
         variants,
         speeds,
+        second_record,
     } = args;
     let profiles: Vec<Profile> = if variants.is_empty() {
         vec![invariant::PROFILE]
@@ -196,6 +204,24 @@ pub fn event_survival(
         .into_iter()
         .map(|record| (record.header.source.path, record.header.duration_seconds))
         .collect();
+    if second_record {
+        let report = blend_bound::run(
+            &library,
+            &durations,
+            &harness.corpus_clusters()?,
+            &harness.paths.work,
+            &blend_bound::Options {
+                seed,
+                files,
+                profiles: &profiles,
+                jobs,
+            },
+        )?;
+        let name = format!("event-survival-seed-{seed}-second-record.json");
+        write_json(&reports(harness).join(name), &report)?;
+        blend_bound::print(&report);
+        return Ok(());
+    }
     let report = survival::run(
         &library,
         &durations,

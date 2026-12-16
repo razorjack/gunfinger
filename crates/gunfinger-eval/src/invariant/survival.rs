@@ -38,7 +38,7 @@ use crate::rng::Rng;
 use crate::robust::{BASE_SPEEDS, BASS_BOOST, BROADCAST, HIGH_PASS_1K, clipped, mixed};
 use crate::sweep::SPEEDS_PERCENT;
 
-const EXCERPT_SECONDS: f64 = 30.0;
+pub(super) const EXCERPT_SECONDS: f64 = 30.0;
 /// Query time at either end of an excerpt that no count takes points
 /// from: a tile there reaches past the excerpt.
 const MARGIN_SECONDS: f64 = 2.0;
@@ -48,8 +48,8 @@ const POINT_STEPS: f64 = 2.0;
 const POINT_BINS: f64 = 1.0;
 /// A query hash meets a reference posting whose anchor lies at most this
 /// far from where the speed puts the query's, in reference steps and bins.
-const HIT_STEPS: f64 = 2.0;
-const HIT_BINS: f64 = 1.5;
+pub(super) const HIT_STEPS: f64 = 2.0;
+pub(super) const HIT_BINS: f64 = 1.5;
 /// Turntable speeds that shift the spectrum by half a bin more than a
 /// whole number of bins, where a point lies between two bins.
 const HALF_BIN_SHIFTS: [f64; 6] = [-7.5, -3.5, -0.5, 0.5, 3.5, 7.5];
@@ -393,15 +393,15 @@ fn rendered_speed(playback: Playback) -> f64 {
 /// `q` holds reference step `start_steps + offset_steps + speed * q`, and
 /// reference bin `b` sounds at query bin `b + shift_bins`.
 #[derive(Debug, Clone, Copy)]
-struct Mapping {
-    start_steps: f64,
-    offset_steps: f64,
-    speed: f64,
-    shift_bins: f64,
+pub(super) struct Mapping {
+    pub(super) start_steps: f64,
+    pub(super) offset_steps: f64,
+    pub(super) speed: f64,
+    pub(super) shift_bins: f64,
 }
 
 impl Mapping {
-    fn new(profile: &Profile, start_seconds: f64, playback: Playback) -> Mapping {
+    pub(super) fn new(profile: &Profile, start_seconds: f64, playback: Playback) -> Mapping {
         let speed = rendered_speed(playback);
         Mapping {
             start_steps: profile.steps(start_seconds),
@@ -415,7 +415,7 @@ impl Mapping {
     }
 
     /// The reference step and bin of a query position.
-    fn reference(&self, step: f64, bin: f64) -> (f64, f64) {
+    pub(super) fn reference(&self, step: f64, bin: f64) -> (f64, f64) {
         (
             self.start_steps + self.offset_steps + self.speed * step,
             bin - self.shift_bins,
@@ -423,7 +423,7 @@ impl Mapping {
     }
 
     /// The query step and bin of a reference position.
-    fn query(&self, step: f64, bin: f64) -> (f64, f64) {
+    pub(super) fn query(&self, step: f64, bin: f64) -> (f64, f64) {
         (
             (step - self.start_steps - self.offset_steps) / self.speed,
             bin + self.shift_bins,
@@ -436,20 +436,20 @@ impl Mapping {
 /// than the partner box at the slowest speed (1.11 s of query time at
 /// 0.92, 1.46 s at `WIDE_SPEEDS`' 0.70) and a tile together, so a counted
 /// anchor's box lies inside the excerpt.
-struct Interior {
-    from: f64,
-    to: f64,
+pub(super) struct Interior {
+    pub(super) from: f64,
+    pub(super) to: f64,
 }
 
 impl Interior {
-    fn new(profile: &Profile) -> Interior {
+    pub(super) fn new(profile: &Profile) -> Interior {
         Interior {
             from: profile.steps(MARGIN_SECONDS),
             to: profile.steps(EXCERPT_SECONDS - MARGIN_SECONDS),
         }
     }
 
-    fn holds(&self, step: f64) -> bool {
+    pub(super) fn holds(&self, step: f64) -> bool {
         (self.from..=self.to).contains(&step)
     }
 }
@@ -573,7 +573,7 @@ pub fn run(
 /// The source an excerpt needs, in excerpt lengths: the fastest playback
 /// reads 1.08 times the excerpt's length (1.40 times with
 /// `Speeds::Wide`), and a little more is kept.
-fn source_needed(speeds: Speeds) -> f64 {
+pub(super) fn source_needed(speeds: Speeds) -> f64 {
     match speeds {
         Speeds::Sweep => 1.1,
         Speeds::Wide => 1.42,
@@ -583,7 +583,7 @@ fn source_needed(speeds: Speeds) -> f64 {
 /// One excerpt of each of the first `files` shuffled files that are long
 /// enough and of a recording not drawn yet, away from the file's ends,
 /// each with `needed` excerpt lengths of source after its start.
-fn draw(
+pub(super) fn draw(
     durations: &[(String, f64)],
     clusters: &Clusters,
     seed: u64,
@@ -855,7 +855,7 @@ fn count(
 /// source's (the renderer's filters delay the audio a little): the middle
 /// of the one-step interval that holds the most distances between a query
 /// point's place by `mapping` and a reference point near it in its bin.
-fn offset(reference: &[EventPoint], query: &[EventPoint], mapping: Mapping) -> f64 {
+pub(super) fn offset(reference: &[EventPoint], query: &[EventPoint], mapping: Mapping) -> f64 {
     let mut distances: Vec<f64> = Vec::new();
     for point in query {
         let (step, bin) = mapping.reference(f64::from(point.step), f64::from(point.bin));
@@ -889,7 +889,7 @@ fn offset(reference: &[EventPoint], query: &[EventPoint], mapping: Mapping) -> f
 
 /// The point of `points` (ordered by step) nearest `step` and `bin`,
 /// within the tolerances of a point found again.
-fn nearest(points: &[EventPoint], step: f64, bin: f64) -> Option<EventPoint> {
+pub(super) fn nearest(points: &[EventPoint], step: f64, bin: f64) -> Option<EventPoint> {
     let distance = |point: &EventPoint| {
         (f64::from(point.step) - step).abs() + (f64::from(point.bin) - bin).abs()
     };
@@ -905,7 +905,7 @@ fn nearest(points: &[EventPoint], step: f64, bin: f64) -> Option<EventPoint> {
 /// The query points found for a reference triplet's three, in the
 /// triplet's order: `None` when a point was not found, or two were found
 /// in one query point.
-fn found_apart(
+pub(super) fn found_apart(
     triplet: &Triplet,
     found: impl Fn(&EventPoint) -> Option<EventPoint>,
 ) -> Option<[EventPoint; 3]> {
@@ -919,7 +919,7 @@ fn found_apart(
 /// The triplet a query makes of an anchor and two partners found, the
 /// partners in the order it puts them (by step, then bin): `None` when a
 /// partner no longer follows the anchor in time.
-fn twin(points: [EventPoint; 3]) -> Option<Triplet> {
+pub(super) fn twin(points: [EventPoint; 3]) -> Option<Triplet> {
     let [first, mut second, mut third] = points;
     if (third.step, third.bin) < (second.step, second.bin) {
         std::mem::swap(&mut second, &mut third);

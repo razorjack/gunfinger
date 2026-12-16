@@ -2,6 +2,7 @@
 //! library, the statistics of its index, and its runs of the sweep, of a
 //! set's scan and of the cost per query, beside the ladder's.
 
+pub mod blend_bound;
 pub mod in_place;
 pub mod ladder_count;
 pub mod margin;

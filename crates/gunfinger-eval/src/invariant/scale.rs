@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 use gunfinger_core::decode::{Excerpt, decode};
+use gunfinger_core::invariant::hash::EventPoint;
 use gunfinger_core::invariant::{self, Census, FrontEnd, Index, index::Builder};
 use gunfinger_core::library::{Asset, Library};
 use gunfinger_core::parallel::map_in_order;
@@ -258,6 +259,38 @@ pub fn build(
 
 fn prefixed(path: &str) -> String {
     format!("{OTHER_LIBRARY_PREFIX}{path}")
+}
+
+/// The event points of an indexed file, named as the index names it: a
+/// corpus file's from `corpus`, a collection file's (prefixed) from the
+/// collection's store. The second pass reads one such record per
+/// confident detection (brief 120).
+pub fn points_of(
+    corpus: &[PeakRecord],
+    collection: &Collection,
+    path: &str,
+) -> Result<Vec<EventPoint>, String> {
+    let points =
+        |peaks: &[gunfinger_core::peaks::Peak]| peaks.iter().map(EventPoint::from).collect();
+    match path.strip_prefix(OTHER_LIBRARY_PREFIX) {
+        None => corpus
+            .iter()
+            .find(|record| record.header.source.path == path)
+            .map(|record| points(&record.peaks))
+            .ok_or_else(|| format!("{path} has no corpus record of the invariant engine's")),
+        Some(unprefixed) => {
+            let asset = collection
+                .indexed
+                .iter()
+                .find(|asset| asset.path == unprefixed)
+                .ok_or_else(|| format!("{path} is not an indexed file of the collection"))?;
+            collection
+                .store
+                .load_under(asset, &PROFILE.id())
+                .map(|record| points(&record.peaks))
+                .map_err(|error| format!("{path}: {error}"))
+        }
+    }
 }
 
 /// The census of each query's hits (`invariant::census`), pooled over the

@@ -188,6 +188,9 @@ mod tests {
                 hits,
                 start_seconds: f64::from(window) * 10.0 + 1.0,
                 end_seconds: f64::from(window) * 10.0 + 9.0,
+                speed: 1.0,
+                offset_seconds: 0.0,
+                playback: Playback::Turntable,
             })
             .collect();
         let detection = Detection {

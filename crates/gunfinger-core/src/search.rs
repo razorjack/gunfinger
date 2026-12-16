@@ -569,6 +569,11 @@ pub struct ChainWindow {
     /// Query time of the line's first and last hit, in seconds.
     pub start_seconds: f64,
     pub end_seconds: f64,
+    /// The line itself: reference time is `offset_seconds + speed × query
+    /// time`, and how the audio was played.
+    pub speed: f64,
+    pub offset_seconds: f64,
+    pub playback: Playback,
 }
 
 /// `detections_of`, each detection with its chain's lines in window
@@ -595,6 +600,9 @@ pub(crate) fn traced_detections_of(
                         hits: line.hits,
                         start_seconds: Profile::CURRENT.seconds(line.first),
                         end_seconds: Profile::CURRENT.seconds(line.last),
+                        speed: line.speed,
+                        offset_seconds: Profile::CURRENT.seconds(line.offset),
+                        playback: line.playback,
                     }
                 })
                 .collect();

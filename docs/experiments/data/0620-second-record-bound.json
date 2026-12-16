@@ -1,0 +1,3793 @@
+{
+  "seed": 2026,
+  "excerpt_seconds": 30.0,
+  "files": [
+    {
+      "asset": "extra/B. falcon - china delight.mp3",
+      "start_seconds": 69.11739537890813
+    },
+    {
+      "asset": "extra/APH37-Aphrodite-2001-sour/aa-aphrodite-acid_life-sour.mp3",
+      "start_seconds": 222.29135163873244
+    },
+    {
+      "asset": "extra/b-kemal_and_rob_data-linear-sour.mp3",
+      "start_seconds": 76.38498518868431
+    },
+    {
+      "asset": "extra/b-skc-recharger_(black_sun_empire_remix)-sour.mp3",
+      "start_seconds": 174.50714044485272
+    },
+    {
+      "asset": "extra/aa-cause_4_concern-abduction-sour.mp3",
+      "start_seconds": 85.99939474236632
+    },
+    {
+      "asset": "extra/03-Profound_Noize-Dropzone-sour.mp3",
+      "start_seconds": 76.32349078892994
+    },
+    {
+      "asset": "Skynet & Stakka - Night Lore.mp3",
+      "start_seconds": 237.24807576210023
+    },
+    {
+      "asset": "Ed Rush & Optical - Bacteria.mp3",
+      "start_seconds": 161.13053993172662
+    },
+    {
+      "asset": "extra/APH33-Aphrodite-Project_2-Vinyl-2000-DRUM/a1_clean_decibel-drum.mp3",
+      "start_seconds": 192.65880171089927
+    },
+    {
+      "asset": "extra/AA-Stakka_and_Skynet-Logistics-sour.mp3",
+      "start_seconds": 272.2398930617873
+    },
+    {
+      "asset": "extra/a-)eib(-miami-sour.mp3",
+      "start_seconds": 90.10623820685859
+    },
+    {
+      "asset": "extra/Kraken+Arkane - Dominion+Neuro - A - Dominion.mp3",
+      "start_seconds": 147.0474112368775
+    },
+    {
+      "asset": "extra/A-Konflict-RoadBlock-sour.mp3",
+      "start_seconds": 348.7235193158251
+    },
+    {
+      "asset": "extra/b-stakka_and_skynet-global_report-sour.mp3",
+      "start_seconds": 119.01821687807968
+    },
+    {
+      "asset": "extra/01 - Ed Rush & Optical - Funktion.mp3",
+      "start_seconds": 214.65328005212464
+    },
+    {
+      "asset": "Kemal & Rob Data - Star Trails.mp3",
+      "start_seconds": 261.32154982414465
+    },
+    {
+      "asset": "extra/01-future_cut-the_specialist-trt.mp3",
+      "start_seconds": 280.22768134387496
+    },
+    {
+      "asset": "extra/a-rascal_and_klone-snake_eyes-sour.mp3",
+      "start_seconds": 224.32470058131344
+    },
+    {
+      "asset": "extra/B-Cause_4_Concern-Peep_Show-sour.mp3",
+      "start_seconds": 142.23359515279358
+    },
+    {
+      "asset": "extra/APH038-Aphrodite - 2001/aa-aphrodite-karma_sutra-bpm.mp3",
+      "start_seconds": 79.39097746254279
+    },
+    {
+      "asset": "extra/Aphrodite-Fanfare-APH35-2000-sour/b-aphrodite-fanfare_dubstyle-sour.mp3",
+      "start_seconds": 138.21088944699466
+    },
+    {
+      "asset": "extra/a1-skynet-acid_drops-sour.mp3",
+      "start_seconds": 190.95798729159532
+    },
+    {
+      "asset": "extra/05 - Bad Company - Sentient.mp3",
+      "start_seconds": 102.86025048873123
+    },
+    {
+      "asset": "extra/b-cause_4_concern-sarin-sour.mp3",
+      "start_seconds": 274.3198845635466
+    }
+  ],
+  "sets": [
+    "today",
+    "from-partners",
+    "altogether"
+  ],
+  "profiles": [
+    {
+      "profile": "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3",
+      "hashes": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=20/s intervals=/4 bands=8 ratio=6bit query-quota=none",
+      "conditions": [
+        {
+          "kind": "plain",
+          "partner_db": 0,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32908,
+            "query_points_marked": 10919,
+            "quiet_points": 29712,
+            "quiet_points_found": 11355,
+            "quiet_points_marked": 221,
+            "query_hashes": [
+              32529,
+              32039,
+              21556
+            ],
+            "quiet_hits": [
+              1351,
+              1585,
+              1569
+            ],
+            "loud_hits": 1192,
+            "quiet_triplets": 11848,
+            "quiet_triplets_formed": [
+              2306,
+              2671,
+              2641
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              39,
+              69,
+              68
+            ],
+            [
+              62,
+              73,
+              72
+            ],
+            [
+              4,
+              14,
+              12
+            ],
+            [
+              65,
+              70,
+              70
+            ],
+            [
+              53,
+              67,
+              67
+            ],
+            [
+              10,
+              33,
+              33
+            ],
+            [
+              34,
+              42,
+              41
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              202,
+              196,
+              194
+            ],
+            [
+              33,
+              72,
+              70
+            ],
+            [
+              8,
+              14,
+              14
+            ],
+            [
+              36,
+              48,
+              47
+            ],
+            [
+              72,
+              78,
+              78
+            ],
+            [
+              37,
+              50,
+              48
+            ],
+            [
+              45,
+              52,
+              52
+            ],
+            [
+              73,
+              79,
+              79
+            ],
+            [
+              12,
+              16,
+              16
+            ],
+            [
+              57,
+              71,
+              71
+            ],
+            [
+              121,
+              122,
+              122
+            ],
+            [
+              36,
+              48,
+              46
+            ],
+            [
+              168,
+              174,
+              174
+            ],
+            [
+              78,
+              76,
+              76
+            ],
+            [
+              56,
+              66,
+              65
+            ],
+            [
+              50,
+              53,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": -6,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32964,
+            "query_points_marked": 16369,
+            "quiet_points": 29712,
+            "quiet_points_found": 6520,
+            "quiet_points_marked": 229,
+            "query_hashes": [
+              32582,
+              31370,
+              16125
+            ],
+            "quiet_hits": [
+              525,
+              698,
+              691
+            ],
+            "loud_hits": 2401,
+            "quiet_triplets": 11848,
+            "quiet_triplets_formed": [
+              884,
+              1183,
+              1166
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              2,
+              10,
+              9
+            ],
+            [
+              18,
+              28,
+              27
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              12,
+              28,
+              28
+            ],
+            [
+              27,
+              38,
+              38
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              155,
+              164,
+              162
+            ],
+            [
+              16,
+              39,
+              38
+            ],
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              13,
+              13
+            ],
+            [
+              20,
+              25,
+              25
+            ],
+            [
+              5,
+              10,
+              9
+            ],
+            [
+              7,
+              16,
+              16
+            ],
+            [
+              33,
+              42,
+              42
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              16,
+              29,
+              29
+            ],
+            [
+              69,
+              79,
+              79
+            ],
+            [
+              10,
+              16,
+              16
+            ],
+            [
+              93,
+              100,
+              100
+            ],
+            [
+              30,
+              33,
+              33
+            ],
+            [
+              2,
+              13,
+              13
+            ],
+            [
+              6,
+              6,
+              6
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": -10,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32801,
+            "query_points_marked": 19664,
+            "quiet_points": 29709,
+            "quiet_points_found": 4179,
+            "quiet_points_marked": 229,
+            "query_hashes": [
+              32417,
+              29969,
+              12527
+            ],
+            "quiet_hits": [
+              266,
+              388,
+              384
+            ],
+            "loud_hits": 3128,
+            "quiet_triplets": 11845,
+            "quiet_triplets_formed": [
+              405,
+              614,
+              604
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              0,
+              4,
+              3
+            ],
+            [
+              4,
+              9,
+              8
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              24,
+              24
+            ],
+            [
+              20,
+              28,
+              28
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              116,
+              131,
+              130
+            ],
+            [
+              0,
+              10,
+              10
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              5,
+              8,
+              8
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              10,
+              10
+            ],
+            [
+              15,
+              22,
+              22
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              15,
+              14
+            ],
+            [
+              13,
+              28,
+              28
+            ],
+            [
+              6,
+              10,
+              10
+            ],
+            [
+              47,
+              56,
+              56
+            ],
+            [
+              15,
+              19,
+              19
+            ],
+            [
+              0,
+              4,
+              4
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": 0,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 33058,
+            "query_points_marked": 11252,
+            "quiet_points": 31701,
+            "quiet_points_found": 11549,
+            "quiet_points_marked": 224,
+            "query_hashes": [
+              32695,
+              32027,
+              21366
+            ],
+            "quiet_hits": [
+              1824,
+              2130,
+              2106
+            ],
+            "loud_hits": 1766,
+            "quiet_triplets": 12855,
+            "quiet_triplets_formed": [
+              2409,
+              2751,
+              2716
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              71,
+              96,
+              94
+            ],
+            [
+              89,
+              104,
+              103
+            ],
+            [
+              19,
+              35,
+              33
+            ],
+            [
+              90,
+              109,
+              108
+            ],
+            [
+              89,
+              107,
+              107
+            ],
+            [
+              14,
+              27,
+              27
+            ],
+            [
+              32,
+              46,
+              45
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              221,
+              216,
+              216
+            ],
+            [
+              32,
+              71,
+              70
+            ],
+            [
+              31,
+              43,
+              43
+            ],
+            [
+              39,
+              52,
+              49
+            ],
+            [
+              79,
+              91,
+              91
+            ],
+            [
+              54,
+              65,
+              63
+            ],
+            [
+              81,
+              92,
+              92
+            ],
+            [
+              89,
+              105,
+              104
+            ],
+            [
+              19,
+              24,
+              24
+            ],
+            [
+              68,
+              82,
+              82
+            ],
+            [
+              149,
+              149,
+              149
+            ],
+            [
+              54,
+              67,
+              64
+            ],
+            [
+              237,
+              246,
+              242
+            ],
+            [
+              144,
+              161,
+              160
+            ],
+            [
+              78,
+              90,
+              88
+            ],
+            [
+              45,
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": -6,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32995,
+            "query_points_marked": 16821,
+            "quiet_points": 31700,
+            "quiet_points_found": 6653,
+            "quiet_points_marked": 225,
+            "query_hashes": [
+              32620,
+              31013,
+              15653
+            ],
+            "quiet_hits": [
+              700,
+              925,
+              917
+            ],
+            "loud_hits": 3495,
+            "quiet_triplets": 12854,
+            "quiet_triplets_formed": [
+              925,
+              1220,
+              1206
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              4,
+              13,
+              12
+            ],
+            [
+              14,
+              29,
+              29
+            ],
+            [
+              0,
+              5,
+              4
+            ],
+            [
+              41,
+              56,
+              55
+            ],
+            [
+              46,
+              62,
+              62
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              6,
+              6
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              179,
+              192,
+              192
+            ],
+            [
+              2,
+              29,
+              29
+            ],
+            [
+              6,
+              8,
+              8
+            ],
+            [
+              0,
+              8,
+              8
+            ],
+            [
+              23,
+              27,
+              27
+            ],
+            [
+              11,
+              15,
+              14
+            ],
+            [
+              28,
+              41,
+              41
+            ],
+            [
+              51,
+              65,
+              65
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              18,
+              36,
+              35
+            ],
+            [
+              67,
+              73,
+              73
+            ],
+            [
+              14,
+              26,
+              26
+            ],
+            [
+              132,
+              146,
+              144
+            ],
+            [
+              44,
+              54,
+              54
+            ],
+            [
+              6,
+              13,
+              12
+            ],
+            [
+              13,
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": -10,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32862,
+            "query_points_marked": 20268,
+            "quiet_points": 31699,
+            "quiet_points_found": 4279,
+            "quiet_points_marked": 240,
+            "query_hashes": [
+              32486,
+              29343,
+              11912
+            ],
+            "quiet_hits": [
+              329,
+              492,
+              484
+            ],
+            "loud_hits": 4634,
+            "quiet_triplets": 12853,
+            "quiet_triplets_formed": [
+              413,
+              632,
+              621
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              5,
+              5
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              27,
+              35,
+              35
+            ],
+            [
+              31,
+              46,
+              46
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              127,
+              146,
+              145
+            ],
+            [
+              0,
+              20,
+              20
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              4,
+              23,
+              23
+            ],
+            [
+              29,
+              34,
+              34
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              20,
+              19
+            ],
+            [
+              11,
+              22,
+              22
+            ],
+            [
+              8,
+              16,
+              16
+            ],
+            [
+              70,
+              88,
+              84
+            ],
+            [
+              6,
+              14,
+              14
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              6,
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": 0,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32926,
+            "query_points_marked": 10807,
+            "quiet_points": 29894,
+            "quiet_points_found": 11135,
+            "quiet_points_marked": 295,
+            "query_hashes": [
+              32542,
+              32095,
+              21714
+            ],
+            "quiet_hits": [
+              1440,
+              1613,
+              1589
+            ],
+            "loud_hits": 1213,
+            "quiet_triplets": 11963,
+            "quiet_triplets_formed": [
+              2167,
+              2473,
+              2434
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              22,
+              41,
+              40
+            ],
+            [
+              108,
+              131,
+              127
+            ],
+            [
+              6,
+              12,
+              11
+            ],
+            [
+              104,
+              107,
+              107
+            ],
+            [
+              53,
+              64,
+              64
+            ],
+            [
+              23,
+              33,
+              33
+            ],
+            [
+              50,
+              63,
+              61
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              204,
+              198,
+              196
+            ],
+            [
+              36,
+              59,
+              58
+            ],
+            [
+              7,
+              12,
+              12
+            ],
+            [
+              19,
+              25,
+              24
+            ],
+            [
+              84,
+              93,
+              93
+            ],
+            [
+              30,
+              34,
+              33
+            ],
+            [
+              50,
+              60,
+              60
+            ],
+            [
+              55,
+              62,
+              62
+            ],
+            [
+              7,
+              7,
+              7
+            ],
+            [
+              59,
+              62,
+              61
+            ],
+            [
+              123,
+              122,
+              118
+            ],
+            [
+              34,
+              38,
+              37
+            ],
+            [
+              220,
+              235,
+              233
+            ],
+            [
+              62,
+              61,
+              60
+            ],
+            [
+              57,
+              57,
+              55
+            ],
+            [
+              27,
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": -6,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32967,
+            "query_points_marked": 16081,
+            "quiet_points": 29895,
+            "quiet_points_found": 6471,
+            "quiet_points_marked": 287,
+            "query_hashes": [
+              32579,
+              31503,
+              16406
+            ],
+            "quiet_hits": [
+              567,
+              750,
+              735
+            ],
+            "loud_hits": 2390,
+            "quiet_triplets": 11963,
+            "quiet_triplets_formed": [
+              845,
+              1144,
+              1122
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              17,
+              41,
+              39
+            ],
+            [
+              2,
+              6,
+              5
+            ],
+            [
+              24,
+              44,
+              44
+            ],
+            [
+              31,
+              39,
+              39
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              10,
+              10
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              155,
+              164,
+              162
+            ],
+            [
+              4,
+              30,
+              30
+            ],
+            [
+              1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              3
+            ],
+            [
+              29,
+              32,
+              31
+            ],
+            [
+              5,
+              6,
+              5
+            ],
+            [
+              7,
+              16,
+              16
+            ],
+            [
+              19,
+              28,
+              28
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              20,
+              30,
+              30
+            ],
+            [
+              43,
+              57,
+              52
+            ],
+            [
+              18,
+              20,
+              20
+            ],
+            [
+              149,
+              163,
+              162
+            ],
+            [
+              26,
+              28,
+              28
+            ],
+            [
+              3,
+              10,
+              9
+            ],
+            [
+              11,
+              13,
+              13
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": -10,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32734,
+            "query_points_marked": 19311,
+            "quiet_points": 29894,
+            "quiet_points_found": 4120,
+            "quiet_points_marked": 290,
+            "query_hashes": [
+              32353,
+              30125,
+              12824
+            ],
+            "quiet_hits": [
+              283,
+              394,
+              387
+            ],
+            "loud_hits": 3096,
+            "quiet_triplets": 11963,
+            "quiet_triplets_formed": [
+              403,
+              579,
+              567
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              6,
+              14,
+              14
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              5,
+              9,
+              9
+            ],
+            [
+              24,
+              33,
+              33
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              4
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              118,
+              135,
+              133
+            ],
+            [
+              1,
+              15,
+              15
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              6,
+              7,
+              7
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              8,
+              11,
+              11
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              7,
+              14,
+              14
+            ],
+            [
+              10,
+              18,
+              16
+            ],
+            [
+              12,
+              16,
+              16
+            ],
+            [
+              72,
+              93,
+              92
+            ],
+            [
+              10,
+              13,
+              13
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": 0,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32809,
+            "query_points_marked": 10913,
+            "quiet_points": 31688,
+            "quiet_points_found": 11687,
+            "quiet_points_marked": 323,
+            "query_hashes": [
+              32484,
+              31921,
+              21496
+            ],
+            "quiet_hits": [
+              1531,
+              1730,
+              1706
+            ],
+            "loud_hits": 1717,
+            "quiet_triplets": 12759,
+            "quiet_triplets_formed": [
+              2285,
+              2578,
+              2537
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              31,
+              40,
+              38
+            ],
+            [
+              49,
+              54,
+              54
+            ],
+            [
+              12,
+              25,
+              24
+            ],
+            [
+              103,
+              117,
+              116
+            ],
+            [
+              70,
+              82,
+              80
+            ],
+            [
+              21,
+              41,
+              41
+            ],
+            [
+              33,
+              39,
+              39
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              193,
+              196,
+              195
+            ],
+            [
+              36,
+              63,
+              61
+            ],
+            [
+              28,
+              41,
+              40
+            ],
+            [
+              42,
+              52,
+              51
+            ],
+            [
+              89,
+              86,
+              85
+            ],
+            [
+              32,
+              33,
+              32
+            ],
+            [
+              37,
+              42,
+              42
+            ],
+            [
+              105,
+              120,
+              120
+            ],
+            [
+              15,
+              21,
+              21
+            ],
+            [
+              57,
+              55,
+              55
+            ],
+            [
+              106,
+              109,
+              108
+            ],
+            [
+              72,
+              86,
+              84
+            ],
+            [
+              178,
+              187,
+              184
+            ],
+            [
+              134,
+              144,
+              139
+            ],
+            [
+              59,
+              59,
+              59
+            ],
+            [
+              29,
+              38,
+              38
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": -6,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32756,
+            "query_points_marked": 16630,
+            "quiet_points": 31687,
+            "quiet_points_found": 6690,
+            "quiet_points_marked": 314,
+            "query_hashes": [
+              32410,
+              30975,
+              15632
+            ],
+            "quiet_hits": [
+              537,
+              729,
+              712
+            ],
+            "loud_hits": 3489,
+            "quiet_triplets": 12759,
+            "quiet_triplets_formed": [
+              764,
+              1069,
+              1044
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              3,
+              5,
+              4
+            ],
+            [
+              12,
+              25,
+              24
+            ],
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              39,
+              57,
+              56
+            ],
+            [
+              36,
+              52,
+              51
+            ],
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              1,
+              5,
+              5
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              143,
+              164,
+              163
+            ],
+            [
+              3,
+              33,
+              33
+            ],
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              1,
+              8,
+              8
+            ],
+            [
+              23,
+              23,
+              23
+            ],
+            [
+              4,
+              6,
+              6
+            ],
+            [
+              5,
+              10,
+              10
+            ],
+            [
+              54,
+              64,
+              64
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              10,
+              13,
+              13
+            ],
+            [
+              28,
+              34,
+              31
+            ],
+            [
+              25,
+              33,
+              32
+            ],
+            [
+              111,
+              122,
+              119
+            ],
+            [
+              30,
+              41,
+              38
+            ],
+            [
+              2,
+              12,
+              12
+            ],
+            [
+              4,
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": -10,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32722,
+            "query_points_marked": 20007,
+            "quiet_points": 31689,
+            "quiet_points_found": 4341,
+            "quiet_points_marked": 343,
+            "query_hashes": [
+              32343,
+              29729,
+              12114
+            ],
+            "quiet_hits": [
+              250,
+              390,
+              381
+            ],
+            "loud_hits": 4678,
+            "quiet_triplets": 12759,
+            "quiet_triplets_formed": [
+              349,
+              561,
+              543
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              15,
+              15
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              19,
+              28,
+              27
+            ],
+            [
+              25,
+              38,
+              37
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              84,
+              120,
+              119
+            ],
+            [
+              0,
+              13,
+              13
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              5,
+              5
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              28,
+              33,
+              33
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              7,
+              7
+            ],
+            [
+              8,
+              12,
+              10
+            ],
+            [
+              20,
+              25,
+              25
+            ],
+            [
+              46,
+              70,
+              69
+            ],
+            [
+              5,
+              14,
+              12
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3",
+      "hashes": "triplets-v0 partners=2/loudest box=128x63 span>=16 quota=40/s intervals=/4 bands=8 ratio=6bit query-quota=none",
+      "conditions": [
+        {
+          "kind": "plain",
+          "partner_db": 0,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32908,
+            "query_points_marked": 10919,
+            "quiet_points": 29712,
+            "quiet_points_found": 11355,
+            "quiet_points_marked": 221,
+            "query_hashes": [
+              32529,
+              32039,
+              21556
+            ],
+            "quiet_hits": [
+              2046,
+              2470,
+              2444
+            ],
+            "loud_hits": 1757,
+            "quiet_triplets": 23532,
+            "quiet_triplets_formed": [
+              3424,
+              4147,
+              4097
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              59,
+              110,
+              108
+            ],
+            [
+              90,
+              130,
+              127
+            ],
+            [
+              8,
+              23,
+              21
+            ],
+            [
+              98,
+              113,
+              112
+            ],
+            [
+              119,
+              154,
+              152
+            ],
+            [
+              12,
+              43,
+              43
+            ],
+            [
+              54,
+              75,
+              74
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              340,
+              330,
+              327
+            ],
+            [
+              56,
+              112,
+              110
+            ],
+            [
+              8,
+              15,
+              15
+            ],
+            [
+              52,
+              70,
+              69
+            ],
+            [
+              86,
+              107,
+              107
+            ],
+            [
+              67,
+              81,
+              78
+            ],
+            [
+              66,
+              85,
+              85
+            ],
+            [
+              103,
+              111,
+              111
+            ],
+            [
+              12,
+              16,
+              16
+            ],
+            [
+              142,
+              161,
+              160
+            ],
+            [
+              181,
+              184,
+              184
+            ],
+            [
+              36,
+              48,
+              46
+            ],
+            [
+              233,
+              240,
+              239
+            ],
+            [
+              84,
+              92,
+              92
+            ],
+            [
+              62,
+              81,
+              80
+            ],
+            [
+              78,
+              87,
+              87
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": -6,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32964,
+            "query_points_marked": 16369,
+            "quiet_points": 29712,
+            "quiet_points_found": 6520,
+            "quiet_points_marked": 229,
+            "query_hashes": [
+              32582,
+              31370,
+              16125
+            ],
+            "quiet_hits": [
+              733,
+              999,
+              989
+            ],
+            "loud_hits": 4001,
+            "quiet_triplets": 23532,
+            "quiet_triplets_formed": [
+              1188,
+              1656,
+              1633
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              3,
+              14,
+              13
+            ],
+            [
+              22,
+              37,
+              35
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              24,
+              44,
+              44
+            ],
+            [
+              58,
+              81,
+              80
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              5,
+              5
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              239,
+              267,
+              264
+            ],
+            [
+              22,
+              58,
+              57
+            ],
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              16,
+              16
+            ],
+            [
+              20,
+              27,
+              27
+            ],
+            [
+              5,
+              11,
+              10
+            ],
+            [
+              8,
+              20,
+              20
+            ],
+            [
+              38,
+              50,
+              50
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              24,
+              49,
+              49
+            ],
+            [
+              87,
+              100,
+              100
+            ],
+            [
+              10,
+              16,
+              16
+            ],
+            [
+              125,
+              136,
+              136
+            ],
+            [
+              31,
+              34,
+              34
+            ],
+            [
+              2,
+              13,
+              13
+            ],
+            [
+              10,
+              14,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": -10,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32801,
+            "query_points_marked": 19664,
+            "quiet_points": 29709,
+            "quiet_points_found": 4179,
+            "quiet_points_marked": 229,
+            "query_hashes": [
+              32417,
+              29969,
+              12527
+            ],
+            "quiet_hits": [
+              339,
+              512,
+              503
+            ],
+            "loud_hits": 5571,
+            "quiet_triplets": 23529,
+            "quiet_triplets_formed": [
+              525,
+              819,
+              806
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              0,
+              4,
+              3
+            ],
+            [
+              4,
+              10,
+              8
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              16,
+              28,
+              27
+            ],
+            [
+              37,
+              53,
+              52
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              154,
+              188,
+              186
+            ],
+            [
+              3,
+              18,
+              18
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              5,
+              8,
+              8
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              11,
+              11
+            ],
+            [
+              16,
+              23,
+              23
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              19,
+              18
+            ],
+            [
+              15,
+              35,
+              35
+            ],
+            [
+              6,
+              10,
+              10
+            ],
+            [
+              53,
+              67,
+              67
+            ],
+            [
+              15,
+              19,
+              19
+            ],
+            [
+              0,
+              4,
+              4
+            ],
+            [
+              7,
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": 0,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 33058,
+            "query_points_marked": 11252,
+            "quiet_points": 31701,
+            "quiet_points_found": 11549,
+            "quiet_points_marked": 224,
+            "query_hashes": [
+              32695,
+              32027,
+              21366
+            ],
+            "quiet_hits": [
+              2624,
+              3167,
+              3125
+            ],
+            "loud_hits": 2434,
+            "quiet_triplets": 25453,
+            "quiet_triplets_formed": [
+              3481,
+              4133,
+              4077
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              88,
+              135,
+              133
+            ],
+            [
+              121,
+              154,
+              149
+            ],
+            [
+              24,
+              47,
+              45
+            ],
+            [
+              120,
+              156,
+              154
+            ],
+            [
+              186,
+              240,
+              239
+            ],
+            [
+              19,
+              41,
+              41
+            ],
+            [
+              43,
+              65,
+              63
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              411,
+              410,
+              408
+            ],
+            [
+              45,
+              108,
+              107
+            ],
+            [
+              32,
+              44,
+              44
+            ],
+            [
+              48,
+              71,
+              68
+            ],
+            [
+              99,
+              123,
+              122
+            ],
+            [
+              92,
+              109,
+              104
+            ],
+            [
+              93,
+              114,
+              114
+            ],
+            [
+              130,
+              148,
+              147
+            ],
+            [
+              19,
+              24,
+              24
+            ],
+            [
+              161,
+              177,
+              177
+            ],
+            [
+              215,
+              219,
+              217
+            ],
+            [
+              54,
+              67,
+              64
+            ],
+            [
+              312,
+              337,
+              332
+            ],
+            [
+              158,
+              190,
+              189
+            ],
+            [
+              85,
+              106,
+              103
+            ],
+            [
+              69,
+              81,
+              80
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": -6,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32995,
+            "query_points_marked": 16821,
+            "quiet_points": 31700,
+            "quiet_points_found": 6653,
+            "quiet_points_marked": 225,
+            "query_hashes": [
+              32620,
+              31013,
+              15653
+            ],
+            "quiet_hits": [
+              949,
+              1284,
+              1272
+            ],
+            "loud_hits": 5377,
+            "quiet_triplets": 25452,
+            "quiet_triplets_formed": [
+              1245,
+              1699,
+              1680
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              5,
+              17,
+              16
+            ],
+            [
+              18,
+              37,
+              36
+            ],
+            [
+              0,
+              5,
+              4
+            ],
+            [
+              53,
+              70,
+              69
+            ],
+            [
+              85,
+              126,
+              125
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              7,
+              7
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              306,
+              329,
+              328
+            ],
+            [
+              5,
+              53,
+              53
+            ],
+            [
+              6,
+              9,
+              9
+            ],
+            [
+              0,
+              10,
+              10
+            ],
+            [
+              23,
+              29,
+              29
+            ],
+            [
+              12,
+              16,
+              15
+            ],
+            [
+              29,
+              45,
+              45
+            ],
+            [
+              69,
+              86,
+              86
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              26,
+              59,
+              58
+            ],
+            [
+              78,
+              90,
+              90
+            ],
+            [
+              14,
+              27,
+              27
+            ],
+            [
+              151,
+              172,
+              169
+            ],
+            [
+              45,
+              58,
+              58
+            ],
+            [
+              6,
+              13,
+              12
+            ],
+            [
+              17,
+              24,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "plain",
+          "partner_db": -10,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 0,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32862,
+            "query_points_marked": 20268,
+            "quiet_points": 31699,
+            "quiet_points_found": 4279,
+            "quiet_points_marked": 240,
+            "query_hashes": [
+              32486,
+              29343,
+              11912
+            ],
+            "quiet_hits": [
+              444,
+              669,
+              658
+            ],
+            "loud_hits": 7613,
+            "quiet_triplets": 25451,
+            "quiet_triplets_formed": [
+              561,
+              876,
+              861
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              6,
+              5
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              28,
+              38,
+              38
+            ],
+            [
+              52,
+              87,
+              86
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              199,
+              236,
+              234
+            ],
+            [
+              2,
+              25,
+              25
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              5,
+              25,
+              25
+            ],
+            [
+              37,
+              45,
+              45
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              26,
+              25
+            ],
+            [
+              11,
+              24,
+              24
+            ],
+            [
+              8,
+              17,
+              17
+            ],
+            [
+              77,
+              96,
+              92
+            ],
+            [
+              6,
+              14,
+              14
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              9,
+              12,
+              12
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": 0,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32926,
+            "query_points_marked": 10807,
+            "quiet_points": 29894,
+            "quiet_points_found": 11135,
+            "quiet_points_marked": 295,
+            "query_hashes": [
+              32542,
+              32095,
+              21714
+            ],
+            "quiet_hits": [
+              2080,
+              2439,
+              2396
+            ],
+            "loud_hits": 1782,
+            "quiet_triplets": 23744,
+            "quiet_triplets_formed": [
+              3128,
+              3731,
+              3667
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              33,
+              67,
+              65
+            ],
+            [
+              131,
+              174,
+              167
+            ],
+            [
+              7,
+              14,
+              13
+            ],
+            [
+              132,
+              155,
+              154
+            ],
+            [
+              123,
+              160,
+              159
+            ],
+            [
+              25,
+              50,
+              50
+            ],
+            [
+              67,
+              91,
+              88
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              364,
+              354,
+              349
+            ],
+            [
+              53,
+              101,
+              100
+            ],
+            [
+              9,
+              14,
+              14
+            ],
+            [
+              27,
+              41,
+              40
+            ],
+            [
+              91,
+              105,
+              105
+            ],
+            [
+              54,
+              59,
+              58
+            ],
+            [
+              72,
+              93,
+              93
+            ],
+            [
+              68,
+              70,
+              70
+            ],
+            [
+              7,
+              8,
+              8
+            ],
+            [
+              122,
+              130,
+              128
+            ],
+            [
+              179,
+              185,
+              177
+            ],
+            [
+              34,
+              38,
+              37
+            ],
+            [
+              301,
+              327,
+              325
+            ],
+            [
+              68,
+              73,
+              72
+            ],
+            [
+              63,
+              64,
+              62
+            ],
+            [
+              50,
+              64,
+              60
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": -6,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32967,
+            "query_points_marked": 16081,
+            "quiet_points": 29895,
+            "quiet_points_found": 6471,
+            "quiet_points_marked": 287,
+            "query_hashes": [
+              32579,
+              31503,
+              16406
+            ],
+            "quiet_hits": [
+              790,
+              1066,
+              1043
+            ],
+            "loud_hits": 3860,
+            "quiet_triplets": 23745,
+            "quiet_triplets_formed": [
+              1144,
+              1604,
+              1569
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              22,
+              51,
+              48
+            ],
+            [
+              2,
+              6,
+              5
+            ],
+            [
+              32,
+              57,
+              56
+            ],
+            [
+              60,
+              81,
+              81
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              13,
+              13
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              261,
+              294,
+              290
+            ],
+            [
+              13,
+              54,
+              54
+            ],
+            [
+              1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              3
+            ],
+            [
+              29,
+              32,
+              31
+            ],
+            [
+              10,
+              14,
+              13
+            ],
+            [
+              7,
+              21,
+              21
+            ],
+            [
+              29,
+              33,
+              33
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              28,
+              53,
+              52
+            ],
+            [
+              56,
+              74,
+              67
+            ],
+            [
+              18,
+              20,
+              20
+            ],
+            [
+              172,
+              189,
+              188
+            ],
+            [
+              26,
+              28,
+              28
+            ],
+            [
+              3,
+              11,
+              10
+            ],
+            [
+              18,
+              20,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": -10,
+          "speed_percent": -5.000000000000004,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32734,
+            "query_points_marked": 19311,
+            "quiet_points": 29894,
+            "quiet_points_found": 4120,
+            "quiet_points_marked": 290,
+            "query_hashes": [
+              32353,
+              30125,
+              12824
+            ],
+            "quiet_hits": [
+              358,
+              541,
+              528
+            ],
+            "loud_hits": 5286,
+            "quiet_triplets": 23744,
+            "quiet_triplets_formed": [
+              514,
+              786,
+              769
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              7,
+              15,
+              14
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              5,
+              10,
+              10
+            ],
+            [
+              41,
+              64,
+              64
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              4
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              159,
+              209,
+              205
+            ],
+            [
+              5,
+              32,
+              32
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              6,
+              7,
+              7
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              13,
+              13,
+              13
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              7,
+              21,
+              21
+            ],
+            [
+              12,
+              24,
+              22
+            ],
+            [
+              12,
+              16,
+              16
+            ],
+            [
+              74,
+              97,
+              95
+            ],
+            [
+              10,
+              13,
+              13
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": 0,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32809,
+            "query_points_marked": 10913,
+            "quiet_points": 31688,
+            "quiet_points_found": 11687,
+            "quiet_points_marked": 323,
+            "query_hashes": [
+              32484,
+              31921,
+              21496
+            ],
+            "quiet_hits": [
+              2147,
+              2563,
+              2525
+            ],
+            "loud_hits": 2326,
+            "quiet_triplets": 25254,
+            "quiet_triplets_formed": [
+              3274,
+              3909,
+              3842
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              46,
+              62,
+              59
+            ],
+            [
+              62,
+              84,
+              81
+            ],
+            [
+              15,
+              39,
+              38
+            ],
+            [
+              126,
+              165,
+              164
+            ],
+            [
+              150,
+              188,
+              185
+            ],
+            [
+              23,
+              53,
+              53
+            ],
+            [
+              45,
+              56,
+              56
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              334,
+              345,
+              344
+            ],
+            [
+              55,
+              109,
+              107
+            ],
+            [
+              29,
+              44,
+              43
+            ],
+            [
+              50,
+              67,
+              66
+            ],
+            [
+              105,
+              112,
+              109
+            ],
+            [
+              50,
+              53,
+              52
+            ],
+            [
+              61,
+              80,
+              80
+            ],
+            [
+              141,
+              156,
+              155
+            ],
+            [
+              15,
+              23,
+              23
+            ],
+            [
+              113,
+              113,
+              111
+            ],
+            [
+              154,
+              157,
+              155
+            ],
+            [
+              72,
+              87,
+              85
+            ],
+            [
+              251,
+              268,
+              262
+            ],
+            [
+              142,
+              173,
+              168
+            ],
+            [
+              64,
+              72,
+              72
+            ],
+            [
+              44,
+              56,
+              56
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": -6,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32756,
+            "query_points_marked": 16630,
+            "quiet_points": 31687,
+            "quiet_points_found": 6690,
+            "quiet_points_marked": 314,
+            "query_hashes": [
+              32410,
+              30975,
+              15632
+            ],
+            "quiet_hits": [
+              718,
+              1022,
+              1000
+            ],
+            "loud_hits": 5224,
+            "quiet_triplets": 25253,
+            "quiet_triplets_formed": [
+              1054,
+              1529,
+              1490
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              3,
+              6,
+              5
+            ],
+            [
+              12,
+              26,
+              24
+            ],
+            [
+              1,
+              4,
+              3
+            ],
+            [
+              46,
+              67,
+              66
+            ],
+            [
+              69,
+              99,
+              98
+            ],
+            [
+              0,
+              8,
+              8
+            ],
+            [
+              1,
+              6,
+              6
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              229,
+              284,
+              282
+            ],
+            [
+              11,
+              61,
+              61
+            ],
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              1,
+              8,
+              8
+            ],
+            [
+              23,
+              24,
+              24
+            ],
+            [
+              6,
+              10,
+              10
+            ],
+            [
+              7,
+              15,
+              14
+            ],
+            [
+              68,
+              82,
+              81
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              13,
+              20,
+              20
+            ],
+            [
+              30,
+              38,
+              35
+            ],
+            [
+              25,
+              33,
+              32
+            ],
+            [
+              130,
+              157,
+              153
+            ],
+            [
+              31,
+              42,
+              39
+            ],
+            [
+              2,
+              12,
+              12
+            ],
+            [
+              8,
+              14,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "beatmatched",
+          "partner_db": -10,
+          "speed_percent": 3.0000000000000027,
+          "matched_files": 22,
+          "counts": {
+            "query_seconds": 624.0,
+            "query_points": 32722,
+            "query_points_marked": 20007,
+            "quiet_points": 31689,
+            "quiet_points_found": 4341,
+            "quiet_points_marked": 343,
+            "query_hashes": [
+              32343,
+              29729,
+              12114
+            ],
+            "quiet_hits": [
+              336,
+              552,
+              541
+            ],
+            "loud_hits": 7442,
+            "quiet_triplets": 25255,
+            "quiet_triplets_formed": [
+              486,
+              820,
+              793
+            ]
+          },
+          "quiet_hits_per_file": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              15,
+              15
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              20,
+              36,
+              35
+            ],
+            [
+              49,
+              71,
+              70
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              127,
+              198,
+              196
+            ],
+            [
+              4,
+              27,
+              27
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              6,
+              6
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              3
+            ],
+            [
+              37,
+              51,
+              50
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              9,
+              9
+            ],
+            [
+              9,
+              14,
+              12
+            ],
+            [
+              20,
+              25,
+              25
+            ],
+            [
+              50,
+              74,
+              73
+            ],
+            [
+              5,
+              14,
+              12
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

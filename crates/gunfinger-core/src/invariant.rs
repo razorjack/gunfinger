@@ -17,6 +17,7 @@ pub mod index;
 mod lines;
 pub mod probe;
 pub mod profile;
+pub mod second;
 pub mod transform;
 
 pub use crate::search::ChainWindow;
