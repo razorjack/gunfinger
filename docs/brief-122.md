@@ -53,6 +53,10 @@ follows verbatim.
 >
 > Your final message: the strongest real strangers per quota by name with their hits and windows, the curve, the rules chosen, the registered result bar by bar, gains and losses by condition, the relatives, and the recommendation.
 
+One correction to the prompt, by the record: T3-38's failure in 0482
+was The Nine's query finding Bullet Time at 38 (0482), not Karma Sutra
+and Hazey Bass.
+
 ## The state at the start (04:14)
 
 - Branch `s122-rule-after-listening` from master at `afc29e8` (the
@@ -133,7 +137,8 @@ follows verbatim.
   ceil(42 x 1.273) = 54 and its A clause to ceil(42 x 1.273) = 54: the
   present union has less room than D4 asks for (42 against 44). A higher
   setting loses present answers, which the registration's second bar
-  forbids, and tonight's base is quota 40. Version 1 keeps "A58 or
+  forbids, and tonight's base is quota 40. (Measured later in 0641:
+  A54 alone loses 105 of the union's 2,219 seen present answers.) Version 1 keeps "A58 or
   T3-44" as the comparator; its thin margin is reported for session 119
   and the user. Not re-derived further.
 - **D6, the choice on the curve (04:28).** Quota 40's derived setting is
@@ -158,9 +163,9 @@ follows verbatim.
   so that both configurations finish before 07:00 on a shared machine.
   Sizes: present 150, absent 600, relatives 40 asked, 27 found.
 - **D8, renders outside the slots (04:31).** The slots hold memory for
-  NAS-scale searches; a render-only run holds about 120 MB, so it runs
-  without a slot (`runfree` in `work/s122/run.sh`). Every search goes
-  through `nas-slot.sh`. The pilot's first render failed on a NAS read
+  NAS-scale searches; a render-only run held 0.38 GB (pilot) and
+  0.76 GB (panel) at its peak, so it runs without a slot (`runfree` in
+  `work/s122/run.sh`). Every search goes through `nas-slot.sh`. The pilot's first render failed on a NAS read
   ("Host is down", os error 112, 24 of 84 renders); the share answered
   again at once and the rerun rendered all 84.
 - **D9, the pilot (04:34).** Seed 2229 from the plain ledger
@@ -169,7 +174,7 @@ follows verbatim.
   pipeline end to end (renders, chains, `pool`, `registered`) and times
   a query. It does not size the panel for power: the panel is as large
   as the time allows, and the bars were set from 0641's seen rates.
-- **D10, the first review (04:45).** Codex `gpt-6.2-sol` (high), on the
+- **D10, the first review (04:38-04:41).** Codex `gpt-6.2-sol` (high), on the
   scripts, the brief and 0640-0642 before the registration commit. Five
   findings, all taken: the registered scorer now checks the panel's
   SHA-256, the run rule, the full query list and the panel's `excluded`
@@ -197,6 +202,23 @@ follows verbatim.
   VIP and original). A40T36 there gains 204 present answers (131
   clusters) and adds 5 recorded group (d) pairs, 3 of them on present
   or absent arms.
+- **D12, the numbers check (05:50).** Codex `gpt-6.2-sol` (high), on
+  the documents against the saved outputs; the registered scorer
+  reproduced all four bars and the order of registration and runs was
+  confirmed. Findings taken: 5 relatives-arm recordings had been
+  queried by sessions 116 and 120 tonight, so the panel holds 772 new
+  recordings of 777 (B4 is +10 on the 22 new relatives clusters too);
+  the damaged subtotal is 750 queries (360, 315, 376); the strongest
+  unrecorded detections include pairs of one track by title (Ilk - The
+  Heather's two mixes, 113 and 65.5; Dead Limit's VIP and edit, 181.5),
+  so the margins are stated for pairs whose titles name no relation;
+  0641 names the 2 absent group (c) queries (Blej's bootleg) and T3-43's
+  10 answers without a stranger; A54 alone loses 4.7% of the union's
+  answers; "chance" became "unresolved detections without a record",
+  and the quota's growth is the matched pair's 1.14; D8's render memory
+  and D10's time corrected; the CPU numbers left the notes. Kept: the
+  prompt verbatim in this brief, which common.md asks for, with a
+  correction note on 0482.
 
 ## The registration (written before any query of the panel is searched)
 

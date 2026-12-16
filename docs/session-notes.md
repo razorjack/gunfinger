@@ -138,7 +138,7 @@ that holds it.
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 - "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
-- "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 new recordings, version 1 keeps the union at its strangers. `this file`
+- "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 recordings (772 never queried), version 1 keeps the union at its strangers. `this file`
 
 ## Session 70
 
@@ -6013,8 +6013,8 @@ Brief `docs/brief-122.md` (the session's file verbatim, decisions
 D1-D11, the registration), checklist `docs/session-122-checklist.md`,
 experiments 0640-0644; the rules shared by the night are in
 `work/night-2026-12-16/common.md`. On branch
-`s122-rule-after-listening` from master at `afc29e8`, on CPUs 0-11
-and 16-27 beside sessions 115-121: every time is indicative only.
+`s122-rule-after-listening` from master at `afc29e8`, beside sessions
+115-121 on a shared machine: every time is indicative only.
 
 ### What changed
 
@@ -6041,7 +6041,7 @@ and 16-27 beside sessions 115-121: every time is indicative only.
   Funktion remix) and 24 on the panels. Two windows: version 1 33 and
   30, quota 40 17.
 - The rule: quota 40 A40 or T3-36; version 1 keeps A58 or T3-44.
-- Registered run (seed 2220, 777 recordings, 5,439 queries per
+- Registered run (seed 2220, 777 recordings, 772 never queried, 5,439 queries per
   configuration): B1 0, B2 0, B3 +61 in 50 clusters (bar 33), B4 +10
   (bar 20). Quota 40 under it 676 of 1,050 present right against
   version 1's 659.

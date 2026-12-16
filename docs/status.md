@@ -1141,10 +1141,11 @@ notes "Session 122"; experiments 0640-0644. On branch
 - With the verdicts of 2026-12-15 (Bullet Time and The Nine now group
   (c)), the strongest strangers with no record of shared audio reach
   42 scaled hits in T3 for version 1 and 28 for quota 40 (56 hits):
-  strangers do not double with the quota (0640).
+  their hits grow far less than twice with the quota (0640).
 - 0485's procedure again: version 1 would need 54 for both clauses
   and keeps the union; quota 40 gets A40 or T3-36 (0641).
-- Registered and run once on 777 new recordings at NAS scale (0642,
+- Registered and run once on 777 recordings at NAS scale, 772 never
+  queried before (0642,
   0643): every bar held, +61 damaged answers over the union in 50
   clusters, none lost, relatives +10. Quota 40 under it passes version
   1 on the same renders (676 against 659 of 1,050). The recommendation

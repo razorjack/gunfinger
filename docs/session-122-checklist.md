@@ -20,5 +20,5 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   renders, `--chain-windows`); the score (0643)
 - [x] 5. The recommendation for session 119 (0644), design note section
   32, roadmap, notes "Session 122", status, decisions queue
-- [~] Numbers check (review); formatting, clippy and tests of what
+- [x] Numbers check (review); formatting, clippy and tests of what
   changed (scripts only); WORK-DONE
