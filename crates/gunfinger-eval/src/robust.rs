@@ -418,6 +418,9 @@ pub struct QueryResult {
     /// detections.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stereo: Option<StereoQuery>,
+    /// With `--pool-breaks`: the pooled plays (`pool_breaks.rs`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pooled: Option<Vec<crate::pool_breaks::Pooled>>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -560,6 +563,7 @@ pub fn run(
             })
         })?;
         let search_seconds = started.elapsed().as_secs_f64();
+        let pooled = crate::pool_breaks::take();
         let ladder_counts = in_place
             .as_ref()
             .and(ladder_count::chosen())
@@ -579,7 +583,10 @@ pub fn run(
         } else {
             BTreeSet::new()
         };
-        let mut result = QueryResult::before_counting(job, search_seconds);
+        let mut result = QueryResult {
+            pooled,
+            ..QueryResult::before_counting(job, search_seconds)
+        };
         let mut wrong = Vec::new();
         for (at, detection) in detections.iter().enumerate() {
             let asset = &index.asset(detection.asset).path;
@@ -789,6 +796,7 @@ impl QueryResult {
             search_seconds,
             verified: Vec::new(),
             stereo: None,
+            pooled: None,
         }
     }
 }
@@ -1336,6 +1344,7 @@ mod tests {
             search_seconds: 0.0,
             verified: Vec::new(),
             stereo: None,
+            pooled: None,
         }
     }
 

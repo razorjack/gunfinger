@@ -157,10 +157,18 @@ pub const INVARIANT_RULE_VERSION_0: Rule = Rule {
 /// met in 0486). Otherwise it is possible from 45 scaled hits, version
 /// 1's tier (`INVARIANT_RULE`) at any quota, which is checked only
 /// after both confident clauses fail.
+///
+/// "A40 or T3-36" (brief 122, experiment 0642) is the same statement with
+/// 40 scaled hits over the chain and 36 over the counted windows, and the
+/// same possible tier.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Union {
     /// The reference's triplets per second (`hash::Design::quota`).
     pub quota: usize,
+    /// The scaled hits over a chain of 3 windows or more (58 in A58).
+    pub total: u32,
+    /// The scaled hits over 3 counted windows or more (44 in T3-44).
+    pub counted: u32,
 }
 
 impl Union {
@@ -171,14 +179,32 @@ impl Union {
     /// The possible tier's scaled hits over the chain.
     pub const POSSIBLE: u32 = 45;
 
+    /// "A58 or T3-44" at `quota`.
+    pub const fn a58_or_t3_44(quota: usize) -> Union {
+        Union {
+            quota,
+            total: Union::TOTAL,
+            counted: Union::COUNTED,
+        }
+    }
+
+    /// "A40 or T3-36" at `quota`.
+    pub const fn a40_or_t3_36(quota: usize) -> Union {
+        Union {
+            quota,
+            total: 40,
+            counted: 36,
+        }
+    }
+
     /// The level of `evidence` under the union. Evidence without its
     /// counted windows can pass A58 alone: the harness counts the windows
     /// of every invariant detection it searches, and refuses a saved
     /// report that lacks them (`Union` in its reports' records).
     pub fn level(self, evidence: &Evidence) -> Confidence {
-        let total = evidence.windows >= MIN_WINDOWS && self.reaches(evidence.hits, Union::TOTAL);
+        let total = evidence.windows >= MIN_WINDOWS && self.reaches(evidence.hits, self.total);
         let counted = evidence.counted.is_some_and(|counted| {
-            counted.windows >= MIN_WINDOWS && self.reaches(counted.hits, Union::COUNTED)
+            counted.windows >= MIN_WINDOWS && self.reaches(counted.hits, self.counted)
         });
         if total || counted {
             Confidence::Confident
@@ -199,14 +225,16 @@ impl std::fmt::Display for Union {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "confident: A58 or T3-44 at quota {} (hits x 20 / {} of at least {} in {} windows, or at least {} windows of hits x 4 >= {} summing to at least {} scaled hits); possible: {} scaled hits",
+            "confident: A{} or T3-{} at quota {} (hits x 20 / {} of at least {} in {} windows, or at least {} windows of hits x 4 >= {} summing to at least {} scaled hits); possible: {} scaled hits",
+            self.total,
+            self.counted,
             self.quota,
             self.quota,
-            Union::TOTAL,
+            self.total,
             MIN_WINDOWS,
             MIN_WINDOWS,
             self.quota,
-            Union::COUNTED,
+            self.counted,
             Union::POSSIBLE
         )
     }
@@ -340,8 +368,8 @@ mod tests {
         }
     }
 
-    const VERSION_1: Union = Union { quota: 20 };
-    const QUOTA_40: Union = Union { quota: 40 };
+    const VERSION_1: Union = Union::a58_or_t3_44(20);
+    const QUOTA_40: Union = Union::a58_or_t3_44(40);
 
     #[test]
     fn a_window_counts_from_a_quarter_of_the_quota() {
@@ -465,6 +493,29 @@ mod tests {
         let text = QUOTA_40.to_string();
         assert!(text.contains("A58 or T3-44 at quota 40"), "{text}");
         assert!(text.contains("possible: 45 scaled hits"), "{text}");
+    }
+
+    #[test]
+    fn a40_or_t3_36_lowers_both_clauses() {
+        let union = Union::a40_or_t3_36(40);
+        // A40 at quota 40: 80 hits in 3 windows.
+        assert_eq!(union.level(&invariant(3, 80, None)), Confidence::Confident);
+        assert_eq!(union.level(&invariant(3, 79, None)), Confidence::Weak);
+        // T3-36: 72 hits over 3 counted windows.
+        assert_eq!(
+            union.level(&invariant(4, 79, Some((3, 72)))),
+            Confidence::Confident
+        );
+        assert_eq!(
+            union.level(&invariant(4, 79, Some((3, 71)))),
+            Confidence::Weak
+        );
+        assert_eq!(union.level(&invariant(2, 90, None)), Confidence::Possible);
+        let text = union.to_string();
+        assert!(
+            text.starts_with("confident: A40 or T3-36 at quota 40 (hits x 20 / 40 of at least 40 in 3 windows, or at least 3 windows of hits x 4 >= 40 summing to at least 36 scaled hits)"),
+            "{text}"
+        );
     }
 
     #[test]

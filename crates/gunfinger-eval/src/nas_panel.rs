@@ -816,6 +816,9 @@ pub struct PanelQuery {
     pub search_seconds: f64,
     /// Every detection, strongest first, as the search returns them.
     pub detections: Vec<PanelDetection>,
+    /// With `--pool-breaks`: the pooled plays (`pool_breaks.rs`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pooled: Option<Vec<crate::pool_breaks::Pooled>>,
 }
 
 #[derive(Serialize)]
@@ -864,6 +867,7 @@ impl PanelQuery {
             render: render.path.display().to_string(),
             search_seconds,
             detections,
+            pooled: None,
         }
     }
 }
