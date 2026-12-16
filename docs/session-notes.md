@@ -6040,7 +6040,7 @@ in `work/night-2026-12-16/common.md`.
 ### Results (0580-0583)
 
 - Pilot (seen, 130 recordings): at the midpoint both sides of a needle
-  skip keep two windows of lines in 35-39 of 40 queries; no chance file
+  skip keep two windows of lines in 35-39 of 40 queries (loops: 34 and 35 pass); no chance file
   forms a pair that passes the sides and windows; the rule's constants
   (jump 0.5-30 s, total 79 scaled hits) come from it (0580).
 - Development mixes at NAS scale (seen): neither variant adds a file
@@ -6097,6 +6097,7 @@ in `work/s116/score-q40.json` and `score-v1.json` ("new wrong").
    the base names on the intact play, and count under a per-query rule.
    The moved grid is not a candidate. Moving the pooled rule into the
    harness is untested.
-5. The ladder misses the same skips; its saved detections bound what
-   the same pooling could add (0583); a test needs its positions.
+5. The ladder misses many of the same skips; its saved detections
+   bound what pooling of its detections could add (0583); a test needs
+   its positions.
 

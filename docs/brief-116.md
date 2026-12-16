@@ -88,7 +88,7 @@ Your final message: the headroom in step 1, the rule as built, each bar and its 
   offline by `scripts/analysis/breaks.py` from what the harness writes
   (`--break-lines`, `--second-grid`, `--chain-windows`), not inside the
   core's search: the lines are written before chaining, so the script
-  sees every line that the chains see. Session 119 can compose it from
+  sees the lines the chains see above a floor of 5 scaled hits. Session 119 can compose it from
   the same files; moving the rule into the harness is a later step if
   it passes. Reports and detections do not change with either option.
 - D2 (02:50). The second grid is searched in the same run as the
@@ -212,7 +212,7 @@ Your final message: the headroom in step 1, the rule as built, each bar and its 
   pilot (seen): 3 group (d) files new to their recording at quota 40
   and 2 at version 1, among them detections on intact control plays
   (relatives that the moved grid gives a third window). Pooling holds
-  every bar on the pilot. The second grid is not rescued on these data:
+  every bar measured on the pilot (P1b needs the ladder, not run there). The second grid is not rescued on these data:
   its detections come from the same registered runs at no extra search
   of the first grid, so the registered panel measures its bars once more
   as registered, and the outcome reports the pilot's failure beside.

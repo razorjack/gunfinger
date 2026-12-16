@@ -622,11 +622,15 @@ def cmd_mixes(args):
     (lined,) = read_lines(args.lines)
     if len(chain['detections']) != len(report['detections']):
         sys.exit('the chain line does not hold the report\'s detections')
+    if lined['label'] != chain['label'] or lined['quota'] != args.quota:
+        sys.exit('the break line is not of the chain line\'s search at this quota')
     false = {(d['asset'], d['start_seconds'], d['end_seconds']) for d in report['false_candidates']}
     credited = defaultdict(list)
     confident = defaultdict(list)
     for d, traced in zip(report['detections'], chain['detections']):
-        if traced['asset'] != d['asset'] or traced['hits'] != d['hits']:
+        if (traced['asset'], traced['hits'], traced['windows'], traced['start_seconds'],
+                traced['end_seconds']) != (d['asset'], d['hits'], d['windows'],
+                                           d['start_seconds'], d['end_seconds']):
             sys.exit(f'the chain names {traced["asset"]}, the report {d["asset"]}')
         ok = union_confident([x[1] for x in traced['lines']], args.quota)
         if ok != d['confident']:

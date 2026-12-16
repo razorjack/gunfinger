@@ -11,6 +11,6 @@
 
 - **Other files' pairs.** No file outside a confident U detection forms a pair of two-window segments on any mix, except two on Nocny whose jump is under 0.5 s (the chains would link them); with no total threshold, no pair reaches the total test.
 - **The moved grid** finds nothing confident that U misses: its strongest detection on audio the scan does not credit holds 34.5 scaled hits, under U's 44 and 58.
-- **Cost.** The second search of the same fingerprints took 30.2, 20.3 and 50.5 s against 22.2, 28.6 and 56.7 s for the first (12 threads, shared machine); peak memory 10.6-11.1 GB per run.
+- **Cost.** The second search of the same fingerprints took 30.2, 20.3 and 50.5 s against 22.2, 28.6 and 56.7 s for the first (12 threads, shared machine); peak memory 10.2-10.6 GiB per run.
 
-**Conclusion.** On the development mixes both variants add nothing, right or wrong: every referenced play but one is long enough for U, and neither variant names the one track U misses on Nocny. The mixes give no breaks to recover; they show that neither variant adds chance detections over 46-67 minutes of real mixing at the collection's scale. Limits: three seen mixes, one configuration.
+**Conclusion.** On the development mixes both variants add nothing, right or wrong: neither variant names the one track U misses on Nocny, and neither adds a chance detection over 46-67 minutes of real mixing at the collection's scale. Whether the mixes hold breaks the variants could recover is not shown: `credited` overlaps a credited detection of the same file (a proxy for the tracklist), and only the strongest pair per file is reported. Limits: three seen mixes, one configuration.

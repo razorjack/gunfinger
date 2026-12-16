@@ -1078,8 +1078,8 @@ predicting the same reference time and drop chains of one line, and the
 union counts windows per chain; a 30 s excerpt skipped at 15 s splits
 into two chains of two windows each, and none passes (0307, 0561).
 Session 116 left the chains and the rule alone and measured two
-additions offline, from every line written before chaining
-(`--break-lines`) and from a second search of the same fingerprints on
+additions offline, from the lines written before chaining
+(`--break-lines`, above a floor of 5 scaled hits) and from a second search of the same fingerprints on
 windows moved 5 s (`--second-grid`); `scripts/analysis/breaks.py`
 applies them.
 
@@ -1104,19 +1104,19 @@ needle skips at quota 40 (U 0, the ladder 25), 94 of 100 cue jumps of
 64 beats, 77 of 100 loops and +45.5 points on skips back at 12 and
 18 s, with no answer lost and no file named that U does not name on the
 same recording's control. The pairs it adds of other files are all on
-the relatives arm, of files the base names on the intact play. It does
-not answer skips forward near either end, where one side lies in a
-single window; there the ladder answers every query.
+the relatives arm, of files the base names on the intact play. It adds
+nothing on skips forward near either end, where one side lies in a
+single window (U answers 38 and 7 of 100 there, the ladder all).
 
 The moved grid answers those instead (99 of 100 at 9 and at 21 s) and
 most short jumps, because one side long enough to fill three windows
 of the moved grid passes the union alone; it costs a second search.
-It failed its error bar on the pilot and on new recordings by one file
-per configuration: on an intact play, the moved grid gives a relative
+It failed its error bar on the pilot (3 files at quota 40, 2 at
+version 1) and on new recordings (one file per configuration): on an intact play, the moved grid gives a relative
 of the played track a third window. On brief plays alone it recovers
 12-15% of misses (0580). It is not a candidate.
 
-The ladder misses the same skips for the same reason; its saved
-detections show two two-window detections of the played file reaching
+The ladder misses many of the same skips; its saved detections show
+two two-window detections of one file of the played cluster reaching
 240 hits on 55 of its 75 missed midpoint skips, an upper bound for the
 same pooling there (0583). Nothing in the ladder changed.

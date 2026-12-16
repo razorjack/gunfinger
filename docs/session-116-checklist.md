@@ -27,4 +27,5 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] Design note section 26, roadmap, notes "Session 116", status;
   decisions queue unchanged (no decision for the user changes:
   admission is session 119's)
-- [~] Review of the numbers; WORK-DONE
+- [x] Review of the numbers (Codex; corrections taken); crate checks
+  green; WORK-DONE
