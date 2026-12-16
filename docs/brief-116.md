@@ -189,6 +189,8 @@ Your final message: the headroom in step 1, the rule as built, each bar and its 
     for U+pool without a bar (one side has a single window there, which
     the rule refuses), as are the cue jumps of 16 beats forward and 32
     back, the cut to another record and the blend.
+  - The panel's file has SHA-256 `5a122136261684c5d3dbeb70f7424a3acc0d017823a4c370ffb38d00b3a4a2a5`, the ladder's file of
+    its present arm `8c43f604e07229d1d99429bec4cd049a8b82105535c28a8f79cf487abc4514b7`.
   - Scoring: `scripts/analysis/breaks.py score` (its `bars`), reviewed
     before its numbers are read; the clusters as on 2026-12-15
     (`docs/pair-verdicts.txt`, `docs/same-titles.txt`,
