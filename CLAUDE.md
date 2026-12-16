@@ -110,10 +110,13 @@ anything else:
    into `scripts/analysis/`), session 113's
    (`docs/brief-113.md`, `docs/session-113-checklist.md`, experiments
    0550 and up: a second search limited to the ladder's unsure
-   stretches; `--stretches`, `--search-work`) and session 114's
+   stretches; `--stretches`, `--search-work`), session 114's
    (`docs/brief-114.md`, `docs/session-114-checklist.md`, experiments
    0560 and up: where each engine wins on new recordings, against a
-   ladder of the same range, with the costs);
+   ladder of the same range, with the costs) and session 115's
+   (`docs/brief-115.md`, `docs/session-115-checklist.md`, experiments
+   0570 and up: refined event points registered again on new
+   recordings, under the union);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

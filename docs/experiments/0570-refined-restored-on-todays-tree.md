@@ -1,0 +1,19 @@
+# 0570: refined event points restored on today's tree, checked on a seen NAS sweep
+
+**Question** (brief 115, step 1). Does the refinement of sessions 101 and 104 (`refined`, `invariant::profile::Refinement::Parabola`), brought back on a tree that sessions 107-114 changed (session 111's span table and early exits, session 112's rules and configuration record, the panel command of sessions 109 and 114), give session 106's detections again, and does nothing change with it off?
+**Change** (brief D1). `git revert --no-commit dbd3e1f` (the removal) on `afc29e8`, conflicts resolved by hand in `commands.rs`, `invariant/variant.rs` and `invariant/scale.rs`: session 112's `Levels` and rules kept, `choose` takes the chosen `Profile`; session 106's check of the indexed files' front end kept and compared against the chosen profile's identifier, as are `indexed_lengths` (the panel's draw) and `build`. New: a refined profile has no rule of its own, so a command that levels detections refuses it without `--invariant-rule`. An event point keeps its whole step and bin for the partners, the quota and the posting; only the hash's fields read the offsets, so the alignment and the span table see whole coordinates under both profiles. `invariant-nas panel` gained `broadcast` (`robust`'s filter chain; brief D4).
+**Method.** Builds `work/bin/s115-a/` (the restore) and `s114-final` (master's code); `work/s115/check.sh`, 02:40-02:52, beside other sessions (times indicative only). Seen data: NAS sweep seed 2031 (panels `work/s96/panels`, 720 queries, 540 indexed), `--invariant-rule 128,123 --chain-windows`. Compared by `work/s115/scripts/same_detections.py` and a field-by-field comparison of the reports apart from timings.
+
+| Check | Result |
+|---|---|
+| Candidate `refined+query-dense+quota-40` on `peaks-262-refined` and `peaks-nas-refined`, against session 106's report (`work/s106/seen`) | 720 of 720 queries and 9,811 detections equal (asset, hits, windows, speed, confidence); 720 chain lines equal once the work directory is stripped from the labels |
+| Base `query-dense+quota-40`, build `s115-a` against `s114-final` | 720 of 720 queries, 14,546 detections, every report field but the timings (the census included) and 720 chain lines equal |
+| Refined profile on the whole NAS store; whole profile on the refined NAS store | refused, naming 40,423 indexed files of the other front end |
+| Refined profile on the whole 262-track store | refused (265 records out of date) |
+| Unit tests of the invariant modules (core, harness) | 107 and 56 pass, with the refinement's tests back |
+| Wall time of one NAS sweep: candidate; base (`s115-a`); base (`s114-final`) | 5:00; 5:31; 6:36 (indicative only, shared machine) |
+
+- **The adviser's question on the same sweep** (brief D3c; `work/s115/scripts/sweep_groups.py`, with the present verdicts, same titles and clusters). Under A58 and under the union "A58 or T3-44", the base makes 9 confident group (c) detections (The Nine's Evol Intent VIP on The Nine, every speed but -8% under the rule of 128) and the candidate 10: the same VIP and Bullet Time (Maldini VIP) [CUT] on The Nine at +3%, 125 hits in 3 windows (69, 47, 9), 62.5 scaled hits, so above A58's 58. Neither makes a group (b) or (d) detection; under the rule of 128 both make 8. So on this seen sweep the candidate names one related version more than the base under A58 and the union.
+- Rests on the seen seed's 80 recordings (720 queries, 540 of 60 indexed recordings); seen data, so it checks the restoration and the bookkeeping, not a generalisation.
+
+**Conclusion.** The restored code reproduces session 106's candidate on a seen NAS sweep exactly and leaves the base's search unchanged; the wrong store of either front end is refused. On that sweep the candidate's extra related version, now a documented relation, passes A58 and the union. Registered next on new recordings (0571).
