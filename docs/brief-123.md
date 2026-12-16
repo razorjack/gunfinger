@@ -281,12 +281,23 @@ windows, scaled) and by T3, as in 0641; nothing is derived from it.
   Q2's `robust` part is then not assessable. Changes to the scorer since
   review 2: these missing-run paths only.
 
+- D12 (07:17). The pair's `robust` slowed to about 45 searches a minute.
+  `qC.sh` now runs, after the screening: pooled-3 read from the pair's
+  store on sweep 2212 and mixes 2215 (identity), pooled-3's four sweeps,
+  the base read from the refined store on sweep 2212, pooled-3 from the
+  pair's store on sweep 2212 at the half-bin speeds, and pooled-3's mixes
+  only after the pair's (they render into one directory). `stopD.sh`
+  stops `qD.sh` at the end of the pair's mixes, so that the two queues
+  never run one step. Refined's 262-track arm and the base's mixes are
+  then not run: refined at 262 tracks rests on the screening and on
+  sessions 104 and 115 (0470-0474, 0572).
+
 ## Running now (06:55)
 
 - Commit `22cdb09` and later document commits (build `work/bin/s123-b`).
 - tmux `s123-screen`: set C of the screening (log
   `work/s123/logs/screen-C.log`; then `work/s123/additivity.md`).
-- tmux `s123-qD` and `s123-qC` (D11); logs `work/s123/logs/<arm>-<run>.log`,
+- tmux `s123-qD`, `s123-qC` and `s123-stopD` (D11, D12); logs `work/s123/logs/<arm>-<run>.log`,
   chains in `work/s123/chains/`. Score with `python3 -B
   work/s123/score262.py` from the main checkout (reviewed, D8).
 - Queue: `work/s123/logs/queue.log`. The scripts skip finished steps,
