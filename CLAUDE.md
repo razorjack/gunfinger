@@ -113,7 +113,10 @@ anything else:
    stretches; `--stretches`, `--search-work`) and session 114's
    (`docs/brief-114.md`, `docs/session-114-checklist.md`, experiments
    0560 and up: where each engine wins on new recordings, against a
-   ladder of the same range, with the costs);
+   ladder of the same range, with the costs) and session 118's
+   (`docs/brief-118.md`, `docs/session-118-checklist.md`, experiments
+   0600 and up: the invariant engine run first and the ladder searching
+   only the rungs it names; `--rung-schedule`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
