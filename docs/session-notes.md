@@ -6692,8 +6692,12 @@ timing.
 
 ### Final checks
 
-- `scripts/check.sh` on the branch's head after the removal (log
-  `work/s121/logs/check.log`).
+- `scripts/check.sh` on `8022243`, the head after the removal: exit 0
+  (formatting; clippy, also with `search-profile` and for
+  `aarch64-apple-darwin`; tests 103, 18, 312, 15, 2 and 575 passed; the
+  listening page's 14 tests passed; log `work/s121/logs/check.log`). A
+  first run was stopped by a time limit during the end-to-end tests
+  (`check-stopped.log`), with nothing failed.
 - No regress: the ladder's code is unchanged (D14).
 
 ## Session 122
