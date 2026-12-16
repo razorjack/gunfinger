@@ -140,6 +140,7 @@ that holds it.
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
 - "Session 116" (2026-12-16): evidence across a break in a play: pooling two segments of lines answers 95 of 100 midpoint needle skips on new recordings with every registered bar held; a grid of windows moved 5 s failed its error bar. `this file`
 - "Session 117" (2026-12-16): which triplets the reference keeps, under equalisers and filters: the high-pass hits are lost before the quota (1.16 times with every candidate); an upper zone and an upper reserve fail the screening. `this file`
+- "Session 118" (2026-12-16): the invariant engine first and the ladder on the rungs it names. `docs/session-notes.md`
 
 ## Session 70
 
@@ -4168,7 +4169,8 @@ under ADR 0026: Panako `f1248f7` unmodified, nothing of it committed.
   incomplete runs and the kept sets) and `test_panako_unmixdb.py`.
   No Rust code, store, rule or baseline changed.
 - Reviews: Codex `gpt-6.2-sol` (high) before `a142d88` (D5); the
-  numbers check of the documents (below).
+  numbers check of the documents, many corrections of wording and rounding, no
+  verdict changed (brief D14).
 
 ### Results (0421, 0422; 3,573 whole plays of 117 recordings)
 
@@ -6204,3 +6206,76 @@ With build `s117-final` (commit `4f77b48`, digest in
   numbers before the final commit). No fallback was needed.
 - `s117-a` and the development screening were deleted; `s117-b` and
   `s117-final` are kept.
+## Session 118
+
+Brief `docs/brief-118.md` (the session's file, decisions D1-D13),
+checklist `docs/session-118-checklist.md`, experiments 0600-0605. On
+branch `s118-invariant-first` from master at `afc29e8`, beside sessions
+115-117 and 120. Timed runs alone on CPUs 12-15 and 28-31 with 8 jobs
+(the rest of the machine loaded, memory bus shared: times indicative);
+other runs on CPUs 0-11 and 16-27 at nice 15.
+
+### What changed
+
+- Nothing in the tree's code. The schedule (`search::RungMask`,
+  `search::search_scheduled`, the per-window mask in `search/lines.rs`,
+  `--rung-schedule` and `--rung-work` in `rung_schedule.rs`,
+  `scripts/analysis/rung_schedule.py` with `make`, `ceiling`,
+  `compare`, `cost` and its test) failed R3 and left the tree (D12); it
+  is in `bb5ae19`. The branch's code under `crates/` and `scripts/`
+  equals `afc29e8`'s.
+- Reviews (Codex `gpt-6.2-sol`, high; no fallback): of the code before
+  `aea206c`, six findings, all taken (D8); of the scorers and the
+  registration before `bb5ae19`, eight, all taken (D11); the numbers
+  check of the documents, many corrections of wording and rounding, no
+  verdict changed (brief D14).
+
+### Results (0600-0605)
+
+| Three development mixes, NAS scale (seen) | Full ladder | Scheduled, quota 40 | Scheduled, version 1 |
+|---|--:|--:|--:|
+| Ladder search CPU, s | 2,036.2 | 842.5 | 854.3 |
+| Invariant search; analysis at most | - | 606.8; 93.8 | 302.7; 92.0 |
+| Cascade / full search (the registered charge) | 100% | 75.78% | 61.34% |
+| Plays kept; seconds; added | - | 118/118; 99.77%; 0 | 118/118; 99.85%; 0 |
+
+- At 262 tracks (37 plays) and on 64 new mixes of seed 2180 (651
+  plays, 192 indexed files in 180 clusters) every play was kept and
+  nothing added; on the fresh mixes the all-rungs arm wrote the full
+  ladder's report byte for byte.
+- The union as a by-product: no new track on the development mixes
+  (four more files of one recording carrying two titles), one play on the fresh mixes, no
+  wrong answer, no group (c) or (d).
+
+### Questions for listening (none answered by agents)
+
+None new.
+
+### Handoff for the next session
+
+1. Build `work/bin/s118-a/` (`aea206c`, digest in
+   `work/s118/build-a.txt`) ran every registered run; `s118-dev` (the
+   code under review: smoke, `b2.sh`) was deleted. Baselines of step 1
+   ran on `work/bin/s114-final/`.
+2. Stores and indexes unchanged; this session only read
+   `work/invariant/peaks-262`, `peaks-nas`, the ladder's NAS store and
+   `work/indexes/library-nas-dnb-peaks.index` (the copies in its work
+   directories were deleted).
+3. Data: `work/s118/` (queues `b1.sh`-`b4.sh`, `r1.sh`, `r2.sh`; logs
+   `logs/`; invariant passes `nas/`, `nas0/`, `nasv1/`, `nasv10/`,
+   `w262/`; schedules `sched/`; runs `runA/`, `runB/`, `runC/` with the
+   comparisons and costs; the ceilings `ceiling-*.txt`). The renders of
+   seed 2180 were deleted (the seed regenerates them).
+4. Seed 2180 is used; 2181-2189 are not.
+5. Next: nothing for session 119 to compose from this session. The
+   decisions queue (item 15) proposes reopening only with a first pass
+   that costs well under a fifth of the ladder's search.
+
+### Final checks
+
+- The tests of `gunfinger-core` (318 unit, 17 integration) and
+  `gunfinger-eval` (574) passed on the code of `bb5ae19`
+  (`work/s118/logs/tests-1.log`); `cargo fmt` and clippy (`-D
+  warnings`) were run on that code before `aea206c` (not logged); the tree's final code equals
+  `afc29e8`'s, so the ladder's regression was not rerun (D12).
+

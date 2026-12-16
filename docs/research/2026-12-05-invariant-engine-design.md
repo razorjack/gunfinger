@@ -1171,3 +1171,43 @@ need more matching candidates above the filter, from steadier event
 points in the top octave (session 115's refined points are one test)
 or a band above 3.5 kHz, which needs a new store of event points. For
 the bass kill, a choice of low partners that survives a shelf.
+## 28. The invariant engine first, the ladder on the rungs it names (session 118)
+
+The ladder analyses and searches a query on 82 rungs; at NAS scale,
+by a linear model, 99.7% of its search's CPU grows with the number of
+rungs (0600), so a
+first engine that says which rungs matter in each window could cut it in
+proportion, while the ladder's own rule decides every answer. Session
+118 ran the invariant engine first (version 1's dense query at quota 40
+under the union, over the ladder's range) and gave the ladder, per 10 s
+window, the nearest rung to each confident detection's speed and 3
+either side on both ladders, in the restricted windows (counted ones inside a run of
+counted windows) within three windows of that detection's counted
+windows (a spread fitted on the seen development mixes, 0601); every
+other window, and the edges of every counted run, took every rung; a
+file the invariant engine proposed that the restricted search did not
+confirm had its restricted windows searched again on every rung (brief
+118, D2-D5).
+
+The ladder kept its answers: every confident play on the development
+mixes at NAS scale (118), at 262 tracks (37) and on 64 new generated
+mixes (651), at least 99.77% of the confident seconds and nothing added
+(0603, 0604). Most seconds lost are play starts where the invariant
+engine names the incoming record later than the ladder, or holds a play
+the ladder splits at several speeds at one speed outside the margin;
+the rest are a segment's end and both ends of a Dead Fall play at 262
+tracks. With every rung chosen the fresh mixes' report was the full
+ladder's byte for byte (a scan's, apart from wall time).
+
+The schedule kept 37.9% of the window-rungs on the first search, the
+restricted ladder cost 41.4% of the full search, and the invariant
+search added 30% (its analysis at most 5%): 75.8% in all by the
+registered charge, failing the
+registered 75% and the session's 50% (0603, 0605). With version 1
+(quota 20) as the first pass the cascade cost 61%. At 262 tracks the process CPU differed little (shared CPUs;
+the cause was not measured). Cold, with the invariant index built from its store as the
+harness does, the cascade cost about twice the ladder alone, and both
+indexes must sit in memory. The schedule left the tree (`bb5ae19` holds
+it). A cheaper first pass, or one that names fewer rungs per window
+(the margin of 3 rungs gives up to 14 rungs per detection), would be a new
+registration on data these runs did not use.

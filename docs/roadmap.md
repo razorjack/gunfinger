@@ -419,6 +419,17 @@ Each session takes the first item it can do without a pending decision.
     under the high-pass; untested directions are more candidates above
     the filter, from steadier top-octave points or a band above 3.5 kHz
     (design note 27).
+    *Session 118 (0600-0605):* the invariant engine run first, the
+    ladder searching inside its counted runs only the rungs near its
+    confident answers, every rung elsewhere and where a named file was
+    not confirmed (`--rung-schedule`, opt-in, removed after the run;
+    `bb5ae19`). The ladder kept every confident play (806 on the
+    development mixes at NAS scale and at 262 tracks and on 64 new
+    mixes), at least 99.77% of the seconds and added nothing, but by the
+    registered charge the cascade's search cost 75.8% of the ladder's
+    at NAS scale (version
+    1, quota 20: 61%), failing the registered 75% and the session's 50%
+    (design note 28).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14); the
     user's decision on a product use of session 107's joint rule
