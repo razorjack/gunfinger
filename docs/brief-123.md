@@ -301,6 +301,16 @@ windows, scaled) and by T3, as in 0641; nothing is derived from it.
   pooled-3 from the pair's store on sweep 2212 and mixes 2215, the base
   from the refined store on sweep 2212.
 
+- D14 (07:53). This build's base sweeps 2212 and 2213 (both speed sets)
+  are identical to session 121's union runs (whole reports, timing left
+  out), so the two builds behave alike (D4). Under the union pooled-3's
+  sweeps, `robust` and mixes, and the base's `robust` and mixes, are
+  therefore read from session 121's reports wherever this session's are
+  missing (`score262.py`: `sweep_of_121`, `robust_of_121`,
+  `mixes_of_121`; the harness's levels; sweeps' other detections classed
+  as this session's are). This session's own pooled-3 runs, with chains,
+  add A40 or T3-36 where they exist and a second identity check.
+
 ## Running now (06:55)
 
 - Commit `22cdb09` and later document commits (build `work/bin/s123-b`).
