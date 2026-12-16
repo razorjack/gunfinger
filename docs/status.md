@@ -1255,3 +1255,20 @@ notes "Session 122"; experiments 0640-0644. On branch
   1 on the same renders (676 against 659 of 1,050). The recommendation
   and its admission question for session 119 are in 0644. No default
   changed.
+
+## 2026-12-16: session 124, the same pooling across a break for the ladder
+
+Brief `docs/brief-124.md`, checklist `docs/session-124-checklist.md`,
+notes "Session 124"; experiments 0660-0663. On branch
+`s124-matched-pooling`.
+
+- The ladder's first-pass lines written opt-in (`--ladder-lines`), its
+  detections unchanged; session 116's pooled rule applied to them with
+  the ladder's amounts (lines of 20 hits, sides of 80, total 240). On
+  seen midpoint skips it answers 145 of 150 against 55 (0660).
+- Registered and run once on 224 new recordings with cuts placed at
+  random (0661, 0662): +57 of 400 breaks (307 to 364), nothing lost, no
+  new file; every bar held. The invariant engine with the same pooling
+  answers 245: the gain across breaks is the pooling's (0663).
+- Decisions queue item 16: the ladder's pooling in the product, after a
+  test on real mixes. No default changed.

@@ -1366,3 +1366,31 @@ unrecorded pair of two mixes of one track (Ilk - The Heather) reached
 or T3-36; version 1 keeps the union as the comparator, with a margin
 the record no longer supports; the new detections are recorded
 relatives, which session 119's criterion has to rule on.
+
+## 34. The same pooling for the ladder, breaks placed at random (session 124)
+
+Session 116's pooling (section 26) lifted the invariant engine from 0 to
+146 of 150 midpoint needle skips where the ladder answered 55 (0613),
+but the ladder had no pooling and the cut sat at 15 s. Session 124 gave
+the ladder the same rule over its own first-pass lines (`--ladder-lines`
+writes them from `search::trace_with`, with the detections unchanged:
+600 of 600 seen queries equal an untraced run), with amounts in its own
+hits on the scale of its 240 in 3 windows: lines of 20 hits, sides of
+80, a total of 240. The total is the scale's floor because no pair of a
+file new to its recording passed the other conditions on 485 seen
+recordings (0660); on the same seen skips the ladder's pooling answers
+145 of 150.
+
+Registered and run once on 224 new recordings, with a needle skip and a
+cue jump at places drawn per excerpt in 4-26 s at -3% and +3% (0661,
+0662), the ladder's pooling met every bar: +57 of 400 breaks (307 to
+364, 36 clusters), nothing lost, no new file on any arm. The invariant
+engine gained +83 from the same pooling (162 to 245) and trailed the
+ladder with pooling by 119 queries; even at the middle window, where
+pooling works for both, the ladder answers 70 of 74 and the invariant
+engine 64. Away from the middle the ladder alone answers every cut at
+4-9 and 21-26 s; the invariant engine misses 28 of those 184 (0663).
+The gain across breaks belongs to the pooling, which is a way to accept
+evidence that both engines have, and the invariant engine's midpoint
+lead in 0613 is not an advantage of its hashes. Pooling stays opt-in in
+both engines; adopting it for the ladder is the user's decision.

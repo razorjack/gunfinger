@@ -147,3 +147,26 @@ Your final message: the ladder's headroom on seen data, the rule, each bar, the 
 - 08:38: `work/s124/seen-control.sh` in tmux `s124-seenc` (log
   `work/s124/logs/seen-ladder-control.log`), starts when the first
   seen run ends.
+- 09:00: the seen runs ended (`exit 0`); 0660 written, the total is 240
+  (no stranger reached the total test); the registration 0661 committed
+  (`bb6fe7a`) with the panel's digest, the rule and the bars.
+- 09:03: `STAGE=search work/s124/panel.sh` in tmux `s124-panel` (logs
+  `work/s124/logs/panel-q40.log`, then `panel-ladder.log`; queue in
+  `work/s124/logs/queue.log`), build `s124-a`.
+- 09:51: the registered run ended (quota 40 09:03-09:27, the ladder
+  09:27-09:52, both `exit 0`); scored by `work/s124/score.sh`. Every bar
+  held (0662); the outcome 0663. The regression ran 09:20-09:26 with
+  build `s124-b`: equal.
+- After the registration the scorer gained a report of where the
+  invariant engine's pooling stops on the played file (no bar reads
+  it); the numbers review covers it.
+- 09:55: the numbers review (Codex `gpt-6.2-sol`, high) of 0660-0663.
+- 10:05: the numbers review done: M1-M4 replayed (57, 0, 0, 0) and the
+  regression confirmed. Taken: 0660's control time (17 min) and its
+  no-pair counts on the ladder's misses, its comparison with the
+  invariant engine restated on the same 150 skips (145 against 146);
+  0662's absent-arm query count (600), the invariant engine's relatives
+  counts (36 and 42 naming group (d), 38 and 44 with group (c)), the
+  ladder's stops by place; 0663's clusters (5 and 68) and "new as
+  queries"; the diagnostic's checks of duplicate, missing or other-quota
+  lines (the rescore is byte-identical).

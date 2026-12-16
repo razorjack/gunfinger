@@ -401,13 +401,30 @@ def cmd_score(args):
             continue
         at, _ = place_of(e, q['condition'])
         stops[f'{q["condition"]} {bin_of(at)}'][q['ladder stage'].get(e['asset'], 'no lines')] += 1
+    # The same for the invariant engine, from its lines (`--break-lines`):
+    # a missed play's file has no confident detection to leave out.
+    ilines = {}
+    if args.invariant_lines:
+        for row in read_jsonl(args.invariant_lines):
+            if row['label'] in ilines or row['quota'] != INVARIANT_QUOTA:
+                sys.exit(f'{row["label"]}: a second line, or lines at quota {row["quota"]}')
+            ilines[row['label']] = row['lines']
+        if set(ilines) != {q['render'] for q in ireport['queries']}:
+            sys.exit('the invariant lines are not of the report\'s queries')
     istops = defaultdict(Counter)
     for q, iq in zip(lq, ireport['queries']):
         e = panel['excerpts'][q['number']]
         if e['arm'] != 'present' or q['condition'] not in BREAKS or right['I+pool'][q['render']][0]:
             continue
         at, _ = place_of(e, q['condition'])
-        istops[f'{q["condition"]} {bin_of(at)}']['missed'] += 1
+        rows = ilines[iq['render']].get(e['asset']) if args.invariant_lines else None
+        if not args.invariant_lines:
+            stage = 'missed'
+        elif rows is None:
+            stage = 'no lines'
+        else:
+            stage = br.pooled([br.Line(r) for r in rows], INVARIANT_QUOTA, br.RULE)[0]
+        istops[f'{q["condition"]} {bin_of(at)}'][stage] += 1
     out = {
         'panel': panel['name'], 'ladder rule': rule, 'ladder floor': LADDER_FLOOR,
         'invariant rule': ireport['rule'],
@@ -415,7 +432,8 @@ def cmd_score(args):
         'paired': paired, 'errors': errors, 'added by pooling': added,
         'relatives between the pooled systems': between,
         'ladder stops on the played file where L+pool misses': {k: dict(v) for k, v in sorted(stops.items())},
-        'I+pool misses': {k: dict(v) for k, v in sorted(istops.items())},
+        'invariant stops on the played file where I+pool misses': {
+            k: dict(v) for k, v in sorted(istops.items())},
         'recordings': {arm: len({e['cluster'] for e in panel['excerpts'] if e['arm'] == arm})
                        for arm in ('present', 'absent', 'relatives')},
         'wrong': wrong,
@@ -495,6 +513,7 @@ def main(argv=None):
     p.add_argument('--ladder', required=True)
     p.add_argument('--ladder-lines', required=True)
     p.add_argument('--invariant', required=True)
+    p.add_argument('--invariant-lines', help='its --break-lines file, for where pooling stops')
     p.add_argument('out')
     args = parser.parse_args(argv)
     {'seen': cmd_seen, 'score': cmd_score}[args.command](args)

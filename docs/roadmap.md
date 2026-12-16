@@ -460,6 +460,13 @@ Each session takes the first item it can do without a pending decision.
     passes version 1 there (676 against 659 of 1,050). Version 1 keeps
     the union; strangers whose titles name no relation reach 41-42
     against its 44 (design note 32).
+    *Session 124 (0660-0663):* the same pooling across one break given
+    to the ladder over its first-pass lines (`--ladder-lines`; lines of
+    20 hits, sides of 80, total 240), on cuts placed at random: on 224
+    new recordings it met every bar (+57 of 400 breaks, 307 to 364,
+    nothing lost, no new file), and the invariant engine with the same
+    pooling answers 245. The gain across breaks is the pooling's, not the
+    invariant hashes' (design note 34).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14); the
     user's decision on a product use of session 107's joint rule
@@ -469,7 +476,9 @@ Each session takes the first item it can do without a pending decision.
     0512's five entries by ear, then a second absent panel from the
     ledger's unexposed clusters with those verdicts applied (0513); the three pairs of 0561's
     group (d) by ear (0561); the second pass of session 120 (`3cb5bbe`)
-    registered again under version 1 on fresh recordings (0622).
+    registered again under version 1 on fresh recordings (0622); the
+    ladder's pooling on real mixes before the user's decision on it
+    (decisions queue, 0663).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

@@ -144,6 +144,7 @@ that holds it.
 - "Session 118" (2026-12-16): the invariant engine first and the ladder on the rungs it names. `docs/session-notes.md`
 - "Session 120" (2026-12-16): the second record under a blend: a second pass without the first record's event points fails its gain under the base and passes under version 1, with no first-pass change and no new error; the code left the tree. `this file`
 - "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 recordings (772 never queried), version 1 keeps the union at its strangers. `this file`
+- "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 
 ## Session 70
 
@@ -6543,3 +6544,60 @@ experiments 0640-0644; the rules shared by the night are in
 4. Next: session 119's admission of A40T36 for quota 40 (0644: the
    recorded relatives it newly names are the open point); the user's
    view on version 1's thin margin (decisions queue item 14).
+
+## Session 124
+
+Brief `docs/brief-124.md` (the session's file, decisions D1-D5, the
+review and the running log), checklist `docs/session-124-checklist.md`,
+experiments 0660-0663, design note section 34. On branch
+`s124-matched-pooling` from `s119-composed` at `fd8c8fa`; registration
+committed in `bb6fe7a` before any scored query.
+
+- **Code.** `--ladder-lines PATH` (`ladder_lines.rs`, opt-in, only with
+  `invariant-nas panel --ladder-index` and no search over the gaps):
+  each render is searched with `search::trace_with`, the same
+  `Search::samples` as `Matching::search`, and its first-pass lines (5
+  hits or more, files with lines in two windows) and detection spans are
+  written. Two panel conditions, `skip2s-drawn` and `cue-drawn`, read an
+  excerpt's own `breaks` (drawn by `nas_panel.py draw --design s124`,
+  `drawn_breaks`). `scripts/analysis/matched_pooling.py` (`seen`,
+  `score`) applies `breaks.py`'s rule to the ladder's lines (constants
+  `LADDER_FLOOR`, `LADDER_SIDE`, `LADDER_TOTAL`). `gunfinger-core` is
+  unchanged. Small changes outside the session's own files: `harness.rs`
+  (the option), `commands.rs` (its checks, open and finish),
+  `commands/invariant_scale.rs` (`panel_on_ladder` calls
+  `ladder_lines::search`), `main.rs`.
+- **Checks.** `cargo fmt --check`, clippy `-D warnings` on
+  `gunfinger-eval` (all targets) and the tests of `nas_panel`,
+  `ladder_lines` and `pool_breaks` (23 passed) are green.
+  `regress listening-2026-12-15-linux --strict` under
+  `work/regress.lock` with build `s124-b` (09:20-09:26,
+  `work/s124/logs/final-regress-262.log`): every report equal to its
+  baseline's apart from timing. The traced ladder's detections equal
+  session 119's untraced run on all 600 seen present-arm queries (0660).
+  `scripts/check.sh` is left to session 119's merge (common rules).
+- **Builds.** `work/bin/s124-a` (the runs; the committed code differs
+  in comments and tests only) and `work/bin/s124-b` (`bb6fe7a`'s Rust,
+  the regression).
+- **Data.** Seen: `work/s124/seen/` (session 119's renders of three
+  breaks and the controls, copied; reports, lines, `seen.json`).
+  Registered: `work/s124/panels/s124-panel-seed-2240.json` (SHA-256 in
+  0661), renders, reports and lines under `work/s124/panel/`, scores in
+  `work/s124/score-panel.json` and `.txt`; scripts `seen.sh`,
+  `seen-control.sh`, `panel.sh`, `score.sh`, `final.sh`, logs in
+  `work/s124/logs/`. The renders (about 1.6 GB) can go once session 119
+  has merged.
+- **Reviews.** Codex `gpt-6.2-sol` at high effort for the code and the
+  scorer before `bb6fe7a` (taken: the identity check keyed by excerpt,
+  full-precision pass counts, the null excused only by the control, M3
+  from the confident file sets, both reports' digests; not taken: a core
+  change to export the fitted offset, D1), and for the experiments'
+  numbers before the final commit. No fallback was needed.
+- **Result.** The ladder's pooling met M1-M4 (0662). With the same
+  pooling, the ladder answers 364 of 400 randomly placed breaks and the
+  invariant engine 245; the gain across breaks is the pooling's (0663).
+- **Open.** Decisions queue item 16 (the ladder's pooling in the
+  product); a registered test of it on real mixes; the ladder's misses
+  at 9-13 and 17-21 s, where one side likely holds a single window (a second
+  grid of windows was never tested on the ladder). The queue's item
+  number 16 may collide with another session's on merge.

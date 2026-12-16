@@ -504,6 +504,30 @@ external review (`docs/research/2026-11-05-external-review.md`).
   a first pass that costs well under a fifth of the ladder's search,
   registered on data these runs did not use.
 
+### 16. Pooling across one break in the ladder (since 2026-12-16)
+
+- **Question.** Whether the product engine should accept a play split by
+  one break (a needle skip, a cue jump, a loop) when its lines on both
+  sides are strong but neither side alone fills three windows.
+- **Evidence.** Experiments 0660-0663 (session 124). Over the ladder's
+  first-pass lines, session 116's constraints with the ladder's amounts
+  (lines of 20 hits, sides of 80, 240 over at least 3 windows, gap 5 s,
+  slopes 0.004, jump 0.5-30 s): on 224 new recordings with cuts placed
+  at random it answered 57 more of 400 breaks (307 to 364) in 36
+  clusters, lost nothing and named no new file on any arm; on seen
+  midpoint skips 145 of 150 against 55. No stranger came near the
+  total on 485 seen recordings, so its margin is unmeasured. Not tested
+  on real mixes.
+- **What adoption needs.** The first pass's lines kept beside the chains
+  in `search` (today only `trace_with`, which `explain` uses, keeps
+  them); the pooled play as a third way to be confident, reported with
+  both mappings; tracklists and confident seconds that take a play of
+  two mappings; an ADR; both regressions; a registered test on real
+  mixes with breaks and on the shared panels.
+- **Recommendation.** Keep it opt-in in the harness for now; worth a
+  registered test on real mixes as the next step, since the gain is the
+  pooling's and the ladder takes it as well as the invariant engine.
+
 ## Decided
 
 (none yet)
