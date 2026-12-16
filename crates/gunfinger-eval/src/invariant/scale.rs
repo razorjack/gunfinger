@@ -46,10 +46,17 @@ pub struct Collection {
 impl Collection {
     /// The collection of the ladder store at `ladder_dir`, with the
     /// invariant engine's records in `store_dir`, whose records of the
-    /// indexed files must be event points of the engine's front end
-    /// (`check_front_end`). The map of copies is read from
+    /// indexed files must be event points of the chosen profile's front end
+    /// (`check_front_end`; a refined profile's store is its own, brief 115). The map of copies is read from
     /// `reports_of(work, name)`.
-    pub fn open(ladder_dir: &Path, store_dir: &Path, work: &Path) -> Result<Collection, String> {
+    /// With `limit` (paths below the collection's root) only those files
+    /// are indexed (brief 121).
+    pub fn open(
+        ladder_dir: &Path,
+        store_dir: &Path,
+        work: &Path,
+        limit: Option<&BTreeSet<String>>,
+    ) -> Result<Collection, String> {
         let ladder = super::existing_store(ladder_dir)?;
         let store = super::existing_store(store_dir)?;
         let name = ladder_dir
@@ -64,16 +71,41 @@ impl Collection {
         let indexed: Vec<Asset> = files
             .iter()
             .filter(|asset| !stood_for.contains(&asset.path))
+            .filter(|asset| limit.is_none_or(|limit| limit.contains(&asset.path)))
             .cloned()
             .collect();
-        check_front_end(&store, &indexed, &PROFILE.id())?;
-        Ok(Collection {
+        if let Some(limit) = limit
+            && limit.len() != indexed.len()
+        {
+            return Err(format!(
+                "{} of the {} files listed by --collection-files are not among the collection's indexed files",
+                limit.len() - indexed.len(),
+                limit.len()
+            ));
+        }
+        check_front_end(&store, &indexed, &super::records_id())?;
+        let collection = Collection {
             name,
             ladder,
             store,
             files,
             indexed,
-        })
+        };
+        // Every listed file must have a current record, so that two
+        // systems limited to one list index the same files (`build` skips
+        // a file without one).
+        if let Some(limit) = limit {
+            let current = collection.indexed_lengths()?.len();
+            if current != limit.len() {
+                return Err(format!(
+                    "{} of the {} files listed by --collection-files have no current record of the chosen front end in {}",
+                    limit.len() - current,
+                    limit.len(),
+                    store_dir.display()
+                ));
+            }
+        }
+        Ok(collection)
     }
 
     /// The clusters of the corpus recordings with the collection's rips of
@@ -108,7 +140,7 @@ impl Collection {
             .iter()
             .map(|asset| (asset.path.as_str(), asset))
             .collect();
-        let profile_id = PROFILE.id();
+        let profile_id = super::records_id();
         Ok(self
             .store
             .survey()
@@ -157,7 +189,7 @@ fn check_front_end(store: &PeakStore, indexed: &[Asset], profile_id: &str) -> Re
         .collect();
     match foreign.first() {
         Some((path, other)) => Err(format!(
-            "{} holds event points of another front end than the invariant engine's (`{profile_id}`) for {} indexed files, among them {path} (`{other}`); give --collection-peaks-dir the store that `invariant-store --sources-from` wrote",
+            "{} holds event points of another front end than the chosen profile's (`{profile_id}`) for {} indexed files, among them {path} (`{other}`); give --collection-peaks-dir the store that `invariant-store --sources-from` wrote under the same --invariant-variant",
             store.dir().display(),
             foreign.len()
         )),
@@ -214,7 +246,7 @@ pub fn build(
         .iter()
         .filter(|asset| !excluded.contains(&prefixed(&asset.path)))
         .collect();
-    let profile_id = PROFILE.id();
+    let profile_id = super::records_id();
     let mut missing = Vec::new();
     let mut loaded_records = 0;
     for batch in wanted.chunks(RECORDS_AT_ONCE) {
@@ -254,6 +286,25 @@ pub fn build(
         build_seconds: started.elapsed().as_secs_f64(),
         missing,
     })
+}
+
+/// The files of a list `invariant-nas files --out` wrote, as paths below
+/// the collection's root.
+pub fn listed_files(path: &Path) -> Result<BTreeSet<String>, String> {
+    let text =
+        std::fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))?;
+    let listed: Vec<serde_json::Value> =
+        serde_json::from_str(&text).map_err(|error| format!("{}: {error}", path.display()))?;
+    listed
+        .iter()
+        .map(|file| {
+            file["asset"]
+                .as_str()
+                .and_then(|asset| asset.strip_prefix(OTHER_LIBRARY_PREFIX))
+                .map(str::to_owned)
+                .ok_or_else(|| format!("{}: an entry without a collection path", path.display()))
+        })
+        .collect()
 }
 
 fn prefixed(path: &str) -> String {
@@ -421,7 +472,7 @@ mod tests {
     }
 
     #[test]
-    fn a_collection_store_is_read_only_under_the_engines_front_end() {
+    fn a_collection_store_is_read_only_under_the_chosen_front_end() {
         let ours = PROFILE.id();
         let refined = format!("{ours} refine=parabola");
         let our_store = store_of("collection-ours", &ours);
@@ -431,15 +482,25 @@ mod tests {
         let on_ours = check_front_end(&our_store, &indexed, &ours);
         let on_refined = check_front_end(&refined_store, &indexed, &ours);
         let on_refined_unindexed = check_front_end(&refined_store, &[], &ours);
+        let refined_on_refined = check_front_end(&refined_store, &indexed, &refined);
+        let refined_on_ours = check_front_end(&our_store, &indexed, &refined);
         std::fs::remove_dir_all(our_store.dir()).unwrap();
         std::fs::remove_dir_all(refined_store.dir()).unwrap();
 
         assert_eq!(on_ours, Ok(()));
         assert_eq!(on_refined_unindexed, Ok(()));
+        assert_eq!(refined_on_refined, Ok(()));
         let refused = on_refined.unwrap_err();
         assert!(
             refused.contains(&format!(
-                "another front end than the invariant engine's (`{ours}`) for 1 indexed files, among them a/track.mp3 (`{refined}`)"
+                "another front end than the chosen profile's (`{ours}`) for 1 indexed files, among them a/track.mp3 (`{refined}`)"
+            )),
+            "{refused}"
+        );
+        let refused = refined_on_ours.unwrap_err();
+        assert!(
+            refused.contains(&format!(
+                "another front end than the chosen profile's (`{refined}`) for 1 indexed files, among them a/track.mp3 (`{ours}`)"
             )),
             "{refused}"
         );

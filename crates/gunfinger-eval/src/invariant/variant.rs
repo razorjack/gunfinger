@@ -11,7 +11,8 @@
 //! (`UNION`) levels the detections by the union "A58 or T3-44" at the
 //! profile's quota (`confidence::Union`, brief 112) in place of a rule in
 //! hits; `--invariant-rule a40-or-t3-36` (`UNION_A40`) by the union "A40
-//! or T3-36" (experiment 0642).
+//! or T3-36" (experiment 0642). `refined` changes the front end instead
+//! (brief 101): its records are a store of their own.
 
 use std::path::Path;
 use std::sync::OnceLock;
@@ -20,12 +21,53 @@ use gunfinger_core::confidence::{
     self, INVARIANT_RULE_VERSION_0, InvariantRule, MIN_WINDOWS, Rule, Union,
 };
 use gunfinger_core::invariant::hash::{Design, Neighbours};
+use gunfinger_core::invariant::profile::Refinement;
 use gunfinger_core::invariant::{Options, Profile, SpeedGrid, SpeedRange};
 
 /// Each name with what it changes of version 0's design, in the order
-/// briefs 93 and 98 register them; `query-dense` alone is version 1's
-/// design. `quota-N` stands for any whole number `N` from 1.
-pub const NAMES: [&str; 3] = ["neighbours-band", "query-dense", "quota-N"];
+/// briefs 93, 98 and 101 register them; `query-dense` alone is version
+/// 1's design. `quota-N` stands for any whole number `N` from 1.
+/// `refined` refines the event points below a bin and a step
+/// (`Refinement::Parabola`).
+pub const NAMES: [&str; 4] = ["refined", "neighbours-band", "query-dense", "quota-N"];
+
+/// The profile of `names`: version 0's front end, refined when `refined`
+/// is among them, with the design of the other names (`design`).
+/// Session 93's neighbouring lookups read whole bins, so they are refused
+/// with `refined`.
+pub fn profile_of(names: &str) -> Result<Profile, String> {
+    let refined = names.split('+').filter(|&name| name == "refined").count();
+    if refined > 1 {
+        return Err(format!("`{names}` sets the refinement twice"));
+    }
+    if refined == 0 {
+        return design(names).map(|hash| Profile {
+            hash,
+            ..Profile::VERSION_0
+        });
+    }
+    let others: Vec<&str> = names.split('+').filter(|&name| name != "refined").collect();
+    let hash = if others.is_empty() {
+        Design::VERSION_0
+    } else {
+        design(&others.join("+"))?
+    };
+    if names == "refined" || others.contains(&"v0") {
+        return Err(format!(
+            "`{names}`: name `refined` with the design it refines, as `refined+query-dense+quota-40`"
+        ));
+    }
+    if hash.neighbours != Neighbours::None {
+        return Err(format!(
+            "`{names}`: the neighbouring lookups read whole bins and are not made for refined event points"
+        ));
+    }
+    Ok(Profile {
+        refinement: Refinement::Parabola,
+        hash,
+        ..Profile::VERSION_0
+    })
+}
 
 /// The design of `names`, values of version 0's changed one name at a
 /// time. Two names that set one value are refused, as is a name twice.
@@ -206,20 +248,30 @@ pub enum Levels {
     Nothing,
 }
 
-/// Makes the profile with `design`, when given, the one this process's
+/// Makes `profile`, when given, the one this process's
 /// invariant commands use, and `rule` the invariant engine's rule (the
 /// union at that profile's quota). Without a rule, version 1's design is
 /// measured under its default and version 0's under its own
 /// (`INVARIANT_RULE_VERSION_0`); any other design has no rule of its own
 /// (quota 40's rules differ with the library's size, 0411 and 0413), so a
 /// command that levels detections (`levels`) fails and asks for one
-/// rather than borrowing version 0's (brief 112, D6).
-pub fn choose(design: Option<Design>, rule: Option<Given>, levels: Levels) -> Result<(), String> {
+/// rather than borrowing version 0's (brief 112, D6). A refined profile
+/// has no rule of its own either, whatever design it refines.
+pub fn choose(profile: Option<Profile>, rule: Option<Given>, levels: Levels) -> Result<(), String> {
+    let design = profile.map(|profile| profile.hash);
     let quota = design.map_or(Profile::VERSION_1.hash.quota, |design| design.quota);
     let rule = match (rule, design) {
         (Some(Given::Hits(rule)), _) => Some(InvariantRule::Hits(rule)),
         (Some(Given::Union(union)), _) => Some(InvariantRule::Union(Union { quota, ..union })),
         (None, None) => None,
+        (None, Some(_))
+            if profile.is_some_and(|profile| profile.refinement != Refinement::Whole)
+                && levels == Levels::Detections =>
+        {
+            return Err(String::from(
+                "refined event points have no rule of their own: give --invariant-rule (brief 115)",
+            ));
+        }
         (None, Some(design)) => match rule_of_design(design) {
             RuleOfDesign::Default => None,
             RuleOfDesign::Own(rule) => Some(InvariantRule::Hits(rule)),
@@ -232,12 +284,9 @@ pub fn choose(design: Option<Design>, rule: Option<Given>, levels: Levels) -> Re
             RuleOfDesign::None => None,
         },
     };
-    if let Some(design) = design {
+    if let Some(profile) = profile {
         CHOSEN
-            .set(Profile {
-                hash: design,
-                ..Profile::VERSION_0
-            })
+            .set(profile)
             .map_err(|_| String::from("an invariant variant was chosen already"))?;
     }
     if let Some(rule) = rule {
@@ -276,7 +325,7 @@ pub fn chosen() -> bool {
 /// The profile the invariant commands use: version 1's unless a variant
 /// was chosen.
 pub fn profile() -> Profile {
-    CHOSEN.get().copied().unwrap_or(Profile::VERSION_1)
+    super::front_end::apply(CHOSEN.get().copied().unwrap_or(Profile::VERSION_1))
 }
 
 /// The matching settings as reports record them, with the profile's hash
@@ -438,6 +487,9 @@ mod tests {
         assert!(design("query-dense+query-dense").is_err());
         assert!(design("louder").is_err());
         for name in NAMES.map(|name| name.replace("-N", "-40")) {
+            if name == "refined" {
+                continue;
+            }
             assert_ne!(design(&name).unwrap(), Design::VERSION_0, "{name}");
         }
         assert_eq!(design("v0").unwrap(), Design::VERSION_0);
@@ -496,6 +548,28 @@ mod tests {
     fn without_a_range_the_search_is_version_0s() {
         // No test chooses a range: the process-wide choice stays empty.
         assert_eq!(search_options(), Options::default());
+    }
+
+    #[test]
+    fn refined_changes_the_front_end_and_keeps_the_design_it_refines() {
+        let refined = profile_of("refined+query-dense+quota-40").unwrap();
+        assert_eq!(refined.refinement, Refinement::Parabola);
+        assert_eq!(refined.hash, design("query-dense+quota-40").unwrap());
+        assert_eq!(profile_of("query-dense+refined+quota-40").unwrap(), refined);
+        assert_ne!(refined.id(), Profile::VERSION_0.id());
+        let whole = profile_of("query-dense+quota-40").unwrap();
+        assert_eq!(whole.refinement, Refinement::Whole);
+        assert_eq!(whole.id(), Profile::VERSION_0.id());
+        assert_eq!(profile_of("v0").unwrap(), Profile::VERSION_0);
+        for refused in [
+            "refined",
+            "refined+refined+query-dense",
+            "refined+v0",
+            "refined+neighbours-band",
+        ] {
+            assert!(profile_of(refused).is_err(), "{refused}");
+        }
+        assert!(design("refined+query-dense").is_err());
     }
 
     #[test]

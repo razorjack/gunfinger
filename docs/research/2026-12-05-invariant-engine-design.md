@@ -1251,6 +1251,52 @@ it). A cheaper first pass, or one that names fewer rungs per window
 (the margin of 3 rungs gives up to 14 rungs per detection), would be a new
 registration on data these runs did not use.
 
+## 29. The changes that passed, composed and measured beside the ladder (session 119)
+
+Of the night's changes, two had passed their own registered bars:
+pooling across one break (session 116: two segments of lines on either
+side of a skip, a cue jump or a loop, counted together when each side
+and their total reach their settings, 79 and 20 scaled hits) and quota
+40's own rule, A40 or T3-36 (session 122). Refined event points (115),
+the triplet selection (117), the cascade on named rungs (118) and the
+second record (120) had not, and stayed out (0610). Pooling entered the
+harness, opt-in, as `--pool-breaks`; on 183,134 decisions it decided as
+`breaks.py` does, after a fix that makes its sums follow Python's
+compensated summation at a rounding's distance from the threshold
+(0612). `--invariant-rule a40-or-t3-36` names the rule.
+
+The composition C (quota 40, A40 or T3-36, pooling) was registered
+against quota 40 under the union and run once on 485 new recordings at
+NAS scale (0611, 0613). Every gain held: 483 answers gained across the
+150 clusters and none lost, 146, 142 and 133 of 150 midpoint skips,
+cue jumps and loops (pooling), and 69 damaged answers from the rule.
+C answered 1,580 of 2,100 present-arm queries against the ladder's
+1,394, but the three midpoint breaks carry that total (+215): without
+them C trails by 29, and the same 2 s skip at 15 s and at 9 s gives
+each engine 205 of 300. The conditions and their weights are the
+panel's, so the total says nothing about ordinary mixes. C failed one
+bar as registered: pooling named Concord Dawn - Morning Light's ChaseR
+Bootleg on the loop, a pair with no measured record of shared audio,
+which the base already names on the same recording's blend at -6 dB.
+Read per query-file detection, as the scorer was frozen, the pair is
+new and K4 fails; read as recording-file pairs, as the registration's
+words also allow, it is not. The rule alone added no pair without a
+record. On whole mixes C found what the union finds and one play more,
+and no wrong entry; the ladder still found five short plays it missed
+(0614).
+
+Accepting C's confident answers first and leaving the rest to the
+ladder would keep the ladder's leads (high-pass, broadcast, the skip at
+9 s) and add C's: 1,813 of 2,100 on the panel, 6 blends lost where C
+names only the partner, at a charge of 31.5-38.7% of the ladder on the
+development mixes and 53-56% on harder material (0615). The first pass
+alone costs 31% of the ladder, so this does not meet decisions queue
+item 15's criterion. The next research base is quota 40 under A40 or
+T3-36 without pooling, both kept opt-in; whether pooling joins it, for
+its 414 break answers against 15 more relatives' pairs, is the user's
+choice (0616). The ladder's own errors on the absent and relatives arms
+are measured in 0617.
+
 ## 30. The second record under a blend (session 120)
 
 Under a blend the invariant engine keeps a sixth of a record's true
@@ -1304,6 +1350,61 @@ wrong continues the first pass's play of the same recording, where the
 tracklist's note puts the outgoing record (0623). The code left
 the tree (it is in `3cb5bbe`); the panel's partner of its own arm stays
 in the harness.
+
+
+## 31. Steadier event points in the upper octaves (session 121)
+
+Version 0 analyses every bin once per 8 ms step (O5), and its top
+octave's atoms last 15-29 ms (O4). Session 117 found that a third of
+the top octave's event points are not found again even on clean audio
+(0590), and the octaves from 880 Hz hold most of what a 1 kHz high-pass
+leaves. Session 121 asked why before choosing a cure (0631). At speed
+1.00 with the excerpt on the reference's grid of steps the top octave
+keeps 98% of its points; half a step (4 ms) off the grid it loses 31%,
+more than over the whole range of speeds. The lost points are beaten in
+their tile by another peak, mostly by under 1 dB, while their own level
+barely changes; 65% of the top octave's points lead the next peak of
+their tile by under 1 dB. So the grid's phase reorders near-equal
+peaks: the sampling, not the speed, makes the upper points unsteady,
+and transients, tonal parts and noise are all affected.
+
+Four front ends were screened as a parameter of the profile
+(`Profile::upper`, `--invariant-front-end`), at version 0's density
+(0632): atoms from 880 Hz up as long as 880 Hz's (Q rising to four times
+at the top), the same from 1,760 Hz, each step's energy the largest of
+three analyses 21 samples apart (`pooled-3`), and a mean of three steps
+from 880 Hz. The longer atoms steadied the sampling but gained nothing
+under the high-pass (an inference: their narrower upper bands no longer
+move with a change of speed, so the transform is not covariant there)
+and failed. Pooling, which samples each step near its top wherever the
+grid falls, kept the transform's covariance and gave the largest gains:
++45.5% true hits under the high-pass, +26.6% under the bass kill and
++12-18% on clean groups, with the same postings; on 24 other recordings
++48.8% and +24.8% (0633). It costs three analyses per step, about 2.5
+times version 0's front end, and a store of its own.
+
+Under the 262-track protocol (0635) `pooled-3` answered 53 more
+`robust` queries under the union (+29 under the high-pass),
+losing 12 single answers (13 under rule 100,95; P4 allows 15), but named a related
+version on 103 shared-panel queries with the played file left out,
+against 87 for the base and a bar of 92: more queries of shared
+material crossed the rule. On new recordings in a
+fifth of the NAS collection (0636) it answered 64 more damaged queries
+(+42 under the high-pass) with no change on clean plays, but strangers'
+weak detections grew more frequent and stronger (the strongest from 55
+to 87 hits, the right answers' median by 8%), and one unresolved
+relative became confident. On these panels the steadier upper points
+raised wrong and related alignments' hits beside the true ones; that
+they raise every alignment's hits alike, so that a fixed rule's margin
+cannot grow, is an inference from these counts.
+`pooled-3` and `smoothed-216` left the tree (their code is in commit
+`9cc08eb`; `event-survival --lost-points`, `--avoid`, `invariant-store
+--first` and `invariant-nas --collection-files` stay, opt-in). Session 123's merge keeps the two front ends in the tree, opt-in, because the NAS store of refined places on pooled-3 (`work/invariant/peaks-nas-pooled-3-refined`, 0655) is built and read with that code; pooled-3 remains a failed registration. What
+remains open: a rule that weighs the extra hits (a pooled front end
+with a rule fixed higher, registered on data of its own), and session
+123's refined places on the pooled analysis (0650, 0653), whose NAS
+store the orchestrating thread started; this panel's full-size repeat
+can read it.
 
 ## 32. The acceptance rule derived again after the listening (session 122)
 
@@ -1366,6 +1467,63 @@ unrecorded pair of two mixes of one track (Ilk - The Heather) reached
 or T3-36; version 1 keeps the union as the comparator, with a margin
 the record no longer supports; the new detections are recorded
 relatives, which session 119's criterion has to rule on.
+
+
+## 33. Refined places with pooled steps, and one store for both readings (session 123)
+
+Experiments 0650-0655, brief 123. Session 115's refined places (the
+parabola through the logarithms of the 3 x 3 sums, offsets within 31/64
+of a step and a bin) and session 121's pooled steps (each step's energy
+the largest of three analyses 21 samples apart, `pooled-3`) act on
+different errors: refinement on places between bins and steps, which a
+half-bin speed moves; pooling on the grid's phase, which reorders the
+near-equal maxima of the top octave.
+
+The refinement on pooled energies needs no knowledge of which analysis
+won. The level, the 3 x 3 move and both parabolas read the pooled array,
+and the plain parabola places a synthetic burst within 0.013-0.014 step
+RMS, as on one analysis; the winning analysis alone could only say a
+third of a step either way (0650).
+
+In true hits per second the two compose almost exactly multiplicatively
+(0651; 48 recordings): +43.6% at the half-bin speeds against a product of
++45.2%, +59.5% under the high-pass against +61.2%, +19.2% clean
+whole-bin; the pair's gain is 0.88-1.09 of the product's gain in every group. The registered bar
+that the pair keep 98% of the better single in every other group failed
+on the 2 kHz low-pass alone, where pooled-3 loses 2.3% by itself and the
+pair is the product to within 0.02 points.
+
+The store's format: a refined point is the whole point moved by less
+than half a step and a bin, at the same level and in the same order, and
+the engine reads every stored place as its rounded step and bin. A
+profile with whole places therefore makes the same postings and
+fingerprints from its refined twin's store (`--invariant-refined-records`,
+0650, 0653). One store of refined pooled places serves pooled-3 and the
+pair, and the choice between them need not be made before the store is
+built.
+
+At 262 tracks (0652, a protocol cut to the time) the pair answers 24
+more `robust` queries than pooled-3 under the union (1,904 of 2,600;
++34, -10), most at speed 0.95, whose shift falls a third of a bin off
+the grid, and one more mix play, with no confident wrong answer and no
+unresolved file pair added or dropped. The half-bin sweeps leave no
+room at this size: every arm answers all of their indexed queries.
+
+The analysis' cost is pooled-3's, about 2.5-3.0 times the base's. With
+identical event points one FFT per step saves 4-10%; a 512-sample
+frame for the bins from 880 Hz would make pooled-3 about as cheap as the
+base but changes 0.5% of points, so it is a front end of its own (0654).
+
+Compared at an equal count of related versions named on the shared
+panels' development halves (0656, seen data), pooled-3's overall gain
+at the base's operating point is a lower threshold: to name no more
+than the base's 87 under rule 100 it needs rule 117, and then answers 12
+fewer `robust` queries and 18 fewer present queries in session 121's NAS
+panel. Under the high-pass it keeps more (+14 and +21 at that point),
+and on the `robust` curve at every equal count. Above the base's count
+pooled-3 is ahead, below it behind. A registration of either front end
+therefore fixes its own, higher rule from seen data first (0655,
+corrected).
 
 ## 34. The same pooling for the ladder, breaks placed at random (session 124)
 

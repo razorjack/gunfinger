@@ -127,13 +127,28 @@ anything else:
    session 118's
    (`docs/brief-118.md`, `docs/session-118-checklist.md`, experiments
    0600 and up: the invariant engine run first and the ladder searching
-   only the rungs it names; `--rung-schedule`), session 120's
+   only the rungs it names; `--rung-schedule`), session 119's
+   (`docs/brief-119.md`, `docs/session-119-checklist.md`, experiments
+   0610 and up: the changes that passed composed and measured beside
+   the ladder; `--pool-breaks`, `--invariant-rule a40-or-t3-36`,
+   `scripts/analysis/composed.py`), session 120's
    (`docs/brief-120.md`, `docs/session-120-checklist.md`, experiments
    0620 and up: the second record under a blend; the second pass's
-   code left the tree and is in `3cb5bbe`), session 122's
+   code left the tree and is in `3cb5bbe`),
+   session 121's (`docs/brief-121.md`, `docs/session-121-checklist.md`,
+   experiments 0630-0636: why upper event points are lost, front ends
+   that sample the upper octaves otherwise; `event-survival
+   --lost-points`, `invariant-nas --collection-files`; the front ends
+   `pooled-N` and `smoothed-B` (`--invariant-front-end`) failed their
+   registration and left session 121's tree, commit `9cc08eb`; session
+   123's merge keeps them opt-in for the NAS store of refined pooled
+   places), session 122's
    (`docs/brief-122.md`, `docs/session-122-checklist.md`, experiments
    0640 and up: the acceptance rule derived again after the listening
-   of 2026-12-15; `scripts/analysis/rule_after_listening.py`),
+   of 2026-12-15; `scripts/analysis/rule_after_listening.py`), session 123's
+   (`docs/brief-123.md`, `docs/session-123-checklist.md`, experiments
+   0650 and up: refined places with pooled steps, and one store for both
+   readings; `--invariant-refined-records`),
    session 124's (`docs/brief-124.md`, `docs/session-124-checklist.md`,
    experiments 0660 and up: the same pooling across a break for the
    ladder, breaks placed at random; `--ladder-lines`,

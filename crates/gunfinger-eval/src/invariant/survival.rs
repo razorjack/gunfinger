@@ -24,6 +24,12 @@
 //! hashes would have against an index of every candidate, and counts the
 //! true hits in each window of query time, windows without a hit
 //! included; the two filters are rendered only then.
+//!
+//! With `lost_points` (brief 121) each reference event point is also
+//! described on the reference's side and, when it is not found again,
+//! given a cause (`lost_points`), on two more renders at speed 1.00: the
+//! excerpt starting on the reference's grid of steps, and half a step
+//! later, which separates the grid's sampling from the speed.
 
 use std::collections::{BTreeSet, HashSet};
 use std::fs;
@@ -35,6 +41,7 @@ use gunfinger_core::invariant::hash::{
     EventPoint, Fields, RATIO_LEVELS, Triplet, candidates, reference_triplets, triplets,
 };
 use gunfinger_core::invariant::index::RATIO_WINDOW;
+use gunfinger_core::invariant::transform::{Transform, step_count};
 use gunfinger_core::invariant::{FrontEnd, Index, Profile};
 use gunfinger_core::library::Library;
 use gunfinger_core::parallel::map_in_order;
@@ -42,6 +49,7 @@ use gunfinger_core::search::WINDOW_SECONDS;
 use gunfinger_core::store::{PeakRecord, RecordHeader};
 use serde::Serialize;
 
+use super::lost_points::{Described, Energies, LostOctave, describe};
 use crate::clusters::Clusters;
 use crate::render::{Encoding, Playback, RENDER_RATE, encode, limited, render_samples_as_indexed};
 use crate::rng::Rng;
@@ -120,6 +128,10 @@ pub struct Condition {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub damage: Option<&'static str>,
     pub speed_percent: f64,
+    /// Where the excerpt starts against the reference's grid of steps, on
+    /// the renders `lost_points` adds; none for the drawn start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<&'static str>,
     /// Bins the playback shifts the spectrum by.
     pub bins_shifted: f64,
     pub counts: Counts,
@@ -193,6 +205,10 @@ pub struct Counts {
     /// first step that loses it (`Breakdown::BeforeQuota` only).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub eligible: Vec<Eligible>,
+    /// The reference's event points by octave, described and, when lost,
+    /// given a cause (`lost_points` only).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub lost: Vec<LostOctave>,
 }
 
 /// What became of the reference's candidates, a diagnostic on the
@@ -309,6 +325,12 @@ impl Counts {
         }
         for (eligible, other) in self.eligible.iter_mut().zip(&other.eligible) {
             eligible.add(other);
+        }
+        if self.lost.len() < other.lost.len() {
+            self.lost.resize(other.lost.len(), LostOctave::default());
+        }
+        for (lost, other) in self.lost.iter_mut().zip(&other.lost) {
+            lost.add(other);
         }
     }
 
@@ -443,17 +465,57 @@ impl Damage {
 struct Render {
     playback: Playback,
     damage: Damage,
+    start: Start,
+}
+
+/// Where a render's excerpt starts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Start {
+    /// Where the draw put it, anywhere against the grid of steps.
+    Drawn,
+    /// On the reference's grid: the drawn start rounded down to a step.
+    OnGrid,
+    /// Half a step after `OnGrid`.
+    HalfStep,
+}
+
+impl Start {
+    fn name(self) -> Option<&'static str> {
+        match self {
+            Start::Drawn => None,
+            Start::OnGrid => Some("on-grid"),
+            Start::HalfStep => Some("half-step"),
+        }
+    }
+
+    /// The excerpt's start in seconds for a drawn start of `seconds`.
+    fn seconds(self, profile: &Profile, seconds: f64) -> f64 {
+        let on_grid = profile.seconds(profile.steps(seconds).floor());
+        match self {
+            Start::Drawn => seconds,
+            Start::OnGrid => on_grid,
+            Start::HalfStep => on_grid + profile.seconds(0.5),
+        }
+    }
 }
 
 /// The renders measured: every playback undamaged (`playbacks`), then,
 /// with `damages`, each damage at `robust`'s two turntable speeds, the
-/// filters too under `Breakdown::BeforeQuota`.
-fn renders(profile: &Profile, speeds: Speeds, damages: bool, breakdown: Breakdown) -> Vec<Render> {
+/// filters too under `Breakdown::BeforeQuota`; then with `lost_points`
+/// speed 1.00 started on the grid and half a step off it.
+fn renders(
+    profile: &Profile,
+    speeds: Speeds,
+    damages: bool,
+    breakdown: Breakdown,
+    lost_points: bool,
+) -> Vec<Render> {
     let undamaged = playbacks(profile, speeds)
         .into_iter()
         .map(|playback| Render {
             playback,
             damage: Damage::None,
+            start: Start::Drawn,
         });
     let filters: &[Damage] = match breakdown {
         Breakdown::Standard => &[],
@@ -468,9 +530,20 @@ fn renders(profile: &Profile, speeds: Speeds, damages: bool, breakdown: Breakdow
         BASE_SPEEDS.into_iter().map(move |speed| Render {
             playback: Playback::Turntable(speed),
             damage,
+            start: Start::Drawn,
         })
     });
-    undamaged.chain(damaged).collect()
+    let starts: &[Start] = if lost_points {
+        &[Start::OnGrid, Start::HalfStep]
+    } else {
+        &[]
+    };
+    let grid = starts.iter().map(|&start| Render {
+        playback: Playback::Turntable(1.0),
+        damage: Damage::None,
+        start,
+    });
+    undamaged.chain(damaged).chain(grid).collect()
 }
 
 /// The speed a playback's render has: the renderer rounds a turntable's
@@ -569,6 +642,12 @@ pub struct Options<'a> {
     pub damages: bool,
     pub speeds: Speeds,
     pub breakdown: Breakdown,
+    /// Whether lost reference points are described and given a cause
+    /// (brief 121).
+    pub lost_points: bool,
+    /// Library files whose recordings (by `clusters`) are not drawn, so
+    /// that a confirmation measures other recordings than a screening.
+    pub avoid: &'a [String],
     pub jobs: usize,
 }
 
@@ -589,9 +668,20 @@ pub fn run(
         damages,
         speeds,
         breakdown,
+        lost_points,
+        avoid,
         jobs,
     } = *options;
-    let excerpts = draw(durations, clusters, seed, files, source_needed(speeds));
+    let avoided: BTreeSet<String> = avoid
+        .iter()
+        .flat_map(|asset| clusters.cluster_of(asset))
+        .collect();
+    let durations: Vec<(String, f64)> = durations
+        .iter()
+        .filter(|(asset, _)| !avoided.contains(asset))
+        .cloned()
+        .collect();
+    let excerpts = draw(&durations, clusters, seed, files, source_needed(speeds));
     if damages && excerpts.len() < 2 {
         return Err(String::from(
             "the blend mixes another recording's excerpt in: measure 2 files or more",
@@ -626,34 +716,36 @@ pub fn run(
         .enumerate()
         .map(|(number, front_end)| {
             let profile = front_end.profile();
-            let conditions: Vec<Condition> = renders(profile, speeds, damages, breakdown)
-                .into_iter()
-                .enumerate()
-                .map(|(position, render)| {
-                    let per_file = measured.iter().map(|file| &file[number][position]);
-                    let mut counts = Counts::new(profile);
-                    for file in per_file.clone() {
-                        counts.add(&file.counts);
-                    }
-                    let mapping = Mapping::new(profile, 0.0, render.playback);
-                    Condition {
-                        key_lock: matches!(render.playback, Playback::KeyLocked(_)),
-                        damage: render.damage.name(),
-                        speed_percent: (mapping.speed - 1.0) * 100.0,
-                        bins_shifted: mapping.shift_bins,
-                        counts,
-                        meeting_share_per_file: per_file
-                            .clone()
-                            .map(|file| file.counts.meeting_share())
-                            .collect(),
-                        window_hits_per_file: per_file
-                            .clone()
-                            .filter_map(|file| file.window_hits)
-                            .collect(),
-                        offset_steps_per_file: per_file.map(|file| file.offset_steps).collect(),
-                    }
-                })
-                .collect();
+            let conditions: Vec<Condition> =
+                renders(profile, speeds, damages, breakdown, lost_points)
+                    .into_iter()
+                    .enumerate()
+                    .map(|(position, render)| {
+                        let per_file = measured.iter().map(|file| &file[number][position]);
+                        let mut counts = Counts::new(profile);
+                        for file in per_file.clone() {
+                            counts.add(&file.counts);
+                        }
+                        let mapping = Mapping::new(profile, 0.0, render.playback);
+                        Condition {
+                            key_lock: matches!(render.playback, Playback::KeyLocked(_)),
+                            damage: render.damage.name(),
+                            speed_percent: (mapping.speed - 1.0) * 100.0,
+                            start: render.start.name(),
+                            bins_shifted: mapping.shift_bins,
+                            counts,
+                            meeting_share_per_file: per_file
+                                .clone()
+                                .map(|file| file.counts.meeting_share())
+                                .collect(),
+                            window_hits_per_file: per_file
+                                .clone()
+                                .filter_map(|file| file.window_hits)
+                                .collect(),
+                            offset_steps_per_file: per_file.map(|file| file.offset_steps).collect(),
+                        }
+                    })
+                    .collect();
             let mean = |key_lock: bool| {
                 let shares: Vec<f64> = conditions
                     .iter()
@@ -736,6 +828,7 @@ fn measure(
         damages,
         speeds,
         breakdown,
+        lost_points,
         ..
     } = *options;
     let source = library.root.join(&excerpt.asset);
@@ -764,7 +857,27 @@ fn measure(
                 Breakdown::Standard => None,
                 Breakdown::BeforeQuota => Some(BeforeQuota::of(&record, &points, profile)?),
             };
+            let lost = lost_points.then(|| {
+                let transform = Transform::new(profile);
+                // The steps the interior maps to at any speed measured,
+                // and a tile beyond.
+                let start = profile.steps(excerpt.start_seconds) as usize;
+                let reach = profile.steps(source_needed(speeds) * EXCERPT_SECONDS) as usize;
+                let steps = start.saturating_sub(2 * profile.tile_steps + 1)
+                    ..(start + reach + 2 * profile.tile_steps + 1)
+                        .min(step_count(whole.samples.len(), profile));
+                let energies = Energies::of(&whole.samples, profile, &transform, steps);
+                let described = points
+                    .iter()
+                    .map(|point| describe(profile, &energies, point))
+                    .collect();
+                LostPoints {
+                    transform,
+                    described,
+                }
+            });
             Ok(Reference {
+                lost,
                 triplets: reference_triplets(&points, profile),
                 before_quota,
                 index: Index::build(&[record], profile).map_err(|error| error.to_string())?,
@@ -777,11 +890,20 @@ fn measure(
 
     let mut counts: Vec<Vec<Measured>> = front_ends.iter().map(|_| Vec::new()).collect();
     let rendered = scratch.with_extension(Encoding::Lossless.extension());
-    for render in renders(front_ends[0].profile(), speeds, damages, breakdown) {
+    for render in renders(
+        front_ends[0].profile(),
+        speeds,
+        damages,
+        breakdown,
+        lost_points,
+    ) {
         let playback = render.playback;
+        let start_seconds = render
+            .start
+            .seconds(front_ends[0].profile(), excerpt.start_seconds);
         let samples = render_samples_as_indexed(
             &source,
-            excerpt.start_seconds,
+            start_seconds,
             EXCERPT_SECONDS,
             playback,
             render.damage.filter(),
@@ -816,8 +938,18 @@ fn measure(
                 .iter()
                 .map(EventPoint::from)
                 .collect();
-            let mapping = Mapping::new(profile, excerpt.start_seconds, playback);
-            counts.push(count(profile, reference, &points, mapping));
+            let mapping = Mapping::new(profile, start_seconds, playback);
+            let energies = reference.lost.as_ref().map(|lost| {
+                let steps = 0..step_count(query.samples.len(), profile);
+                Energies::of(&query.samples, profile, &lost.transform, steps)
+            });
+            counts.push(count(
+                profile,
+                reference,
+                &points,
+                mapping,
+                energies.as_ref(),
+            ));
         }
     }
     fs::remove_file(&rendered).map_err(|error| error.to_string())?;
@@ -835,11 +967,21 @@ struct Measured {
 /// A file as the index holds it.
 struct Reference {
     points: Vec<EventPoint>,
+    /// With `lost_points`: the atoms, and each point described.
+    lost: Option<LostPoints>,
     triplets: Vec<Triplet>,
     before_quota: Option<BeforeQuota>,
     index: Index,
     /// The whole file's length.
     seconds: f64,
+}
+
+/// The reference's side of `lost_points`.
+struct LostPoints {
+    transform: Transform,
+    /// Each of the reference's points, in order; none where the energies
+    /// computed do not hold its tile.
+    described: Vec<Option<Described>>,
 }
 
 /// Every triplet a reference's design forms, before the quota, and an
@@ -872,12 +1014,13 @@ impl BeforeQuota {
 }
 
 /// Counts one query's points (ordered by step, then bin) against its
-/// reference.
+/// reference; `energies` are the query's, with `lost_points`.
 fn count(
     profile: &Profile,
     reference: &Reference,
     query: &[EventPoint],
     mapping: Mapping,
+    energies: Option<&Energies>,
 ) -> Measured {
     let mapping = Mapping {
         offset_steps: offset(&reference.points, query, mapping),
@@ -902,7 +1045,10 @@ fn count(
         let (step, bin) = mapping.query(f64::from(point.step), f64::from(point.bin));
         nearest(query, step, bin)
     };
-    for point in &reference.points {
+    if reference.lost.is_some() {
+        counts.lost = vec![LostOctave::default(); octaves(profile)];
+    }
+    for (number, point) in reference.points.iter().enumerate() {
         let (step, bin) = mapping.query(f64::from(point.step), f64::from(point.bin));
         if !interior.holds(step) {
             continue;
@@ -911,10 +1057,24 @@ fn count(
             counts.points_shifted_out += 1;
             continue;
         }
+        let near = nearest(query, step, bin);
+        if let (Some(lost), Some(energies)) = (&reference.lost, energies)
+            && let Some(described) = lost.described[number]
+        {
+            counts.lost[octave_of(f64::from(point.bin))].count(
+                profile,
+                described,
+                near.is_some(),
+                query,
+                energies,
+                step,
+                bin,
+            );
+        }
         let octave = &mut counts.octaves[octave_of(f64::from(point.bin))];
         counts.reference_points += 1;
         octave.event_points += 1;
-        if let Some(found) = nearest(query, step, bin) {
+        if let Some(found) = near {
             counts.points_found += 1;
             octave.event_points_found += 1;
             let moved = |by: f64, widest: f64| (by.round() + widest) as usize;
@@ -1413,17 +1573,13 @@ mod tests {
     const PROFILE: Profile = Profile::VERSION_0;
 
     fn point(step: u32, bin: u16) -> EventPoint {
-        EventPoint {
-            step,
-            bin,
-            level: -20.0,
-        }
+        EventPoint::whole(step, bin, -20.0)
     }
 
     #[test]
     fn the_damages_follow_the_playbacks_in_the_order_they_were_registered() {
-        let undamaged = renders(&PROFILE, Speeds::Sweep, false, Breakdown::Standard);
-        let all = renders(&PROFILE, Speeds::Sweep, true, Breakdown::Standard);
+        let undamaged = renders(&PROFILE, Speeds::Sweep, false, Breakdown::Standard, false);
+        let all = renders(&PROFILE, Speeds::Sweep, true, Breakdown::Standard, false);
         let names: Vec<&str> = all
             .iter()
             .filter_map(|render| render.damage.name())
@@ -1470,7 +1626,7 @@ mod tests {
         assert_eq!(filters, [Some(BASS_KILL), Some(LOW_PASS_2K)]);
         // Brief 117's filters follow the earlier damages, under its
         // breakdown alone.
-        let broken_down = renders(&PROFILE, Speeds::Sweep, true, Breakdown::BeforeQuota);
+        let broken_down = renders(&PROFILE, Speeds::Sweep, true, Breakdown::BeforeQuota, false);
         assert_eq!(broken_down.len(), all.len() + 4);
         assert!(
             broken_down[..all.len()]
@@ -1499,6 +1655,7 @@ mod tests {
             key_lock,
             damage,
             speed_percent: 0.0,
+            start: None,
             bins_shifted: 0.0,
             counts: Counts {
                 reference_points: points,

@@ -53,6 +53,13 @@ pub struct InvariantNasArgs {
     /// index each run searches.
     #[arg(long, value_name = "PERCENT")]
     pub set_aside_fullest: Option<f64>,
+    /// Index only these of the collection's files: a list as `files
+    /// --out` writes it (brief 121), so that two systems search a
+    /// collection of the same partial size, such as the files a store
+    /// being built holds so far. Every listed file must be among the
+    /// collection's indexed files.
+    #[arg(long, value_name = "FILE")]
+    pub collection_files: Option<PathBuf>,
     #[command(subcommand)]
     pub run: Run,
 }
@@ -192,12 +199,50 @@ pub fn invariant_nas(
             "--ladder-count counts the pairs of invariant-nas sweep and scan only",
         ));
     }
-    let collection = Collection::open(&args.ladder_peaks_dir, &args.collection_peaks_dir, work)?;
+    let limit = match &args.collection_files {
+        Some(path) => Some(scale::listed_files(path)?),
+        None => None,
+    };
+    if limit.is_some()
+        && (harness.search.ladder_count
+            || matches!(
+                &args.run,
+                Run::Specificity {
+                    ladder_index: Some(_)
+                } | Run::Panel {
+                    ladder_index: Some(_),
+                    ..
+                }
+            ))
+    {
+        return Err(String::from(
+            "--collection-files limits the invariant engine's index only, not a saved index of the ladder",
+        ));
+    }
+    let collection = Collection::open(
+        &args.ladder_peaks_dir,
+        &args.collection_peaks_dir,
+        work,
+        limit.as_ref(),
+    )?;
     let mut reports = harness
         .invariant_reports()
         .join(format!("library-{}", collection.name));
     if let Some(name) = changes_name(args) {
         reports.push(format!("variant-{name}"));
+    }
+    // A collection limited to part of its files has its own reports, so
+    // that they never replace or pass for those of the whole collection.
+    // Named by the count and a digest of the sorted paths, so that two
+    // lists of one size never share a directory.
+    if let Some(limit) = &limit {
+        let joined = limit.iter().cloned().collect::<Vec<_>>().join("\n");
+        let digest = crate::digest::of_bytes(joined.as_bytes());
+        reports.push(format!(
+            "collection-files-{}-{}",
+            limit.len(),
+            &digest[..12]
+        ));
     }
     let library = harness.library()?;
     if harness.search.ladder_count {

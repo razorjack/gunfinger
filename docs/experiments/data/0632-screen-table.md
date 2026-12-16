@@ -1,0 +1,25 @@
+<!-- query-dense+quota-40: events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 tile=11x12 floor=-60 blur=3x3 | triplets-v0 partners=2/loudest box=128x63 span>=16 quota=40/s intervals=/4 bands=8 ratio=6bit query-quota=none -->
+<!-- query-dense+quota-40@atoms-216: events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 upper=atoms-as-bin-216 tile=11x12 floor=-60 blur=3x3 | triplets-v0 partners=2/loudest box=128x63 span>=16 quota=40/s intervals=/4 bands=8 ratio=6bit query-quota=none -->
+<!-- query-dense+quota-40@atoms-288: events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 upper=atoms-as-bin-288 tile=11x12 floor=-60 blur=3x3 | triplets-v0 partners=2/loudest box=128x63 span>=16 quota=40/s intervals=/4 bands=8 ratio=6bit query-quota=none -->
+<!-- query-dense+quota-40@pooled-3: events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 upper=pooled-3 tile=11x12 floor=-60 blur=3x3 | triplets-v0 partners=2/loudest box=128x63 span>=16 quota=40/s intervals=/4 bands=8 ratio=6bit query-quota=none -->
+<!-- query-dense+quota-40@smoothed-216: events-v0 rate=8000 step=64 cq=72/oct from=110Hz bins=360 q=brown/36 upper=3-steps-from-bin-216 tile=11x12 floor=-60 blur=3x3 | triplets-v0 partners=2/loudest box=128x63 span>=16 quota=40/s intervals=/4 bands=8 ratio=6bit query-quota=none -->
+<!-- 24 recordings: extra/B. falcon - china delight.mp3, extra/APH37-Aphrodite-2001-sour/aa-aphrodite-acid_life-sour.mp3, extra/b-kemal_and_rob_data-linear-sour.mp3, extra/b-skc-recharger_(black_sun_empire_remix)-sour.mp3, extra/aa-cause_4_concern-abduction-sour.mp3, extra/03-Profound_Noize-Dropzone-sour.mp3, Skynet & Stakka - Night Lore.mp3, Ed Rush & Optical - Bacteria.mp3, extra/APH33-Aphrodite-Project_2-Vinyl-2000-DRUM/a1_clean_decibel-drum.mp3, extra/AA-Stakka_and_Skynet-Logistics-sour.mp3, extra/a-)eib(-miami-sour.mp3, extra/Kraken+Arkane - Dominion+Neuro - A - Dominion.mp3, extra/A-Konflict-RoadBlock-sour.mp3, extra/b-stakka_and_skynet-global_report-sour.mp3, extra/01 - Ed Rush & Optical - Funktion.mp3, Kemal & Rob Data - Star Trails.mp3, extra/01-future_cut-the_specialist-trt.mp3, extra/a-rascal_and_klone-snake_eyes-sour.mp3, extra/B-Cause_4_Concern-Peep_Show-sour.mp3, extra/APH038-Aphrodite - 2001/aa-aphrodite-karma_sutra-bpm.mp3, extra/Aphrodite-Fanfare-APH35-2000-sour/b-aphrodite-fanfare_dubstyle-sour.mp3, extra/a1-skynet-acid_drops-sour.mp3, extra/05 - Bad Company - Sentient.mp3, extra/b-cause_4_concern-sarin-sour.mp3 -->
+
+| profile | whole-bin | half-bin | key-lock | high-pass-1khz | bass-kill-26db | broadcast | blend-0db | bass-boost-12db | clipping-12db | low-pass-2khz | postings/s | points/s (whole-bin) | top octave lost: half step, on grid | S1 | S2 | S3 | S4 | S5 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| query-dense+quota-40 | 19.60 | 14.58 | 17.92 | 3.40 | 9.21 | 3.52 | 3.36 | 15.57 | 5.52 | 13.62 | 39.29 | 50.9 | 30.9%, 1.8% | - | - | - | - | - |
+| query-dense+quota-40@atoms-216 | 22.31 (+13.8%) | 15.52 (+6.4%) | 20.93 (+16.8%) | 3.39 (-0.3%) | 10.66 (+15.8%) | 3.96 (+12.6%) | 3.67 (+9.1%) | 17.69 (+13.6%) | 5.89 (+6.7%) | 15.44 (+13.4%) | 39.20 (-0.2%) | 50.5 (-0.9%) | 8.3%, 2.6% | fail | pass | pass | pass | pass |
+| query-dense+quota-40@atoms-288 | 20.81 (+6.2%) | 15.48 (+6.2%) | 19.32 (+7.8%) | 4.26 (+25.0%) | 10.40 (+13.0%) | 3.81 (+8.3%) | 3.52 (+4.9%) | 16.78 (+7.8%) | 5.74 (+4.1%) | 13.88 (+2.0%) | 39.27 (-0.1%) | 50.7 (-0.5%) | 17.4%, 1.8% | fail | pass | pass | pass | pass |
+| query-dense+quota-40@pooled-3 | 22.34 (+14.0%) | 16.31 (+11.8%) | 21.09 (+17.7%) | 4.96 (+45.5%) | 11.66 (+26.6%) | 3.62 (+3.1%) | 3.74 (+11.3%) | 18.02 (+15.7%) | 5.78 (+4.7%) | 13.43 (-1.3%) | 39.22 (-0.2%) | 50.1 (-1.6%) | 8.1%, 2.0% | pass | pass | pass | pass | pass |
+| query-dense+quota-40@smoothed-216 | 22.38 (+14.2%) | 16.73 (+14.7%) | 20.85 (+16.4%) | 4.44 (+30.4%) | 11.22 (+21.8%) | 3.89 (+10.6%) | 3.80 (+13.1%) | 18.00 (+15.6%) | 5.93 (+7.6%) | 14.42 (+5.9%) | 39.19 (-0.2%) | 50.2 (-1.5%) | 15.6%, 2.0% | pass | pass | pass | pass | pass |
+
+Bootstrap over recordings (2,000 resamples, seed 121): the high-pass gain of each candidate, pooled hits against the base
+- query-dense+quota-40@atoms-216: gain -0.3%, bootstrap SD 4.6%, 2.5-97.5% -9.3% to +8.6%; recordings up 10, down 13
+- query-dense+quota-40@atoms-288: gain +25.0%, bootstrap SD 5.1%, 2.5-97.5% +16.8% to +36.9%; recordings up 23, down 1
+- query-dense+quota-40@pooled-3: gain +45.5%, bootstrap SD 6.9%, 2.5-97.5% +34.2% to +61.4%; recordings up 23, down 1
+- query-dense+quota-40@smoothed-216: gain +30.4%, bootstrap SD 6.6%, 2.5-97.5% +19.1% to +45.0%; recordings up 20, down 4
+query-dense+quota-40@atoms-216: S1 False, S2 True, S3 True, S4 True, S5 True
+query-dense+quota-40@atoms-288: S1 False, S2 True, S3 True, S4 True, S5 True
+query-dense+quota-40@pooled-3: S1 True, S2 True, S3 True, S4 True, S5 True -> passes
+query-dense+quota-40@smoothed-216: S1 True, S2 True, S3 True, S4 True, S5 True -> passes
+S6: query-dense+quota-40@pooled-3

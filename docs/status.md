@@ -1213,6 +1213,41 @@ confirm it, under the ladder's own rule (`--rung-schedule`, opt-in).
   against adoption.
 - Reviews: Codex `gpt-6.2-sol` (high), three, no fallback.
 
+## 2026-12-16: session 119, the night's merges and the composed candidate beside the ladder
+
+Brief `docs/brief-119.md`, checklist `docs/session-119-checklist.md`,
+notes "Session 119"; experiments 0610-0616. On branch
+`s119-composed`.
+
+- Sessions 115, 117, 118, 120 and 122 merged, each with the checks.
+  Only pooling (116) and A40 or T3-36 (122) had passed their bars, so
+  only those two were composed (0610).
+- Pooling across a break is in the harness, opt-in (`--pool-breaks`,
+  with `--invariant-rule a40-or-t3-36`). It decides as the registered
+  script on 183,134 decisions (0612).
+- The composition C (quota 40, A40 or T3-36, pooling) was registered
+  (0611) and run once on 485 new recordings at NAS scale, all systems
+  on the same renders (0613). C gained 483 answers and lost none. On
+  the present arm it answered 1,580 of 2,100 queries against 1,097 for
+  quota 40 under the union, 1,126 for version 1 and 1,394 for the
+  ladder. The three midpoint breaks carry that total (+215 against the
+  ladder; without them C trails by 29), and the panel's conditions and
+  weights say nothing about ordinary mixes. C failed K4 as registered:
+  pooling made one new detection, Concord Dawn - Morning Light named as
+  its ChaseR Bootleg, a pair with no record of shared audio that the
+  base already names on another condition of the same recording. So C
+  is not admitted.
+- On fresh mixes C found 284 of 307 plays with no wrong entry (the
+  ladder 289), and on the development mixes all 40 lines (0614).
+  Taking C's answers first and leaving the rest to the ladder is
+  estimated at 1,813 of 2,100 for 31.5-56% of the ladder's search
+  (0615).
+- Recommendation (0616): the rule without pooling as the next research
+  base, both opt-in; whether pooling joins it is the user's choice
+  (decisions queue item 16). No default changed. The query ledger now
+  lists 4,493 exposed clusters. The ladder on the panel's absent and
+  relatives arms is measured in 0617.
+
 ## 2026-12-16: session 120, the second record under a blend
 
 Brief `docs/brief-120.md`, checklist `docs/session-120-checklist.md`,
@@ -1236,6 +1271,33 @@ invariant engine can get.
   holds it); a panel's partner of its own arm stays in the harness. No
   default changed.
 
+
+## 2026-12-16: session 121, steadier event points in the upper octaves
+
+Brief `docs/brief-121.md`, checklist `docs/session-121-checklist.md`,
+notes "Session 121"; experiments 0630-0636. On branch
+`s121-upper-octaves` from `c1ae520` (session 117's branch), one of
+tonight's sessions on how far the invariant engine can get.
+
+- Why upper points are lost (0631): the grid's phase. With the excerpt
+  half a step off the reference's grid of steps, the top octave loses
+  31% of its event points (on the grid 2%), nearly all beaten in their
+  tile by a near-equal peak whose order the sampling decides.
+- Four front ends screened at version 0's density (0632). Each step's
+  energy as the largest of three analyses (`pooled-3`) won: +45.5% true
+  hits under the high-pass, +26.6% under the bass kill; on 24 other
+  recordings +48.8% and +24.8% (0633). Longer upper atoms failed.
+- Under the 262-track protocol (0635) `pooled-3` answers 53 more
+  `robust` queries under the union with nothing wrong, but names a
+  related version on 103 shared-panel queries (bar 92, base 87):
+  fails. In a fifth of the NAS collection (0636), at the thread's
+  request, it answers 64 more damaged queries but fails on one
+  unresolved relative and on strangers' hits rising faster than the
+  right answers'.
+- `pooled-3` and `smoothed-216` left the tree (commit `9cc08eb`). Session 123's merge keeps them in the tree, opt-in, because the NAS store of refined places on pooled-3 (`work/invariant/peaks-nas-pooled-3-refined`, 0655) is built and read with that code; pooled-3 remains a failed registration.
+  `event-survival --lost-points`, `invariant-store --first` and
+  `invariant-nas --collection-files` stay, opt-in. No default changed.
+
 ## 2026-12-16: session 122, the invariant engine's rule derived again after the listening
 
 Brief `docs/brief-122.md`, checklist `docs/session-122-checklist.md`,
@@ -1256,6 +1318,39 @@ notes "Session 122"; experiments 0640-0644. On branch
   and its admission question for session 119 are in 0644. No default
   changed.
 
+
+## 2026-12-16: session 123, refined places with pooled steps, and one store for both readings
+
+Brief `docs/brief-123.md`, checklist `docs/session-123-checklist.md`,
+notes "Session 123"; experiments 0650-0655. On branch
+`s123-pooled-and-refined`, one of tonight's sessions on how far the
+invariant engine can get.
+
+- The refinement runs unchanged on pooled-3's energies; the plain
+  parabola places a burst as precisely as on one analysis (0650).
+- In true hits per second the two compose almost multiplicatively on 48
+  recordings: +43.6% at the half-bin speeds and +59.5% under the
+  high-pass against the base, 0.96 and 0.97 of the product's gain (0651). The
+  registered bar AU3 failed on the 2 kHz low-pass alone, where pooled-3
+  loses 2.3% by itself; by the registration the pair does not add up.
+- At 262 tracks under the union the pair answers 1,904 of 2,600 `robust`
+  queries, 24 more than pooled-3 (+34, -10) and 77 more than the base,
+  one more mix play, and every indexed sweep query, with no error added or
+  dropped in either direction (0652). The registered Q1 failed for want
+  of room: every arm answers all of sweep 2212's half-bin queries.
+- A store of refined places serves a profile with whole places with
+  identical results (`--invariant-refined-records`, 0650, 0653), so the
+  next NAS store can hold refined pooled places and serve both
+  (decisions queue item 17). The analysis costs pooled-3's; identical
+  output saves 4-10% (0654). No default changed.
+- At an equal count of related versions named on the shared panels
+  (87: the base under rule 100, pooled-3 under rule 117), pooled-3
+  answers 12 fewer `robust` queries and 18 fewer present queries in
+  session 121's NAS panel, but 14 and 21 more under the high-pass; at
+  the base's operating point its overall gain at a fixed rule was a
+  lower threshold (0656, seen data). 0655's registration now derives
+  each front end's own rule first and counts both directions.
+
 ## 2026-12-16: session 124, the same pooling across a break for the ladder
 
 Brief `docs/brief-124.md`, checklist `docs/session-124-checklist.md`,
@@ -1270,5 +1365,5 @@ notes "Session 124"; experiments 0660-0663. On branch
   random (0661, 0662): +57 of 400 breaks (307 to 364), nothing lost, no
   new file; every bar held. The invariant engine with the same pooling
   answers 245: the gain across breaks is the pooling's (0663).
-- Decisions queue item 16: the ladder's pooling in the product, after a
+- Decisions queue item 18: the ladder's pooling in the product, after a
   test on real mixes. No default changed.

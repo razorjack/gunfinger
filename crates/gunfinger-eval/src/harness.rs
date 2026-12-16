@@ -89,6 +89,23 @@ pub struct SearchOptions {
     /// (brief 112). Reports go to `reports/engine-invariant/variant-<NAMES>/`.
     #[arg(long, global = true, value_name = "NAMES")]
     pub invariant_variant: Option<String>,
+    /// With --engine invariant, invariant-stats, invariant-store,
+    /// event-density or invariant-nas: event points made by another front end than version
+    /// 0's, by name, joined by `+` (brief 121; `invariant/front_end.rs`
+    /// lists the names). Its records are a store of their own: give
+    /// --invariant-peaks-dir. A command that levels detections needs
+    /// --invariant-rule. Reports go to `front-end-<NAMES>/` below the
+    /// variant's directory.
+    #[arg(long, global = true, value_name = "NAMES")]
+    pub invariant_front_end: Option<String>,
+    /// With --engine invariant, invariant-nas or invariant-stats: read the
+    /// chosen profile's event points from the records of its refined twin
+    /// (`refined` with the same front end and design) in
+    /// --invariant-peaks-dir or --collection-peaks-dir, each place read as
+    /// its whole step and bin (brief 123). The profile must not refine its
+    /// own points. Detections are those of the profile's own store.
+    #[arg(long, global = true)]
+    pub invariant_refined_records: bool,
     /// With --engine invariant or invariant-nas: measure under this rule (`HITS` or
     /// `HITS,POSSIBLE`, in 3 windows) in place of the registered one, as
     /// a variant's rule derived again from the calibration set, or under
@@ -500,6 +517,10 @@ impl Harness {
         let reports = self.paths.work.join("reports").join("engine-invariant");
         let reports = match &self.search.invariant_variant {
             Some(names) => reports.join(format!("variant-{names}")),
+            None => reports,
+        };
+        let reports = match &self.search.invariant_front_end {
+            Some(names) => reports.join(format!("front-end-{names}")),
             None => reports,
         };
         let reports = self.below_invariant_speeds(reports);

@@ -1,0 +1,83 @@
+
+== U (quota 40)
+
+Queries naming a related version (group c, sweeps and robust where run): base 0, refined 0, pooled 0, pair 0
+From session 121 (union, harness levels; D14): base: mixes (0 confident wrong); pooled: sweep-seed-2212, sweep-seed-2213, sweep-seed-2213-half-bin
+robust from: base session 121 (0 confident wrong), pooled session 121 (0 confident wrong), pair this session
+
+| arm | sweep-seed-2212 | sweep-seed-2212-half-bin | sweep-seed-2213 | sweep-seed-2213-half-bin | robust 2214 | mix plays 2215 | confident other (iii) | (c) pairs | (d) pairs | held-out sweeps |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| base | 540 | 360 | 540 | 360 | 1827 | 133 | 0 (0) | 0 | 0 | 0 |
+| refined | not run | not run | not run | not run | not run | not run | 0 (0) | 0 | 0 | 0 |
+| pooled | 540 | 360 | 540 | 360 | 1880 | 134 | 0 (0) | 0 | 0 | 0 |
+| pair | 540 | 360 | not run | not run | 1904 | 135 | 0 (0) | 0 | 0 | 0 |
+
+- pair against pooled-3 (gains, losses): sweep-seed-2212 +0 -0; sweep-seed-2212-half-bin +0 -0; sweep-seed-2213 not run; sweep-seed-2213-half-bin not run; robust +34 -10; mixes +2 -1
+- pair against refined (gains, losses): sweep-seed-2212 not run; sweep-seed-2212-half-bin not run; sweep-seed-2213 not run; sweep-seed-2213-half-bin not run; robust not run; mixes not run
+- pooled-3 against base (gains, losses): sweep-seed-2212 +0 -0; sweep-seed-2212-half-bin +0 -0; sweep-seed-2213 +0 -0; sweep-seed-2213-half-bin +0 -0; robust +64 -11; mixes +2 -1
+- refined against base (gains, losses): sweep-seed-2212 not run; sweep-seed-2212-half-bin not run; sweep-seed-2213 not run; sweep-seed-2213-half-bin not run; robust not run; mixes not run
+Sweeps both arms ran: sweep-seed-2212, sweep-seed-2212-half-bin
+
+Q1 half-bin sweeps: pair 360, pooled-3 360 (at least +1): fails
+Q2 sweep speeds 540 vs 540, robust 1904 vs 1880, mix plays 135 vs 134 (each at least -2): holds
+Q3 pair: confident wrong 0 (robust and mixes 0), sweeps class (iii) 0 (other confident detections, all listed: 0 (c) and 0 (d) file pairs): holds
+Q4 (d) file pairs added 0, dropped 0: holds
+Robust queries right only by a same-title credit (counted apart): base None, refined None, pooled None, pair 0
+Q2 per sweep at the sweep speeds (pair, pooled-3): sweep-seed-2212 540, 540
+
+== A40T36 (quota 40)
+
+Queries naming a related version (group c, sweeps and robust where run): base 0, refined 0, pooled 0, pair 0
+From session 121 (union, harness levels; D14): 
+robust from: pair this session
+
+| arm | sweep-seed-2212 | sweep-seed-2212-half-bin | sweep-seed-2213 | sweep-seed-2213-half-bin | robust 2214 | mix plays 2215 | confident other (iii) | (c) pairs | (d) pairs | held-out sweeps |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| base | 540 | 360 | 540 | 360 | not run | not run | 0 (0) | 0 | 0 | 0 |
+| refined | not run | not run | not run | not run | not run | not run | 0 (0) | 0 | 0 | 0 |
+| pooled | not run | 360 | not run | not run | not run | 134 | 0 (0) | 0 | 0 | 0 |
+| pair | 540 | 360 | not run | not run | 1964 | 135 | 0 (0) | 0 | 0 | 0 |
+
+- pair against pooled-3 (gains, losses): sweep-seed-2212 not run; sweep-seed-2212-half-bin +0 -0; sweep-seed-2213 not run; sweep-seed-2213-half-bin not run; robust not run; mixes +2 -1
+- pair against refined (gains, losses): sweep-seed-2212 not run; sweep-seed-2212-half-bin not run; sweep-seed-2213 not run; sweep-seed-2213-half-bin not run; robust not run; mixes not run
+- pooled-3 against base (gains, losses): sweep-seed-2212 not run; sweep-seed-2212-half-bin +0 -0; sweep-seed-2213 not run; sweep-seed-2213-half-bin not run; robust not run; mixes not run
+- refined against base (gains, losses): sweep-seed-2212 not run; sweep-seed-2212-half-bin not run; sweep-seed-2213 not run; sweep-seed-2213-half-bin not run; robust not run; mixes not run
+Sweeps both arms ran: sweep-seed-2212-half-bin
+
+Q1 half-bin sweeps: pair 360, pooled-3 360 (at least +1): fails
+Q2 sweep speeds 0 vs 0, robust 1964 vs not run, mix plays 135 vs 134 (each at least -2): not assessable (a run missing)
+Q3 pair: confident wrong 0 (robust and mixes 0), sweeps class (iii) 0 (other confident detections, all listed: 0 (c) and 0 (d) file pairs): holds
+Q4 (d) file pairs added 0, dropped 0: holds
+Robust queries right only by a same-title credit (counted apart): base None, refined None, pooled None, pair 0
+Q2 per sweep at the sweep speeds (pair, pooled-3): 
+
+== Strangers (any level): the strongest detections of an unrecorded other file (group d; in sweeps class iii)
+- base by A (3 windows): 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/D-Sinthetix-Cryogenic-sour.mp3 [6, 3]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3 [3, 3]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/AA-Nu_Balance-Overheads-sour.mp3 [6, 5]
+- base by T3: 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/D-Sinthetix-Cryogenic-sour.mp3 [6, 3]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/01-typecell-egomatric_(sinthetix-robf_rmx)-oma.mp3 [3, 3]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/AA-Nu_Balance-Overheads-sour.mp3 [6, 5]
+- refined: no run with chains, or no stranger
+- pooled by A (3 windows): 7.0 (d, ?) mix mix-07 -> extra/b-stakka_and_k_tee-echo_chamber-atm.mp3 [3, 8, 3]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/AA-Nu_Balance-Overheads-sour.mp3 [5, 5]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/APH035-Aphrodite - 2000/b-aphrodite-fanfare_dubstyle-sour.mp3 [5, 4]
+- pooled by T3: 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/AA-Nu_Balance-Overheads-sour.mp3 [5, 5]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/APH035-Aphrodite - 2000/b-aphrodite-fanfare_dubstyle-sour.mp3 [5, 4]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/Aphrodite-Fanfare-APH35-2000-sour/b-aphrodite-fanfare_dubstyle-sour.mp3 [5, 4]
+- pair by A (3 windows): 6.0 (d, ?) extra/b-spinor-mutant_storm-sour.mp3 -> extra/B-Aquasky-Lords_Of_Motion_(Technical_Itch_Remix)-sour.mp3 [6, 3, 3]; 5.5 (d, ?) extra/AA. SKC -- Recharger (Black Sun Empire remix).mp3 -> extra/APH038-Aphrodite - 2001/aa-aphrodite-karma_sutra-bpm.mp3 [4, 4, 3]; 5.0 (d, ?) extra/A. Pyro -- Tension.mp3 -> extra/B-Bad_Company-Four_Days-dmz.mp3 [4, 3, 3]
+- pair by T3: 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/D-Sinthetix-Cryogenic-sour.mp3 [4, 3]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/AA-Nu_Balance-Overheads-sour.mp3 [4, 3]; 0.0 (d, iii) Fortran - Splinter.mp3 -> extra/[A]_-_Mudslide.mp3 [4, 3]
+
+== Identity (D3, D4)
+- pooled-3 from the pair's store, sweep-seed-2212 (against session 121's pooled-3): report identical
+- pooled-3 from the pair's store, sweep-seed-2212-half-bin: not run (no report at work/s123/wid/reports/engine-invariant/variant-query-dense+quota-40/front-end-pooled-3/sweep-seed-2212-half-bin.json)
+- pooled-3 from the pair's store, sweep-seed-2213 (against session 121's pooled-3): not run (no report at work/s123/wid/reports/engine-invariant/variant-query-dense+quota-40/front-end-pooled-3/sweep-seed-2213.json)
+- pooled-3 from the pair's store, sweep-seed-2213-half-bin (against session 121's pooled-3): not run (no report at work/s123/wid/reports/engine-invariant/variant-query-dense+quota-40/front-end-pooled-3/sweep-seed-2213-half-bin.json)
+- pooled-3 from the pair's store, robust-seed-2214 (against session 121's pooled-3): not run (no report at work/s123/wid/reports/engine-invariant/variant-query-dense+quota-40/front-end-pooled-3/robust-seed-2214.json)
+- pooled-3 from the pair's store, mixes-seed-2215: report identical; chains identical (16 searches)
+- base from the refined store, sweep-seed-2212: report identical; chains identical (720 searches)
+- base from the refined store, robust-seed-2214: not run (no report at work/s123/w262/reports/engine-invariant/variant-query-dense+quota-40/robust-seed-2214.json)
+- base against session 121, sweep-seed-2212: report identical
+- pooled against session 121, sweep-seed-2212: not run (no report at work/s123/w262/reports/engine-invariant/variant-query-dense+quota-40/front-end-pooled-3/sweep-seed-2212.json)
+- base against session 121, sweep-seed-2212-half-bin: report identical
+- pooled against session 121, sweep-seed-2212-half-bin: report identical
+- base against session 121, sweep-seed-2213: report identical
+- pooled against session 121, sweep-seed-2213: not run (no report at work/s123/w262/reports/engine-invariant/variant-query-dense+quota-40/front-end-pooled-3/sweep-seed-2213.json)
+- base against session 121, sweep-seed-2213-half-bin: report identical
+- pooled against session 121, sweep-seed-2213-half-bin: not run (no report at work/s123/w262/reports/engine-invariant/variant-query-dense+quota-40/front-end-pooled-3/sweep-seed-2213-half-bin.json)
+- base against session 121, robust-seed-2214: not run (no report at work/s123/w262/reports/engine-invariant/variant-query-dense+quota-40/robust-seed-2214.json)
+- pooled against session 121, robust-seed-2214: not run (no report at work/s123/w262/reports/engine-invariant/variant-query-dense+quota-40/front-end-pooled-3/robust-seed-2214.json)
+- base against session 121, mixes-seed-2215: not run (no report at work/s123/w262/reports/engine-invariant/variant-query-dense+quota-40/mixes-seed-2215.json)
+- pooled against session 121, mixes-seed-2215: report identical

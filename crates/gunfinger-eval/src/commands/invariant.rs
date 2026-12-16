@@ -28,6 +28,18 @@ pub struct InvariantStoreArgs {
     /// those left out, and decode nothing; fails when any is left out.
     #[arg(long, requires = "sources_from")]
     pub list: bool,
+    /// With --sources-from: decode these files first (a text file of paths
+    /// below the library's root, one per line), then the others in an
+    /// order shuffled with --order-seed, so that a store stopped early
+    /// holds what a panel needs (brief 121). This orders the queue only:
+    /// with several jobs a slow listed file can still be decoding when
+    /// later files are written. The records do not depend on the order.
+    #[arg(long, requires = "sources_from", value_name = "FILE")]
+    pub first: Option<PathBuf>,
+    /// With --sources-from: decode the files --first leaves in an order
+    /// shuffled with this seed instead of path order.
+    #[arg(long, requires = "sources_from", value_name = "SEED")]
+    pub order_seed: Option<u64>,
 }
 
 #[derive(clap::Args)]
@@ -53,7 +65,10 @@ pub struct EventSurvivalArgs {
     /// variant names joined by `+` (`--invariant-variant`), separated by
     /// commas. The renders then include five damages as `robust` makes
     /// them (briefs 93 and 101), and the report is
-    /// `event-survival-seed-<SEED>-variants.json`.
+    /// `event-survival-seed-<SEED>-variants.json`. A design may end in
+    /// `@FRONT-END`, front-end names joined by `+`
+    /// (`--invariant-front-end`, brief 121), to measure it on that front
+    /// end's event points.
     #[arg(long, value_delimiter = ',')]
     pub variants: Vec<String>,
     /// The speeds played: the sweep's and the half-bin speeds (`sweep`),
@@ -68,6 +83,17 @@ pub struct EventSurvivalArgs {
     /// 117); the report's name then ends in `-before-quota`.
     #[arg(long)]
     pub before_quota: bool,
+    /// Also describe every reference event point and give each one not
+    /// found again a cause, by octave, with two more renders at speed 1.00
+    /// started on the reference's grid of steps and half a step off it
+    /// (brief 121); the report's name then ends in `-lost-points`.
+    #[arg(long)]
+    pub lost_points: bool,
+    /// An earlier `event-survival` report whose recordings (every file of
+    /// their duplicate clusters) are not drawn, so that a confirmation
+    /// measures other recordings (brief 121).
+    #[arg(long, value_name = "REPORT")]
+    pub avoid: Option<PathBuf>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
@@ -86,6 +112,56 @@ pub struct QueryCostArgs {
     pub queries: usize,
 }
 
+/// Puts the files `--first` lists first, in its order, and shuffles the
+/// others with `--order-seed` (kept in the store's order without it).
+fn order_sources(
+    assets: &mut Vec<gunfinger_core::library::Asset>,
+    args: &InvariantStoreArgs,
+) -> Result<(), String> {
+    let first: Vec<String> = match &args.first {
+        Some(path) => std::fs::read_to_string(path)
+            .map_err(|error| format!("{}: {error}", path.display()))?
+            .lines()
+            .filter(|line| !line.is_empty())
+            .map(str::to_owned)
+            .collect(),
+        None => Vec::new(),
+    };
+    let mut rest = std::mem::take(assets);
+    let mut ordered = Vec::with_capacity(rest.len());
+    let mut unmatched = Vec::new();
+    for path in &first {
+        match rest.iter().position(|asset| &asset.path == path) {
+            Some(at) => ordered.push(rest.swap_remove(at)),
+            None => unmatched.push(path),
+        }
+    }
+    if let Some(path) = unmatched.first() {
+        eprintln!(
+            "{} files --first lists are not among the store's sources, such as `{path}`",
+            unmatched.len()
+        );
+    }
+    rest.sort_by(|a, b| a.path.cmp(&b.path));
+    if let Some(seed) = args.order_seed {
+        crate::rng::Rng::new(seed).shuffle(&mut rest);
+    }
+    eprintln!(
+        "{} of {} listed files first, then {} in {}",
+        ordered.len(),
+        first.len(),
+        rest.len(),
+        if args.order_seed.is_some() {
+            "a seeded order"
+        } else {
+            "path order"
+        }
+    );
+    ordered.extend(rest);
+    *assets = ordered;
+    Ok(())
+}
+
 pub fn invariant_store(
     harness: &Harness,
     jobs: usize,
@@ -100,7 +176,10 @@ pub fn invariant_store(
         )?,
         Some(dir) => {
             let ladder = invariant::existing_store(dir)?;
-            let sources = invariant::ladder_sources(&ladder, jobs)?;
+            let mut sources = invariant::ladder_sources(&ladder, jobs)?;
+            if args.first.is_some() || args.order_seed.is_some() {
+                order_sources(&mut sources.library.assets, args)?;
+            }
             if args.list {
                 return list(&sources);
             }
@@ -177,21 +256,56 @@ pub fn event_survival(
         variants,
         speeds,
         before_quota,
+        lost_points,
+        avoid,
     } = args;
+    let avoid: Vec<String> = match &avoid {
+        Some(path) => {
+            let text = std::fs::read_to_string(path)
+                .map_err(|error| format!("{}: {error}", path.display()))?;
+            let report: serde_json::Value = serde_json::from_str(&text)
+                .map_err(|error| format!("{}: {error}", path.display()))?;
+            report["files"]
+                .as_array()
+                .ok_or_else(|| format!("{} lists no files", path.display()))?
+                .iter()
+                .map(|file| {
+                    file["asset"]
+                        .as_str()
+                        .map(str::to_owned)
+                        .ok_or_else(|| format!("{}: a file without an asset", path.display()))
+                })
+                .collect::<Result<_, String>>()?
+        }
+        None => Vec::new(),
+    };
+    let (variants, front_ends): (Vec<String>, Vec<Option<String>>) = variants
+        .iter()
+        .map(|names| match names.split_once('@') {
+            Some((design, front_end)) => (design.to_owned(), Some(front_end.to_owned())),
+            None => (names.clone(), None),
+        })
+        .unzip();
     let profiles: Vec<Profile> = if variants.is_empty() {
         vec![invariant::PROFILE]
     } else {
         variants
             .iter()
-            .map(|names| match names.as_str() {
-                "v0" => Ok(invariant::PROFILE),
-                names => invariant::variant::design(names).map(|hash| Profile {
-                    hash,
-                    ..invariant::PROFILE
-                }),
-            })
+            .map(|names| invariant::variant::profile_of(names))
             .collect::<Result<_, _>>()?
     };
+
+    let profiles = profiles
+        .into_iter()
+        .zip(front_ends.iter().chain(std::iter::repeat(&None)))
+        .map(|(profile, front_end)| match front_end {
+            Some(names) => invariant::front_end::parse(names).map(|change| change.apply(profile)),
+            None => Ok(profile),
+        })
+        .collect::<Result<Vec<Profile>, String>>()?;
+    for profile in &profiles {
+        invariant::front_end::check(profile)?;
+    }
     let library = harness.library()?;
     // The ladder's records are read for the files' lengths only.
     let (records, _) = load_records(
@@ -223,6 +337,8 @@ pub fn event_survival(
             } else {
                 survival::Breakdown::Standard
             },
+            lost_points,
+            avoid: &avoid,
             jobs,
         },
     )?;
@@ -232,8 +348,10 @@ pub fn event_survival(
         SurvivalSpeeds::Wide => "-wide",
     };
     let breakdown_part = if before_quota { "-before-quota" } else { "" };
-    let name =
-        format!("event-survival-seed-{seed}{variants_part}{speeds_part}{breakdown_part}.json");
+    let lost_part = if lost_points { "-lost-points" } else { "" };
+    let name = format!(
+        "event-survival-seed-{seed}{variants_part}{speeds_part}{breakdown_part}{lost_part}.json"
+    );
     write_json(&reports(harness).join(name), &report)?;
     survival::print(&report);
     Ok(())

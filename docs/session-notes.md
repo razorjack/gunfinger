@@ -142,8 +142,11 @@ that holds it.
 - "Session 116" (2026-12-16): evidence across a break in a play: pooling two segments of lines answers 95 of 100 midpoint needle skips on new recordings with every registered bar held; a grid of windows moved 5 s failed its error bar. `this file`
 - "Session 117" (2026-12-16): which triplets the reference keeps, under equalisers and filters: the high-pass hits are lost before the quota (1.16 times with every candidate); an upper zone and an upper reserve fail the screening. `this file`
 - "Session 118" (2026-12-16): the invariant engine first and the ladder on the rungs it names. `docs/session-notes.md`
+- "Session 119" (2026-12-16): the night's merges and the composed candidate (quota 40, A40 or T3-36, pooling) on 485 new recordings beside the ladder: every gain held, K4 failed as registered on one pooled detection; pooling in the harness (`--pool-breaks`). `this file`
 - "Session 120" (2026-12-16): the second record under a blend: a second pass without the first record's event points fails its gain under the base and passes under version 1, with no first-pass change and no new error; the code left the tree. `this file`
+- "Session 121" (2026-12-16): steadier event points in the upper octaves: upper points are lost to the grid's phase; pooling three analyses per step gains under the high-pass but fails the protocol on related versions and the NAS panel on strangers. `this file`
 - "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 recordings (772 never queried), version 1 keeps the union at its strangers. `this file`
+- "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 
 ## Session 70
@@ -6387,6 +6390,102 @@ None new.
   warnings`) were run on that code before `aea206c` (not logged); the tree's final code equals
   `afc29e8`'s, so the ladder's regression was not rerun (D12).
 
+## Session 119
+
+Brief `docs/brief-119.md` (the session's file verbatim, decisions
+D1-D15), checklist `docs/session-119-checklist.md`, experiments
+0610-0617; the night's rules are in `work/night-2026-12-16/common.md`.
+On branch `s119-composed` from `s116-across-breaks` at `1070ad2`,
+beside sessions 120-123 on a shared machine: every time is indicative
+only.
+
+### What changed
+
+- Merged, each followed by its checks: sessions 117 (`c1ae520`), 118
+  (`3bb8445`), 120 (`8185e35`, then `2970b82`), 122 (`888bca7`) and 115
+  (`ae6f7b2`); documents placed in session order. `work/s119/MERGE-1`
+  holds the first passing merge (`3935b4d`).
+- `crates/gunfinger-eval/src/pool_breaks.rs` (a child task, Claude
+  Opus 5.5, high, in its own worktree; `7f70ef2`): `--pool-breaks`
+  reports pooled plays with both spans in `invariant-nas panel`, `scan`
+  and `robust`. `--invariant-rule a40-or-t3-36` is session 122's rule,
+  and `confidence::Union` takes its settings. Its sums follow Python's
+  (review 2's fix). `--break-lines` is accepted with `mixes` under
+  `--engine invariant`.
+- `scripts/analysis/composed.py` (the registered scorer, test
+  `test_composed.py`), `cascade.py` (step 5), `ladder_arms.py` (0617);
+  `nas_panel.py`'s design `s119`; `query_ledger.py` reads session 115's
+  pilot from outside a panels folder (`OTHER_PANELS`).
+- Reviews: Codex `gpt-6.2-sol` (high) of the scorer, the harness change
+  and the registration before `3ebb6f0` (review 1, all findings taken,
+  D10); of the child's port and `cascade.py` after its merge, before
+  `ae0d8b2` (review 2: the sums, the candidate rule from chains, pooled
+  spans, credit, joins; all taken); the numbers check of 0610-0616
+  before `61c0031` (all taken, with the adviser's recount). No fallback
+  model was needed.
+- Deviations: the child's identity run held a NAS slot beside this
+  session's render and NAS regression, so three of the session's
+  NAS-scale runs ran at once for a few minutes (D11), and the child's
+  renders ran outside the slot script. The first NAS regression ran
+  without `--other-peaks-dir` and was rerun (log kept).
+
+### Results (0610-0617)
+
+- Admitted on seen data (0610, D9): pooling and A40 or T3-36; not
+  refined points (115), triplet selection (117), the rung schedule
+  (118) or the second record (120).
+- The registered panel (seed 2190; 150 present, 300 absent, 35
+  relatives; 6,790 queries): C 1,580 of 2,100 present, B 1,097, V
+  1,126, the ladder 1,394 (the midpoint breaks give +215 of C's lead;
+  without them C trails by 29). K1a 146/150, K1b +60.7, K1c +140 and
+  +128, K1d +52, K2 0 lost, K3 0, **K4 1 (fails)**, K5 45 of 96;
+  strict count 46. P: the same K4 pair, K5 30 of 50.
+- Fresh mixes (seed 2191): ladder 289 of 307 plays, C 284, B and P 283,
+  V 278, no wrong entry. The development mixes at NAS scale: 40 of 40
+  lines for C, V and the ladder, 39 for B and P.
+- Cascade estimate (0615): 1,813 of 2,100 on the panel, 31.5-38.7% of
+  the ladder on the development mixes and 53-56% elsewhere.
+
+### Questions for listening (none answered by agents)
+
+1. Concord Dawn - Morning Light against Concord Dawn - Morning Light
+   (ChaseR Bootleg), named on the loop by pooling (K4) and by every
+   system on the blend at -6 dB.
+2. Jenna G - Rising against Artificial Intelligence - Rise, and Krust -
+   Kloakin Devices against Kloakin Device (Vocal Mix): new detections
+   with a measured record.
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s119-reg` (the registered runs; `3ebb6f0`),
+   `work/bin/s119-pool` (the port), `work/bin/s119-final` (the final
+   checks, `dda6cc7`: `scripts/check.sh` passed and both `regress
+   --strict` runs were equal to their baselines; later commits change
+   documents and add `ladder_arms.py`, whose tests pass). `s119-m1` was
+   deleted. Stores, the NAS index and the NAS share were only read.
+2. Data: `work/s119/panel/` (reports, chains, lines; renders kept for
+   0617), `work/s119/panel-arms/` (0617's run on hard links of the same
+   renders), `work/s119/mixes/`, scores `work/s119/score-panel.*`,
+   `score-mixes.*`, `cascade-*.json`, `dev-table.json`, the ledger in
+   `work/s119/ledger/`, the scripts and their digests
+   (`registered-scripts.txt`), logs in `work/s119/logs/`.
+3. Seeds 2190 (scored panel) and 2191 (fresh mixes) are used; 2192-2199
+   are not. The panel's 485 clusters are now exposed (the ledger: 4,493
+   clusters).
+4. To rescore: `work/s119/score.sh`; 0617:
+   `python3 -I scripts/analysis/ladder_arms.py` with the arguments in
+   0617's experiment.
+5. Next: the user's decisions on items 12, 14 and 16; the listening
+   above; pooling registered again only after it, with K4 stated as one
+   reading beforehand (a test fixture of the two readings in
+   `composed.py` is not written yet). The adviser's ordered proposals
+   for the next sessions are in `work/advice/astra-2026-12-16-b.md`,
+   "Next sessions": the ladder's precision on the negative arms first
+   (0617 measures it), then additions beside the ladder on annotated
+   ordinary mixes, the front ends together at 262 tracks, window
+   geometry against short plays, and a cascade only if precision
+   holds.
+
 ## Session 120
 
 Brief `docs/brief-120.md` (the session's file, decisions D1-D13),
@@ -6475,6 +6574,133 @@ under a second and 11-18 s of two records.
    observation that version 1's first pass finds more of each blend
    than the base's on this panel (0622, post hoc).
 
+## Session 121
+
+Brief `docs/brief-121.md` (the session's file verbatim, decisions
+D1-D14, the registration), checklist `docs/session-121-checklist.md`,
+experiments 0630-0636, design note section 31. On branch
+`s121-upper-octaves` from `c1ae520` (session 117's head), on CPUs 0-11
+and 16-27 beside sessions 119, 122 and 123, and from 05:51 also on
+CPUs 12-15 and 28-31 for the NAS store: no time here is a product
+timing.
+
+### What changed
+
+- Kept (opt-in harness): `event-survival --lost-points` describes every
+  reference event point (its lead over the tile's next peak, its shape)
+  and gives each one not found again a cause by octave, with two more
+  renders at speed 1.00 on the reference's grid of steps and half a step
+  off it (`invariant/lost_points.rs`; the report's name ends in
+  `-lost-points`); `event-survival --avoid REPORT` leaves out the
+  recordings of an earlier report, by duplicate cluster.
+  `invariant-store --first FILE --order-seed SEED` orders the queue of a
+  store built with `--sources-from`; `invariant-nas --collection-files
+  FILE` indexes only the files of a list that `invariant-nas files
+  --out` wrote, requires a current record of each in the store, refuses
+  saved ladder indexes, and reports below
+  `collection-files-<count>-<digest>/`. Without these options every
+  command behaves as before (0632's base rows equal 0590's).
+- Copied verbatim from session 115's branch, to keep the merge simple:
+  `variant::profile()` where `invariant.rs`, `in_place.rs` and
+  `scale.rs` named `PROFILE`, and the store's front-end check in
+  `scale.rs`.
+- Removed after failing (0635, 0636; D14): `Profile::upper`
+  (`pooled-N`, `smoothed-B`; the longer atoms after 0632), the
+  transform's pooled and smoothed analyses, `--invariant-front-end` and
+  `invariant/front_end.rs`. Their code is in commit `9cc08eb`;
+  `profile.rs`, `transform.rs`, `harness.rs` and `variant.rs` equal
+  `c1ae520`'s. Session 123's merge keeps them in the tree, opt-in, because the NAS store of refined places on pooled-3 (`work/invariant/peaks-nas-pooled-3-refined`, 0655) is built and read with that code; pooled-3 remains a failed registration.
+- Scripts: `scripts/analysis/upper_panel.py` (the NAS panel's draw and
+  registered scorer, from session 115's `refined_panel.py`).
+- Reviews (Codex `gpt-6.2-sol`, high): the code and registration (D5),
+  the protocol's scorers and the panel (D10), the store ordering and
+  `--collection-files` (D12), the removal and the numbers (D15).
+
+### Results (0631-0636)
+
+- 0631: the top octave keeps 98% of its points on the grid and loses
+  31% half a step off it; 91% of the lost ones are beaten in their tile
+  by another peak, mostly by under 1 dB, while their own level barely
+  changes.
+- 0632-0633: `pooled-3` +45.5% and +48.8% true hits under the
+  high-pass, +26.6% and +24.8% under the bass kill, +12-18% clean,
+  -1.3% and -3.2% under the low-pass at 2 kHz; the longer atoms gained
+  nothing under the high-pass.
+- 0635 (262 tracks): P1-P5 hold under the union and rule 100,95
+  (`robust` +53 and +55, 12 and 13 answers lost, nothing wrong); P6
+  fails, 103 related versions named against at most 92 (base 87).
+- 0636 (new recordings, 7,688 of the NAS collection's 40,423 files):
+  +64 damaged queries under the union (+42 under the high-pass), clean
+  equal, group (c) none; N4 fails on one unresolved relative, N5 on
+  strangers' weak detections (28 to 34 of 3,300 absent queries; the
+  strongest 55 to 87 hits).
+- Cost: three analyses per step, about 2.5 times version 0's front end
+  (0632); a 262-track sweep took 2.4 times the base's processor time
+  (0635), and the NAS panel 1.79 times its wall time per query (0636).
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s121-c/` (commit `18566d0`) ran the screening, the
+   confirmation, the 262-track stores and the protocol; `s121-f`
+   (commit `724633f`) ran the NAS store and the panel. Both hold the
+   pooled front end, which the branch's head does not. `s121-a`,
+   `s121-b`, `s121-d` and `s121-e` were deleted.
+2. Stores (event points of the removed front end, read only by builds
+   `s121-c` and `s121-f`): `work/invariant/peaks-262-pooled-3` and
+   `work/s121/invariant-other-pooled-3` (complete);
+   `work/invariant/peaks-nas-pooled3`, partial (8,559 of 40,666 files,
+   stopped at the thread's request). The partial store may be deleted
+   once the panel's full-size repeat (item 4) has run. No ladder store,
+   index or cluster file was written.
+3. Data: `work/s121/` (scripts `run.sh`, `screen.sh`, `confirm.sh`,
+   `q262.sh`, `shared.sh`, `nas-store.sh`, `nas-store-b.sh`,
+   `first_list.py`, `freeze.sh`, `panel.sh`; logs in `logs/`; the
+   protocol's reports in `w262-union`, `w262-100` and `wshared` (their render caches deleted; the seeds make them again); the panel in
+   `panel/`, its frozen list `nas/frozen.json`, its score
+   `panel/score.json`). Panels drawn: seeds 2212-2216 (ledger); seeds
+   2217-2219 ordered the store only.
+4. The panel at full size (the thread's choice): on session 123's
+   store of refined places on the pooled analysis,
+   `work/invariant/peaks-nas-pooled-3-refined`, read as `pooled-3`
+   alone with session 123's `--invariant-refined-records`, with a build
+   of session 123's branch (`s123-pooled-and-refined`) that has that
+   option and the pooled front end, and its 262-track store of the same
+   kind. The renders exist (`work/s121/panel/nas-panel/`); without
+   `--collection-files` the reports go to the whole collection's
+   directory. The base (`S121F=work/bin/s121-f/gunfinger-eval`,
+   `L=$HOME/.local/share/gunfinger/nas-dnb-peaks`):
+   `work/night-2026-12-16/nas-slot.sh $S121F --work work/s121/panel
+   --jobs 12 --invariant-variant query-dense+quota-40 --invariant-rule
+   128,123 --chain-windows work/s121/panel/chains/base-full.jsonl
+   --invariant-peaks-dir work/invariant/peaks-262 invariant-nas
+   --ladder-peaks-dir $L --collection-peaks-dir work/invariant/peaks-nas
+   panel --panel work/s121/panels/s121-panel-seed-2216.json
+   --collection-root /mnt/atlas/Music/dnb`; the candidate the same with
+   session 123's build, `--invariant-front-end pooled-3`, its refined
+   records option, its 262-track store, `--chain-windows
+   .../cand-full.jsonl` and `--collection-peaks-dir
+   work/invariant/peaks-nas-pooled-3-refined`. Score with
+   `scripts/analysis/upper_panel.py score
+   work/s121/panels/s121-panel-seed-2216.json --quota 40 --own 128
+   --base REPORT CHAINS --candidate REPORT CHAINS --registered OUT`;
+   its configuration check expects `upper=pooled-3` in the candidate's
+   profile, so a profile named otherwise needs that check widened first,
+   in a commit before the numbers are read.
+5. Open: a rule fixed above the base's for the pooled front end,
+   registered on data of its own; 0636's N4 pair (two files of Ram
+   Trilogy, "Terminal 2") by ear; session 123's refined places on the
+   pooled analysis (0650, 0653).
+
+### Final checks
+
+- `scripts/check.sh` on `8022243`, the head after the removal: exit 0
+  (formatting; clippy, also with `search-profile` and for
+  `aarch64-apple-darwin`; tests 103, 18, 312, 15, 2 and 575 passed; the
+  listening page's 14 tests passed; log `work/s121/logs/check.log`). A
+  first run was stopped by a time limit during the end-to-end tests
+  (`check-stopped.log`), with nothing failed.
+- No regress: the ladder's code is unchanged (D14).
+
 ## Session 122
 
 Brief `docs/brief-122.md` (the session's file verbatim, decisions
@@ -6545,6 +6771,142 @@ experiments 0640-0644; the rules shared by the night are in
    recorded relatives it newly names are the open point); the user's
    view on version 1's thin margin (decisions queue item 14).
 
+## Session 123
+
+2026-12-16, branch `s123-pooled-and-refined` from `s121-upper-octaves`
+at `16346b4`. Brief `docs/brief-123.md` (decisions D1-D14), checklist
+`docs/session-123-checklist.md`, experiments 0650-0655, design note
+section 33, decisions queue item 17.
+
+### What changed in the tree
+
+- Session 115's refinement (`3c66ca3`'s engine and harness parts:
+  `Refinement`, the parabola below the grid, the refined hash fields,
+  the index's refinement check, `refined` and `variant::profile_of`) on
+  session 121's branch beside `Upper::PooledSteps`. Left out on purpose:
+  `nas_panel.rs`'s `broadcast` and `refined_panel.py`, which session
+  115's branch keeps in its net change (D1). `Upper::LongerAtoms` stays
+  for session 121's branch to remove.
+- `--invariant-refined-records` (opt-in, `front_end::records_id`): a
+  profile with whole places reads its refined twin's records, rounding
+  each place; writing still uses the profile's own identifier.
+- `invariant-nas` takes `--invariant-front-end` (with `--invariant-rule`
+  where it levels detections; `levels_invariant_detections`), so a
+  pooled store of the collection can be searched; a refined profile
+  with a tile under +-3 steps is refused (`front_end::check`).
+- `lost_points.rs`: clippy's semicolon (session 121 has the same change
+  uncommitted). `peaks::vertex_offset` is `pub(crate)` (from `3c66ca3`);
+  nothing of the ladder's behaviour changes.
+
+### Handoff
+
+1. Stores: `work/invariant/peaks-262-pooled-3-refined` (265 records,
+   identifier `... upper=pooled-3 ... refine=parabola`, 27 MB; build
+   `s123-a`, log `work/s123/logs/store-262.log`). Read only from now on.
+2. Builds: `work/bin/s123-a` (the store) and `work/bin/s123-b` (every
+   scored run; the code of `5e25e68`).
+3. Scored data: `work/s123/screen-S`, `screen-C` (0651), `work/s123/w262`,
+   `wid`, `wid2` and `chains/` (0652, 0653); the scorers
+   `work/s123/additivity.py` and `score262.py` (copied to
+   `docs/experiments/data/0651-additivity.py` and
+   `0652-score262.py`). Probes (not committed): `work/s123/probe/`.
+4. The protocol was cut to the time under a load near 90 (D10-D14):
+   under the union pooled-3's `robust` and three of its sweeps, and the
+   base's `robust` and mixes, are session 121's (identical builds, D14);
+   pooled-3's half-bin sweep 2212 and mixes 2215 are this session's.
+   Refined's 262-track arm was not run; the pair's seed 2213 was stopped
+   unfinished and is not used.
+5. For session 119: the pair is not a candidate tonight (AU3 failed,
+   0651); what it would need is in 0655. Seeds 2230-2239 are unused; no
+   panel was drawn, so the ledger gains nothing.
+6. The next NAS store is being built (the orchestrating thread took
+   0655's recommendation at 08:35): refined places on pooled-3, build
+   `work/bin/s123-b` (keep it), script
+   `work/night-2026-12-16/nas-store-pair.sh` (resumable), into
+   `work/invariant/peaks-nas-pooled-3-refined`, log
+   `work/night-2026-12-16/logs/nas-store-pair.log`. It serves the pair
+   and, with `--invariant-refined-records`, pooled-3 alone (0653); the
+   NAS-scale registration is in 0655 (corrected after 0656), decisions
+   queue item 17. Before session 121's panel is repeated at full size on
+   this store, `scripts/analysis/upper_panel.py`'s configuration check
+   (it expects `upper=pooled-3` in the candidate's profile) needs
+   widening for the profile name the run records, in a commit before the
+   numbers are read (session 121's handoff, item 4).
+
+### Checks and reviews
+
+- At `5e25e68` (the code is unchanged since; later commits are
+  documents and data): `cargo fmt --check`, clippy with `-D warnings`
+  on `gunfinger-core` and `gunfinger-eval` (all targets), `cargo test
+  --release -p gunfinger-core -p gunfinger-eval` (326, 15, 2 and 580
+  passed) and `scripts/test_invariant_protocol.py` green.
+- `regress listening-2026-12-15-linux --strict` was not run: the ladder's
+  code path changes only by `peaks::vertex_offset`'s visibility, and the
+  new checks in `commands.rs` act only on invariant commands or when
+  `--invariant-refined-records` is given.
+- Reviews by Codex `gpt-6.2-sol` at high effort, read-only: review 1 (the
+  code, the screening's scorer and the registration; 7 findings, all
+  taken, D5), review 2 (the protocol's scorer; 6 findings, all taken,
+  D8) and the numbers review before the final commit (experiments
+  against the reports; 11 findings, all taken: two increments' rounding,
+  the low-pass product within 0.02 points rather than exact, shares of
+  the product's gain, indexed sweep queries, which runs are whose, the
+  core test's small profile, the one-FFT saving of 4-10%, the short-frame
+  probe's FFTs, CPU seconds with system time, the panel's control
+  condition, a timing in D2). After review 2 the scorer gained three fixes of
+  its own: chain files compared as sorted lines, the longest arm prefix,
+  and session 121's reports read only where D14 allows.
+
+### The second merge (08:35-09:32)
+
+- `e498cc5` merges `s121-upper-octaves` as it stands (`9cc08eb`) and
+  `e983c32` merges master (`3e43a14`: session 119 with sessions 115-120
+  and 122). Conflicts in code kept both sides (the commits' messages);
+  `refined` stays opt-in although master removed it (fae87cb), since
+  master's net change to the refined code is nil. Documents in session
+  order; this session's decisions queue item is 17 after master's 15
+  and 16.
+- Checks at `e983c32` (build `work/bin/s123-m2`, sha256 `11dd1304...`):
+  `scripts/check.sh` exit 0 (46 min under load; log
+  `work/s123/logs/m2-check.log`); `regress listening-2026-12-15-linux
+  --strict` and `regress listening-2026-12-15-linux-nas --strict` (with
+  `--other-peaks-dir`) every report equal to its baseline's apart from
+  timing (`m2-regress-262.log`, `m2-regress-nas.log`).
+- Review of both merges by Codex `gpt-6.2-sol` at high effort, read-only:
+  no regression from either merge; the refined code, the records
+  identifier and their tests survive; the ladder's code is master's. One
+  finding in session 121's code (`9cc08eb`), left for session 121, whose
+  code is final: `--collection-files` checks a listed record's header
+  only, so a record with a valid header and a truncated payload passes
+  `Collection::open`, the index build counts it missing, and `stats`,
+  `sweep` or `scan` can finish on fewer files than the frozen list (the
+  panel refuses missing records).
+
+### The third merge and experiment 0656 (09:35-10:20)
+
+- `8e44249` merges session 121's final commit (`8022243`), `407c7ff` its
+  notes commit (`e550aa4`). Session 121 removed the pooled and smoothed
+  front ends after pooled-3 failed; the merge keeps `crates/` exactly as
+  at `e983c32` (pooled-N, smoothed-B, refined places, all opt-in),
+  because the NAS store of refined places on pooled-3 is built and read
+  with that code. The reason is written where session 121's documents
+  record the removal; its results stand. `crates/` unchanged, so the
+  checks are the Python scripts' tests (261, OK; log
+  `work/s123/logs/m3-python.log`); `e983c32`'s checks and regress runs
+  hold for the code.
+- 0656 (seen data, no bar; `data/0656-curve.py`): pooled-3's answers
+  against related versions named, each base rule matched by pooled-3's
+  lowest integer rule naming no more. At the base's point (rule 100, 87;
+  pooled-3 rule 117) `robust` -12 and the NAS panel -18, the high-pass
+  +14 and +21; ahead above that count, behind below it; the `robust`
+  high-pass ahead at every equal count, the NAS panel's high-pass level
+  or 3-5 behind where the shared panels' counts stand still. The numbers
+  review (Codex `gpt-6.2-sol`, high) found the first version matched on
+  a 5-hit grid (rule 120: -27, -36) and asked for integer rules, which
+  this version uses. 0655's registration corrected: each front
+  end's own rule derived on the shared panels first, two-sided counts,
+  no bar that a uniform rise of every hit must fail.
+
 ## Session 124
 
 Brief `docs/brief-124.md` (the session's file, decisions D1-D5, the
@@ -6596,7 +6958,7 @@ committed in `bb6fe7a` before any scored query.
 - **Result.** The ladder's pooling met M1-M4 (0662). With the same
   pooling, the ladder answers 364 of 400 randomly placed breaks and the
   invariant engine 245; the gain across breaks is the pooling's (0663).
-- **Open.** Decisions queue item 16 (the ladder's pooling in the
+- **Open.** Decisions queue item 18 (the ladder's pooling in the
   product); a registered test of it on real mixes; the ladder's misses
   at 9-13 and 17-21 s, where one side likely holds a single window (a second
   grid of windows was never tested on the ladder). The queue's item

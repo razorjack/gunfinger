@@ -438,6 +438,22 @@ Each session takes the first item it can do without a pending decision.
     at NAS scale (version
     1, quota 20: 61%), failing the registered 75% and the session's 50%
     (design note 28).
+    *Session 119 (0610-0616):* pooling (116) and A40 or T3-36 (122),
+    the two changes whose bars had passed, composed on quota 40, with
+    pooling in the harness as `--pool-breaks` (identical to the script
+    on 183,134 decisions; 0612). Registered and run once on 485 new
+    recordings at NAS scale beside quota 40 under the union, version 1
+    and the ladder: 483 answers gained, none lost, 1,580 of 2,100
+    present-arm queries against the ladder's 1,394 (the three midpoint
+    breaks give +215; without them C trails by 29, and the panel's
+    weights say nothing about ordinary mixes). Every bar held but K4,
+    which failed as registered on one new pooled detection, Concord
+    Dawn - Morning Light named as its ChaseR Bootleg, with no record of
+    shared audio; the base names the same pair on another condition.
+    The rule alone made no such pair. Taking the candidate's confident
+    answers first and leaving the rest to the ladder would answer 1,813
+    of 2,100, for an estimated 31.5-56% of the ladder's search (0615).
+    Design note 29.
     *Session 120 (0620-0623):* a second pass that takes a confident
     detection's stored event points out of the query and forms the
     triplets again: at true places it would raise a blend's quieter
@@ -448,6 +464,21 @@ Each session takes the first item it can do without a pending decision.
     the code left the tree (`3cb5bbe`). Under version 1, the secondary,
     it passed (14 and 23), and version 1's first pass finds more of
     each blend than the base's. Design note 30.
+    *Session 121 (0630-0636):* upper event points are lost to the
+    grid's phase: half a step off the reference's grid the top octave
+    loses 31% of its points (on the grid 2%), beaten in their tile by
+    near-equal peaks. Each step's energy as the largest of three
+    analyses (`pooled-3`) gave +45% and +49% true hits under the
+    high-pass on two sets of 24 recordings, and under the 262-track
+    protocol +53 `robust` answers (union) with nothing wrong, but named
+    a related version on 103 shared-panel queries against the base's 87
+    (bar 92) and failed. In a fifth of the NAS collection it answered
+    64 more damaged queries but failed on one unresolved relative and on
+    strangers' hits rising faster than the right answers'. It left the
+    tree (commit `9cc08eb`); `event-survival --lost-points` and
+    `invariant-nas --collection-files` stay (design note 31). Session
+    123's merge keeps the front ends, opt-in, for the NAS store of
+    refined places on pooled-3, which is built and read with them.
     *Session 122 (0640-0644):* the rule derived again after the
     listening of 2026-12-15, which made Bullet Time and The Nine (the
     source of T3-44 and of the two-window rejection) group (c). The
@@ -460,6 +491,20 @@ Each session takes the first item it can do without a pending decision.
     passes version 1 there (676 against 659 of 1,050). Version 1 keeps
     the union; strangers whose titles name no relation reach 41-42
     against its 44 (design note 32).
+    *Session 123 (0650-0655):* refined places on pooled-3's energies
+    compose almost multiplicatively in true hits (+43.6% at the half-bin
+    speeds, +59.5% under the high-pass against the base; 0.96 and 0.97 of
+    the product's gain), but the registered screening failed on the 2 kHz
+    low-pass, pooled-3's own loss (0651); at 262 tracks the pair answers
+    24 more `robust` queries than pooled-3 with no error added or dropped
+    (0652). A store of refined places serves a whole profile with
+    identical results (`--invariant-refined-records`, 0653), so the next
+    NAS store should hold refined pooled places (decisions queue item
+    17); the NAS registration is in 0655. At the base's count of related
+    versions named (87, matched at or below), pooled-3's overall gain is
+    a lower threshold (`robust` -12, the NAS panel -18) and under the
+    high-pass a better separation (+14, +21; 0656), so 0655's
+    registration derives each front end's rule from seen data first.
     *Session 124 (0660-0663):* the same pooling across one break given
     to the ladder over its first-pass lines (`--ladder-lines`; lines of
     20 hits, sides of 80, total 240), on cuts placed at random: on 224
@@ -468,7 +513,10 @@ Each session takes the first item it can do without a pending decision.
     pooling answers 245. The gain across breaks is the pooling's, not the
     invariant hashes' (design note 34).
     Next: the user's decisions on quota 40, the wider range and the
-    union as a default (decisions queue items 12, 13 and 14); the
+    union as a default (decisions queue items 12, 13 and 14; session
+    119: quota 40 under A40 or T3-36 as the next research base, opt-in,
+    0616); whether pooling joins it (item 16); the Morning Light pair of
+    0613 by ear; the
     user's decision on a product use of session 107's joint rule
     (0505) or of a second stage over S2 (0555); a second registration of the union that bounds related
     versions named on unseen panels and tests its margin at NAS scale
@@ -476,9 +524,13 @@ Each session takes the first item it can do without a pending decision.
     0512's five entries by ear, then a second absent panel from the
     ledger's unexposed clusters with those verdicts applied (0513); the three pairs of 0561's
     group (d) by ear (0561); the second pass of session 120 (`3cb5bbe`)
-    registered again under version 1 on fresh recordings (0622); the
+    registered again under version 1 on fresh recordings (0622). For steadier upper points
+    (session 121): a rule fixed above the base's for the pooled front
+    end, registered on data of its own, and 0636's panel at full size on
+    session 123's store of refined places on the pooled analysis
+    (`work/invariant/peaks-nas-pooled-3-refined`); the
     ladder's pooling on real mixes before the user's decision on it
-    (decisions queue, 0663).
+    (decisions queue item 18, 0663).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

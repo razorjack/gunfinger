@@ -26,6 +26,9 @@ pub struct Profile {
     /// The atoms' Q, as Brown's for this many bins per octave
     /// (`brown_q`): an atom at frequency `f` lasts `Q / f` seconds.
     pub q_of_bins_per_octave: u32,
+    /// How the upper octaves are analysed (brief 121): alike in version
+    /// 0.
+    pub upper: Upper,
     /// Half-sizes of the tile: an event point is the largest value within
     /// `±tile_steps` steps and `±tile_bins` bins.
     pub tile_steps: usize,
@@ -33,6 +36,9 @@ pub struct Profile {
     /// Event points quieter than this, in dB against a full-scale
     /// sinusoid, are silence.
     pub floor_db: f32,
+    /// Whether an event point's place is kept on the grid or refined
+    /// between steps and bins (brief 101).
+    pub refinement: Refinement,
     /// How triplets are formed, kept, hashed and looked up. It changes no
     /// event point, so the identifier leaves it out.
     pub hash: Design,
@@ -55,9 +61,11 @@ impl Profile {
         bins_per_octave: 72,
         bins: 360,
         q_of_bins_per_octave: 36,
+        upper: Upper::Alike,
         tile_steps: 11,
         tile_bins: 12,
         floor_db: -60.0,
+        refinement: Refinement::Whole,
         hash: Design::VERSION_0,
     };
 
@@ -74,9 +82,10 @@ impl Profile {
     pub const RECORDS: &str = "events-";
 
     /// A stable textual identifier, stored in every record of event
-    /// points.
+    /// points. A refined profile's adds its refinement, so that its records
+    /// and version 0's are never current for each other.
     pub fn id(&self) -> String {
-        format!(
+        let id = format!(
             "{}v0 rate={} step={} cq={}/oct from={}Hz bins={} q=brown/{} tile={}x{} floor={} blur=3x3",
             Profile::RECORDS,
             self.sample_rate,
@@ -84,16 +93,38 @@ impl Profile {
             self.bins_per_octave,
             self.lowest_hz,
             self.bins,
-            self.q_of_bins_per_octave,
+            self.q_and_upper(),
             self.tile_steps,
             self.tile_bins,
             self.floor_db,
-        )
+        );
+        match self.refinement {
+            Refinement::Whole => id,
+            Refinement::Parabola => format!("{id} refine=parabola"),
+        }
     }
 
     /// The atoms' Q.
     pub fn q(&self) -> f64 {
         brown_q(self.q_of_bins_per_octave)
+    }
+
+    /// The identifier's text for the atoms' Q, followed by the upper
+    /// octaves' analysis when it is not version 0's, so that version 0's
+    /// identifier is unchanged.
+    fn q_and_upper(&self) -> String {
+        match self.upper {
+            Upper::Alike => self.q_of_bins_per_octave.to_string(),
+            Upper::PooledSteps { analyses } => {
+                format!("{} upper=pooled-{analyses}", self.q_of_bins_per_octave)
+            }
+            Upper::SmoothedInTime { from_bin } => {
+                format!(
+                    "{} upper=3-steps-from-bin-{from_bin}",
+                    self.q_of_bins_per_octave
+                )
+            }
+        }
     }
 
     /// The centre frequency of `bin` in Hz.
@@ -126,6 +157,44 @@ impl Profile {
     }
 }
 
+/// How the upper octaves are analysed (brief 121). Version 0 analyses
+/// every bin alike, and in the top octave a third of its event points are
+/// not found again even on clean audio (experiment 0590); each other value
+/// is a candidate cure.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Upper {
+    /// Every bin alike: one Q, one analysis per step (version 0).
+    Alike,
+    /// Each step's energy at every bin is the largest of `analyses`
+    /// analyses spread evenly across the step, so that a maximum shorter
+    /// than a step is sampled near its top wherever the grid falls.
+    PooledSteps { analyses: u8 },
+    /// At and above `from_bin` each step's energy is the mean of its own
+    /// analysis and those of the steps on either side, so that event
+    /// points are picked, placed and levelled on energy smoothed over 24
+    /// ms there.
+    SmoothedInTime { from_bin: u16 },
+}
+
+/// Where an event point lies.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Refinement {
+    /// On the grid: a whole step and bin, as the papers keep them
+    /// (version 0).
+    Whole,
+    /// Refined below a step and a bin by the vertex of the parabola through
+    /// the logarithms of the 3 x 3 sums at the point and its neighbours
+    /// (design note, §4 item 1), each offset within `MAX_OFFSET` and kept
+    /// to 1/64 as the store keeps every peak. The point's whole step and
+    /// bin are version 0's; the hash's fields are computed from the
+    /// refined places.
+    Parabola,
+}
+
+/// The largest offset a refinement gives, in steps or bins: below half,
+/// so that rounding the stored place gives back the whole step and bin.
+pub const MAX_OFFSET: f32 = 31.0 / 64.0;
+
 /// Brown's Q for `bins_per_octave` (Brown 1991): the centre frequency over
 /// the spacing of neighbouring bins, `1 / (2^(1/b) - 1)`.
 fn brown_q(bins_per_octave: u32) -> f64 {
@@ -155,6 +224,43 @@ mod tests {
             Profile::VERSION_1.hash.neighbours,
             Profile::VERSION_0.hash.neighbours
         );
+    }
+
+    #[test]
+    fn an_upper_analysis_other_than_version_0s_changes_the_identifier_only_by_a_suffix() {
+        let base = Profile::VERSION_0.id();
+        for (upper, suffix) in [
+            (Upper::PooledSteps { analyses: 3 }, " upper=pooled-3"),
+            (
+                Upper::SmoothedInTime { from_bin: 216 },
+                " upper=3-steps-from-bin-216",
+            ),
+        ] {
+            let id = Profile {
+                upper,
+                ..Profile::VERSION_0
+            }
+            .id();
+            assert_eq!(
+                id,
+                base.replace("q=brown/36", &format!("q=brown/36{suffix}"))
+            );
+        }
+    }
+
+    #[test]
+    fn a_refined_profile_names_its_refinement_and_reads_no_record_of_version_0() {
+        let refined = Profile {
+            refinement: Refinement::Parabola,
+            ..Profile::VERSION_1
+        };
+
+        assert_eq!(
+            refined.id(),
+            format!("{} refine=parabola", Profile::VERSION_0.id())
+        );
+        assert_eq!(Profile::VERSION_0.refinement, Refinement::Whole);
+        assert_eq!(Profile::VERSION_1.refinement, Refinement::Whole);
     }
 
     #[test]
