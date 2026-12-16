@@ -8,6 +8,7 @@ Usage:
   rung_schedule.py one-rung REPORT CHAINS OUT
   rung_schedule.py ceiling LADDER REPORT CHAINS [--spread E] [--quota Q]
   rung_schedule.py compare FULL SCHEDULED [--clusters CLUSTERS]
+  rung_schedule.py cost CONFIG
 
 `make` reads an invariant report (a `scan`, `mixes` or `external-mixes`
 report) and the `--chain-windows` file of the same run, and writes the
@@ -56,15 +57,40 @@ second pass, 200 without it): the pairs of a query and a file; each
 confident detection, kept when a confident detection of the same file
 overlaps it; and the seconds of the full ladder's confident spans per
 query and file that the scheduled confident spans of that file cover.
-It lists every loss and every addition (a confident detection of a file
+A play is one file's confident detections in a query with overlapping
+spans joined; a full-ladder play is kept when a scheduled play of that
+file overlaps it, each scheduled play matched once. It lists every lost
+play and detection (marked by whether a file of the same cluster of
+CLUSTERS, the library's duplicate clusters, is confident there), every
+stretch of 0.5 s or more of the full ladder's confident seconds left
+uncovered, and every addition (a confident detection of a file
 overlapping no confident detection of that file in the full ladder's
-report), each marked by whether its file shares a cluster of CLUSTERS
-(the library's duplicate clusters) with a file the full ladder confidently
-names at that time, and, for mixes, with a file the mix plays there.
-Reads reports; run it with `python3 -I`.
+report), marked by whether its file shares a cluster with a file the full
+ladder confidently names at that time and, for mixes, with a file the
+mix plays there. The two reports must hold the same queries with the same
+audio (a mix's plan, a scan's audio file and length).
+
+`cost` reads the logs of timed runs (`/usr/bin/time -v`: CPU = user +
+system) named in CONFIG, a JSON object of mixes, each with `full` and
+`scheduled` (lists of logs of repeated runs), `none` (the ladder with no
+rung: loading its index and decoding), `invariant` and `invariant_zero`
+(the invariant pass, and the same with no window searched; the
+difference is the search's CPU, measured across two builds of its index,
+so it carries their noise) and `invariant_work` (its `--search-work`
+line, whose analysis seconds include the fingerprints). Per mix and in
+total it prints the ladder's search CPU (each run's CPU less `none`'s,
+the mean of the runs; the scheduled arm's includes its fallback and its
+second chaining and second pass), the invariant search's, the analysis's
+bound (8 times its wall time), the cascade's search against the full
+ladder's (R3), an estimate with the ladder's loading and one decoding
+shared, and the measured cold workflow (both processes whole, the
+invariant index built from its store and the audio decoded by each)
+against the full ladder's process. Brief 118, D7 and D9.
+Reads reports and logs; run it with `python3 -I`.
 """
 
 import json
+import re
 import sys
 from collections import defaultdict
 
@@ -269,27 +295,39 @@ def ladder_confident(detection):
 
 
 def per_query(report):
-    """{query: (confident detections, truth plays or [])}."""
+    """{query: (confident detections, truth plays or [], identity)}. A
+    query's identity (a mix's plan, a scan's audio file and length) must be
+    the same in both reports compared."""
+    queries = {}
     if "mixes" in report:
-        return {mix["mix"]["name"]: ([d for d in mix["detections"] if ladder_confident(d)], mix["mix"].get("plays", []))
-                for mix in report["mixes"]}
-    return {report["set"]: ([d for d in report["detections"] if ladder_confident(d)], [])}
+        items = [(mix["mix"]["name"], [d for d in mix["detections"] if ladder_confident(d)], mix["mix"].get("plays", []),
+                  json.dumps(mix["mix"], sort_keys=True)) for mix in report["mixes"]]
+    else:
+        items = [(report["set"], [d for d in report["detections"] if ladder_confident(d)], [],
+                  json.dumps([report["audio_file"], report["duration_seconds"]]))]
+    for name, confident, truth, identity in items:
+        if name in queries:
+            raise SystemExit(f"{name} is named twice in a report")
+        queries[name] = (confident, truth, identity)
+    return queries
 
 
 def overlaps(a, b):
     return a["start_seconds"] < b["end_seconds"] and b["start_seconds"] < a["end_seconds"]
 
 
-def union_seconds(spans):
-    total, end = 0.0, None
+def union_spans(spans):
+    merged = []
     for start, stop in sorted(spans):
-        if end is None or start > end:
-            total += stop - start
-            end = stop
-        elif stop > end:
-            total += stop - end
-            end = stop
-    return total
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], stop)
+        else:
+            merged.append([start, stop])
+    return [tuple(span) for span in merged]
+
+
+def union_seconds(spans):
+    return sum(stop - start for start, stop in union_spans(spans))
 
 
 def covered_seconds(spans, by):
@@ -303,17 +341,58 @@ def covered_seconds(spans, by):
     return union_seconds(pieces)
 
 
+def uncovered(spans, by):
+    """The parts of the union of `spans` outside the union of `by`."""
+    left = []
+    for start, stop in union_spans(spans):
+        cursor = start
+        for b_start, b_stop in union_spans(by):
+            if b_stop <= cursor or b_start >= stop:
+                continue
+            if b_start > cursor:
+                left.append((cursor, b_start))
+            cursor = max(cursor, b_stop)
+        if cursor < stop:
+            left.append((cursor, stop))
+    return left
+
+
+def plays_of(detections, asset):
+    """One file's plays in a query: its confident detections' spans,
+    overlapping ones joined."""
+    return union_spans([(d["start_seconds"], d["end_seconds"]) for d in detections if d["asset"] == asset])
+
+
+def matched_plays(full_plays, scheduled_plays):
+    """How many of `full_plays` a play of `scheduled_plays` overlaps, each
+    scheduled play matched to one full play at most, in time order."""
+    used = set()
+    kept = []
+    for start, stop in full_plays:
+        match = next((i for i, (s_start, s_stop) in enumerate(scheduled_plays)
+                      if i not in used and s_start < stop and start < s_stop), None)
+        if match is not None:
+            used.add(match)
+        kept.append(match is not None)
+    return kept
+
+
+def cluster_map(path):
+    clusters = json.load(open(path))
+    groups = clusters["duplicates"] if isinstance(clusters, dict) else clusters
+    cluster_of = {}
+    for number, group in enumerate(groups):
+        if not isinstance(group, list) or not all(isinstance(member, str) for member in group):
+            raise SystemExit(f"{path}: a cluster is not a list of paths")
+        for member in group:
+            cluster_of[member] = number
+    return cluster_of
+
+
 def compare(args):
     full_path, scheduled_path = args[:2]
     clusters_path = option(args, "--clusters", None)
-    cluster_of = {}
-    if clusters_path:
-        clusters = json.load(open(clusters_path))
-        groups = clusters["clusters"] if isinstance(clusters, dict) and "clusters" in clusters else clusters
-        for number, group in enumerate(groups):
-            members = group["members"] if isinstance(group, dict) and "members" in group else group
-            for member in members:
-                cluster_of[member if isinstance(member, str) else member["path"]] = number
+    cluster_of = cluster_map(clusters_path) if clusters_path else {}
     same = lambda a, b: a == b or (a in cluster_of and cluster_of.get(a) == cluster_of.get(b))
     full = per_query(json.load(open(full_path)))
     scheduled = per_query(json.load(open(scheduled_path)))
@@ -321,14 +400,17 @@ def compare(args):
         raise SystemExit("the reports hold different queries")
     pairs = [0, 0, 0]
     detections = [0, 0]
+    plays = [0, 0]
     seconds = [0.0, 0.0]
-    identical = 0
-    lost, added = [], []
+    equal = 0
+    lost, lost_plays, gaps, added = [], [], [], []
     for query in sorted(full):
-        f, truth = full[query]
-        g, _ = scheduled[query]
+        f, truth, identity = full[query]
+        g, _, other_identity = scheduled[query]
+        if identity != other_identity:
+            raise SystemExit(f"{query}: the reports searched different audio")
         keys = lambda ds: {(d["asset"], d["start_seconds"], d["end_seconds"], d["hits"]) for d in ds}
-        identical += len(keys(f) & keys(g))
+        equal += len(keys(f) & keys(g))
         f_files = {d["asset"] for d in f}
         g_files = {d["asset"] for d in g}
         pairs[0] += len(f_files)
@@ -339,24 +421,81 @@ def compare(args):
             if any(e["asset"] == d["asset"] and overlaps(d, e) for e in g):
                 detections[1] += 1
             else:
-                lost.append((query, d))
-        for asset in f_files:
-            spans = [(d["start_seconds"], d["end_seconds"]) for d in f if d["asset"] == asset]
+                moved = any(same(e["asset"], d["asset"]) and overlaps(d, e) for e in g)
+                lost.append((query, d, moved))
+        for asset in sorted(f_files):
+            f_plays = plays_of(f, asset)
+            kept = matched_plays(f_plays, plays_of(g, asset))
+            plays[0] += len(kept)
+            plays[1] += sum(kept)
+            lost_plays += [(query, asset, play) for play, ok in zip(f_plays, kept) if not ok]
             by = [(e["start_seconds"], e["end_seconds"]) for e in g if e["asset"] == asset]
-            seconds[0] += union_seconds(spans)
-            seconds[1] += covered_seconds(spans, by)
+            seconds[0] += union_seconds(f_plays)
+            seconds[1] += covered_seconds(f_plays, by)
+            gaps += [(query, asset, gap) for gap in uncovered(f_plays, by) if gap[1] - gap[0] >= 0.5]
         for e in g:
             if not any(d["asset"] == e["asset"] and overlaps(d, e) for d in f):
                 beside = any(same(e["asset"], d["asset"]) and overlaps(d, e) for d in f)
                 played = any(same(e["asset"], p["asset"]) and overlaps(p, e) for p in truth)
                 added.append((query, e, beside, played))
+    verdict = lambda kept, total: "held" if kept >= 0.995 * total else "failed"
     print(f"pairs of a query and a file: full {pairs[0]}, kept {pairs[1]}, added {pairs[2]}")
-    print(f"confident detections: full {detections[0]}, kept {detections[1]} ({100 * detections[1] / max(detections[0], 1):.2f}%); identical {identical}")
-    print(f"confident seconds: full {seconds[0]:.1f}, covered {seconds[1]:.1f} ({100 * seconds[1] / max(seconds[0], 1e-9):.2f}%)")
-    for query, d in lost:
-        print(f"  lost: {query}: {d['asset']} {d['start_seconds']:.1f}-{d['end_seconds']:.1f} s, {d['hits']} hits in {d['windows']} windows at {d['speed']:.4f}")
+    print(f"confident plays (one file's overlapping confident detections joined): full {plays[0]}, kept {plays[1]} ({100 * plays[1] / max(plays[0], 1):.2f}%): R1 plays {verdict(plays[1], plays[0])}")
+    print(f"confident detections: full {detections[0]}, kept {detections[1]} ({100 * detections[1] / max(detections[0], 1):.2f}%); equal in file, start, end and hits {equal}")
+    print(f"confident seconds: full {seconds[0]:.1f}, covered {seconds[1]:.1f} ({100 * seconds[1] / max(seconds[0], 1e-9):.3f}%): R1 seconds {verdict(seconds[1], seconds[0])}")
+    print(f"additions: {len(added)}")
+    for query, asset, (start, stop) in lost_plays:
+        print(f"  lost play: {query}: {asset} {start:.1f}-{stop:.1f} s")
+    for query, d, moved in lost:
+        print(f"  lost detection: {query}: {d['asset']} {d['start_seconds']:.1f}-{d['end_seconds']:.1f} s, {d['hits']} hits in {d['windows']} windows at {d['speed']:.4f}; a cluster-mate confident there: {moved}")
+    for query, asset, (start, stop) in gaps:
+        print(f"  seconds not covered: {query}: {asset} {start:.1f}-{stop:.1f} s ({stop - start:.1f} s)")
     for query, e, beside, played in added:
         print(f"  added: {query}: {e['asset']} {e['start_seconds']:.1f}-{e['end_seconds']:.1f} s, {e['hits']} hits in {e['windows']} windows at {e['speed']:.4f}; cluster of a full-ladder answer there: {beside}; of a played file: {played}")
+
+
+def cpu_of(log_path):
+    text = open(log_path).read()
+    if text.strip().splitlines()[-1] != "exit 0":
+        raise SystemExit(f"{log_path} did not exit 0")
+    user = float(re.search(r"User time \(seconds\): ([\d.]+)", text).group(1))
+    system = float(re.search(r"System time \(seconds\): ([\d.]+)", text).group(1))
+    return user + system
+
+
+def cost(args):
+    config = json.load(open(args[0]))
+    totals = defaultdict(float)
+    for name, mix in config["mixes"].items():
+        none = cpu_of(mix["none"])
+        full = sum(cpu_of(p) for p in mix["full"]) / len(mix["full"])
+        scheduled = sum(cpu_of(p) for p in mix["scheduled"]) / len(mix["scheduled"])
+        search = cpu_of(mix["invariant"]) - cpu_of(mix["invariant_zero"])
+        with open(mix["invariant_work"]) as handle:
+            work = [json.loads(line) for line in handle]
+        if len(work) != 1:
+            raise SystemExit(f"{mix['invariant_work']}: {len(work)} searches")
+        analysis = 8 * work[0]["analysis_seconds"]
+        row = {"full": full - none, "scheduled": scheduled - none, "invariant_search": search,
+               "invariant_analysis": analysis, "loading": none,
+               "full_process": full, "measured_workflow": scheduled + cpu_of(mix["invariant"])}
+        for key, value in row.items():
+            totals[key] += value
+        cascade = row["scheduled"] + search + analysis
+        print(f"{name}: full {row['full']:.1f}, scheduled {row['scheduled']:.1f}, invariant search {search:.1f}, "
+              f"analysis at most {analysis:.1f}; cascade {cascade:.1f} = {100 * cascade / row['full']:.1f}% of the full search")
+    cascade = totals["scheduled"] + totals["invariant_search"] + totals["invariant_analysis"]
+    print(f"all: full search {totals['full']:.1f} s, scheduled {totals['scheduled']:.1f} "
+          f"({100 * totals['scheduled'] / totals['full']:.1f}%), invariant search {totals['invariant_search']:.1f}, "
+          f"analysis at most {totals['invariant_analysis']:.1f}")
+    ratio = cascade / totals["full"]
+    shared = (cascade + totals["loading"]) / (totals["full"] + totals["loading"])
+    workflow = totals["measured_workflow"] / totals["full_process"]
+    print(f"cascade {cascade:.1f} s = {100 * ratio:.2f}% of the full search")
+    print(f"with the ladder's loading and one decoding shared by both passes (an estimate): {100 * shared:.1f}%")
+    print(f"the measured workflow, cold: both processes whole, the invariant index built and the audio decoded twice: "
+          f"{totals['measured_workflow']:.1f} s = {100 * workflow:.1f}% of the full ladder's process")
+    print(f"R3 at most 75%: {'held' if ratio <= 0.75 else 'failed'}; the session's half: {'held' if ratio <= 0.5 else 'failed'}")
 
 
 def option(args, name, default):
@@ -367,7 +506,7 @@ def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
     command, args = sys.argv[1], sys.argv[2:]
-    {"make": make, "one-rung": one_rung, "ceiling": ceiling, "compare": compare}.get(command, lambda _: sys.exit(__doc__))(args)
+    {"make": make, "one-rung": one_rung, "ceiling": ceiling, "compare": compare, "cost": cost}.get(command, lambda _: sys.exit(__doc__))(args)
 
 
 if __name__ == "__main__":

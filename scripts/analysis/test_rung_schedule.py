@@ -65,5 +65,22 @@ class Windows(unittest.TestCase):
         self.assertEqual(proposals, [])
 
 
+class Compare(unittest.TestCase):
+    def test_seconds_covered_are_those_of_the_union_under_the_other_union(self):
+        self.assertEqual(rung_schedule.union_seconds([(0, 10), (5, 20), (30, 40)]), 30)
+        self.assertEqual(rung_schedule.covered_seconds([(0, 20), (30, 40)], [(10, 35), (15, 25)]), 15)
+
+    def test_a_scheduled_play_keeps_one_full_play_at_most(self):
+        self.assertEqual(rung_schedule.matched_plays([(0, 10), (20, 30), (50, 60)], [(5, 25)]), [True, False, False])
+        self.assertEqual(rung_schedule.uncovered([(0, 20), (30, 40)], [(5, 10), (35, 50)]), [(0, 5), (10, 20), (30, 35)])
+
+    def test_the_ladders_rule_without_a_flag(self):
+        self.assertTrue(rung_schedule.ladder_confident({"windows": 3, "hits": 240, "fitted": True}))
+        self.assertFalse(rung_schedule.ladder_confident({"windows": 3, "hits": 239, "fitted": True}))
+        self.assertTrue(rung_schedule.ladder_confident({"windows": 3, "hits": 200}))
+        self.assertFalse(rung_schedule.ladder_confident({"windows": 2, "hits": 900}))
+        self.assertFalse(rung_schedule.ladder_confident({"windows": 9, "hits": 900, "confident": False}))
+
+
 if __name__ == "__main__":
     unittest.main()

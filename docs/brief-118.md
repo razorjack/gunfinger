@@ -200,3 +200,16 @@ loading apart. Where it differs is written as a decision below.
   3 or 4 windows, D3 restricts at most the inner ones of a counted run,
   one or two, and the edges take every rung. Not run; said in the
   outcome.
+- **D11 (03:50) Review 2** (Codex `gpt-6.2-sol`, high; no fallback) of
+  `compare`, `cost` and the registration, before their commit: four bugs
+  and four risks, all taken. R1 now counts plays (one file's
+  overlapping confident detections joined, each scheduled play matched
+  to one full play) as the session's file asks, with detections beside;
+  the cluster file's `duplicates` key is read (it was silently ignored);
+  the two reports must have searched the same audio; R1 is decided
+  before rounding and every uncovered stretch is listed; the invariant
+  analysis is taken from `--search-work` (fingerprints included); the
+  ratio with loading is labelled an estimate, and the measured cold
+  workflow (both processes whole) is reported beside; R2 says how an
+  addition is classed; R1 and R2 also bind the 262-track mixes (B); the
+  outcome records R3 (75%) apart from the session's 50%.
