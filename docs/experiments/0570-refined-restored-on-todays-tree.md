@@ -10,7 +10,7 @@
 | Base `query-dense+quota-40`, build `s115-a` against `s114-final` | 720 of 720 queries, 14,546 detections, every report field but the timings (the census included) and 720 chain lines equal |
 | Refined profile on the whole NAS store; whole profile on the refined NAS store | refused, naming 40,423 indexed files of the other front end |
 | Refined profile on the whole 262-track store | refused (265 records out of date) |
-| Unit tests of the invariant modules (core, harness) | 107 and 56 pass, with the refinement's tests back |
+| Unit tests of the invariant modules (core, harness) | 107 and 56 pass, with the refinement's tests back (`work/s115/logs/restore-tests.log`) |
 | Wall time of one NAS sweep: candidate; base (`s115-a`); base (`s114-final`) | 5:00; 5:31; 6:36 (indicative only, shared machine) |
 
 - **The adviser's question on the same sweep** (brief D3c; `work/s115/scripts/sweep_groups.py`, with the present verdicts, same titles and clusters). Under A58 and under the union "A58 or T3-44", the base makes 9 confident group (c) detections (The Nine's Evol Intent VIP on The Nine, every speed but -8% under the rule of 128) and the candidate 10: the same VIP and Bullet Time (Maldini VIP) [CUT] on The Nine at +3%, 125 hits in 3 windows (69, 47, 9), 62.5 scaled hits, so above A58's 58. Neither makes a group (b) or (d) detection; under the rule of 128 both make 8. So on this seen sweep the candidate names one related version more than the base under A58 and the union.

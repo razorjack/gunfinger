@@ -1131,3 +1131,23 @@ The user answered a pack of ten questions by ear (answer log records
   now fails by design. The same reports are saved as the baselines
   `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas`:
   later sessions compare against these.
+
+## 2026-12-16: session 115, refined event points registered again on new recordings
+
+- **Restored and checked** (0570): `refined` back on today's tree
+  (`3c66ca3`), reproducing session 106's seen NAS sweep 2031 exactly,
+  the base unchanged, the wrong store refused.
+- **Registered** (0571, `5b27aac`): 200 present and 300 absent new
+  recordings, 20 queries each, base `query-dense+quota-40` against
+  `refined+query-dense+quota-40` under the union at quota 40.
+- **Outcome** (0572, 0574): +97 damaged answers net (84 clusters up,
+  14 down), +91 of them at the half-bin speed; no clean loss; no new related
+  version; S1 117 of 419. Failed A1: 8 confident unresolved
+  query-file pairs the base does not make, all on relations the base
+  also reports. The code left the tree again (`fae87cb`).
+- **Secondary** (0573): at quota 20 refinement gains 83 damaged
+  answers against version 1, with the same pattern.
+- A1 was one-sided (8 pairs added, 10 dropped), a defect of the
+  registration (0574). The refined stores stay for a joint registration
+  with session 121's pooled-3 (decisions queue item 12); ten
+  unresolved file pairs for listening are in the notes "Session 115".

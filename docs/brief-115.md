@@ -190,6 +190,25 @@ runs the full checks.
   about 35 minutes of renders, which leaves the secondary pair inside
   the night's time.
 
+- **D8 (04:40) S1 scored.** `refined_panel.py shared` stopped on the
+  candidate's chain lines: three renders of panel 1 hold the same weak
+  detection (6 hits in 2 windows) with other windows, so a join by the
+  detections alone was ambiguous. The join now takes the render's label
+  first, then the detections (a small fix after the review, no second
+  review). It still gives 0542's base counts (124, 65, 87). The
+  candidate: 117 of 419 queries name a related version under the union
+  (94 + 23), 70 under A58 and 92 under the rule of 100, the last two
+  equal to 0472's. S1 holds (at most 129).
+
+- **D9 (05:05) The outcome by the registration.** P1 (+97), P2, A2
+  and S1 hold; A1 fails (8 new unresolved query-file pairs, bar 0). The
+  variant ends: the removal (`git revert --no-commit 3c66ca3`, keeping
+  `nas_panel.rs`'s `broadcast` and the scorer) was reviewed by Codex
+  `gpt-6.2-sol` (high): every crate file but `nas_panel.rs` equals
+  `afc29e8`; two low findings (a test of the shared join, wording)
+  taken. Committed as `fae87cb`. The secondary pair was left running,
+  since session 119 needs to know whether refinement helps at quota 20.
+
 ## The registration
 
 Written and committed before the draw of the scored panel and before
@@ -315,16 +334,5 @@ in the panels sessions 116 and 120 had written by then.
 
 ## Running now
 
-- 03:03 `tmux s115-panel`: `work/s115/panel.sh` (renders, then the base
-  and the candidate side by side, then version 1 and
-  `refined+query-dense`); logs `work/s115/logs/panel-*.log`, queue
-  `work/s115/logs/queue.log` ("primary done", "panel done").
-- 03:03 `tmux s115-shared`: `work/s115/shared.sh` (S1, the candidate on
-  the shared development halves); logs `work/s115/logs/shared-*.log`
-  ("shared done").
-- Scoring when they end: `refined_panel.py score
-  work/s115/panels/s115-panel-seed-2150.json --quota 40 --own 128 --base
-  <base report> work/s115/panel/chains/base.jsonl --candidate <candidate
-  report> work/s115/panel/chains/cand.jsonl --registered <out>`;
-  `refined_panel.py shared work/s115/shared-cand work/s115/shared-cand/chains
-  --variant refined+query-dense+quota-40 --quota 40 --own 100`.
+Nothing. Every run ended with `exit 0` (`work/s115/logs/queue.log`);
+the renders and build `s115-a` were deleted at 06:05.

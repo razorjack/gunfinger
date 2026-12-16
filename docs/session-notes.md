@@ -138,6 +138,7 @@ that holds it.
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 - "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
+- "Session 115" (2026-12-16): refined event points registered again on 500 new recordings under the union: +97 damaged answers, +91 of them at the half-bin speed, and A1 failed on 8 new unresolved pairs; the code left the tree. `this file`
 
 ## Session 70
 
@@ -6005,3 +6006,107 @@ and On Time. Verdicts, same titles and
 the NAS clusters changed, so `regress --strict` now takes the baselines
 `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas` in
 place of `session-78-linux` and `session-78-linux-nas`.
+
+## Session 115
+
+Brief `docs/brief-115.md` (the session's file, decisions D1-D9, the
+registration and the drawn panel), checklist
+`docs/session-115-checklist.md`, experiments 0570-0574. On branch
+`s115-refined-new-recordings` from master at `afc29e8`, on CPUs 0-11
+and 16-27 beside sessions 116-118 and 120 (load average 70-77 when
+`uptime` was read): every
+time is indicative only.
+
+### What changed
+
+- Nothing of the engines in the end: `refined` was restored
+  (`3c66ca3`, the reverse of `dbd3e1f` fitted by hand to sessions
+  107-114), registered, failed A1 and left the tree again (`fae87cb`;
+  the crates equal `afc29e8` apart from the panel's `broadcast`). To
+  restore it: `git revert` of the removal, or `3c66ca3`.
+- `invariant-nas panel` plays `broadcast` (`robust`'s compressors and
+  limiter; `nas_panel.rs`, a small change outside this session's files),
+  opt-in like every panel condition.
+- `scripts/analysis/refined_panel.py` (`draw` with this session's
+  conditions, `score` of two invariant reports paired under U, A58 and
+  a hit threshold, `shared` for the shared panels' related versions),
+  test `test_refined_panel.py`.
+- Reviews (Codex `gpt-6.2-sol`, high; no fallback needed): the
+  restore, scorer and registration before `3c66ca3` (six findings, all
+  taken, brief "The registration"); the removal before `fae87cb` (no
+  finding on the removal, two low findings taken: a test of the shared
+  join and wording); the numbers check before the final commit
+  (no wrong bar value; corrections to the speed split, the strongest
+  other detection, pooled-3's scope and two claims, all taken). The shared join by the render's label (D8) was made after
+  the first review and checked by the second.
+
+### Results (0570-0574)
+
+- The restore reproduces session 106's seen NAS sweep 2031 exactly and
+  leaves the base's search unchanged (0570). On that sweep the
+  candidate names one related version more than the base under A58 and
+  the union (Bullet Time (Maldini VIP) [CUT] on The Nine at +3%).
+- The panel (0571): 200 present and 300 absent recordings in 500
+  clusters, none used as a query (by `exposed-115.json`), 10,000
+  queries per system.
+- The bars under U (0572): P1 +97 (84 clusters up, 14 down) holds; P2
+  400 = 400 holds; **A1 8 fails**; A2 0 holds; S1 117 of 419 holds.
+  The gain is +91 at -3.31% (half-bin), +5 at +3% and +1 on key lock.
+- Secondary (0573, counts): `refined+query-dense` against version 1
+  at quota 20: +83 damaged answers net under U (74 clusters up, 18
+  down), 74 at the half-bin speed; no clean loss, no related version;
+  (d) detections 70 against 63 (12 against 13 distinct file pairs).
+- The outcome (0574): `refined` is not in session 119's candidate. A1
+  is one-sided (8 pairs added, 10 dropped), a defect of the
+  registration that does not turn the failure into a pass; a next
+  registration, with session 121's pooled-3, should compare unresolved
+  distinct file pairs in both directions.
+
+### Questions for listening (none answered by agents)
+
+Confident unresolved file pairs on the panel under the union, ten
+distinct pairs in six entries (both systems unless named; no verdict
+written):
+
+1. B-Key & DJ E - Archive (dfect-dnb) against both uploads of Archive
+   VIP (dfect-dnb, i-witness-dnb): absent arm, 19-22 detections.
+2. Noisia & The Upbeats - Dead Limit (Ownglow VIP) against Dead Limit
+   (Kursiva x Paradox Halftime Edit): absent arm, 15 each, up to 383
+   hits; and Subnation - Scottie (Ray Keith remix) blended over the
+   Ownglow VIP, on the same edit.
+3. The Two G's - Energy against Goldie & A Guy Called Gerald - Energy
+   (Extended Mix): present arm, 10 each; and Darkman - I Changed The
+   World blended over The Two G's' Energy, on the same extended mix.
+4. Bug Kann - Made In Two Minutes (New Class A Edit) against its New
+   Class A Remix (same release): present arm, 6-7.
+5. AK1200 feat. Dom & Roland - The Lycan Revisited against Dom,
+   Gridlok & AK1200 - The Lycan Autopsy: present arm, 4 each.
+6. Base only: Raiden - Pinball against Pinball (2024 Remaster), absent
+   arm, 3; Future - Mind Control VIP against Mind Control, present arm,
+   3.
+
+### Handoff for the next session
+
+1. Builds `work/bin/s115-b/` (the code of `3c66ca3`, every scored run;
+   `work/s115/build-b.txt`); `s115-a` (the restore before `broadcast`)
+   ran step 1's checks. No build of the final tree was made: its crates
+   equal `afc29e8` apart from `nas_panel.rs`.
+2. Stores and indexes unchanged: read only, `work/invariant/peaks-262`,
+   `peaks-nas`, their `-refined` twins, the ladder's NAS store and
+   `work/s101/invariant-other-refined`. The refined stores stay, for a
+   joint registration with pooled-3 (decisions queue item 12).
+3. Data: `work/s115/check/` (step 1), `work/s115/pilot/` (seen pilot),
+   `work/s115/panel/` (reports and chain lines of the four systems),
+   `work/s115/shared-cand/` (S1), scores `work/s115/score-primary.*`,
+   `score-secondary.*`, `s1.json`; panels `work/s115/panels/` (the
+   scored one, for the ledger) and `work/s115/pilot-panel-seed-2159.json`
+   (seen). Renders deleted at the end (`panel.sh` makes them again from
+   the panel file). Seeds 2150 (scored) and 2159 (pilot) used,
+   2151-2158 not.
+4. For session 119: `refined` is not a candidate at either quota (A1).
+   Next for it: one registration of refinement with session 121's
+   pooled-3 (different errors: places at half-bin speeds, the time
+   grid's phase, worst in the top octave), with A1 two-sided (distinct unresolved file pairs or
+   queries in both directions, barring pairs with no record of shared
+   audio).
+

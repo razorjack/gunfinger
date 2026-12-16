@@ -368,6 +368,22 @@ external review (`docs/research/2026-11-05-external-review.md`).
   by ear, and with it counted as related the same reports give 3.16
   against quota 40's 2.50 (0493, added note). Whether to register the
   refined points again on new recordings is the user's decision.
+  *2026-12-16 (session 115, 0570-0574):* registered again on 500 new
+  recordings under the union at quota 40, with the user's approval, it
+  failed one bar of five: 8 confident unresolved query-file pairs the
+  base does not make (bar 0), all on relations the base also reports
+  (the base makes 10 the candidate does not). It gained 97 damaged
+  answers net (84 clusters up, 14 down), +91 of them at the half-bin speed, lost
+  no clean answer and named no more related versions; at quota 20 it
+  gained 83 (0573). The code left the tree again (`fae87cb`). The bar
+  was one-sided (it counts the pairs added, not the 10 dropped; 8
+  against 10 distinct unresolved file pairs), a defect of the
+  registration (0574). Keep the stores for now: session 121's pooled-3
+  (0631-0633) corrects another error of the same front end, and the
+  two together are worth one new registration with a two-sided A1.
+  Nothing in the tree reads them; `3c66ca3` restores the code that
+  wrote them. To delete them later: `rm -r` the three directories
+  above.
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 
