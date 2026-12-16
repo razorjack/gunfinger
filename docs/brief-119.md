@@ -204,8 +204,8 @@ Your final message: what was admitted and why, the table by family and system, e
   on the same pair. The pair goes to the listening list. Agents write no
   verdict.
 - D14. The query ledger was extended with every panel under
-  `work/s*/panels/` at 07:35, session 121's included as they stood (some
-  may not be searched yet), and with session 115's pilot, which is kept
+  `work/s*/panels/`, last at 08:32 (4,493 exposed clusters), sessions
+  121's and 123's included as they stood (some may not be searched yet), and with session 115's pilot, which is kept
   outside a panels folder (`query_ledger.py`'s `OTHER_PANELS`).
 - D15. 07:55: the orchestrating thread, after the adviser's reading
   (`work/advice/astra-2026-12-16-b.md`), asked for the ladder on the
@@ -224,6 +224,11 @@ Your final message: what was admitted and why, the table by family and system, e
   the fresh mixes (build `s119-reg`).
 - 06:30-07:37: the panel's searches (build `s119-reg`): quota 40 and
   version 1 alongside, then the ladder on the present arm. All exited 0.
-- From 07:41: the final checks on `dda6cc7` (tmux `s119-final-check` and
-  `s119-final-regress`, build `work/bin/s119-final`). After that
-  commit only documents changed.
+- 07:41-08:24: the final checks on `dda6cc7` (build
+  `work/bin/s119-final`): `scripts/check.sh` exit 0; both `regress
+  --strict` runs equal to their baselines apart from timing (64 and
+  4,162 detections identical). After that commit only documents and
+  `scripts/analysis/ladder_arms.py` changed; the analysis scripts'
+  tests pass on the final head (261).
+- From 07:48: 0617's ladder run on the whole panel (tmux `s119-arms`,
+  log `arms-ladder.log`).

@@ -23,6 +23,9 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 5. The candidate first, the ladder on what it leaves: from saved
   reports and tonight's runs (0615)
 - [x] 6. The outcome; decisions queue items 12, 14 and 15 (0616)
-- [~] 7. Documents (design note 29, roadmap, notes, status, decisions
+- [x] 7. Documents (design note 29, roadmap, notes, status, decisions
   queue, CLAUDE.md), the ledger extended for tonight's panels (D14), the
-  numbers review, full checks, `work/s119/READY-TO-MERGE`
+  numbers review (taken), full checks (D: brief, "What ran"),
+  `work/s119/READY-TO-MERGE`
+- [~] 0617: the ladder on every arm (D15), registered; its result is a
+  document commit after READY-TO-MERGE

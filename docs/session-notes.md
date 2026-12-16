@@ -6456,8 +6456,10 @@ only.
 
 1. Builds: `work/bin/s119-reg` (the registered runs; `3ebb6f0`),
    `work/bin/s119-pool` (the port), `work/bin/s119-final` (the final
-   checks, `dda6cc7`). `s119-m1` was deleted. Stores, the NAS index and
-   the NAS share were only read.
+   checks, `dda6cc7`: `scripts/check.sh` passed and both `regress
+   --strict` runs were equal to their baselines; later commits change
+   documents and add `ladder_arms.py`, whose tests pass). `s119-m1` was
+   deleted. Stores, the NAS index and the NAS share were only read.
 2. Data: `work/s119/panel/` (reports, chains, lines; renders kept for
    0617), `work/s119/panel-arms/` (0617's run on hard links of the same
    renders), `work/s119/mixes/`, scores `work/s119/score-panel.*`,
@@ -6465,7 +6467,7 @@ only.
    `work/s119/ledger/`, the scripts and their digests
    (`registered-scripts.txt`), logs in `work/s119/logs/`.
 3. Seeds 2190 (scored panel) and 2191 (fresh mixes) are used; 2192-2199
-   are not. The panel's 485 clusters are now exposed (the ledger: 4,256
+   are not. The panel's 485 clusters are now exposed (the ledger: 4,493
    clusters).
 4. To rescore: `work/s119/score.sh`; 0617:
    `python3 -I scripts/analysis/ladder_arms.py` with the arguments in

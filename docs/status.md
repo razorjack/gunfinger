@@ -1245,7 +1245,7 @@ notes "Session 119"; experiments 0610-0616. On branch
 - Recommendation (0616): the rule without pooling as the next research
   base, both opt-in; whether pooling joins it is the user's choice
   (decisions queue item 16). No default changed. The query ledger now
-  lists 4,256 exposed clusters. The ladder on the panel's absent and
+  lists 4,493 exposed clusters. The ladder on the panel's absent and
   relatives arms is measured in 0617.
 
 ## 2026-12-16: session 120, the second record under a blend
