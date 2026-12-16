@@ -184,6 +184,8 @@ pub struct Searched {
     /// window whose triplets were all removed is not searched).
     pub fingerprints: usize,
     pub windows: usize,
+    /// The postings their lookups read.
+    pub postings: usize,
 }
 
 /// The second pass for `first`: the query's event points (ordered by step,
@@ -228,7 +230,16 @@ pub fn search(
         marked_points: marked.iter().filter(|marked| **marked).count(),
         fingerprints: fingerprints.len(),
         windows: searched.len(),
+        postings: postings_read(index, &fingerprints),
     }
+}
+
+/// The postings the lookups of `fingerprints` read.
+pub fn postings_read(index: &Index, fingerprints: &[Fingerprint]) -> usize {
+    fingerprints
+        .iter()
+        .map(|fingerprint| index.near(fingerprint.hash).len())
+        .sum()
 }
 
 /// The window of query time a triplet's anchor lies in, as the search

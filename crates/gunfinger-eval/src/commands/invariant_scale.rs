@@ -25,7 +25,7 @@ use crate::invariant::search_profile::StageProfile;
 use crate::invariant::{
     self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE, variant,
 };
-use crate::invariant::{ladder_count, specificity};
+use crate::invariant::{ladder_count, second_record, specificity};
 use crate::library_map::LibraryMap;
 use crate::manifest::load_set;
 use crate::nas_panel::{
@@ -88,7 +88,16 @@ pub enum Run {
     },
     /// A set's mix searched on the whole index and scored against its
     /// manifest, with the census of its hits.
-    Scan { set: String },
+    Scan {
+        set: String,
+        /// Opt-in (brief 120): the scan's search, then one second pass
+        /// for each confident detection (`invariant::second`), scored with
+        /// the first pass as one list of answers beside the first pass
+        /// alone (`scan-<set>-second-record.json`, in place of the scan's
+        /// report).
+        #[arg(long)]
+        second_record: bool,
+    },
     /// How specific the hash is over the index's postings: the values
     /// used, how full the fullest are, the entropy in bits
     /// (`hash-specificity.json`; brief 96). With --ladder-index, the same
@@ -302,9 +311,19 @@ pub fn invariant_nas(
             print_census("held-out queries", &report.census.held_out);
             print_missing(&report.missing);
         }
-        Run::Scan { set } => {
+        Run::Scan { set, second_record } => {
+            if *second_record && (harness.search.ladder_count || crate::stretches::in_use()) {
+                return Err(String::from(
+                    "scan --second-record searches the whole recording without counting the ladder's pairs: leave out --ladder-count, --stretches and --search-work",
+                ));
+            }
             let built = scale::build(&corpus, &collection, &Default::default(), jobs)?;
-            drop(corpus);
+            let corpus = if *second_record {
+                corpus
+            } else {
+                drop(corpus);
+                Vec::new()
+            };
             let clusters = collection.clusters(work)?;
             let scoring = engine::Scoring {
                 referable: &collection.referable(&library),
@@ -314,6 +333,33 @@ pub fn invariant_nas(
             let search = search_options(args, &built.index);
             let loaded = load_set(&harness.sets(), set, scoring.referable)
                 .map_err(|problems| problems.join("; "))?;
+            if *second_record {
+                let report = second_record::scan(
+                    &loaded,
+                    set,
+                    &built.index,
+                    &search,
+                    &scoring,
+                    (&corpus, &collection),
+                    jobs,
+                )?;
+                write_json(
+                    &reports.join(format!("scan-{set}-second-record.json")),
+                    &report,
+                )?;
+                println!(
+                    "{set}: identified {} then {} of {}, wrong {} then {}; two tracks at once {:.0} s then {:.0} s; {} second passes",
+                    report.first.identified,
+                    report.union.identified,
+                    report.first.referenced,
+                    report.first.wrong,
+                    report.union.wrong,
+                    report.two_tracks_seconds_first,
+                    report.two_tracks_seconds_union,
+                    report.passes.len()
+                );
+                return Ok(());
+            }
             let scan = engine::scan_on(
                 &loaded,
                 set,

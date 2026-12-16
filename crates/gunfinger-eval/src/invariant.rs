@@ -8,6 +8,7 @@ pub mod ladder_count;
 pub mod margin;
 pub mod scale;
 pub mod search_profile;
+pub mod second_record;
 pub mod specificity;
 pub mod survival;
 pub mod variant;

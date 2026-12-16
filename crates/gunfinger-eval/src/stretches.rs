@@ -171,6 +171,11 @@ fn postings_read(index: &Index, fingerprints: &[Fingerprint], options: &invarian
 
 /// Starts limiting every invariant search to the stretches the file at
 /// `path` gives its query.
+/// Whether `--stretches` or `--search-work` changes the search.
+pub fn in_use() -> bool {
+    STRETCHES.get().is_some() || WORK.get().is_some()
+}
+
 pub fn open_stretches(path: &Path) -> Result<(), String> {
     let text = std::fs::read_to_string(path)
         .map_err(|error| format!("--stretches {}: {error}", path.display()))?;

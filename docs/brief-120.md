@@ -164,3 +164,27 @@ Your final message: the bound from step 1, the design as built, each bar and its
   and wiring it into `mixes` and `invariant-nas scan`, with a review
   before the runs, does not fit after the panel's runs (about 04:45).
   Session 119 or a later session can take it if the panel's bars pass.
+- D11 (step 4, revised at 03:45: there is time). The second pass is
+  wired into `invariant-nas scan --second-record`
+  (`invariant/second_record.rs`): the scan's search, then a second pass
+  per confident detection; the union of answers is scored with the
+  scan's own scoring beside the first pass alone, with each referenced
+  track's credited extent and seconds, the seconds in which two
+  referenced tracks are credited at once, the wrong entries and the
+  cost. It runs on the three development mixes at NAS scale (seen
+  data, the base under the union) after the panel's runs, together
+  with the plain scan, whose detections the first pass must equal.
+  Step 4 has no bars in the session's file; it is reported as
+  measured. Generated mixes are not run (`mixes` is not wired).
+- D12 (step 4's review, Codex `gpt-6.2-sol`, high). Taken: the scan
+  form refuses `--ladder-count`, `--stretches` and `--search-work`
+  (it searches the whole recording as the plain scan does without
+  them); its first pass is labelled for `--chain-windows` as the plain
+  scan's; the postings read by each search's lookups are counted
+  (`second::postings_read`; the panel's report, made by build `s120-c`
+  before this, gives fingerprints only); each pass counts its
+  detections of the first record's own cluster apart (`again`), which
+  stay in the union's score; the seconds of two records at once count
+  credited detections of two distinct clusters, so one detection
+  credited to two slots does not count; the corpus records are
+  released early when the option is off.
