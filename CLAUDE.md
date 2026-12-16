@@ -127,7 +127,11 @@ anything else:
    session 118's
    (`docs/brief-118.md`, `docs/session-118-checklist.md`, experiments
    0600 and up: the invariant engine run first and the ladder searching
-   only the rungs it names; `--rung-schedule`), session 120's
+   only the rungs it names; `--rung-schedule`), session 119's
+   (`docs/brief-119.md`, `docs/session-119-checklist.md`, experiments
+   0610 and up: the changes that passed composed and measured beside
+   the ladder; `--pool-breaks`, `--invariant-rule a40-or-t3-36`,
+   `scripts/analysis/composed.py`), session 120's
    (`docs/brief-120.md`, `docs/session-120-checklist.md`, experiments
    0620 and up: the second record under a blend; the second pass's
    code left the tree and is in `3cb5bbe`), session 122's

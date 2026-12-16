@@ -142,6 +142,7 @@ that holds it.
 - "Session 116" (2026-12-16): evidence across a break in a play: pooling two segments of lines answers 95 of 100 midpoint needle skips on new recordings with every registered bar held; a grid of windows moved 5 s failed its error bar. `this file`
 - "Session 117" (2026-12-16): which triplets the reference keeps, under equalisers and filters: the high-pass hits are lost before the quota (1.16 times with every candidate); an upper zone and an upper reserve fail the screening. `this file`
 - "Session 118" (2026-12-16): the invariant engine first and the ladder on the rungs it names. `docs/session-notes.md`
+- "Session 119" (2026-12-16): the night's merges and the composed candidate (quota 40, A40 or T3-36, pooling) on 485 new recordings beside the ladder: every gain held, K4 failed as registered on one pooled detection; pooling in the harness (`--pool-breaks`). `this file`
 - "Session 120" (2026-12-16): the second record under a blend: a second pass without the first record's event points fails its gain under the base and passes under version 1, with no first-pass change and no new error; the code left the tree. `this file`
 - "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 recordings (772 never queried), version 1 keeps the union at its strangers. `this file`
 
@@ -6385,6 +6386,93 @@ None new.
   (`work/s118/logs/tests-1.log`); `cargo fmt` and clippy (`-D
   warnings`) were run on that code before `aea206c` (not logged); the tree's final code equals
   `afc29e8`'s, so the ladder's regression was not rerun (D12).
+
+## Session 119
+
+Brief `docs/brief-119.md` (the session's file verbatim, decisions
+D1-D15), checklist `docs/session-119-checklist.md`, experiments
+0610-0617; the night's rules are in `work/night-2026-12-16/common.md`.
+On branch `s119-composed` from `s116-across-breaks` at `1070ad2`,
+beside sessions 120-123 on a shared machine: every time is indicative
+only.
+
+### What changed
+
+- Merged, each followed by its checks: sessions 117 (`c1ae520`), 118
+  (`3bb8445`), 120 (`8185e35`, then `2970b82`), 122 (`888bca7`) and 115
+  (`ae6f7b2`); documents placed in session order. `work/s119/MERGE-1`
+  holds the first passing merge (`3935b4d`).
+- `crates/gunfinger-eval/src/pool_breaks.rs` (a child task, Claude
+  Opus 5.5, high, in its own worktree; `7f70ef2`): `--pool-breaks`
+  reports pooled plays with both spans in `invariant-nas panel`, `scan`
+  and `robust`. `--invariant-rule a40-or-t3-36` is session 122's rule,
+  and `confidence::Union` takes its settings. Its sums follow Python's
+  (review 2's fix). `--break-lines` is accepted with `mixes` under
+  `--engine invariant`.
+- `scripts/analysis/composed.py` (the registered scorer, test
+  `test_composed.py`), `cascade.py` (step 5), `ladder_arms.py` (0617);
+  `nas_panel.py`'s design `s119`; `query_ledger.py` reads session 115's
+  pilot from outside a panels folder (`OTHER_PANELS`).
+- Reviews: Codex `gpt-6.2-sol` (high) of the scorer, the harness change
+  and the registration before `3ebb6f0` (review 1, all findings taken,
+  D10); of the child's port and `cascade.py` after its merge, before
+  `ae0d8b2` (review 2: the sums, the candidate rule from chains, pooled
+  spans, credit, joins; all taken); the numbers check of 0610-0616
+  before `61c0031` (all taken, with the adviser's recount). No fallback
+  model was needed.
+- Deviations: the child's identity run held a NAS slot beside this
+  session's render and NAS regression, so three of the session's
+  NAS-scale runs ran at once for a few minutes (D11), and the child's
+  renders ran outside the slot script. The first NAS regression ran
+  without `--other-peaks-dir` and was rerun (log kept).
+
+### Results (0610-0617)
+
+- Admitted on seen data (0610, D9): pooling and A40 or T3-36; not
+  refined points (115), triplet selection (117), the rung schedule
+  (118) or the second record (120).
+- The registered panel (seed 2190; 150 present, 300 absent, 35
+  relatives; 6,790 queries): C 1,580 of 2,100 present, B 1,097, V
+  1,126, the ladder 1,394 (the midpoint breaks give +215 of C's lead;
+  without them C trails by 29). K1a 146/150, K1b +60.7, K1c +140 and
+  +128, K1d +52, K2 0 lost, K3 0, **K4 1 (fails)**, K5 45 of 96;
+  strict count 46. P: the same K4 pair, K5 30 of 50.
+- Fresh mixes (seed 2191): ladder 289 of 307 plays, C 284, B and P 283,
+  V 278, no wrong entry. The development mixes at NAS scale: 40 of 40
+  lines for C, V and the ladder, 39 for B and P.
+- Cascade estimate (0615): 1,813 of 2,100 on the panel, 31.5-38.7% of
+  the ladder on the development mixes and 53-56% elsewhere.
+
+### Questions for listening (none answered by agents)
+
+1. Concord Dawn - Morning Light against Concord Dawn - Morning Light
+   (ChaseR Bootleg), named on the loop by pooling (K4) and by every
+   system on the blend at -6 dB.
+2. Jenna G - Rising against Artificial Intelligence - Rise, and Krust -
+   Kloakin Devices against Kloakin Device (Vocal Mix): new detections
+   with a measured record.
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s119-reg` (the registered runs; `3ebb6f0`),
+   `work/bin/s119-pool` (the port), `work/bin/s119-final` (the final
+   checks, `dda6cc7`). `s119-m1` was deleted. Stores, the NAS index and
+   the NAS share were only read.
+2. Data: `work/s119/panel/` (reports, chains, lines; renders kept for
+   0617), `work/s119/panel-arms/` (0617's run on hard links of the same
+   renders), `work/s119/mixes/`, scores `work/s119/score-panel.*`,
+   `score-mixes.*`, `cascade-*.json`, `dev-table.json`, the ledger in
+   `work/s119/ledger/`, the scripts and their digests
+   (`registered-scripts.txt`), logs in `work/s119/logs/`.
+3. Seeds 2190 (scored panel) and 2191 (fresh mixes) are used; 2192-2199
+   are not. The panel's 485 clusters are now exposed (the ledger: 4,256
+   clusters).
+4. To rescore: `work/s119/score.sh`; 0617:
+   `python3 -I scripts/analysis/ladder_arms.py` with the arguments in
+   0617's experiment.
+5. Next: the user's decisions on items 12, 14 and 16; the listening
+   above; pooling registered again only after it, with K4 stated as one
+   reading beforehand.
 
 ## Session 120
 
