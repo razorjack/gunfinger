@@ -181,8 +181,15 @@ scored by `rule_after_listening.py registered` on the pool
 
 ## Running now
 
-- 04:34: the pilot (`work/s122/pilot.sh`, tmux `s122-pilot`; logs
-  `work/s122/logs/pilot-*.log`, queue `work/s122/logs/queue.log`).
+- 04:34-04:42: the pilot (`work/s122/pilot.sh`; logs
+  `work/s122/logs/pilot-*.log`), done: 84 queries each, version 1
+  2:54 and quota 40 4:52 (index builds included, shared machine);
+  `pool` and `registered` ran through it.
+- 04:37-05:01: the panel's renders, all 5,439 (`work/s122/render.sh`, tmux
+  `s122-render`, log `work/s122/logs/panel-render.log`); then
+  `work/s122/panel.sh` (tmux `s122-panel`, from 05:01): version 1 and quota 40 at
+  once through the slots, logs `panel-v1.log`, `panel-q40.log`, queue
+  `work/s122/logs/queue.log`.
 - **D10, the first review (04:45).** Codex `gpt-6.2-sol` (high), on the
   scripts, the brief and 0640-0642 before the registration commit. Five
   findings, all taken: the registered scorer now checks the panel's
