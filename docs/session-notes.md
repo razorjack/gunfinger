@@ -6472,7 +6472,14 @@ only.
    0617's experiment.
 5. Next: the user's decisions on items 12, 14 and 16; the listening
    above; pooling registered again only after it, with K4 stated as one
-   reading beforehand.
+   reading beforehand (a test fixture of the two readings in
+   `composed.py` is not written yet). The adviser's ordered proposals
+   for the next sessions are in `work/advice/astra-2026-12-16-b.md`,
+   "Next sessions": the ladder's precision on the negative arms first
+   (0617 measures it), then additions beside the ladder on annotated
+   ordinary mixes, the front ends together at 262 tracks, window
+   geometry against short plays, and a cascade only if precision
+   holds.
 
 ## Session 120
 
