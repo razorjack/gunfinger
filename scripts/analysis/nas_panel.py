@@ -70,6 +70,15 @@ DESIGNS = {
         # the latest start (0.85 of the length less 30 s) leaves from 147 s.
         'min_length': 180.0,
     },
+    # The registered panel (brief 116, D9): the brief plays measured on the
+    # pilot only, as step 3 asks.
+    's116r': {
+        'conditions': ['control', 'needle-skip-2s', 'skip+2s-at9s', 'skip+2s-at21s',
+                       'skip-2s-at12s', 'skip-2s-at18s', 'cue+16b-at12s', 'cue+64b-at15s',
+                       'cue-32b-at18s', 'loop8bx2-at15s', 'cut-at15s', 'beatmatched--6db'],
+        'speeds': [-3.0],
+        'min_length': 180.0,
+    },
 }
 
 

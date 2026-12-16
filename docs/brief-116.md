@@ -113,8 +113,113 @@ Your final message: the headroom in step 1, the rule as built, each bar and its 
 - D5 (02:56). The pilot: seed 2169, seen clusters only (session 114's
   ledger), 40 present, 80 absent, 10 relatives; 1,820 queries.
 
+- D6 (03:05). The pilot ran on build `s116-a`, the code of `912a13f`
+  before the review's fixes, which touch the scan, help text and two
+  recipes outside the design; the panel's path is the same. Identity
+  (`work/s116/identity/compare.txt`): on session 114's pilot panel (4
+  seen recordings, 3 conditions, 24 queries, version 1 under the union),
+  build `s116-b` without the options and with `--break-lines
+  --second-grid` gives reports and chain lines equal to `s114-final`'s
+  (the code of master `afc29e8`) apart from time fields and the work
+  directory.
+- D7 (03:15). Step 1 on the pilot (seen; experiment 0580): every chance
+  pair is stopped by the two-window sides. One-line sides (which would
+  answer skips at 9 and 21 s) let chance files through (6 at version 1,
+  up to 128 scaled hits; 3 at quota 40, up to 56.5): not taken. A slope
+  tolerance of 0.008 adds a few answers and one more null pair: not
+  taken. The jump bound: from 4 s to 60 s the chance null is the same at
+  version 1 and adds one relative of 37 scaled hits at quota 40, while
+  the cue jumps of 16 and 64 beats need more than 4 s: 30 s is taken.
+- D8 (03:20; revised 03:36 after the review). The null is scored per
+  recording: a group (c) or (d) file the pooled rule or the second grid
+  names is "named on its control" when U names the same file on the
+  control query of the same excerpt (the recording played alone and
+  intact: the shared audio of an unclustered duplicate, an edit or a
+  version shows there too), and "new to the recording" otherwise. Every
+  strong null pair of the pilot is of the first kind. The bars count the
+  second kind, as distinct recording-file pairs; every query-file pair U
+  does not make is reported beside, for session 119's stricter count.
+  The first version counted a file U named on any query of the excerpt,
+  which let a blend's partner material exempt a file (review).
+- D9 (03:25). The registered panel plays the 12 conditions of design
+  `s116r` (`s116` without the brief plays): step 3 measures brief plays
+  on seen recordings, and the pilot has them. Drawn with seed 2160 from
+  `exposed-116.json`: 100 present, 300 absent, 23 relatives (the draw
+  found no more under its rules), 5,076 queries
+  (`work/s116/panels/s116r-panel-seed-2160.json`). The ladder searches
+  the present arm only (1,200 queries; a file of the same name holding
+  those excerpts, `work/s116/s116r-panel-seed-2160-present.json`), for
+  the time.
+- D10 (03:30). The registration, before any query of the panel is
+  searched.
+  - Systems, each run once on the same renders with build `s116-b`:
+    the dense query at quota 40 under the union (U), the intended base;
+    version 1 (quota 20) under the union beside; both with
+    `--chain-windows`, `--break-lines` and `--second-grid`
+    (`work/s116/panel.sh`); the ladder's default matcher on the present
+    arm. Development mixes at NAS scale (seen) with quota 40.
+  - Two variants, judged apart and never combined here: U+pool (U, and
+    for a file no confident U detection covers there, the pooled rule of
+    `breaks.py`: two segments of two or more linked lines in consecutive
+    windows, the second starting in the first's last window or the next,
+    after it in query time, a gap of at most 5 s, slopes within 0.004,
+    a jump of 0.5 to 30 reference seconds at the gap's middle, each side
+    at least 20 scaled hits, each line at least 5 scaled hits (the floor
+    of `--break-lines`), 79 scaled hits over at least 3 distinct
+    windows with a shared window counted once with the larger hits, the
+    second side's hits on reference time the first holds discounted pro
+    rata), and U+grid2 (U, or a detection of the grid moved 5 s that
+    passes U on its own).
+  - The primary comparison: each variant against U at quota 40, paired
+    per query, on the present arm. Version 1 is scored by the same bars
+    and reported beside; the outcome rests on quota 40.
+  - Bars (quota 40), from the pilot (seen; there quota 40 gave 39 of
+    40, +51.2, +90.0, +87.5 and +80.0 points): P1a, U+pool right on 60%
+    or more of the midpoint needle skips; P1b, 10 points or more above
+    the ladder on the same queries; P2, the skips back at 12 and 18 s:
+    U+pool 20 points or more over U (paired gains less losses); P3, the
+    cue jump of 64 beats forward: 20 points or more; P4, the loop: 20
+    points or more; G1, the skips forward at 9 and 21 s: U+grid2 20
+    points or more over U. For each variant: no query U answers lost
+    (P5, G5), no confident group (d) file new to its recording on any
+    arm (P6, G6), at most 2 group (c) files new to their recording (P7,
+    G7); the query-file pairs of group (c) or (d) that U does not make
+    are reported (P8, G8). The ladder's report must hold every query of
+    the present arm once, of its default matcher. The skips forward at 9 and 21 s are reported
+    for U+pool without a bar (one side has a single window there, which
+    the rule refuses), as are the cue jumps of 16 beats forward and 32
+    back, the cut to another record and the blend.
+  - Scoring: `scripts/analysis/breaks.py score` (its `bars`), reviewed
+    before its numbers are read; the clusters as on 2026-12-15
+    (`docs/pair-verdicts.txt`, `docs/same-titles.txt`,
+    `work/reports/library-nas-dnb-peaks/duplicate-clusters.json`). Each
+    result says how many distinct recordings it rests on.
+  - The phase question (step 3) is closed on the pilot's brief plays
+    (seen; experiment 0580): no registered run.
+
+- D11 (03:36). The review of `breaks.py` and D6-D10 (Codex
+  `gpt-6.2-sol`, high): the exemption through any query of the excerpt
+  (D8 revised), the per-line floor missing from D10 (added), a partial
+  ladder report accepted (now refused), P7 and G7 counted query-file
+  pairs (now recording-file pairs), and the cut not established as a
+  strong shared passage followed by another record: the cut goes to the
+  next recording of the arm, which on the relatives arm plays after the
+  relative's excerpt without a check that those 15 s are the shared
+  passage. That case stays a limit of this session.
+- D12 (03:37). Under D8 as revised, the second grid fails G6 on the
+  pilot (seen): 3 group (d) files new to their recording at quota 40
+  and 2 at version 1, among them detections on intact control plays
+  (relatives that the moved grid gives a third window). Pooling holds
+  every bar on the pilot. The second grid is not rescued on these data:
+  its detections come from the same registered runs at no extra search
+  of the first grid, so the registered panel measures its bars once more
+  as registered, and the outcome reports the pilot's failure beside.
+
 ## Running now
 
-- 02:57: `tmux` session `s116-pilot`, `work/s116/pilot.sh`: renders,
-  then `pilot-q40` and `pilot-v1` under `nas-slot.sh`; logs in
+- Done: the pilot (`work/s116/pilot.sh`, 02:57-03:22) and the identity
+  check (`work/s116/identity.sh`).
+- 03:26: `tmux` session `s116-render` (`STAGE=render
+  work/s116/panel.sh`, the registered panel's renders) and `s116-dev`
+  (`work/s116/dev.sh`, the development mixes with quota 40); logs in
   `work/s116/logs/`, the queue in `work/s116/logs/queue.log`.
