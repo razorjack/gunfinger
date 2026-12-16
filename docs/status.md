@@ -1247,6 +1247,10 @@ notes "Session 119"; experiments 0610-0616. On branch
   (decisions queue item 16). No default changed. The query ledger now
   lists 4,493 exposed clusters. The ladder on the panel's absent and
   relatives arms is measured in 0617.
+- Added 2026-12-16 after session 124: with the same pooling for both
+  engines and cuts placed at random, the ladder leads (364 of 400
+  breaks against 245; 0662-0663), so the +215 on the midpoint breaks
+  above is the pooling's.
 
 ## 2026-12-16: session 120, the second record under a blend
 

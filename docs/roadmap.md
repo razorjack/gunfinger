@@ -413,7 +413,10 @@ Each session takes the first item it can do without a pending decision.
     there. A grid of windows moved 5 s (`--second-grid`) answers the
     skips near either end but failed its error bar by one relative per
     configuration (design note 26). Session 119 decides whether pooling
-    enters the composition under its stricter count.
+    enters the composition under its stricter count. Session 124
+    (2026-12-16): with the same pooling for the ladder, the ladder
+    answers 145 of 150 seen midpoint skips, and on cuts placed at random
+    it leads (364 of 400 against 245; 0662-0663).
     *Session 117 (0590-0591):* at quota 40 the high-pass loses its true
     hits before the quota (half the candidates lose their anchor, a
     quarter the choice of partners; the quota keeps 3.27 of 3.78 that
@@ -453,7 +456,9 @@ Each session takes the first item it can do without a pending decision.
     The rule alone made no such pair. Taking the candidate's confident
     answers first and leaving the rest to the ladder would answer 1,813
     of 2,100, for an estimated 31.5-56% of the ladder's search (0615).
-    Design note 29.
+    Design note 29. Session 124 (2026-12-16): with the same pooling for
+    both engines the ladder leads across breaks (364 of 400 against 245;
+    0662-0663), so the +215 is the pooling's.
     *Session 120 (0620-0623):* a second pass that takes a confident
     detection's stored event points out of the query and forms the
     triplets again: at true places it would raise a blend's quieter

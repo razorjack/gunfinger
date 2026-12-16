@@ -6212,7 +6212,9 @@ in `work/s116/score-q40.json` and `score-v1.json` ("new wrong").
    harness is untested.
 5. The ladder misses many of the same skips; its saved detections
    bound what pooling of its detections could add (0583); a test needs
-   its positions.
+   its positions. Added 2026-12-16: session 124 ran that test; with the
+   same pooling for both engines the ladder leads (364 of 400 breaks
+   against 245; 0662-0663).
 
 ## Session 117
 
@@ -6485,6 +6487,10 @@ only.
    ordinary mixes, the front ends together at 262 tracks, window
    geometry against short plays, and a cascade only if precision
    holds.
+- Added 2026-12-16 after session 124: with the same pooling for both
+  engines and cuts placed at random, the ladder leads across breaks
+  (364 of 400 against 245; 0662-0663), so C's lead on the midpoint
+  breaks is the pooling's.
 
 ## Session 120
 
@@ -6961,5 +6967,4 @@ committed in `bb6fe7a` before any scored query.
 - **Open.** Decisions queue item 18 (the ladder's pooling in the
   product); a registered test of it on real mixes; the ladder's misses
   at 9-13 and 17-21 s, where one side likely holds a single window (a second
-  grid of windows was never tested on the ladder). The queue's item
-  number 16 may collide with another session's on merge.
+  grid of windows was never tested on the ladder).

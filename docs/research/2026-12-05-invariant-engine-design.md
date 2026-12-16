@@ -1159,6 +1159,11 @@ The ladder misses many of the same skips; its saved detections show
 two two-window detections of one file of the played cluster reaching
 240 hits on 55 of its 75 missed midpoint skips, an upper bound for the
 same pooling there (0583). Nothing in the ladder changed.
+
+Added 2026-12-16 after session 124 (section 34): the ladder with the
+same pooling over its own lines answers 145 of 150 seen midpoint skips,
+and on cuts placed at random it leads the invariant engine with pooling
+(364 of 400 against 245; 0662-0663).
 ## 27. Which triplets the reference keeps, under equalisers and filters (session 117)
 
 A 1 kHz high-pass leaves the engine about 17% of its clean true hits
@@ -1296,6 +1301,11 @@ T3-36 without pooling, both kept opt-in; whether pooling joins it, for
 its 414 break answers against 15 more relatives' pairs, is the user's
 choice (0616). The ladder's own errors on the absent and relatives arms
 are measured in 0617.
+
+Added 2026-12-16 after session 124 (section 34): with the same pooling
+for both engines and cuts placed at random, the ladder leads (364 of
+400 breaks against 245; 0662-0663), so C's lead over the ladder on the
+midpoint breaks is the pooling's.
 
 ## 30. The second record under a blend (session 120)
 
