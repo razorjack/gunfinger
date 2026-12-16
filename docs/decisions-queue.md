@@ -454,7 +454,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   262-track library). The two stores are the same size (27 MB at 262
   tracks under all four front ends; 3.8 GB at the collection's size for
   version 0's and refined points) and cost the same to build (the
-  refinement adds two parabolas per point; 5.6 CPU seconds per file for
+  refinement adds two parabolas per point; 5.9 CPU seconds per file for
   the pair, 0654). The pair's true hits compose almost multiplicatively
   with pooled-3's (0651: +43.6% at the half-bin speeds, +59.5% under the
   high-pass against the base), though one registered bar failed (the 2
@@ -469,6 +469,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   registration a later session needs is in 0655. A shorter frame for the
   upper octaves (0654) would change the points, so it too would need a
   store of its own and a screening first.
+- **State (08:35).** The night's orchestrating thread started this
+  store with build `work/bin/s123-b` (`work/night-2026-12-16/nas-store-pair.sh`,
+  log `work/night-2026-12-16/logs/nas-store-pair.log`). Whether it
+  replaces `peaks-nas-pooled3` for good, and the NAS-scale panel, stay
+  for the user.
 
 ## Decided
 

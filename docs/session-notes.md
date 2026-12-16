@@ -6159,7 +6159,14 @@ section 33, decisions queue item 15.
 5. For session 119: the pair is not a candidate tonight (AU3 failed,
    0651); what it would need is in 0655. Seeds 2230-2239 are unused; no
    panel was drawn, so the ledger gains nothing.
-6. For the next NAS store: decisions queue item 15 and 0655.
+6. The next NAS store is being built (the orchestrating thread took
+   0655's recommendation at 08:35): refined places on pooled-3, build
+   `work/bin/s123-b` (keep it), script
+   `work/night-2026-12-16/nas-store-pair.sh` (resumable), into
+   `work/invariant/peaks-nas-pooled-3-refined`, log
+   `work/night-2026-12-16/logs/nas-store-pair.log`. It serves the pair
+   and, with `--invariant-refined-records`, pooled-3 alone (0653); the
+   NAS-scale registration is in 0655, decisions queue item 15.
 
 ### Checks and reviews
 
