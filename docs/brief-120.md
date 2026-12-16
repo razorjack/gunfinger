@@ -151,3 +151,16 @@ Your final message: the bound from step 1, the design as built, each bar and its
   40: the arm is kept at 27. One speed (-5%, the first of session 114's
   two) keeps the panel at 2,562 queries per run, so that four runs fit
   the night.
+- D9 (running, 03:26). `work/s120/panel.sh` in tmux session
+  `s120-panel` on build `s120-c` (`0f3ac76`): queue 1 the base then
+  version 1 with the option, queue 2 the same without it; logs in
+  `work/s120/logs/` (`queue.log`, `panel-*.log`). Of the 427 blends'
+  partners, 117 could not be beatmatched within 10% and play plain in
+  the beatmatched conditions (the render log's 351 lines over three
+  levels). With the option off, a report of session 114's pilot (16
+  queries) equals build `s114-final`'s apart from timings and the
+  render paths' work directory (`work/s120/identity/`).
+- D10 (step 4). Not done: the second pass is wired into the panel only,
+  and wiring it into `mixes` and `invariant-nas scan`, with a review
+  before the runs, does not fit after the panel's runs (about 04:45).
+  Session 119 or a later session can take it if the panel's bars pass.
