@@ -54,7 +54,7 @@ SPEEDS = [-3.31, 3.0]
 HALF_BIN_SPEED = -3.31
 RULES = ['U', 'A58', 'own']
 # The registration's numbers (brief 115, "The registration").
-REGISTERED_SHA256 = None
+REGISTERED_SHA256 = '839872ce1ae56b4e75389d6688aebead3d5ad567331ef65f6fda0f1bd9770842'
 REGISTERED = {'quota': 40, 'own': 128,
               'rule': 'confident: 128 hits in 3 windows; possible: 123 hits'}
 # The shared panels' development halves: queries with the played file

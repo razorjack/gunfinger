@@ -302,6 +302,17 @@ Rests on: 200 present and 300 absent recordings in 500 clusters, none
 used as a query before (by `exposed-115.json`); the shared panels' 22
 recordings in nine families (seen).
 
+### The drawn panel (before any of its queries was searched)
+
+`refined_panel.py draw --seed 2150 --present 200 --absent 300 --exposed
+.../exposed-115.json`, run once at 03:08:
+`work/s115/panels/s115-panel-seed-2150.json`, SHA-256
+`839872ce1ae56b4e75389d6688aebead3d5ad567331ef65f6fda0f1bd9770842`
+(written into `refined_panel.py` as `REGISTERED_SHA256`): 500
+recordings in 500 clusters, 344 files left out, 10,000 queries. No
+drawn cluster, member or partner is in `exposed-115.json`, and none is
+in the panels sessions 116 and 120 had written by then.
+
 ## Running now
 
 - 02:45 `tmux s115-check`: `work/s115/check.sh`, the base on build
