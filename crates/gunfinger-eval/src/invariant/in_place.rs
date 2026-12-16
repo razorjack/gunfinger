@@ -153,7 +153,7 @@ impl OtherRecords<'_> {
     /// The current record of each asset; a file without one is left out,
     /// and the index beside the ladder's then refuses it by name.
     fn load(self) -> Vec<PeakRecord> {
-        let profile = variant::profile().id();
+        let profile = super::records_id();
         self.assets
             .iter()
             .filter_map(|asset| self.store.load_under(asset, &profile).ok())

@@ -98,6 +98,14 @@ pub struct SearchOptions {
     /// variant's directory.
     #[arg(long, global = true, value_name = "NAMES")]
     pub invariant_front_end: Option<String>,
+    /// With --engine invariant, invariant-nas or invariant-stats: read the
+    /// chosen profile's event points from the records of its refined twin
+    /// (`refined` with the same front end and design) in
+    /// --invariant-peaks-dir or --collection-peaks-dir, each place read as
+    /// its whole step and bin (brief 123). The profile must not refine its
+    /// own points. Detections are those of the profile's own store.
+    #[arg(long, global = true)]
+    pub invariant_refined_records: bool,
     /// With --engine invariant or invariant-nas: measure under this rule (`HITS` or
     /// `HITS,POSSIBLE`, in 3 windows) in place of the registered one, as
     /// a variant's rule derived again from the calibration set, or under

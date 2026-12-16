@@ -66,7 +66,7 @@ impl Collection {
             .filter(|asset| !stood_for.contains(&asset.path))
             .cloned()
             .collect();
-        check_front_end(&store, &indexed, &variant::profile().id())?;
+        check_front_end(&store, &indexed, &super::records_id())?;
         Ok(Collection {
             name,
             ladder,
@@ -108,7 +108,7 @@ impl Collection {
             .iter()
             .map(|asset| (asset.path.as_str(), asset))
             .collect();
-        let profile_id = variant::profile().id();
+        let profile_id = super::records_id();
         Ok(self
             .store
             .survey()
@@ -214,7 +214,7 @@ pub fn build(
         .iter()
         .filter(|asset| !excluded.contains(&prefixed(&asset.path)))
         .collect();
-    let profile_id = variant::profile().id();
+    let profile_id = super::records_id();
     let mut missing = Vec::new();
     let mut loaded_records = 0;
     for batch in wanted.chunks(RECORDS_AT_ONCE) {

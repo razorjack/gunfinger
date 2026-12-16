@@ -605,13 +605,34 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
 }
 
 /// Makes the invariant variant and rule the options name this process's
-/// (`invariant::variant`); without them nothing is chosen. A command
-/// levels the engine's detections when it runs or reads them under
+/// (`invariant::variant`); without them nothing is chosen. Detections are
+/// levelled where `levels_invariant_detections` says so.
+fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), String> {
+    let levels = if levels_invariant_detections(harness, command) {
+        crate::invariant::variant::Levels::Detections
+    } else {
+        crate::invariant::variant::Levels::Nothing
+    };
+    let profile = match &harness.search.invariant_variant {
+        Some(names) => Some(crate::invariant::variant::profile_of(names)?),
+        None => None,
+    };
+    let rule = match &harness.search.invariant_rule {
+        Some(text) => Some(crate::invariant::variant::given_rule(text)?),
+        None => None,
+    };
+    if let Some(text) = &harness.search.invariant_speeds {
+        crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
+    }
+    crate::invariant::variant::choose(profile, rule, levels)
+}
+
+/// Whether the command levels the invariant engine's detections: under
 /// `--engine invariant` (not `query-cost`, which times searches), and
 /// `invariant-nas` when it sweeps, scans or searches a panel with its own
 /// engine (not `--render-only`).
-fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), String> {
-    let levels = match command {
+fn levels_invariant_detections(harness: &Harness, command: &Command) -> bool {
+    match command {
         Command::InvariantNas(args) => matches!(
             args.run,
             invariant_scale::Run::Sweep { .. }
@@ -623,35 +644,23 @@ fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), 
                 }
         ),
         _ => harness.search.engine == Engine::Invariant && command.name() != "query-cost",
-    };
-    let levels = if levels {
-        crate::invariant::variant::Levels::Detections
-    } else {
-        crate::invariant::variant::Levels::Nothing
-    };
-    let design = match &harness.search.invariant_variant {
-        Some(names) => Some(crate::invariant::variant::design(names)?),
-        None => None,
-    };
-    let rule = match &harness.search.invariant_rule {
-        Some(text) => Some(crate::invariant::variant::given_rule(text)?),
-        None => None,
-    };
-    if let Some(text) = &harness.search.invariant_speeds {
-        crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
     }
-    crate::invariant::variant::choose(design, rule, levels)
 }
 
 /// The commands that take --invariant-front-end without --engine
-/// invariant (brief 121).
-const INVARIANT_FRONT_END_COMMANDS: [&str; 3] =
-    ["invariant-stats", "invariant-store", "event-density"];
+/// invariant (brief 121; `invariant-nas` from brief 123, so that a store
+/// of the collection under another front end can be read).
+const INVARIANT_FRONT_END_COMMANDS: [&str; 4] = [
+    "invariant-stats",
+    "invariant-store",
+    "event-density",
+    "invariant-nas",
+];
 
 /// With --invariant-front-end, makes the front end it names the one this
 /// process's invariant commands use (`invariant::front_end`). A command
-/// under `--engine invariant` other than `query-cost` levels detections,
-/// and a front end has no rule of its own, so it needs --invariant-rule.
+/// that levels detections needs --invariant-rule, since a front end has
+/// no rule of its own.
 fn choose_front_end(harness: &Harness, command: &Command) -> Result<(), String> {
     let Some(names) = &harness.search.invariant_front_end else {
         return Ok(());
@@ -663,12 +672,35 @@ fn choose_front_end(harness: &Harness, command: &Command) -> Result<(), String> 
             listed(&INVARIANT_FRONT_END_COMMANDS)
         ));
     }
-    if invariant && command.name() != "query-cost" && harness.search.invariant_rule.is_none() {
+    if levels_invariant_detections(harness, command) && harness.search.invariant_rule.is_none() {
         return Err(String::from(
             "a front end has no rule of its own: give --invariant-rule",
         ));
     }
-    crate::invariant::front_end::choose(names)
+    crate::invariant::front_end::choose(names)?;
+    crate::invariant::front_end::check(&crate::invariant::variant::profile())
+}
+
+/// The commands that read the invariant engine's stored event points
+/// without --engine invariant.
+const REFINED_RECORDS_COMMANDS: [&str; 2] = ["invariant-stats", "invariant-nas"];
+
+/// With --invariant-refined-records, makes the commands read the chosen
+/// profile's event points from its refined twin's records (brief 123).
+/// Commands that write records or analyse audio alone refuse it.
+fn choose_refined_records(harness: &Harness, command: &Command) -> Result<(), String> {
+    if !harness.search.invariant_refined_records {
+        return Ok(());
+    }
+    let reads = harness.search.engine == Engine::Invariant
+        || REFINED_RECORDS_COMMANDS.contains(&command.name());
+    if !reads || command.name() == "invariant-store" {
+        return Err(format!(
+            "--invariant-refined-records needs --engine invariant, or one of {}",
+            listed(&REFINED_RECORDS_COMMANDS)
+        ));
+    }
+    crate::invariant::front_end::choose_refined_records(&crate::invariant::variant::profile())
 }
 
 /// `a, b and c`.
@@ -705,6 +737,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     check_global_options(harness, &command)?;
     choose_invariant_variant(harness, &command)?;
     choose_front_end(harness, &command)?;
+    choose_refined_records(harness, &command)?;
     choose_ladder_count(harness, &command)?;
     if harness.search.positions {
         crate::positions::write();

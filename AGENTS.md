@@ -126,7 +126,9 @@ written from Six & Leman (2014) and Six (2021) and kept in the tree
 while it is measured; the product CLI does not use it.
 `invariant::profile` holds its front-end parameters, `transform` is a
 constant-Q transform (Brown & Puckette's kernels on the core's FFT),
-`events` picks event points (the maxima of tiles, refined once), `hash`
+`events` picks event points (the maxima of tiles, refined once; with
+`profile::Refinement::Parabola`, opt-in as `refined`, placed below a bin
+and a step, in a store of their own; briefs 101 and 104), `hash`
 makes triplets of an anchor and its partners and packs each into a hash
 that a change of speed leaves alone (its `Design`, a value of the
 profile outside the records' identifier, holds version 0's choices,
@@ -267,10 +269,9 @@ reads the invariant mixes reports written with the same options);
 files invariant records for `shared`.
 `invariant-nas` (`commands/invariant_scale.rs`, `invariant::scale`)
 runs the invariant engine at the size of the other library by the
-padding protocol (ADR 0014), reading the collection's store of the
-engine's event points (`--collection-peaks-dir`; a store of another
-front end, such as session 104's refined store, is refused,
-`scale::check_front_end`): `stats`, `sweep`, `scan`, `cost` and
+padding protocol (ADR 0014), reading the collection's store of the chosen
+profile's event points (`--collection-peaks-dir`; a store of the other
+front end is refused, `scale::check_front_end`): `stats`, `sweep`, `scan`, `cost` and
 `specificity` (`invariant::specificity`: how many values of the hash
 the postings use, how they crowd, its entropy, beside the ladder's pair
 hash from its saved index; brief 96).

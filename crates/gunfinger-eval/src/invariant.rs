@@ -284,11 +284,17 @@ pub enum Recheck {
     SourceUnchanged,
 }
 
+/// The identifier of the records the commands read: the chosen profile's,
+/// or its refined twin's under `--invariant-refined-records`
+/// (`front_end::records_id`).
+pub fn records_id() -> String {
+    front_end::records_id(&variant::profile())
+}
+
 /// The store's records of the library, every file's: a store that lacks
 /// some would lower every count measured on it.
 pub fn records(library: &Library, store: &PeakStore) -> Result<Vec<PeakRecord>, String> {
-    let (records, problems) =
-        load_records_under(library, store, &variant::profile().id(), &BTreeSet::new());
+    let (records, problems) = load_records_under(library, store, &records_id(), &BTreeSet::new());
     match problems.first() {
         Some(first) => Err(format!(
             "{} lacks current records of {} library files ({first}); run `invariant-store` first",
