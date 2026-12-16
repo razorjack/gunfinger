@@ -1068,6 +1068,97 @@ It would carry the engine's confident detections of unresolved files:
 20 inside the range against the ladder's 4 (4 shared), in 3 clusters,
 among them a minimix of the played track's EP.
 
+## 25. Finer places on new recordings, under the union (session 115)
+
+The listening of 2026-12-15 made the pair that failed `refined` at NAS
+scale (§16) a documented relation, so the variant was registered again,
+on new recordings (0570, 0571). Session 115 restored its code on the
+tree of sessions 107-114, reproduced session 106's seen NAS sweep
+exactly and left the base's search unchanged, then searched 500
+recordings of the collection that no panel had used (200 present, 300
+with the whole cluster left out), 20 queries each, with the base
+`query-dense+quota-40` and the candidate on the same renders, both under
+the union "A58 or T3-44" at quota 40 (0572).
+
+Finer places do what §14 and §16 said, on new recordings and in answers,
+not only in hits: under six of the eight damaged conditions the
+candidate answers more queries played at a half-bin speed (+91 net of
+1,800 at -3.31%; the needle skip and pitch ride do not move), and
+almost nothing changes at a nearly whole-bin speed (+5 at +3%). 0442 gave the likely mechanism, not tested here: refined differences
+stay in their class when a half-bin shift moves a whole-bin difference
+across a rounding edge. No clean answer was
+lost, no related version was added, and the shared panels' related
+versions fell under the union (117 against 124).
+
+The variant failed on one bar, by design strict: the candidate made 8
+confident unresolved query-file pairs that the base did not, though the
+base made 10 the candidate did not, and every one of the 8 is a file
+pair the base also reports on other queries of the same recording (an
+Archive VIP, a halftime edit of Dead Limit, an extended mix of Energy).
+On these recordings the candidate traded unresolved pairs rather than
+adding relations; the panel does not show what caused each change. Under the registration
+the code left the tree again (`fae87cb`); its commits are `3c66ca3`
+(on today's tree) and `f994921`. At quota 20 the same comparison
+against version 1 gave +83 damaged answers with the same pattern
+(0573). The bar was one-sided, counting the pairs a change adds and not
+those it drops, so two systems with one error rate could each fail it
+against the other (0574). Session 121's pooled-3 corrects another error
+of the same front end (the time grid's phase, worst in the top octave); the two together,
+under a two-sided count of unresolved file pairs, are the next
+registration.
+
+## 26. Evidence across a break in a play, and the phase of the windows (session 116)
+
+The papers chain matches along one line per alignment and say nothing
+about a play that jumps: a needle skip, a cue jump, a loop or an edit
+moves the reference offset once inside a play. The invariant engine
+inherits the ladder's chains (`search/chains.rs`), which link lines
+predicting the same reference time and drop chains of one line, and the
+union counts windows per chain; a 30 s excerpt skipped at 15 s splits
+into two chains of two windows each, and none passes (0307, 0561).
+Session 116 left the chains and the rule alone and measured two
+additions offline, from the lines written before chaining
+(`--break-lines`, above a floor of 5 scaled hits) and from a second search of the same fingerprints on
+windows moved 5 s (`--second-grid`); `scripts/analysis/breaks.py`
+applies them.
+
+The pooled rule looks, for a file no confident detection covers there,
+for two segments of linked lines in consecutive windows, two windows or
+more each, the second starting in the first's last window or the next
+and after it in query time, with one jump of reference time between
+them. Both mappings are kept and no speed is fitted through the jump.
+Its settings came from a pilot of seen recordings (0580): the adviser's
+gap (5 s), slope tolerance (0.004) and sides (20 scaled hits each,
+lines of 5 or more), a jump of 0.5 to 30 reference seconds (from 4 to
+60 s the chance null did not change, and the cue jumps need more than
+4 s), 79 scaled hits over three distinct windows (twice the strongest
+pair of a file not named on the intact play of the same recording), a
+shared window counted once, and reference time replayed by a jump back
+discounted. One-line sides would answer skips near either end of the
+excerpt but let chance files through, and were not taken.
+
+On 423 new recordings at NAS scale (0582, 0583) the pooled rule held
+every registered bar at quota 40 and version 1: 95 of 100 midpoint
+needle skips at quota 40 (U 0, the ladder 25), 94 of 100 cue jumps of
+64 beats, 77 of 100 loops and +45.5 points on skips back at 12 and
+18 s, with no answer lost and no file named that U does not name on the
+same recording's control. The pairs it adds of other files are all on
+the relatives arm, of files the base names on the intact play. It adds
+nothing on skips forward near either end, where one side lies in a
+single window (U answers 38 and 7 of 100 there, the ladder all).
+
+The moved grid answers those instead (99 of 100 at 9 and at 21 s) and
+most short jumps, because one side long enough to fill three windows
+of the moved grid passes the union alone; it costs a second search.
+It failed its error bar on the pilot (3 files at quota 40, 2 at
+version 1) and on new recordings (one file per configuration): on an intact play, the moved grid gives a relative
+of the played track a third window. On brief plays alone it recovers
+12-15% of misses (0580). It is not a candidate.
+
+The ladder misses many of the same skips; its saved detections show
+two two-window detections of one file of the played cluster reaching
+240 hits on 55 of its 75 missed midpoint skips, an upper bound for the
+same pooling there (0583). Nothing in the ladder changed.
 ## 27. Which triplets the reference keeps, under equalisers and filters (session 117)
 
 A 1 kHz high-pass leaves the engine about 17% of its clean true hits
@@ -1119,6 +1210,209 @@ need more matching candidates above the filter, from steadier event
 points in the top octave (session 115's refined points are one test)
 or a band above 3.5 kHz, which needs a new store of event points. For
 the bass kill, a choice of low partners that survives a shelf.
+## 28. The invariant engine first, the ladder on the rungs it names (session 118)
+
+The ladder analyses and searches a query on 82 rungs; at NAS scale,
+by a linear model, 99.7% of its search's CPU grows with the number of
+rungs (0600), so a
+first engine that says which rungs matter in each window could cut it in
+proportion, while the ladder's own rule decides every answer. Session
+118 ran the invariant engine first (version 1's dense query at quota 40
+under the union, over the ladder's range) and gave the ladder, per 10 s
+window, the nearest rung to each confident detection's speed and 3
+either side on both ladders, in the restricted windows (counted ones inside a run of
+counted windows) within three windows of that detection's counted
+windows (a spread fitted on the seen development mixes, 0601); every
+other window, and the edges of every counted run, took every rung; a
+file the invariant engine proposed that the restricted search did not
+confirm had its restricted windows searched again on every rung (brief
+118, D2-D5).
+
+The ladder kept its answers: every confident play on the development
+mixes at NAS scale (118), at 262 tracks (37) and on 64 new generated
+mixes (651), at least 99.77% of the confident seconds and nothing added
+(0603, 0604). Most seconds lost are play starts where the invariant
+engine names the incoming record later than the ladder, or holds a play
+the ladder splits at several speeds at one speed outside the margin;
+the rest are a segment's end and both ends of a Dead Fall play at 262
+tracks. With every rung chosen the fresh mixes' report was the full
+ladder's byte for byte (a scan's, apart from wall time).
+
+The schedule kept 37.9% of the window-rungs on the first search, the
+restricted ladder cost 41.4% of the full search, and the invariant
+search added 30% (its analysis at most 5%): 75.8% in all by the
+registered charge, failing the
+registered 75% and the session's 50% (0603, 0605). With version 1
+(quota 20) as the first pass the cascade cost 61%. At 262 tracks the process CPU differed little (shared CPUs;
+the cause was not measured). Cold, with the invariant index built from its store as the
+harness does, the cascade cost about twice the ladder alone, and both
+indexes must sit in memory. The schedule left the tree (`bb5ae19` holds
+it). A cheaper first pass, or one that names fewer rungs per window
+(the margin of 3 rungs gives up to 14 rungs per detection), would be a new
+registration on data these runs did not use.
+
+## 29. The changes that passed, composed and measured beside the ladder (session 119)
+
+Of the night's changes, two had passed their own registered bars:
+pooling across one break (session 116: two segments of lines on either
+side of a skip, a cue jump or a loop, counted together when each side
+and their total reach their settings, 79 and 20 scaled hits) and quota
+40's own rule, A40 or T3-36 (session 122). Refined event points (115),
+the triplet selection (117), the cascade on named rungs (118) and the
+second record (120) had not, and stayed out (0610). Pooling entered the
+harness, opt-in, as `--pool-breaks`; on 183,134 decisions it decided as
+`breaks.py` does, after a fix that makes its sums follow Python's
+compensated summation at a rounding's distance from the threshold
+(0612). `--invariant-rule a40-or-t3-36` names the rule.
+
+The composition C (quota 40, A40 or T3-36, pooling) was registered
+against quota 40 under the union and run once on 485 new recordings at
+NAS scale (0611, 0613). Every gain held: 483 answers gained across the
+150 clusters and none lost, 146, 142 and 133 of 150 midpoint skips,
+cue jumps and loops (pooling), and 69 damaged answers from the rule.
+C answered 1,580 of 2,100 present-arm queries against the ladder's
+1,394, but the three midpoint breaks carry that total (+215): without
+them C trails by 29, and the same 2 s skip at 15 s and at 9 s gives
+each engine 205 of 300. The conditions and their weights are the
+panel's, so the total says nothing about ordinary mixes. C failed one
+bar as registered: pooling named Concord Dawn - Morning Light's ChaseR
+Bootleg on the loop, a pair with no measured record of shared audio,
+which the base already names on the same recording's blend at -6 dB.
+Read per query-file detection, as the scorer was frozen, the pair is
+new and K4 fails; read as recording-file pairs, as the registration's
+words also allow, it is not. The rule alone added no pair without a
+record. On whole mixes C found what the union finds and one play more,
+and no wrong entry; the ladder still found five short plays it missed
+(0614).
+
+Accepting C's confident answers first and leaving the rest to the
+ladder would keep the ladder's leads (high-pass, broadcast, the skip at
+9 s) and add C's: 1,813 of 2,100 on the panel, 6 blends lost where C
+names only the partner, at a charge of 31.5-38.7% of the ladder on the
+development mixes and 53-56% on harder material (0615). The first pass
+alone costs 31% of the ladder, so this does not meet decisions queue
+item 15's criterion. The next research base is quota 40 under A40 or
+T3-36 without pooling, both kept opt-in; whether pooling joins it, for
+its 414 break answers against 15 more relatives' pairs, is the user's
+choice (0616). The ladder's own errors on the absent and relatives arms
+are measured in 0617.
+
+## 30. The second record under a blend (session 120)
+
+Under a blend the invariant engine keeps a sixth of a record's true
+hits (0340, 0411, 0441), and the quieter record is where both engines
+miss most. An anchor's partners are the two loudest event points of its
+box, so under a blend they are often the louder record's. Once the
+first record is found with its place and speed, its own event points
+are in the store: mapped into the query and taken out, they free those
+partner slots, and the triplets formed again from what remains can be
+searched by themselves. Neither the store nor the audio changes, which
+is how this differs from the ladder's `--second-records` (a second
+record of a file in the index, 0288-0289) and from `identify --under`
+(the first record's audio taken out of the query, ADR 0025, 0283-0284).
+
+At the true places, on the screening's seen blends, taking the louder
+record's points out raised the quieter record's true hits by 18% at
+0 dB, 35% at -6 dB and 51% at -10 dB, at a cost of 2-8% of its own
+found points; it cannot bring back a maximum the louder record hides,
+and only 37%, 21% and 14% of the quieter record's points survive as
+maxima at those levels (0620). As built, the second pass maps a
+confident detection's stored points through each window's own line of
+its chain (turntable lines shift the bins, key-locked lines do not),
+marks the query points within 2 steps and 1 bin, forms the triplets
+again without them, searches only the windows whose triplets changed,
+and levels its detections by themselves under the same rule; its own
+file is left out, and other uploads of it count as the first record
+again.
+
+On 427 new recordings at NAS scale (0621, 0622) it failed its gain on
+the registered primary, the base (quota 40 under the union): both
+records of an equal-level blend were found in 4 more of 200 queries
+(bar 8), and in 6 more of 600 over 0, -6 and -10 dB (bar 10). Version 1
+under the union, the secondary, passed every bar (14 and 23, in 14
+pairs). Neither changed a first-pass answer or added a wrong or related
+detection in any arm, including after a wrong or related first record.
+Version 1's first pass also finds more of each blend than the base's
+(the louder record in 39 and 36 of 100 equal-level blends against 28
+and 28), which an inference from 0441 explains: under a blend the
+base's true hits are 1.42 times version 1's while its rule asks for
+twice as many.
+The bound overstated the gain because it took every quieter record at
+the louder record's true place: the second pass runs only where the
+first pass is confident of a played record, which at 0 dB is the
+louder record in 28 of 100 blends and either record in 54 and 61, and
+where it runs the quieter record usually has too few hits to begin
+with. On the three development mixes (seen), under the base, it identified no
+track the first pass missed, moved one play's start or end per mix by
+1.5-17.6 s (and two more by under a second), and added 11-18 s of two
+records at once per mix. Its one entry that the slot scoring counts as
+wrong continues the first pass's play of the same recording, where the
+tracklist's note puts the outgoing record (0623). The code left
+the tree (it is in `3cb5bbe`); the panel's partner of its own arm stays
+in the harness.
+
+## 32. The acceptance rule derived again after the listening (session 122)
+
+The union "A58 or T3-44" took two of its numbers from one pair: T3's
+setting of 44 from a strongest stranger of 38 (0485) and the rejection
+of two-window rules from windows of 41 and 36 (0481), both Bullet Time
+(Maldini VIP) [CUT] found by a query of The Nine. The listening of
+2026-12-15 found that the two share audio (`different`), as do Karma
+Sutra and Hazey Bass. Session 122 labelled every saved NAS-scale
+detection again with the present verdicts, same titles and clusters
+(sessions 109, 114 and 120's panels, 15,164 queries of 967 recordings,
+and session 108's classed sets), counting as a stranger only a
+detection of no known relation with no record of shared audio: no
+pair of session 86's at any coverage, and under 60 ladder hits on the
+same file and query (0640).
+
+Without that pair the strangers fall apart by quota. Version 1's
+strongest reaches 42 scaled hits in T3 (Ricky Force ft. Mecca - Risen
+found Blame - Sith, windows 18, 11 and 13, on a control query of
+session 109's present arm), which 0485 never read: the union's T3-44
+lies 5% above it. Quota 40's strongest reaches 28 (Ed Rush & Optical
+- Funktion found its Marky & Bungle remix, a NAS sweep) and 24 on the
+panels (the same Risen and Sith pair, 48 hits against version 1's
+42). A stranger's hits grow far less than twice when the quota
+doubles (1.14 times on that pair), while true hits grow 1.5-1.7
+times (0452), so dividing by the quota roughly halves quota 40's
+strangers and throws away most of its gain. Two
+windows remain unsafe for version 1 (a blend of Nurve - Colour Red
+found ArQer - Graveyard with 33 and 30) and reach 17 for quota 40.
+
+0485's procedure applied again (S = ceil(M x g), g the jump of the
+pooled maximum when data were last added, here 42 / 33 for version
+1, used for both quotas) gives version 1 A54 alone, which would lose
+4.7% of the union's answers, and quota 40 A40 or T3-36: 80 hits in 3 windows, or at
+least 3 windows of at least 10 hits summing to 72 (0641). On the seen
+panels quota 40 under it names no stranger and gains 110 damaged
+answers over the union (74 clusters); every added group (d) detection
+is a recorded relative on a relatives arm, with 2 absent queries of a
+documented relative (group (c)). At 262 tracks it answers 64 more
+`robust` queries, and on session 105's shared panels, built to hold
+relatives, it names a related version on 181 of 419 queries against
+the union's 124 (the ladder 105). In this form the threshold already rises more slowly than
+the quota (1.4 times for A, 1.6 times for T3 in raw hits), so no
+other form was needed. Version 1 keeps the union, whose margin the
+record no longer supports; raising it would lose answers.
+
+Registered before any query was searched (0642) and run once on 777
+recordings (150 present, 600 absent with the cluster removed, 27
+relatives; 772 never queried before), quota 40 under A40 or T3-36 met every
+bar against the union on the same renders (0643): 61 more right
+damaged queries in 50 clusters (high-pass +26, clipping +14, noise +8,
+blends +7 and +6), none lost, no new unresolved confident detection
+outside the relatives arm, and 10 more queries naming a relative, all
+recorded relatives of the left-out recording. With its own rule quota
+40 passes version 1 on the same renders (676 against 659 of 1,050),
+where under the union it trailed by 44. Version 1's strangers whose
+titles name no relation again reached 41 against its T3-44; an
+unrecorded pair of two mixes of one track (Ilk - The Heather) reached
+113, confident under the union already. The outcome (0644): quota 40 takes A40
+or T3-36; version 1 keeps the union as the comparator, with a margin
+the record no longer supports; the new detections are recorded
+relatives, which session 119's criterion has to rule on.
+
 
 ## 33. Refined places with pooled steps, and one store for both readings (session 123)
 

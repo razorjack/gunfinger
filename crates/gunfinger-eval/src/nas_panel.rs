@@ -64,6 +64,13 @@ pub struct PanelExcerpt {
 pub struct Partner {
     pub asset: String,
     pub start_seconds: f64,
+    /// The partner's own arm when it differs from the excerpt's (brief
+    /// 120: a blend with one of its two records left out), with its
+    /// cluster, checked as an excerpt's is.
+    #[serde(default)]
+    pub arm: Option<Arm>,
+    #[serde(default)]
+    pub cluster_members: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -116,7 +123,45 @@ pub enum Condition {
     Turntable {
         percent: i32,
     },
+    /// The needle jumps `seconds` of output forward (or back, when
+    /// negative) at `at` seconds into the excerpt (brief 116).
+    Skip {
+        seconds: i32,
+        at: u32,
+    },
+    /// A cue jump of `beats` beats of `BEAT_SECONDS` forward or back at
+    /// `at` seconds.
+    Cue {
+        beats: i32,
+        at: u32,
+    },
+    /// The `beats` beats before `at` seconds played `times` times in all,
+    /// then the play goes on from `at`.
+    Loop {
+        beats: u32,
+        times: u32,
+        at: u32,
+    },
+    /// A play of `seconds` seconds placed in silence of the excerpt's
+    /// length, at an offset under one window drawn from the panel's seed
+    /// and the excerpt (`brief_offset`).
+    Brief {
+        seconds: u32,
+    },
+    /// The excerpt up to `at` seconds, then the partner from its start
+    /// at the same speed, unmatched: a cut to another record.
+    Cut {
+        at: u32,
+    },
 }
+
+/// A beat at 174 beats per minute, a drum & bass tempo, in seconds of
+/// output: cue jumps and loops are counted in it.
+pub const BEAT_SECONDS: f64 = 60.0 / 174.0;
+
+/// The longest brief play: one that fits whole after an offset of up to a
+/// window (`brief_offset`).
+const MOST_BRIEF_SECONDS: u32 = 20;
 
 impl Condition {
     pub fn parse(name: &str) -> Result<Condition, String> {
@@ -131,6 +176,32 @@ impl Condition {
                 .filter(|number| number.starts_with(['+', '-']))
                 .and_then(|number| number.parse().ok())
                 .filter(|&percent: &i32| percent != 0)
+        };
+        let at = |rest: &str, unit: &str| -> Option<(i32, u32)> {
+            let (amount, at) = rest.split_once(unit)?;
+            let at = at.strip_prefix("-at")?.strip_suffix('s')?.parse().ok()?;
+            let amount = amount
+                .starts_with(['+', '-'])
+                .then(|| amount.parse().ok())??;
+            (amount != 0 && at > 0 && f64::from(at) < EXCERPT_SECONDS).then_some((amount, at))
+        };
+        let looped = |rest: &str| -> Option<Condition> {
+            let (beats, rest) = rest.split_once("bx")?;
+            let (times, at) = rest.split_once("-at")?;
+            let condition = Condition::Loop {
+                beats: beats.parse().ok()?,
+                times: times.parse().ok()?,
+                at: at.strip_suffix('s')?.parse().ok()?,
+            };
+            let Condition::Loop { beats, times, at } = condition else {
+                return None;
+            };
+            let length = f64::from(beats) * BEAT_SECONDS;
+            (beats > 0
+                && times > 1
+                && length <= f64::from(at)
+                && f64::from(at) + f64::from(times - 1) * length < EXCERPT_SECONDS)
+                .then_some(condition)
         };
         let parsed = match name {
             "control" => Some(Condition::Control),
@@ -154,11 +225,39 @@ impl Condition {
                     level("pink-noise-snr-", "db").map(|snr_db| Condition::PinkNoise { snr_db })
                 })
                 .or_else(|| percent("key-lock").map(|percent| Condition::KeyLock { percent }))
-                .or_else(|| percent("speed").map(|percent| Condition::Turntable { percent })),
+                .or_else(|| percent("speed").map(|percent| Condition::Turntable { percent }))
+                // A jump back lands inside the excerpt's render.
+                .or_else(|| {
+                    name.strip_prefix("skip")
+                        .and_then(|rest| at(rest, "s"))
+                        .filter(|&(seconds, at)| -seconds <= at as i32)
+                        .map(|(seconds, at)| Condition::Skip { seconds, at })
+                })
+                .or_else(|| {
+                    name.strip_prefix("cue")
+                        .and_then(|rest| at(rest, "b"))
+                        .filter(|&(beats, at)| -f64::from(beats) * BEAT_SECONDS <= f64::from(at))
+                        .map(|(beats, at)| Condition::Cue { beats, at })
+                })
+                .or_else(|| name.strip_prefix("loop").and_then(looped))
+                .or_else(|| {
+                    name.strip_prefix("cut-at")
+                        .and_then(|rest| rest.strip_suffix('s'))
+                        .and_then(|at| at.parse().ok())
+                        .filter(|&at: &u32| at > 0 && f64::from(at) < EXCERPT_SECONDS)
+                        .map(|at| Condition::Cut { at })
+                })
+                .or_else(|| {
+                    name.strip_prefix("brief")
+                        .and_then(|rest| rest.strip_suffix('s'))
+                        .and_then(|seconds| seconds.parse().ok())
+                        .filter(|&seconds: &u32| (1..=MOST_BRIEF_SECONDS).contains(&seconds))
+                        .map(|seconds| Condition::Brief { seconds })
+                }),
         };
         parsed.ok_or_else(|| {
             format!(
-                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names)"
+                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116)"
             )
         })
     }
@@ -179,6 +278,35 @@ impl Condition {
             Condition::NeedleSkip => String::from("needle-skip-2s"),
             Condition::KeyLock { percent } => format!("key-lock{percent:+}pct"),
             Condition::Turntable { percent } => format!("speed{percent:+}pct"),
+            Condition::Skip { seconds, at } => format!("skip{seconds:+}s-at{at}s"),
+            Condition::Cue { beats, at } => format!("cue{beats:+}b-at{at}s"),
+            Condition::Loop { beats, times, at } => format!("loop{beats}bx{times}-at{at}s"),
+            Condition::Brief { seconds } => format!("brief{seconds}s"),
+            Condition::Cut { at } => format!("cut-at{at}s"),
+        }
+    }
+
+    /// For the conditions that cut and join the record (brief 116): the
+    /// stretches of a longer render, each its start and length in seconds
+    /// of output, that make the excerpt one after another.
+    fn spliced(self) -> Option<Vec<(f64, f64)>> {
+        let jump = |jump: f64, at: u32| {
+            let at = f64::from(at);
+            // Back past the render's start, the jump lands at its start.
+            vec![(0.0, at), ((at + jump).max(0.0), EXCERPT_SECONDS - at)]
+        };
+        match self {
+            Condition::Skip { seconds, at } => Some(jump(f64::from(seconds), at)),
+            Condition::Cue { beats, at } => Some(jump(f64::from(beats) * BEAT_SECONDS, at)),
+            Condition::Loop { beats, times, at } => {
+                let (at, length) = (f64::from(at), f64::from(beats) * BEAT_SECONDS);
+                let mut stretches = vec![(0.0, at)];
+                stretches.extend((1..times).map(|_| (at - length, length)));
+                let looped = f64::from(times - 1) * length;
+                stretches.push((at, EXCERPT_SECONDS - at - looped));
+                Some(stretches)
+            }
+            _ => None,
         }
     }
 
@@ -208,7 +336,7 @@ impl Condition {
     fn has_partner(self) -> bool {
         matches!(
             self,
-            Condition::Blend { .. } | Condition::Beatmatched { .. }
+            Condition::Blend { .. } | Condition::Beatmatched { .. } | Condition::Cut { .. }
         )
     }
 
@@ -331,42 +459,35 @@ impl Panel {
                     excerpt.number
                 ));
             }
-            if excerpt.arm.left_out() {
-                if !excerpt.cluster_members.contains(&excerpt.asset) {
-                    return Err(format!(
-                        "excerpt {position} ({:?}) lists no cluster holding its file",
-                        excerpt.arm
-                    ));
-                }
-                for member in &excerpt.cluster_members {
-                    if !member.starts_with(OTHER_LIBRARY_PREFIX) {
-                        return Err(format!(
-                            "excerpt {position} ({:?}) is of a cluster holding {member}, which is not the collection's and stays in the index",
-                            excerpt.arm
-                        ));
-                    }
-                    if indexed.contains(member) && !self.excluded.contains(member) {
-                        return Err(format!(
-                            "excerpt {position} ({:?}) is of a cluster whose file {member} the index keeps",
-                            excerpt.arm
-                        ));
-                    }
-                }
-            }
-            let mut files = vec![excerpt.asset.as_str()];
+            // Each file played, its arm, and the cluster checked with it: the
+            // excerpt's, and a partner's of its own arm.
+            let mut files = vec![(
+                excerpt.asset.as_str(),
+                excerpt.arm,
+                Some(excerpt.cluster_members.as_slice()),
+            )];
             match &excerpt.partner {
-                Some(partner) => files.push(&partner.asset),
+                Some(partner) => files.push(match partner.arm {
+                    Some(arm) => (
+                        partner.asset.as_str(),
+                        arm,
+                        Some(partner.cluster_members.as_slice()),
+                    ),
+                    None => (partner.asset.as_str(), excerpt.arm, None),
+                }),
                 None if blends => {
                     return Err(format!("excerpt {position} has no partner for the blend"));
                 }
                 None => {}
             }
-            for file in files {
+            for (file, arm, cluster) in files {
+                if let (true, Some(members)) = (arm.left_out(), cluster) {
+                    self.check_left_out(position, arm, file, members, indexed)?;
+                }
                 let left_out = self.excluded.contains(file);
-                if excerpt.arm.left_out() != left_out {
+                if arm.left_out() != left_out {
                     return Err(format!(
-                        "excerpt {position} ({:?}) plays {file}, which the index {}",
-                        excerpt.arm,
+                        "excerpt {position} ({arm:?}) plays {file}, which the index {}",
                         if left_out { "leaves out" } else { "keeps" }
                     ));
                 }
@@ -375,6 +496,36 @@ impl Panel {
                         "excerpt {position} plays {file}, which the collection does not index"
                     ));
                 }
+            }
+        }
+        Ok(())
+    }
+
+    /// Refuses a left-out cluster (`members`, holding `file`) that keeps a
+    /// file in the index.
+    fn check_left_out(
+        &self,
+        position: usize,
+        arm: Arm,
+        file: &str,
+        members: &[String],
+        indexed: &BTreeSet<String>,
+    ) -> Result<(), String> {
+        if !members.iter().any(|member| member == file) {
+            return Err(format!(
+                "excerpt {position} ({arm:?}) lists no cluster holding {file}"
+            ));
+        }
+        for member in members {
+            if !member.starts_with(OTHER_LIBRARY_PREFIX) {
+                return Err(format!(
+                    "excerpt {position} ({arm:?}) is of a cluster holding {member}, which is not the collection's and stays in the index"
+                ));
+            }
+            if indexed.contains(member) && !self.excluded.contains(member) {
+                return Err(format!(
+                    "excerpt {position} ({arm:?}) is of a cluster whose file {member} the index keeps"
+                ));
             }
         }
         Ok(())
@@ -448,7 +599,9 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
         sources.push(path);
     }
     let noise_seed = match render.condition {
-        Condition::PinkNoise { .. } => panel.seed.map(|seed| seed ^ ((render.excerpt as u64) << 8)),
+        Condition::PinkNoise { .. } | Condition::Brief { .. } => {
+            panel.seed.map(|seed| seed ^ ((render.excerpt as u64) << 8))
+        }
         _ => None,
     };
     let mut steps = format!(
@@ -460,6 +613,10 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
     );
     if let Some(seed) = noise_seed {
         steps.push_str(&format!(", noise seed {seed}"));
+    }
+    if matches!(render.condition, Condition::Brief { .. }) {
+        let offset = noise_seed.map(brief_offset);
+        steps.push_str(&format!(", placed at {offset:?} s"));
     }
     let recipe = Recipe::new(&sources, steps)?;
     render::once(&render.path, &recipe, || {
@@ -476,6 +633,26 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
                 let needed = EXCERPT_SECONDS * (speed + RAMP / 2.0) + 1.0;
                 let native = render_samples(&main, start, needed, Playback::Turntable(1.0), None)?;
                 ramp(&native, speed, speed + RAMP)
+            }
+            Condition::Brief { seconds } => {
+                let seed = noise_seed.ok_or("a brief play needs the panel's seed")?;
+                let play = render_samples(&main, start, f64::from(seconds), playback, None)?;
+                placed(&play, brief_offset(seed))
+            }
+            condition if condition.spliced().is_some() => {
+                let stretches = condition.spliced().unwrap_or_default();
+                let needed = stretches
+                    .iter()
+                    .map(|&(from, length)| from + length)
+                    .fold(0.0, f64::max);
+                let longer = render_samples(&main, start, needed, playback, None)?;
+                joined(&longer, &stretches).ok_or_else(|| {
+                    format!(
+                        "excerpt {} decodes too short for {}",
+                        render.excerpt,
+                        condition.name()
+                    )
+                })?
             }
             Condition::NeedleSkip => {
                 let longer =
@@ -508,7 +685,19 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
                 let partner = beatmatched_partner(&samples, (path, *start), speed, &label)?;
                 mixed(&samples, &partner, f64::from(partner_db))
             }
-            (Condition::Blend { .. } | Condition::Beatmatched { .. }, None) => {
+            (Condition::Cut { at }, Some((path, start))) => {
+                let at = f64::from(at);
+                let partner = render_samples(path, *start, EXCERPT_SECONDS - at, playback, None)?;
+                let rate = f64::from(render::RENDER_RATE);
+                let cut = ((at * rate).round() as usize).min(samples.len());
+                let mut samples = samples[..cut].to_vec();
+                samples.extend_from_slice(&partner);
+                samples
+            }
+            (
+                Condition::Blend { .. } | Condition::Beatmatched { .. } | Condition::Cut { .. },
+                None,
+            ) => {
                 return Err(format!(
                     "excerpt {} has no partner for the blend",
                     render.excerpt
@@ -518,6 +707,43 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
         };
         encode(&limited(samples), None, Encoding::Mp3(128), &render.path)
     })
+}
+
+/// Where a brief play starts in its excerpt, from the seed its render
+/// takes (the panel's seed and the excerpt): uniform under one window, to
+/// the millisecond.
+pub fn brief_offset(seed: u64) -> f64 {
+    let mut rng = Rng::new(seed ^ 0xb21e_f000);
+    (rng.unit() * 10_000.0).floor() / 1000.0
+}
+
+/// `play` placed `offset` seconds into silence of the excerpt's length,
+/// cut at its end.
+fn placed(play: &[f32], offset: f64) -> Vec<f32> {
+    let rate = f64::from(render::RENDER_RATE);
+    let length = (EXCERPT_SECONDS * rate).round() as usize;
+    let from = ((offset * rate).round() as usize).min(length);
+    let mut samples = vec![0.0; length];
+    let fits = play.len().min(length - from);
+    samples[from..from + fits].copy_from_slice(&play[..fits]);
+    samples
+}
+
+/// The `stretches` of `longer` (start and length in seconds) one after
+/// another; `None` when `longer` ends more than 0.5 s before a stretch
+/// does.
+fn joined(longer: &[f32], stretches: &[(f64, f64)]) -> Option<Vec<f32>> {
+    let rate = f64::from(render::RENDER_RATE);
+    let index = |seconds: f64| (seconds * rate).round() as usize;
+    let mut samples = Vec::new();
+    for &(from, length) in stretches {
+        let (start, end) = (index(from), index(from + length));
+        if end > longer.len() + index(0.5) {
+            return None;
+        }
+        samples.extend_from_slice(&longer[start.min(longer.len())..end.min(longer.len())]);
+    }
+    Some(samples)
 }
 
 /// What the run found the index to hold against the panel's file.
@@ -620,6 +846,9 @@ pub struct PanelQuery {
     pub search_seconds: f64,
     /// Every detection, strongest first, as the search returns them.
     pub detections: Vec<PanelDetection>,
+    /// With `--pool-breaks`: the pooled plays (`pool_breaks.rs`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pooled: Option<Vec<crate::pool_breaks::Pooled>>,
 }
 
 #[derive(Serialize)]
@@ -668,6 +897,7 @@ impl PanelQuery {
             render: render.path.display().to_string(),
             search_seconds,
             detections,
+            pooled: None,
         }
     }
 }
@@ -712,6 +942,8 @@ mod tests {
             partner: Some(Partner {
                 asset: partner.to_owned(),
                 start_seconds: 40.0,
+                arm: None,
+                cluster_members: Vec::new(),
             }),
             cluster_members: vec![asset.to_owned()],
         }
@@ -725,6 +957,94 @@ mod tests {
     const B: &str = "second-library/b.mp3";
     const C: &str = "second-library/c.mp3";
     const D: &str = "second-library/d.mp3";
+
+    #[test]
+    fn the_conditions_of_brief_116_read_back_their_names() {
+        for name in [
+            "skip+2s-at9s",
+            "skip-2s-at18s",
+            "cue+16b-at12s",
+            "cue-32b-at18s",
+            "loop8bx2-at15s",
+            "loop4bx4-at15s",
+            "brief12s",
+            "cut-at15s",
+        ] {
+            assert_eq!(Condition::parse(name).unwrap().name(), name);
+        }
+        for name in [
+            "skip2s-at9s",
+            "skip+0s-at9s",
+            "skip+2s-at30s",
+            "skip+2s-at0s",
+            "cue+16b",
+            "loop8bx1-at15s",
+            "loop64bx2-at15s",
+            "brief0s",
+            "brief21s",
+            "skip-20s-at12s",
+            "cue-64b-at15s",
+            "cut-at30s",
+        ] {
+            assert!(Condition::parse(name).is_err(), "{name}");
+        }
+    }
+
+    #[test]
+    fn a_splice_joins_its_stretches_into_the_excerpt() {
+        let stretches = |name| Condition::parse(name).unwrap().spliced().unwrap();
+        let total = |stretches: &[(f64, f64)]| stretches.iter().map(|s| s.1).sum::<f64>();
+
+        assert_eq!(stretches("skip+2s-at9s"), vec![(0.0, 9.0), (11.0, 21.0)]);
+        assert_eq!(stretches("skip-2s-at18s"), vec![(0.0, 18.0), (16.0, 12.0)]);
+        let cue = stretches("cue-32b-at15s");
+        assert!((cue[1].0 - (15.0 - 32.0 * BEAT_SECONDS)).abs() < 1e-9);
+        let looped = stretches("loop8bx2-at15s");
+        assert_eq!(looped.len(), 3);
+        assert!((looped[1].0 - (15.0 - 8.0 * BEAT_SECONDS)).abs() < 1e-9);
+        assert_eq!(looped[2].0, 15.0);
+        for name in [
+            "skip+2s-at9s",
+            "cue-32b-at15s",
+            "loop8bx2-at15s",
+            "loop4bx4-at15s",
+        ] {
+            assert!(
+                (total(&stretches(name)) - EXCERPT_SECONDS).abs() < 1e-9,
+                "{name}"
+            );
+        }
+        assert!(Condition::Control.spliced().is_none());
+        assert!(Condition::NeedleSkip.spliced().is_none());
+    }
+
+    #[test]
+    fn joined_stretches_take_their_samples_in_order() {
+        let rate = render::RENDER_RATE as usize;
+        let longer: Vec<f32> = (0..4 * rate).map(|i| (i / rate) as f32).collect();
+
+        let joined = joined(&longer, &[(0.0, 1.0), (2.0, 1.0), (1.0, 1.0)]).unwrap();
+
+        assert_eq!(joined.len(), 3 * rate);
+        assert_eq!((joined[0], joined[rate], joined[2 * rate]), (0.0, 2.0, 1.0));
+        assert!(super::joined(&longer, &[(3.0, 2.0)]).is_none());
+    }
+
+    #[test]
+    fn a_brief_play_sits_in_silence_at_its_offset() {
+        let rate = f64::from(render::RENDER_RATE);
+        let play = vec![1.0_f32; (12.0 * rate) as usize];
+        let offset = brief_offset(2160);
+
+        let samples = placed(&play, offset);
+
+        assert!((0.0..10.0).contains(&offset));
+        assert_eq!(samples.len(), (EXCERPT_SECONDS * rate) as usize);
+        let first = samples.iter().position(|&s| s != 0.0).unwrap();
+        assert_eq!(first, (offset * rate).round() as usize);
+        assert_eq!(samples.iter().filter(|&&s| s != 0.0).count(), play.len());
+        assert_ne!(brief_offset(2160), brief_offset(2161));
+    }
 
     #[test]
     fn conditions_read_back_their_names() {
@@ -977,6 +1297,29 @@ mod tests {
                 .unwrap_err()
                 .contains("lists no cluster")
         );
+    }
+
+    /// Brief 120: a blend with one record left out names the partner's own
+    /// arm and cluster, which is checked as an excerpt's.
+    #[test]
+    fn a_partner_of_its_own_arm_is_checked_with_its_cluster() {
+        let all = indexed(&[A, B, C]);
+        let with_partner = |arm: Arm, members: &[&str]| {
+            let mut louder = excerpt(0, Arm::Present, A, B);
+            if let Some(partner) = louder.partner.as_mut() {
+                partner.arm = Some(arm);
+                partner.cluster_members = members.iter().map(ToString::to_string).collect();
+            }
+            louder
+        };
+        let good = panel(&[B, C], vec![with_partner(Arm::Absent, &[B, C])]);
+        assert_eq!(good.check(&all), Ok(()));
+        let kept = panel(&[B], vec![with_partner(Arm::Absent, &[B, C])]);
+        assert!(matches!(kept.check(&all), Err(error) if error.contains("the index keeps")));
+        let unlisted = panel(&[B], vec![with_partner(Arm::Absent, &[])]);
+        assert!(matches!(unlisted.check(&all), Err(error) if error.contains("lists no cluster")));
+        let present = panel(&[B], vec![with_partner(Arm::Present, &[B])]);
+        assert!(matches!(present.check(&all), Err(error) if error.contains("leaves out")));
     }
 
     #[test]

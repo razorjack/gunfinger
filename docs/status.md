@@ -1132,6 +1132,44 @@ The user answered a pack of ten questions by ear (answer log records
   `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas`:
   later sessions compare against these.
 
+## 2026-12-16: session 115, refined event points registered again on new recordings
+
+- **Restored and checked** (0570): `refined` back on today's tree
+  (`3c66ca3`), reproducing session 106's seen NAS sweep 2031 exactly,
+  the base unchanged, the wrong store refused.
+- **Registered** (0571, `5b27aac`): 200 present and 300 absent new
+  recordings, 20 queries each, base `query-dense+quota-40` against
+  `refined+query-dense+quota-40` under the union at quota 40.
+- **Outcome** (0572, 0574): +97 damaged answers net (84 clusters up,
+  14 down), +91 of them at the half-bin speed; no clean loss; no new related
+  version; S1 117 of 419. Failed A1: 8 confident unresolved
+  query-file pairs the base does not make, all on relations the base
+  also reports. The code left the tree again (`fae87cb`).
+- **Secondary** (0573): at quota 20 refinement gains 83 damaged
+  answers against version 1, with the same pattern.
+- A1 was one-sided (8 pairs added, 10 dropped), a defect of the
+  registration (0574). The refined stores stay for a joint registration
+  with session 121's pooled-3 (decisions queue item 12); ten
+  unresolved file pairs for listening are in the notes "Session 115".
+
+## 2026-12-16: session 116, evidence across a break in a play
+
+Brief `docs/brief-116.md`, checklist `docs/session-116-checklist.md`,
+notes "Session 116"; experiments 0580-0583. On branch
+`s116-across-breaks`.
+
+- `--break-lines` and `--second-grid` (opt-in) write the invariant
+  engine's lines before chaining and a second search on windows moved
+  5 s; `scripts/analysis/breaks.py` pools two segments across one break
+  and scores the panel. Reports unchanged without them.
+- On 423 new recordings at NAS scale pooling held every registered bar
+  at quota 40: 95 of 100 midpoint needle skips (U 0, the ladder 25), 94
+  long cue jumps, 77 loops, nothing lost, no file U does not name on the
+  recording's control (0582, 0583). The moved grid answers skips near
+  either end (99 of 100) but failed its error bar by one relative per
+  configuration. Group (d) pairs listed for listening. No default
+  changed.
+
 ## 2026-12-16: session 117, which triplets the reference keeps, under equalisers and filters
 
 Brief `docs/brief-117.md`, checklist `docs/session-117-checklist.md`,
@@ -1152,6 +1190,107 @@ invariant engine can get.
   bass kill and the low-pass stay in `event-survival --before-quota`; the panel
   command gains `bass-cut-250hz`, `bass-kill-26db`, `low-pass-2khz` and
   `broadcast`. No default changed.
+## 2026-12-16: session 118, the invariant engine first and the ladder on the rungs it names
+
+Session 118 (`docs/brief-118.md`, experiments 0600-0605) ran the
+invariant engine first (quota 40, union) and let the ladder search each
+10 s window inside its counted runs only on the rungs near its
+confident answers, every rung elsewhere and at the runs' edges, and a
+proposed file's windows again on every rung where the ladder did not
+confirm it, under the ladder's own rule (`--rung-schedule`, opt-in).
+
+- At NAS scale, by a linear model, 99.7% of the ladder's search CPU
+  grows with the rungs; the invariant search costs 31% of it (0600).
+- The ladder kept every confident play (118 on the development mixes
+  at NAS scale, 37 at 262 tracks, 651 on 64 new mixes of seed 2180),
+  at least 99.77% of the confident seconds, and added nothing; with
+  every rung chosen its reports were the full ladder's (0603, 0604).
+- By the registered charge the cascade's search cost 75.8% of the
+  ladder's (version 1, quota 20: 61%): it failed the registered 75%
+  and the session's 50%; at 262 tracks the process CPU differed
+  little, on shared CPUs (0603-0605). The schedule left the tree
+  (`bb5ae19`); decisions queue item 15 holds an ADR sketch and advises
+  against adoption.
+- Reviews: Codex `gpt-6.2-sol` (high), three, no fallback.
+
+## 2026-12-16: session 119, the night's merges and the composed candidate beside the ladder
+
+Brief `docs/brief-119.md`, checklist `docs/session-119-checklist.md`,
+notes "Session 119"; experiments 0610-0616. On branch
+`s119-composed`.
+
+- Sessions 115, 117, 118, 120 and 122 merged, each with the checks.
+  Only pooling (116) and A40 or T3-36 (122) had passed their bars, so
+  only those two were composed (0610).
+- Pooling across a break is in the harness, opt-in (`--pool-breaks`,
+  with `--invariant-rule a40-or-t3-36`). It decides as the registered
+  script on 183,134 decisions (0612).
+- The composition C (quota 40, A40 or T3-36, pooling) was registered
+  (0611) and run once on 485 new recordings at NAS scale, all systems
+  on the same renders (0613). C gained 483 answers and lost none. On
+  the present arm it answered 1,580 of 2,100 queries against 1,097 for
+  quota 40 under the union, 1,126 for version 1 and 1,394 for the
+  ladder. The three midpoint breaks carry that total (+215 against the
+  ladder; without them C trails by 29), and the panel's conditions and
+  weights say nothing about ordinary mixes. C failed K4 as registered:
+  pooling made one new detection, Concord Dawn - Morning Light named as
+  its ChaseR Bootleg, a pair with no record of shared audio that the
+  base already names on another condition of the same recording. So C
+  is not admitted.
+- On fresh mixes C found 284 of 307 plays with no wrong entry (the
+  ladder 289), and on the development mixes all 40 lines (0614).
+  Taking C's answers first and leaving the rest to the ladder is
+  estimated at 1,813 of 2,100 for 31.5-56% of the ladder's search
+  (0615).
+- Recommendation (0616): the rule without pooling as the next research
+  base, both opt-in; whether pooling joins it is the user's choice
+  (decisions queue item 16). No default changed. The query ledger now
+  lists 4,493 exposed clusters. The ladder on the panel's absent and
+  relatives arms is measured in 0617.
+
+## 2026-12-16: session 120, the second record under a blend
+
+Brief `docs/brief-120.md`, checklist `docs/session-120-checklist.md`,
+notes "Session 120"; experiments 0620-0623. On branch
+`s120-second-record`, one of the night's sessions on how far the
+invariant engine can get.
+
+- With a louder record's event points taken out at its true place, a
+  blend's quieter record would gain 18-51% true hits (0620, seen).
+- A second pass built on that (a confident detection's stored points
+  mapped through each window's line and removed, the triplets formed
+  again, the pass levelled by itself) was registered on 427 new
+  recordings at NAS scale (0621). Under the base it found both records
+  in 4 more of 200 equal-level blends against a bar of 8 (6 of 600
+  against 10); under version 1, the secondary, it passed every bar
+  (14 and 23). Neither changed a first-pass answer or added a wrong or
+  related detection (0622). On the three development mixes (seen) it
+  found no missed track and added 11-18 s of two records at once per
+  mix, at more than the first search's time (0623).
+- The variant failed its registration and left the tree (`3cb5bbe`
+  holds it); a panel's partner of its own arm stays in the harness. No
+  default changed.
+
+## 2026-12-16: session 122, the invariant engine's rule derived again after the listening
+
+Brief `docs/brief-122.md`, checklist `docs/session-122-checklist.md`,
+notes "Session 122"; experiments 0640-0644. On branch
+`s122-rule-after-listening`.
+
+- With the verdicts of 2026-12-15 (Bullet Time and The Nine now group
+  (c)), the strongest strangers with no record of shared audio reach
+  42 scaled hits in T3 for version 1 and 28 for quota 40 (56 hits):
+  their hits grow far less than twice with the quota (0640).
+- 0485's procedure again: version 1 would need 54 for both clauses
+  and keeps the union; quota 40 gets A40 or T3-36 (0641).
+- Registered and run once on 777 recordings at NAS scale, 772 never
+  queried before (0642,
+  0643): every bar held, +61 damaged answers over the union in 50
+  clusters, none lost, relatives +10. Quota 40 under it passes version
+  1 on the same renders (676 against 659 of 1,050). The recommendation
+  and its admission question for session 119 are in 0644. No default
+  changed.
+
 
 ## 2026-12-16: session 123, refined places with pooled steps, and one store for both readings
 
@@ -1175,5 +1314,5 @@ invariant engine can get.
 - A store of refined places serves a profile with whole places with
   identical results (`--invariant-refined-records`, 0650, 0653), so the
   next NAS store can hold refined pooled places and serve both
-  (decisions queue item 15). The analysis costs pooled-3's; identical
+  (decisions queue item 17). The analysis costs pooled-3's; identical
   output saves 4-10% (0654). No default changed.

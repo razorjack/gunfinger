@@ -110,7 +110,8 @@ pub struct SearchOptions {
     /// `HITS,POSSIBLE`, in 3 windows) in place of the registered one, as
     /// a variant's rule derived again from the calibration set, or under
     /// `a58-or-t3-44`, the union "A58 or T3-44" at the profile's quota
-    /// (brief 112; reports then record each detection's counted windows).
+    /// (brief 112; reports then record each detection's counted windows),
+    /// or `a40-or-t3-36`, the union "A40 or T3-36" (experiment 0642).
     /// Reports go to the usual names, so run it in a scratch `--work`
     /// directory.
     #[arg(long, global = true, value_name = "RULE")]
@@ -136,6 +137,30 @@ pub struct SearchOptions {
     /// Reports, detections and rules do not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub chain_windows: Option<PathBuf>,
+    /// With invariant-nas panel (without --ladder-index) or scan, or
+    /// --engine invariant with mixes: also
+    /// write the lines each invariant search fits, before chaining, to
+    /// PATH, one JSON line per search (`break_lines.rs`, brief 116; lines
+    /// of a quarter of the quota in hits or more, of files with such
+    /// lines in two windows or more).
+    /// Reports and detections do not change.
+    #[arg(long, global = true, value_name = "PATH")]
+    pub break_lines: Option<PathBuf>,
+    /// With --break-lines: also search each query on windows moved 5 s
+    /// earlier and write that search's detections to the same line
+    /// (brief 116). Reports and detections do not change.
+    #[arg(long, global = true, requires = "break_lines")]
+    pub second_grid: bool,
+    /// With invariant-nas panel (without --ladder-index) or scan, or
+    /// robust with --engine invariant, and an --invariant-rule: also
+    /// report, per query (per scan) in `pooled`, each file's pair of
+    /// segments of lines on either side of one break in a play that passes
+    /// session 116's pooled rule, where no detection of the file confident
+    /// under the run's rule covers the pair's query span (`pool_breaks.rs`,
+    /// from the lines --break-lines writes). Detections and every other
+    /// field do not change.
+    #[arg(long, global = true)]
+    pub pool_breaks: bool,
     /// Where --chain-windows applies: search each query's windows of 10 s
     /// that the stretches PATH gives it reach (a JSON file of `queries`,
     /// each a `query`, the audio file searched, and its `spans` of query

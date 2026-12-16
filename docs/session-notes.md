@@ -138,7 +138,13 @@ that holds it.
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 - "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
+- "Session 115" (2026-12-16): refined event points registered again on 500 new recordings under the union: +97 damaged answers, +91 of them at the half-bin speed, and A1 failed on 8 new unresolved pairs; the code left the tree. `this file`
+- "Session 116" (2026-12-16): evidence across a break in a play: pooling two segments of lines answers 95 of 100 midpoint needle skips on new recordings with every registered bar held; a grid of windows moved 5 s failed its error bar. `this file`
 - "Session 117" (2026-12-16): which triplets the reference keeps, under equalisers and filters: the high-pass hits are lost before the quota (1.16 times with every candidate); an upper zone and an upper reserve fail the screening. `this file`
+- "Session 118" (2026-12-16): the invariant engine first and the ladder on the rungs it names. `docs/session-notes.md`
+- "Session 119" (2026-12-16): the night's merges and the composed candidate (quota 40, A40 or T3-36, pooling) on 485 new recordings beside the ladder: every gain held, K4 failed as registered on one pooled detection; pooling in the harness (`--pool-breaks`). `this file`
+- "Session 120" (2026-12-16): the second record under a blend: a second pass without the first record's event points fails its gain under the base and passes under version 1, with no first-pass change and no new error; the code left the tree. `this file`
+- "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 recordings (772 never queried), version 1 keeps the union at its strangers. `this file`
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 
 ## Session 70
@@ -4168,7 +4174,8 @@ under ADR 0026: Panako `f1248f7` unmodified, nothing of it committed.
   incomplete runs and the kept sets) and `test_panako_unmixdb.py`.
   No Rust code, store, rule or baseline changed.
 - Reviews: Codex `gpt-6.2-sol` (high) before `a142d88` (D5); the
-  numbers check of the documents (below).
+  numbers check of the documents, many corrections of wording and rounding, no
+  verdict changed (brief D14).
 
 ### Results (0421, 0422; 3,573 whole plays of 117 recordings)
 
@@ -6008,6 +6015,203 @@ the NAS clusters changed, so `regress --strict` now takes the baselines
 `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas` in
 place of `session-78-linux` and `session-78-linux-nas`.
 
+## Session 115
+
+Brief `docs/brief-115.md` (the session's file, decisions D1-D9, the
+registration and the drawn panel), checklist
+`docs/session-115-checklist.md`, experiments 0570-0574. On branch
+`s115-refined-new-recordings` from master at `afc29e8`, on CPUs 0-11
+and 16-27 beside sessions 116-118 and 120 (load average 70-77 when
+`uptime` was read): every
+time is indicative only.
+
+### What changed
+
+- Nothing of the engines in the end: `refined` was restored
+  (`3c66ca3`, the reverse of `dbd3e1f` fitted by hand to sessions
+  107-114), registered, failed A1 and left the tree again (`fae87cb`;
+  the crates equal `afc29e8` apart from the panel's `broadcast`). To
+  restore it: `git revert` of the removal, or `3c66ca3`.
+- `invariant-nas panel` plays `broadcast` (`robust`'s compressors and
+  limiter; `nas_panel.rs`, a small change outside this session's files),
+  opt-in like every panel condition.
+- `scripts/analysis/refined_panel.py` (`draw` with this session's
+  conditions, `score` of two invariant reports paired under U, A58 and
+  a hit threshold, `shared` for the shared panels' related versions),
+  test `test_refined_panel.py`.
+- Reviews (Codex `gpt-6.2-sol`, high; no fallback needed): the
+  restore, scorer and registration before `3c66ca3` (six findings, all
+  taken, brief "The registration"); the removal before `fae87cb` (no
+  finding on the removal, two low findings taken: a test of the shared
+  join and wording); the numbers check before the final commit
+  (no wrong bar value; corrections to the speed split, the strongest
+  other detection, pooled-3's scope and two claims, all taken). The shared join by the render's label (D8) was made after
+  the first review and checked by the second.
+
+### Results (0570-0574)
+
+- The restore reproduces session 106's seen NAS sweep 2031 exactly and
+  leaves the base's search unchanged (0570). On that sweep the
+  candidate names one related version more than the base under A58 and
+  the union (Bullet Time (Maldini VIP) [CUT] on The Nine at +3%).
+- The panel (0571): 200 present and 300 absent recordings in 500
+  clusters, none used as a query (by `exposed-115.json`), 10,000
+  queries per system.
+- The bars under U (0572): P1 +97 (84 clusters up, 14 down) holds; P2
+  400 = 400 holds; **A1 8 fails**; A2 0 holds; S1 117 of 419 holds.
+  The gain is +91 at -3.31% (half-bin), +5 at +3% and +1 on key lock.
+- Secondary (0573, counts): `refined+query-dense` against version 1
+  at quota 20: +83 damaged answers net under U (74 clusters up, 18
+  down), 74 at the half-bin speed; no clean loss, no related version;
+  (d) detections 70 against 63 (12 against 13 distinct file pairs).
+- The outcome (0574): `refined` is not in session 119's candidate. A1
+  is one-sided (8 pairs added, 10 dropped), a defect of the
+  registration that does not turn the failure into a pass; a next
+  registration, with session 121's pooled-3, should compare unresolved
+  distinct file pairs in both directions.
+
+### Questions for listening (none answered by agents)
+
+Confident unresolved file pairs on the panel under the union, ten
+distinct pairs in six entries (both systems unless named; no verdict
+written):
+
+1. B-Key & DJ E - Archive (dfect-dnb) against both uploads of Archive
+   VIP (dfect-dnb, i-witness-dnb): absent arm, 19-22 detections.
+2. Noisia & The Upbeats - Dead Limit (Ownglow VIP) against Dead Limit
+   (Kursiva x Paradox Halftime Edit): absent arm, 15 each, up to 383
+   hits; and Subnation - Scottie (Ray Keith remix) blended over the
+   Ownglow VIP, on the same edit.
+3. The Two G's - Energy against Goldie & A Guy Called Gerald - Energy
+   (Extended Mix): present arm, 10 each; and Darkman - I Changed The
+   World blended over The Two G's' Energy, on the same extended mix.
+4. Bug Kann - Made In Two Minutes (New Class A Edit) against its New
+   Class A Remix (same release): present arm, 6-7.
+5. AK1200 feat. Dom & Roland - The Lycan Revisited against Dom,
+   Gridlok & AK1200 - The Lycan Autopsy: present arm, 4 each.
+6. Base only: Raiden - Pinball against Pinball (2024 Remaster), absent
+   arm, 3; Future - Mind Control VIP against Mind Control, present arm,
+   3.
+
+### Handoff for the next session
+
+1. Builds `work/bin/s115-b/` (the code of `3c66ca3`, every scored run;
+   `work/s115/build-b.txt`); `s115-a` (the restore before `broadcast`)
+   ran step 1's checks. No build of the final tree was made: its crates
+   equal `afc29e8` apart from `nas_panel.rs`.
+2. Stores and indexes unchanged: read only, `work/invariant/peaks-262`,
+   `peaks-nas`, their `-refined` twins, the ladder's NAS store and
+   `work/s101/invariant-other-refined`. The refined stores stay, for a
+   joint registration with pooled-3 (decisions queue item 12).
+3. Data: `work/s115/check/` (step 1), `work/s115/pilot/` (seen pilot),
+   `work/s115/panel/` (reports and chain lines of the four systems),
+   `work/s115/shared-cand/` (S1), scores `work/s115/score-primary.*`,
+   `score-secondary.*`, `s1.json`; panels `work/s115/panels/` (the
+   scored one, for the ledger) and `work/s115/pilot-panel-seed-2159.json`
+   (seen). Renders deleted at the end (`panel.sh` makes them again from
+   the panel file). Seeds 2150 (scored) and 2159 (pilot) used,
+   2151-2158 not.
+4. For session 119: `refined` is not a candidate at either quota (A1).
+   Next for it: one registration of refinement with session 121's
+   pooled-3 (different errors: places at half-bin speeds, the time
+   grid's phase, worst in the top octave), with A1 two-sided (distinct unresolved file pairs or
+   queries in both directions, barring pairs with no record of shared
+   audio).
+
+## Session 116
+
+Brief `docs/brief-116.md` (the session's file, decisions D1-D12 and
+the registration D10), checklist `docs/session-116-checklist.md`,
+experiments 0580-0583. On branch `s116-across-breaks` from master at
+`afc29e8`, beside sessions 115, 117, 118 and 120 on CPUs 0-11 and
+16-27: every time is indicative only. The rules shared by the night are
+in `work/night-2026-12-16/common.md`.
+
+### What changed
+
+- Core: `invariant::search_traced_on_grid` (windows moved earlier by an
+  offset under one window; every line fitted before chaining returned as
+  `TracedLine`); `search_traced` is the same search at offset 0. The
+  ladder's code and `search/chains.rs` are untouched.
+- Harness: `--break-lines PATH` (invariant-nas panel and scan: each
+  search's lines of 5 scaled hits or more, of files with such lines in
+  two windows) and `--second-grid` (the same fingerprints searched on
+  windows moved 5 s, its detections written beside); reports and
+  detections unchanged (identity: `work/s116/identity/compare.txt`).
+  The panel plays `skip<+-n>s-at<t>s`, `cue<+-n>b-at<t>s`,
+  `loop<n>bx<k>-at<t>s`, `cut-at<t>s` and `brief<n>s`; `nas_panel.py`
+  draws designs `s116` and `s116r`.
+- `scripts/analysis/breaks.py` (`trace`, `score`, `mixes`) with
+  `test_breaks.py`: the pooled rule, the moved grid and the bars.
+- Reviews (Codex `gpt-6.2-sol`, high; no fallback needed): the harness
+  before `912a13f` (the scan path, a clippy type, two recipes, help
+  text); `breaks.py` and the registration before `50eaeb6` (D11); the
+  numbers of the documents before the final commit.
+
+### Results (0580-0583)
+
+- Pilot (seen, 130 recordings): at the midpoint both sides of a needle
+  skip keep two windows of lines in 35-39 of 40 queries (loops: 34 and 35 pass); no chance file
+  forms a pair that passes the sides and windows; the rule's constants
+  (jump 0.5-30 s, total 79 scaled hits) come from it (0580).
+- Development mixes at NAS scale (seen): neither variant adds a file
+  (0581).
+- Registered panel, 423 new recordings (0582, 0583): pooling holds
+  every bar at quota 40 and version 1 (midpoint skips 95 of 100 at
+  quota 40, U 0, the ladder 25; long cue jumps 94; loops 77; skips back
+  +45.5 points); the moved grid gains +76.5 points on skips near either
+  end and fails G6 by one relative on an intact play per configuration.
+  The absent arm (300 recordings) holds no confident detection under
+  any system.
+
+### Questions for listening (none answered by agents)
+
+Confident group (d) pairs that a variant names and U does not on the
+same query; no verdict written. New to their recording (the moved grid
+only, on the control): "Chase & Status - Music Club (Vinyl Version)"
+against "02-Chase & Status-Music club.m4a" (quota 40); "Astral Vibes
+(Alphabet Zoo Mix)" against "Astral Vibes (Zoostrumental)" (version 1,
+`Droppin_Science-DSLP002S-2002-Danny_Breaks`). On the pilot (seen), the
+moved grid: "Marky & XRS - LK (Danny Byrd Bootleg)" on "DJ Marky & XRS -
+LK 'Carolina Carol Bela' (V Recordings) Instrumental"; two rips of
+Prisoners Of Technology's "The Trick Of Technology"; the full and cut
+uploads of Ryme Tyme & Trace's "Move VIP (Audio Remix)"; "Counterstrike
+vs. Size 9 - I Am Ready" against "Josh Wink aka Size 9 - I'm Ready
+(Counterstrike VIP Mix)".
+Files U names on the same recording's control, added on other queries
+by pooling or the moved grid (relatives arm, quota 40): Sketch & Code
+"Stop Your Bitchin", Trace & Optical "Mercury Switch" (four files),
+Adam F "Original Junglesound" (Switch and Bluenote mixes), Rregula
+"Eyes Turn Black" (remaster), Decoder "Eko", DJ Hype "The Big 30th",
+Die "Lost Days" (two files), War "Low Rider" (Ganja Kru mix and edit,
+two files) and Makai "Beneath The Mask" (Ill.Skillz remix); full lists
+in `work/s116/score-q40.json` and `score-v1.json` ("new wrong").
+
+### Handoff for the next session
+
+1. Build `work/bin/s116-b/` (the code of `912a13f`, digest in
+   `work/s116/build-b.txt`) ran every registered run; `s116-a` (the
+   pilot) is the same code before the review's fixes.
+2. Stores and indexes only read; the NAS share only read. The ladder's
+   first start failed when the share was briefly down (04:33); its
+   second ran whole.
+3. To rerun: `work/s116/panel.sh` (`STAGE=render`, then search),
+   `work/s116/ladder.sh`, `work/s116/dev.sh`, then
+   `work/s116/score.sh`. Data: `work/s116/panel/` (reports, chains,
+   lines), `work/s116/pilot/`, `work/s116/dev/`, scores
+   `work/s116/score-*.json`, logs `work/s116/logs/`. Panels in
+   `work/s116/panels/` (seeds 2160 scored, 2169 pilot; 2161-2168
+   unused).
+4. For session 119: the candidate is U+pool on the dense query at
+   quota 40 under the union, from `--break-lines` and `breaks.py`'s
+   rule (`RULE`); its 37 relatives-arm query-file pairs are of files
+   the base names on the intact play, and count under a per-query rule.
+   The moved grid is not a candidate. Moving the pooled rule into the
+   harness is untested.
+5. The ladder misses many of the same skips; its saved detections
+   bound what pooling of its detections could add (0583); a test needs
+   its positions.
+
 ## Session 117
 
 Brief `docs/brief-117.md` (the session's file verbatim, decisions
@@ -6111,12 +6315,339 @@ With build `s117-final` (commit `4f77b48`, digest in
 - `s117-a` and the development screening were deleted; `s117-b` and
   `s117-final` are kept.
 
+## Session 118
+
+Brief `docs/brief-118.md` (the session's file, decisions D1-D13),
+checklist `docs/session-118-checklist.md`, experiments 0600-0605. On
+branch `s118-invariant-first` from master at `afc29e8`, beside sessions
+115-117 and 120. Timed runs alone on CPUs 12-15 and 28-31 with 8 jobs
+(the rest of the machine loaded, memory bus shared: times indicative);
+other runs on CPUs 0-11 and 16-27 at nice 15.
+
+### What changed
+
+- Nothing in the tree's code. The schedule (`search::RungMask`,
+  `search::search_scheduled`, the per-window mask in `search/lines.rs`,
+  `--rung-schedule` and `--rung-work` in `rung_schedule.rs`,
+  `scripts/analysis/rung_schedule.py` with `make`, `ceiling`,
+  `compare`, `cost` and its test) failed R3 and left the tree (D12); it
+  is in `bb5ae19`. The branch's code under `crates/` and `scripts/`
+  equals `afc29e8`'s.
+- Reviews (Codex `gpt-6.2-sol`, high; no fallback): of the code before
+  `aea206c`, six findings, all taken (D8); of the scorers and the
+  registration before `bb5ae19`, eight, all taken (D11); the numbers
+  check of the documents, many corrections of wording and rounding, no
+  verdict changed (brief D14).
+
+### Results (0600-0605)
+
+| Three development mixes, NAS scale (seen) | Full ladder | Scheduled, quota 40 | Scheduled, version 1 |
+|---|--:|--:|--:|
+| Ladder search CPU, s | 2,036.2 | 842.5 | 854.3 |
+| Invariant search; analysis at most | - | 606.8; 93.8 | 302.7; 92.0 |
+| Cascade / full search (the registered charge) | 100% | 75.78% | 61.34% |
+| Plays kept; seconds; added | - | 118/118; 99.77%; 0 | 118/118; 99.85%; 0 |
+
+- At 262 tracks (37 plays) and on 64 new mixes of seed 2180 (651
+  plays, 192 indexed files in 180 clusters) every play was kept and
+  nothing added; on the fresh mixes the all-rungs arm wrote the full
+  ladder's report byte for byte.
+- The union as a by-product: no new track on the development mixes
+  (four more files of one recording carrying two titles), one play on the fresh mixes, no
+  wrong answer, no group (c) or (d).
+
+### Questions for listening (none answered by agents)
+
+None new.
+
+### Handoff for the next session
+
+1. Build `work/bin/s118-a/` (`aea206c`, digest in
+   `work/s118/build-a.txt`) ran every registered run; `s118-dev` (the
+   code under review: smoke, `b2.sh`) was deleted. Baselines of step 1
+   ran on `work/bin/s114-final/`.
+2. Stores and indexes unchanged; this session only read
+   `work/invariant/peaks-262`, `peaks-nas`, the ladder's NAS store and
+   `work/indexes/library-nas-dnb-peaks.index` (the copies in its work
+   directories were deleted).
+3. Data: `work/s118/` (queues `b1.sh`-`b4.sh`, `r1.sh`, `r2.sh`; logs
+   `logs/`; invariant passes `nas/`, `nas0/`, `nasv1/`, `nasv10/`,
+   `w262/`; schedules `sched/`; runs `runA/`, `runB/`, `runC/` with the
+   comparisons and costs; the ceilings `ceiling-*.txt`). The renders of
+   seed 2180 were deleted (the seed regenerates them).
+4. Seed 2180 is used; 2181-2189 are not.
+5. Next: nothing for session 119 to compose from this session. The
+   decisions queue (item 15) proposes reopening only with a first pass
+   that costs well under a fifth of the ladder's search.
+
+### Final checks
+
+- The tests of `gunfinger-core` (318 unit, 17 integration) and
+  `gunfinger-eval` (574) passed on the code of `bb5ae19`
+  (`work/s118/logs/tests-1.log`); `cargo fmt` and clippy (`-D
+  warnings`) were run on that code before `aea206c` (not logged); the tree's final code equals
+  `afc29e8`'s, so the ladder's regression was not rerun (D12).
+
+## Session 119
+
+Brief `docs/brief-119.md` (the session's file verbatim, decisions
+D1-D15), checklist `docs/session-119-checklist.md`, experiments
+0610-0617; the night's rules are in `work/night-2026-12-16/common.md`.
+On branch `s119-composed` from `s116-across-breaks` at `1070ad2`,
+beside sessions 120-123 on a shared machine: every time is indicative
+only.
+
+### What changed
+
+- Merged, each followed by its checks: sessions 117 (`c1ae520`), 118
+  (`3bb8445`), 120 (`8185e35`, then `2970b82`), 122 (`888bca7`) and 115
+  (`ae6f7b2`); documents placed in session order. `work/s119/MERGE-1`
+  holds the first passing merge (`3935b4d`).
+- `crates/gunfinger-eval/src/pool_breaks.rs` (a child task, Claude
+  Opus 5.5, high, in its own worktree; `7f70ef2`): `--pool-breaks`
+  reports pooled plays with both spans in `invariant-nas panel`, `scan`
+  and `robust`. `--invariant-rule a40-or-t3-36` is session 122's rule,
+  and `confidence::Union` takes its settings. Its sums follow Python's
+  (review 2's fix). `--break-lines` is accepted with `mixes` under
+  `--engine invariant`.
+- `scripts/analysis/composed.py` (the registered scorer, test
+  `test_composed.py`), `cascade.py` (step 5), `ladder_arms.py` (0617);
+  `nas_panel.py`'s design `s119`; `query_ledger.py` reads session 115's
+  pilot from outside a panels folder (`OTHER_PANELS`).
+- Reviews: Codex `gpt-6.2-sol` (high) of the scorer, the harness change
+  and the registration before `3ebb6f0` (review 1, all findings taken,
+  D10); of the child's port and `cascade.py` after its merge, before
+  `ae0d8b2` (review 2: the sums, the candidate rule from chains, pooled
+  spans, credit, joins; all taken); the numbers check of 0610-0616
+  before `61c0031` (all taken, with the adviser's recount). No fallback
+  model was needed.
+- Deviations: the child's identity run held a NAS slot beside this
+  session's render and NAS regression, so three of the session's
+  NAS-scale runs ran at once for a few minutes (D11), and the child's
+  renders ran outside the slot script. The first NAS regression ran
+  without `--other-peaks-dir` and was rerun (log kept).
+
+### Results (0610-0617)
+
+- Admitted on seen data (0610, D9): pooling and A40 or T3-36; not
+  refined points (115), triplet selection (117), the rung schedule
+  (118) or the second record (120).
+- The registered panel (seed 2190; 150 present, 300 absent, 35
+  relatives; 6,790 queries): C 1,580 of 2,100 present, B 1,097, V
+  1,126, the ladder 1,394 (the midpoint breaks give +215 of C's lead;
+  without them C trails by 29). K1a 146/150, K1b +60.7, K1c +140 and
+  +128, K1d +52, K2 0 lost, K3 0, **K4 1 (fails)**, K5 45 of 96;
+  strict count 46. P: the same K4 pair, K5 30 of 50.
+- Fresh mixes (seed 2191): ladder 289 of 307 plays, C 284, B and P 283,
+  V 278, no wrong entry. The development mixes at NAS scale: 40 of 40
+  lines for C, V and the ladder, 39 for B and P.
+- Cascade estimate (0615): 1,813 of 2,100 on the panel, 31.5-38.7% of
+  the ladder on the development mixes and 53-56% elsewhere.
+
+### Questions for listening (none answered by agents)
+
+1. Concord Dawn - Morning Light against Concord Dawn - Morning Light
+   (ChaseR Bootleg), named on the loop by pooling (K4) and by every
+   system on the blend at -6 dB.
+2. Jenna G - Rising against Artificial Intelligence - Rise, and Krust -
+   Kloakin Devices against Kloakin Device (Vocal Mix): new detections
+   with a measured record.
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s119-reg` (the registered runs; `3ebb6f0`),
+   `work/bin/s119-pool` (the port), `work/bin/s119-final` (the final
+   checks, `dda6cc7`: `scripts/check.sh` passed and both `regress
+   --strict` runs were equal to their baselines; later commits change
+   documents and add `ladder_arms.py`, whose tests pass). `s119-m1` was
+   deleted. Stores, the NAS index and the NAS share were only read.
+2. Data: `work/s119/panel/` (reports, chains, lines; renders kept for
+   0617), `work/s119/panel-arms/` (0617's run on hard links of the same
+   renders), `work/s119/mixes/`, scores `work/s119/score-panel.*`,
+   `score-mixes.*`, `cascade-*.json`, `dev-table.json`, the ledger in
+   `work/s119/ledger/`, the scripts and their digests
+   (`registered-scripts.txt`), logs in `work/s119/logs/`.
+3. Seeds 2190 (scored panel) and 2191 (fresh mixes) are used; 2192-2199
+   are not. The panel's 485 clusters are now exposed (the ledger: 4,493
+   clusters).
+4. To rescore: `work/s119/score.sh`; 0617:
+   `python3 -I scripts/analysis/ladder_arms.py` with the arguments in
+   0617's experiment.
+5. Next: the user's decisions on items 12, 14 and 16; the listening
+   above; pooling registered again only after it, with K4 stated as one
+   reading beforehand (a test fixture of the two readings in
+   `composed.py` is not written yet). The adviser's ordered proposals
+   for the next sessions are in `work/advice/astra-2026-12-16-b.md`,
+   "Next sessions": the ladder's precision on the negative arms first
+   (0617 measures it), then additions beside the ladder on annotated
+   ordinary mixes, the front ends together at 262 tracks, window
+   geometry against short plays, and a cascade only if precision
+   holds.
+
+## Session 120
+
+Brief `docs/brief-120.md` (the session's file, decisions D1-D13),
+checklist `docs/session-120-checklist.md`, experiments 0620-0623. On
+branch `s120-second-record` from master at `afc29e8`, run unattended on
+the night of 2026-12-16 beside sessions 115-118, on CPUs 0-11 and 16-27:
+every time is indicative only.
+
+### What was measured
+
+- **The bound** (0620, seen): with a louder record's event points taken
+  out at its true place, a blend's quieter record gains 18%, 35% and
+  51% true hits at 0, -6 and -10 dB (the base), at a cost of 2-8% of
+  its own found points. Above the stop line.
+- **The second pass** (D3): a confident detection's stored points are
+  mapped through each window's own line, coinciding query points (2
+  steps, 1 bin) removed, triplets formed again, only changed windows
+  searched, the pass levelled by itself. Its own file is left out;
+  other uploads of it are the first record again (D4).
+- **The registered panel** (0621, 0622): 427 new recordings at NAS
+  scale, five arms of blends at 0, -6 and -10 dB, plain and
+  beatmatched. The base fails B1 (4 of 8) and B2 (6 of 10); version 1,
+  the secondary, passes all five bars (14, 23). No first-pass change and
+  no new wrong or related detection under either, in any arm.
+- **The development mixes** (0623, seen, the base): the first pass
+  equals the plain scan's; the union identifies no missed track, moves
+  one play per mix by 1.5-17.6 s (two more by under a second), adds
+  11-18 s of two records at once per mix and one entry the slots count
+  as wrong: Tee Bee - Two Faced in a React CD upload (the reference's
+  cluster) at 19:11-20:04 of razorjack's mix, which continues the first
+  pass's play of it where the tracklist's note says Two Faced still
+  plays under Omni Trio - Kinetic; the slot ends at 18:53 (0623). The
+  passes took 1.3-2.2 times the first search's time.
+
+### What changed in the tree
+
+- The second pass, the bound's measurement (`event-survival
+  --second-record`), `invariant-nas panel --second-record` and `scan
+  --second-record`, and the chain windows' line fields left the tree
+  after the failed registration; they are in `3cb5bbe` (reviewed three
+  times by Codex `gpt-6.2-sol`, high: brief D7 and D12).
+- Stays: a panel's partner may carry its own arm and cluster
+  (`nas_panel.rs`, `Partner::arm`, checked as an excerpt's cluster; a
+  test), so that a blend can have one record left out;
+  `scripts/analysis/second_record_panel.py` draws such panels and
+  scores the second pass's saved reports.
+
+### Reviews
+
+Codex `gpt-6.2-sol` at high effort reviewed the code before the first
+commit (`0f3ac76`), the scorer and registration before it, and the scan
+form before `3cb5bbe`; every finding but one was taken (brief D7, D12).
+The numbers check before the final commit (Codex, read-only) found
+the panel's counts, digest, bars and the scan table right and eight
+other mismatches, all fixed: 0622's "a third of the blends" (the first
+pass finds either record in 54 and 61 of 100 at 0 dB), its post hoc
+counts of the other record (37-41, 37-38 and 25-28 passes detect it in
+the second pass alone), the passes from a played file (55 and 62, 70
+and 75 with other uploads), the median 723.5 fingerprints; 0620's clean
+rate (14.6-19.6 hits/s) and one -10 dB loss; 0623's two plays moved by
+under a second and 11-18 s of two records.
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s120-c/` (`0f3ac76`, the panel's runs) and
+   `s120-d/` (`3cb5bbe`, the mixes' scans); digests in
+   `work/s120/build-*.txt`. `s120-a` and `s120-b` were deleted.
+2. Stores and indexes unchanged: the session read
+   `work/invariant/peaks-262`, `peaks-nas` and the ladder's NAS store.
+3. To rerun the panel: check out `3cb5bbe`, build, then
+   `work/s120/panel.sh` and `second_record_panel.py score PANEL REPORT
+   OUT --without REPORT --system base|v1` (scores in
+   `work/s120/score-*.json`, `.txt`); the renders were deleted and
+   `panel.sh` makes them again.
+4. Seeds 2200 (scored panel) and 2209 (pilot, seen) are used; 2201-2208
+   are not. The panel's 427 clusters are new recordings now exposed;
+   session 119 extends the ledger for the night.
+5. For the user: "B-Key & DJ E - Archive" found while its VIP plays
+   (an inherited first-pass detection, `louder-out` arm, under both
+   systems: no verdict, no measured relation); and whether Tee Bee - Two
+   Faced still plays at 19:11-20:04 of razorjack's mix under Omni Trio -
+   Kinetic, where the second pass's entry continues the first pass's
+   play (0623; unresolved by ear, no verdict written).
+6. Next: the second pass registered again under version 1 on fresh
+   recordings (`3cb5bbe` holds the code); and, for session 119, the
+   observation that version 1's first pass finds more of each blend
+   than the base's on this panel (0622, post hoc).
+
+## Session 122
+
+Brief `docs/brief-122.md` (the session's file verbatim, decisions
+D1-D11, the registration), checklist `docs/session-122-checklist.md`,
+experiments 0640-0644; the rules shared by the night are in
+`work/night-2026-12-16/common.md`. On branch
+`s122-rule-after-listening` from master at `afc29e8`, beside sessions
+115-121 on a shared machine: every time is indicative only.
+
+### What changed
+
+- `scripts/analysis/rule_after_listening.py` (new, test
+  `test_rule_after_listening.py`): `pool` labels saved NAS-scale panel
+  detections with the present verdicts, same titles and clusters
+  (played and partner clusters from the present cluster files; panel
+  hash, run rule, query list and `excluded` checked); `strangers`,
+  `curve`, `classed` (session 108's sets re-classed), `protocol`
+  (session 105's 262-track protocol under free settings) and
+  `registered` (0642's bars).
+- `window_rule.py`: candidate `G`, `general()`, the two clauses with
+  free settings (added, nothing else changed). `nas_panel.py`: design
+  `s122`. No engine or harness code changed, so the ladder's path is
+  untouched and no regression was needed before WORK-DONE.
+- Reviews: Codex `gpt-6.2-sol` (high) on the scripts and the
+  registration before `bae1b66`, five findings, all taken (brief D10);
+  the numbers check before the final commit (below).
+
+### Results (0640-0644)
+
+- Strangers with no record of shared audio (seen): version 1 42 in T3
+  (Ricky Force ft. Mecca - Risen found Blame - Sith), quota 40 28 (the
+  Funktion remix) and 24 on the panels. Two windows: version 1 33 and
+  30, quota 40 17.
+- The rule: quota 40 A40 or T3-36; version 1 keeps A58 or T3-44.
+- Registered run (seed 2220, 777 recordings, 772 never queried, 5,439 queries per
+  configuration): B1 0, B2 0, B3 +61 in 50 clusters (bar 33), B4 +10
+  (bar 20). Quota 40 under it 676 of 1,050 present right against
+  version 1's 659.
+
+### Questions for listening (none answered by agents)
+
+1. Ilk - The Heather (Ilk's BS7 Mix) against Ilk - The Heather (both
+   rootzdnb): confident on the absent arm under the union for both
+   configurations, no record of shared audio.
+2. The 11 recorded pairs newly confident on the relatives arm under
+   A40T36 (0643), and from sessions 115 and 116's panels Raiden -
+   Pinball and its 2024 Remaster, Kid Drama - Static Terms and B-Key &
+   DJ E - Archive VIP, Darkman - I Changed The World and Goldie & A Guy
+   Called Gerald - Energy (Extended Mix).
+3. Version 1's strongest strangers: Risen and Sith (42), Ras -
+   Intracept and Rogue Unit - Urban Blues (41), Vince Rollin - X Point
+   and Combined Operations - Offensive (37).
+
+### Handoff for the next session
+
+1. Build: none of this session's; the runs used `work/bin/s114-final/`
+   (master's crates). Stores, the NAS index and the NAS share were only
+   read.
+2. Data: `work/s122/derive/` (pools and outputs of steps 1-3, the
+   tonight pool of D11), `work/s122/registered.txt`, the reports and
+   chains under `work/s122/panel/reports/` and `chains/`, logs in
+   `work/s122/logs/`. Renders deleted; `render.sh` makes them again
+   from the panel file. Seeds 2220 (scored) and 2229 (pilot) are used,
+   2221-2228 are not.
+3. To rescore: `rule_after_listening.py pool work/s122/pool-fresh.json
+   <out>`, then `registered <out>`.
+4. Next: session 119's admission of A40T36 for quota 40 (0644: the
+   recorded relatives it newly names are the open point); the user's
+   view on version 1's thin margin (decisions queue item 14).
+
 ## Session 123
 
 2026-12-16, branch `s123-pooled-and-refined` from `s121-upper-octaves`
 at `16346b4`. Brief `docs/brief-123.md` (decisions D1-D14), checklist
 `docs/session-123-checklist.md`, experiments 0650-0655, design note
-section 33, decisions queue item 15.
+section 33, decisions queue item 17.
 
 ### What changed in the tree
 
@@ -6166,7 +6697,7 @@ section 33, decisions queue item 15.
    `work/invariant/peaks-nas-pooled-3-refined`, log
    `work/night-2026-12-16/logs/nas-store-pair.log`. It serves the pair
    and, with `--invariant-refined-records`, pooled-3 alone (0653); the
-   NAS-scale registration is in 0655, decisions queue item 15.
+   NAS-scale registration is in 0655, decisions queue item 17.
 
 ### Checks and reviews
 

@@ -4,6 +4,7 @@
 //! never see a manifest.
 
 mod audition;
+mod break_lines;
 mod break_search;
 mod calibrate;
 mod chain_windows;
@@ -36,6 +37,7 @@ mod pair_review;
 mod parts;
 mod passages;
 mod platform;
+mod pool_breaks;
 mod positions;
 mod provenance;
 mod rarity;

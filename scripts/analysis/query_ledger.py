@@ -294,9 +294,14 @@ def manifest_references(path):
             yield r, t.get('position')
 
 
+# Searched panels kept outside a panels folder.
+OTHER_PANELS = ['work/s115/pilot-panel-seed-2159.json']
+
+
 def panel_paths(root, repo):
     return (sorted(glob.glob(os.path.join(repo, 'docs/panels/*.json')))
-            + sorted(glob.glob(os.path.join(root, 'work/s*/panels/*.json'))))
+            + sorted(glob.glob(os.path.join(root, 'work/s*/panels/*.json')))
+            + [os.path.join(root, p) for p in OTHER_PANELS if os.path.exists(os.path.join(root, p))])
 
 
 def collect(root, repo, of, panels=None, manifests=None, verdicts=None):

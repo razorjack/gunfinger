@@ -31,6 +31,8 @@ H reaches S scaled hits when 20 x H >= S x quota.
   W2   the second-strongest window's a_i >= w, and P >= 15 s
   U    T3 or W2
   AT   A58 or T3 (session 108)
+  G    A or T3 with free settings (session 122, `general`; used by
+       `rule_after_listening.py protocol`, not by this script's commands)
 
 What a replay can certify. Sweeps, `robust`, generated mixes and UnmixDB
 keep every detection with its chain, so a rule is replayed on all of
@@ -134,6 +136,8 @@ def passes(cand, setting, det, quota, own):
         return passes('T3', setting['T3'], det, quota, own) or passes('W2', setting['W2'], det, quota, own)
     if cand == 'AT':
         return passes('A58', 58, det, quota, own) or passes('T3', setting, det, quota, own)
+    if cand == 'G':
+        return general(setting, det, quota)
     if cand == 'A58':
         return len(det['lines']) >= 3 and reaches(sum(det['lines']), setting, quota)
     if cand == 'T3':
@@ -141,6 +145,20 @@ def passes(cand, setting, det, quota, own):
         return len(counted) >= 3 and reaches(sum(counted), setting, quota)
     s = statistic(cand, det, quota)
     return s > 0 and s >= setting - 1e-9
+
+
+def general(setting, det, quota):
+    """Session 122's two clauses with free settings, `setting` a dict:
+    at least 3 windows whose hits sum to A scaled hits, or at least K
+    windows (default 3) of at least F scaled hits each (default 5) whose
+    sum reaches T (T of 0 drops the clause). Exact, as `passes`."""
+    lines = det['lines']
+    if len(lines) >= 3 and reaches(sum(lines), setting['A'], quota):
+        return True
+    if not setting.get('T'):
+        return False
+    counted = [h for h in lines if 20 * h >= Fraction(setting.get('F', COUNTED)) * quota]
+    return len(counted) >= setting.get('K', 3) and reaches(sum(counted), setting['T'], quota)
 
 
 def derive(cand, strongest, weakest):

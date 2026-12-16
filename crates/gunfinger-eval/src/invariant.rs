@@ -622,13 +622,22 @@ fn answer(
     let detections = crate::chain_windows::record(
         index.assets(),
         front_end.profile().hash.quota,
-        crate::stretches::search_traced(
+        crate::break_lines::search_traced(
             index,
             &fingerprints,
             front_end.profile(),
             search,
             jobs,
-            query,
+            || {
+                crate::stretches::search_traced(
+                    index,
+                    &fingerprints,
+                    front_end.profile(),
+                    search,
+                    jobs,
+                    query,
+                )
+            },
         ),
     );
     Answer {
@@ -1042,6 +1051,9 @@ pub struct InvariantScan {
     /// alignment, in the order of `detections` (`ladder_count`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ladder_counts: Option<Vec<Option<LadderCount>>>,
+    /// With `--pool-breaks`: the pooled plays (`pool_breaks.rs`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pooled: Option<Vec<crate::pool_breaks::Pooled>>,
 }
 
 #[derive(Serialize)]
@@ -1164,6 +1176,7 @@ pub fn scan_on(
     let answer = crate::chain_windows::labelled(&set.audio, || {
         answer(&front_end, index, search, &audio.samples, jobs)
     });
+    let pooled = crate::pool_breaks::take();
     let ladder_counts = ladder_count::chosen()
         .map(|peaks| {
             ladder_count::counts(peaks, &answer.detections, &audio.samples, |detection| {
@@ -1240,6 +1253,7 @@ pub fn scan_on(
         )),
         detections: detected(&detections),
         ladder_counts,
+        pooled,
     })
 }
 

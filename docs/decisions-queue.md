@@ -368,6 +368,35 @@ external review (`docs/research/2026-11-05-external-review.md`).
   by ear, and with it counted as related the same reports give 3.16
   against quota 40's 2.50 (0493, added note). Whether to register the
   refined points again on new recordings is the user's decision.
+  *2026-12-16 (session 115, 0570-0574):* registered again on 500 new
+  recordings under the union at quota 40, with the user's approval, it
+  failed one bar of five: 8 confident unresolved query-file pairs the
+  base does not make (bar 0), all on relations the base also reports
+  (the base makes 10 the candidate does not). It gained 97 damaged
+  answers net (84 clusters up, 14 down), +91 of them at the half-bin speed, lost
+  no clean answer and named no more related versions; at quota 20 it
+  gained 83 (0573). The code left the tree again (`fae87cb`). The bar
+  was one-sided (it counts the pairs added, not the 10 dropped; 8
+  against 10 distinct unresolved file pairs), a defect of the
+  registration (0574). Keep the stores for now: session 121's pooled-3
+  (0631-0633) corrects another error of the same front end, and the
+  two together are worth one new registration with a two-sided A1.
+  Nothing in the tree reads them; `3c66ca3` restores the code that
+  wrote them. To delete them later: `rm -r` the three directories
+  above.
+- *2026-12-16 (session 119, 0610-0616):* quota 40 under A40 or T3-36
+  with pooling (C) was registered on 485 new recordings at NAS scale
+  and answered 1,580 of 2,100 present-arm queries against 1,097 for
+  quota 40 under the union, 1,126 for version 1 and 1,394 for the
+  ladder (the three midpoint breaks give +215 of that lead; without
+  them C trails the ladder by 29). It gained 483 answers, lost none,
+  and added no wrong entry on fresh or development mixes. It failed K4
+  as registered on one new pooled detection of a pair with no record
+  of shared audio, which the base names on another condition (0613).
+  The rule alone added 69 damaged answers and no such pair. **Since
+  then:** quota 40 under A40 or T3-36 without pooling is the next
+  research base, opt-in; no default changes until the user decides
+  this item (0616). Pooling is item 16.
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 
@@ -429,7 +458,16 @@ external review (`docs/research/2026-11-05-external-review.md`).
   own rules and 120 and 65 under A58 (the ladder: 105); all of the
   increase over A58 comes from T3-44. Its setting rests on one observed
   jump (38 / 33), and the fresh sweeps' strongest detection of no known
-  relation (27) did not test it hard.
+  relation (27) did not test it hard. After the listening of 2026-12-15
+  (session 122, 0640-0644) that 38 was Bullet Time on The Nine, now
+  `different`: version 1's strangers with no record of shared audio
+  reach 41-42 against T3-44 (pairs whose titles name no relation),
+  while quota 40's reach 28 scaled hits (56 hits), so quota 40 is fairly served by A40 or T3-36 (80 hits in 3
+  windows, or 3 windows of 10 hits summing to 72), which met its
+  registration on 777 recordings (772 never queried before): +61 damaged answers over the
+  union, none lost, 10 more queries naming a relative, all recorded
+  relatives on the relatives arm; on session 105's shared panels it
+  names a related version on 181 of 419 queries.
 - **What adoption would need.** The union as `INVARIANT_RULE` (or a
   profile's own rule) in `confidence.rs`, a new version of the profile
   or a changed version 1 so that earlier results stay reproducible by
@@ -439,9 +477,86 @@ external review (`docs/research/2026-11-05-external-review.md`).
   queries; its cost is more related versions named, which matters for
   a tracklist and which no bar so far limits. Before a default, a
   registration that bounds related versions named on panels not yet
-  seen, and a stronger test of the margin than 27 against 44.
+  seen, and a stronger test of the margin than 27 against 44. Since
+  session 122: the rule should be stated per quota, A40 or T3-36 for
+  quota 40 if item 12 is adopted; version 1's T3-44 lies at its
+  strangers, and D4's setting for it (A54 alone) would cost 4.7% of
+  its present answers on the seen panels.
+  *2026-12-16 (session 119, 0613, 0616):* on 485 new recordings
+  A40 or T3-36 on quota 40 again added only answers (69 damaged ones,
+  none lost) and made no confident pair without a record of shared
+  audio, which supports stating the rule per quota as above.
 
-### 15. What the next NAS store of the invariant engine holds (since 2026-12-16)
+### 15. The invariant engine as the ladder's first pass (sketch, since 2026-12-16)
+
+- **The question.** Should `identify` run the invariant engine first
+  and search the ladder, window by window, only on the rungs near its
+  confident answers, every rung elsewhere? The ladder's rule would still
+  decide every answer, so no title would rest on the invariant engine.
+- **The evidence** (session 118, 0600-0605). The ladder kept every
+  confident play on 806 plays (the development mixes at NAS scale and at
+  262 tracks, 64 new generated mixes), at least 99.77% of the confident
+  seconds, and added nothing. By the registered charge (the invariant analysis at 8 times its wall
+  time) the cascade's search cost 75.8% of the ladder's at NAS scale
+  with quota 40 and 61% with version 1, against a registered 75% and a
+  budget of half; at 262 tracks the process CPU differed little. The schedule left the tree (`bb5ae19`).
+- **An ADR sketch, if the cost ever passed.** Context: by a linear model the
+  ladder's search is 99.7% per rung at NAS scale. Decision: a second store of
+  event points (about 0.9 MB per hour of audio) and a saved invariant
+  index beside the ladder's, both loaded by `identify`; the invariant
+  pass under its union rule names rungs (nearest rung and 3 either
+  side, both ladders, a spread of 3 windows, edges on every rung) and
+  files; the ladder searches those rungs and, where a named file is
+  not confirmed, its windows again on every rung. Consequences: two
+  indexes in memory (separate processes peaked at 5.1-5.2 GB for the
+  ladder and 5.7-5.9 or 10.5-10.9 GB for the invariant pass by quota;
+  one process holding both was not measured), a saved
+  invariant index to build and check against the files (none exists;
+  building one takes about 850 CPU s), about 1.2-1.3 times today's search
+  on a mix neither engine knows (a projection, not a bound), and the union
+  rule in the product's code, used only to choose rungs.
+- **Recommendation.** Do not adopt. The saving (a quarter of the
+  ladder's search with quota 40, two fifths with version 1) does not
+  pay for a second store, a second index and its memory. A proposed criterion for reopening:
+  a first pass that costs well under a fifth of the ladder's search,
+  registered on data these runs did not use.
+- *2026-12-16 (session 119, 0615):* another order, estimated from
+  saved reports: the composed candidate's confident answers accepted
+  first and the ladder searching only what they leave. On the panel's
+  present arm it would answer 1,813 of 2,100 queries against the
+  ladder's 1,394, losing 6. It would lose 5 short plays of fresh mixes
+  and keep every development line. The estimated charge is 31.5-38.7%
+  of the ladder on the development mixes and 53-56% on harder material.
+  The first pass alone costs 31%, so the criterion above is not met.
+
+### 16. Pooling across a break beside quota 40's rule (since 2026-12-16)
+
+- **Question.** Should the next research base be quota 40 under A40 or
+  T3-36 alone (R), or R with pooling across one break
+  (`--pool-breaks`, opt-in in the harness since session 119)? Both
+  stay opt-in either way; the ladder and the product are not affected.
+- **Evidence** (session 119, 0613, 0616; the same 485 new recordings).
+  Over quota 40 under the union, R gains 69 damaged answers, pooling
+  alone 414 break answers (146, 140 and 128 of 150 midpoint skips, cue
+  jumps and loops), both 483; none loses an answer. New relatives'
+  query-file pairs over the union: R 15, pooling alone 30, both 45;
+  queries of the relatives arm naming a (c) or (d) file: union 77, R
+  87, pooling alone 98, both 108. Pooling makes one detection with no
+  record of shared audio (Concord Dawn - Morning Light named as its
+  ChaseR Bootleg, on the loop), which failed K4 as registered; the
+  union names the same pair on that recording's blend at -6 dB. The
+  ladder's errors on the same arms: 0617.
+- **What adoption would need.** For R: version 2 of the profile (item
+  12) with A40 or T3-36 as its rule (item 14). For pooling as well: the
+  Morning Light pair heard, and a registration of pooling on new
+  recordings with K4 stated as a comparison of recording-file pairs or
+  of query-file detections, chosen beforehand.
+- **Recommendation.** R as the base, as the adviser proposes; pooling
+  kept opt-in until the pair is heard and it is registered again. Its
+  gain is large but limited to breaks, which this panel weights
+  heavily.
+
+### 17. What the next NAS store of the invariant engine holds (since 2026-12-16)
 
 - **Question.** Which event points the next store of the NAS collection
   holds: pooled-3's (session 121, being built as

@@ -491,6 +491,58 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
+    if harness.search.break_lines.is_some() {
+        let lined = match command {
+            Command::InvariantNas(args) => matches!(
+                args.run,
+                invariant_scale::Run::Scan { .. }
+                    | invariant_scale::Run::Panel {
+                        ladder_index: None,
+                        ..
+                    }
+            ),
+            _ => invariant && name == "mixes",
+        };
+        if !lined {
+            return Err(String::from(
+                "--break-lines needs invariant-nas scan, panel without --ladder-index, or --engine invariant with mixes",
+            ));
+        }
+        if harness.search.stretches.is_some() || harness.search.search_work.is_some() {
+            return Err(String::from(
+                "--break-lines searches every window: give neither --stretches nor --search-work",
+            ));
+        }
+    }
+    if harness.search.pool_breaks {
+        let pooling = match command {
+            Command::InvariantNas(args) => matches!(
+                args.run,
+                invariant_scale::Run::Scan { .. }
+                    | invariant_scale::Run::Panel {
+                        ladder_index: None,
+                        ..
+                    }
+            ),
+            Command::Robust(_) => invariant,
+            _ => false,
+        };
+        if !pooling {
+            return Err(String::from(
+                "--pool-breaks needs invariant-nas scan, panel without --ladder-index, or robust with --engine invariant",
+            ));
+        }
+        if harness.search.invariant_rule.is_none() {
+            return Err(String::from(
+                "--pool-breaks leaves out the spans of confident detections: give --invariant-rule, such as a58-or-t3-44",
+            ));
+        }
+        if harness.search.stretches.is_some() || harness.search.search_work.is_some() {
+            return Err(String::from(
+                "--pool-breaks searches every window: give neither --stretches nor --search-work",
+            ));
+        }
+    }
     // The searches that go through `stretches::search_traced`: the panel's
     // search (`invariant-nas panel`) does not, so it takes neither flag.
     let restrictable = match command {
@@ -752,6 +804,12 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         }
         crate::chain_windows::open(path)?;
     }
+    if let Some(path) = &harness.search.break_lines {
+        crate::break_lines::open(path, harness.search.second_grid)?;
+    }
+    if harness.search.pool_breaks {
+        crate::pool_breaks::enable();
+    }
     if let Some(path) = &harness.search.stretches {
         crate::stretches::open_stretches(path)?;
     }
@@ -817,6 +875,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         ],
     )?;
     crate::chain_windows::finish()?;
+    crate::break_lines::finish()?;
     crate::stretches::finish()
 }
 
@@ -881,6 +940,28 @@ mod tests {
         assert!(checked(&[&chains[..], &nas[..]].concat()).is_err());
         let sweep = [&nas[..5], &["sweep"]].concat();
         assert_eq!(checked(&[&chains[..], &sweep[..]].concat()), Ok(()));
+    }
+
+    #[test]
+    fn pooling_needs_a_rule_and_a_search_that_reports_it() {
+        let rule = ["--pool-breaks", "--invariant-rule", "a40-or-t3-36"];
+        let nas = [
+            "invariant-nas",
+            "--ladder-peaks-dir",
+            "ladder",
+            "--collection-peaks-dir",
+            "collection",
+        ];
+        let scan = [&nas[..], &["scan", "a-set"]].concat();
+        assert_eq!(checked(&[&rule[..], &scan[..]].concat()), Ok(()));
+        assert!(checked(&[&rule[..1], &scan[..]].concat()).is_err());
+        let robust = ["--engine", "invariant", "robust"];
+        assert_eq!(checked(&[&rule[..], &robust[..]].concat()), Ok(()));
+        assert!(checked(&["--pool-breaks", "robust"]).is_err());
+        let sweep = [&nas[..], &["sweep"]].concat();
+        assert!(checked(&[&rule[..], &sweep[..]].concat()).is_err());
+        let stretches = ["--stretches", "s.json"];
+        assert!(checked(&[&rule[..], &stretches[..], &scan[..]].concat()).is_err());
     }
 
     #[test]

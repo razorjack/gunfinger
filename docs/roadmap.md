@@ -396,6 +396,24 @@ Each session takes the first item it can do without a pending decision.
     the range against the ladder's 4 (4 shared), in 3 clusters. The
     record supports a second stage for named conditions, untested
     (design note 24).
+    *Session 115 (0570-0574):* refined event points registered again
+    on 500 new recordings under the union at quota 40: +97 damaged
+    answers (+91 at the half-bin speed), no clean loss, no new related
+    version, but 8 new unresolved query-file pairs (bar 0), on
+    relations the base also reports (it drops 10; a one-sided bar,
+    0574); +83 at quota 20 (0573). The code left the tree again; the
+    stores stay for a joint registration with pooled-3 (design note
+    25).
+    *Session 116 (0580-0583):* pooling two segments of lines across one
+    break (`breaks.py` over `--break-lines`, offline) held every
+    registered bar on 423 new recordings at quota 40: 95 of 100 midpoint
+    needle skips (U 0, the ladder 25), 94 long cue jumps, 77 loops, no
+    answer lost, no file U does not name on the recording's control,
+    and 37 relatives-arm query-file pairs of files the base names
+    there. A grid of windows moved 5 s (`--second-grid`) answers the
+    skips near either end but failed its error bar by one relative per
+    configuration (design note 26). Session 119 decides whether pooling
+    enters the composition under its stricter count.
     *Session 117 (0590-0591):* at quota 40 the high-pass loses its true
     hits before the quota (half the candidates lose their anchor, a
     quarter the choice of partners; the quota keeps 3.27 of 3.78 that
@@ -409,25 +427,78 @@ Each session takes the first item it can do without a pending decision.
     under the high-pass; untested directions are more candidates above
     the filter, from steadier top-octave points or a band above 3.5 kHz
     (design note 27).
+    *Session 118 (0600-0605):* the invariant engine run first, the
+    ladder searching inside its counted runs only the rungs near its
+    confident answers, every rung elsewhere and where a named file was
+    not confirmed (`--rung-schedule`, opt-in, removed after the run;
+    `bb5ae19`). The ladder kept every confident play (806 on the
+    development mixes at NAS scale and at 262 tracks and on 64 new
+    mixes), at least 99.77% of the seconds and added nothing, but by the
+    registered charge the cascade's search cost 75.8% of the ladder's
+    at NAS scale (version
+    1, quota 20: 61%), failing the registered 75% and the session's 50%
+    (design note 28).
+    *Session 119 (0610-0616):* pooling (116) and A40 or T3-36 (122),
+    the two changes whose bars had passed, composed on quota 40, with
+    pooling in the harness as `--pool-breaks` (identical to the script
+    on 183,134 decisions; 0612). Registered and run once on 485 new
+    recordings at NAS scale beside quota 40 under the union, version 1
+    and the ladder: 483 answers gained, none lost, 1,580 of 2,100
+    present-arm queries against the ladder's 1,394 (the three midpoint
+    breaks give +215; without them C trails by 29, and the panel's
+    weights say nothing about ordinary mixes). Every bar held but K4,
+    which failed as registered on one new pooled detection, Concord
+    Dawn - Morning Light named as its ChaseR Bootleg, with no record of
+    shared audio; the base names the same pair on another condition.
+    The rule alone made no such pair. Taking the candidate's confident
+    answers first and leaving the rest to the ladder would answer 1,813
+    of 2,100, for an estimated 31.5-56% of the ladder's search (0615).
+    Design note 29.
+    *Session 120 (0620-0623):* a second pass that takes a confident
+    detection's stored event points out of the query and forms the
+    triplets again: at true places it would raise a blend's quieter
+    record by 18-51% in true hits (0620), but on 427 new recordings at
+    NAS scale, under the base, it found both records in 4 more of 200
+    equal-level blends (bar 8) and 6 of 600 (bar 10), with no
+    first-pass change and no wrong or related detection (0622). Failed;
+    the code left the tree (`3cb5bbe`). Under version 1, the secondary,
+    it passed (14 and 23), and version 1's first pass finds more of
+    each blend than the base's. Design note 30.
+    *Session 122 (0640-0644):* the rule derived again after the
+    listening of 2026-12-15, which made Bullet Time and The Nine (the
+    source of T3-44 and of the two-window rejection) group (c). The
+    strongest strangers with no record of shared audio: version 1 42
+    scaled hits in T3, quota 40 28 (56 hits): strangers do not double
+    with the quota. Quota 40 under A40 or T3-36 (80 hits in 3 windows,
+    or 3 windows of 10 hits summing to 72) met every registered bar on
+    777 recordings, 772 never queried (+61 damaged answers over the union in 50
+    clusters, none lost, relatives +10, all on the relatives arm) and
+    passes version 1 there (676 against 659 of 1,050). Version 1 keeps
+    the union; strangers whose titles name no relation reach 41-42
+    against its 44 (design note 32).
     *Session 123 (0650-0655):* refined places on pooled-3's energies
     compose almost multiplicatively in true hits (+43.6% at the half-bin
     speeds, +59.5% under the high-pass against the base; 0.96 and 0.97 of
-    the product), but the registered screening failed on the 2 kHz
+    the product's gain), but the registered screening failed on the 2 kHz
     low-pass, pooled-3's own loss (0651); at 262 tracks the pair answers
     24 more `robust` queries than pooled-3 with no error added or dropped
     (0652). A store of refined places serves a whole profile with
     identical results (`--invariant-refined-records`, 0653), so the next
     NAS store should hold refined pooled places (decisions queue item
-    15); the NAS registration is in 0655.
+    17); the NAS registration is in 0655.
     Next: the user's decisions on quota 40, the wider range and the
-    union as a default (decisions queue items 12, 13 and 14); the
+    union as a default (decisions queue items 12, 13 and 14; session
+    119: quota 40 under A40 or T3-36 as the next research base, opt-in,
+    0616); whether pooling joins it (item 16); the Morning Light pair of
+    0613 by ear; the
     user's decision on a product use of session 107's joint rule
     (0505) or of a second stage over S2 (0555); a second registration of the union that bounds related
     versions named on unseen panels and tests its margin at NAS scale
     (0487, 0542); the Bullet Time pair by ear (0493); the six pairs of
     0512's five entries by ear, then a second absent panel from the
     ledger's unexposed clusters with those verdicts applied (0513); the three pairs of 0561's
-    group (d) by ear (0561).
+    group (d) by ear (0561); the second pass of session 120 (`3cb5bbe`)
+    registered again under version 1 on fresh recordings (0622).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

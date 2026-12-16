@@ -10,8 +10,9 @@
 //! levelled (brief 112). `--invariant-rule a58-or-t3-44`
 //! (`UNION`) levels the detections by the union "A58 or T3-44" at the
 //! profile's quota (`confidence::Union`, brief 112) in place of a rule in
-//! hits. `refined` changes the front end instead (brief 101): its
-//! records are a store of their own.
+//! hits; `--invariant-rule a40-or-t3-36` (`UNION_A40`) by the union "A40
+//! or T3-36" (experiment 0642). `refined` changes the front end instead
+//! (brief 101): its records are a store of their own.
 
 use std::path::Path;
 use std::sync::OnceLock;
@@ -124,21 +125,47 @@ fn quota(name: &str) -> Result<usize, String> {
 /// The name of the union "A58 or T3-44" for `--invariant-rule`.
 pub const UNION: &str = "a58-or-t3-44";
 
-/// A rule `--invariant-rule` gives: one in hits, or the union, whose quota
+/// The name of the union "A40 or T3-36" (experiment 0642) for
+/// `--invariant-rule`.
+pub const UNION_A40: &str = "a40-or-t3-36";
+
+/// Each union `--invariant-rule` names, at a quota of 0 (the profile's
+/// is set when it is chosen).
+const UNIONS: [(&str, Union); 2] = [
+    (UNION, Union::a58_or_t3_44(0)),
+    (UNION_A40, Union::a40_or_t3_36(0)),
+];
+
+/// A rule `--invariant-rule` gives: one in hits, or a union, whose quota
 /// is the profile's.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Given {
     Hits(Rule),
-    Union,
+    /// One of `UNIONS`, at a quota of 0.
+    Union(Union),
 }
 
 /// A rule given as `HITS` (possible from 5 hits fewer, version 0's tier
-/// width) or `HITS,POSSIBLE`, in `MIN_WINDOWS` windows, or as `UNION`.
+/// width) or `HITS,POSSIBLE`, in `MIN_WINDOWS` windows, or as the name of
+/// a union (`UNION`, `UNION_A40`).
 pub fn given_rule(text: &str) -> Result<Given, String> {
-    if text.trim() == UNION {
-        return Ok(Given::Union);
+    if let Some((_, union)) = UNIONS.iter().find(|(name, _)| *name == text.trim()) {
+        return Ok(Given::Union(*union));
     }
     rule(text).map(Given::Hits)
+}
+
+/// The name `--invariant-rule` gives `union` by.
+pub fn union_name(union: Union) -> &'static str {
+    UNIONS
+        .iter()
+        .find(|(_, named)| {
+            Union {
+                quota: union.quota,
+                ..*named
+            } == union
+        })
+        .map_or("a union of other settings", |(name, _)| name)
 }
 
 /// A rule given as `HITS` (possible from 5 hits fewer, version 0's tier
@@ -235,7 +262,7 @@ pub fn choose(profile: Option<Profile>, rule: Option<Given>, levels: Levels) -> 
     let quota = design.map_or(Profile::VERSION_1.hash.quota, |design| design.quota);
     let rule = match (rule, design) {
         (Some(Given::Hits(rule)), _) => Some(InvariantRule::Hits(rule)),
-        (Some(Given::Union), _) => Some(InvariantRule::Union(Union { quota })),
+        (Some(Given::Union(union)), _) => Some(InvariantRule::Union(Union { quota, ..union })),
         (None, None) => None,
         (None, Some(_))
             if profile.is_some_and(|profile| profile.refinement != Refinement::Whole)
@@ -418,18 +445,23 @@ fn speeds_label() -> String {
 }
 
 /// Whether `report`, a saved report of the invariant engine, records that
-/// the union levelled it (its `rule`, or its `invariant` record's): a
+/// a union levelled it (its `rule`, or its `invariant` record's): a
 /// reader that levels detections under a rule in hits refuses it.
 pub fn made_under_union(report: &serde_json::Value) -> bool {
     let rule = report
         .get("rule")
         .or_else(|| report.get("invariant").and_then(|made| made.get("rule")));
     rule.and_then(serde_json::Value::as_str)
-        .is_some_and(|rule| rule.starts_with(UNION_RULE_PREFIX))
+        .is_some_and(|rule| {
+            UNIONS.iter().any(|(_, union)| {
+                // How `confidence::Union` states itself, up to its quota.
+                rule.starts_with(&format!(
+                    "confident: A{} or T3-{} at quota ",
+                    union.total, union.counted
+                ))
+            })
+        })
 }
-
-/// How `confidence::Union` states itself, up to its quota.
-const UNION_RULE_PREFIX: &str = "confident: A58 or T3-44 at quota ";
 
 /// The profile's identifier as reports record it: the event points', with
 /// the chosen design's after it when that is not version 0's.
@@ -587,7 +619,7 @@ mod tests {
 
     #[test]
     fn a_report_made_under_the_union_says_so() {
-        let union = Union { quota: 40 }.to_string();
+        let union = Union::a58_or_t3_44(40).to_string();
         let hits = confidence::INVARIANT_RULE.to_string();
 
         assert!(made_under_union(&serde_json::json!({ "rule": union })));
@@ -600,11 +632,32 @@ mod tests {
 
     #[test]
     fn the_union_is_given_by_its_name() {
-        assert_eq!(given_rule("a58-or-t3-44"), Ok(Given::Union));
+        assert_eq!(
+            given_rule("a58-or-t3-44"),
+            Ok(Given::Union(Union::a58_or_t3_44(0)))
+        );
+        assert_eq!(
+            given_rule("a40-or-t3-36"),
+            Ok(Given::Union(Union::a40_or_t3_36(0)))
+        );
         assert_eq!(given_rule("50,45"), Ok(Given::Hits(rule("50,45").unwrap())));
-        for refused in ["a58-or-t3-43", "union", "A58-or-T3-44", "58"] {
-            assert_ne!(given_rule(refused), Ok(Given::Union), "{refused}");
+        for refused in [
+            "a58-or-t3-43",
+            "union",
+            "A58-or-T3-44",
+            "a40-or-t3-44",
+            "58",
+        ] {
+            assert!(
+                !matches!(given_rule(refused), Ok(Given::Union(_))),
+                "{refused}"
+            );
         }
         assert!(given_rule("a58-or-t3-43").is_err());
+        assert_eq!(union_name(Union::a40_or_t3_36(40)), UNION_A40);
+        assert_eq!(union_name(Union::a58_or_t3_44(20)), UNION);
+        assert!(made_under_union(
+            &serde_json::json!({ "rule": Union::a40_or_t3_36(40).to_string() })
+        ));
     }
 }

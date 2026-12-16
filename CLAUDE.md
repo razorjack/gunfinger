@@ -110,18 +110,38 @@ anything else:
    into `scripts/analysis/`), session 113's
    (`docs/brief-113.md`, `docs/session-113-checklist.md`, experiments
    0550 and up: a second search limited to the ladder's unsure
-   stretches; `--stretches`, `--search-work`) and session 114's
+   stretches; `--stretches`, `--search-work`), session 114's
    (`docs/brief-114.md`, `docs/session-114-checklist.md`, experiments
    0560 and up: where each engine wins on new recordings, against a
-   ladder of the same range, with the costs), session 117's
+   ladder of the same range, with the costs), session 115's
+   (`docs/brief-115.md`, `docs/session-115-checklist.md`, experiments
+   0570 and up: refined event points registered again on new
+   recordings, under the union), session 116's
+   (`docs/brief-116.md`, `docs/session-116-checklist.md`, experiments
+   0580 and up: evidence across a break in a play, and the phase of the
+   windows; `--break-lines`, `--second-grid`), session 117's
    (`docs/brief-117.md`, `docs/session-117-checklist.md`, experiments
    0590 and up: which triplets the reference keeps under equalisers and
    filters; `event-survival --before-quota`; the variants `upper-zone` and
    `upper-reserve-N` failed and were removed, commit `42ee611`),
+   session 118's
+   (`docs/brief-118.md`, `docs/session-118-checklist.md`, experiments
+   0600 and up: the invariant engine run first and the ladder searching
+   only the rungs it names; `--rung-schedule`), session 119's
+   (`docs/brief-119.md`, `docs/session-119-checklist.md`, experiments
+   0610 and up: the changes that passed composed and measured beside
+   the ladder; `--pool-breaks`, `--invariant-rule a40-or-t3-36`,
+   `scripts/analysis/composed.py`), session 120's
+   (`docs/brief-120.md`, `docs/session-120-checklist.md`, experiments
+   0620 and up: the second record under a blend; the second pass's
+   code left the tree and is in `3cb5bbe`),
    session 121's (`docs/brief-121.md`, `docs/session-121-checklist.md`,
    experiments 0630 and up: why upper event points are lost, front ends
    that sample the upper octaves otherwise; `event-survival
-   --lost-points`, `--invariant-front-end`), session 123's
+   --lost-points`, `--invariant-front-end`), session 122's
+   (`docs/brief-122.md`, `docs/session-122-checklist.md`, experiments
+   0640 and up: the acceptance rule derived again after the listening
+   of 2026-12-15; `scripts/analysis/rule_after_listening.py`), session 123's
    (`docs/brief-123.md`, `docs/session-123-checklist.md`, experiments
    0650 and up: refined places with pooled steps, and one store for both
    readings; `--invariant-refined-records`);

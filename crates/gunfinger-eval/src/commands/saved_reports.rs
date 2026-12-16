@@ -1038,7 +1038,7 @@ mod tests {
 
     #[test]
     fn under_the_union_every_invariant_detection_needs_its_counted_windows() {
-        let union = InvariantRule::Union(gunfinger_core::confidence::Union { quota: 20 });
+        let union = InvariantRule::Union(gunfinger_core::confidence::Union::a58_or_t3_44(20));
         let hits = InvariantRule::Hits(gunfinger_core::confidence::INVARIANT_RULE);
         let report = |counted: Option<serde_json::Value>| {
             let mut detection = serde_json::json!({

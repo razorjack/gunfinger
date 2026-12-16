@@ -625,7 +625,14 @@ fn panel_on_invariant(
             crate::chain_windows::record(
                 index.assets(),
                 profile.hash.quota,
-                invariant::search_traced(index, &fingerprints, &profile, &search, 1),
+                crate::break_lines::search_traced(
+                    index,
+                    &fingerprints,
+                    &profile,
+                    &search,
+                    1,
+                    || invariant::search_traced(index, &fingerprints, &profile, &search, 1),
+                ),
             )
         });
         let seconds = started.elapsed().as_secs_f64();
@@ -633,7 +640,11 @@ fn panel_on_invariant(
             .iter()
             .map(|detection| PanelDetection::of(&index.asset(detection.asset).path, detection))
             .collect();
-        Ok((PanelQuery::of(panel, render, seconds, detections), seconds))
+        let query = PanelQuery {
+            pooled: crate::pool_breaks::take(),
+            ..PanelQuery::of(panel, render, seconds, detections)
+        };
+        Ok((query, seconds))
     });
     let (queries, seconds) = collected(searched)?;
     Ok(PanelReport {
