@@ -6088,3 +6088,24 @@ no time here is a product timing.
 
 ### Final checks
 
+With build `s117-final` (commit `4f77b48`, digest in
+`work/s117/build-final.txt`):
+
+- `cargo fmt --check`, clippy with `-D warnings` on `gunfinger-core`
+  and `gunfinger-eval` (all targets), and the tests of the changed
+  modules (`survival`, `nas_panel`, `robust`: 33 passed) are green.
+  `gunfinger-core` equals master's. `scripts/check.sh` is left to
+  session 119's merge (common rules).
+- `regress listening-2026-12-15-linux --strict` under
+  `work/regress.lock` (03:52-03:57, `work/s117/logs/final-regress-262.log`):
+  every report equal to its baseline's apart from timing.
+- Identity on 2 files (`work/s117/identity.sh`): `event-survival
+  --variants query-dense+quota-40` without `--before-quota` writes a
+  report equal to master's build `s114-final`'s (whose crates equal
+  `afc29e8`'s); with it, the base's 38 conditions equal those of the
+  registered build `s117-b` in every field the removal kept.
+- Reviews: Codex `gpt-6.2-sol` at high effort for all three (code
+  before `42ee611`; the removal before `4f77b48`; the documents'
+  numbers before the final commit). No fallback was needed.
+- `s117-a` and the development screening were deleted; `s117-b` and
+  `s117-final` are kept.

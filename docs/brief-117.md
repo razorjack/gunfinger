@@ -190,6 +190,5 @@ group, against the base. Scoring: `work/s117/screen_table.py` (copied to
 
 ## Running now
 
-- Nothing of the screening. The final regression
-  `listening-2026-12-15-linux --strict` runs before WORK-DONE (log
-  `work/s117/logs/final-regress-262.log`).
+- Nothing. The session ended with WORK-DONE (notes "Session 117",
+  "Final checks").

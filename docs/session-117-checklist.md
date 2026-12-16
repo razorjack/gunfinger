@@ -8,5 +8,5 @@
 - [x] Registered screening (build `s117-b`), experiment 0590 (decomposition) and 0591 (screening): no arm passes
 - [x] If an arm passes: not applicable (D8); variants removed, review 2 (Codex), findings taken (D9)
 - [x] Design note section 27, roadmap, notes "Session 117", status; decisions queue unchanged
-- [ ] Numbers review before the final commit
-- [ ] fmt, clippy, tests of the changed crates; WORK-DONE
+- [x] Numbers review before the final commit (Codex), corrections taken
+- [x] fmt, clippy, tests of the changed crates; regress `listening-2026-12-15-linux --strict` identical; identity of `event-survival` with and without `--before-quota`; WORK-DONE
