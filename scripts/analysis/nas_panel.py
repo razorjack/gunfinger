@@ -79,6 +79,16 @@ DESIGNS = {
         'speeds': [-3.0],
         'min_length': 180.0,
     },
+    # Session 119's confirmation (brief 119, step 4): the conditions that
+    # tell the engines apart, tonight's breaks among them; one speed.
+    's119': {
+        'conditions': ['control', 'pitch-ride-2pct', 'pink-noise-snr-0db', 'beatmatched-0db',
+                       'beatmatched--6db', 'high-pass-1khz', 'bass-kill-26db', 'clipping-12db',
+                       'broadcast', 'key-lock+5pct', 'needle-skip-2s', 'skip+2s-at9s',
+                       'cue+64b-at15s', 'loop8bx2-at15s'],
+        'speeds': [-3.0],
+        'min_length': 180.0,
+    },
 }
 
 
