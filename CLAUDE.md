@@ -126,8 +126,8 @@ anything else:
    0600 and up: the invariant engine run first and the ladder searching
    only the rungs it names; `--rung-schedule`), session 120's
    (`docs/brief-120.md`, `docs/session-120-checklist.md`, experiments
-   0620 and up: the second record under a blend, `invariant::second`,
-   `invariant-nas panel --second-record`);
+   0620 and up: the second record under a blend; the second pass's
+   code left the tree and is in `3cb5bbe`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

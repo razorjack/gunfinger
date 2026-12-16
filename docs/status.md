@@ -1192,3 +1192,25 @@ confirm it, under the ladder's own rule (`--rung-schedule`, opt-in).
   (`bb5ae19`); decisions queue item 15 holds an ADR sketch and advises
   against adoption.
 - Reviews: Codex `gpt-6.2-sol` (high), three, no fallback.
+## 2026-12-16: session 120, the second record under a blend
+
+Brief `docs/brief-120.md`, checklist `docs/session-120-checklist.md`,
+notes "Session 120"; experiments 0620-0623. On branch
+`s120-second-record`, one of the night's sessions on how far the
+invariant engine can get.
+
+- With a louder record's event points taken out at its true place, a
+  blend's quieter record would gain 18-51% true hits (0620, seen).
+- A second pass built on that (a confident detection's stored points
+  mapped through each window's line and removed, the triplets formed
+  again, the pass levelled by itself) was registered on 427 new
+  recordings at NAS scale (0621). Under the base it found both records
+  in 4 more of 200 equal-level blends against a bar of 8 (6 of 600
+  against 10); under version 1, the secondary, it passed every bar
+  (14 and 23). Neither changed a first-pass answer or added a wrong or
+  related detection (0622). On the three development mixes (seen) it
+  found no missed track and added 11-18 s of two records at once per
+  mix, at more than the first search's time (0623).
+- The variant failed its registration and left the tree (`3cb5bbe`
+  holds it); a panel's partner of its own arm stays in the harness. No
+  default changed.

@@ -1254,8 +1254,14 @@ base's true hits are 1.42 times version 1's while its rule asks for
 twice as many.
 The bound overstated the gain because it took every quieter record at
 the louder record's true place: the second pass runs only where the
-first pass is confident, which at 0 dB is a third of the blends, and
+first pass is confident of a played record, which at 0 dB is the
+louder record in 28 of 100 blends and either record in 54 and 61, and
 where it runs the quieter record usually has too few hits to begin
-with. On the three development mixes (seen) it EXP0623. The code left
+with. On the three development mixes (seen), under the base, it identified no
+track the first pass missed, moved one play's start or end per mix by
+1.5-17.6 s (and two more by under a second), and added 11-18 s of two
+records at once per mix. Its one entry that the slot scoring counts as
+wrong continues the first pass's play of the same recording, where the
+tracklist's note puts the outgoing record (0623). The code left
 the tree (it is in `3cb5bbe`); the panel's partner of its own arm stays
 in the harness.

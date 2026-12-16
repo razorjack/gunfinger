@@ -20,8 +20,10 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 3. Registration (0621) with the panel, the scorer reviewed (Codex), committed; then
   the scored runs at NAS scale and their outcome (0622: the base
   fails B1-B2, version 1 passes; the variant leaves the tree)
-- [~] 4. The three development mixes at NAS scale (`scan
-  --second-record`, reviewed); generated mixes not run (brief D10, D11)
-- [ ] Write-up: experiments, design note section 30, roadmap, notes,
-  status, decisions queue if needed; numbers check (review)
-- [ ] WORK-DONE
+- [x] 4. The three development mixes at NAS scale (`scan
+  --second-record`, reviewed), 0623; generated mixes not run (brief
+  D10, D11)
+- [x] Write-up: experiments, design note section 30, roadmap, notes,
+  status (no decision for the user changes); numbers check (review,
+  brief D15); the Two Faced entry placed (D14)
+- [x] WORK-DONE

@@ -1,0 +1,248 @@
+{
+  "stakka-skynet-knowledge": {
+    "first_pass_equal_plain_chains": true,
+    "first_score_equal_plain": true,
+    "referenced": 11,
+    "identified": [
+      11,
+      11
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "same_title": [
+      0,
+      0
+    ],
+    "tracks_earlier": [
+      [
+        " 8. Kemal & Paul Reset - Kontempt",
+        1.47199999999998
+      ]
+    ],
+    "tracks_later": [
+      [
+        " 8. Kemal & Paul Reset - Kontempt",
+        11.256000000000313
+      ]
+    ],
+    "tracks_new": [],
+    "credited_seconds_gained": 12.7,
+    "two_records_seconds": [
+      239,
+      252
+    ],
+    "passes": 37,
+    "confident_second": 28,
+    "again": 0,
+    "new_wrong": [],
+    "seconds": [
+      55.5,
+      70.1
+    ],
+    "fingerprints": [
+      168482,
+      232897
+    ],
+    "postings": [
+      1589119024,
+      1379492512
+    ],
+    "duration": 3370
+  },
+  "razorjack-2003-03-29": {
+    "first_pass_equal_plain_chains": true,
+    "first_score_equal_plain": true,
+    "referenced": 12,
+    "identified": [
+      12,
+      12
+    ],
+    "wrong": [
+      0,
+      1
+    ],
+    "same_title": [
+      0,
+      0
+    ],
+    "tracks_earlier": [
+      [
+        " 3. Narcosis - Escape Route",
+        10.200000000000045
+      ]
+    ],
+    "tracks_later": [],
+    "tracks_new": [],
+    "credited_seconds_gained": 11.5,
+    "two_records_seconds": [
+      321,
+      332
+    ],
+    "passes": 44,
+    "confident_second": 24,
+    "again": 0,
+    "new_wrong": [
+      [
+        "second-library/__youtube_archivists/the-hifi-junglist/Tee Bee - Two Faced (Drum&BassArena, React REACTCD201 disc 2 track 7) 2001.opus",
+        1151.544,
+        1204.576,
+        109,
+        6
+      ]
+    ],
+    "seconds": [
+      32.4,
+      71.2
+    ],
+    "fingerprints": [
+      139022,
+      162838
+    ],
+    "postings": [
+      1471444550,
+      1152841201
+    ],
+    "duration": 2770
+  },
+  "nocny-trans-vertical-2002-08-23": {
+    "first_pass_equal_plain_chains": true,
+    "first_score_equal_plain": true,
+    "referenced": 17,
+    "identified": [
+      16,
+      16
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "same_title": [
+      0,
+      0
+    ],
+    "tracks_earlier": [
+      [
+        " 5. Bulletproof - Scarred",
+        17.6400000000001
+      ]
+    ],
+    "tracks_later": [],
+    "tracks_new": [],
+    "credited_seconds_gained": 17.6,
+    "two_records_seconds": [
+      213,
+      230
+    ],
+    "passes": 39,
+    "confident_second": 13,
+    "again": 2,
+    "new_wrong": [],
+    "seconds": [
+      38.2,
+      66.3
+    ],
+    "fingerprints": [
+      207865,
+      247315
+    ],
+    "postings": [
+      2092975032,
+      1643368468
+    ],
+    "duration": 4008
+  },
+  "tee_bee_two_faced": {
+    "note": "razorjack-2003-03-29: the pass's entry placed in the file (--positions rerun, work/s120/positions.sh, build s120-d) against the play's lines; file seconds = track seconds",
+    "asset": "second-library/__youtube_archivists/the-hifi-junglist/Tee Bee - Two Faced (Drum&BassArena, React REACTCD201 disc 2 track 7) 2001.opus",
+    "pass_of": "Omni Trio - Kinetic",
+    "pass_line": {
+      "query": [
+        1151.544,
+        1204.576
+      ],
+      "file": [
+        360.624,
+        415.752
+      ],
+      "speed": 1.039413,
+      "hits": 109,
+      "windows": 6
+    },
+    "ladder_s110_line_2": {
+      "source": "work/s110/nas/reports/library-nas-dnb-peaks/scan-razorjack-2003-03-29.json",
+      "query": [
+        1101.031,
+        1204.505
+      ],
+      "file": [
+        308.116,
+        415.677
+      ],
+      "speed": 1.039504,
+      "hits": 502,
+      "windows": 11,
+      "confident": true
+    },
+    "ladder_s110_line_1": {
+      "query": [
+        880.968,
+        1100.455
+      ],
+      "file": [
+        79.787,
+        307.957
+      ],
+      "speed": 1.039527,
+      "hits": 3346,
+      "windows": 23,
+      "confident": true
+    },
+    "ladder_s110_reference_rip": {
+      "asset": "extra/g-tee_bee-two_faced-sour.mp3",
+      "line_1": {
+        "query": [
+          880.775,
+          1100.513
+        ],
+        "file": [
+          78.859,
+          307.674
+        ],
+        "hits": 2376,
+        "windows": 23
+      },
+      "line_2": {
+        "query": [
+          1101.029,
+          1204.921
+        ],
+        "file": [
+          307.772,
+          415.954
+        ],
+        "hits": 336,
+        "windows": 11
+      }
+    },
+    "v1_s110_line_2": {
+      "source": "work/s110/nas/reports/engine-invariant/speeds-0.80-1.30/ladder-count/library-nas-dnb-peaks/scan-razorjack-2003-03-29.json",
+      "query": [
+        1101.912,
+        1189.08
+      ],
+      "file": [
+        309.03,
+        399.65
+      ],
+      "speed": 1.039529
+    },
+    "pass_line_minus_line_2_extrapolated_s": {
+      "at_start": 0.0,
+      "at_end": 0.001
+    },
+    "pass_line_minus_line_1_extrapolated_s": -0.434,
+    "slot_end_seconds": 1133.0
+  }
+}
