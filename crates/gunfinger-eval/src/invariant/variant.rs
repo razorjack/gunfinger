@@ -249,7 +249,7 @@ pub fn chosen() -> bool {
 /// The profile the invariant commands use: version 1's unless a variant
 /// was chosen.
 pub fn profile() -> Profile {
-    CHOSEN.get().copied().unwrap_or(Profile::VERSION_1)
+    super::front_end::apply(CHOSEN.get().copied().unwrap_or(Profile::VERSION_1))
 }
 
 /// The matching settings as reports record them, with the profile's hash

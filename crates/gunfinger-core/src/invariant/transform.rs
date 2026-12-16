@@ -22,7 +22,7 @@ use std::sync::Arc;
 use realfft::num_complex::Complex;
 use realfft::{RealFftPlanner, RealToComplex};
 
-use super::profile::Profile;
+use super::profile::{Profile, Upper};
 
 /// Values of an atom's spectrum below this share of its largest are left
 /// out: with a Hann window, everything past the third side lobe.
@@ -35,6 +35,12 @@ pub struct Transform {
     frame: usize,
     step: usize,
     kernels: Vec<Kernel>,
+    /// The offsets in samples from a step of the analyses whose largest
+    /// energy is the step's: `[0]` but under `Upper::PooledSteps`.
+    offsets: Vec<i64>,
+    /// Bins from which a step's energy is the mean of three steps'
+    /// (`Upper::SmoothedInTime`); `None` otherwise.
+    smoothed_from: Option<usize>,
 }
 
 /// One atom's spectrum where it is not negligible, conjugated and scaled
@@ -58,54 +64,133 @@ impl Transform {
         let kernels = (0..profile.bins)
             .map(|bin| kernel(profile, bin, frame, fft.as_ref()))
             .collect();
+        let offsets = match profile.upper {
+            Upper::PooledSteps { analyses } => {
+                let analyses = i64::from(analyses.max(1));
+                let step = profile.step as i64;
+                // Evenly spread: the middles of `analyses` equal parts of
+                // the step, rounded to a sample.
+                (0..analyses)
+                    .map(|part| ((2 * part + 1) * step + analyses) / (2 * analyses) - step / 2)
+                    .collect()
+            }
+            _ => vec![0],
+        };
+        let smoothed_from = match profile.upper {
+            Upper::SmoothedInTime { from_bin } => Some(usize::from(from_bin)),
+            _ => None,
+        };
         Transform {
             fft,
             frame,
             step: profile.step,
             kernels,
+            offsets,
+            smoothed_from,
         }
     }
 
     /// Calls `visit` with the energy of every bin at each of `steps`, in
     /// order: the squared magnitude, 1 for a full-scale sinusoid at the
-    /// bin's frequency. Samples before the start and after the end of the
-    /// audio count as silence. A step's energies depend on the samples
-    /// alone, so any range of steps gives the values the whole gives.
+    /// bin's frequency (under `Upper::PooledSteps` the largest of the
+    /// step's analyses, under `Upper::SmoothedInTime` the mean of three
+    /// steps' in the upper bins). Samples before the start and after the
+    /// end of the audio count as silence. A step's energies depend on the
+    /// samples alone, so any range of steps gives the values the whole
+    /// gives.
     pub fn for_each_step(
         &self,
         samples: &[f32],
         steps: Range<usize>,
         mut visit: impl FnMut(&[f32]),
     ) {
-        let mut frame = self.fft.make_input_vec();
-        let mut spectrum = self.fft.make_output_vec();
-        let mut scratch = self.fft.make_scratch_vec();
+        let mut buffers = Buffers {
+            frame: self.fft.make_input_vec(),
+            spectrum: self.fft.make_output_vec(),
+            scratch: self.fft.make_scratch_vec(),
+            analysis: vec![0.0_f32; self.kernels.len()],
+        };
         let mut energies = vec![0.0_f32; self.kernels.len()];
-        let half = self.frame / 2;
-        for step in steps {
-            // The frame covers `centre - half .. centre + half`.
-            let centre = step * self.step;
-            let first = centre.saturating_sub(half);
-            let end = (centre + half).min(samples.len());
-            frame.fill(0.0);
-            if first < end {
-                let at = first + half - centre;
-                frame[at..at + (end - first)].copy_from_slice(&samples[first..end]);
+        let Some(from) = self.smoothed_from else {
+            for step in steps {
+                self.step_energies(samples, step as i64, &mut buffers, &mut energies);
+                visit(&energies);
             }
-            let transformed =
-                self.fft
-                    .process_with_scratch(&mut frame, &mut spectrum, &mut scratch);
+            return;
+        };
+        // The steps before, at and after the one visited.
+        let mut before = vec![0.0_f32; self.kernels.len()];
+        let mut after = vec![0.0_f32; self.kernels.len()];
+        let mut at = vec![0.0_f32; self.kernels.len()];
+        if steps.is_empty() {
+            return;
+        }
+        self.step_energies(samples, steps.start as i64 - 1, &mut buffers, &mut before);
+        self.step_energies(samples, steps.start as i64, &mut buffers, &mut at);
+        for step in steps {
+            self.step_energies(samples, step as i64 + 1, &mut buffers, &mut after);
+            energies.copy_from_slice(&at);
+            for bin in from.min(energies.len())..energies.len() {
+                energies[bin] = (before[bin] + at[bin] + after[bin]) / 3.0;
+            }
+            visit(&energies);
+            std::mem::swap(&mut before, &mut at);
+            std::mem::swap(&mut at, &mut after);
+        }
+    }
+
+    /// The energies of step `step` (it may lie before the audio) into
+    /// `energies`: the largest over the analyses at `offsets`.
+    fn step_energies(
+        &self,
+        samples: &[f32],
+        step: i64,
+        buffers: &mut Buffers,
+        energies: &mut [f32],
+    ) {
+        energies.fill(0.0);
+        let half = (self.frame / 2) as i64;
+        for offset in &self.offsets {
+            // The frame covers `centre - half .. centre + half`.
+            let centre = step * self.step as i64 + offset;
+            let first = (centre - half).max(0);
+            let end = (centre + half).min(samples.len() as i64);
+            buffers.frame.fill(0.0);
+            if first < end {
+                let at = (first - (centre - half)) as usize;
+                let (first, end) = (first as usize, end as usize);
+                buffers.frame[at..at + (end - first)].copy_from_slice(&samples[first..end]);
+            }
+            let transformed = self.fft.process_with_scratch(
+                &mut buffers.frame,
+                &mut buffers.spectrum,
+                &mut buffers.scratch,
+            );
             debug_assert!(transformed.is_ok(), "buffers come from the plan");
-            for (energy, kernel) in energies.iter_mut().zip(&self.kernels) {
+            for (energy, kernel) in buffers.analysis.iter_mut().zip(&self.kernels) {
                 let mut value = Complex::new(0.0_f32, 0.0);
-                for (weight, bin) in kernel.weights.iter().zip(&spectrum[kernel.first..]) {
+                for (weight, bin) in kernel.weights.iter().zip(&buffers.spectrum[kernel.first..]) {
                     value += weight * bin;
                 }
                 *energy = value.norm_sqr();
             }
-            visit(&energies);
+            if self.offsets.len() == 1 {
+                energies.copy_from_slice(&buffers.analysis);
+            } else {
+                for (energy, analysed) in energies.iter_mut().zip(&buffers.analysis) {
+                    *energy = energy.max(*analysed);
+                }
+            }
         }
     }
+}
+
+/// What one analysis works in.
+struct Buffers {
+    frame: Vec<f32>,
+    spectrum: Vec<Complex<f32>>,
+    scratch: Vec<Complex<f32>>,
+    analysis: Vec<f32>,
 }
 
 /// The kernel of `bin`: the spectrum of its atom, centred in a frame of
@@ -303,6 +388,98 @@ mod tests {
         assert_eq!(step_count(4000, &SMALL), 63);
         assert_eq!(step_count(4033, &SMALL), 64);
         assert_eq!(step_count(0, &SMALL), 0);
+    }
+
+    fn steps_of(profile: &Profile, samples: &[f32], steps: Range<usize>) -> Vec<Vec<f32>> {
+        let mut found = Vec::new();
+        Transform::new(profile).for_each_step(samples, steps, |energies| {
+            found.push(energies.to_vec());
+        });
+        found
+    }
+
+    /// Clicks: short bursts at the top of `SMALL`, one every 0.3 s, each a
+    /// little off the grid of steps.
+    fn clicks() -> Vec<f32> {
+        let rate = f64::from(SMALL.sample_rate);
+        let frequency = SMALL.frequency(130.0);
+        let mut samples = vec![0.0_f32; (2.0 * rate) as usize];
+        for click in 0..6 {
+            let centre = 1000.0 + 2400.0 * f64::from(click) + 9.0 * f64::from(click);
+            for (n, sample) in samples.iter_mut().enumerate() {
+                let offset = n as f64 - centre;
+                if offset.abs() < 40.0 {
+                    let window = 0.5 + 0.5 * (PI * offset / 40.0).cos();
+                    *sample += (0.5 * window * (2.0 * PI * frequency * offset / rate).cos()) as f32;
+                }
+            }
+        }
+        samples
+    }
+
+    #[test]
+    fn pooled_steps_take_the_largest_analysis_and_never_lose_the_centre() {
+        let samples = clicks();
+        let pooled = Profile {
+            upper: Upper::PooledSteps { analyses: 3 },
+            ..SMALL
+        };
+
+        let alike = steps_of(&SMALL, &samples, 0..250);
+        let largest = steps_of(&pooled, &samples, 0..250);
+
+        // Three analyses: one at the step itself, the others 21 samples on
+        // either side, so no energy is below version 0's.
+        assert_eq!(Transform::new(&pooled).offsets, [-21, 0, 21]);
+        for (alike, largest) in alike.iter().zip(&largest) {
+            for (alike, largest) in alike.iter().zip(largest) {
+                assert!(largest >= alike);
+            }
+        }
+        // A click between two steps reads louder.
+        let top = |rows: &[Vec<f32>]| rows.iter().map(|row| row[130]).fold(0.0_f32, f32::max);
+        assert!(top(&largest) > top(&alike));
+        assert_eq!(steps_of(&pooled, &samples, 40..45), largest[40..45]);
+    }
+
+    #[test]
+    fn smoothed_bins_are_the_mean_of_three_steps_and_lower_bins_are_unchanged() {
+        let samples = clicks();
+        let smoothed = Profile {
+            upper: Upper::SmoothedInTime { from_bin: 100 },
+            ..SMALL
+        };
+
+        let alike = steps_of(&SMALL, &samples, 0..250);
+        let mean = steps_of(&smoothed, &samples, 0..250);
+
+        for step in 1..249 {
+            assert_eq!(mean[step][..100], alike[step][..100]);
+            for bin in 100..SMALL.bins {
+                let expected =
+                    (alike[step - 1][bin] + alike[step][bin] + alike[step + 1][bin]) / 3.0;
+                assert!((mean[step][bin] - expected).abs() <= 1e-6 * expected.max(1e-6));
+            }
+        }
+        assert_eq!(steps_of(&smoothed, &samples, 40..45), mean[40..45]);
+    }
+
+    #[test]
+    fn longer_atoms_stop_shrinking_at_their_bin_and_read_a_sinusoid_as_one() {
+        let longer = Profile {
+            upper: Upper::LongerAtoms { from_bin: 72 },
+            ..SMALL
+        };
+        assert_eq!(longer.atom_samples(100), SMALL.atom_samples(72));
+        assert_eq!(longer.atom_samples(40), SMALL.atom_samples(40));
+        assert_ne!(longer.id(), SMALL.id());
+
+        let bin = 120;
+        let samples = sine(SMALL.frequency(bin as f64), 1.0, &SMALL, 2.0);
+        let energies = steps_of(&longer, &samples, 125..126).remove(0);
+
+        assert_eq!(loudest(&energies), bin);
+        assert!((energies[bin] - 1.0).abs() < 0.01, "{}", energies[bin]);
     }
 
     #[test]

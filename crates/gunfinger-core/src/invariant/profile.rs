@@ -26,6 +26,9 @@ pub struct Profile {
     /// The atoms' Q, as Brown's for this many bins per octave
     /// (`brown_q`): an atom at frequency `f` lasts `Q / f` seconds.
     pub q_of_bins_per_octave: u32,
+    /// How the upper octaves are analysed (brief 121): alike in version
+    /// 0.
+    pub upper: Upper,
     /// Half-sizes of the tile: an event point is the largest value within
     /// `±tile_steps` steps and `±tile_bins` bins.
     pub tile_steps: usize,
@@ -55,6 +58,7 @@ impl Profile {
         bins_per_octave: 72,
         bins: 360,
         q_of_bins_per_octave: 36,
+        upper: Upper::Alike,
         tile_steps: 11,
         tile_bins: 12,
         floor_db: -60.0,
@@ -84,7 +88,7 @@ impl Profile {
             self.bins_per_octave,
             self.lowest_hz,
             self.bins,
-            self.q_of_bins_per_octave,
+            self.q_and_upper(),
             self.tile_steps,
             self.tile_bins,
             self.floor_db,
@@ -96,14 +100,43 @@ impl Profile {
         brown_q(self.q_of_bins_per_octave)
     }
 
+    /// The identifier's text for the atoms' Q, followed by the upper
+    /// octaves' analysis when it is not version 0's, so that version 0's
+    /// identifier is unchanged.
+    fn q_and_upper(&self) -> String {
+        match self.upper {
+            Upper::Alike => self.q_of_bins_per_octave.to_string(),
+            Upper::LongerAtoms { from_bin } => {
+                format!(
+                    "{} upper=atoms-as-bin-{from_bin}",
+                    self.q_of_bins_per_octave
+                )
+            }
+            Upper::PooledSteps { analyses } => {
+                format!("{} upper=pooled-{analyses}", self.q_of_bins_per_octave)
+            }
+            Upper::SmoothedInTime { from_bin } => {
+                format!(
+                    "{} upper=3-steps-from-bin-{from_bin}",
+                    self.q_of_bins_per_octave
+                )
+            }
+        }
+    }
+
     /// The centre frequency of `bin` in Hz.
     pub fn frequency(&self, bin: f64) -> f64 {
         self.lowest_hz * (bin / f64::from(self.bins_per_octave)).exp2()
     }
 
     /// The length in samples of the atom at `bin`: `Q` periods of its
-    /// frequency (Brown 1991).
+    /// frequency (Brown 1991); under `Upper::LongerAtoms`, of the lower of
+    /// its frequency and its `from_bin`'s.
     pub fn atom_samples(&self, bin: usize) -> usize {
+        let bin = match self.upper {
+            Upper::LongerAtoms { from_bin } => bin.min(usize::from(from_bin)),
+            _ => bin,
+        };
         (self.q() * f64::from(self.sample_rate) / self.frequency(bin as f64)).round() as usize
     }
 
@@ -124,6 +157,31 @@ impl Profile {
     pub fn steps(&self, seconds: f64) -> f64 {
         seconds * self.steps_per_second()
     }
+}
+
+/// How the upper octaves are analysed (brief 121). Version 0 analyses
+/// every bin alike, and in the top octave a third of its event points are
+/// not found again even on clean audio (experiment 0590); each other value
+/// is a candidate cure.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Upper {
+    /// Every bin alike: one Q, one analysis per step (version 0).
+    Alike,
+    /// Atoms at and above `from_bin` last as long as `from_bin`'s, so that
+    /// Q rises with frequency there and the bins keep their spacing. A
+    /// change of speed then maps an atom onto one of the same length, not
+    /// one `s` times shorter: the transform is covariant below `from_bin`
+    /// only.
+    LongerAtoms { from_bin: u16 },
+    /// Each step's energy at every bin is the largest of `analyses`
+    /// analyses spread evenly across the step, so that a maximum shorter
+    /// than a step is sampled near its top wherever the grid falls.
+    PooledSteps { analyses: u8 },
+    /// At and above `from_bin` each step's energy is the mean of its own
+    /// analysis and those of the steps on either side, so that event
+    /// points are picked, placed and levelled on energy smoothed over 24
+    /// ms there.
+    SmoothedInTime { from_bin: u16 },
 }
 
 /// Brown's Q for `bins_per_octave` (Brown 1991): the centre frequency over
@@ -155,6 +213,32 @@ mod tests {
             Profile::VERSION_1.hash.neighbours,
             Profile::VERSION_0.hash.neighbours
         );
+    }
+
+    #[test]
+    fn an_upper_analysis_other_than_version_0s_changes_the_identifier_only_by_a_suffix() {
+        let base = Profile::VERSION_0.id();
+        for (upper, suffix) in [
+            (
+                Upper::LongerAtoms { from_bin: 216 },
+                " upper=atoms-as-bin-216",
+            ),
+            (Upper::PooledSteps { analyses: 3 }, " upper=pooled-3"),
+            (
+                Upper::SmoothedInTime { from_bin: 216 },
+                " upper=3-steps-from-bin-216",
+            ),
+        ] {
+            let id = Profile {
+                upper,
+                ..Profile::VERSION_0
+            }
+            .id();
+            assert_eq!(
+                id,
+                base.replace("q=brown/36", &format!("q=brown/36{suffix}"))
+            );
+        }
     }
 
     #[test]

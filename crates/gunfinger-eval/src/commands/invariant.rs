@@ -53,7 +53,10 @@ pub struct EventSurvivalArgs {
     /// variant names joined by `+` (`--invariant-variant`), separated by
     /// commas. The renders then include five damages as `robust` makes
     /// them (briefs 93 and 101), and the report is
-    /// `event-survival-seed-<SEED>-variants.json`.
+    /// `event-survival-seed-<SEED>-variants.json`. A design may end in
+    /// `@FRONT-END`, front-end names joined by `+`
+    /// (`--invariant-front-end`, brief 121), to measure it on that front
+    /// end's event points.
     #[arg(long, value_delimiter = ',')]
     pub variants: Vec<String>,
     /// The speeds played: the sweep's and the half-bin speeds (`sweep`),
@@ -68,6 +71,17 @@ pub struct EventSurvivalArgs {
     /// 117); the report's name then ends in `-before-quota`.
     #[arg(long)]
     pub before_quota: bool,
+    /// Also describe every reference event point and give each one not
+    /// found again a cause, by octave, with two more renders at speed 1.00
+    /// started on the reference's grid of steps and half a step off it
+    /// (brief 121); the report's name then ends in `-lost-points`.
+    #[arg(long)]
+    pub lost_points: bool,
+    /// An earlier `event-survival` report whose recordings (every file of
+    /// their duplicate clusters) are not drawn, so that a confirmation
+    /// measures other recordings (brief 121).
+    #[arg(long, value_name = "REPORT")]
+    pub avoid: Option<PathBuf>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
@@ -177,7 +191,36 @@ pub fn event_survival(
         variants,
         speeds,
         before_quota,
+        lost_points,
+        avoid,
     } = args;
+    let avoid: Vec<String> = match &avoid {
+        Some(path) => {
+            let text = std::fs::read_to_string(path)
+                .map_err(|error| format!("{}: {error}", path.display()))?;
+            let report: serde_json::Value = serde_json::from_str(&text)
+                .map_err(|error| format!("{}: {error}", path.display()))?;
+            report["files"]
+                .as_array()
+                .ok_or_else(|| format!("{} lists no files", path.display()))?
+                .iter()
+                .map(|file| {
+                    file["asset"]
+                        .as_str()
+                        .map(str::to_owned)
+                        .ok_or_else(|| format!("{}: a file without an asset", path.display()))
+                })
+                .collect::<Result<_, String>>()?
+        }
+        None => Vec::new(),
+    };
+    let (variants, front_ends): (Vec<String>, Vec<Option<String>>) = variants
+        .iter()
+        .map(|names| match names.split_once('@') {
+            Some((design, front_end)) => (design.to_owned(), Some(front_end.to_owned())),
+            None => (names.clone(), None),
+        })
+        .unzip();
     let profiles: Vec<Profile> = if variants.is_empty() {
         vec![invariant::PROFILE]
     } else {
@@ -192,6 +235,15 @@ pub fn event_survival(
             })
             .collect::<Result<_, _>>()?
     };
+
+    let profiles = profiles
+        .into_iter()
+        .zip(front_ends.iter().chain(std::iter::repeat(&None)))
+        .map(|(profile, front_end)| match front_end {
+            Some(names) => invariant::front_end::parse(names).map(|change| change.apply(profile)),
+            None => Ok(profile),
+        })
+        .collect::<Result<Vec<Profile>, String>>()?;
     let library = harness.library()?;
     // The ladder's records are read for the files' lengths only.
     let (records, _) = load_records(
@@ -223,6 +275,8 @@ pub fn event_survival(
             } else {
                 survival::Breakdown::Standard
             },
+            lost_points,
+            avoid: &avoid,
             jobs,
         },
     )?;
@@ -232,8 +286,10 @@ pub fn event_survival(
         SurvivalSpeeds::Wide => "-wide",
     };
     let breakdown_part = if before_quota { "-before-quota" } else { "" };
-    let name =
-        format!("event-survival-seed-{seed}{variants_part}{speeds_part}{breakdown_part}.json");
+    let lost_part = if lost_points { "-lost-points" } else { "" };
+    let name = format!(
+        "event-survival-seed-{seed}{variants_part}{speeds_part}{breakdown_part}{lost_part}.json"
+    );
     write_json(&reports(harness).join(name), &report)?;
     survival::print(&report);
     Ok(())
