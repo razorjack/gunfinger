@@ -4167,7 +4167,8 @@ under ADR 0026: Panako `f1248f7` unmodified, nothing of it committed.
   incomplete runs and the kept sets) and `test_panako_unmixdb.py`.
   No Rust code, store, rule or baseline changed.
 - Reviews: Codex `gpt-6.2-sol` (high) before `a142d88` (D5); the
-  numbers check of the documents (below).
+  numbers check of the documents, many corrections of wording and rounding, no
+  verdict changed (brief D14).
 
 ### Results (0421, 0422; 3,573 whole plays of 117 recordings)
 
@@ -6028,7 +6029,8 @@ other runs on CPUs 0-11 and 16-27 at nice 15.
 - Reviews (Codex `gpt-6.2-sol`, high; no fallback): of the code before
   `aea206c`, six findings, all taken (D8); of the scorers and the
   registration before `bb5ae19`, eight, all taken (D11); the numbers
-  check of the documents (below).
+  check of the documents, many corrections of wording and rounding, no
+  verdict changed (brief D14).
 
 ### Results (0600-0605)
 
@@ -6036,14 +6038,15 @@ other runs on CPUs 0-11 and 16-27 at nice 15.
 |---|--:|--:|--:|
 | Ladder search CPU, s | 2,036.2 | 842.5 | 854.3 |
 | Invariant search; analysis at most | - | 606.8; 93.8 | 302.7; 92.0 |
-| Cascade / full search | 100% | 75.78% | 61.34% |
+| Cascade / full search (the registered charge) | 100% | 75.78% | 61.34% |
 | Plays kept; seconds; added | - | 118/118; 99.77%; 0 | 118/118; 99.85%; 0 |
 
 - At 262 tracks (37 plays) and on 64 new mixes of seed 2180 (651
-  plays, 192 files in 180 clusters) every play was kept and nothing
-  added; the all-rungs arm wrote the full ladder's report byte for byte.
+  plays, 192 indexed files in 180 clusters) every play was kept and
+  nothing added; on the fresh mixes the all-rungs arm wrote the full
+  ladder's report byte for byte.
 - The union as a by-product: no new track on the development mixes
-  (four more files of a named play), one play on the fresh mixes, no
+  (four more files of one recording carrying two titles), one play on the fresh mixes, no
   wrong answer, no group (c) or (d).
 
 ### Questions for listening (none answered by agents)
@@ -6066,14 +6069,15 @@ None new.
    comparisons and costs; the ceilings `ceiling-*.txt`). The renders of
    seed 2180 were deleted (the seed regenerates them).
 4. Seed 2180 is used; 2181-2189 are not.
-5. Next: nothing for session 119 to compose from this session. A first
-   pass would need to cost well under a fifth of the ladder's search to
-   pay for a second index (decisions queue item 15).
+5. Next: nothing for session 119 to compose from this session. The
+   decisions queue (item 15) proposes reopening only with a first pass
+   that costs well under a fifth of the ladder's search.
 
 ### Final checks
 
-- `cargo fmt`, clippy (`-D warnings`) and the tests of `gunfinger-core`
-  (318) and `gunfinger-eval` (574) passed on the code of `bb5ae19`
-  (`work/s118/logs/tests-1.log`); the tree's final code equals
+- The tests of `gunfinger-core` (318 unit, 17 integration) and
+  `gunfinger-eval` (574) passed on the code of `bb5ae19`
+  (`work/s118/logs/tests-1.log`); `cargo fmt` and clippy (`-D
+  warnings`) were run on that code before `aea206c` (not logged); the tree's final code equals
   `afc29e8`'s, so the ladder's regression was not rerun (D12).
 

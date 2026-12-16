@@ -31,8 +31,8 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] Experiments 0600-0605, each written before the next
 - [x] The variant left the tree (D12)
 - [x] Design note section 28, roadmap, notes "Session 118", status
-- [~] Numbers review (Codex)
+- [x] Numbers review (Codex), corrections taken (D14)
 - [x] fmt, clippy and the tests of the changed crates (on the code
   under test); the ladder's regression not needed (the final code
   equals master's)
-- [ ] `work/s118/WORK-DONE`
+- [x] `work/s118/WORK-DONE`

@@ -146,7 +146,9 @@ loading apart. Where it differs is written as a decision below.
   the second pass run again (`search::search_scheduled`): the result is
   that of one search with every rung chosen in those windows (a test
   checks it). Charged: every rung of those windows, the first search's
-  rungs there included, and the second chaining and second pass.
+  rungs there included, and the second chaining and second pass. (Only
+  windows inside the query and not already searched on every rung are
+  searched again.)
 - **D6 (03:00) Step 2's census of chain lines is replaced by the
   replay.** The adviser's cheap rejection test counts the first-pass
   chain lines a schedule keeps; the harness here masks the rungs before
@@ -163,7 +165,7 @@ loading apart. Where it differs is written as a decision below.
   search's wall time; the bar uses that bound (the invariant side is
   charged at most), its analysis at its measured seconds, and the
   index's building or loading apart.
-- **D8 (03:35) Review 1** (Codex `gpt-6.2-sol`, high; no fallback
+- **D8 (03:35, written after the commit) Review 1** (Codex `gpt-6.2-sol`, high; no fallback
   needed) of the core mask, the harness option and the schedule script,
   before the code's commit: six findings, all taken. (1) A proposal was
   confirmed by a confident detection anywhere between its first and last
@@ -200,7 +202,7 @@ loading apart. Where it differs is written as a decision below.
   3 or 4 windows, D3 restricts at most the inner ones of a counted run,
   one or two, and the edges take every rung. Not run; said in the
   outcome.
-- **D11 (03:50) Review 2** (Codex `gpt-6.2-sol`, high; no fallback) of
+- **D11 (03:50, written after the commit) Review 2** (Codex `gpt-6.2-sol`, high; no fallback) of
   `compare`, `cost` and the registration, before their commit: four bugs
   and four risks, all taken. R1 now counts plays (one file's
   overlapping confident detections joined, each scheduled play matched
@@ -226,9 +228,27 @@ loading apart. Where it differs is written as a decision below.
   the code under test (`work/s118/logs/tests-1.log`).
 - **D13 (04:15) UnmixDB's open half is not run.** It had no bar, the
   outcome is decided by R3 on run A, and with the invariant engine's
-  539 plays the ladder misses there (0522) the fallback would search
-  most of them again on every rung; it would add cost, not decide
-  anything.
+  539 plays the ladder misses there (0522, version 1 over 0.80..1.30;
+  how many the quota-40 pass over the ladder's range would propose was
+  not counted) the fallback would likely search many windows again on
+  every rung; it would add cost, not decide anything.
+- **D14 (04:40) Review 3, the numbers check** (Codex `gpt-6.2-sol`,
+  high; no fallback): the registered verdicts reproduce (R1, R2 held on
+  A, B, C; R3 failed at 75.78% by the registered charge). Corrections
+  taken in 0600, 0601, 0603-0605 and the summaries: rounding (2,026.6;
+  254.6; 30,177.4 and 70.0 s; B's 9,867.3 and 0.8 s), memory from the
+  full runs (5.1-5.2 and 10.5-10.9 GB), the analysis timer with the
+  fingerprints (11.7 s; stop estimate 73.55%, the same decision), the
+  per-rung share stated as a linear model's and the stage split as an
+  inference, the work with the second searches (38.5%), the file and
+  cluster counts of C, the fallback's proposals described as staying
+  below confidence, the 262-track saving as small and on shared CPUs,
+  storage in decimal GB (4.0, 3.1, 4.6), the worst case as a
+  projection. The registration (0602) is left as committed; two gaps
+  against it are recorded here: the schedule's making was timed once by
+  hand (0.09 s wall), since the queued timing failed on a wrong path;
+  and the confidence rule it names as 240 hits in 3 windows is 200 for
+  a detection without the second pass, as `compare` applied it.
 
 ## Running now (04:15)
 

@@ -1136,18 +1136,21 @@ The user answered a pack of ten questions by ear (answer log records
 
 Session 118 (`docs/brief-118.md`, experiments 0600-0605) ran the
 invariant engine first (quota 40, union) and let the ladder search each
-10 s window only on the rungs near its confident answers, every rung
-elsewhere, under the ladder's own rule (`--rung-schedule`, opt-in).
+10 s window inside its counted runs only on the rungs near its
+confident answers, every rung elsewhere and at the runs' edges, and a
+proposed file's windows again on every rung where the ladder did not
+confirm it, under the ladder's own rule (`--rung-schedule`, opt-in).
 
-- At NAS scale 99.7% of the ladder's search CPU grows with the rungs;
-  the invariant search costs 30% of it (0600).
+- At NAS scale, by a linear model, 99.7% of the ladder's search CPU
+  grows with the rungs; the invariant search costs 31% of it (0600).
 - The ladder kept every confident play (118 on the development mixes
   at NAS scale, 37 at 262 tracks, 651 on 64 new mixes of seed 2180),
   at least 99.77% of the confident seconds, and added nothing; with
   every rung chosen its reports were the full ladder's (0603, 0604).
-- The cascade's search cost 75.8% of the ladder's (version 1, quota
-  20: 61%): it failed the registered 75% and the session's 50%, and
-  saved nothing at 262 tracks (0603-0605). The schedule left the tree
+- By the registered charge the cascade's search cost 75.8% of the
+  ladder's (version 1, quota 20: 61%): it failed the registered 75%
+  and the session's 50%; at 262 tracks the process CPU differed
+  little, on shared CPUs (0603-0605). The schedule left the tree
   (`bb5ae19`); decisions queue item 15 holds an ADR sketch and advises
   against adoption.
 - Reviews: Codex `gpt-6.2-sol` (high), three, no fallback.
