@@ -1,0 +1,18 @@
+# 0631: why the invariant engine's upper event points are lost
+
+**Question** (brief 121, step 1; descriptive). On clean audio, why are a quarter of the top octave's reference event points not found again: did the maximum move in time or frequency, did a near-equal neighbour win the tile, did the level fall under the floor, or did the 8 ms grid miss the peak? Which kind of sound is lost?
+**Method.** Build `work/bin/s121-c` (commit `18566d0`, reviewed by Codex `gpt-6.2-sol`, brief D5), FFmpeg 9.0.2. The base profile's rows of the screening run (`work/s121/screen.sh`, `event-survival --seed 2026 --files 24 --before-quota --lost-points`; 0441's 24 recordings, seen). Every reference point in the interior is described in the reference (its margin over the largest other peak of its tile, outside its own 3 x 3; its 3 dB widths in time and frequency) and, when no query point lies within the found tolerance (2 steps, 1 bin, unchanged), given the first cause: a query point at most 4 steps and 2 bins away (moved); the largest value in the tolerance below -60 dB (floor); that value beaten in its tile (a neighbour won); else other. Two more renders at speed 1.00: the excerpt starting on the reference's grid, and half a step (4 ms) later. Table `data/0631-lost_table.py` (output `data/0631-lost-table.md`). Rests on **24 recordings**, one excerpt each.
+
+| Base, share of points lost | 440 Hz | 880 Hz | 1,760 Hz |
+|---|--:|--:|--:|
+| whole-bin speeds (-8% to +8%) | 6.7% | 9.7% | 27.2% |
+| key lock | 11.2% | 11.5% | 23.6% |
+| speed 1.00, on the grid | 2.5% | 2.1% | 1.8% |
+| speed 1.00, half a step off the grid | 5.3% | 9.9% | 30.9% |
+
+- **The grid's phase loses them, not the speed.** On the grid the top octave keeps 98.2% of its points; 4 ms off it loses 30.9%, more than over all the whole-bin speeds (27.2%), whose excerpts start anywhere on the grid. The octave from 880 Hz: 2.1% against 9.9%. (The on-grid render goes through the same renderer as the other, so its 1.8% is the path's own loss, brief D5.)
+- **A near-equal rival wins the tile.** In the top octave, half a step off: 91% of the lost points are beaten in their tile, 54% by under 1 dB and 39% by 1-3 dB; the winner lies further away in frequency than in time (71%, against the tile's +-12 bins and +-11 steps) and within 4 steps and 2 bins of the beaten value in 3% only, so it is another peak, not the point displaced. The value at the point's place is within 1 dB of the reference's in 82%: the point stays, a rival rises past it. None falls under the floor; 2-6% moved just past the tolerance.
+- **Near-ties are the rule up there.** 65% of the top octave's points lead the next peak of their tile by under 1 dB (41% of the octave from 880 Hz); of those 41% are lost half a step off, against 15% at 1-3 dB and 7-8% beyond.
+- **Every kind of sound.** By the shape of the reference point (broad in frequency: 3 dB width of 6 bins or more; broad in time: twice the atom's impulse width and 3 steps or more), half a step off the top octave loses 30% of transients, 31% of tonal points, 56% of points broad in both (noise, cymbals) and 26% of the rest. The criterion is coarse at 15-30 ms atoms; the losses do not single out drums.
+
+**Conclusion.** In the top octave the atoms last 15-29 ms against an 8 ms step, and most tiles hold several peaks within 1 dB of one another; where the grid falls changes their sampled energies by about a decibel, which reorders them, so a third of the tile maxima change with the grid's phase. The level does not fall and the peaks barely move. A cure has to make a step's energy depend less on where the grid falls. Limits: 24 recordings, lossless renders, one excerpt each; causes are first failures; the shape classes are coarse.

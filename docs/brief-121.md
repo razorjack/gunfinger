@@ -208,3 +208,29 @@ intended base of session 119 is quota 40 under the union.
   `query-dense+quota-40@atoms-216`, `@atoms-288`, `@pooled-3` and
   `@smoothed-216` exactly. `pooled-3`'s front end took about 2.5 times
   the base's time (indicative, shared machine).
+- D7 (the screening's outcome, 05:10; build `s121-c`, `work/s121/screen`).
+  `pooled-3` and `smoothed-216` pass S1-S5; `atoms-216` and `atoms-288`
+  fail S1 (0632). By S6 `pooled-3` goes to C1 (seed 2210, `--avoid` the
+  screening's report, started 05:12 with 8 jobs); its two stores (262
+  tracks into `work/invariant/peaks-262-pooled-3`, the other library
+  into `work/s121/invariant-other-pooled-3`) build beside it with 4
+  jobs, which is not a scored run. The protocol (`work/s121/q262.sh`)
+  and the shared panels (`work/s121/shared.sh`) start only if C1 holds.
+- D8 (C1 holds, 05:28; `work/s121/confirm`). `pooled-3` on seed 2210's
+  24 recordings (none of the screening's): +48.8% under the high-pass,
+  +24.8% under the bass kill, clean groups +11.8% to +14.3%, worst other
+  damage -3.2% (0633). The protocol starts when the stores finish.
+
+## Running now (05:30)
+
+- tmux `s121-stores`: `work/s121/stores.sh` (logs `work/s121/logs/store-262.log`,
+  `store-other.log`).
+- tmux `s121-q262`: waits for the stores, then `JOBS=8 sh work/s121/q262.sh
+  pooled-3` (ladder sweeps 2212-2213, then base and candidate under the
+  union and rule 100,95; logs `work/s121/logs/`, queue in `queue.log`).
+  Score: `python3 -B work/s121/score262.py pooled-3` from the main checkout.
+- tmux `s121-shared`: waits for the stores, then `JOBS=4 sh
+  work/s121/shared.sh pooled-3` (P6, two shared panels, rule 100,95).
+- Uncommitted in the worktree: the removal of `Upper::LongerAtoms` and
+  `atoms-B` (failed S1), and a clippy semicolon in `lost_points.rs`;
+  both need the second review.
