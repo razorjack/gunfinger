@@ -183,10 +183,20 @@ Your final message: what was admitted and why, the table by family and system, e
 
 ## Running now
 
-- From 05:35: `scripts/check.sh` (tmux `s119-m1-check`, log
-  `work/s119/logs/m1-check.log`) and the two regressions (tmux
-  `s119-m1-regress`, logs `m1-regress-262.log`, `m1-regress-nas.log`)
-  on build `work/bin/s119-m1` (commit `3935b4d`: 116+117+118+120).
-- From 05:36: the panel's renders (`work/s119/panel.sh`, STAGE=render,
-  build `s119-m1`, tmux `s119-render`, log `panel-render.log`).
+- 06:03: the registration committed (`3ebb6f0`), build `work/bin/s119-reg`
+  (digests in `work/s119/registered-scripts.txt`).
+- From 05:35: `scripts/check.sh` on the merge (tmux `s119-m1-check`, log
+  `work/s119/logs/m1-check.log`); `regress listening-2026-12-15-linux`
+  passed (05:40, `m1-regress-262.log`); the NAS regression ran first
+  without `--other-peaks-dir` (incomparable inputs; log kept as
+  `m1-regress-nas-without-other-peaks.log`) and runs again with it
+  (tmux `s119-m1-nas`, `m1-regress-nas.log`).
+- From 05:36: the panel's renders (tmux `s119-render`,
+  `panel-render.log`, build `s119-m1`); tmux `s119-search` waits for
+  them and for the NAS regression, then runs `panel.sh` STAGE=search
+  (logs `panel-q40.log`, `panel-v1.log`, `panel-ladder.log`).
+- From 06:03: the fresh mixes (tmux `s119-mixes`, `mixes.sh`, logs
+  `mixes-ladder.log`, `mixes-q40.log`, `mixes-v1.log`).
 - The child's port of pooling in its own worktree (tmux `s119-pool`).
+- Then: `work/s119/score.sh`; step 5 (`scripts/analysis/cascade.py`,
+  under review 2 with the port).
