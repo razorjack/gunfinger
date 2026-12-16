@@ -194,22 +194,36 @@ Your final message: what was admitted and why, the table by family and system, e
   path of `mixes` already labels each search and goes through
   `break_lines::search_traced`).
 
-## Running now
+- D13. 07:38: the registered score (`work/s119/score.sh`, unchanged)
+  holds every bar of C but K4: one pooled pair on the relatives arm,
+  Concord Dawn - Morning Light named as its ChaseR Bootleg, has no record
+  of shared audio (session 86 has no measurement of it, and the ladder
+  did not search that arm, D3). D9 makes such a pair bar admission, and
+  0611 says a failure is reported as it is, with no setting changed on
+  these data. So C is not admitted, and P (the union with pooling) fails
+  on the same pair. The pair goes to the listening list. Agents write no
+  verdict.
+- D14. The query ledger was extended with every panel under
+  `work/s*/panels/` at 07:35, session 121's included as they stood (some
+  may not be searched yet), and with session 115's pilot, which is kept
+  outside a panels folder (`query_ledger.py`'s `OTHER_PANELS`).
+- D15. 07:55: the orchestrating thread, after the adviser's reading
+  (`work/advice/astra-2026-12-16-b.md`), asked for the ladder on the
+  absent and relatives arms of the registered panel, as a measurement
+  registered first (0617), and for corrections to 0613 and 0616. The
+  harness requires each excerpt's number to equal its position, and a
+  noise render's seed depends on that number, so the ladder searches
+  the whole panel on hard links of the scored renders
+  (`work/s119/arms.sh`), beside the final checks.
 
-- 06:03: the registration committed (`3ebb6f0`), build `work/bin/s119-reg`
-  (digests in `work/s119/registered-scripts.txt`).
-- From 05:35: `scripts/check.sh` on the merge (tmux `s119-m1-check`, log
-  `work/s119/logs/m1-check.log`); `regress listening-2026-12-15-linux`
-  passed (05:40, `m1-regress-262.log`); the NAS regression ran first
-  without `--other-peaks-dir` (incomparable inputs; log kept as
-  `m1-regress-nas-without-other-peaks.log`) and runs again with it
-  (tmux `s119-m1-nas`, `m1-regress-nas.log`).
-- From 05:36: the panel's renders (tmux `s119-render`,
-  `panel-render.log`, build `s119-m1`); tmux `s119-search` waits for
-  them and for the NAS regression, then runs `panel.sh` STAGE=search
-  (logs `panel-q40.log`, `panel-v1.log`, `panel-ladder.log`).
-- From 06:03: the fresh mixes (tmux `s119-mixes`, `mixes.sh`, logs
-  `mixes-ladder.log`, `mixes-q40.log`, `mixes-v1.log`).
-- The child's port of pooling in its own worktree (tmux `s119-pool`).
-- Then: `work/s119/score.sh`; step 5 (`scripts/analysis/cascade.py`,
-  under review 2 with the port).
+## What ran
+
+- Checks of the first merge (`3935b4d`, `work/s119/MERGE-1`):
+  `scripts/check.sh` and both `regress --strict` runs, identical.
+- 05:36-06:14: the panel's 6,790 renders (build `s119-m1`). 06:03-06:07:
+  the fresh mixes (build `s119-reg`).
+- 06:30-07:37: the panel's searches (build `s119-reg`): quota 40 and
+  version 1 alongside, then the ladder on the present arm. All exited 0.
+- From 07:41: the final checks on `dda6cc7` (tmux `s119-final-check` and
+  `s119-final-regress`, build `work/bin/s119-final`). After that
+  commit only documents changed.
