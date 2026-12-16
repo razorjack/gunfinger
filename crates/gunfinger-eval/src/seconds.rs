@@ -40,7 +40,9 @@ impl Rule {
     pub fn name(self) -> String {
         match self {
             Rule::Windows => match gunfinger_core::confidence::invariant_rule() {
-                InvariantRule::Union(_) => String::from(crate::invariant::variant::UNION),
+                InvariantRule::Union(union) => {
+                    String::from(crate::invariant::variant::union_name(union))
+                }
                 InvariantRule::Hits(_) => String::from("3 windows"),
             },
             Rule::MinSpan(seconds) => format!("span {seconds:.0} s"),

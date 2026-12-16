@@ -36,7 +36,7 @@ static SINK: OnceLock<Mutex<Sink>> = OnceLock::new();
 
 /// A line as written: window, hits, speed, offset in seconds, query
 /// seconds of the first and last hit.
-type Written = (u32, u32, f64, f64, f64, f64);
+pub type Written = (u32, u32, f64, f64, f64, f64);
 
 struct Sink {
     file: File,
@@ -79,7 +79,8 @@ fn lock(sink: &Mutex<Sink>) -> std::sync::MutexGuard<'_, Sink> {
 
 /// The search's traced detections: `invariant::search_traced`'s, with
 /// its lines (and the second grid's detections) written when a sink is
-/// open; `otherwise()` when none is.
+/// open, and pooled across a break with `--pool-breaks`
+/// (`pool_breaks::record`); `otherwise()` when neither is.
 pub fn search_traced(
     index: &Index,
     fingerprints: &[Fingerprint],
@@ -88,14 +89,23 @@ pub fn search_traced(
     jobs: usize,
     otherwise: impl FnOnce() -> Vec<(Detection, Vec<ChainWindow>)>,
 ) -> Vec<(Detection, Vec<ChainWindow>)> {
-    let Some(sink) = SINK.get() else {
+    let pool = crate::pool_breaks::enabled();
+    let sink = SINK.get();
+    if sink.is_none() && !pool {
         return otherwise();
-    };
-    let second_grid = lock(sink).second_grid;
+    }
     let started = Instant::now();
     let (detections, lines) =
         invariant::search_traced_on_grid(index, fingerprints, profile, options, jobs, 0.0);
     let first_seconds = started.elapsed().as_secs_f64();
+    let quota = profile.hash.quota;
+    if pool {
+        crate::pool_breaks::record(index.assets(), &lines, &detections, quota);
+    }
+    let Some(sink) = sink else {
+        return detections;
+    };
+    let second_grid = lock(sink).second_grid;
     let second = second_grid.then(|| {
         let started = Instant::now();
         let (detections, _) = invariant::search_traced_on_grid(
@@ -108,7 +118,6 @@ pub fn search_traced(
         );
         (detections, started.elapsed().as_secs_f64())
     });
-    let quota = profile.hash.quota;
     let record = Record {
         label: crate::chain_windows::label(),
         quota,
@@ -169,7 +178,7 @@ struct Traced<'a> {
 
 /// The lines (in asset and window order) of each asset that has lines
 /// of 4 x hits >= `quota` in two windows or more; only those lines.
-fn kept_lines<'a>(
+pub fn kept_lines<'a>(
     assets: &'a [IndexedAsset],
     lines: &[TracedLine],
     quota: usize,

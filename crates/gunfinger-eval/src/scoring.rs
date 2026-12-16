@@ -520,7 +520,7 @@ mod tests {
                 hits: 44,
             }),
         };
-        let union = InvariantRule::Union(gunfinger_core::confidence::Union { quota: 20 });
+        let union = InvariantRule::Union(gunfinger_core::confidence::Union::a58_or_t3_44(20));
         let hits = InvariantRule::Hits(gunfinger_core::confidence::INVARIANT_RULE);
 
         assert_eq!(
@@ -535,7 +535,7 @@ mod tests {
 
     #[test]
     fn a_saved_detection_without_counted_windows_is_refused_under_the_union() {
-        let union = InvariantRule::Union(gunfinger_core::confidence::Union { quota: 40 });
+        let union = InvariantRule::Union(gunfinger_core::confidence::Union::a58_or_t3_44(40));
         let hits = InvariantRule::Hits(gunfinger_core::confidence::INVARIANT_RULE);
         let counted = Some(CountedWindows {
             windows: 3,

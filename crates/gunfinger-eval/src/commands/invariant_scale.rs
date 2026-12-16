@@ -595,7 +595,11 @@ fn panel_on_invariant(
             .iter()
             .map(|detection| PanelDetection::of(&index.asset(detection.asset).path, detection))
             .collect();
-        Ok((PanelQuery::of(panel, render, seconds, detections), seconds))
+        let query = PanelQuery {
+            pooled: crate::pool_breaks::take(),
+            ..PanelQuery::of(panel, render, seconds, detections)
+        };
+        Ok((query, seconds))
     });
     let (queries, seconds) = collected(searched)?;
     Ok(PanelReport {
