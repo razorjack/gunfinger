@@ -1131,3 +1131,22 @@ The user answered a pack of ten questions by ear (answer log records
   now fails by design. The same reports are saved as the baselines
   `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas`:
   later sessions compare against these.
+
+## 2026-12-16: session 122, the invariant engine's rule derived again after the listening
+
+Brief `docs/brief-122.md`, checklist `docs/session-122-checklist.md`,
+notes "Session 122"; experiments 0640-0644. On branch
+`s122-rule-after-listening`.
+
+- With the verdicts of 2026-12-15 (Bullet Time and The Nine now group
+  (c)), the strongest strangers with no record of shared audio reach
+  42 scaled hits in T3 for version 1 and 28 for quota 40 (56 hits):
+  strangers do not double with the quota (0640).
+- 0485's procedure again: version 1 would need 54 for both clauses
+  and keeps the union; quota 40 gets A40 or T3-36 (0641).
+- Registered and run once on 777 new recordings at NAS scale (0642,
+  0643): every bar held, +61 damaged answers over the union in 50
+  clusters, none lost, relatives +10. Quota 40 under it passes version
+  1 on the same renders (676 against 659 of 1,050). The recommendation
+  and its admission question for session 119 are in 0644. No default
+  changed.

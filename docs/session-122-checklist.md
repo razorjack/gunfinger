@@ -11,14 +11,14 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 
 ## Steps
 
-- [~] 1. Strangers per quota after the listening, named and checked for
+- [x] 1. Strangers per quota after the listening, named and checked for
   a record (0640)
-- [~] 2-3. The rule per quota and the curve of gains against relatives
+- [x] 2-3. The rule per quota and the curve of gains against relatives
   (0641)
-- [~] 4. Registration (0642), panel drawn, scripts reviewed and
+- [x] 4. Registration (0642), panel drawn, scripts reviewed and
   committed before the run; the run (version 1 and quota 40, same
   renders, `--chain-windows`); the score (0643)
-- [ ] 5. The recommendation for session 119 (0644), design note section
+- [x] 5. The recommendation for session 119 (0644), design note section
   32, roadmap, notes "Session 122", status, decisions queue
-- [ ] Numbers check (review); formatting, clippy and tests of what
+- [~] Numbers check (review); formatting, clippy and tests of what
   changed (scripts only); WORK-DONE

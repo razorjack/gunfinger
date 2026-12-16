@@ -1067,3 +1067,61 @@ replacement and not a substitute for rungs; such a stage is untested.
 It would carry the engine's confident detections of unresolved files:
 20 inside the range against the ladder's 4 (4 shared), in 3 clusters,
 among them a minimix of the played track's EP.
+
+## 32. The acceptance rule derived again after the listening (session 122)
+
+The union "A58 or T3-44" took two of its numbers from one pair: T3's
+setting of 44 from a strongest stranger of 38 (0485) and the rejection
+of two-window rules from windows of 41 and 36 (0481), both Bullet Time
+(Maldini VIP) [CUT] found by a query of The Nine. The listening of
+2026-12-15 found that the two share audio (`different`), as do Karma
+Sutra and Hazey Bass. Session 122 labelled every saved NAS-scale
+detection again with the present verdicts, same titles and clusters
+(sessions 109, 114 and 120's panels, 15,164 queries of 967 recordings,
+and session 108's classed sets), counting as a stranger only a
+detection of no known relation with no record of shared audio: no
+pair of session 86's at any coverage, and under 60 ladder hits on the
+same file and query (0640).
+
+Without that pair the strangers fall apart by quota. Version 1's
+strongest reaches 42 scaled hits in T3 (Ricky Force ft. Mecca - Risen
+found Blame - Sith, windows 18, 11 and 13, on a control query of
+session 109's present arm), which 0485 never read: the union's T3-44
+lies 5% above it. Quota 40's strongest reaches 28 (Ed Rush & Optical
+- Funktion found its Marky & Bungle remix, a NAS sweep) and 24 on the
+panels (the same Risen and Sith pair). In raw hits that is 56 against
+42: a stranger's hits grow about 1.3 times when the quota doubles,
+while true hits grow 1.5-1.7 times (0452), so dividing by the quota
+halves quota 40's strangers and throws away most of its gain. Two
+windows remain unsafe for version 1 (a blend of Nurve - Colour Red
+found ArQer - Graveyard with 33 and 30) and reach 17 for quota 40.
+
+0485's procedure applied again (S = ceil(M x g), g the jump of the
+pooled maximum when data were last added, here 42 / 33 for version
+1, used for both quotas) gives version 1 54 for both clauses, above
+the union, and quota 40 A40 or T3-36: 80 hits in 3 windows, or at
+least 3 windows of at least 10 hits summing to 72 (0641). On the seen
+panels quota 40 under it names no stranger and gains 110 damaged
+answers over the union (74 clusters), every other added detection a
+recorded relative on a relatives arm; on session 105's shared panels,
+built to hold relatives, it names a related version on 181 of 419
+queries against the union's 124 (the ladder 105) for 64 more `robust`
+answers. In this form the threshold already rises more slowly than
+the quota (1.4 times for A, 1.6 times for T3 in raw hits), so no
+other form was needed. Version 1 keeps the union, whose margin the
+record no longer supports; raising it would lose answers.
+
+Registered before any query was searched (0642) and run once on 777
+recordings no session had used (150 present, 600 absent with the
+cluster removed, 27 relatives), quota 40 under A40 or T3-36 met every
+bar against the union on the same renders (0643): 61 more right
+damaged queries in 50 clusters (high-pass +26, clipping +14, noise +8,
+blends +7 and +6), none lost, no new unresolved confident detection
+outside the relatives arm, and 10 more queries naming a relative, all
+recorded relatives of the left-out recording. With its own rule quota
+40 passes version 1 on the same renders (676 against 659 of 1,050),
+where under the union it trailed by 44. Version 1's strangers again
+reached 41 against its T3-44. The outcome (0644): quota 40 takes A40
+or T3-36; version 1 keeps the union as the comparator, with a margin
+the record no longer supports; the new detections are recorded
+relatives, which session 119's criterion has to rule on.

@@ -215,6 +215,7 @@ scored by `rule_after_listening.py registered` on the pool
   `pool` and `registered` ran through it.
 - 04:37-05:01: the panel's renders, all 5,439 (`work/s122/render.sh`, tmux
   `s122-render`, log `work/s122/logs/panel-render.log`); then
-  `work/s122/panel.sh` (tmux `s122-panel`, from 05:01): version 1 and quota 40 at
-  once through the slots, logs `panel-v1.log`, `panel-q40.log`, queue
-  `work/s122/logs/queue.log`.
+  `work/s122/panel.sh` (tmux `s122-panel`, 05:01-05:39): version 1 and
+  quota 40 at once through the slots, logs `panel-v1.log`,
+  `panel-q40.log`, both ending `exit 0`; scored at 05:40 (0643).
+  Renders deleted afterwards. Nothing runs now.

@@ -138,6 +138,7 @@ that holds it.
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 - "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
+- "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 new recordings, version 1 keeps the union at its strangers. `this file`
 
 ## Session 70
 
@@ -6005,3 +6006,74 @@ and On Time. Verdicts, same titles and
 the NAS clusters changed, so `regress --strict` now takes the baselines
 `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas` in
 place of `session-78-linux` and `session-78-linux-nas`.
+
+## Session 122
+
+Brief `docs/brief-122.md` (the session's file verbatim, decisions
+D1-D11, the registration), checklist `docs/session-122-checklist.md`,
+experiments 0640-0644; the rules shared by the night are in
+`work/night-2026-12-16/common.md`. On branch
+`s122-rule-after-listening` from master at `afc29e8`, on CPUs 0-11
+and 16-27 beside sessions 115-121: every time is indicative only.
+
+### What changed
+
+- `scripts/analysis/rule_after_listening.py` (new, test
+  `test_rule_after_listening.py`): `pool` labels saved NAS-scale panel
+  detections with the present verdicts, same titles and clusters
+  (played and partner clusters from the present cluster files; panel
+  hash, run rule, query list and `excluded` checked); `strangers`,
+  `curve`, `classed` (session 108's sets re-classed), `protocol`
+  (session 105's 262-track protocol under free settings) and
+  `registered` (0642's bars).
+- `window_rule.py`: candidate `G`, `general()`, the two clauses with
+  free settings (added, nothing else changed). `nas_panel.py`: design
+  `s122`. No engine or harness code changed, so the ladder's path is
+  untouched and no regression was needed before WORK-DONE.
+- Reviews: Codex `gpt-6.2-sol` (high) on the scripts and the
+  registration before `bae1b66`, five findings, all taken (brief D10);
+  the numbers check before the final commit (below).
+
+### Results (0640-0644)
+
+- Strangers with no record of shared audio (seen): version 1 42 in T3
+  (Ricky Force ft. Mecca - Risen found Blame - Sith), quota 40 28 (the
+  Funktion remix) and 24 on the panels. Two windows: version 1 33 and
+  30, quota 40 17.
+- The rule: quota 40 A40 or T3-36; version 1 keeps A58 or T3-44.
+- Registered run (seed 2220, 777 recordings, 5,439 queries per
+  configuration): B1 0, B2 0, B3 +61 in 50 clusters (bar 33), B4 +10
+  (bar 20). Quota 40 under it 676 of 1,050 present right against
+  version 1's 659.
+
+### Questions for listening (none answered by agents)
+
+1. Ilk - The Heather (Ilk's BS7 Mix) against Ilk - The Heather (both
+   rootzdnb): confident on the absent arm under the union for both
+   configurations, no record of shared audio.
+2. The 11 recorded pairs newly confident on the relatives arm under
+   A40T36 (0643), and from sessions 115 and 116's panels Raiden -
+   Pinball and its 2024 Remaster, Kid Drama - Static Terms and B-Key &
+   DJ E - Archive VIP, Darkman - I Changed The World and Goldie & A Guy
+   Called Gerald - Energy (Extended Mix).
+3. Version 1's strongest strangers: Risen and Sith (42), Ras -
+   Intracept and Rogue Unit - Urban Blues (41), Vince Rollin - X Point
+   and Combined Operations - Offensive (37).
+
+### Handoff for the next session
+
+1. Build: none of this session's; the runs used `work/bin/s114-final/`
+   (master's crates). Stores, the NAS index and the NAS share were only
+   read.
+2. Data: `work/s122/derive/` (pools and outputs of steps 1-3, the
+   tonight pool of D11), `work/s122/registered.txt`, the reports and
+   chains under `work/s122/panel/reports/` and `chains/`, logs in
+   `work/s122/logs/`. Renders deleted; `render.sh` makes them again
+   from the panel file. Seeds 2220 (scored) and 2229 (pilot) are used,
+   2221-2228 are not.
+3. To rescore: `rule_after_listening.py pool work/s122/pool-fresh.json
+   <out>`, then `registered <out>`.
+4. Next: session 119's admission of A40T36 for quota 40 (0644: the
+   recorded relatives it newly names are the open point); the user's
+   view on version 1's thin margin (decisions queue item 14).
+
