@@ -1211,6 +1211,7 @@ indexes must sit in memory. The schedule left the tree (`bb5ae19` holds
 it). A cheaper first pass, or one that names fewer rungs per window
 (the margin of 3 rungs gives up to 14 rungs per detection), would be a new
 registration on data these runs did not use.
+
 ## 30. The second record under a blend (session 120)
 
 Under a blend the invariant engine keeps a sixth of a record's true
