@@ -1343,3 +1343,10 @@ invariant engine can get.
   next NAS store can hold refined pooled places and serve both
   (decisions queue item 17). The analysis costs pooled-3's; identical
   output saves 4-10% (0654). No default changed.
+- At an equal count of related versions named on the shared panels
+  (the base's 87 under rule 100, pooled-3's 86 under rule 120),
+  pooled-3 answers 27 fewer `robust` queries and 36 fewer present
+  queries in session 121's NAS panel, but 12 and 16 more under the
+  high-pass; over all conditions its gain at a fixed rule is mostly a
+  lower threshold (0656, seen data). 0655's registration now derives
+  each front end's own rule first and counts both directions.

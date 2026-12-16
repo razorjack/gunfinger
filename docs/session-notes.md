@@ -6825,7 +6825,12 @@ section 33, decisions queue item 17.
    `work/invariant/peaks-nas-pooled-3-refined`, log
    `work/night-2026-12-16/logs/nas-store-pair.log`. It serves the pair
    and, with `--invariant-refined-records`, pooled-3 alone (0653); the
-   NAS-scale registration is in 0655, decisions queue item 17.
+   NAS-scale registration is in 0655 (corrected after 0656), decisions
+   queue item 17. Before session 121's panel is repeated at full size on
+   this store, `scripts/analysis/upper_panel.py`'s configuration check
+   (it expects `upper=pooled-3` in the candidate's profile) needs
+   widening for the profile name the run records, in a commit before the
+   numbers are read (session 121's handoff, item 4).
 
 ### Checks and reviews
 
@@ -6875,3 +6880,23 @@ section 33, decisions queue item 17.
   `Collection::open`, the index build counts it missing, and `stats`,
   `sweep` or `scan` can finish on fewer files than the frozen list (the
   panel refuses missing records).
+
+### The third merge and experiment 0656 (09:35-10:20)
+
+- `8e44249` merges session 121's final commit (`8022243`), `407c7ff` its
+  notes commit (`e550aa4`). Session 121 removed the pooled and smoothed
+  front ends after pooled-3 failed; the merge keeps `crates/` exactly as
+  at `e983c32` (pooled-N, smoothed-B, refined places, all opt-in),
+  because the NAS store of refined places on pooled-3 is built and read
+  with that code. The reason is written where session 121's documents
+  record the removal; its results stand. `crates/` unchanged, so the
+  checks are the Python scripts' tests (261, OK; log
+  `work/s123/logs/m3-python.log`); `e983c32`'s checks and regress runs
+  hold for the code.
+- 0656 (seen data, no bar; `data/0656-curve.py`): pooled-3's answers
+  against related versions named over hits rules 60-200. The curves
+  cross: above the base's where more than about 100 related versions are
+  named, below at the base's point (rule 100, 87); under the high-pass
+  above at every equal count. 0655's registration corrected: each front
+  end's own rule derived on the shared panels first, two-sided counts,
+  no bar that a uniform rise of every hit must fail.

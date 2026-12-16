@@ -10,3 +10,5 @@
 - [x] Review 2 (the protocol scorer) before its numbers are used (D8)
 - [x] Design note section 33, roadmap, decisions queue, notes, status
 - [x] Numbers review; fmt, clippy, tests of both crates; WORK-DONE
+- [x] Second merge (session 121's branch, master), checks and regress
+- [x] Third merge (session 121's final commits, crates/ kept), 0656, 0655's registration corrected, numbers review

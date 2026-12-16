@@ -1,0 +1,82 @@
+== Shared panels (development halves, played file left out; 419 queries): queries naming a related version / an other file
+== robust 2214 (262 tracks; indexed queries, right at H in 3 windows); wrong: queries whose strongest wrong detection reaches H (windows unknown, an upper bound)
+H | shared related base, pooled-3 | shared other base, pooled-3 | robust base, pooled-3, pair | high-pass base, pooled-3, pair | robust wrong bound base, pooled-3, pair
+60 | 194, 192 | 67, 67 | 1940, 1990, 2008 | 38, 68, 70 | 0, 0, 0
+65 | 190, 190 | 67, 67 | 1921, 1966, 1991 | 33, 64, 68 | 0, 0, 0
+70 | 189, 182 | 67, 67 | 1897, 1946, 1972 | 30, 57, 65 | 0, 0, 0
+75 | 176, 174 | 64, 64 | 1878, 1925, 1956 | 24, 56, 61 | 0, 0, 0
+80 | 163, 160 | 63, 62 | 1861, 1905, 1938 | 22, 53, 57 | 0, 0, 0
+85 | 144, 144 | 61, 60 | 1840, 1892, 1915 | 21, 50, 54 | 0, 0, 0
+90 | 121, 128 | 60, 59 | 1827, 1875, 1899 | 20, 48, 52 | 0, 0, 0
+95 | 102, 114 | 59, 59 | 1798, 1860, 1884 | 17, 45, 49 | 0, 0, 0
+100 | 87, 103 | 59, 58 | 1783, 1838, 1863 | 16, 39, 47 | 0, 0, 0
+105 | 77, 100 | 59, 58 | 1750, 1815, 1844 | 13, 38, 46 | 0, 0, 0
+110 | 70, 97 | 59, 58 | 1731, 1794, 1831 | 13, 36, 45 | 0, 0, 0
+115 | 66, 90 | 57, 56 | 1713, 1778, 1815 | 13, 32, 40 | 0, 0, 0
+120 | 65, 86 | 56, 56 | 1687, 1756, 1789 | 10, 28, 34 | 0, 0, 0
+125 | 65, 81 | 56, 56 | 1666, 1742, 1778 | 10, 26, 33 | 0, 0, 0
+128 | 64, 80 | 56, 56 | 1654, 1727, 1764 | 8, 23, 32 | 0, 0, 0
+130 | 64, 80 | 56, 56 | 1652, 1719, 1755 | 8, 21, 30 | 0, 0, 0
+135 | 62, 76 | 56, 54 | 1634, 1700, 1735 | 7, 21, 26 | 0, 0, 0
+140 | 61, 72 | 56, 54 | 1616, 1684, 1717 | 7, 17, 21 | 0, 0, 0
+145 | 56, 70 | 54, 54 | 1602, 1668, 1702 | 6, 16, 19 | 0, 0, 0
+150 | 55, 68 | 54, 54 | 1584, 1649, 1686 | 4, 15, 19 | 0, 0, 0
+155 | 55, 67 | 54, 54 | 1565, 1625, 1668 | 4, 14, 18 | 0, 0, 0
+160 | 55, 64 | 54, 54 | 1549, 1611, 1656 | 3, 13, 17 | 0, 0, 0
+170 | 50, 60 | 51, 51 | 1513, 1578, 1629 | 2, 10, 14 | 0, 0, 0
+180 | 49, 52 | 46, 51 | 1481, 1534, 1594 | 2, 10, 11 | 0, 0, 0
+200 | 46, 40 | 43, 43 | 1406, 1473, 1527 | 1, 8, 9 | 0, 0, 0
+robust conditions: aac-48k (80), bass-boost-12db (80), bass-cut-250hz (80), beatmatched--6db (80), beatmatched-0db (80), blend--6db (80), blend-0db (80), broadcast (80), clipping-12db (80), combined (80), control (80), echo (80), high-pass-1khz (80), key-lock+2pct (40), key-lock+5pct (40), key-lock+8pct (40), key-lock-2pct (40), key-lock-5pct (40), low-pass-2khz (80), low-pass-800hz (80), mp3-32k (80), mp3-64k (80), needle-skip-2s (80), opus-24k (80), pink-noise-snr-0db (80), pink-noise-snr-10db (80), pitch-ride-2pct (80), speech-insert-8s (80), speed+10pct (40), speed+12pct (40), speed+16pct (40), speed-10pct (40), speed-12pct (40), speed-16pct (40), telephone (80), voice-over (80), wow-0.55hz (80), wow-0.75hz (80)
+
+== NAS panel at 7,688 files (chains): present right by condition; absent and relatives arms: distinct recording-file pairs named (present arm: pairs of another file)
+H | present base, pooled-3 | high-pass base, pooled-3 | absent-arm pairs base, pooled-3 | present-arm other-file pairs base, pooled-3 | relatives-arm pairs base, pooled-3
+60 | 1350, 1386 | 83, 117 | 0, 1 | 106, 113 | 13, 14
+65 | 1330, 1373 | 77, 113 | 0, 1 | 103, 108 | 13, 14
+70 | 1298, 1349 | 68, 106 | 0, 1 | 101, 104 | 13, 14
+75 | 1272, 1330 | 62, 100 | 0, 1 | 92, 103 | 13, 13
+80 | 1247, 1303 | 57, 97 | 0, 1 | 89, 99 | 10, 13
+85 | 1214, 1278 | 52, 93 | 0, 1 | 86, 95 | 10, 11
+90 | 1196, 1252 | 49, 89 | 0, 0 | 84, 91 | 10, 10
+95 | 1173, 1241 | 43, 87 | 0, 0 | 78, 88 | 9, 9
+100 | 1151, 1212 | 37, 78 | 0, 0 | 74, 86 | 9, 9
+105 | 1126, 1189 | 34, 75 | 0, 0 | 71, 80 | 9, 9
+110 | 1100, 1166 | 31, 68 | 0, 0 | 68, 76 | 9, 9
+115 | 1076, 1142 | 28, 60 | 0, 0 | 65, 71 | 9, 9
+120 | 1060, 1115 | 26, 53 | 0, 0 | 60, 68 | 9, 9
+125 | 1036, 1090 | 23, 48 | 0, 0 | 59, 66 | 9, 9
+128 | 1021, 1079 | 23, 46 | 0, 0 | 59, 63 | 9, 9
+130 | 1017, 1074 | 22, 45 | 0, 0 | 58, 63 | 9, 9
+135 | 1000, 1057 | 15, 41 | 0, 0 | 57, 63 | 9, 9
+140 | 984, 1041 | 11, 37 | 0, 0 | 53, 62 | 9, 9
+145 | 964, 1025 | 10, 34 | 0, 0 | 52, 60 | 9, 9
+150 | 944, 1004 | 7, 28 | 0, 0 | 52, 58 | 9, 9
+155 | 929, 991 | 5, 26 | 0, 0 | 52, 55 | 9, 9
+160 | 915, 973 | 3, 19 | 0, 0 | 52, 52 | 9, 8
+170 | 889, 942 | 1, 15 | 0, 0 | 45, 48 | 9, 7
+180 | 857, 916 | 0, 12 | 0, 0 | 41, 44 | 8, 7
+200 | 802, 875 | 0, 2 | 0, 0 | 35, 39 | 7, 7
+present by condition at the base H 100 and pooled-3 at H 100, 110, 120:
+  bass-kill-26db: base 148; pooled-3 150, 150, 149
+  beatmatched--6db: base 108; pooled-3 117, 113, 107
+  beatmatched-0db: base 49; pooled-3 51, 45, 40
+  broadcast: base 40; pooled-3 42, 36, 29
+  clipping-12db: base 79; pooled-3 80, 72, 65
+  control: base 150; pooled-3 150, 150, 150
+  high-pass-1khz: base 37; pooled-3 78, 68, 53
+  key-lock+5pct: base 150; pooled-3 150, 150, 150
+  low-pass-2khz: base 150; pooled-3 150, 149, 149
+  pink-noise-snr-6db: base 90; pooled-3 94, 83, 73
+  speed+3pct: base 150; pooled-3 150, 150, 150
+base at 100 against pooled-3 at 110: absent-arm pairs of another file added 0, dropped 0
+base at 100 against pooled-3 at 110: present-arm pairs of another file added 7, dropped 5
+base at 100 against pooled-3 at 110: relatives-arm pairs added 0, dropped 0; present right 1151, 1166; high-pass 37, 68
+base at 100 against pooled-3 at 115: absent-arm pairs of another file added 0, dropped 0
+base at 100 against pooled-3 at 115: present-arm pairs of another file added 4, dropped 7
+base at 100 against pooled-3 at 115: relatives-arm pairs added 0, dropped 0; present right 1151, 1142; high-pass 37, 60
+base at 100 against pooled-3 at 120: absent-arm pairs of another file added 0, dropped 0
+base at 100 against pooled-3 at 120: present-arm pairs of another file added 3, dropped 9
+base at 100 against pooled-3 at 120: relatives-arm pairs added 0, dropped 0; present right 1151, 1115; high-pass 37, 53
+base at 128 against pooled-3 at 140: absent-arm pairs of another file added 0, dropped 0
+base at 128 against pooled-3 at 140: present-arm pairs of another file added 5, dropped 2
+base at 128 against pooled-3 at 140: relatives-arm pairs added 0, dropped 0; present right 1021, 1041; high-pass 23, 37
+exit 0

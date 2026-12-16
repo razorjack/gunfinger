@@ -1,0 +1,22 @@
+# 0656: pooled-3's gain at an equal count of related versions named: a better separation only under the high-pass
+
+**Question** (the night's orchestrating thread, after 0635 and 0636; seen data, no bar). Pooled-3 raises a right answer's hits by 8-14% on clean audio, and those of relatives and strangers too. Is its gain a better separation, or a lower threshold in disguise? Compared at equal cost: the rule raised until pooled-3 names as many related versions on the shared panels' development halves as the base, then its answers counted.
+**Method.** No new search; `data/0656-curve.py` (output `data/0656-curve.txt`) applies the rule "H hits in at least 3 windows" for H from 60 to 200 to saved runs. Shared panels' development halves, played file left out (419 queries, 22 recordings in 9 families): the base from session 98's run (`work/s98/p-quota-40`), pooled-3 from session 121's (`work/s121/wshared`), each detection's hits and windows. `robust` 2214 at 262 tracks (2,600 indexed queries): session 121's rule-100 runs of both, and this session's run of the pair (best hits and windows of the played file, which the rule does not change). Session 121's NAS panel at 7,688 files: both systems' chains (`work/s121/panel/chains/`). Checks: H 100 gives 87 and 103 related (0635's P6), `robust` 1,783 and 1,838 (0635), and H 128 gives the panel's high-pass 23 and 46 (0636).
+
+| Base: H, related named, `robust`, high-pass of 80 | Pooled-3 at the lowest H naming no more: H, related, `robust`, high-pass | The pair at that H (its related count not measured) |
+|---|---|---|
+| 85, 144, 1,840, 21 | 85, 144, 1,892 (+52), 50 (+29) | 1,915 (+75), 54 (+33) |
+| 90, 121, 1,827, 20 | 95, 114, 1,860 (+33), 45 (+25) | 1,884 (+57), 49 (+29) |
+| 95, 102, 1,798, 17 | 105, 100, 1,815 (+17), 38 (+21) | 1,844 (+46), 46 (+29) |
+| **100, 87, 1,783, 16** | **120, 86, 1,756 (-27), 28 (+12)** | 1,789 (+6), 34 (+18) |
+| 105, 77, 1,750, 13 | 135, 76, 1,700 (-50), 21 (+8) | 1,735 (-15), 26 (+13) |
+| 110, 70, 1,731, 13 | 145, 70, 1,668 (-63), 16 (+3) | 1,702 (-29), 19 (+6) |
+| 130, 64, 1,652, 8 | 160, 64, 1,611 (-41), 13 (+5) | 1,656 (+4), 17 (+9) |
+| 150, 55, 1,584, 4 | 180, 52, 1,534 (-50), 10 (+6) | 1,594 (+10), 11 (+7) |
+
+- **The curves cross.** Where more than about 100 related versions are named, pooled-3's curve of answers against related versions lies above the base's (+17 to +52 `robust` answers). At the base's own point (rule 100, 87 related) pooled-3 needs rule 120 to name no more (86), and then answers 27 fewer `robust` queries; at lower counts it stays below (15-102 fewer for the base's rules 105-160). Pooled-3's related detections are the stronger ones: raising the rule from 100 to 120 removes 22 of the base's 87 and 17 of pooled-3's 103.
+- **Under the high-pass it lies above at every equal count** (+12 at the base's point, 0 to +31 for the base's rules 80-160; never below). The same holds for the pair, more so (+18 at the base's point).
+- **At the NAS panel**, related and strange material crosses no rule from H 90 to 200 on either system: absent-arm pairs 0 and 0, relatives-arm pairs 10 and 10 at H 90 and 9 and 9 from H 95 (at H 160 and above pooled-3 has fewer). The panel cannot set the cost, so the shared panels' rule is applied: pooled-3 at H 120 against the base at H 100 answers 1,115 against 1,151 present queries (-36), the high-pass 53 against 37 (+16); present-arm pairs of another file +3 -9. At H 110: 1,166 (+15), the high-pass 68 (+31).
+- **A40 or T3-36 not computed**: session 98's shared-panel run has no chains, so the base's windows cannot be replayed on the shared panels.
+
+**Conclusion.** Over all conditions pooled-3's gain at a fixed rule is mostly a lower threshold: at an equal count of related versions named, as at the base's operating point, it answers fewer `robust` queries (-27) and fewer present queries in the NAS panel (-36). Under the high-pass it separates better at every equal count (+12 and +16 at that point), the mechanism of 0631-0633. The pair, whose related count was not measured, comes out about level overall (+6) and ahead under the high-pass (+18) if its related count is pooled-3's. So the next registration of either must fix its own, higher rule in advance, derived on seen data, and judge the high-pass separately; 0655's registration is corrected accordingly. Limits: 9 families on the shared panels, whose counts move in steps (the base names 64-65 from H 115 to 130); a hits rule, not the union; seen data.

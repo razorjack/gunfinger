@@ -311,6 +311,12 @@ windows, scaled) and by T3, as in 0641; nothing is derived from it.
   as this session's are). This session's own pooled-3 runs, with chains,
   add A40 or T3-36 where they exist and a second identity check.
 
+- D15 (09:35). The orchestrating thread's last step: merge session
+  121's final commits (`8022243`, `e550aa4`) keeping `crates/` as it is,
+  since the NAS store of refined places on pooled-3 needs that code; and
+  experiment 0656 from saved data (pooled-3's gain at an equal count of
+  related versions named), with 0655's registration corrected after it.
+
 ## Running now (08:25)
 
 Nothing. The last two queues (`s123-qD2`: the pair's sweep 2213;
