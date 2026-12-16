@@ -1,0 +1,28 @@
+shared-material-seed-2026-development base: related, played left out 77 of 250; played, everything 178 of 250
+shared-material-seed-2026-development cand: related, played left out 83 of 250; played, everything 182 of 250
+    dozer-2-looped-240s: base only
+    pyro-1-looped-120s: pooled-3 only
+    pyro-1-looped-60s: pooled-3 only
+    pyro-2-before-5s: pooled-3 only
+    pyro-2-looped-120s: pooled-3 only
+    pyro-2-looped-60s: pooled-3 only
+    pyro-2-weak-alone-30s: base only
+    sonar-1-looped-120s: pooled-3 only
+    sonar-1-looped-240s: pooled-3 only
+    sonar-1-looped-60s: pooled-3 only
+shared-material-2-seed-2026-development base: related, played left out 10 of 169; played, everything 123 of 169
+shared-material-2-seed-2026-development cand: related, played left out 20 of 169; played, everything 125 of 169
+    phantom-force-4-blend-beyond-20s: base only
+    phantom-force-4-looped-240s: base only
+    star-trails-2-beyond-10s: pooled-3 only
+    star-trails-2-beyond-20s: pooled-3 only
+    star-trails-2-beyond-30s: pooled-3 only
+    we-r-the-ones-1-before-20s: pooled-3 only
+    we-r-the-ones-1-beyond-10s: pooled-3 only
+    we-r-the-ones-1-looped-120s: pooled-3 only
+    we-r-the-ones-1-looped-240s: pooled-3 only
+    we-r-the-ones-2-before-10s: pooled-3 only
+    we-r-the-ones-2-before-20s: pooled-3 only
+    we-r-the-ones-2-beyond-10s: pooled-3 only
+    we-r-the-ones-2-beyond-20s: pooled-3 only
+    we-r-the-ones-2-beyond-30s: pooled-3 only

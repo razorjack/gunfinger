@@ -464,6 +464,21 @@ Each session takes the first item it can do without a pending decision.
     the code left the tree (`3cb5bbe`). Under version 1, the secondary,
     it passed (14 and 23), and version 1's first pass finds more of
     each blend than the base's. Design note 30.
+    *Session 121 (0630-0636):* upper event points are lost to the
+    grid's phase: half a step off the reference's grid the top octave
+    loses 31% of its points (on the grid 2%), beaten in their tile by
+    near-equal peaks. Each step's energy as the largest of three
+    analyses (`pooled-3`) gave +45% and +49% true hits under the
+    high-pass on two sets of 24 recordings, and under the 262-track
+    protocol +53 `robust` answers (union) with nothing wrong, but named
+    a related version on 103 shared-panel queries against the base's 87
+    (bar 92) and failed. In a fifth of the NAS collection it answered
+    64 more damaged queries but failed on one unresolved relative and on
+    strangers' hits rising faster than the right answers'. It left the
+    tree (commit `9cc08eb`); `event-survival --lost-points` and
+    `invariant-nas --collection-files` stay (design note 31). Session
+    123's merge keeps the front ends, opt-in, for the NAS store of
+    refined places on pooled-3, which is built and read with them.
     *Session 122 (0640-0644):* the rule derived again after the
     listening of 2026-12-15, which made Bullet Time and The Nine (the
     source of T3-44 and of the two-window rejection) group (c). The
@@ -498,7 +513,11 @@ Each session takes the first item it can do without a pending decision.
     0512's five entries by ear, then a second absent panel from the
     ledger's unexposed clusters with those verdicts applied (0513); the three pairs of 0561's
     group (d) by ear (0561); the second pass of session 120 (`3cb5bbe`)
-    registered again under version 1 on fresh recordings (0622).
+    registered again under version 1 on fresh recordings (0622). For steadier upper points
+    (session 121): a rule fixed above the base's for the pooled front
+    end, registered on data of its own, and 0636's panel at full size on
+    session 123's store of refined places on the pooled analysis
+    (`work/invariant/peaks-nas-pooled-3-refined`).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front

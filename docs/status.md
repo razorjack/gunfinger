@@ -1271,6 +1271,33 @@ invariant engine can get.
   holds it); a panel's partner of its own arm stays in the harness. No
   default changed.
 
+
+## 2026-12-16: session 121, steadier event points in the upper octaves
+
+Brief `docs/brief-121.md`, checklist `docs/session-121-checklist.md`,
+notes "Session 121"; experiments 0630-0636. On branch
+`s121-upper-octaves` from `c1ae520` (session 117's branch), one of
+tonight's sessions on how far the invariant engine can get.
+
+- Why upper points are lost (0631): the grid's phase. With the excerpt
+  half a step off the reference's grid of steps, the top octave loses
+  31% of its event points (on the grid 2%), nearly all beaten in their
+  tile by a near-equal peak whose order the sampling decides.
+- Four front ends screened at version 0's density (0632). Each step's
+  energy as the largest of three analyses (`pooled-3`) won: +45.5% true
+  hits under the high-pass, +26.6% under the bass kill; on 24 other
+  recordings +48.8% and +24.8% (0633). Longer upper atoms failed.
+- Under the 262-track protocol (0635) `pooled-3` answers 53 more
+  `robust` queries under the union with nothing wrong, but names a
+  related version on 103 shared-panel queries (bar 92, base 87):
+  fails. In a fifth of the NAS collection (0636), at the thread's
+  request, it answers 64 more damaged queries but fails on one
+  unresolved relative and on strangers' hits rising faster than the
+  right answers'.
+- `pooled-3` and `smoothed-216` left the tree (commit `9cc08eb`). Session 123's merge keeps them in the tree, opt-in, because the NAS store of refined places on pooled-3 (`work/invariant/peaks-nas-pooled-3-refined`, 0655) is built and read with that code; pooled-3 remains a failed registration.
+  `event-survival --lost-points`, `invariant-store --first` and
+  `invariant-nas --collection-files` stay, opt-in. No default changed.
+
 ## 2026-12-16: session 122, the invariant engine's rule derived again after the listening
 
 Brief `docs/brief-122.md`, checklist `docs/session-122-checklist.md`,

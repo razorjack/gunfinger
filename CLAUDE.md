@@ -136,9 +136,13 @@ anything else:
    0620 and up: the second record under a blend; the second pass's
    code left the tree and is in `3cb5bbe`),
    session 121's (`docs/brief-121.md`, `docs/session-121-checklist.md`,
-   experiments 0630 and up: why upper event points are lost, front ends
+   experiments 0630-0636: why upper event points are lost, front ends
    that sample the upper octaves otherwise; `event-survival
-   --lost-points`, `--invariant-front-end`), session 122's
+   --lost-points`, `invariant-nas --collection-files`; the front ends
+   `pooled-N` and `smoothed-B` (`--invariant-front-end`) failed their
+   registration and left session 121's tree, commit `9cc08eb`; session
+   123's merge keeps them opt-in for the NAS store of refined pooled
+   places), session 122's
    (`docs/brief-122.md`, `docs/session-122-checklist.md`, experiments
    0640 and up: the acceptance rule derived again after the listening
    of 2026-12-15; `scripts/analysis/rule_after_listening.py`), session 123's

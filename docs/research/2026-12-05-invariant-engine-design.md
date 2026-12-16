@@ -1351,6 +1351,61 @@ tracklist's note puts the outgoing record (0623). The code left
 the tree (it is in `3cb5bbe`); the panel's partner of its own arm stays
 in the harness.
 
+
+## 31. Steadier event points in the upper octaves (session 121)
+
+Version 0 analyses every bin once per 8 ms step (O5), and its top
+octave's atoms last 15-29 ms (O4). Session 117 found that a third of
+the top octave's event points are not found again even on clean audio
+(0590), and the octaves from 880 Hz hold most of what a 1 kHz high-pass
+leaves. Session 121 asked why before choosing a cure (0631). At speed
+1.00 with the excerpt on the reference's grid of steps the top octave
+keeps 98% of its points; half a step (4 ms) off the grid it loses 31%,
+more than over the whole range of speeds. The lost points are beaten in
+their tile by another peak, mostly by under 1 dB, while their own level
+barely changes; 65% of the top octave's points lead the next peak of
+their tile by under 1 dB. So the grid's phase reorders near-equal
+peaks: the sampling, not the speed, makes the upper points unsteady,
+and transients, tonal parts and noise are all affected.
+
+Four front ends were screened as a parameter of the profile
+(`Profile::upper`, `--invariant-front-end`), at version 0's density
+(0632): atoms from 880 Hz up as long as 880 Hz's (Q rising to four times
+at the top), the same from 1,760 Hz, each step's energy the largest of
+three analyses 21 samples apart (`pooled-3`), and a mean of three steps
+from 880 Hz. The longer atoms steadied the sampling but gained nothing
+under the high-pass (an inference: their narrower upper bands no longer
+move with a change of speed, so the transform is not covariant there)
+and failed. Pooling, which samples each step near its top wherever the
+grid falls, kept the transform's covariance and gave the largest gains:
++45.5% true hits under the high-pass, +26.6% under the bass kill and
++12-18% on clean groups, with the same postings; on 24 other recordings
++48.8% and +24.8% (0633). It costs three analyses per step, about 2.5
+times version 0's front end, and a store of its own.
+
+Under the 262-track protocol (0635) `pooled-3` answered 53 more
+`robust` queries under the union (+29 under the high-pass),
+losing 12 single answers (13 under rule 100,95; P4 allows 15), but named a related
+version on 103 shared-panel queries with the played file left out,
+against 87 for the base and a bar of 92: more queries of shared
+material crossed the rule. On new recordings in a
+fifth of the NAS collection (0636) it answered 64 more damaged queries
+(+42 under the high-pass) with no change on clean plays, but strangers'
+weak detections grew more frequent and stronger (the strongest from 55
+to 87 hits, the right answers' median by 8%), and one unresolved
+relative became confident. On these panels the steadier upper points
+raised wrong and related alignments' hits beside the true ones; that
+they raise every alignment's hits alike, so that a fixed rule's margin
+cannot grow, is an inference from these counts.
+`pooled-3` and `smoothed-216` left the tree (their code is in commit
+`9cc08eb`; `event-survival --lost-points`, `--avoid`, `invariant-store
+--first` and `invariant-nas --collection-files` stay, opt-in). Session 123's merge keeps the two front ends in the tree, opt-in, because the NAS store of refined places on pooled-3 (`work/invariant/peaks-nas-pooled-3-refined`, 0655) is built and read with that code; pooled-3 remains a failed registration. What
+remains open: a rule that weighs the extra hits (a pooled front end
+with a rule fixed higher, registered on data of its own), and session
+123's refined places on the pooled analysis (0650, 0653), whose NAS
+store the orchestrating thread started; this panel's full-size repeat
+can read it.
+
 ## 32. The acceptance rule derived again after the listening (session 122)
 
 The union "A58 or T3-44" took two of its numbers from one pair: T3's
