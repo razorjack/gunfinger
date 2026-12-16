@@ -645,13 +645,18 @@ fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), 
 
 /// The commands that take --invariant-front-end without --engine
 /// invariant (brief 121).
-const INVARIANT_FRONT_END_COMMANDS: [&str; 3] =
-    ["invariant-stats", "invariant-store", "event-density"];
+const INVARIANT_FRONT_END_COMMANDS: [&str; 4] = [
+    "invariant-stats",
+    "invariant-store",
+    "event-density",
+    "invariant-nas",
+];
 
 /// With --invariant-front-end, makes the front end it names the one this
 /// process's invariant commands use (`invariant::front_end`). A command
-/// under `--engine invariant` other than `query-cost` levels detections,
-/// and a front end has no rule of its own, so it needs --invariant-rule.
+/// under `--engine invariant` other than `query-cost`, and `invariant-nas`,
+/// may level detections, and a front end has no rule of its own, so they
+/// need --invariant-rule.
 fn choose_front_end(harness: &Harness, command: &Command) -> Result<(), String> {
     let Some(names) = &harness.search.invariant_front_end else {
         return Ok(());
@@ -663,7 +668,8 @@ fn choose_front_end(harness: &Harness, command: &Command) -> Result<(), String> 
             listed(&INVARIANT_FRONT_END_COMMANDS)
         ));
     }
-    if invariant && command.name() != "query-cost" && harness.search.invariant_rule.is_none() {
+    let levels = (invariant && command.name() != "query-cost") || command.name() == "invariant-nas";
+    if levels && harness.search.invariant_rule.is_none() {
         return Err(String::from(
             "a front end has no rule of its own: give --invariant-rule",
         ));

@@ -106,12 +106,6 @@ impl Profile {
     fn q_and_upper(&self) -> String {
         match self.upper {
             Upper::Alike => self.q_of_bins_per_octave.to_string(),
-            Upper::LongerAtoms { from_bin } => {
-                format!(
-                    "{} upper=atoms-as-bin-{from_bin}",
-                    self.q_of_bins_per_octave
-                )
-            }
             Upper::PooledSteps { analyses } => {
                 format!("{} upper=pooled-{analyses}", self.q_of_bins_per_octave)
             }
@@ -130,13 +124,8 @@ impl Profile {
     }
 
     /// The length in samples of the atom at `bin`: `Q` periods of its
-    /// frequency (Brown 1991); under `Upper::LongerAtoms`, of the lower of
-    /// its frequency and its `from_bin`'s.
+    /// frequency (Brown 1991).
     pub fn atom_samples(&self, bin: usize) -> usize {
-        let bin = match self.upper {
-            Upper::LongerAtoms { from_bin } => bin.min(usize::from(from_bin)),
-            _ => bin,
-        };
         (self.q() * f64::from(self.sample_rate) / self.frequency(bin as f64)).round() as usize
     }
 
@@ -167,12 +156,6 @@ impl Profile {
 pub enum Upper {
     /// Every bin alike: one Q, one analysis per step (version 0).
     Alike,
-    /// Atoms at and above `from_bin` last as long as `from_bin`'s, so that
-    /// Q rises with frequency there and the bins keep their spacing. A
-    /// change of speed then maps an atom onto one of the same length, not
-    /// one `s` times shorter: the transform is covariant below `from_bin`
-    /// only.
-    LongerAtoms { from_bin: u16 },
     /// Each step's energy at every bin is the largest of `analyses`
     /// analyses spread evenly across the step, so that a maximum shorter
     /// than a step is sampled near its top wherever the grid falls.
@@ -219,10 +202,6 @@ mod tests {
     fn an_upper_analysis_other_than_version_0s_changes_the_identifier_only_by_a_suffix() {
         let base = Profile::VERSION_0.id();
         for (upper, suffix) in [
-            (
-                Upper::LongerAtoms { from_bin: 216 },
-                " upper=atoms-as-bin-216",
-            ),
             (Upper::PooledSteps { analyses: 3 }, " upper=pooled-3"),
             (
                 Upper::SmoothedInTime { from_bin: 216 },

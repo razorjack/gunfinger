@@ -4,8 +4,8 @@
 //! under a front end carry its identifier (`Profile::id`), so a store of
 //! one front end is never read as another's.
 //!
-//! The names, joined by `+`: `atoms-B` (`Upper::LongerAtoms` from bin
-//! `B`), `pooled-N` (`Upper::PooledSteps` with `N` analyses),
+//! The names, joined by `+`: `pooled-N` (`Upper::PooledSteps` with `N`
+//! analyses),
 //! `smoothed-B` (`Upper::SmoothedInTime` from bin `B`), and `tile-N`, the
 //! tile's half-width in steps (version 0's is 11), to keep the density of
 //! event points near version 0's.
@@ -16,7 +16,7 @@ use gunfinger_core::invariant::Profile;
 use gunfinger_core::invariant::profile::Upper;
 
 /// The names, with `N` and `B` standing for whole numbers.
-pub const NAMES: [&str; 4] = ["atoms-B", "pooled-N", "smoothed-B", "tile-N"];
+pub const NAMES: [&str; 3] = ["pooled-N", "smoothed-B", "tile-N"];
 
 /// A front end: what it changes of a profile's.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -56,11 +56,7 @@ pub fn parse(names: &str) -> Result<FrontEndChange, String> {
         }
     };
     for name in names.split('+') {
-        let upper = if name.starts_with("atoms-") {
-            Some(Upper::LongerAtoms {
-                from_bin: number(name, "atoms-", 1, bins - 1)? as u16,
-            })
-        } else if name.starts_with("pooled-") {
+        let upper = if name.starts_with("pooled-") {
             Some(Upper::PooledSteps {
                 analyses: number(name, "pooled-", 2, 8)? as u8,
             })
@@ -117,7 +113,6 @@ mod tests {
     fn each_name_changes_its_part_of_the_front_end_and_the_identifier() {
         let base = Profile::VERSION_1;
         for (names, upper, tile) in [
-            ("atoms-216", Upper::LongerAtoms { from_bin: 216 }, 11),
             ("pooled-3", Upper::PooledSteps { analyses: 3 }, 11),
             (
                 "smoothed-216+tile-12",
@@ -137,10 +132,10 @@ mod tests {
     #[test]
     fn names_twice_two_analyses_and_values_out_of_range_are_refused() {
         for refused in [
-            "atoms-216+pooled-3",
+            "smoothed-216+pooled-3",
             "tile-10+tile-12",
-            "atoms-0",
-            "atoms-360",
+            "atoms-216",
+            "smoothed-360",
             "pooled-1",
             "pooled-03",
             "tile-1",

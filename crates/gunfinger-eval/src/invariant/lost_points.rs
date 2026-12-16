@@ -70,7 +70,7 @@ impl Energies {
         let mut values = Vec::with_capacity(steps.len() * profile.bins);
         let first = steps.start;
         transform.for_each_step(samples, steps, |energies| {
-            values.extend_from_slice(energies)
+            values.extend_from_slice(energies);
         });
         Energies {
             first,
