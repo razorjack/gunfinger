@@ -219,10 +219,8 @@ Your final message: the headroom in step 1, the rule as built, each bar and its 
 
 ## Running now
 
-- Done: the pilot, the identity check, the renders and the development
-  mixes (`work/s116/dev.sh`, 03:26-03:41).
-- 03:50: `tmux` session `s116-panel` (`STAGE=search work/s116/panel.sh`,
-  the registered panel): `panel-q40` and `panel-v1` at once under
-  `nas-slot.sh`, then `panel-ladder`; logs in `work/s116/logs/`, the
-  queue in `work/s116/logs/queue.log`. Then score with
-  `breaks.py score` (reports under `work/s116/panel/reports/`).
+- Nothing. The pilot, identity check, renders, development mixes,
+  registered runs (quota 40 03:49-05:02 with the wait for a slot,
+  version 1 03:49-04:33) and the ladder (04:34-04:56, after a first
+  start that failed at 04:33 when the NAS share was briefly down) all
+  ended with `exit 0`.

@@ -1131,3 +1131,22 @@ The user answered a pack of ten questions by ear (answer log records
   now fails by design. The same reports are saved as the baselines
   `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas`:
   later sessions compare against these.
+
+## 2026-12-16: session 116, evidence across a break in a play
+
+Brief `docs/brief-116.md`, checklist `docs/session-116-checklist.md`,
+notes "Session 116"; experiments 0580-0583. On branch
+`s116-across-breaks`.
+
+- `--break-lines` and `--second-grid` (opt-in) write the invariant
+  engine's lines before chaining and a second search on windows moved
+  5 s; `scripts/analysis/breaks.py` pools two segments across one break
+  and scores the panel. Reports unchanged without them.
+- On 423 new recordings at NAS scale pooling held every registered bar
+  at quota 40: 95 of 100 midpoint needle skips (U 0, the ladder 25), 94
+  long cue jumps, 77 loops, nothing lost, no file U does not name on the
+  recording's control (0582, 0583). The moved grid answers skips near
+  either end (99 of 100) but failed its error bar by one relative per
+  configuration. Group (d) pairs listed for listening. No default
+  changed.
+

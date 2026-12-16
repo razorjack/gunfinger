@@ -138,6 +138,7 @@ that holds it.
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 - "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
+- "Session 116" (2026-12-16): evidence across a break in a play: pooling two segments of lines answers 95 of 100 midpoint needle skips on new recordings with every registered bar held; a grid of windows moved 5 s failed its error bar. `this file`
 
 ## Session 70
 
@@ -6005,3 +6006,97 @@ and On Time. Verdicts, same titles and
 the NAS clusters changed, so `regress --strict` now takes the baselines
 `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas` in
 place of `session-78-linux` and `session-78-linux-nas`.
+
+## Session 116
+
+Brief `docs/brief-116.md` (the session's file, decisions D1-D12 and
+the registration D10), checklist `docs/session-116-checklist.md`,
+experiments 0580-0583. On branch `s116-across-breaks` from master at
+`afc29e8`, beside sessions 115, 117, 118 and 120 on CPUs 0-11 and
+16-27: every time is indicative only. The rules shared by the night are
+in `work/night-2026-12-16/common.md`.
+
+### What changed
+
+- Core: `invariant::search_traced_on_grid` (windows moved earlier by an
+  offset under one window; every line fitted before chaining returned as
+  `TracedLine`); `search_traced` is the same search at offset 0. The
+  ladder's code and `search/chains.rs` are untouched.
+- Harness: `--break-lines PATH` (invariant-nas panel and scan: each
+  search's lines of 5 scaled hits or more, of files with such lines in
+  two windows) and `--second-grid` (the same fingerprints searched on
+  windows moved 5 s, its detections written beside); reports and
+  detections unchanged (identity: `work/s116/identity/compare.txt`).
+  The panel plays `skip<+-n>s-at<t>s`, `cue<+-n>b-at<t>s`,
+  `loop<n>bx<k>-at<t>s`, `cut-at<t>s` and `brief<n>s`; `nas_panel.py`
+  draws designs `s116` and `s116r`.
+- `scripts/analysis/breaks.py` (`trace`, `score`, `mixes`) with
+  `test_breaks.py`: the pooled rule, the moved grid and the bars.
+- Reviews (Codex `gpt-6.2-sol`, high; no fallback needed): the harness
+  before `912a13f` (the scan path, a clippy type, two recipes, help
+  text); `breaks.py` and the registration before `50eaeb6` (D11); the
+  numbers of the documents before the final commit.
+
+### Results (0580-0583)
+
+- Pilot (seen, 130 recordings): at the midpoint both sides of a needle
+  skip keep two windows of lines in 35-39 of 40 queries; no chance file
+  forms a pair that passes the sides and windows; the rule's constants
+  (jump 0.5-30 s, total 79 scaled hits) come from it (0580).
+- Development mixes at NAS scale (seen): neither variant adds a file
+  (0581).
+- Registered panel, 423 new recordings (0582, 0583): pooling holds
+  every bar at quota 40 and version 1 (midpoint skips 95 of 100 at
+  quota 40, U 0, the ladder 25; long cue jumps 94; loops 77; skips back
+  +45.5 points); the moved grid gains +76.5 points on skips near either
+  end and fails G6 by one relative on an intact play per configuration.
+  The absent arm (300 recordings) holds no confident detection under
+  any system.
+
+### Questions for listening (none answered by agents)
+
+Confident group (d) pairs that a variant names and U does not on the
+same query; no verdict written. New to their recording (the moved grid
+only, on the control): "Chase & Status - Music Club (Vinyl Version)"
+against "02-Chase & Status-Music club.m4a" (quota 40); "Astral Vibes
+(Alphabet Zoo Mix)" against "Astral Vibes (Zoostrumental)" (version 1,
+`Droppin_Science-DSLP002S-2002-Danny_Breaks`). On the pilot (seen), the
+moved grid: "Marky & XRS - LK (Danny Byrd Bootleg)" on "DJ Marky & XRS -
+LK 'Carolina Carol Bela' (V Recordings) Instrumental"; two rips of
+Prisoners Of Technology's "The Trick Of Technology"; the full and cut
+uploads of Ryme Tyme & Trace's "Move VIP (Audio Remix)"; "Counterstrike
+vs. Size 9 - I Am Ready" against "Josh Wink aka Size 9 - I'm Ready
+(Counterstrike VIP Mix)".
+Files U names on the same recording's control, added on other queries
+by pooling or the moved grid (relatives arm, quota 40): Sketch & Code
+"Stop Your Bitchin", Trace & Optical "Mercury Switch" (four files),
+Adam F "Original Junglesound" (Switch and Bluenote mixes), Rregula
+"Eyes Turn Black" (remaster), Decoder "Eko", DJ Hype "The Big 30th",
+Die "Lost Days" (two files), War "Low Rider" (Ganja Kru mix and edit,
+two files) and Makai "Beneath The Mask" (Ill.Skillz remix); full lists
+in `work/s116/score-q40.json` and `score-v1.json` ("new wrong").
+
+### Handoff for the next session
+
+1. Build `work/bin/s116-b/` (the code of `912a13f`, digest in
+   `work/s116/build-b.txt`) ran every registered run; `s116-a` (the
+   pilot) is the same code before the review's fixes.
+2. Stores and indexes only read; the NAS share only read. The ladder's
+   first start failed when the share was briefly down (04:33); its
+   second ran whole.
+3. To rerun: `work/s116/panel.sh` (`STAGE=render`, then search),
+   `work/s116/ladder.sh`, `work/s116/dev.sh`, then
+   `work/s116/score.sh`. Data: `work/s116/panel/` (reports, chains,
+   lines), `work/s116/pilot/`, `work/s116/dev/`, scores
+   `work/s116/score-*.json`, logs `work/s116/logs/`. Panels in
+   `work/s116/panels/` (seeds 2160 scored, 2169 pilot; 2161-2168
+   unused).
+4. For session 119: the candidate is U+pool on the dense query at
+   quota 40 under the union, from `--break-lines` and `breaks.py`'s
+   rule (`RULE`); its 37 relatives-arm query-file pairs are of files
+   the base names on the intact play, and count under a per-query rule.
+   The moved grid is not a candidate. Moving the pooled rule into the
+   harness is untested.
+5. The ladder misses the same skips; its saved detections bound what
+   the same pooling could add (0583); a test needs its positions.
+

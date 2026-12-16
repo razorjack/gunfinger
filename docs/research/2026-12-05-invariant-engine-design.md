@@ -1067,3 +1067,56 @@ replacement and not a substitute for rungs; such a stage is untested.
 It would carry the engine's confident detections of unresolved files:
 20 inside the range against the ladder's 4 (4 shared), in 3 clusters,
 among them a minimix of the played track's EP.
+
+## 26. Evidence across a break in a play, and the phase of the windows (session 116)
+
+The papers chain matches along one line per alignment and say nothing
+about a play that jumps: a needle skip, a cue jump, a loop or an edit
+moves the reference offset once inside a play. The invariant engine
+inherits the ladder's chains (`search/chains.rs`), which link lines
+predicting the same reference time and drop chains of one line, and the
+union counts windows per chain; a 30 s excerpt skipped at 15 s splits
+into two chains of two windows each, and none passes (0307, 0561).
+Session 116 left the chains and the rule alone and measured two
+additions offline, from every line written before chaining
+(`--break-lines`) and from a second search of the same fingerprints on
+windows moved 5 s (`--second-grid`); `scripts/analysis/breaks.py`
+applies them.
+
+The pooled rule looks, for a file no confident detection covers there,
+for two segments of linked lines in consecutive windows, two windows or
+more each, the second starting in the first's last window or the next
+and after it in query time, with one jump of reference time between
+them. Both mappings are kept and no speed is fitted through the jump.
+Its settings came from a pilot of seen recordings (0580): the adviser's
+gap (5 s), slope tolerance (0.004) and sides (20 scaled hits each,
+lines of 5 or more), a jump of 0.5 to 30 reference seconds (from 4 to
+60 s the chance null did not change, and the cue jumps need more than
+4 s), 79 scaled hits over three distinct windows (twice the strongest
+pair of a file not named on the intact play of the same recording), a
+shared window counted once, and reference time replayed by a jump back
+discounted. One-line sides would answer skips near either end of the
+excerpt but let chance files through, and were not taken.
+
+On 423 new recordings at NAS scale (0582, 0583) the pooled rule held
+every registered bar at quota 40 and version 1: 95 of 100 midpoint
+needle skips at quota 40 (U 0, the ladder 25), 94 of 100 cue jumps of
+64 beats, 77 of 100 loops and +45.5 points on skips back at 12 and
+18 s, with no answer lost and no file named that U does not name on the
+same recording's control. The pairs it adds of other files are all on
+the relatives arm, of files the base names on the intact play. It does
+not answer skips forward near either end, where one side lies in a
+single window; there the ladder answers every query.
+
+The moved grid answers those instead (99 of 100 at 9 and at 21 s) and
+most short jumps, because one side long enough to fill three windows
+of the moved grid passes the union alone; it costs a second search.
+It failed its error bar on the pilot and on new recordings by one file
+per configuration: on an intact play, the moved grid gives a relative
+of the played track a third window. On brief plays alone it recovers
+12-15% of misses (0580). It is not a candidate.
+
+The ladder misses the same skips for the same reason; its saved
+detections show two two-window detections of the played file reaching
+240 hits on 55 of its 75 missed midpoint skips, an upper bound for the
+same pooling there (0583). Nothing in the ladder changed.

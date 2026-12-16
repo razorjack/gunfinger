@@ -396,6 +396,16 @@ Each session takes the first item it can do without a pending decision.
     the range against the ladder's 4 (4 shared), in 3 clusters. The
     record supports a second stage for named conditions, untested
     (design note 24).
+    *Session 116 (0580-0583):* pooling two segments of lines across one
+    break (`breaks.py` over `--break-lines`, offline) held every
+    registered bar on 423 new recordings at quota 40: 95 of 100 midpoint
+    needle skips (U 0, the ladder 25), 94 long cue jumps, 77 loops, no
+    answer lost, no file U does not name on the recording's control,
+    and 37 relatives-arm query-file pairs of files the base names
+    there. A grid of windows moved 5 s (`--second-grid`) answers the
+    skips near either end but failed its error bar by one relative per
+    configuration (design note 26). Session 119 decides whether pooling
+    enters the composition under its stricter count.
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14); the
     user's decision on a product use of session 107's joint rule
