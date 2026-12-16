@@ -292,12 +292,21 @@ windows, scaled) and by T3, as in 0641; nothing is derived from it.
   then not run: refined at 262 tracks rests on the screening and on
   sessions 104 and 115 (0470-0474, 0572).
 
+- D13 (07:44). A sweep with pooled analysis took 6-8 minutes under the
+  load, so the four sweeps of each arm would have ended near 08:30. The
+  pair and pooled-3 run seed 2212 at both speed sets and mixes 2215
+  (`qD2.sh`, `qC2.sh`, swapped in at step boundaries by `swap2.sh`);
+  seed 2213 is not run unless time remains, and Q1 and Q2 are counted on
+  the sweeps both arms ran, as the scorer prints. The identity runs:
+  pooled-3 from the pair's store on sweep 2212 and mixes 2215, the base
+  from the refined store on sweep 2212.
+
 ## Running now (06:55)
 
 - Commit `22cdb09` and later document commits (build `work/bin/s123-b`).
 - tmux `s123-screen`: set C of the screening (log
   `work/s123/logs/screen-C.log`; then `work/s123/additivity.md`).
-- tmux `s123-qD`, `s123-qC` and `s123-stopD` (D11, D12); logs `work/s123/logs/<arm>-<run>.log`,
+- tmux `s123-qD2` and `s123-qC2` (D13; before them `s123-qD`, `s123-qC`); logs `work/s123/logs/<arm>-<run>.log`,
   chains in `work/s123/chains/`. Score with `python3 -B
   work/s123/score262.py` from the main checkout (reviewed, D8).
 - Queue: `work/s123/logs/queue.log`. The scripts skip finished steps,

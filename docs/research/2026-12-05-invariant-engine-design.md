@@ -1119,3 +1119,41 @@ need more matching candidates above the filter, from steadier event
 points in the top octave (session 115's refined points are one test)
 or a band above 3.5 kHz, which needs a new store of event points. For
 the bass kill, a choice of low partners that survives a shelf.
+
+## 33. Refined places with pooled steps, and one store for both readings (session 123)
+
+Experiments 0650-0655, brief 123. Session 115's refined places (the
+parabola through the logarithms of the 3 x 3 sums, offsets within 31/64
+of a step and a bin) and session 121's pooled steps (each step's energy
+the largest of three analyses 21 samples apart, `pooled-3`) act on
+different errors: refinement on places between bins and steps, which a
+half-bin speed moves; pooling on the grid's phase, which reorders the
+near-equal maxima of the top octave.
+
+The refinement on pooled energies needs no knowledge of which analysis
+won. The level, the 3 x 3 move and both parabolas read the pooled array,
+and the plain parabola places a synthetic burst within 0.013-0.014 step
+RMS, as on one analysis; the winning analysis alone could only say a
+third of a step either way (0650).
+
+In true hits per second the two compose almost exactly multiplicatively
+(0651; 48 recordings): +43.6% at the half-bin speeds against a product of
++45.2%, +59.5% under the high-pass against +61.2%, +19.2% clean
+whole-bin, 0.88-1.09 of the product in every group. The registered bar
+that the pair keep 98% of the better single in every other group failed
+on the 2 kHz low-pass alone, where pooled-3 loses 2.3% by itself and the
+pair is exactly the product.
+
+The store's format: a refined point is the whole point moved by less
+than half a step and a bin, at the same level and in the same order, and
+the engine reads every stored place as its rounded step and bin. A
+profile with whole places therefore makes the same postings and
+fingerprints from its refined twin's store (`--invariant-refined-records`,
+0650, 0653). One store of refined pooled places serves pooled-3 and the
+pair, and the choice between them need not be made before the store is
+built.
+
+The analysis' cost is pooled-3's, about 2.5-2.9 times the base's. With
+identical event points one FFT per step saves about 10%; a 512-sample
+frame for the bins from 880 Hz would make pooled-3 about as cheap as the
+base but changes 0.5% of points, so it is a front end of its own (0654).

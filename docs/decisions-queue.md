@@ -441,6 +441,35 @@ external review (`docs/research/2026-11-05-external-review.md`).
   registration that bounds related versions named on panels not yet
   seen, and a stronger test of the margin than 27 against 44.
 
+### 15. What the next NAS store of the invariant engine holds (since 2026-12-16)
+
+- **Question.** Which event points the next store of the NAS collection
+  holds: pooled-3's (session 121, being built as
+  `work/invariant/peaks-nas-pooled3`), or the same front end with
+  refined places, which serves both pooled-3 and the pair (session 123).
+- **Evidence.** A store of refined places carries the whole store in
+  it: a profile with whole places reads it with
+  `--invariant-refined-records` and makes the same postings and
+  fingerprints (0650, by construction and a core test; 0653 on the
+  262-track library). The two stores are the same size (27 MB at 262
+  tracks under all four front ends; 3.8 GB at the collection's size for
+  version 0's and refined points) and cost the same to build (the
+  refinement adds two parabolas per point; 5.6 CPU seconds per file for
+  the pair, 0654). The pair's true hits compose almost multiplicatively
+  with pooled-3's (0651: +43.6% at the half-bin speeds, +59.5% under the
+  high-pass against the base), though one registered bar failed (the 2
+  kHz low-pass, pooled-3's own loss). Answers at 262 tracks: 0652.
+- **Recommendation.** Build the next NAS store with refined places on
+  pooled-3 (`--invariant-variant refined+query-dense+quota-40
+  --invariant-front-end pooled-3 invariant-store --sources-from
+  "$HOME/.local/share/gunfinger/nas-dnb-peaks"`, into
+  `work/invariant/peaks-nas-pooled-3-refined`). A pooled-3 store
+  without offsets cannot be extended to the pair later; every record
+  written to it so far would have to be written again. The NAS-scale
+  registration a later session needs is in 0655. A shorter frame for the
+  upper octaves (0654) would change the points, so it too would need a
+  store of its own and a screening first.
+
 ## Decided
 
 (none yet)
