@@ -319,6 +319,71 @@ pub fn search_traced(
     options: &Options,
     jobs: usize,
 ) -> Vec<(Detection, Vec<ChainWindow>)> {
+    search_on_grid(index, fingerprints, profile, options, jobs, 0.0).0
+}
+
+/// One line of a search before chaining (brief 116): the asset, the
+/// window of query time on the search's grid, the line's slope and
+/// offset, its hits and the query time of its first and last hit. The
+/// reference time the line predicts at query time `t` seconds is
+/// `speed * t + offset_seconds`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TracedLine {
+    pub asset: AssetId,
+    pub window: u32,
+    pub speed: f64,
+    pub offset_seconds: f64,
+    pub hits: u32,
+    pub first_seconds: f64,
+    pub last_seconds: f64,
+}
+
+/// `search_traced` with the windows of query time moved `offset_seconds`
+/// earlier (brief 116): window `w` holds the query's seconds from
+/// `10 w - offset_seconds` to `10 (w + 1) - offset_seconds`, so that an
+/// offset of 5 s fits a second grid between the first's boundaries. Also
+/// returns every line the search fitted, in asset and window order,
+/// before chains take them. With an offset of 0, the detections are
+/// `search_traced`'s. Panics as `search_with` does, and when the offset
+/// is negative or not below a window.
+pub fn search_traced_on_grid(
+    index: &Index,
+    fingerprints: &[Fingerprint],
+    profile: &Profile,
+    options: &Options,
+    jobs: usize,
+    offset_seconds: f64,
+) -> (Vec<(Detection, Vec<ChainWindow>)>, Vec<TracedLine>) {
+    assert!(
+        (0.0..WINDOW_SECONDS).contains(&offset_seconds),
+        "a grid's offset lies within one window"
+    );
+    let (detections, lines) =
+        search_on_grid(index, fingerprints, profile, options, jobs, offset_seconds);
+    let ladder = crate::profile::Profile::CURRENT;
+    let traced = lines
+        .iter()
+        .map(|line| TracedLine {
+            asset: line.asset,
+            window: line.window,
+            speed: line.speed,
+            offset_seconds: ladder.seconds(line.offset),
+            hits: line.hits,
+            first_seconds: ladder.seconds(line.first),
+            last_seconds: ladder.seconds(line.last),
+        })
+        .collect();
+    (detections, traced)
+}
+
+fn search_on_grid(
+    index: &Index,
+    fingerprints: &[Fingerprint],
+    profile: &Profile,
+    options: &Options,
+    jobs: usize,
+    offset_seconds: f64,
+) -> (Vec<(Detection, Vec<ChainWindow>)>, Vec<Line>) {
     check_quota(index, profile);
     options.check(profile);
     let (slopes, fit) = options.speeds.slopes();
@@ -326,7 +391,7 @@ pub fn search_traced(
     let spans = SpanTable::new(&slopes);
     timer.stop();
     let timer = probe::start(Stage::Windows);
-    let windows = windows_of(fingerprints, profile);
+    let windows = windows_of(fingerprints, profile, offset_seconds);
     timer.stop();
     let gains = probe::line_gains();
     let mut lines: Vec<Line> = map_in_order(&windows, jobs, |(window, fingerprints)| {
@@ -348,19 +413,21 @@ pub fn search_traced(
     timer.stop();
     gains.count_detections(&detections);
     probe::flush();
-    detections
+    (detections, lines)
 }
 
 /// The fingerprints of each window of query time that holds any, in
-/// window order.
+/// window order, the windows moved `offset_seconds` earlier.
 fn windows_of<'f>(
     fingerprints: &'f [Fingerprint],
     profile: &Profile,
+    offset_seconds: f64,
 ) -> Vec<(u32, Vec<&'f Fingerprint>)> {
     let window_steps = profile.steps(WINDOW_SECONDS);
+    let offset_steps = profile.steps(offset_seconds);
     let mut windows: BTreeMap<u32, Vec<&Fingerprint>> = BTreeMap::new();
     for fingerprint in fingerprints {
-        let window = (f64::from(fingerprint.step) / window_steps) as u32;
+        let window = ((f64::from(fingerprint.step) + offset_steps) / window_steps) as u32;
         windows.entry(window).or_default().push(fingerprint);
     }
     windows.into_iter().collect()
@@ -478,7 +545,7 @@ pub fn census(
 ) -> Census {
     check_quota(index, profile);
     options.check(profile);
-    let windows = windows_of(fingerprints, profile);
+    let windows = windows_of(fingerprints, profile, 0.0);
     let mut total = Census::new();
     for counted in map_in_order(&windows, jobs, |(_, fingerprints)| {
         let mut census = Census::new();
@@ -693,7 +760,7 @@ mod tests {
 
         // Version 0's search: every hit of the query at once.
         let spans = SpanTable::new(&ladder_speeds());
-        let mut every_hit: Vec<Hit> = windows_of(&fingerprints, &SMALL)
+        let mut every_hit: Vec<Hit> = windows_of(&fingerprints, &SMALL, 0.0)
             .iter()
             .flat_map(|(window, fingerprints)| hits_of(&index, fingerprints, *window, None, &spans))
             .collect();
@@ -854,13 +921,100 @@ mod tests {
     }
 
     #[test]
+    fn the_grid_at_no_offset_gives_the_search_s_detections() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        let query = played(&first, 1.0, 3.0, 25.0, RATE);
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+        let options = Options::default();
+
+        let traced = search_traced(&index, &fingerprints, &SMALL, &options, 2);
+        let (on_grid, lines) =
+            search_traced_on_grid(&index, &fingerprints, &SMALL, &options, 2, 0.0);
+
+        assert_eq!(on_grid, traced);
+        // Every chain's line is among the lines, at its window and hits.
+        for (_, windows) in &traced {
+            for window in windows {
+                assert!(lines.iter().any(|line| line.window == window.window
+                    && line.hits == window.hits
+                    && line.first_seconds == window.start_seconds
+                    && line.last_seconds == window.end_seconds));
+            }
+        }
+        assert!(
+            lines
+                .windows(2)
+                .all(|pair| (pair[0].asset, pair[0].window) <= (pair[1].asset, pair[1].window))
+        );
+    }
+
+    #[test]
+    fn a_grid_offset_moves_each_window_s_boundaries_earlier() {
+        let steps = |seconds: f64| SMALL.steps(seconds) as u32;
+        let at = |step| Fingerprint {
+            hash: TripletHash(0),
+            step,
+            span: 20,
+            bin: 0,
+        };
+        let fingerprints = [
+            at(steps(1.0)),
+            at(steps(4.9)),
+            at(steps(5.1)),
+            at(steps(14.9)),
+            at(steps(15.1)),
+        ];
+
+        let windows = |offset| -> Vec<(u32, usize)> {
+            windows_of(&fingerprints, &SMALL, offset)
+                .into_iter()
+                .map(|(window, held)| (window, held.len()))
+                .collect()
+        };
+
+        assert_eq!(windows(0.0), vec![(0, 3), (1, 2)]);
+        assert_eq!(windows(5.0), vec![(0, 2), (1, 2), (2, 1)]);
+    }
+
+    #[test]
+    fn a_line_predicts_the_reference_time_of_its_play() {
+        let front_end = FrontEnd::new(SMALL);
+        let (first, _, index) = two_tracks(&front_end);
+        // From 4 s of the track at speed 0.97: query time t plays the
+        // track's 4 + 0.97 t.
+        let query = played(&first, 0.97, 4.0, 25.0, RATE);
+        let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
+
+        let (_, lines) =
+            search_traced_on_grid(&index, &fingerprints, &SMALL, &Options::default(), 2, 5.0);
+
+        let strongest = lines
+            .iter()
+            .filter(|line| line.asset == AssetId(0))
+            .max_by_key(|line| line.hits)
+            .unwrap();
+        let t = (strongest.first_seconds + strongest.last_seconds) / 2.0;
+        let predicted = strongest.speed * t + strongest.offset_seconds;
+        assert!((predicted - (4.0 + 0.97 * t)).abs() < 0.1, "{predicted}");
+    }
+
+    #[test]
+    #[should_panic(expected = "within one window")]
+    fn a_grid_offset_of_a_window_is_refused() {
+        let front_end = FrontEnd::new(SMALL);
+        let (_, _, index) = two_tracks(&front_end);
+        search_traced_on_grid(&index, &[], &SMALL, &Options::default(), 1, WINDOW_SECONDS);
+    }
+
+    #[test]
     fn buckets_above_the_limit_are_not_looked_up() {
         let front_end = FrontEnd::new(SMALL);
         let (first, _, index) = two_tracks(&front_end);
         let query = played(&first, 1.0, 2.0, 25.0, RATE);
         let fingerprints = fingerprints(&front_end.events(&query, 2), &SMALL);
         let limit = index.fullest_cut(0.5).unwrap();
-        let window = windows_of(&fingerprints, &SMALL);
+        let window = windows_of(&fingerprints, &SMALL, 0.0);
 
         let spans = SpanTable::new(&ladder_speeds());
         let kept = hits_of(&index, &window[0].1, window[0].0, Some(limit), &spans);

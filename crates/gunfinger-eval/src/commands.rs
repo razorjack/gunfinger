@@ -491,6 +491,29 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
+    if harness.search.break_lines.is_some() {
+        let lined = match command {
+            Command::InvariantNas(args) => matches!(
+                args.run,
+                invariant_scale::Run::Scan { .. }
+                    | invariant_scale::Run::Panel {
+                        ladder_index: None,
+                        ..
+                    }
+            ),
+            _ => false,
+        };
+        if !lined {
+            return Err(String::from(
+                "--break-lines needs invariant-nas scan, or panel without --ladder-index",
+            ));
+        }
+        if harness.search.stretches.is_some() || harness.search.search_work.is_some() {
+            return Err(String::from(
+                "--break-lines searches every window: give neither --stretches nor --search-work",
+            ));
+        }
+    }
     // The searches that go through `stretches::search_traced`: the panel's
     // search (`invariant-nas panel`) does not, so it takes neither flag.
     let restrictable = match command {
@@ -689,6 +712,9 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         }
         crate::chain_windows::open(path)?;
     }
+    if let Some(path) = &harness.search.break_lines {
+        crate::break_lines::open(path, harness.search.second_grid)?;
+    }
     if let Some(path) = &harness.search.stretches {
         crate::stretches::open_stretches(path)?;
     }
@@ -754,6 +780,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         ],
     )?;
     crate::chain_windows::finish()?;
+    crate::break_lines::finish()?;
     crate::stretches::finish()
 }
 

@@ -609,13 +609,22 @@ fn answer(
     let detections = crate::chain_windows::record(
         index.assets(),
         front_end.profile().hash.quota,
-        crate::stretches::search_traced(
+        crate::break_lines::search_traced(
             index,
             &fingerprints,
             front_end.profile(),
             search,
             jobs,
-            query,
+            || {
+                crate::stretches::search_traced(
+                    index,
+                    &fingerprints,
+                    front_end.profile(),
+                    search,
+                    jobs,
+                    query,
+                )
+            },
         ),
     );
     Answer {

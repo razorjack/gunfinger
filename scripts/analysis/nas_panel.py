@@ -57,6 +57,19 @@ DESIGNS = {
                        'key-lock-15pct', 'key-lock-10pct', 'key-lock+10pct', 'key-lock+15pct'],
         'speeds': [-5.0, 3.0],
     },
+    # Session 116's design (brief 116): breaks in a play at the middle and
+    # away from it, a cut to another record, a control, a blend, and brief
+    # plays for the phase of the windows; one speed.
+    's116': {
+        'conditions': ['control', 'needle-skip-2s', 'skip+2s-at9s', 'skip+2s-at21s',
+                       'skip-2s-at12s', 'skip-2s-at18s', 'cue+16b-at12s', 'cue+64b-at15s',
+                       'cue-32b-at18s', 'loop8bx2-at15s', 'cut-at15s', 'beatmatched--6db',
+                       'brief12s', 'brief20s'],
+        'speeds': [-3.0],
+        # A cue jump of 64 beats needs 52 s from the excerpt's start, which
+        # the latest start (0.85 of the length less 30 s) leaves from 147 s.
+        'min_length': 180.0,
+    },
 }
 
 
@@ -86,8 +99,8 @@ def ineligible_paths(candidates):
     return files, folders
 
 
-def eligible(path, length, files, folders):
-    if not path.startswith(PREFIX) or length < MIN_LENGTH:
+def eligible(path, length, files, folders, min_length=MIN_LENGTH):
+    if not path.startswith(PREFIX) or length < min_length:
         return False
     rest = path[len(PREFIX):]
     if '/' not in rest or rest.startswith('sety/'):
@@ -132,7 +145,7 @@ def exposure_kinds(ledger):
 
 
 def draw(seed, sizes, lengths, of, members, exposed, related, ineligible,
-         indexed, pilot=False):
+         indexed, pilot=False, min_length=MIN_LENGTH):
     """The panel's excerpts and left-out files. `exposed` maps a cluster to
     its exposure kinds; `related` is `relations`' map; `indexed` the
     collection's indexed paths. A pilot draws from exposed clusters only,
@@ -141,7 +154,7 @@ def draw(seed, sizes, lengths, of, members, exposed, related, ineligible,
     files, folders = ineligible
     by_cluster = {}
     for path in sorted(lengths):
-        if eligible(path, lengths[path], files, folders):
+        if eligible(path, lengths[path], files, folders, min_length):
             by_cluster.setdefault(ql.cluster_of(of, path), []).append(path)
 
     def unexposed(cid, allow_verdict=False):
@@ -241,9 +254,10 @@ def cmd_draw(args, pilot=False):
     lengths, of, members, exposed, related = load_inputs(args.exposed or EXPOSED)
     ineligible = ineligible_paths(ql.read_json(CANDIDATES_0065))
     sizes = {'present': args.present, 'absent': args.absent, 'relatives': args.relatives}
-    excerpts, excluded = draw(args.seed, sizes, lengths, of, members, exposed, related,
-                              ineligible, set(lengths), pilot=pilot)
     design = DESIGNS[args.design]
+    excerpts, excluded = draw(args.seed, sizes, lengths, of, members, exposed, related,
+                              ineligible, set(lengths), pilot=pilot,
+                              min_length=design.get('min_length', MIN_LENGTH))
     name = f"{args.design}-{'pilot' if pilot else 'panel'}-seed-{args.seed}"
     panel = {
         'name': name,

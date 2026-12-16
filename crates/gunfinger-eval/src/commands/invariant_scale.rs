@@ -580,7 +580,14 @@ fn panel_on_invariant(
             crate::chain_windows::record(
                 index.assets(),
                 profile.hash.quota,
-                invariant::search_traced(index, &fingerprints, &profile, &search, 1),
+                crate::break_lines::search_traced(
+                    index,
+                    &fingerprints,
+                    &profile,
+                    &search,
+                    1,
+                    || invariant::search_traced(index, &fingerprints, &profile, &search, 1),
+                ),
             )
         });
         let seconds = started.elapsed().as_secs_f64();

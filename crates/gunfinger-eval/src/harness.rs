@@ -119,6 +119,19 @@ pub struct SearchOptions {
     /// Reports, detections and rules do not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub chain_windows: Option<PathBuf>,
+    /// With invariant-nas panel (without --ladder-index) or scan: also
+    /// write the lines each invariant search fits, before chaining, to
+    /// PATH, one JSON line per search (`break_lines.rs`, brief 116; lines
+    /// of a quarter of the quota in hits or more, of files with such
+    /// lines in two windows or more).
+    /// Reports and detections do not change.
+    #[arg(long, global = true, value_name = "PATH")]
+    pub break_lines: Option<PathBuf>,
+    /// With --break-lines: also search each query on windows moved 5 s
+    /// earlier and write that search's detections to the same line
+    /// (brief 116). Reports and detections do not change.
+    #[arg(long, global = true, requires = "break_lines")]
+    pub second_grid: bool,
     /// Where --chain-windows applies: search each query's windows of 10 s
     /// that the stretches PATH gives it reach (a JSON file of `queries`,
     /// each a `query`, the audio file searched, and its `spans` of query
