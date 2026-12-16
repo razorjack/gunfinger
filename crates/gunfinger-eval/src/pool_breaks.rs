@@ -23,9 +23,12 @@
 //!   loop) as `hits x (1 - share)` in `f64`, so the product `20 x hits`
 //!   is taken in `f64` and compared with the whole `setting x quota`, as
 //!   Python compares a float with a `Fraction`;
-//! - sums run in the script's order: the second side line by line, the
+//! - sums run in the script's order and as Python's `sum` adds (whole
+//!   numbers exactly, then Neumaier's compensated summation from the
+//!   first float on, `python_sum`): the second side line by line, the
 //!   total window by window in the order the windows first appear (the
-//!   first side's lines, then the second's).
+//!   first side's lines, then the second's); a total of whole hits only
+//!   is compared exactly.
 //!
 //! Of the pairs that pass, the one with the largest total is reported,
 //! the first in the script's order of enumeration on a tie.
@@ -195,6 +198,58 @@ fn reaches_discounted(hits: f64, setting: u32, quota: usize) -> bool {
     20.0 * hits >= (u64::from(setting) * quota as u64) as f64
 }
 
+/// Hits as `breaks.py` holds them: whole, or discounted by a share of
+/// reused reference time and so a float.
+#[derive(Debug, Clone, Copy)]
+enum Hits {
+    Whole(u32),
+    Discounted(f64),
+}
+
+impl Hits {
+    fn value(self) -> f64 {
+        match self {
+            Hits::Whole(hits) => f64::from(hits),
+            Hits::Discounted(hits) => hits,
+        }
+    }
+
+    fn reaches(self, setting: u32, quota: usize) -> bool {
+        match self {
+            Hits::Whole(hits) => reaches(hits, setting, quota),
+            Hits::Discounted(hits) => reaches_discounted(hits, setting, quota),
+        }
+    }
+}
+
+/// The sum that Python's built-in `sum` returns (CPython 3.12 and later):
+/// whole numbers exactly until the first float, which is added to them
+/// with one rounding; every later item, whole or not, through Neumaier's
+/// compensated summation, the compensation added once at the end.
+fn python_sum(items: impl IntoIterator<Item = Hits>) -> Hits {
+    let mut items = items.into_iter();
+    let mut whole: u64 = 0;
+    let mut sum = loop {
+        match items.next() {
+            None => return Hits::Whole(u32::try_from(whole).unwrap_or(u32::MAX)),
+            Some(Hits::Whole(hits)) => whole += u64::from(hits),
+            Some(Hits::Discounted(hits)) => break whole as f64 + hits,
+        }
+    };
+    let mut compensation = 0.0;
+    for item in items {
+        let x = item.value();
+        let t = sum + x;
+        if sum.abs() >= x.abs() {
+            compensation += (sum - t) + x;
+        } else {
+            compensation += (x - t) + sum;
+        }
+        sum = t;
+    }
+    Hits::Discounted(sum + compensation)
+}
+
 /// A pair's evidence once it reaches the side test: both sides in scaled
 /// hits (the second discounted), and from the window test on, the total
 /// and the query spans the sides cover.
@@ -247,7 +302,7 @@ fn pair_stage(
             (line.window, kept)
         })
         .collect();
-    let side2 = kept2.iter().fold(0.0, |sum, &(_, hits)| sum + hits);
+    let side2 = python_sum(kept2.iter().map(|&(_, hits)| Hits::Discounted(hits))).value();
     let mut evidence = Evidence {
         jump,
         side1: scaled(f64::from(side1), quota),
@@ -259,27 +314,34 @@ fn pair_stage(
         return (Stage::Side, Some(evidence));
     }
     // Each window's strongest line, windows in the order they first appear.
-    let mut per_window: Vec<(u32, f64)> = Vec::new();
+    // As the script's `max(per_window.get(window, 0), hits)`: the held
+    // value stays on a tie, and a new window starts from a whole 0.
+    let mut per_window: Vec<(u32, Hits)> = Vec::new();
     let first_side = s1
         .iter()
-        .map(|&i| (lines[i].window, f64::from(lines[i].hits)));
-    for (window, hits) in first_side.chain(kept2.iter().copied()) {
-        match per_window.iter_mut().find(|(w, _)| *w == window) {
-            Some((_, held)) => {
-                if hits > *held {
-                    *held = hits;
-                }
+        .map(|&i| (lines[i].window, Hits::Whole(lines[i].hits)));
+    let second_side = kept2
+        .iter()
+        .map(|&(window, hits)| (window, Hits::Discounted(hits)));
+    for (window, hits) in first_side.chain(second_side) {
+        let held = match per_window.iter().position(|(w, _)| *w == window) {
+            Some(at) => at,
+            None => {
+                per_window.push((window, Hits::Whole(0)));
+                per_window.len() - 1
             }
-            None => per_window.push((window, hits)),
+        };
+        if hits.value() > per_window[held].1.value() {
+            per_window[held].1 = hits;
         }
     }
-    let total = per_window.iter().fold(0.0, |sum, &(_, hits)| sum + hits);
-    evidence.total = scaled(total, quota);
+    let total = python_sum(per_window.iter().map(|&(_, hits)| hits));
+    evidence.total = scaled(total.value(), quota);
     evidence.windows = per_window.len();
     if per_window.len() < rule.windows {
         return (Stage::Windows, Some(evidence));
     }
-    if !reaches_discounted(total, rule.total, quota) {
+    if !total.reaches(rule.total, quota) {
         return (Stage::Total, Some(evidence));
     }
     (Stage::Pass, Some(evidence))
@@ -511,6 +573,48 @@ mod tests {
     }
 
     #[test]
+    fn sums_follow_python_so_a_total_a_rounding_below_the_setting_fails() {
+        // Review 2's case: a plain left fold gives a total of exactly 79
+        // scaled hits, Python's compensated `sum` 78.99999999999999.
+        let rows = [
+            (19, 0.0, 7.0),
+            (19, 12.0, 19.0),
+            (18, 20.0, 29.0),
+            (111, 30.0, 37.0),
+            (12, 41.0, 47.0),
+            (64, 52.0, 59.0),
+        ];
+        let lines: Vec<Line> = rows
+            .iter()
+            .enumerate()
+            .map(|(i, &(hits, first, last))| {
+                let offset = if i < 3 { 0.0 } else { -26.0 };
+                line((first / 10.0) as u32, hits, 1.0, offset, first, last)
+            })
+            .collect();
+        let (s1, s2) = (vec![0, 1, 2], vec![3, 4, 5]);
+        let (stage, evidence) = pair_stage(&lines, &s1, &s2, 40, &RULE);
+        assert_eq!(stage, Stage::Total);
+        assert_eq!(evidence.unwrap().total, 78.99999999999999);
+        assert!(pooled(&lines, 40, &RULE, &[]).is_none());
+    }
+
+    #[test]
+    fn python_sum_compensates_from_the_first_float_on() {
+        let sum = |items: &[Hits]| python_sum(items.iter().copied()).value();
+        assert_eq!(sum(&[Hits::Whole(2), Hits::Whole(3)]), 5.0);
+        assert!(matches!(
+            python_sum([Hits::Whole(2), Hits::Whole(3)]),
+            Hits::Whole(5)
+        ));
+        assert_eq!(sum(&[Hits::Discounted(0.1); 10]), 1.0);
+        assert_eq!(
+            sum(&[Hits::Discounted(1e16), Hits::Whole(1), Hits::Whole(1)]),
+            1.0000000000000002e16
+        );
+    }
+
+    #[test]
     fn a_confident_detection_over_the_pair_leaves_it_out() {
         let lines = skip_forward();
         assert!(pooled(&lines, 40, &RULE, &[(20.0, 29.9)]).is_none());
@@ -522,8 +626,8 @@ mod tests {
     #[test]
     fn a_jump_back_does_not_count_reused_reference_twice() {
         // A jump back of 4 s at 15 s: the second side plays reference
-        // 111-116 again (its line in window 1), which the first side's
-        // line in window 1 held (110-114.9): 3.9 of its 4.7 s are reused.
+        // 111.2-115.9 (its line in window 1), of which the first side's
+        // line in window 1 held 111.2-114.9.
         let lines = vec![
             line(0, 60, 1.0, 100.0, 0.1, 9.9),
             line(1, 40, 1.0, 100.0, 10.1, 14.9),

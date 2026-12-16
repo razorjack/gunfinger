@@ -175,6 +175,19 @@ Your final message: what was admitted and why, the table by family and system, e
   play keeps its two spans in the mixes, same-title credits are counted
   apart, the run scripts return each step's exit status, and 0610 says
   that pooling passed at both quotas.
+- D11. Step 2 (06:15): the child's port (`7f70ef2`, branch
+  `t3/invariant-break-pooling`) was merged at once, before its review,
+  so that the final checks cover it; review 2 (Codex) reads the port and
+  `cascade.py` before either's numbers are used, and its fixes follow.
+  The child's identity run held a NAS slot from 05:45 to 05:59 beside
+  this session's render and the NAS regression: three NAS-scale runs of
+  the session at once for a few minutes, against the night's two.
+- D12. 06:10: the NAS share was mounted over Wi-Fi; the orchestrating
+  thread asked that nothing touch `/mnt/atlas` for ten minutes after the
+  render (ended 06:14) until session 121's store build runs again, or
+  06:55. The panel's search stage reads each source's metadata there
+  (`render_once`'s recipe check), so the search waits
+  (`work/s119/after-render.sh`).
 - D8. Fresh mixes at 262 tracks need `--break-lines` with `mixes`: the
   harness accepts it with `--engine invariant` (three lines in
   `commands.rs`, the help and `break_lines.rs`'s note; the invariant

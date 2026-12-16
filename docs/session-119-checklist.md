@@ -8,19 +8,18 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 
 - [x] Reading (CLAUDE.md's list as far as this session needs; the
   night's common rules, the session's file, the adviser)
-- [~] Brief, checklist and `CLAUDE.md` committed
+- [x] Brief and checklist committed; `CLAUDE.md` at the end
 
 ## Steps
 
-- [~] 1. Merges: 117, 118 (done), 120, then the checks and
-  `work/s119/MERGE-1`; 115 and 122 as they finish
-- [~] 2. Pooling in the harness (a child, `--pool-breaks`), checked
-  against `breaks.py` on session 116's present arm; 122's rule as a
-  named `--invariant-rule` if it passes
-- [ ] 3. Admission on seen data: each change removed from the whole, the
-  null again; the inherited-pair reading registered
-- [ ] 4. Registration (0611), review, the registered runs (panel at NAS
-  scale, fresh mixes at 262 tracks, development mixes at NAS scale)
+- [x] 1. Merges: 117, 118, 120, the checks, `work/s119/MERGE-1`
+  (`3935b4d`); then 120 again and 122; 115 when it finishes
+- [x] 2. Pooling in the harness (a child, `--pool-breaks`), checked
+  against `breaks.py` on session 116's present arm (0612, review 2's
+  fix); `--invariant-rule a40-or-t3-36`
+- [x] 3. Admission on seen data (0610, brief D9)
+- [~] 4. Registration (0611, review 1, `3ebb6f0`); fresh mixes run;
+  the panel's searches wait for the share (D12)
 - [ ] 5. The candidate first, the ladder on what it leaves: from saved
   reports
 - [ ] 6. The outcome; decisions queue items 12 and 14
