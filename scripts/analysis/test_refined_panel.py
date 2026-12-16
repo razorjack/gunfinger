@@ -90,5 +90,22 @@ class Bars(unittest.TestCase):
         self.assertEqual(rp.c_allowance(45), 5)
 
 
+class Shared(unittest.TestCase):
+    def test_a_shared_query_joins_its_own_render_and_index(self):
+        det = {'asset': 'x.mp3', 'hits': 6, 'windows': 2, 'start_seconds': 1.0, 'end_seconds': 9.0}
+
+        def line(label, hits):
+            return {'label': f'work/shared/p/{label}.mp3',
+                    'detections': [dict(det, speed=1.0, lines=[[0, hits[0], 1.0, 4.0], [1, hits[1], 5.0, 9.0]])]}
+
+        # Two renders hold the same detection with other windows; the
+        # first render's two lines (two indexes) are equal.
+        lines = [line('a-alone-20s', (2, 4)), line('a-alone-30s', (3, 3)), line('a-alone-20s', (2, 4))]
+        found = rp.shared_line({'query': 'a-alone-30s', 'detections': [det]}, lines)
+        self.assertEqual(found['detections'][0]['lines'][0][1], 3)
+        with self.assertRaises(SystemExit):
+            np_.wr.content_line([det], lines)
+
+
 if __name__ == '__main__':
     unittest.main()

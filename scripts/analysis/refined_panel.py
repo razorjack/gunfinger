@@ -9,8 +9,8 @@ this session's conditions and speeds (`CONDITIONS`, `SPEEDS`). `score`
 compares two invariant reports of `gunfinger-eval invariant-nas panel`
 on that panel, each with its chain lines (`--chain-windows`): the base
 and the candidate, paired query by query, under the union "A58 or
-T3-44" (`U`, the primary rule), A58 and the profile's own rule in hits
-(`R<own>`), all from the same detections.
+T3-44" (`U`, the primary rule), A58 and the hit threshold supplied
+with `--own` (`R<own>`), all from the same detections.
 
     refined_panel.py draw --seed 2150 --present 200 --absent 300 \\
         --exposed EXPOSED.json OUT
@@ -343,11 +343,11 @@ def cmd_score(args):
             or reports['base']['indexed_assets'] != reports['candidate']['indexed_assets']):
         sys.exit('the two indexes hold other files: '
                  f'{reports["base"]["audit"]} against {reports["candidate"]["audit"]}')
-    renders = {(q['number'], q['condition'], q['speed_percent']): q['render']
-               for q in reports['base']['queries']}
-    if any(renders[k] != q['render'] for q in reports['candidate']['queries']
-           for k in [(q['number'], q['condition'], q['speed_percent'])]):
-        sys.exit('the two reports searched other renders')
+    renders = [{(q['number'], q['condition'], q['speed_percent']): q['render'] for q in r['queries']}
+               for r in (reports['base'], reports['candidate'])]
+    other = [k for k in renders[0] if renders[0][k] != renders[1].get(k)]
+    if other:
+        sys.exit(f'the two reports searched other renders, first for query {other[0]}')
     keys_by = keys_by_part(base)
     out = {
         'panel': panel['name'], 'panel_sha256': digest,
@@ -402,6 +402,14 @@ def print_summary(out):
     print(f"ratio, reported only: {out['ratio_reported_only']}")
 
 
+def shared_line(query, lines):
+    """The chain line of a shared query. A render is searched under each
+    index, and two renders may share a weak detection with other windows,
+    so the join takes the render's label first, then the detections."""
+    own = [line for line in lines if line['label'].endswith(f"/{query['query']}.mp3")]
+    return wr.content_line(query['detections'], own)
+
+
 def cmd_shared(args):
     base = os.path.join(ql.ROOT, args.work, 'reports', 'engine-invariant', f'variant-{args.variant}')
     out = {}
@@ -414,7 +422,7 @@ def cmd_shared(args):
             if q['index'] != 'played left out':
                 continue
             queries += 1
-            keyed = wr.by_key(wr.content_line(q['detections'], lines))
+            keyed = wr.by_key(shared_line(q, lines))
             dets = [wr.det_of(d, keyed[wr.key(d)]) | dict(role=d['role']) for d in q['detections']]
             for rule in RULES:
                 counts[rule] += any(passes(rule, d, args.quota, args.own) for d in dets

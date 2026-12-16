@@ -629,8 +629,8 @@ fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), 
     } else {
         crate::invariant::variant::Levels::Nothing
     };
-    let profile = match &harness.search.invariant_variant {
-        Some(names) => Some(crate::invariant::variant::profile_of(names)?),
+    let design = match &harness.search.invariant_variant {
+        Some(names) => Some(crate::invariant::variant::design(names)?),
         None => None,
     };
     let rule = match &harness.search.invariant_rule {
@@ -640,7 +640,7 @@ fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), 
     if let Some(text) = &harness.search.invariant_speeds {
         crate::invariant::variant::choose_speeds(crate::invariant::variant::speeds(text)?)?;
     }
-    crate::invariant::variant::choose(profile, rule, levels)
+    crate::invariant::variant::choose(design, rule, levels)
 }
 
 /// `a, b and c`.

@@ -11,7 +11,7 @@ use super::hash::{
     BOX_STEPS, EventPoint, HASH_BITS, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash,
     reference_triplets,
 };
-use super::profile::{Profile, Refinement};
+use super::profile::Profile;
 use crate::index::{AssetId, IndexError, IndexedAsset, MAX_ASSETS};
 use crate::parallel::map_in_order;
 use crate::store::PeakRecord;
@@ -124,8 +124,6 @@ pub struct Index {
     /// a search under another quota would read postings its own design
     /// does not make.
     quota: usize,
-    /// Whether the hashes were made of refined places, for the same reason.
-    refinement: Refinement,
     assets: Vec<IndexedAsset>,
     /// The postings of bucket `b` are
     /// `postings[offsets[b]..offsets[b + 1]]`, ordered by ratio.
@@ -197,12 +195,6 @@ impl Index {
     /// (`Design::quota`) when the postings were made.
     pub fn quota(&self) -> usize {
         self.quota
-    }
-
-    /// The refinement of the event points the hashes were made of
-    /// (`Profile::refinement`).
-    pub fn refinement(&self) -> Refinement {
-        self.refinement
     }
 
     pub fn assets(&self) -> &[IndexedAsset] {
@@ -305,7 +297,6 @@ impl Builder {
         }
         Index {
             quota: profile.hash.quota,
-            refinement: profile.refinement,
             assets,
             offsets,
             postings: filed.into_iter().map(|(_, posting)| posting).collect(),
@@ -379,12 +370,16 @@ mod tests {
     }
 
     fn hash_of(points: [(u32, u16, f32); 3]) -> TripletHash {
-        Triplet(points.map(|(step, bin, level)| EventPoint::whole(step, bin, level))).hash(&PROFILE)
+        Triplet(points.map(|(step, bin, level)| EventPoint { step, bin, level })).hash(&PROFILE)
     }
 
     #[test]
     fn a_posting_holds_its_five_fields() {
-        let anchor = EventPoint::whole(131_071, 359, -3.0);
+        let anchor = EventPoint {
+            step: 131_071,
+            bin: 359,
+            level: -3.0,
+        };
 
         let posting = Posting::new(63, AssetId(65_535), anchor, 128);
 
@@ -640,7 +635,7 @@ mod tests {
         .unwrap();
         let query = Triplet(
             [(100, 100, -20.0), (150, 140, -12.0), (175, 151, -30.0)]
-                .map(|(step, bin, level)| EventPoint::whole(step, bin, level)),
+                .map(|(step, bin, level)| EventPoint { step, bin, level }),
         );
 
         assert_eq!(index.near(query.hash(&PROFILE)).len(), 0);
