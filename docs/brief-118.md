@@ -182,3 +182,21 @@ loading apart. Where it differs is written as a decision below.
   compares a masked search's lines with the whole search's lines of the
   chosen windows and rungs across block edges (blocks of 1, 2 and 4
   windows) with key-locked rungs sharing a hop. (6) Two comments fixed.
+- **D9 (03:30) The stop rule fails the 50% budget; the run goes on for
+  the 75% budget only.** 0600's estimate of the cascade's search before
+  any fallback is 73% of the ladder's (quota 40), above the session's
+  budget of half. That bar is recorded as failed by the stop rule. The
+  session's file names the adviser's 75% beside it and asks which holds,
+  and the estimate lies under it, so the registered run goes on once,
+  with 75% as the only cost bar left and recall as before. Version 1
+  (quota 20) under the union, which the common rules keep beside the
+  base, is added as a secondary arm: its search is cheaper (0534), so it
+  is the one arm that could approach half.
+- **D10 (03:30) No run of new recordings at NAS scale.** The panel
+  command's ladder search (`invariant-nas panel --ladder-index`) goes
+  through `Matching::search` without a label; wiring the schedule into
+  it would be a further change to a file another session may touch.
+  Single 30 s queries also leave the ladder little to save: of a query's
+  3 or 4 windows, D3 restricts at most the inner ones of a counted run,
+  one or two, and the edges take every rung. Not run; said in the
+  outcome.
