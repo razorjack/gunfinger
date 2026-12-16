@@ -204,7 +204,43 @@ Strangers (reported only): with each arm's chains, the strongest
 detection of an unrelated file (class (iii) or group (d)) by A (3
 windows, scaled) and by T3, as in 0641; nothing is derived from it.
 
-## Running now (06:25)
+- D6 (the protocol's queue under load, 06:41). Session 119's runs keep
+  the machine's load near 80, and this session's runs at `nice -n 19`
+  slowed to about 10 minutes for the base's `robust`. The queue is
+  reordered at a step boundary (`work/s123/q262b.sh`, swapped in by
+  `swap.sh` after the base's `robust`): pooled-3 and the pair before
+  refined, and the identity runs (D3) trimmed to pooled-3 read from the
+  pair's store on sweep 2212 at both speed sets and mixes 2215, the base
+  read from the refined store on sweep 2212, then pooled-3's `robust`
+  from the pair's store last. No arm, seed, rule or bar changes; the
+  registration's identity list is cut to what the time allows, and the
+  record says which ran.
+- D7 (the scorer of the protocol, `work/s123/score262.py`). Written
+  before any of its numbers were read; reviewed (review 2) before they
+  are used. While its joins were tested on the base's four sweeps (06:33;
+  the union's replay equals the harness's levels on every query), the
+  base turned out to answer every indexed query of the four sweeps (540,
+  360, 540, 360). Q1 asks the pair for one more half-bin answer than
+  pooled-3; if pooled-3 also answers all 720 half-bin queries, Q1 cannot
+  be met by any arm. Q1 stays as registered and is reported as failed for
+  want of room if so; the screening (step 2) carries the half-bin
+  question.
 
-- tmux `s123-stores`: `work/s123/stores.sh`, the pair's 262-track store
-  (log `work/s123/logs/store-262.log`; queue `work/s123/logs/queue.log`).
+## Running now (06:42)
+
+- Commit `5e25e68` (build `work/bin/s123-b`, the same binary as the
+  committed code). The pair's store finished at 06:18
+  (`work/s123/logs/store-262.log`).
+- tmux `s123-screen`: `JOBS=4 sh work/s123/screen.sh` (sets S then C;
+  logs `work/s123/logs/screen-S.log`, `screen-C.log`; the table goes to
+  `work/s123/additivity.md`).
+- tmux `s123-q262` until the base's `robust` ends, then `s123-q262b`
+  (`JOBS=4 sh work/s123/q262b.sh`; D6). Logs
+  `work/s123/logs/<arm>-<run>.log`, chains in `work/s123/chains/`. Score
+  with `python3 -B work/s123/score262.py` from the main checkout, after
+  review 2.
+- Queue: `work/s123/logs/queue.log`. Both scripts skip finished steps,
+  so a stopped queue resumes by running its script again.
+- Probes (not committed): `work/s123/probe/time-probe.*` (D2) and
+  `cost-probe.*` (step 4: one FFT for the three analyses, and a short
+  frame from bin 216).
