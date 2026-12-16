@@ -30,11 +30,6 @@ pub const MIN_SPAN_STEPS: u32 = 16;
 /// Fingerprints kept per whole second of anchor time in versions 0 and 1,
 /// the upper end of the 2014 paper's range (`Design::quota`).
 pub const FINGERPRINTS_PER_SECOND: usize = 20;
-/// The upper zone of `Partners::UpperZone` and `Design::upper_reserve`
-/// starts this many octaves above the lowest bin: 880 Hz in version 0's
-/// bins (bin 216 of 360), above which a DJ mixer's bass and mid cuts and a
-/// 1 kHz high-pass leave most points standing (brief 117).
-const UPPER_ZONE_OCTAVES: u32 = 3;
 /// The first point's coarse place: the bins cut into this many bands
 /// (Six & Leman 2014, §2.3).
 const BANDS: usize = 8;
@@ -90,36 +85,6 @@ pub struct Design {
     /// does; without it a query hashes every triplet it forms.
     pub query_quota: bool,
     pub neighbours: Neighbours,
-    /// How an anchor's partners are chosen; it changes the postings.
-    pub partners: Partners,
-    /// Of each second's quota, the slots that go first to the most
-    /// energetic triplets lying wholly in the upper zone (all three points
-    /// at `upper_zone` or above); the other slots are filled by energy
-    /// from the rest. 0 in versions 0 and 1. It replaces slots and never
-    /// adds them, so it changes which postings are made, not how many.
-    pub upper_reserve: usize,
-}
-
-/// How an anchor's two partners are chosen from the points of its box.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Partners {
-    /// The two loudest (version 0).
-    Loudest,
-    /// The two loudest, but an anchor in the upper zone takes them from
-    /// the zone's points only, so that a filter removing the low octaves
-    /// leaves an upper anchor's choice as it was; an anchor below the zone
-    /// still reaches into it, which keeps clean audio's choices (brief
-    /// 117).
-    UpperZone,
-}
-
-/// What decides which triplets a reference keeps, and so its postings: an
-/// index records it, and a search under another is refused.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Selection {
-    pub quota: usize,
-    pub partners: Partners,
-    pub upper_reserve: usize,
 }
 
 /// Which neighbouring values of the frequency fields a lookup reads too.
@@ -137,8 +102,6 @@ impl Design {
         quota: FINGERPRINTS_PER_SECOND,
         query_quota: true,
         neighbours: Neighbours::None,
-        partners: Partners::Loudest,
-        upper_reserve: 0,
     };
 
     /// Version 1: version 0 with a query that hashes every triplet it
@@ -149,14 +112,6 @@ impl Design {
         query_quota: false,
         ..Design::VERSION_0
     };
-
-    pub fn selection(&self) -> Selection {
-        Selection {
-            quota: self.quota,
-            partners: self.partners,
-            upper_reserve: self.upper_reserve,
-        }
-    }
 
     /// The design as reports record it: version 0's text, then each value
     /// that differs from version 0's.
@@ -173,18 +128,6 @@ impl Design {
             Neighbours::IntervalsAndBand => {
                 id.push_str(&format!(" neighbours=intervals,band+-{BAND_EDGE_BINS}"));
             }
-        }
-        match self.partners {
-            Partners::Loudest => {}
-            Partners::UpperZone => {
-                id.push_str(&format!(" partners-upper-zone>={UPPER_ZONE_OCTAVES}oct"));
-            }
-        }
-        if self.upper_reserve > 0 {
-            id.push_str(&format!(
-                " upper-reserve={}/s>={UPPER_ZONE_OCTAVES}oct",
-                self.upper_reserve
-            ));
         }
         id
     }
@@ -418,7 +361,7 @@ impl TripletHash {
 /// in the order of their anchors: the reference's (`reference_triplets`),
 /// or every candidate when the design keeps no quota on the query side.
 pub fn triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
-    let candidates = scored_candidates(points, profile);
+    let candidates = scored_candidates(points);
     if profile.hash.query_quota {
         within_quota(&candidates, profile)
     } else {
@@ -430,23 +373,23 @@ pub fn triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
 /// in the order of their anchors: every anchor's, less those a second's
 /// quota leaves out.
 pub fn reference_triplets(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
-    within_quota(&scored_candidates(points, profile), profile)
+    within_quota(&scored_candidates(points), profile)
 }
 
 /// Every anchor with each pair of its partners, when the three span
 /// enough steps.
-pub fn candidates(points: &[EventPoint], profile: &Profile) -> Vec<Triplet> {
-    scored_candidates(points, profile)
+pub fn candidates(points: &[EventPoint]) -> Vec<Triplet> {
+    scored_candidates(points)
         .into_iter()
         .map(|(triplet, _)| triplet)
         .collect()
 }
 
 /// `candidates`, each with the energy the quota ranks it by.
-fn scored_candidates(points: &[EventPoint], profile: &Profile) -> Vec<(Triplet, f64)> {
+fn scored_candidates(points: &[EventPoint]) -> Vec<(Triplet, f64)> {
     let mut triplets = Vec::new();
     for anchor in 0..points.len() {
-        let partners = partners(points, anchor, lowest_partner_bin(points[anchor], profile));
+        let partners = partners(points, anchor);
         for (position, &second) in partners.iter().enumerate() {
             for &third in &partners[position + 1..] {
                 let triplet = Triplet([points[anchor], second, third]);
@@ -460,42 +403,16 @@ fn scored_candidates(points: &[EventPoint], profile: &Profile) -> Vec<(Triplet, 
     triplets
 }
 
-/// The first bin of the upper zone (`UPPER_ZONE_OCTAVES`).
-pub fn upper_zone(profile: &Profile) -> u16 {
-    (UPPER_ZONE_OCTAVES * profile.bins_per_octave) as u16
-}
-
-/// The lowest bin an anchor's partner may lie in: the upper zone's first
-/// for an anchor in the zone under `Partners::UpperZone`, else any.
-fn lowest_partner_bin(anchor: EventPoint, profile: &Profile) -> u16 {
-    let zone = upper_zone(profile);
-    match profile.hash.partners {
-        Partners::UpperZone if anchor.bin >= zone => zone,
-        Partners::Loudest | Partners::UpperZone => 0,
-    }
-}
-
-/// Whether all three points lie in the upper zone.
-pub fn wholly_upper(triplet: &Triplet, profile: &Profile) -> bool {
-    let zone = upper_zone(profile);
-    triplet.0.iter().all(|point| point.bin >= zone)
-}
-
-/// The loudest `PARTNERS` points at `lowest_bin` or above in the box after
-/// `points[anchor]`, in order of time (then bin). Of equally loud points
-/// the earlier, then the lower, is taken. A change of speed alters the
-/// choice only where a partner crosses the box's far end, or the anchor or
-/// a partner crosses `lowest_bin`.
-fn partners(points: &[EventPoint], anchor: usize, lowest_bin: u16) -> Vec<EventPoint> {
+/// The loudest `PARTNERS` points in the box after `points[anchor]`, in
+/// order of time (then bin). Of equally loud points the earlier, then the
+/// lower, is taken. A change of speed alters the choice only where a
+/// partner crosses the box's far end.
+fn partners(points: &[EventPoint], anchor: usize) -> Vec<EventPoint> {
     let from = points[anchor];
     let mut inside: Vec<EventPoint> = points[anchor + 1..]
         .iter()
         .take_while(|point| point.step - from.step <= BOX_STEPS)
-        .filter(|point| {
-            point.step > from.step
-                && point.bin.abs_diff(from.bin) <= BOX_BINS
-                && point.bin >= lowest_bin
-        })
+        .filter(|point| point.step > from.step && point.bin.abs_diff(from.bin) <= BOX_BINS)
         .copied()
         .collect();
     inside.sort_by(|a, b| {
@@ -513,15 +430,9 @@ fn partners(points: &[EventPoint], anchor: usize, lowest_bin: u16) -> Vec<EventP
 /// out: of the triplets whose anchors lie in one whole second, the
 /// design's `quota` with the most energy stay, the earlier of equals (Six
 /// & Leman 2014, §2.1). A second holding no more candidates than the
-/// quota keeps them all, so a larger quota only adds triplets. Under
-/// `Design::upper_reserve` the reserved slots are filled first, by the
-/// second's most energetic triplets wholly in the upper zone, and the
-/// rest by energy from the others; a second with fewer such triplets
-/// gives the slots it cannot fill back to the others.
+/// quota keeps them all, so a larger quota only adds triplets.
 fn within_quota(candidates: &[(Triplet, f64)], profile: &Profile) -> Vec<Triplet> {
     let second = |triplet: &Triplet| profile.seconds(f64::from(triplet.0[0].step)) as u64;
-    let quota = profile.hash.quota;
-    let reserve = profile.hash.upper_reserve.min(quota);
     let mut kept = Vec::new();
     for same_second in candidates.chunk_by(|(a, _), (b, _)| second(a) == second(b)) {
         let mut ranked: Vec<usize> = (0..same_second.len()).collect();
@@ -531,23 +442,9 @@ fn within_quota(candidates: &[(Triplet, f64)], profile: &Profile) -> Vec<Triplet
                 .total_cmp(&same_second[a].1)
                 .then(a.cmp(&b))
         });
-        let mut chosen: Vec<usize> = ranked
-            .iter()
-            .copied()
-            .filter(|&position| wholly_upper(&same_second[position].0, profile))
-            .take(reserve)
-            .collect();
-        let reserved = chosen.len();
-        for position in ranked {
-            if chosen.len() == quota {
-                break;
-            }
-            if !chosen[..reserved].contains(&position) {
-                chosen.push(position);
-            }
-        }
-        chosen.sort_unstable();
-        kept.extend(chosen.into_iter().map(|position| same_second[position].0));
+        ranked.truncate(profile.hash.quota);
+        ranked.sort_unstable();
+        kept.extend(ranked.into_iter().map(|position| same_second[position].0));
     }
     kept
 }
@@ -714,7 +611,7 @@ mod tests {
         let mut sorted = points;
         sorted.sort_by_key(|point| (point.step, point.bin));
 
-        let of_first: Vec<Triplet> = candidates(&sorted, &PROFILE)
+        let of_first: Vec<Triplet> = candidates(&sorted)
             .into_iter()
             .filter(|triplet| triplet.0[0] == points[0])
             .collect();
@@ -732,7 +629,7 @@ mod tests {
         ];
         // Each of the first two takes the two later points.
         assert_eq!(
-            candidates(&same_step, &PROFILE),
+            candidates(&same_step),
             [
                 Triplet([same_step[0], same_step[2], same_step[3]]),
                 Triplet([same_step[1], same_step[2], same_step[3]]),
@@ -744,13 +641,13 @@ mod tests {
             point(15, 110, -9.0),
             point(25, 120, -9.0),
         ];
-        assert_eq!(candidates(&short, &PROFILE), []);
+        assert_eq!(candidates(&short), []);
         let long_enough = [
             point(10, 100, -20.0),
             point(15, 110, -9.0),
             point(26, 120, -9.0),
         ];
-        assert_eq!(candidates(&long_enough, &PROFILE).len(), 1);
+        assert_eq!(candidates(&long_enough).len(), 1);
     }
 
     #[test]
@@ -767,7 +664,7 @@ mod tests {
 
         // The partners' own triplets do not exist (one point follows the
         // first, none the second), so the anchors' are all there is.
-        assert_eq!(candidates(&points, &PROFILE).len(), 30);
+        assert_eq!(candidates(&points).len(), 30);
         assert_eq!(kept.len(), FINGERPRINTS_PER_SECOND);
         let anchors: Vec<u32> = kept.iter().map(|triplet| triplet.0[0].step).collect();
         let loudest_twenty: Vec<u32> = (10..30).map(|anchor| anchor * 2).collect();
@@ -796,7 +693,7 @@ mod tests {
         assert_eq!(twenty, reference_triplets(&points, &PROFILE));
         assert_eq!(twenty_five.len(), 25);
         assert!(twenty.iter().all(|triplet| twenty_five.contains(triplet)));
-        assert_eq!(quota(40), candidates(&points, &PROFILE));
+        assert_eq!(quota(40), candidates(&points));
         assert_eq!(quota(60), quota(40));
     }
 
@@ -819,7 +716,7 @@ mod tests {
             triplets.iter().map(|triplet| triplet.0[0].step).collect()
         };
 
-        assert_eq!(candidates(&points, &PROFILE).len(), 4);
+        assert_eq!(candidates(&points).len(), 4);
         assert_eq!(anchors(reference_triplets(&points, &capped)), [122, 125]);
         assert_eq!(anchors(triplets(&points, &capped)), [122, 125]);
         assert_eq!(anchors(reference_triplets(&points, &dense)), [122, 125]);
@@ -973,117 +870,6 @@ mod tests {
         assert_eq!(bands(anchored(12)), [0]);
         assert_eq!(bands(anchored(355)), [7]);
         assert_eq!(bands(anchored(318)), [7, 6]);
-    }
-
-    #[test]
-    fn an_upper_anchor_takes_its_partners_from_the_upper_zone_under_the_zone_design() {
-        let zone = with(Design {
-            partners: Partners::UpperZone,
-            ..Design::VERSION_1
-        });
-        assert_eq!(upper_zone(&PROFILE), 216);
-        let points = [
-            // An anchor in the zone, with the box's two loudest below it.
-            point(10, 230, -20.0),
-            point(30, 180, -5.0),
-            point(40, 215, -6.0),
-            // Quieter, in the zone.
-            point(50, 216, -15.0),
-            point(70, 260, -18.0),
-        ];
-        let of_first = |profile: &Profile| -> Vec<Triplet> {
-            candidates(&points, profile)
-                .into_iter()
-                .filter(|triplet| triplet.0[0] == points[0])
-                .collect()
-        };
-
-        assert_eq!(
-            of_first(&PROFILE),
-            [Triplet([points[0], points[1], points[2]])]
-        );
-        assert_eq!(
-            of_first(&zone),
-            [Triplet([points[0], points[3], points[4]])]
-        );
-        // An anchor below the zone still reaches into it: bin 215's box
-        // holds bins 216 and 260, and it takes them under either design.
-        let below = |profile: &Profile| -> Vec<Triplet> {
-            candidates(&points, profile)
-                .into_iter()
-                .filter(|triplet| triplet.0[0] == points[2])
-                .collect()
-        };
-        assert_eq!(below(&zone), below(&PROFILE));
-        assert_eq!(below(&zone), [Triplet([points[2], points[3], points[4]])]);
-    }
-
-    #[test]
-    fn a_reserve_gives_its_slots_to_the_loudest_upper_triplets_and_adds_none() {
-        // 30 anchors in the first second sharing two loud partners at
-        // bins 230 and 250: the even ones at bin 200, louder than any odd
-        // one; the odd ones at bin 240, so that their triplets lie wholly
-        // in the upper zone.
-        let mut points: Vec<EventPoint> = (0..30)
-            .map(|anchor| {
-                let (bin, level) = if anchor % 2 == 0 {
-                    (200, -30.0)
-                } else {
-                    (240, -60.0 + anchor as f32)
-                };
-                point(anchor * 2, bin, level)
-            })
-            .collect();
-        points.push(point(100, 230, -5.0));
-        points.push(point(120, 250, -5.0));
-        let reserved = |upper_reserve| {
-            reference_triplets(
-                &points,
-                &with(Design {
-                    upper_reserve,
-                    ..Design::VERSION_1
-                }),
-            )
-        };
-        let upper = |triplets: &[Triplet]| -> Vec<u32> {
-            triplets
-                .iter()
-                .filter(|triplet| wholly_upper(triplet, &PROFILE))
-                .map(|triplet| triplet.0[0].step)
-                .collect()
-        };
-
-        // Without a reserve the 15 louder lower anchors and the 5 loudest
-        // upper ones fill the 20 slots.
-        assert_eq!(upper(&reserved(0)), [42, 46, 50, 54, 58]);
-        // A reserve of 8 keeps the 8 loudest upper ones, and the quota's
-        // count.
-        let eight = reserved(8);
-        assert_eq!(eight.len(), FINGERPRINTS_PER_SECOND);
-        assert_eq!(upper(&eight), [30, 34, 38, 42, 46, 50, 54, 58]);
-        // Every lower triplet kept is among the loudest of the lower ones.
-        assert_eq!(eight.len() - upper(&eight).len(), 12);
-        // A reserve larger than the quota takes the whole quota.
-        assert_eq!(upper(&reserved(25)).len(), 15);
-        assert_eq!(reserved(25).len(), FINGERPRINTS_PER_SECOND);
-    }
-
-    #[test]
-    fn a_reserve_or_a_zone_names_itself_in_the_design() {
-        let design = Design {
-            quota: 40,
-            partners: Partners::UpperZone,
-            upper_reserve: 8,
-            ..Design::VERSION_1
-        };
-
-        assert!(
-            design
-                .id()
-                .ends_with(" query-quota=none partners-upper-zone>=3oct upper-reserve=8/s>=3oct")
-        );
-        assert_ne!(design.selection(), Design::VERSION_1.selection());
-        assert_eq!(Design::VERSION_0.selection(), Design::VERSION_1.selection());
     }
 
     #[test]

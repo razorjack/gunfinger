@@ -18,28 +18,18 @@ use std::sync::OnceLock;
 use gunfinger_core::confidence::{
     self, INVARIANT_RULE_VERSION_0, InvariantRule, MIN_WINDOWS, Rule, Union,
 };
-use gunfinger_core::invariant::hash::{Design, Neighbours, Partners};
+use gunfinger_core::invariant::hash::{Design, Neighbours};
 use gunfinger_core::invariant::{Options, Profile, SpeedGrid, SpeedRange};
 
 /// Each name with what it changes of version 0's design, in the order
-/// briefs 93, 98 and 117 register them; `query-dense` alone is version 1's
-/// design. `quota-N` and `upper-reserve-N` stand for any whole number `N`
-/// from 1.
-pub const NAMES: [&str; 5] = [
-    "neighbours-band",
-    "query-dense",
-    "quota-N",
-    "upper-zone",
-    "upper-reserve-N",
-];
+/// briefs 93 and 98 register them; `query-dense` alone is version 1's
+/// design. `quota-N` stands for any whole number `N` from 1.
+pub const NAMES: [&str; 3] = ["neighbours-band", "query-dense", "quota-N"];
 
 /// The design of `names`, values of version 0's changed one name at a
 /// time. Two names that set one value are refused, as is a name twice.
 /// `quota-N` keeps `N` fingerprints per second in the reference (and in a
 /// query that keeps its quota), where versions 0 and 1 keep 20 (brief 98).
-/// `upper-zone` takes an upper anchor's partners from the upper zone only
-/// (`Partners::UpperZone`), and `upper-reserve-N` gives `N` of each
-/// second's slots first to triplets wholly in that zone (brief 117).
 pub fn design(names: &str) -> Result<Design, String> {
     // Version 0's design named as a variant, so that its measures go
     // where a variant's do.
@@ -59,16 +49,8 @@ pub fn design(names: &str) -> Result<Design, String> {
                 "query quota"
             }
             _ if name.starts_with("quota-") => {
-                design.quota = whole_number(name, "quota-")?;
+                design.quota = quota(name)?;
                 "quota"
-            }
-            "upper-zone" => {
-                design.partners = Partners::UpperZone;
-                "partners"
-            }
-            _ if name.starts_with("upper-reserve-") => {
-                design.upper_reserve = whole_number(name, "upper-reserve-")?;
-                "upper reserve"
             }
             _ => {
                 return Err(format!(
@@ -85,15 +67,14 @@ pub fn design(names: &str) -> Result<Design, String> {
     Ok(design)
 }
 
-/// The `N` of `quota-N` or `upper-reserve-N` (`prefix`): a whole number
-/// from 1, written without a sign or leading zeros, so that one value has
-/// one name and one report directory.
-fn whole_number(name: &str, prefix: &str) -> Result<usize, String> {
-    let digits = &name[prefix.len()..];
+/// The `N` of `quota-N`: a whole number from 1, written without a sign or
+/// leading zeros, so that one quota has one name and one report directory.
+fn quota(name: &str) -> Result<usize, String> {
+    let digits = &name["quota-".len()..];
     match digits.parse::<usize>() {
-        Ok(number) if number >= 1 && digits == number.to_string() => Ok(number),
+        Ok(quota) if quota >= 1 && digits == quota.to_string() => Ok(quota),
         _ => Err(format!(
-            "`{name}`: give `{prefix}N` with N a whole number from 1"
+            "`{name}`: a quota is `quota-N` with N a whole number from 1"
         )),
     }
 }
@@ -429,27 +410,6 @@ mod tests {
         }
         assert_eq!(design("v0").unwrap(), Design::VERSION_0);
         assert!(design("v0+query-dense").is_err());
-    }
-
-    #[test]
-    fn the_upper_zone_and_reserve_combine_with_the_dense_quota_of_40() {
-        let both = design("upper-zone+upper-reserve-8+query-dense+quota-40").unwrap();
-        assert_eq!(both.partners, Partners::UpperZone);
-        assert_eq!(both.upper_reserve, 8);
-        assert_eq!(both.quota, 40);
-        assert!(!both.query_quota);
-        assert_eq!(design("upper-zone").unwrap().upper_reserve, 0);
-        assert_eq!(
-            design("upper-reserve-8").unwrap().partners,
-            Partners::Loudest
-        );
-        for refused in [
-            "upper-reserve-0",
-            "upper-reserve-08",
-            "upper-zone+upper-zone",
-        ] {
-            assert!(design(refused).is_err(), "{refused}");
-        }
     }
 
     #[test]

@@ -138,6 +138,7 @@ that holds it.
 - "Session 112" (2026-12-15): the union as `--invariant-rule a58-or-t3-44`, reproducing session 108 exactly; what invariant reports record of their configuration; the scoring scripts in `scripts/analysis/`; the union's cost on related versions reproduced. `this file`
 - "Session 113" (2026-12-15): a second search limited to the ladder's unconfident stretches keeps every gain measured, at the unanswered share of the mix; `--stretches`, opt-in. `this file`
 - "Session 114" (2026-12-15): where each engine wins on 100 new recordings against a ladder of the same range, with the costs: the invariant engine under a pitch ride, loud noise and equal-level blends; level beyond 8% with a ladder of 302 rungs at 2.6 times its search time. `this file`
+- "Session 117" (2026-12-16): which triplets the reference keeps, under equalisers and filters: the high-pass hits are lost before the quota (1.16 times with every candidate); an upper zone and an upper reserve fail the screening. `this file`
 
 ## Session 70
 
@@ -6005,3 +6006,85 @@ and On Time. Verdicts, same titles and
 the NAS clusters changed, so `regress --strict` now takes the baselines
 `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas` in
 place of `session-78-linux` and `session-78-linux-nas`.
+
+## Session 117
+
+Brief `docs/brief-117.md` (the session's file verbatim, decisions
+D1-D7, the screening bar S0-S5), checklist
+`docs/session-117-checklist.md`, experiments 0590-0591, design note
+section 27. On branch `s117-reference-selection` from master at
+`afc29e8`, on CPUs 0-11 and 16-27 beside sessions 115, 116 and 118:
+no time here is a product timing.
+
+### What changed
+
+- Kept (opt-in harness): `event-survival --before-quota` follows every reference
+  candidate before the quota to the step that loses it, by the
+  anchor's octave (`eligible` in its report), counts the true hits a
+  query's hashes would have against an index of every candidate
+  (`query_hashes_meeting_before_quota`), and records each file's true
+  hits per 10 s window (`window_hits_per_file`); two damages after the
+  earlier five, `bass-kill-26db` (`bass=g=-26:f=225`, measured response
+  in D1) and `low-pass-2khz` (`robust`'s); its report's name ends in
+  `-before-quota`. Without the option the command's renders, report and
+  output are as before (0590's version 1 and base rows equal 0441's in
+  every earlier condition). The registered run used build `s117-b`,
+  where these measures ran without an option.
+  `invariant-nas panel` gains the conditions `bass-cut-250hz`,
+  `bass-kill-26db`, `low-pass-2khz` and `broadcast` (`robust`'s recipes
+  as constants in `robust.rs`, the bass kill new).
+- Removed after failing S1 (0591): `Partners::UpperZone`,
+  `Design::upper_reserve`, the index's record of the whole selection,
+  and the names `upper-zone` and `upper-reserve-N`. Their code and
+  tests are in commit `42ee611`; `hash.rs`, `index.rs`, `invariant.rs`
+  and `variant.rs` equal master's again.
+- Reviews (Codex `gpt-6.2-sol`, high): of the code before `42ee611`,
+  six findings, five taken, one declined (brief D6); of the removal and
+  the code that stays, see "Final checks".
+
+### Results (0590-0591)
+
+- At quota 40, under the high-pass, of about 50 candidates per second:
+  25.3 lose the anchor, 5.8 a partner, 11.8 the choice of partners, 3.0
+  a field; the quota keeps 3.27 of 3.78 alike. Every candidate indexed:
+  1.16 times the true hits (clean 1.20; version 1 2.20). The octaves
+  from 880 Hz hold 89% of what is kept; the top octave misses a third
+  of its anchors on clean audio.
+- Windows under the high-pass are never empty; their median is 24-27
+  true hits (a third of A58's 116 at quota 40, rounded up, is 39), and
+  the three windows of 15 of 48 renders sum to 116 or more (a total at
+  the true alignment, not a search's detection).
+- Screening (S0-S5): upper zone +7.6% under the high-pass, -0.9% to
+  -3.0% elsewhere; reserve +1.1%, replacing a triplet in 6.4% of
+  seconds observed; both equal the zone. All fail S1 (+15%); S2-S4 pass. No protocol and no
+  NAS panel ran (the session file's step 5).
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s117-b/` (commit `42ee611`, with the variants) ran
+   the registered screening (`work/s117/build-b.txt`); `s117-final`
+   holds the branch's head (`work/s117/build-final.txt`). `s117-a` and
+   the development screening were deleted.
+2. Stores and indexes unchanged; this session wrote none. The NAS share
+   was not read.
+3. Data: `work/s117/screen/` (the report,
+   `reports/engine-invariant/event-survival-seed-2026-variants.json`,
+   and each variant's `index-stats.json`), `work/s117/screen_table.md`
+   (copied to `docs/experiments/data/0591-screen-table.md`), logs in
+   `work/s117/logs/`. The screening reruns from `work/s117/screen.sh`
+   with build `s117-b` (the variants exist only there); the base's
+   decomposition reruns on the branch's head with `event-survival
+   --variants query-dense+quota-40 --before-quota`.
+4. For session 119: nothing of this session enters the combination.
+   The bass kill and the low-pass are available to its panel. Seeds
+   2170-2179 are unused; no panel was drawn, so the ledger gains
+   nothing from this session.
+5. Untested directions for the filters: re-ranking the base's
+   candidates has about 16% headroom under the high-pass; beyond it,
+   more candidates above the filter, from steadier top-octave event
+   points (session 115's refined
+   points are one test: rerun `event-survival` with the decomposition
+   on the refined store) or a band above 3.5 kHz (a new store).
+
+### Final checks
+

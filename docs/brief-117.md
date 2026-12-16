@@ -137,6 +137,29 @@ conservative option, write it down here and continue.
   (`work/s117/screen-dev/`, seen data). Its numbers are not read; the
   registered run uses build `s117-b` of the committed code.
 
+- D8 (the outcome, 03:22). The registered screening (build `s117-b`,
+  `work/s117/screen_table.md`): every arm fails S1 (zone +7.6%,
+  reserve +1.1%, both +7.6%) and passes S2-S4. By S5 none advances; by
+  the session file's step 5 the session stops early: no protocol, no
+  NAS panel, no draw of seeds 2170-2179. The variants leave the tree
+  (`hash.rs`, `index.rs`, `invariant.rs`, `variant.rs` back to master's;
+  their code stays in `42ee611`). Kept as opt-in harness: the
+  decomposition, the bound, the windows and the two filters in
+  `event-survival`, and the four panel conditions (a later session's
+  panel may want them). A draft panel scorer was deleted unused.
+- D9 (the second review: Codex `gpt-6.2-sol`, high, on the removal and
+  what stays; six findings, all taken). The diagnostics and the two
+  filters are opt-in (`event-survival --before-quota`, report name
+  ending in `-before-quota`), so the command without it writes what it
+  wrote before; `Eligible` is described as a reference-side diagnostic
+  and `query_hashes_meeting_before_quota` as the bound; 0590's window
+  bullet no longer says every window falls below the rule (15 of 48
+  high-pass renders reach 116 over three windows), its version 1 bound
+  is the query-hit ratio (2.20, not the candidate ratio 2.17), and its
+  crossings under key lock are 0.01 per second, not none; 0591's causes
+  are marked as inferences and the reserve's 6.4% as observed
+  replacements; CLAUDE.md names the variants as removed.
+
 ## The screening bar (registered before the registered run)
 
 Run: `event-survival --seed 2026 --files 24` (0441's 24 recordings, seen
@@ -167,6 +190,6 @@ group, against the base. Scoring: `work/s117/screen_table.py` (copied to
 
 ## Running now
 
-- 02:54 `work/s117/screen-dev.sh` (tmux `s117-screen-dev`, log
-  `work/s117/logs/screen-dev.log`): development screening on build
-  `s117-a`, seen data, before the review.
+- Nothing of the screening. The final regression
+  `listening-2026-12-15-linux --strict` runs before WORK-DONE (log
+  `work/s117/logs/final-regress-262.log`).

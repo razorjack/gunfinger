@@ -61,6 +61,13 @@ pub struct EventSurvivalArgs {
     /// 100; the report's name then ends in `-wide`).
     #[arg(long, value_enum, default_value_t = SurvivalSpeeds::Sweep)]
     pub speeds: SurvivalSpeeds,
+    /// Also follow every reference candidate before the quota to the step
+    /// that loses it, count the true hits against an index of every
+    /// candidate and per 10 s window, and (with `--variants`) render a
+    /// bass kill and a low-pass at 2 kHz after the five damages (brief
+    /// 117); the report's name then ends in `-before-quota`.
+    #[arg(long)]
+    pub before_quota: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
@@ -169,6 +176,7 @@ pub fn event_survival(
         files,
         variants,
         speeds,
+        before_quota,
     } = args;
     let profiles: Vec<Profile> = if variants.is_empty() {
         vec![invariant::PROFILE]
@@ -210,6 +218,11 @@ pub fn event_survival(
                 SurvivalSpeeds::Sweep => survival::Speeds::Sweep,
                 SurvivalSpeeds::Wide => survival::Speeds::Wide,
             },
+            breakdown: if before_quota {
+                survival::Breakdown::BeforeQuota
+            } else {
+                survival::Breakdown::Standard
+            },
             jobs,
         },
     )?;
@@ -218,7 +231,9 @@ pub fn event_survival(
         SurvivalSpeeds::Sweep => "",
         SurvivalSpeeds::Wide => "-wide",
     };
-    let name = format!("event-survival-seed-{seed}{variants_part}{speeds_part}.json");
+    let breakdown_part = if before_quota { "-before-quota" } else { "" };
+    let name =
+        format!("event-survival-seed-{seed}{variants_part}{speeds_part}{breakdown_part}.json");
     write_json(&reports(harness).join(name), &report)?;
     survival::print(&report);
     Ok(())

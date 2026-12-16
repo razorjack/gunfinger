@@ -1131,3 +1131,24 @@ The user answered a pack of ten questions by ear (answer log records
   now fails by design. The same reports are saved as the baselines
   `listening-2026-12-15-linux` and `listening-2026-12-15-linux-nas`:
   later sessions compare against these.
+
+## 2026-12-16: session 117, which triplets the reference keeps, under equalisers and filters
+
+Brief `docs/brief-117.md`, checklist `docs/session-117-checklist.md`,
+notes "Session 117"; experiments 0590-0591. On branch
+`s117-reference-selection`, one of tonight's sessions on how far the
+invariant engine can get.
+
+- Where the high-pass hits go (0590): at quota 40, of about 50
+  candidates per second, half lose their anchor and a quarter the
+  choice of partners; the quota keeps 3.27 of the 3.78 that hash
+  alike, so an index of every candidate gives only 1.16 times the true
+  hits. The top octave loses a third of its anchors on clean audio too.
+  Under a bass kill and a low-pass at 2 kHz the engine keeps 47% and
+  69% of its clean true hits.
+- An upper zone for partners (+7.6% under the high-pass) and a reserve
+  of 8 upper slots in the quota (+1.1%) failed the registered +15%
+  (0591) and left the tree (commit `42ee611`). The decomposition, the
+  bass kill and the low-pass stay in `event-survival --before-quota`; the panel
+  command gains `bass-cut-250hz`, `bass-kill-26db`, `low-pass-2khz` and
+  `broadcast`. No default changed.

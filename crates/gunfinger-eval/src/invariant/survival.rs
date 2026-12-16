@@ -18,10 +18,12 @@
 //! reference, so that a hash design that only stores more does not look
 //! better than it is.
 //!
-//! Brief 117 also follows every reference triplet before the quota (every
-//! candidate the design forms) to the first step that loses it, and counts
-//! the true hits in each window of query time, windows without a hit
-//! included.
+//! With `Breakdown::BeforeQuota` (brief 117) it also follows every
+//! reference triplet before the quota (every candidate the design forms)
+//! to the first step that loses it, counts the true hits the query's
+//! hashes would have against an index of every candidate, and counts the
+//! true hits in each window of query time, windows without a hit
+//! included; the two filters are rendered only then.
 
 use std::collections::{BTreeSet, HashSet};
 use std::fs;
@@ -30,7 +32,7 @@ use std::path::Path;
 use gunfinger_core::decode::{Excerpt, decode};
 use gunfinger_core::invariant::hash::Design;
 use gunfinger_core::invariant::hash::{
-    EventPoint, Fields, RATIO_LEVELS, Triplet, candidates, reference_triplets, triplets, upper_zone,
+    EventPoint, Fields, RATIO_LEVELS, Triplet, candidates, reference_triplets, triplets,
 };
 use gunfinger_core::invariant::index::RATIO_WINDOW;
 use gunfinger_core::invariant::{FrontEnd, Index, Profile};
@@ -124,7 +126,8 @@ pub struct Condition {
     /// Each file's share of query hashes that meet their reference.
     pub meeting_share_per_file: Vec<f64>,
     /// Each file's true hits in each window of query time, a window
-    /// without one counted as 0.
+    /// without one counted as 0 (`Breakdown::BeforeQuota` only).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub window_hits_per_file: Vec<[u64; WINDOWS]>,
     /// Each file's offset between the render's timeline and the source's,
     /// in reference steps, as estimated and taken out before counting.
@@ -149,8 +152,10 @@ pub struct Counts {
     /// Query hashes that would meet their reference at the true alignment,
     /// by the same test, in an index of every candidate the reference's
     /// design forms (no quota): the most true hits any choice among those
-    /// candidates can give these query hashes.
-    pub query_hashes_meeting_before_quota: u64,
+    /// candidates can give these query hashes, and so the bound on what
+    /// a re-ranking can add (`Breakdown::BeforeQuota` only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub query_hashes_meeting_before_quota: Option<u64>,
     /// The postings of the reference's index and the length of the whole
     /// reference file, summed over files.
     pub reference_postings: u64,
@@ -185,28 +190,22 @@ pub struct Counts {
     pub octaves: Vec<OctaveCounts>,
     /// The reference's candidates before the quota, anchored in the
     /// interior, by the octave of the anchor's bin, each counted at the
-    /// first step that loses it.
+    /// first step that loses it (`Breakdown::BeforeQuota` only).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub eligible: Vec<Eligible>,
-    /// Reference triplets anchored in the interior that the design's
-    /// upper reserve keeps in place of one the energy alone would keep,
-    /// and the whole seconds of anchor time in which it does so at least
-    /// once; 0 without a reserve. `reference_seconds_sampled` counts the
-    /// whole seconds of anchor time that hold a triplet anchored in the
-    /// interior: the reserve's chances. Pooled over renders, a second of a
-    /// file counts once per render.
-    pub reserved_in_place: u64,
-    pub seconds_reserve_binds: u64,
-    pub reference_seconds_sampled: u64,
 }
 
-/// What became of the reference's candidates, in the order the steps are
-/// tried: the anchor not found again; a partner not found, or two points
-/// found in one query point; the found points not a triplet the query
-/// forms (its choice of partners changed, or a partner no longer follows
-/// the anchor); formed, but hashed otherwise (a field differs, or the
-/// ratio lies beyond the lookup's window); hashed alike but left out by
-/// the reference's quota; and kept and alike, a true hit. The last two
-/// together bound what any choice among the same candidates can keep.
+/// What became of the reference's candidates, a diagnostic on the
+/// reference's side, in the order the steps are tried: the anchor not
+/// found again; a partner not found, or two points found in one query
+/// point; the found points not a triplet the query forms (its choice of
+/// partners changed, or a partner no longer follows the anchor); formed,
+/// but with a field that differs or a ratio beyond the lookup's window;
+/// alike but left out by the reference's quota; and kept and alike. For
+/// a dense query without neighbour lookups a kept and alike candidate is
+/// met by its twin's lookup; a query that keeps a quota may drop the
+/// twin, and a neighbour lookup may meet a twin whose fields differ. The
+/// bound on the scored true hits is `query_hashes_meeting_before_quota`.
 #[derive(Clone, Default, Serialize)]
 pub struct Eligible {
     pub candidates: u64,
@@ -216,9 +215,6 @@ pub struct Eligible {
     pub field_changed: u64,
     pub quota_rejected: u64,
     pub kept_and_alike: u64,
-    /// Of the anchors found again, those the playback moves across the
-    /// upper zone's first bin, either way.
-    pub anchor_crossed_zone: u64,
 }
 
 impl Eligible {
@@ -230,7 +226,6 @@ impl Eligible {
         self.field_changed += other.field_changed;
         self.quota_rejected += other.quota_rejected;
         self.kept_and_alike += other.kept_and_alike;
-        self.anchor_crossed_zone += other.anchor_crossed_zone;
     }
 }
 
@@ -262,7 +257,6 @@ impl Counts {
     fn new(profile: &Profile) -> Counts {
         Counts {
             octaves: vec![OctaveCounts::default(); octaves(profile)],
-            eligible: vec![Eligible::default(); octaves(profile)],
             ..Counts::default()
         }
     }
@@ -277,7 +271,9 @@ impl Counts {
         self.query_seconds += other.query_seconds;
         self.query_hashes += other.query_hashes;
         self.query_hashes_meeting += other.query_hashes_meeting;
-        self.query_hashes_meeting_before_quota += other.query_hashes_meeting_before_quota;
+        if let Some(other) = other.query_hashes_meeting_before_quota {
+            *self.query_hashes_meeting_before_quota.get_or_insert(0) += other;
+        }
         self.reference_postings += other.reference_postings;
         self.reference_seconds += other.reference_seconds;
         self.reference_triplets += other.reference_triplets;
@@ -307,12 +303,13 @@ impl Counts {
             octave.query_hashes += other.query_hashes;
             octave.query_hashes_meeting += other.query_hashes_meeting;
         }
+        if self.eligible.len() < other.eligible.len() {
+            self.eligible
+                .resize(other.eligible.len(), Eligible::default());
+        }
         for (eligible, other) in self.eligible.iter_mut().zip(&other.eligible) {
             eligible.add(other);
         }
-        self.reserved_in_place += other.reserved_in_place;
-        self.seconds_reserve_binds += other.seconds_reserve_binds;
-        self.reference_seconds_sampled += other.reference_seconds_sampled;
     }
 
     fn meeting_share(&self) -> f64 {
@@ -403,17 +400,17 @@ enum Damage {
 
 impl Damage {
     /// In the order they are rendered: brief 101's two after brief 93's
-    /// three, and brief 117's two after those, so that the earlier renders
-    /// do not change.
-    const MEASURED: [Damage; 7] = [
+    /// three, so that the earlier renders do not change.
+    const MEASURED: [Damage; 5] = [
         Damage::HighPass1k,
         Damage::Broadcast,
         Damage::Blend,
         Damage::BassBoost,
         Damage::Clipping,
-        Damage::BassKill,
-        Damage::LowPass2k,
     ];
+    /// Brief 117's filters, after `MEASURED`, under
+    /// `Breakdown::BeforeQuota` only.
+    const FILTERS: [Damage; 2] = [Damage::BassKill, Damage::LowPass2k];
 
     /// `robust`'s name of the condition.
     fn name(self) -> Option<&'static str> {
@@ -449,16 +446,25 @@ struct Render {
 }
 
 /// The renders measured: every playback undamaged (`playbacks`), then,
-/// with `damages`, each damage at `robust`'s two turntable speeds.
-fn renders(profile: &Profile, speeds: Speeds, damages: bool) -> Vec<Render> {
+/// with `damages`, each damage at `robust`'s two turntable speeds, the
+/// filters too under `Breakdown::BeforeQuota`.
+fn renders(profile: &Profile, speeds: Speeds, damages: bool, breakdown: Breakdown) -> Vec<Render> {
     let undamaged = playbacks(profile, speeds)
         .into_iter()
         .map(|playback| Render {
             playback,
             damage: Damage::None,
         });
-    let measured: &[Damage] = if damages { &Damage::MEASURED } else { &[] };
-    let damaged = measured.iter().copied().flat_map(|damage| {
+    let filters: &[Damage] = match breakdown {
+        Breakdown::Standard => &[],
+        Breakdown::BeforeQuota => &Damage::FILTERS,
+    };
+    let measured: Vec<Damage> = if damages {
+        Damage::MEASURED.iter().chain(filters).copied().collect()
+    } else {
+        Vec::new()
+    };
+    let damaged = measured.into_iter().flat_map(|damage| {
         BASE_SPEEDS.into_iter().map(move |speed| Render {
             playback: Playback::Turntable(speed),
             damage,
@@ -543,6 +549,17 @@ impl Interior {
     }
 }
 
+/// What the screening counts beside the measures of experiments
+/// 0299-0441.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Breakdown {
+    Standard,
+    /// Brief 117's: each candidate before the quota followed to the step
+    /// that loses it, an index of every candidate, the true hits per
+    /// window, and with the damages two filters after them.
+    BeforeQuota,
+}
+
 pub struct Options<'a> {
     pub seed: u64,
     pub files: usize,
@@ -551,6 +568,7 @@ pub struct Options<'a> {
     /// Whether the damages are rendered as well as the playbacks.
     pub damages: bool,
     pub speeds: Speeds,
+    pub breakdown: Breakdown,
     pub jobs: usize,
 }
 
@@ -570,6 +588,7 @@ pub fn run(
         profiles,
         damages,
         speeds,
+        breakdown,
         jobs,
     } = *options;
     let excerpts = draw(durations, clusters, seed, files, source_needed(speeds));
@@ -593,8 +612,7 @@ pub fn run(
             excerpt,
             partner,
             &front_ends,
-            damages,
-            speeds,
+            options,
             &dir.join(number.to_string()),
         );
         eprintln!("measured {}", excerpt.asset);
@@ -608,7 +626,7 @@ pub fn run(
         .enumerate()
         .map(|(number, front_end)| {
             let profile = front_end.profile();
-            let conditions: Vec<Condition> = renders(profile, speeds, damages)
+            let conditions: Vec<Condition> = renders(profile, speeds, damages, breakdown)
                 .into_iter()
                 .enumerate()
                 .map(|(position, render)| {
@@ -630,7 +648,7 @@ pub fn run(
                             .collect(),
                         window_hits_per_file: per_file
                             .clone()
-                            .map(|file| file.window_hits)
+                            .filter_map(|file| file.window_hits)
                             .collect(),
                         offset_steps_per_file: per_file.map(|file| file.offset_steps).collect(),
                     }
@@ -704,17 +722,22 @@ fn draw(
     excerpts
 }
 
-/// The counts of one excerpt under each profile and each render;
-/// `partner` is the excerpt a blend mixes in.
+/// The counts of one excerpt under each profile and each render the
+/// options name; `partner` is the excerpt a blend mixes in.
 fn measure(
     library: &Library,
     excerpt: &Excerpted,
     partner: &Excerpted,
     front_ends: &[FrontEnd],
-    damages: bool,
-    speeds: Speeds,
+    options: &Options,
     scratch: &Path,
 ) -> Result<Vec<Vec<Measured>>, String> {
+    let Options {
+        damages,
+        speeds,
+        breakdown,
+        ..
+    } = *options;
     let source = library.root.join(&excerpt.asset);
     let asset = library
         .assets
@@ -737,27 +760,13 @@ fn measure(
             };
             let points: Vec<EventPoint> = record.peaks.iter().map(EventPoint::from).collect();
             let seconds = record.header.duration_seconds;
-            let unreserved = Profile {
-                hash: Design {
-                    upper_reserve: 0,
-                    ..profile.hash
-                },
-                ..*profile
-            };
-            // A quota no second reaches keeps every candidate.
-            let unlimited = Profile {
-                hash: Design {
-                    quota: usize::MAX,
-                    ..unreserved.hash
-                },
-                ..*profile
+            let before_quota = match breakdown {
+                Breakdown::Standard => None,
+                Breakdown::BeforeQuota => Some(BeforeQuota::of(&record, &points, profile)?),
             };
             Ok(Reference {
                 triplets: reference_triplets(&points, profile),
-                unreserved: reference_triplets(&points, &unreserved),
-                candidates: candidates(&points, profile),
-                every_candidate: Index::build(std::slice::from_ref(&record), &unlimited)
-                    .map_err(|error| error.to_string())?,
+                before_quota,
                 index: Index::build(&[record], profile).map_err(|error| error.to_string())?,
                 points,
                 seconds,
@@ -768,7 +777,7 @@ fn measure(
 
     let mut counts: Vec<Vec<Measured>> = front_ends.iter().map(|_| Vec::new()).collect();
     let rendered = scratch.with_extension(Encoding::Lossless.extension());
-    for render in renders(front_ends[0].profile(), speeds, damages) {
+    for render in renders(front_ends[0].profile(), speeds, damages, breakdown) {
         let playback = render.playback;
         let samples = render_samples_as_indexed(
             &source,
@@ -819,22 +828,47 @@ fn measure(
 struct Measured {
     counts: Counts,
     offset_steps: f64,
-    window_hits: [u64; WINDOWS],
+    /// Under `Breakdown::BeforeQuota`.
+    window_hits: Option<[u64; WINDOWS]>,
 }
 
 /// A file as the index holds it.
 struct Reference {
     points: Vec<EventPoint>,
     triplets: Vec<Triplet>,
-    /// The triplets the same design keeps without its upper reserve.
-    unreserved: Vec<Triplet>,
-    /// Every triplet the design forms, before the quota, and an index of
-    /// them all.
-    candidates: Vec<Triplet>,
-    every_candidate: Index,
+    before_quota: Option<BeforeQuota>,
     index: Index,
     /// The whole file's length.
     seconds: f64,
+}
+
+/// Every triplet a reference's design forms, before the quota, and an
+/// index of them all.
+struct BeforeQuota {
+    candidates: Vec<Triplet>,
+    every_candidate: Index,
+}
+
+impl BeforeQuota {
+    fn of(
+        record: &PeakRecord,
+        points: &[EventPoint],
+        profile: &Profile,
+    ) -> Result<BeforeQuota, String> {
+        // A quota no second reaches keeps every candidate.
+        let unlimited = Profile {
+            hash: Design {
+                quota: usize::MAX,
+                ..profile.hash
+            },
+            ..*profile
+        };
+        Ok(BeforeQuota {
+            candidates: candidates(points),
+            every_candidate: Index::build(std::slice::from_ref(record), &unlimited)
+                .map_err(|error| error.to_string())?,
+        })
+    }
 }
 
 /// Counts one query's points (ordered by step, then bin) against its
@@ -906,7 +940,10 @@ fn count(
             })
         };
         let meets = meets_in(&reference.index);
-        counts.query_hashes_meeting_before_quota += u64::from(meets_in(&reference.every_candidate));
+        if let Some(before_quota) = &reference.before_quota {
+            *counts.query_hashes_meeting_before_quota.get_or_insert(0) +=
+                u64::from(meets_in(&before_quota.every_candidate));
+        }
         let octave = &mut counts.octaves[octave_of(bin)];
         counts.query_hashes += 1;
         octave.query_hashes += 1;
@@ -920,7 +957,7 @@ fn count(
 
     // The reference's triplets, each with the query points found for it.
     let key = places;
-    let formed: HashSet<Places> = candidates(query, profile).iter().map(key).collect();
+    let formed: HashSet<Places> = candidates(query).iter().map(key).collect();
     let kept: HashSet<Places> = query_triplets.iter().map(key).collect();
     for triplet in &reference.triplets {
         let anchor = triplet.0[0];
@@ -972,12 +1009,22 @@ fn count(
             }
         }
     }
-    count_eligible(profile, reference, query, &formed, mapping, &mut counts);
-    count_reserved(profile, reference, mapping, &mut counts);
+    if let Some(before_quota) = &reference.before_quota {
+        counts.eligible = vec![Eligible::default(); octaves(profile)];
+        count_eligible(
+            profile,
+            reference,
+            before_quota,
+            query,
+            &formed,
+            mapping,
+            &mut counts,
+        );
+    }
     Measured {
         counts,
         offset_steps: mapping.offset_steps,
-        window_hits,
+        window_hits: reference.before_quota.as_ref().map(|_| window_hits),
     }
 }
 
@@ -994,19 +1041,19 @@ fn places(triplet: &Triplet) -> Places {
 fn count_eligible(
     profile: &Profile,
     reference: &Reference,
+    before_quota: &BeforeQuota,
     query: &[EventPoint],
     formed: &HashSet<Places>,
     mapping: Mapping,
     counts: &mut Counts,
 ) {
     let interior = Interior::new(profile);
-    let zone = upper_zone(profile);
     let kept: HashSet<Places> = reference.triplets.iter().map(places).collect();
     let found = |point: &EventPoint| {
         let (step, bin) = mapping.query(f64::from(point.step), f64::from(point.bin));
         nearest(query, step, bin)
     };
-    for triplet in &reference.candidates {
+    for triplet in &before_quota.candidates {
         let anchor = triplet.0[0];
         let (step, _) = mapping.query(f64::from(anchor.step), f64::from(anchor.bin));
         if !interior.holds(step) {
@@ -1015,12 +1062,9 @@ fn count_eligible(
         let octave = usize::from(anchor.bin) / profile.bins_per_octave as usize;
         let eligible = &mut counts.eligible[octave];
         eligible.candidates += 1;
-        let Some(anchor_found) = found(&anchor) else {
+        if found(&anchor).is_none() {
             eligible.anchor_gone += 1;
             continue;
-        };
-        if (anchor.bin >= zone) != (anchor_found.bin >= zone) {
-            eligible.anchor_crossed_zone += 1;
         }
         let Some(points) = found_apart(triplet, found) else {
             eligible.partner_gone += 1;
@@ -1038,30 +1082,6 @@ fn count_eligible(
             eligible.quota_rejected += 1;
         }
     }
-}
-
-/// Counts the reference triplets anchored in the interior that the upper
-/// reserve keeps in place of others, and the seconds in which it does.
-fn count_reserved(profile: &Profile, reference: &Reference, mapping: Mapping, counts: &mut Counts) {
-    let interior = Interior::new(profile);
-    let unreserved: HashSet<Places> = reference.unreserved.iter().map(places).collect();
-    let mut sampled = BTreeSet::new();
-    let mut bound = BTreeSet::new();
-    for triplet in &reference.triplets {
-        let anchor = triplet.0[0];
-        let (step, _) = mapping.query(f64::from(anchor.step), f64::from(anchor.bin));
-        if !interior.holds(step) {
-            continue;
-        }
-        let second = profile.seconds(f64::from(anchor.step)) as u64;
-        sampled.insert(second);
-        if !unreserved.contains(&places(triplet)) {
-            counts.reserved_in_place += 1;
-            bound.insert(second);
-        }
-    }
-    counts.seconds_reserve_binds = bound.len() as u64;
-    counts.reference_seconds_sampled = sampled.len() as u64;
 }
 
 /// The offset in reference steps between the render's timeline and the
@@ -1266,7 +1286,6 @@ fn pooled_kinds(profile: &ProfileSurvival) -> Vec<(&'static str, Counts)> {
             let first = ran.first()?;
             let mut pooled = Counts {
                 octaves: vec![OctaveCounts::default(); first.counts.octaves.len()],
-                eligible: vec![Eligible::default(); first.counts.eligible.len()],
                 ..Counts::default()
             };
             for condition in ran {
@@ -1344,7 +1363,9 @@ fn print_pooled(name: &str, counts: &Counts) {
             percent(of.query_hashes_meeting, counts.query_hashes_meeting)
         );
     }
-    print_eligible(counts);
+    if !counts.eligible.is_empty() {
+        print_eligible(counts);
+    }
 }
 
 /// The reference's candidates before the quota by the step that lost
@@ -1356,8 +1377,8 @@ fn print_eligible(counts: &Counts) {
     }
     let per_second = |count: u64| count as f64 / counts.query_seconds.max(f64::MIN_POSITIVE);
     println!(
-        "  candidates before the quota, per second of query: {:>6} {:>8} {:>8} {:>8} {:>8} {:>8} {:>8} {:>8} {:>8}",
-        "octave", "all", "anchor", "partner", "choice", "field", "quota", "hit", "crossed"
+        "  candidates before the quota, per second of query: {:>6} {:>8} {:>8} {:>8} {:>8} {:>8} {:>8} {:>8}",
+        "octave", "all", "anchor", "partner", "choice", "field", "quota", "hit"
     );
     let rows = counts
         .eligible
@@ -1367,7 +1388,7 @@ fn print_eligible(counts: &Counts) {
         .chain(std::iter::once((String::from("all"), &all)));
     for (name, of) in rows {
         println!(
-            "  {:>55} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2}",
+            "  {:>55} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2}",
             name,
             per_second(of.candidates),
             per_second(of.anchor_gone),
@@ -1375,20 +1396,13 @@ fn print_eligible(counts: &Counts) {
             per_second(of.partners_changed),
             per_second(of.field_changed),
             per_second(of.quota_rejected),
-            per_second(of.kept_and_alike),
-            per_second(of.anchor_crossed_zone)
+            per_second(of.kept_and_alike)
         );
     }
     println!(
-        "  the upper reserve keeps {:.2} triplets per second of query in place of others, in {} of {} whole seconds of reference",
-        per_second(counts.reserved_in_place),
-        counts.seconds_reserve_binds,
-        counts.reference_seconds_sampled
-    );
-    println!(
         "  true hits per second of query {:.2}; in an index of every candidate {:.2}",
         counts.hits_per_second(),
-        per_second(counts.query_hashes_meeting_before_quota)
+        per_second(counts.query_hashes_meeting_before_quota.unwrap_or(0))
     );
 }
 
@@ -1408,15 +1422,15 @@ mod tests {
 
     #[test]
     fn the_damages_follow_the_playbacks_in_the_order_they_were_registered() {
-        let undamaged = renders(&PROFILE, Speeds::Sweep, false);
-        let all = renders(&PROFILE, Speeds::Sweep, true);
+        let undamaged = renders(&PROFILE, Speeds::Sweep, false, Breakdown::Standard);
+        let all = renders(&PROFILE, Speeds::Sweep, true, Breakdown::Standard);
         let names: Vec<&str> = all
             .iter()
             .filter_map(|render| render.damage.name())
             .collect();
 
         assert!(undamaged.iter().all(|render| render.damage == Damage::None));
-        assert_eq!(all.len(), undamaged.len() + 14);
+        assert_eq!(all.len(), undamaged.len() + 10);
         assert!(
             all[..undamaged.len()]
                 .iter()
@@ -1435,10 +1449,6 @@ mod tests {
                 "bass-boost-12db",
                 "clipping-12db",
                 "clipping-12db",
-                "bass-kill-26db",
-                "bass-kill-26db",
-                "low-pass-2khz",
-                "low-pass-2khz",
             ]
         );
         let damaged = &all[undamaged.len()..];
@@ -1453,9 +1463,32 @@ mod tests {
                 Some(BROADCAST),
                 None,
                 Some(BASS_BOOST),
-                None,
-                Some(BASS_KILL),
-                Some(LOW_PASS_2K),
+                None
+            ]
+        );
+        let filters: Vec<Option<&str>> = Damage::FILTERS.iter().map(|d| d.filter()).collect();
+        assert_eq!(filters, [Some(BASS_KILL), Some(LOW_PASS_2K)]);
+        // Brief 117's filters follow the earlier damages, under its
+        // breakdown alone.
+        let broken_down = renders(&PROFILE, Speeds::Sweep, true, Breakdown::BeforeQuota);
+        assert_eq!(broken_down.len(), all.len() + 4);
+        assert!(
+            broken_down[..all.len()]
+                .iter()
+                .zip(&all)
+                .all(|(a, b)| a.damage == b.damage)
+        );
+        let added: Vec<&str> = broken_down[all.len()..]
+            .iter()
+            .filter_map(|render| render.damage.name())
+            .collect();
+        assert_eq!(
+            added,
+            [
+                "bass-kill-26db",
+                "bass-kill-26db",
+                "low-pass-2khz",
+                "low-pass-2khz"
             ]
         );
     }

@@ -262,15 +262,14 @@ impl Options {
     }
 }
 
-/// Panics when `index` was built under another quota, or another choice of
-/// partners or reserve, than `profile`'s: its postings are not those
-/// `profile`'s design makes, and reports would name a design the search
-/// did not use.
-fn check_selection(index: &Index, profile: &Profile) {
+/// Panics when `index` was built under another quota than `profile`'s: its
+/// postings are not those `profile`'s design makes, and reports would name
+/// a design the search did not use.
+fn check_quota(index: &Index, profile: &Profile) {
     assert_eq!(
-        index.selection(),
-        profile.hash.selection(),
-        "an index built under one selection of triplets is searched under another"
+        index.quota(),
+        profile.hash.quota,
+        "an index built under one quota is searched under another"
     );
 }
 
@@ -295,7 +294,7 @@ pub fn search(
 
 /// `search` with the changes of `options`. The index and the fingerprints
 /// must come from `profile`. Panics when the index was built under another
-/// selection of triplets (`check_selection`), and when `options` sets a bucket limit and `profile`'s hash
+/// quota, and when `options` sets a bucket limit and `profile`'s hash
 /// design also reads neighbouring buckets.
 pub fn search_with(
     index: &Index,
@@ -320,7 +319,7 @@ pub fn search_traced(
     options: &Options,
     jobs: usize,
 ) -> Vec<(Detection, Vec<ChainWindow>)> {
-    check_selection(index, profile);
+    check_quota(index, profile);
     options.check(profile);
     let (slopes, fit) = options.speeds.slopes();
     let timer = probe::start(Stage::SpanTable);
@@ -477,7 +476,7 @@ pub fn census(
     options: &Options,
     jobs: usize,
 ) -> Census {
-    check_selection(index, profile);
+    check_quota(index, profile);
     options.check(profile);
     let windows = windows_of(fingerprints, profile);
     let mut total = Census::new();
@@ -953,7 +952,7 @@ mod tests {
     }
 
     #[test]
-    #[should_panic(expected = "built under one selection of triplets is searched under another")]
+    #[should_panic(expected = "built under one quota is searched under another")]
     fn a_search_refuses_an_index_built_under_another_quota() {
         let front_end = FrontEnd::new(SMALL);
         let (first, _, index) = two_tracks(&front_end);
@@ -970,24 +969,7 @@ mod tests {
     }
 
     #[test]
-    #[should_panic(expected = "built under one selection of triplets is searched under another")]
-    fn a_search_refuses_an_index_built_under_another_choice_of_partners() {
-        let front_end = FrontEnd::new(SMALL);
-        let (first, _, index) = two_tracks(&front_end);
-        let zone = Profile {
-            hash: hash::Design {
-                partners: hash::Partners::UpperZone,
-                ..SMALL.hash
-            },
-            ..SMALL
-        };
-        let fingerprints = fingerprints(&front_end.events(&first, 2), &zone);
-
-        search(&index, &fingerprints, &zone, 1);
-    }
-
-    #[test]
-    #[should_panic(expected = "built under one selection of triplets is searched under another")]
+    #[should_panic(expected = "built under one quota is searched under another")]
     fn a_census_refuses_an_index_built_under_another_quota() {
         let front_end = FrontEnd::new(SMALL);
         let (_, _, index) = two_tracks(&front_end);
