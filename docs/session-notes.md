@@ -6396,7 +6396,7 @@ None new.
 
 Brief `docs/brief-119.md` (the session's file verbatim, decisions
 D1-D15), checklist `docs/session-119-checklist.md`, experiments
-0610-0617; the night's rules are in `work/night-2026-12-16/common.md`.
+0610-0618; the night's rules are in `work/night-2026-12-16/common.md`.
 On branch `s119-composed` from `s116-across-breaks` at `1070ad2`,
 beside sessions 120-123 on a shared machine: every time is indicative
 only.
@@ -6445,6 +6445,7 @@ only.
 - Fresh mixes (seed 2191): ladder 289 of 307 plays, C 284, B and P 283,
   V 278, no wrong entry. The development mixes at NAS scale: 40 of 40
   lines for C, V and the ladder, 39 for B and P.
+- The ladder on every arm (0617, 0618): it names a group (d) file on 9 absent and 69 relatives queries against C's 6 and 102, and makes no pair without a record (0618).
 - Cascade estimate (0615): 1,813 of 2,100 on the panel, 31.5-38.7% of
   the ladder on the development mixes and 53-56% elsewhere.
 
@@ -6474,9 +6475,7 @@ only.
 3. Seeds 2190 (scored panel) and 2191 (fresh mixes) are used; 2192-2199
    are not. The panel's 485 clusters are now exposed (the ledger: 4,493
    clusters).
-4. To rescore: `work/s119/score.sh`; 0617:
-   `python3 -I scripts/analysis/ladder_arms.py` with the arguments in
-   0617's experiment.
+4. To rescore: `work/s119/score.sh`; 0618: `work/s119/score-arms.sh`.
 5. Next: the user's decisions on items 12, 14 and 16; the listening
    above; pooling registered again only after it, with K4 stated as one
    reading beforehand (a test fixture of the two readings in

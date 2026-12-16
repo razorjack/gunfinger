@@ -1299,8 +1299,11 @@ alone costs 31% of the ladder, so this does not meet decisions queue
 item 15's criterion. The next research base is quota 40 under A40 or
 T3-36 without pooling, both kept opt-in; whether pooling joins it, for
 its 414 break answers against 15 more relatives' pairs, is the user's
-choice (0616). The ladder's own errors on the absent and relatives arms
-are measured in 0617.
+choice (0616). On the absent and relatives arms
+the ladder names a group (d) file on 9 and 69 queries against C's 6
+and 102, all with a record of shared audio (0617, 0618): C's extra
+answers come with about half as many related files again as the
+ladder names on the relatives arm.
 
 Added 2026-12-16 after session 124 (section 34): with the same pooling
 for both engines and cuts placed at random, the ladder leads (364 of

@@ -545,10 +545,10 @@ external review (`docs/research/2026-11-05-external-review.md`).
   record of shared audio (Concord Dawn - Morning Light named as its
   ChaseR Bootleg, on the loop), which failed K4 as registered; the
   union names the same pair on that recording's blend at -6 dB. The
-  ladder's errors on the same arms: 0617. Added 2026-12-16 after
-  session 124: with the same pooling for both engines and cuts placed
-  at random, the ladder leads (364 of 400 breaks against 245;
-  0662-0663); pooling for the ladder is item 18.
+  ladder on the same arms names a group (d) file on 9 absent and 69 relatives queries (C 6 and 102), with no pair lacking a record (0618).
+  Added 2026-12-16 after session 124: with the same pooling for both
+  engines and cuts placed at random, the ladder leads (364 of 400
+  breaks against 245; 0662-0663); pooling for the ladder is item 18.
 - **What adoption would need.** For R: version 2 of the profile (item
   12) with A40 or T3-36 as its rule (item 14). For pooling as well: the
   Morning Light pair heard, and a registration of pooling on new

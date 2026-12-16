@@ -27,5 +27,5 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
   queue, CLAUDE.md), the ledger extended for tonight's panels (D14), the
   numbers review (taken), full checks (D: brief, "What ran"),
   `work/s119/READY-TO-MERGE`
-- [~] 0617: the ladder on every arm (D15), registered; its result is a
-  document commit after READY-TO-MERGE
+- [x] 0617, 0618: the ladder on every arm (D15), registered, run and
+  scored after READY-TO-MERGE (a document commit)
