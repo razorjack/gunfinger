@@ -1265,3 +1265,65 @@ wrong continues the first pass's play of the same recording, where the
 tracklist's note puts the outgoing record (0623). The code left
 the tree (it is in `3cb5bbe`); the panel's partner of its own arm stays
 in the harness.
+
+## 32. The acceptance rule derived again after the listening (session 122)
+
+The union "A58 or T3-44" took two of its numbers from one pair: T3's
+setting of 44 from a strongest stranger of 38 (0485) and the rejection
+of two-window rules from windows of 41 and 36 (0481), both Bullet Time
+(Maldini VIP) [CUT] found by a query of The Nine. The listening of
+2026-12-15 found that the two share audio (`different`), as do Karma
+Sutra and Hazey Bass. Session 122 labelled every saved NAS-scale
+detection again with the present verdicts, same titles and clusters
+(sessions 109, 114 and 120's panels, 15,164 queries of 967 recordings,
+and session 108's classed sets), counting as a stranger only a
+detection of no known relation with no record of shared audio: no
+pair of session 86's at any coverage, and under 60 ladder hits on the
+same file and query (0640).
+
+Without that pair the strangers fall apart by quota. Version 1's
+strongest reaches 42 scaled hits in T3 (Ricky Force ft. Mecca - Risen
+found Blame - Sith, windows 18, 11 and 13, on a control query of
+session 109's present arm), which 0485 never read: the union's T3-44
+lies 5% above it. Quota 40's strongest reaches 28 (Ed Rush & Optical
+- Funktion found its Marky & Bungle remix, a NAS sweep) and 24 on the
+panels (the same Risen and Sith pair, 48 hits against version 1's
+42). A stranger's hits grow far less than twice when the quota
+doubles (1.14 times on that pair), while true hits grow 1.5-1.7
+times (0452), so dividing by the quota roughly halves quota 40's
+strangers and throws away most of its gain. Two
+windows remain unsafe for version 1 (a blend of Nurve - Colour Red
+found ArQer - Graveyard with 33 and 30) and reach 17 for quota 40.
+
+0485's procedure applied again (S = ceil(M x g), g the jump of the
+pooled maximum when data were last added, here 42 / 33 for version
+1, used for both quotas) gives version 1 A54 alone, which would lose
+4.7% of the union's answers, and quota 40 A40 or T3-36: 80 hits in 3 windows, or at
+least 3 windows of at least 10 hits summing to 72 (0641). On the seen
+panels quota 40 under it names no stranger and gains 110 damaged
+answers over the union (74 clusters); every added group (d) detection
+is a recorded relative on a relatives arm, with 2 absent queries of a
+documented relative (group (c)). At 262 tracks it answers 64 more
+`robust` queries, and on session 105's shared panels, built to hold
+relatives, it names a related version on 181 of 419 queries against
+the union's 124 (the ladder 105). In this form the threshold already rises more slowly than
+the quota (1.4 times for A, 1.6 times for T3 in raw hits), so no
+other form was needed. Version 1 keeps the union, whose margin the
+record no longer supports; raising it would lose answers.
+
+Registered before any query was searched (0642) and run once on 777
+recordings (150 present, 600 absent with the cluster removed, 27
+relatives; 772 never queried before), quota 40 under A40 or T3-36 met every
+bar against the union on the same renders (0643): 61 more right
+damaged queries in 50 clusters (high-pass +26, clipping +14, noise +8,
+blends +7 and +6), none lost, no new unresolved confident detection
+outside the relatives arm, and 10 more queries naming a relative, all
+recorded relatives of the left-out recording. With its own rule quota
+40 passes version 1 on the same renders (676 against 659 of 1,050),
+where under the union it trailed by 44. Version 1's strangers whose
+titles name no relation again reached 41 against its T3-44; an
+unrecorded pair of two mixes of one track (Ilk - The Heather) reached
+113, confident under the union already. The outcome (0644): quota 40 takes A40
+or T3-36; version 1 keeps the union as the comparator, with a margin
+the record no longer supports; the new detections are recorded
+relatives, which session 119's criterion has to rule on.

@@ -429,7 +429,16 @@ external review (`docs/research/2026-11-05-external-review.md`).
   own rules and 120 and 65 under A58 (the ladder: 105); all of the
   increase over A58 comes from T3-44. Its setting rests on one observed
   jump (38 / 33), and the fresh sweeps' strongest detection of no known
-  relation (27) did not test it hard.
+  relation (27) did not test it hard. After the listening of 2026-12-15
+  (session 122, 0640-0644) that 38 was Bullet Time on The Nine, now
+  `different`: version 1's strangers with no record of shared audio
+  reach 41-42 against T3-44 (pairs whose titles name no relation),
+  while quota 40's reach 28 scaled hits (56 hits), so quota 40 is fairly served by A40 or T3-36 (80 hits in 3
+  windows, or 3 windows of 10 hits summing to 72), which met its
+  registration on 777 recordings (772 never queried before): +61 damaged answers over the
+  union, none lost, 10 more queries naming a relative, all recorded
+  relatives on the relatives arm; on session 105's shared panels it
+  names a related version on 181 of 419 queries.
 - **What adoption would need.** The union as `INVARIANT_RULE` (or a
   profile's own rule) in `confidence.rs`, a new version of the profile
   or a changed version 1 so that earlier results stay reproducible by
@@ -439,7 +448,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   queries; its cost is more related versions named, which matters for
   a tracklist and which no bar so far limits. Before a default, a
   registration that bounds related versions named on panels not yet
-  seen, and a stronger test of the margin than 27 against 44.
+  seen, and a stronger test of the margin than 27 against 44. Since
+  session 122: the rule should be stated per quota, A40 or T3-36 for
+  quota 40 if item 12 is adopted; version 1's T3-44 lies at its
+  strangers, and D4's setting for it (A54 alone) would cost 4.7% of
+  its present answers on the seen panels.
 
 ### 15. The invariant engine as the ladder's first pass (sketch, since 2026-12-16)
 

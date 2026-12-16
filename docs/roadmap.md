@@ -440,6 +440,18 @@ Each session takes the first item it can do without a pending decision.
     the code left the tree (`3cb5bbe`). Under version 1, the secondary,
     it passed (14 and 23), and version 1's first pass finds more of
     each blend than the base's. Design note 30.
+    *Session 122 (0640-0644):* the rule derived again after the
+    listening of 2026-12-15, which made Bullet Time and The Nine (the
+    source of T3-44 and of the two-window rejection) group (c). The
+    strongest strangers with no record of shared audio: version 1 42
+    scaled hits in T3, quota 40 28 (56 hits): strangers do not double
+    with the quota. Quota 40 under A40 or T3-36 (80 hits in 3 windows,
+    or 3 windows of 10 hits summing to 72) met every registered bar on
+    777 recordings, 772 never queried (+61 damaged answers over the union in 50
+    clusters, none lost, relatives +10, all on the relatives arm) and
+    passes version 1 there (676 against 659 of 1,050). Version 1 keeps
+    the union; strangers whose titles name no relation reach 41-42
+    against its 44 (design note 32).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14); the
     user's decision on a product use of session 107's joint rule

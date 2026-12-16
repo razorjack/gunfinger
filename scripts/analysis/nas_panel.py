@@ -89,6 +89,13 @@ DESIGNS = {
         'speeds': [-3.0],
         'min_length': 180.0,
     },
+    # Session 122 (brief 122, D5): the damage the acceptance rule decides,
+    # at one speed below 1, and a clean play at one speed above.
+    's122': {
+        'conditions': ['control', 'high-pass-1khz', 'clipping-12db', 'beatmatched-0db',
+                       'beatmatched--6db', 'pink-noise-snr-0db', 'speed+5pct'],
+        'speeds': [-4.0],
+    },
 }
 
 

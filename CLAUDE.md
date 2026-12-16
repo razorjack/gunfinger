@@ -127,7 +127,10 @@ anything else:
    only the rungs it names; `--rung-schedule`), session 120's
    (`docs/brief-120.md`, `docs/session-120-checklist.md`, experiments
    0620 and up: the second record under a blend; the second pass's
-   code left the tree and is in `3cb5bbe`);
+   code left the tree and is in `3cb5bbe`), session 122's
+   (`docs/brief-122.md`, `docs/session-122-checklist.md`, experiments
+   0640 and up: the acceptance rule derived again after the listening
+   of 2026-12-15; `scripts/analysis/rule_after_listening.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
