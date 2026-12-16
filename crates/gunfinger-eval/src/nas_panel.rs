@@ -58,6 +58,68 @@ pub struct PanelExcerpt {
     /// member may lie outside the collection.
     #[serde(default)]
     pub cluster_members: Vec<String>,
+    /// Where the drawn breaks of `skip2s-drawn` and `cue-drawn` fall in
+    /// this excerpt (brief 124), drawn with the panel.
+    #[serde(default)]
+    pub breaks: Option<DrawnBreaks>,
+}
+
+/// An excerpt's own breaks, each at `at` seconds of output into it.
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+pub struct DrawnBreaks {
+    pub skip: DrawnSkip,
+    pub cue: DrawnCue,
+}
+
+/// A needle skip of `seconds` of output forward, or back when negative.
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+pub struct DrawnSkip {
+    pub at: f64,
+    pub seconds: f64,
+}
+
+/// A cue jump of `beats` beats of `BEAT_SECONDS`.
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+pub struct DrawnCue {
+    pub at: f64,
+    pub beats: i32,
+}
+
+impl DrawnBreaks {
+    /// Both jumps land inside the excerpt's render, with output on both
+    /// sides of each.
+    fn check(&self) -> bool {
+        let inside = |at: f64, jump: f64| {
+            at.is_finite()
+                && jump.is_finite()
+                && at > 0.0
+                && at < EXCERPT_SECONDS
+                && at + jump >= 0.0
+        };
+        inside(self.skip.at, self.skip.seconds)
+            && self.skip.seconds != 0.0
+            && inside(self.cue.at, f64::from(self.cue.beats) * BEAT_SECONDS)
+            && self.cue.beats != 0
+    }
+
+    /// The stretches of `condition`, a drawn break, as `Condition::spliced`
+    /// gives them.
+    fn spliced(&self, condition: Condition) -> Option<Vec<(f64, f64)>> {
+        match condition {
+            Condition::DrawnSkip => Some(jumped(self.skip.seconds, self.skip.at)),
+            Condition::DrawnCue => Some(jumped(
+                f64::from(self.cue.beats) * BEAT_SECONDS,
+                self.cue.at,
+            )),
+            _ => None,
+        }
+    }
+}
+
+/// The stretches of a jump of `jump` seconds of output at `at`: back past
+/// the render's start, the jump lands at its start.
+fn jumped(jump: f64, at: f64) -> Vec<(f64, f64)> {
+    vec![(0.0, at), ((at + jump).max(0.0), EXCERPT_SECONDS - at)]
 }
 
 #[derive(Deserialize)]
@@ -153,6 +215,12 @@ pub enum Condition {
     Cut {
         at: u32,
     },
+    /// A needle skip at the place and in the direction the excerpt's own
+    /// `breaks` give (brief 124).
+    DrawnSkip,
+    /// A cue jump of the length and at the place the excerpt's own
+    /// `breaks` give.
+    DrawnCue,
 }
 
 /// A beat at 174 beats per minute, a drum & bass tempo, in seconds of
@@ -213,6 +281,8 @@ impl Condition {
             "broadcast" => Some(Condition::Broadcast),
             "pitch-ride-2pct" => Some(Condition::PitchRide),
             "needle-skip-2s" => Some(Condition::NeedleSkip),
+            "skip2s-drawn" => Some(Condition::DrawnSkip),
+            "cue-drawn" => Some(Condition::DrawnCue),
             _ => level("blend-", "db")
                 .filter(|&partner_db| partner_db <= 0)
                 .map(|partner_db| Condition::Blend { partner_db })
@@ -257,7 +327,7 @@ impl Condition {
         };
         parsed.ok_or_else(|| {
             format!(
-                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116)"
+                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116); skip2s-drawn and cue-drawn (brief 124)"
             )
         })
     }
@@ -283,6 +353,8 @@ impl Condition {
             Condition::Loop { beats, times, at } => format!("loop{beats}bx{times}-at{at}s"),
             Condition::Brief { seconds } => format!("brief{seconds}s"),
             Condition::Cut { at } => format!("cut-at{at}s"),
+            Condition::DrawnSkip => String::from("skip2s-drawn"),
+            Condition::DrawnCue => String::from("cue-drawn"),
         }
     }
 
@@ -290,11 +362,7 @@ impl Condition {
     /// stretches of a longer render, each its start and length in seconds
     /// of output, that make the excerpt one after another.
     fn spliced(self) -> Option<Vec<(f64, f64)>> {
-        let jump = |jump: f64, at: u32| {
-            let at = f64::from(at);
-            // Back past the render's start, the jump lands at its start.
-            vec![(0.0, at), ((at + jump).max(0.0), EXCERPT_SECONDS - at)]
-        };
+        let jump = |jump: f64, at: u32| jumped(jump, f64::from(at));
         match self {
             Condition::Skip { seconds, at } => Some(jump(f64::from(seconds), at)),
             Condition::Cue { beats, at } => Some(jump(f64::from(beats) * BEAT_SECONDS, at)),
@@ -452,6 +520,19 @@ impl Panel {
             ));
         }
         let blends = conditions.iter().any(|condition| condition.has_partner());
+        let drawn = conditions
+            .iter()
+            .any(|condition| matches!(condition, Condition::DrawnSkip | Condition::DrawnCue));
+        if let Some(excerpt) = self
+            .excerpts
+            .iter()
+            .find(|excerpt| drawn && !excerpt.breaks.is_some_and(|breaks| breaks.check()))
+        {
+            return Err(format!(
+                "excerpt {} has no drawn breaks inside its render",
+                excerpt.number
+            ));
+        }
         for (position, excerpt) in self.excerpts.iter().enumerate() {
             if excerpt.number != position {
                 return Err(format!(
@@ -618,6 +699,12 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
         let offset = noise_seed.map(brief_offset);
         steps.push_str(&format!(", placed at {offset:?} s"));
     }
+    let drawn = excerpt
+        .breaks
+        .and_then(|breaks| breaks.spliced(render.condition));
+    if matches!(render.condition, Condition::DrawnSkip | Condition::DrawnCue) {
+        steps.push_str(&format!(", breaks {:?}", excerpt.breaks));
+    }
     let recipe = Recipe::new(&sources, steps)?;
     render::once(&render.path, &recipe, || {
         if let Some(dir) = render.path.parent() {
@@ -639,20 +726,14 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
                 let play = render_samples(&main, start, f64::from(seconds), playback, None)?;
                 placed(&play, brief_offset(seed))
             }
+            Condition::DrawnSkip | Condition::DrawnCue => {
+                let stretches = drawn
+                    .ok_or_else(|| format!("excerpt {} has no drawn breaks", render.excerpt))?;
+                spliced_render(&main, start, &stretches, playback, render)?
+            }
             condition if condition.spliced().is_some() => {
                 let stretches = condition.spliced().unwrap_or_default();
-                let needed = stretches
-                    .iter()
-                    .map(|&(from, length)| from + length)
-                    .fold(0.0, f64::max);
-                let longer = render_samples(&main, start, needed, playback, None)?;
-                joined(&longer, &stretches).ok_or_else(|| {
-                    format!(
-                        "excerpt {} decodes too short for {}",
-                        render.excerpt,
-                        condition.name()
-                    )
-                })?
+                spliced_render(&main, start, &stretches, playback, render)?
             }
             Condition::NeedleSkip => {
                 let longer =
@@ -715,6 +796,27 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
 pub fn brief_offset(seed: u64) -> f64 {
     let mut rng = Rng::new(seed ^ 0xb21e_f000);
     (rng.unit() * 10_000.0).floor() / 1000.0
+}
+
+fn spliced_render(
+    main: &Path,
+    start: f64,
+    stretches: &[(f64, f64)],
+    playback: Playback,
+    render: &Render,
+) -> Result<Vec<f32>, String> {
+    let needed = stretches
+        .iter()
+        .map(|&(from, length)| from + length)
+        .fold(0.0, f64::max);
+    let longer = render_samples(main, start, needed, playback, None)?;
+    joined(&longer, stretches).ok_or_else(|| {
+        format!(
+            "excerpt {} decodes too short for {}",
+            render.excerpt,
+            render.condition.name()
+        )
+    })
 }
 
 /// `play` placed `offset` seconds into silence of the excerpt's length,
@@ -946,6 +1048,7 @@ mod tests {
                 cluster_members: Vec::new(),
             }),
             cluster_members: vec![asset.to_owned()],
+            breaks: None,
         }
     }
 
@@ -1016,6 +1119,41 @@ mod tests {
         }
         assert!(Condition::Control.spliced().is_none());
         assert!(Condition::NeedleSkip.spliced().is_none());
+    }
+
+    #[test]
+    fn drawn_breaks_splice_at_the_excerpts_own_place() {
+        for name in ["skip2s-drawn", "cue-drawn"] {
+            assert_eq!(Condition::parse(name).unwrap().name(), name);
+        }
+        let breaks = DrawnBreaks {
+            skip: DrawnSkip {
+                at: 7.25,
+                seconds: -2.0,
+            },
+            cue: DrawnCue {
+                at: 20.5,
+                beats: 29,
+            },
+        };
+        assert!(breaks.check());
+        assert_eq!(
+            breaks.spliced(Condition::DrawnSkip).unwrap(),
+            vec![(0.0, 7.25), (5.25, 22.75)]
+        );
+        let cue = breaks.spliced(Condition::DrawnCue).unwrap();
+        assert_eq!(cue[0], (0.0, 20.5));
+        assert!((cue[1].0 - (20.5 + 29.0 * BEAT_SECONDS)).abs() < 1e-9);
+        assert_eq!(cue[1].1, 9.5);
+        assert!(breaks.spliced(Condition::Control).is_none());
+        // A jump back past the excerpt's start, or a break at its end, is
+        // refused.
+        let mut back = breaks;
+        back.cue.beats = -60;
+        assert!(!back.check());
+        let mut end = breaks;
+        end.skip.at = EXCERPT_SECONDS;
+        assert!(!end.check());
     }
 
     #[test]

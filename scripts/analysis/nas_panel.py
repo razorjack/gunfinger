@@ -96,7 +96,38 @@ DESIGNS = {
                        'beatmatched--6db', 'pink-noise-snr-0db', 'speed+5pct'],
         'speeds': [-4.0],
     },
+    # Session 124 (brief 124, step 3): a needle skip and a cue jump at a
+    # place drawn for each excerpt (`drawn_breaks`), beside the intact
+    # play, at one speed below 1 and one above.
+    's124': {
+        'conditions': ['control', 'skip2s-drawn', 'cue-drawn'],
+        'speeds': [-3.0, 3.0],
+        # A cue jump of 64 beats forward from 26 s needs 52 s of render.
+        'min_length': 180.0,
+        'drawn_breaks': True,
+    },
 }
+
+BEAT = 60.0 / 174.0
+
+
+def drawn_breaks(seed, excerpts):
+    """Each excerpt's own needle skip and cue jump (brief 124), from a
+    generator of their own seeded by the panel's seed, so that the
+    excerpts are drawn as without them: each break at a place uniform in
+    4-26 s (to a millisecond), the skip 2 s forward or back, the cue jump
+    forward or back by 4-64 beats, a jump back no longer than the play
+    before it."""
+    rng = random.Random(f'breaks-{seed}')
+    for e in excerpts:
+        skip_at = round(rng.uniform(4.0, 26.0), 3)
+        skip = 2.0 if rng.random() < 0.5 else -2.0
+        cue_at = round(rng.uniform(4.0, 26.0), 3)
+        forward = rng.random() < 0.5
+        most = 64 if forward else min(64, math.floor(cue_at / BEAT))
+        beats = rng.randint(4, most)
+        e['breaks'] = {'skip': {'at': skip_at, 'seconds': skip},
+                       'cue': {'at': cue_at, 'beats': beats if forward else -beats}}
 
 
 def own_speed(condition):
@@ -284,6 +315,8 @@ def cmd_draw(args, pilot=False):
     excerpts, excluded = draw(args.seed, sizes, lengths, of, members, exposed, related,
                               ineligible, set(lengths), pilot=pilot,
                               min_length=design.get('min_length', MIN_LENGTH))
+    if design.get('drawn_breaks'):
+        drawn_breaks(args.seed, excerpts)
     name = f"{args.design}-{'pilot' if pilot else 'panel'}-seed-{args.seed}"
     panel = {
         'name': name,

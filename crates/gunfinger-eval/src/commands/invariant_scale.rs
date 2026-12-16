@@ -689,7 +689,14 @@ fn panel_on_ladder(
         let audio = decode(&render.path, profile.sample_rate, Excerpt::default())
             .map_err(|error| error.to_string())?;
         let started = Instant::now();
-        let detections = matching.search(&index, &audio.samples, &profile, &rungs, 1);
+        let detections = crate::ladder_lines::search(
+            matching,
+            &index,
+            &audio.samples,
+            &profile,
+            &rungs,
+            &render.path.display().to_string(),
+        );
         let seconds = started.elapsed().as_secs_f64();
         let detections = detections
             .iter()

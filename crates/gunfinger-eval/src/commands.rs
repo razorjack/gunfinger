@@ -514,6 +514,23 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
+    if harness.search.ladder_lines.is_some() {
+        let lined = match command {
+            Command::InvariantNas(args) => matches!(
+                args.run,
+                invariant_scale::Run::Panel {
+                    ladder_index: Some(_),
+                    ..
+                }
+            ),
+            _ => false,
+        };
+        if !lined || !harness.search.matching.gap_search().is_off() {
+            return Err(String::from(
+                "--ladder-lines needs invariant-nas panel with --ladder-index, and no search over the gaps",
+            ));
+        }
+    }
     if harness.search.pool_breaks {
         let pooling = match command {
             Command::InvariantNas(args) => matches!(
@@ -747,6 +764,9 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     if harness.search.pool_breaks {
         crate::pool_breaks::enable();
     }
+    if let Some(path) = &harness.search.ladder_lines {
+        crate::ladder_lines::open(path)?;
+    }
     if let Some(path) = &harness.search.stretches {
         crate::stretches::open_stretches(path)?;
     }
@@ -813,6 +833,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     )?;
     crate::chain_windows::finish()?;
     crate::break_lines::finish()?;
+    crate::ladder_lines::finish()?;
     crate::stretches::finish()
 }
 
