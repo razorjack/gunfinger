@@ -219,9 +219,10 @@ Your final message: the headroom in step 1, the rule as built, each bar and its 
 
 ## Running now
 
-- Done: the pilot (`work/s116/pilot.sh`, 02:57-03:22) and the identity
-  check (`work/s116/identity.sh`).
-- 03:26: `tmux` session `s116-render` (`STAGE=render
-  work/s116/panel.sh`, the registered panel's renders) and `s116-dev`
-  (`work/s116/dev.sh`, the development mixes with quota 40); logs in
-  `work/s116/logs/`, the queue in `work/s116/logs/queue.log`.
+- Done: the pilot, the identity check, the renders and the development
+  mixes (`work/s116/dev.sh`, 03:26-03:41).
+- 03:50: `tmux` session `s116-panel` (`STAGE=search work/s116/panel.sh`,
+  the registered panel): `panel-q40` and `panel-v1` at once under
+  `nas-slot.sh`, then `panel-ladder`; logs in `work/s116/logs/`, the
+  queue in `work/s116/logs/queue.log`. Then score with
+  `breaks.py score` (reports under `work/s116/panel/reports/`).
