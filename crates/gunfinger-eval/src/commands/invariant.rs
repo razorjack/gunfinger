@@ -28,6 +28,18 @@ pub struct InvariantStoreArgs {
     /// those left out, and decode nothing; fails when any is left out.
     #[arg(long, requires = "sources_from")]
     pub list: bool,
+    /// With --sources-from: decode these files first (a text file of paths
+    /// below the library's root, one per line), then the others in an
+    /// order shuffled with --order-seed, so that a store stopped early
+    /// holds what a panel needs (brief 121). This orders the queue only:
+    /// with several jobs a slow listed file can still be decoding when
+    /// later files are written. The records do not depend on the order.
+    #[arg(long, requires = "sources_from", value_name = "FILE")]
+    pub first: Option<PathBuf>,
+    /// With --sources-from: decode the files --first leaves in an order
+    /// shuffled with this seed instead of path order.
+    #[arg(long, requires = "sources_from", value_name = "SEED")]
+    pub order_seed: Option<u64>,
 }
 
 #[derive(clap::Args)]
@@ -100,6 +112,56 @@ pub struct QueryCostArgs {
     pub queries: usize,
 }
 
+/// Puts the files `--first` lists first, in its order, and shuffles the
+/// others with `--order-seed` (kept in the store's order without it).
+fn order_sources(
+    assets: &mut Vec<gunfinger_core::library::Asset>,
+    args: &InvariantStoreArgs,
+) -> Result<(), String> {
+    let first: Vec<String> = match &args.first {
+        Some(path) => std::fs::read_to_string(path)
+            .map_err(|error| format!("{}: {error}", path.display()))?
+            .lines()
+            .filter(|line| !line.is_empty())
+            .map(str::to_owned)
+            .collect(),
+        None => Vec::new(),
+    };
+    let mut rest = std::mem::take(assets);
+    let mut ordered = Vec::with_capacity(rest.len());
+    let mut unmatched = Vec::new();
+    for path in &first {
+        match rest.iter().position(|asset| &asset.path == path) {
+            Some(at) => ordered.push(rest.swap_remove(at)),
+            None => unmatched.push(path),
+        }
+    }
+    if let Some(path) = unmatched.first() {
+        eprintln!(
+            "{} files --first lists are not among the store's sources, such as `{path}`",
+            unmatched.len()
+        );
+    }
+    rest.sort_by(|a, b| a.path.cmp(&b.path));
+    if let Some(seed) = args.order_seed {
+        crate::rng::Rng::new(seed).shuffle(&mut rest);
+    }
+    eprintln!(
+        "{} of {} listed files first, then {} in {}",
+        ordered.len(),
+        first.len(),
+        rest.len(),
+        if args.order_seed.is_some() {
+            "a seeded order"
+        } else {
+            "path order"
+        }
+    );
+    ordered.extend(rest);
+    *assets = ordered;
+    Ok(())
+}
+
 pub fn invariant_store(
     harness: &Harness,
     jobs: usize,
@@ -114,7 +176,10 @@ pub fn invariant_store(
         )?,
         Some(dir) => {
             let ladder = invariant::existing_store(dir)?;
-            let sources = invariant::ladder_sources(&ladder, jobs)?;
+            let mut sources = invariant::ladder_sources(&ladder, jobs)?;
+            if args.first.is_some() || args.order_seed.is_some() {
+                order_sources(&mut sources.library.assets, args)?;
+            }
             if args.list {
                 return list(&sources);
             }

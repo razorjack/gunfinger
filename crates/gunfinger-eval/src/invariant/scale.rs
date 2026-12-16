@@ -49,7 +49,14 @@ impl Collection {
     /// indexed files must be event points of the chosen profile's front end
     /// (`check_front_end`; a refined profile's store is its own, brief 115). The map of copies is read from
     /// `reports_of(work, name)`.
-    pub fn open(ladder_dir: &Path, store_dir: &Path, work: &Path) -> Result<Collection, String> {
+    /// With `limit` (paths below the collection's root) only those files
+    /// are indexed (brief 121).
+    pub fn open(
+        ladder_dir: &Path,
+        store_dir: &Path,
+        work: &Path,
+        limit: Option<&BTreeSet<String>>,
+    ) -> Result<Collection, String> {
         let ladder = super::existing_store(ladder_dir)?;
         let store = super::existing_store(store_dir)?;
         let name = ladder_dir
@@ -64,16 +71,41 @@ impl Collection {
         let indexed: Vec<Asset> = files
             .iter()
             .filter(|asset| !stood_for.contains(&asset.path))
+            .filter(|asset| limit.is_none_or(|limit| limit.contains(&asset.path)))
             .cloned()
             .collect();
+        if let Some(limit) = limit
+            && limit.len() != indexed.len()
+        {
+            return Err(format!(
+                "{} of the {} files listed by --collection-files are not among the collection's indexed files",
+                limit.len() - indexed.len(),
+                limit.len()
+            ));
+        }
         check_front_end(&store, &indexed, &variant::profile().id())?;
-        Ok(Collection {
+        let collection = Collection {
             name,
             ladder,
             store,
             files,
             indexed,
-        })
+        };
+        // Every listed file must have a current record, so that two
+        // systems limited to one list index the same files (`build` skips
+        // a file without one).
+        if let Some(limit) = limit {
+            let current = collection.indexed_lengths()?.len();
+            if current != limit.len() {
+                return Err(format!(
+                    "{} of the {} files listed by --collection-files have no current record of the chosen front end in {}",
+                    limit.len() - current,
+                    limit.len(),
+                    store_dir.display()
+                ));
+            }
+        }
+        Ok(collection)
     }
 
     /// The clusters of the corpus recordings with the collection's rips of
@@ -254,6 +286,25 @@ pub fn build(
         build_seconds: started.elapsed().as_secs_f64(),
         missing,
     })
+}
+
+/// The files of a list `invariant-nas files --out` wrote, as paths below
+/// the collection's root.
+pub fn listed_files(path: &Path) -> Result<BTreeSet<String>, String> {
+    let text =
+        std::fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))?;
+    let listed: Vec<serde_json::Value> =
+        serde_json::from_str(&text).map_err(|error| format!("{}: {error}", path.display()))?;
+    listed
+        .iter()
+        .map(|file| {
+            file["asset"]
+                .as_str()
+                .and_then(|asset| asset.strip_prefix(OTHER_LIBRARY_PREFIX))
+                .map(str::to_owned)
+                .ok_or_else(|| format!("{}: an entry without a collection path", path.display()))
+        })
+        .collect()
 }
 
 fn prefixed(path: &str) -> String {

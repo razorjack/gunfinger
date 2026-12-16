@@ -372,6 +372,13 @@ def cmd_score(args):
         systems[name] = rows_of(panel, report, chains, args.quota, args.own, ctx)
         reports[name] = report
     base, cand = systems['base'], systems['candidate']
+    # A collection limited with --collection-files writes below
+    # collection-files-<count>-<digest of the paths> (brief 121): both
+    # reports must come from one list, or both from the whole collection.
+    limits = [[part for part in os.path.normpath(path).split(os.sep) if part.startswith('collection-files-')]
+              for path, _ in (args.base, args.candidate)]
+    if limits[0] != limits[1]:
+        sys.exit(f'the two reports index other lists of files: {limits[0]} against {limits[1]}')
     if sorted(base) != sorted(cand):
         sys.exit('the two reports hold other queries')
     if (reports['base']['audit'] != reports['candidate']['audit']
@@ -391,6 +398,7 @@ def cmd_score(args):
                      for arm in ('present', 'absent', 'relatives')},
         'queries': {part: len(keys) for part, keys in keys_by.items()},
         'audit': {name: r['audit'] for name, r in reports.items()},
+        'collection_files': limits[0][0] if limits[0] else None,
         'tables': tables(base, cand, keys_by, RULES),
         'bars': {rule: bars(base, cand, keys_by, rule) for rule in RULES} if args.registered else None,
         'seconds_per_query': {name: {arm: seconds(rows, keys_by[arm]) for arm in ('present', 'absent', 'relatives')}
