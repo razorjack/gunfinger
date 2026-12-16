@@ -17,9 +17,11 @@ Updated as work completes. `[x]` done and committed, `[~]` in progress,
 - [x] 2. The second pass (`invariant::second`), its panel option, the
   partner's own arm; tests; review (Codex `gpt-6.2-sol`, high) and
   fixes
-- [~] 3. Registration (0621) with the panel, the scorer reviewed (Codex), committed; then
-  the scored runs at NAS scale and their outcome
-- [ ] 4. Generated mixes and the development mixes (as time allows)
+- [x] 3. Registration (0621) with the panel, the scorer reviewed (Codex), committed; then
+  the scored runs at NAS scale and their outcome (0622: the base
+  fails B1-B2, version 1 passes; the variant leaves the tree)
+- [~] 4. The three development mixes at NAS scale (`scan
+  --second-record`, reviewed); generated mixes not run (brief D10, D11)
 - [ ] Write-up: experiments, design note section 30, roadmap, notes,
   status, decisions queue if needed; numbers check (review)
 - [ ] WORK-DONE

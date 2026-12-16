@@ -6,16 +6,13 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-use gunfinger_core::confidence::Counted;
 use gunfinger_core::decode::{Excerpt, decode};
 use gunfinger_core::index::saved;
 use gunfinger_core::indexing::load_records;
-use gunfinger_core::invariant::hash::{EventPoint, Neighbours};
-use gunfinger_core::invariant::second;
+use gunfinger_core::invariant::hash::Neighbours;
 use gunfinger_core::invariant::{self, FrontEnd};
 use gunfinger_core::parallel::map_in_order;
 use gunfinger_core::profile::Profile as LadderProfile;
-use gunfinger_core::store::PeakRecord;
 use serde::Serialize;
 
 use crate::files::write_json;
@@ -25,12 +22,10 @@ use crate::invariant::search_profile::StageProfile;
 use crate::invariant::{
     self as engine, Cost, IndexStats, InvariantScan, InvariantSweep, PROFILE, variant,
 };
-use crate::invariant::{ladder_count, second_record, specificity};
+use crate::invariant::{ladder_count, specificity};
 use crate::library_map::LibraryMap;
 use crate::manifest::load_set;
-use crate::nas_panel::{
-    self, Arm, Panel, PanelDetection, PanelQuery, PanelReport, Render, SecondPass,
-};
+use crate::nas_panel::{self, Arm, Panel, PanelDetection, PanelQuery, PanelReport, Render};
 use crate::padding::{OtherLibrary, Padding, Replay};
 use crate::sweep::{Plan, Speeds};
 
@@ -88,16 +83,7 @@ pub enum Run {
     },
     /// A set's mix searched on the whole index and scored against its
     /// manifest, with the census of its hits.
-    Scan {
-        set: String,
-        /// Opt-in (brief 120): the scan's search, then one second pass
-        /// for each confident detection (`invariant::second`), scored with
-        /// the first pass as one list of answers beside the first pass
-        /// alone (`scan-<set>-second-record.json`, in place of the scan's
-        /// report).
-        #[arg(long)]
-        second_record: bool,
-    },
+    Scan { set: String },
     /// How specific the hash is over the index's postings: the values
     /// used, how full the fullest are, the entropy in bits
     /// (`hash-specificity.json`; brief 96). With --ladder-index, the same
@@ -139,12 +125,6 @@ pub enum Run {
         /// lists them.
         #[arg(long, value_delimiter = ',', value_name = "NAMES")]
         conditions: Vec<String>,
-        /// Opt-in (brief 120): after each query's search, one second pass
-        /// for each confident detection, without its record's event
-        /// points (`invariant::second`), each scored by itself under the
-        /// rule and listed apart in the query. The invariant engine only.
-        #[arg(long, conflicts_with = "ladder_index")]
-        second_record: bool,
     },
     /// Seconds per 30 s query, one query at a time: the analysis on one
     /// thread, the search on one thread and on every job.
@@ -311,19 +291,9 @@ pub fn invariant_nas(
             print_census("held-out queries", &report.census.held_out);
             print_missing(&report.missing);
         }
-        Run::Scan { set, second_record } => {
-            if *second_record && (harness.search.ladder_count || crate::stretches::in_use()) {
-                return Err(String::from(
-                    "scan --second-record searches the whole recording without counting the ladder's pairs: leave out --ladder-count, --stretches and --search-work",
-                ));
-            }
+        Run::Scan { set } => {
             let built = scale::build(&corpus, &collection, &Default::default(), jobs)?;
-            let corpus = if *second_record {
-                corpus
-            } else {
-                drop(corpus);
-                Vec::new()
-            };
+            drop(corpus);
             let clusters = collection.clusters(work)?;
             let scoring = engine::Scoring {
                 referable: &collection.referable(&library),
@@ -333,33 +303,6 @@ pub fn invariant_nas(
             let search = search_options(args, &built.index);
             let loaded = load_set(&harness.sets(), set, scoring.referable)
                 .map_err(|problems| problems.join("; "))?;
-            if *second_record {
-                let report = second_record::scan(
-                    &loaded,
-                    set,
-                    &built.index,
-                    &search,
-                    &scoring,
-                    (&corpus, &collection),
-                    jobs,
-                )?;
-                write_json(
-                    &reports.join(format!("scan-{set}-second-record.json")),
-                    &report,
-                )?;
-                println!(
-                    "{set}: identified {} then {} of {}, wrong {} then {}; two tracks at once {:.0} s then {:.0} s; {} second passes",
-                    report.first.identified,
-                    report.union.identified,
-                    report.first.referenced,
-                    report.first.wrong,
-                    report.union.wrong,
-                    report.two_tracks_seconds_first,
-                    report.two_tracks_seconds_union,
-                    report.passes.len()
-                );
-                return Ok(());
-            }
             let scan = engine::scan_on(
                 &loaded,
                 set,
@@ -406,7 +349,6 @@ pub fn invariant_nas(
             ladder_index,
             render_only,
             conditions,
-            second_record,
         } => {
             let panel_sha256 = crate::digest::of_file(panel)?;
             let panel = Panel::load(panel)?;
@@ -439,8 +381,8 @@ pub fn invariant_nas(
             let report = match ladder_index {
                 None => {
                     let built = scale::build(&corpus, &collection, &panel.excluded, jobs)?;
-                    let records = second_record.then_some((corpus.as_slice(), &collection));
-                    panel_on_invariant(args, &panel, &renders, &indexed, &built, records, jobs)?
+                    drop(corpus);
+                    panel_on_invariant(args, &panel, &renders, &indexed, &built, jobs)?
                 }
                 Some(saved) => {
                     drop(corpus);
@@ -458,10 +400,9 @@ pub fn invariant_nas(
             };
             // A search of part of the conditions gets its own name, so that
             // it never replaces the report of the whole panel.
-            let second_part = if *second_record { "-second-record" } else { "" };
             let file = match conditions.len() {
-                0 => format!("panel-{}{second_part}.json", panel.name),
-                count => format!("panel-{}-{count}-conditions{second_part}.json", panel.name),
+                0 => format!("panel-{}.json", panel.name),
+                count => format!("panel-{}-{count}-conditions.json", panel.name),
             };
             let path = match ladder_index {
                 None => reports.join(file),
@@ -605,14 +546,12 @@ pub fn invariant_nas(
 /// The panel searched by the invariant engine on `built`, each render
 /// analysed and searched on one thread, its chains written to
 /// `--chain-windows`'s lines under the render's path.
-#[allow(clippy::too_many_arguments)]
 fn panel_on_invariant(
     args: &InvariantNasArgs,
     panel: &Panel,
     renders: &[&Render],
     indexed: &BTreeSet<String>,
     built: &scale::Built,
-    second_record: Option<(&[PeakRecord], &Collection)>,
     jobs: usize,
 ) -> Result<PanelReport, String> {
     if let Some(first) = built.missing.first() {
@@ -635,86 +574,28 @@ fn panel_on_invariant(
         let audio = decode(&render.path, PROFILE.sample_rate, Excerpt::default())
             .map_err(|error| error.to_string())?;
         let started = Instant::now();
-        let mut traced_windows = Vec::new();
-        let mut events = Vec::new();
         let detections = crate::chain_windows::labelled(&render.path, || {
-            events = front_end.events(&audio.samples, 1);
+            let events = front_end.events(&audio.samples, 1);
             let fingerprints = invariant::fingerprints(&events, &profile);
-            let traced = invariant::search_traced(index, &fingerprints, &profile, &search, 1);
-            if second_record.is_some() {
-                traced_windows = traced.iter().map(|(_, windows)| windows.clone()).collect();
-            }
-            crate::chain_windows::record(index.assets(), profile.hash.quota, traced)
+            crate::chain_windows::record(
+                index.assets(),
+                profile.hash.quota,
+                invariant::search_traced(index, &fingerprints, &profile, &search, 1),
+            )
         });
-        let first_seconds = started.elapsed().as_secs_f64();
-        let second_passes = match second_record {
-            None => Vec::new(),
-            Some((corpus, collection)) => {
-                let points: Vec<EventPoint> = events.iter().map(EventPoint::from).collect();
-                detections
-                    .iter()
-                    .zip(&traced_windows)
-                    .filter(|(detection, _)| detection.evidence.is_confident())
-                    .map(|(detection, windows)| {
-                        let path = &index.asset(detection.asset).path;
-                        let stored = scale::points_of(corpus, collection, path)?;
-                        let first = second::First {
-                            asset: detection.asset,
-                            points: &stored,
-                            windows,
-                        };
-                        let pass = second::search(index, &points, &first, &profile, &search, 1);
-                        Ok(SecondPass {
-                            first: path.clone(),
-                            marked_points: pass.marked_points,
-                            query_points: points.len(),
-                            fingerprints: pass.fingerprints,
-                            windows: pass.windows,
-                            detections: pass
-                                .detections
-                                .into_iter()
-                                .map(|(mut detection, windows)| {
-                                    let window_hits = windows.iter().map(|window| window.hits);
-                                    detection.evidence.counted =
-                                        Some(Counted::of(window_hits, profile.hash.quota));
-                                    PanelDetection::of(
-                                        &index.asset(detection.asset).path,
-                                        &detection,
-                                    )
-                                })
-                                .collect(),
-                        })
-                    })
-                    .collect::<Result<Vec<SecondPass>, String>>()?
-            }
-        };
         let seconds = started.elapsed().as_secs_f64();
         let detections = detections
             .iter()
             .map(|detection| PanelDetection::of(&index.asset(detection.asset).path, detection))
             .collect();
-        let mut query = PanelQuery::of(panel, render, seconds, detections);
-        if second_record.is_some() {
-            query.second_passes = second_passes;
-            query.second_record_seconds = Some(seconds - first_seconds);
-        }
-        Ok((query, seconds))
+        Ok((PanelQuery::of(panel, render, seconds, detections), seconds))
     });
     let (queries, seconds) = collected(searched)?;
-    let second_part = if second_record.is_some() {
-        "; second pass: each confident detection's record taken out (brief 120)"
-    } else {
-        ""
-    };
     Ok(PanelReport {
         panel: panel.name.clone(),
         panel_sha256: String::new(),
         engine: "invariant",
-        configuration: format!(
-            "{}; {}{second_part}",
-            variant::design_label(),
-            variant::profile_label()
-        ),
+        configuration: format!("{}; {}", variant::design_label(), variant::profile_label()),
         rule: gunfinger_core::confidence::invariant_rule().to_string(),
         rungs: None,
         conditions_searched: None,

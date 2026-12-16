@@ -624,29 +624,6 @@ pub struct PanelQuery {
     pub search_seconds: f64,
     /// Every detection, strongest first, as the search returns them.
     pub detections: Vec<PanelDetection>,
-    /// With `--second-record` (brief 120), one second pass for each
-    /// confident detection, scored by itself; `search_seconds` includes
-    /// them, and `second_record_seconds` gives their share.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub second_passes: Vec<SecondPass>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub second_record_seconds: Option<f64>,
-}
-
-/// The search of a query's event points less those of a confident
-/// detection's record (`invariant::second::search`).
-#[derive(Serialize)]
-pub struct SecondPass {
-    /// The confident detection whose record was taken out.
-    pub first: String,
-    /// Query points it marked, of all the query's points.
-    pub marked_points: usize,
-    pub query_points: usize,
-    /// Fingerprints searched in the windows concerned, and the windows.
-    pub fingerprints: usize,
-    pub windows: usize,
-    /// Every detection of the pass, strongest first, under the rule.
-    pub detections: Vec<PanelDetection>,
 }
 
 #[derive(Serialize)]
@@ -695,8 +672,6 @@ impl PanelQuery {
             render: render.path.display().to_string(),
             search_seconds,
             detections,
-            second_passes: Vec::new(),
-            second_record_seconds: None,
         }
     }
 }

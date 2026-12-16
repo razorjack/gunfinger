@@ -188,3 +188,14 @@ Your final message: the bound from step 1, the design as built, each bar and its
   credited detections of two distinct clusters, so one detection
   credited to two slots does not count; the corpus records are
   released early when the option is off.
+- D13 (the outcome, 04:05). The registered primary failed B1 and B2
+  (0622); version 1, the secondary, passed all five bars. By the
+  registration and the night's rules the variant leaves the tree: the
+  core's `invariant::second`, the bound's measurement, the panel's and
+  the scan's options and `ChainWindow`'s line fields are removed; the
+  commit that holds them all is `3cb5bbe`. What stays: the panel's
+  partner of its own arm (a harness option a later session can use for
+  blends with one record left out) and `second_record_panel.py`, which
+  scores the saved reports. Version 1's pass is recorded as a lead for
+  a new registration on fresh recordings; it is not rescued on this
+  panel.

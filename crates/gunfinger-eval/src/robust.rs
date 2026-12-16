@@ -960,38 +960,17 @@ fn wow(source: &Path, start: f64, speed: f64, hz: f64) -> Result<Vec<f32>, Strin
 }
 
 /// The partner track (a file and a start) at the excerpt's tempo, its
-/// beats on the excerpt's, as a DJ beatmatches the next record
-/// (`placed_partner`).
+/// beats on the excerpt's, as a DJ beatmatches the next record. Tempos
+/// come from onset envelopes. When a tempo cannot be found, or matching
+/// would take the partner more than `PARTNER_RANGE` from its native speed,
+/// it plays at the excerpt's `speed` unmatched, as in `Blend`; stderr says
+/// so, naming the query by `label`.
 pub(crate) fn beatmatched_partner(
-    samples: &[f32],
-    partner: (&Path, f64),
-    speed: f64,
-    label: &str,
-) -> Result<Vec<f32>, String> {
-    placed_partner(samples, partner, speed, label).map(|placed| placed.samples)
-}
-
-/// A beatmatched partner's render and where it lies in its file: second
-/// `t` of the render plays the file's second `start + (skip_seconds + t)
-/// × speed`, at the render's rate (`Playback::Turntable(speed)`).
-pub(crate) struct PlacedPartner {
-    pub samples: Vec<f32>,
-    pub speed: f64,
-    pub skip_seconds: f64,
-    pub matched: bool,
-}
-
-/// `beatmatched_partner` with its place. Tempos come from onset
-/// envelopes. When a tempo cannot be found, or matching would take the
-/// partner more than `PARTNER_RANGE` from its native speed, it plays at
-/// the excerpt's `speed` unmatched, as in `Blend`; stderr says so, naming
-/// the query by `label`.
-pub(crate) fn placed_partner(
     samples: &[f32],
     (source, start): (&Path, f64),
     speed: f64,
     label: &str,
-) -> Result<PlacedPartner, String> {
+) -> Result<Vec<f32>, String> {
     let render =
         |seconds, speed| render_samples(source, start, seconds, Playback::Turntable(speed), None);
     let plain = render(EXCERPT_SECONDS, speed)?;
@@ -1012,12 +991,7 @@ pub(crate) fn placed_partner(
             |(ours, theirs)| format!("{:.1} and {:.1} bpm", 60.0 / ours, 60.0 / theirs),
         );
         eprintln!("{label}: partner not beatmatched ({tempos})");
-        return Ok(PlacedPartner {
-            samples: plain,
-            speed,
-            skip_seconds: 0.0,
-            matched: false,
-        });
+        return Ok(plain);
     };
     let longer = render(EXCERPT_SECONDS + period + 0.5, partner_speed)?;
     let lag = best_lag(
@@ -1026,12 +1000,7 @@ pub(crate) fn placed_partner(
         (period * ENVELOPE_RATE).ceil() as usize,
     );
     let skip = seconds_to_index(lag as f64 / ENVELOPE_RATE).min(longer.len());
-    Ok(PlacedPartner {
-        samples: longer[skip..].to_vec(),
-        speed: partner_speed,
-        skip_seconds: skip as f64 / f64::from(RENDER_RATE),
-        matched: true,
-    })
+    Ok(longer[skip..].to_vec())
 }
 
 /// Speech, made once per seed directory.

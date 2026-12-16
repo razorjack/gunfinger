@@ -396,6 +396,16 @@ Each session takes the first item it can do without a pending decision.
     the range against the ladder's 4 (4 shared), in 3 clusters. The
     record supports a second stage for named conditions, untested
     (design note 24).
+    *Session 120 (0620-0623):* a second pass that takes a confident
+    detection's stored event points out of the query and forms the
+    triplets again: at true places it would raise a blend's quieter
+    record by 18-51% in true hits (0620), but on 427 new recordings at
+    NAS scale, under the base, it found both records in 4 more of 200
+    equal-level blends (bar 8) and 6 of 600 (bar 10), with no
+    first-pass change and no wrong or related detection (0622). Failed;
+    the code left the tree (`3cb5bbe`). Under version 1, the secondary,
+    it passed (14 and 23), and version 1's first pass finds more of
+    each blend than the base's. Design note 30.
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14); the
     user's decision on a product use of session 107's joint rule
@@ -404,7 +414,8 @@ Each session takes the first item it can do without a pending decision.
     (0487, 0542); the Bullet Time pair by ear (0493); the six pairs of
     0512's five entries by ear, then a second absent panel from the
     ledger's unexposed clusters with those verdicts applied (0513); the three pairs of 0561's
-    group (d) by ear (0561).
+    group (d) by ear (0561); the second pass of session 120 (`3cb5bbe`)
+    registered again under version 1 on fresh recordings (0622).
 
 Demoted until new evidence addresses their recorded failures: another
 general harmonic or band-dynamics verifier, a global stereo-power front
