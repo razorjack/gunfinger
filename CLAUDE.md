@@ -113,7 +113,10 @@ anything else:
    stretches; `--stretches`, `--search-work`) and session 114's
    (`docs/brief-114.md`, `docs/session-114-checklist.md`, experiments
    0560 and up: where each engine wins on new recordings, against a
-   ladder of the same range, with the costs);
+   ladder of the same range, with the costs), session 117's
+   (`docs/brief-117.md`, `docs/session-117-checklist.md`, experiments
+   0590 and up: which triplets the reference keeps under equalisers and
+   filters; `upper-zone`, `upper-reserve-N`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

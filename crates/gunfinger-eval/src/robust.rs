@@ -60,6 +60,14 @@ const RIDE_SECONDS: f64 = 3.0;
 const WOW_DEPTH: f64 = 0.002;
 /// A high-pass at 1 kHz, as from a DJ mixer's filter.
 pub(crate) const HIGH_PASS_1K: &str = "highpass=f=1000,highpass=f=1000";
+/// A high-pass at 250 Hz, as from a DJ mixer's filter.
+pub(crate) const BASS_CUT_250: &str = "highpass=f=250,highpass=f=250";
+/// A DJ mixer's bass kill: a shelf of -26 dB. Measured on sines through
+/// FFmpeg 9.0.2: -25.8 dB at 50 Hz, -23.5 at 100, -14.8 at 200, -11.3 at
+/// 250, -4.7 at 400, -0.2 at 1 kHz (brief 117).
+pub(crate) const BASS_KILL: &str = "bass=g=-26:f=225";
+/// A low-pass at 2 kHz, as from a DJ mixer's filter.
+pub(crate) const LOW_PASS_2K: &str = "lowpass=f=2000,lowpass=f=2000";
 /// A 12 dB shelf at 100 Hz, as a DJ mixer's bass knob turned up.
 pub(crate) const BASS_BOOST: &str = "bass=g=12:f=100";
 /// FM broadcast processing: slow gain riding, fast compression, then a hard
@@ -309,8 +317,8 @@ impl Condition {
     fn filter(self) -> Option<&'static str> {
         match self {
             Condition::BassBoost => Some(BASS_BOOST),
-            Condition::BassCut => Some("highpass=f=250,highpass=f=250"),
-            Condition::LowPass2k => Some("lowpass=f=2000,lowpass=f=2000"),
+            Condition::BassCut => Some(BASS_CUT_250),
+            Condition::LowPass2k => Some(LOW_PASS_2K),
             Condition::LowPass800 => Some("lowpass=f=800,lowpass=f=800"),
             Condition::HighPass1k => Some(HIGH_PASS_1K),
             Condition::Telephone => {

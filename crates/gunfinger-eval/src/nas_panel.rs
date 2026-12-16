@@ -24,7 +24,8 @@ use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::render::{self, Encoding, Playback, Recipe, encode, limited, render_samples};
 use crate::rng::Rng;
 use crate::robust::{
-    HIGH_PASS_1K, RAMP, SKIP_SECONDS, beatmatched_partner, clipped, mixed, ramp, skip, with_noise,
+    BASS_CUT_250, BASS_KILL, BROADCAST, HIGH_PASS_1K, LOW_PASS_2K, RAMP, SKIP_SECONDS,
+    beatmatched_partner, clipped, mixed, ramp, skip, with_noise,
 };
 use crate::sweep::EXCERPT_SECONDS;
 
@@ -89,6 +90,12 @@ pub enum Condition {
     Control,
     Clipping,
     HighPass,
+    /// Brief 117's filters and the broadcast processing, `robust`'s
+    /// recipes (the bass kill is brief 117's own).
+    BassCut,
+    BassKill,
+    LowPass2k,
+    Broadcast,
     Blend {
         partner_db: i32,
     },
@@ -129,6 +136,10 @@ impl Condition {
             "control" => Some(Condition::Control),
             "clipping-12db" => Some(Condition::Clipping),
             "high-pass-1khz" => Some(Condition::HighPass),
+            "bass-cut-250hz" => Some(Condition::BassCut),
+            "bass-kill-26db" => Some(Condition::BassKill),
+            "low-pass-2khz" => Some(Condition::LowPass2k),
+            "broadcast" => Some(Condition::Broadcast),
             "pitch-ride-2pct" => Some(Condition::PitchRide),
             "needle-skip-2s" => Some(Condition::NeedleSkip),
             _ => level("blend-", "db")
@@ -147,7 +158,7 @@ impl Condition {
         };
         parsed.ok_or_else(|| {
             format!(
-                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names)"
+                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names)"
             )
         })
     }
@@ -157,6 +168,10 @@ impl Condition {
             Condition::Control => String::from("control"),
             Condition::Clipping => String::from("clipping-12db"),
             Condition::HighPass => String::from("high-pass-1khz"),
+            Condition::BassCut => String::from("bass-cut-250hz"),
+            Condition::BassKill => String::from("bass-kill-26db"),
+            Condition::LowPass2k => String::from("low-pass-2khz"),
+            Condition::Broadcast => String::from("broadcast"),
             Condition::Blend { partner_db } => format!("blend-{partner_db}db"),
             Condition::Beatmatched { partner_db } => format!("beatmatched-{partner_db}db"),
             Condition::PitchRide => String::from("pitch-ride-2pct"),
@@ -174,6 +189,18 @@ impl Condition {
             Condition::KeyLock { percent } | Condition::Turntable { percent } => {
                 Some(f64::from(percent))
             }
+            _ => None,
+        }
+    }
+
+    /// The FFmpeg filter of a filtered condition.
+    fn filter(self) -> Option<&'static str> {
+        match self {
+            Condition::HighPass => Some(HIGH_PASS_1K),
+            Condition::BassCut => Some(BASS_CUT_250),
+            Condition::BassKill => Some(BASS_KILL),
+            Condition::LowPass2k => Some(LOW_PASS_2K),
+            Condition::Broadcast => Some(BROADCAST),
             _ => None,
         }
     }
@@ -463,8 +490,7 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
                 skip(&longer)
             }
             condition => {
-                let filter = (condition == Condition::HighPass).then_some(HIGH_PASS_1K);
-                render_samples(&main, start, EXCERPT_SECONDS, playback, filter)?
+                render_samples(&main, start, EXCERPT_SECONDS, playback, condition.filter())?
             }
         };
         let label = format!("{} {:04}", render.condition.name(), render.excerpt);
@@ -706,6 +732,10 @@ mod tests {
             "control",
             "clipping-12db",
             "high-pass-1khz",
+            "bass-cut-250hz",
+            "bass-kill-26db",
+            "low-pass-2khz",
+            "broadcast",
             "blend--6db",
             "blend-0db",
         ] {

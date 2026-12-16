@@ -8,7 +8,7 @@
 //! lies within `RATIO_WINDOW` of the query's.
 
 use super::hash::{
-    BOX_STEPS, EventPoint, HASH_BITS, RATIO_BITS, RATIO_LEVELS, Triplet, TripletHash,
+    BOX_STEPS, EventPoint, HASH_BITS, RATIO_BITS, RATIO_LEVELS, Selection, Triplet, TripletHash,
     reference_triplets,
 };
 use super::profile::Profile;
@@ -120,10 +120,10 @@ impl<'a> IntoIterator for Near<'a> {
 }
 
 pub struct Index {
-    /// The reference's quota of the design the postings were made under:
-    /// a search under another quota would read postings its own design
+    /// The reference's selection of triplets under which the postings were
+    /// made: a search under another would read postings its own design
     /// does not make.
-    quota: usize,
+    selection: Selection,
     assets: Vec<IndexedAsset>,
     /// The postings of bucket `b` are
     /// `postings[offsets[b]..offsets[b + 1]]`, ordered by ratio.
@@ -194,7 +194,13 @@ impl Index {
     /// The fingerprints per second of anchor time the reference kept
     /// (`Design::quota`) when the postings were made.
     pub fn quota(&self) -> usize {
-        self.quota
+        self.selection.quota
+    }
+
+    /// The reference's selection of triplets (`Design::selection`) when
+    /// the postings were made.
+    pub fn selection(&self) -> Selection {
+        self.selection
     }
 
     pub fn assets(&self) -> &[IndexedAsset] {
@@ -296,7 +302,7 @@ impl Builder {
             offsets[bucket] += offsets[bucket - 1];
         }
         Index {
-            quota: profile.hash.quota,
+            selection: profile.hash.selection(),
             assets,
             offsets,
             postings: filed.into_iter().map(|(_, posting)| posting).collect(),
