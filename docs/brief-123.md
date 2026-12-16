@@ -268,12 +268,25 @@ windows, scaled) and by T3, as in 0641; nothing is derived from it.
   sweeps match session 121's (D4); under A40 or T3-36 there is none. No
   bar changes; what was not run is reported as not run.
 
+- D11 (the pair's `robust` first, 06:56). Set C of the screening
+  advanced at about 2.5 recordings in 10 minutes, so `qC.sh` would have
+  started the pair's `robust` near 07:45. Pooled-3's `robust` (stopped
+  after 182 searches) gives way to the pair's in `work/s123/qD.sh`
+  (then the sweeps and mixes of the pair, pooled-3 and refined, and the
+  base's mixes); `qC.sh` keeps the identity runs after the screening and
+  then pooled-3's `robust` if time remains. Under the union pooled-3's and
+  the base's `robust` are read from session 121's runs where this
+  session's is missing (`score262.py`, `robust_of_121`; the harness's
+  levels, wrong detections counted but not listed); under A40 or T3-36
+  Q2's `robust` part is then not assessable. Changes to the scorer since
+  review 2: these missing-run paths only.
+
 ## Running now (06:55)
 
 - Commit `22cdb09` and later document commits (build `work/bin/s123-b`).
 - tmux `s123-screen`: set C of the screening (log
   `work/s123/logs/screen-C.log`; then `work/s123/additivity.md`).
-- tmux `s123-qB` and `s123-qC` (D10); logs `work/s123/logs/<arm>-<run>.log`,
+- tmux `s123-qD` and `s123-qC` (D11); logs `work/s123/logs/<arm>-<run>.log`,
   chains in `work/s123/chains/`. Score with `python3 -B
   work/s123/score262.py` from the main checkout (reviewed, D8).
 - Queue: `work/s123/logs/queue.log`. The scripts skip finished steps,
