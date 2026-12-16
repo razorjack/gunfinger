@@ -6206,6 +6206,7 @@ With build `s117-final` (commit `4f77b48`, digest in
   numbers before the final commit). No fallback was needed.
 - `s117-a` and the development screening were deleted; `s117-b` and
   `s117-final` are kept.
+
 ## Session 118
 
 Brief `docs/brief-118.md` (the session's file, decisions D1-D13),
