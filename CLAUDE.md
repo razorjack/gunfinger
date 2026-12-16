@@ -119,9 +119,11 @@ anything else:
    filters; `event-survival --before-quota`; the variants `upper-zone` and
    `upper-reserve-N` failed and were removed, commit `42ee611`),
    session 121's (`docs/brief-121.md`, `docs/session-121-checklist.md`,
-   experiments 0630 and up: why upper event points are lost, front ends
+   experiments 0630-0636: why upper event points are lost, front ends
    that sample the upper octaves otherwise; `event-survival
-   --lost-points`, `--invariant-front-end`);
+   --lost-points`, `invariant-nas --collection-files`; the front ends
+   `pooled-N` and `smoothed-B` (`--invariant-front-end`) failed and were
+   removed, commit `9cc08eb`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

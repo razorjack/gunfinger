@@ -300,7 +300,48 @@ intended base of session 119 is quota 40 under the union.
   high: seven findings; fixed: a current record of every listed file is
   required, reports are named by a digest of the list, saved ladder
   indexes are refused, `--first` keeps whitespace and names unmatched
-  lines; checked at the freeze instead: every one of the 581 files and
-  every kept relative is in the list, because `--first` orders the
+  lines; checked at the freeze instead: the list holds 577 of the 581 files
+  (the other four are NAS copies that corpus files stand for, in no
+  collection index), all 374 left-out, 150 present and 470 partner
+  files and every kept relative, because `--first` orders the
   queue only; not applicable: a source replaced while it is decoded,
   since the NAS files do not change during the run).
+- D13 (the protocol and the panel, 08:15-08:45). The protocol ended at
+  08:14 (0635): P1-P5 hold under both rules, P6 fails (103 related
+  versions named against at most 92; the base 87). The list was frozen
+  at 08:15:52 with 7,688 files and written into 0634 (`9cc08eb`,
+  committed at 08:16:59 by the shell command that then started the
+  base's search in the same second); writer B was stopped for the search. At 08:34 the thread
+  asked for both writers to stop for good: session 123 found that a
+  store of refined places on the pooled analysis serves `pooled-3`
+  alone with identical results, and the thread builds that store
+  (`work/invariant/peaks-nas-pooled-3-refined`). The panel ended at
+  08:42 (0636): N1-N3 and N6 hold, N4 (one unresolved relative) and N5
+  (strangers' weak detections) fail. `peaks-nas-pooled3` stays until
+  the panel's checks are done and may be deleted after the full-size
+  repeat.
+- D14 (the removal). By the common rule a variant that fails a bar
+  leaves the tree: `Profile::upper`, the transform's pooled and
+  smoothed analyses, `invariant/front_end.rs`, `--invariant-front-end`
+  and the `DESIGN@FRONT-END` form of `event-survival --variants` are
+  removed; `profile.rs`, `transform.rs`, `harness.rs` and `variant.rs`
+  equal `c1ae520`'s again. Commit `9cc08eb` holds the code (build
+  `s121-f` is commit `724633f`, the same front end). What stays, opt-in:
+  `event-survival --lost-points` and `--avoid`, `invariant-store
+  --first` and `--order-seed`, `invariant-nas --collection-files`, and
+  session 115's lines copied verbatim (`variant::profile()` where
+  `PROFILE` stood). The ladder's code is untouched, so no regress ran;
+  `scripts/check.sh` ran on the branch's head.
+- D15 (the final review, Codex gpt-6.2-sol, high, 08:55). Of the
+  removal: no finding (`profile.rs`, `transform.rs`, `harness.rs` and
+  `variant.rs` equal `c1ae520`'s; nothing kept depends on the removed
+  code). Of the numbers, ten findings, all taken: the design note's
+  "lost nothing" (12 and 13 single answers lost, within P4) and its and
+  0636's general claim about every alignment's hits (now scoped to the
+  panels and marked an inference); P6's split (20 new, 4 no longer;
+  pyro +4 net); 138 sweep files and the stores' 4 jobs; that `pooled-3`
+  leaves the tree rather than staying opt-in; seconds per query over
+  all queries (1.79 times) and kept apart from the sweep's processor
+  time; N1's p marked nominal; D12's 577 of 581 files; the order of
+  `9cc08eb` and the search's start (one shell command, the same
+  second); the blends' gains by rule.

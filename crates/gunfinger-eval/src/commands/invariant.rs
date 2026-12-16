@@ -65,10 +65,7 @@ pub struct EventSurvivalArgs {
     /// variant names joined by `+` (`--invariant-variant`), separated by
     /// commas. The renders then include five damages as `robust` makes
     /// them (briefs 93 and 101), and the report is
-    /// `event-survival-seed-<SEED>-variants.json`. A design may end in
-    /// `@FRONT-END`, front-end names joined by `+`
-    /// (`--invariant-front-end`, brief 121), to measure it on that front
-    /// end's event points.
+    /// `event-survival-seed-<SEED>-variants.json`.
     #[arg(long, value_delimiter = ',')]
     pub variants: Vec<String>,
     /// The speeds played: the sweep's and the half-bin speeds (`sweep`),
@@ -279,13 +276,6 @@ pub fn event_survival(
         }
         None => Vec::new(),
     };
-    let (variants, front_ends): (Vec<String>, Vec<Option<String>>) = variants
-        .iter()
-        .map(|names| match names.split_once('@') {
-            Some((design, front_end)) => (design.to_owned(), Some(front_end.to_owned())),
-            None => (names.clone(), None),
-        })
-        .unzip();
     let profiles: Vec<Profile> = if variants.is_empty() {
         vec![invariant::PROFILE]
     } else {
@@ -301,14 +291,6 @@ pub fn event_survival(
             .collect::<Result<_, _>>()?
     };
 
-    let profiles = profiles
-        .into_iter()
-        .zip(front_ends.iter().chain(std::iter::repeat(&None)))
-        .map(|(profile, front_end)| match front_end {
-            Some(names) => invariant::front_end::parse(names).map(|change| change.apply(profile)),
-            None => Ok(profile),
-        })
-        .collect::<Result<Vec<Profile>, String>>()?;
     let library = harness.library()?;
     // The ladder's records are read for the files' lengths only.
     let (records, _) = load_records(

@@ -1,0 +1,3 @@
+shared-material-seed-2026-development: played left out 250 queries, related confident 83; everything indexed: played confident 182
+shared-material-2-seed-2026-development: played left out 169 queries, related confident 20; everything indexed: played confident 125
+P6 related, panels 1 + 2: 103 (at most 92): fails

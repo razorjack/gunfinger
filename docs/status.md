@@ -1152,3 +1152,29 @@ invariant engine can get.
   bass kill and the low-pass stay in `event-survival --before-quota`; the panel
   command gains `bass-cut-250hz`, `bass-kill-26db`, `low-pass-2khz` and
   `broadcast`. No default changed.
+
+## 2026-12-16: session 121, steadier event points in the upper octaves
+
+Brief `docs/brief-121.md`, checklist `docs/session-121-checklist.md`,
+notes "Session 121"; experiments 0630-0636. On branch
+`s121-upper-octaves` from `c1ae520` (session 117's branch), one of
+tonight's sessions on how far the invariant engine can get.
+
+- Why upper points are lost (0631): the grid's phase. With the excerpt
+  half a step off the reference's grid of steps, the top octave loses
+  31% of its event points (on the grid 2%), nearly all beaten in their
+  tile by a near-equal peak whose order the sampling decides.
+- Four front ends screened at version 0's density (0632). Each step's
+  energy as the largest of three analyses (`pooled-3`) won: +45.5% true
+  hits under the high-pass, +26.6% under the bass kill; on 24 other
+  recordings +48.8% and +24.8% (0633). Longer upper atoms failed.
+- Under the 262-track protocol (0635) `pooled-3` answers 53 more
+  `robust` queries under the union with nothing wrong, but names a
+  related version on 103 shared-panel queries (bar 92, base 87):
+  fails. In a fifth of the NAS collection (0636), at the thread's
+  request, it answers 64 more damaged queries but fails on one
+  unresolved relative and on strangers' hits rising faster than the
+  right answers'.
+- `pooled-3` and `smoothed-216` left the tree (commit `9cc08eb`).
+  `event-survival --lost-points`, `invariant-store --first` and
+  `invariant-nas --collection-files` stay, opt-in. No default changed.

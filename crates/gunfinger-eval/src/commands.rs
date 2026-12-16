@@ -643,40 +643,6 @@ fn choose_invariant_variant(harness: &Harness, command: &Command) -> Result<(), 
     crate::invariant::variant::choose(design, rule, levels)
 }
 
-/// The commands that take --invariant-front-end without --engine
-/// invariant (brief 121).
-const INVARIANT_FRONT_END_COMMANDS: [&str; 4] = [
-    "invariant-stats",
-    "invariant-store",
-    "event-density",
-    "invariant-nas",
-];
-
-/// With --invariant-front-end, makes the front end it names the one this
-/// process's invariant commands use (`invariant::front_end`). A command
-/// under `--engine invariant` other than `query-cost`, and `invariant-nas`,
-/// may level detections, and a front end has no rule of its own, so they
-/// need --invariant-rule.
-fn choose_front_end(harness: &Harness, command: &Command) -> Result<(), String> {
-    let Some(names) = &harness.search.invariant_front_end else {
-        return Ok(());
-    };
-    let invariant = harness.search.engine == Engine::Invariant;
-    if !(invariant || INVARIANT_FRONT_END_COMMANDS.contains(&command.name())) {
-        return Err(format!(
-            "--invariant-front-end needs --engine invariant, or one of {}",
-            listed(&INVARIANT_FRONT_END_COMMANDS)
-        ));
-    }
-    let levels = (invariant && command.name() != "query-cost") || command.name() == "invariant-nas";
-    if levels && harness.search.invariant_rule.is_none() {
-        return Err(String::from(
-            "a front end has no rule of its own: give --invariant-rule",
-        ));
-    }
-    crate::invariant::front_end::choose(names)
-}
-
 /// `a, b and c`.
 fn listed(names: &[&str]) -> String {
     match names.split_last() {
@@ -710,7 +676,6 @@ fn choose_ladder_count(harness: &Harness, command: &Command) -> Result<(), Strin
 pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), String> {
     check_global_options(harness, &command)?;
     choose_invariant_variant(harness, &command)?;
-    choose_front_end(harness, &command)?;
     choose_ladder_count(harness, &command)?;
     if harness.search.positions {
         crate::positions::write();

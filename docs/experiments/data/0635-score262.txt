@@ -1,0 +1,30 @@
+
+== rule a58-or-t3-44
+sweep-seed-2212: base 540 cand 540 lost 0 gained 0
+sweep-seed-2212-half-bin: base 360 cand 360 lost 0 gained 0
+sweep-seed-2213: base 540 cand 540 lost 0 gained 0
+sweep-seed-2213-half-bin: base 360 cand 360 lost 0 gained 0
+robust-2214 (of 2600 indexed): base 1827 cand 1880 lost 11 gained 64
+  by condition (cand - base): aac-48k +2, beatmatched-0db +3, blend--6db +3, blend-0db +3, broadcast -3, clipping-12db +1, combined -1, echo +7, high-pass-1khz +29, low-pass-800hz +1, mp3-32k +2, pink-noise-snr-0db +2, pink-noise-snr-10db +2, telephone +1, wow-0.75hz +1
+mixes-2215 (of 152 indexed plays): base 133 cand 134 lost 1 gained 2
+P1 robust +53 (at least +15): holds
+P2 mix plays +1 (at least -2): holds
+P3 sweeps +0 (at least 0): holds
+P4 lost 12 (at most 15): holds
+P5 base: robust wrong 0, held-out 0; mixes wrong 0, held-out 0; sweeps held-out confident 0, other confident 0 (class iii 0)
+P5 cand: robust wrong 0, held-out 0; mixes wrong 0, held-out 0; sweeps held-out confident 0, other confident 0 (class iii 0)
+
+== rule 100,95
+sweep-seed-2212: base 540 cand 540 lost 0 gained 0
+sweep-seed-2212-half-bin: base 360 cand 360 lost 0 gained 0
+sweep-seed-2213: base 540 cand 540 lost 0 gained 0
+sweep-seed-2213-half-bin: base 360 cand 360 lost 0 gained 0
+robust-2214 (of 2600 indexed): base 1783 cand 1838 lost 12 gained 67
+  by condition (cand - base): aac-48k +2, beatmatched--6db +4, beatmatched-0db +2, blend--6db +2, blend-0db +4, broadcast -3, clipping-12db -1, echo +13, high-pass-1khz +23, mp3-32k +1, opus-24k +1, pink-noise-snr-0db +1, pink-noise-snr-10db +4, telephone +1, wow-0.75hz +1
+mixes-2215 (of 152 indexed plays): base 133 cand 134 lost 1 gained 2
+P1 robust +55 (at least +15): holds
+P2 mix plays +1 (at least -2): holds
+P3 sweeps +0 (at least 0): holds
+P4 lost 13 (at most 15): holds
+P5 base: robust wrong 0, held-out 0; mixes wrong 0, held-out 0; sweeps held-out confident 0, other confident 0 (class iii 0)
+P5 cand: robust wrong 0, held-out 0; mixes wrong 0, held-out 0; sweeps held-out confident 0, other confident 0 (class iii 0)
