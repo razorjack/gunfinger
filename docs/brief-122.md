@@ -169,6 +169,34 @@ follows verbatim.
   pipeline end to end (renders, chains, `pool`, `registered`) and times
   a query. It does not size the panel for power: the panel is as large
   as the time allows, and the bars were set from 0641's seen rates.
+- **D10, the first review (04:45).** Codex `gpt-6.2-sol` (high), on the
+  scripts, the brief and 0640-0642 before the registration commit. Five
+  findings, all taken: the registered scorer now checks the panel's
+  SHA-256, the run rule, the full query list and the panel's `excluded`
+  list, and refuses two configurations on different renders; B1
+  compares chain by chain (one file can have two chains on a query);
+  B1 is stated as the brief states it, any new group (d), with only the
+  relatives arm's own draw-time relations sent to B4, and a failure of
+  any bar, B4 included, leaves quota 40 on the union; the tail fit gives
+  no level below its threshold, guards ties, and 0640 says it describes
+  the pooled mix; 0640 names the Nocny Trans Vertical scan as Deadlock's
+  source (the sweeps top at 32) and 0641 no longer says that A58 keeps
+  the union's answers.
+- **D11, tonight's other panels, read after the registration (05:05).**
+  Sessions 116's (seed 2160, version 1 and quota 40) and 115's (seed
+  2150, quota 40 with ordinary event points, the `base` chains) ended
+  after 0642 was committed. They are pooled as a further seen check
+  (`work/s122/pool-tonight.json`, outputs `work/s122/derive/*-tonight.txt`)
+  and change nothing registered. Version 1's strangers there reach 40
+  (Skari - One Love, two mixes, no record) and 37 (Vince Rollin - X
+  Point found Combined Operations - Offensive). Quota 40's strongest
+  stranger with no relation in its titles reaches 33 (DJ Sappo - War
+  Declared found Sumone - Edge Of The Solar System, a -6 dB blend), and
+  the union already makes confident three unrecorded pairs of related
+  titles (Dead Limit's VIP and its halftime edit, 181.5; Mind Control's
+  VIP and original). A40T36 there gains 204 present answers (131
+  clusters) and adds 5 recorded group (d) pairs, 3 of them on present
+  or absent arms.
 
 ## The registration (written before any query of the panel is searched)
 
@@ -190,16 +218,3 @@ scored by `rule_after_listening.py registered` on the pool
   `work/s122/panel.sh` (tmux `s122-panel`, from 05:01): version 1 and quota 40 at
   once through the slots, logs `panel-v1.log`, `panel-q40.log`, queue
   `work/s122/logs/queue.log`.
-- **D10, the first review (04:45).** Codex `gpt-6.2-sol` (high), on the
-  scripts, the brief and 0640-0642 before the registration commit. Five
-  findings, all taken: the registered scorer now checks the panel's
-  SHA-256, the run rule, the full query list and the panel's `excluded`
-  list, and refuses two configurations on different renders; B1
-  compares chain by chain (one file can have two chains on a query);
-  B1 is stated as the brief states it, any new group (d), with only the
-  relatives arm's own draw-time relations sent to B4, and a failure of
-  any bar, B4 included, leaves quota 40 on the union; the tail fit gives
-  no level below its threshold, guards ties, and 0640 says it describes
-  the pooled mix; 0640 names the Nocny Trans Vertical scan as Deadlock's
-  source (the sweeps top at 32) and 0641 no longer says that A58 keeps
-  the union's answers.
