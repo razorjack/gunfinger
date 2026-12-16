@@ -107,7 +107,86 @@ Your final message: what was admitted and why, the table by family and system, e
   and 118 add nothing to the candidate (their variants failed and left
   the tree).
 
+- D2. The panel's draw: `nas_panel.py draw --design s119 --seed 2190
+  --present 150 --absent 300 --relatives 60` with
+  `work/night-2026-12-16/exposed-119.json` gave a relatives arm with 4
+  clusters that sessions 116, 120 and 122 drew into their own relatives
+  arms tonight (the night's exposure file records them as exposed by a
+  verdict only, which the relatives arm admits). Before any search, the
+  draw was made again with the same seed from
+  `work/s119/exposed-119-plus.json`: the night's file with every
+  cluster of tonight's panels on disk (`work/s115`-`work/s122`,
+  excerpts and partners) marked as exposed. Result: 150 present, 300
+  absent, 35 relatives (all the draw found), 391 files left out, 6,790
+  queries, SHA-256 `b88e23af...`; no cluster shared with any panel of
+  sessions 90-122 on disk.
+- D3. The ladder searches the present arm only (as in session 116):
+  the panel command refuses excerpts numbered out of their position, so
+  no sub-panel can hold the present and relatives arms together. The
+  ladder's errors on the relatives arm are therefore not measured; its
+  absent arm is not searched either (no bar needs it).
+- D4. Session 115's refined event points failed A1 on new recordings
+  (8 confident unresolved pairs the base does not make, under the union;
+  `work/s115/score-primary.txt`, read at 05:30, before its experiment
+  was written): not admitted. The candidate is therefore the dense query
+  at quota 40 with pooling, with session 122's rule if its bars hold.
+- D5. No separate pilot: the panel's size comes from the three scored
+  panels of tonight, now seen (116's 0582, 115's and 122's): 150 present
+  recordings give 150 queries per condition, 50% more than 116's 100,
+  and the run time fits the window (about 0.5 s per query at quota 40
+  with 12 jobs, without the second grid).
+- D6. The development mixes at NAS scale (seen) are read from saved
+  runs of the same engine code, not run again: quota 40 under the union
+  with `--chain-windows` and `--break-lines` (`work/s116/dev`, build
+  `s116-b`), version 1 under the union with chains (`work/s118/nasv1`),
+  the ladder's default matcher with `--positions` (`work/s118/nas`,
+  `s114-final`). The merged tree changes neither engine's search
+  (`regress` identical; sessions 116-120 kept their variants opt-in or
+  removed them).
+- D7. Admission (0610): pooling is admitted under the inherited reading;
+  session 122's rule A40 or T3-36 passed its own bars but makes 4 new
+  group (d) pairs that the base does not name on the same recording's
+  control (1 on its registered panel, 3 on session 115's), so under the
+  common rule (no new wrong or unresolved confident detection) it is not
+  admitted. It runs beside the candidate as the secondary R, so that
+  decisions queue item 14 gets its measurement on new recordings.
+  Refined points (115), the hash variants (117), the schedule (118) and
+  the second pass (120) failed their own bars.
+- D9. The orchestrating thread's decision (05:50), recorded here as
+  such: a detection that session 86 measured as sharing audio with the
+  played recording is a relative, not a stranger; it costs a wrong title
+  and is limited by an allowance, and it does not bar admission; a new
+  pair with no record of shared audio does. Session 122's rule is
+  therefore admitted (its four new pairs not inherited all have a
+  record, 0610), and D7's exclusion of it is replaced: the candidate is
+  pooling on quota 40's dense query under A40 or T3-36. The same chains
+  are scored under the union with pooling beside it (P), with the
+  relatives each names, since that choice is the user's. Pooling keeps
+  its registered constants (79 and 20 scaled hits).
+- D10. Review 1 (Codex `gpt-6.2-sol`, high; 05:50) found three blocking
+  points, all taken before the registration's commit: the run and
+  scoring scripts outside the repository are frozen by SHA-256
+  (`work/s119/registered-scripts.txt`) and the exact scoring command is
+  `work/s119/score.sh`; the ladder's report is bound to the present-arm
+  file's digest and every query of it, and K1b fails when unmeasured;
+  the mixes scorer requires the registered render directory, one trace
+  per mix and traces equal to the report's detections. Also taken: K3
+  counts every new pair on the absent arm (strangers decide), a pooled
+  play keeps its two spans in the mixes, same-title credits are counted
+  apart, the run scripts return each step's exit status, and 0610 says
+  that pooling passed at both quotas.
+- D8. Fresh mixes at 262 tracks need `--break-lines` with `mixes`: the
+  harness accepts it with `--engine invariant` (three lines in
+  `commands.rs`, the help and `break_lines.rs`'s note; the invariant
+  path of `mixes` already labels each search and goes through
+  `break_lines::search_traced`).
+
 ## Running now
 
-- 05:20: the release build of the merged tree (117, 118) in the
-  worktree's `target/`; the child's port of pooling in its own worktree.
+- From 05:35: `scripts/check.sh` (tmux `s119-m1-check`, log
+  `work/s119/logs/m1-check.log`) and the two regressions (tmux
+  `s119-m1-regress`, logs `m1-regress-262.log`, `m1-regress-nas.log`)
+  on build `work/bin/s119-m1` (commit `3935b4d`: 116+117+118+120).
+- From 05:36: the panel's renders (`work/s119/panel.sh`, STAGE=render,
+  build `s119-m1`, tmux `s119-render`, log `panel-render.log`).
+- The child's port of pooling in its own worktree (tmux `s119-pool`).

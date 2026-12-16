@@ -119,7 +119,8 @@ pub struct SearchOptions {
     /// Reports, detections and rules do not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub chain_windows: Option<PathBuf>,
-    /// With invariant-nas panel (without --ladder-index) or scan: also
+    /// With invariant-nas panel (without --ladder-index) or scan, or
+    /// --engine invariant with mixes: also
     /// write the lines each invariant search fits, before chaining, to
     /// PATH, one JSON line per search (`break_lines.rs`, brief 116; lines
     /// of a quarter of the quota in hits or more, of files with such

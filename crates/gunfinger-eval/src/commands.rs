@@ -501,11 +501,11 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                         ..
                     }
             ),
-            _ => false,
+            _ => invariant && name == "mixes",
         };
         if !lined {
             return Err(String::from(
-                "--break-lines needs invariant-nas scan, or panel without --ladder-index",
+                "--break-lines needs invariant-nas scan, panel without --ladder-index, or --engine invariant with mixes",
             ));
         }
         if harness.search.stretches.is_some() || harness.search.search_work.is_some() {
