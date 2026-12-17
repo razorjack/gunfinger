@@ -526,6 +526,15 @@ Each session takes the first item it can do without a pending decision.
     on a shared machine; the analysis costs about three times version
     0's in a synthetic probe. The pair is the next research front end
     (decisions queue items 12 and 17; design note 36).
+    *Session 131 (0730-0735):* the pair, frozen, on the night's other
+    tests beside R and the ladder: at 60 s it leads the ladder under
+    heavy noise only (1 of 6, as R); it closes R's high-pass deficit
+    (118 against 120) but not broadcast's (108 against 119); real pieces
+    of 30 s +9.7 points over the ladder, level with R; whole mixes level
+    (generated short plays 127 against R's 122 and the ladder's 141);
+    UnmixDB 2,835 against R's 2,795 and the ladder's 2,368; no unrelated
+    file named. The front end improves R at short damaged audio and does
+    not change what the engine is good for (design note 41).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,

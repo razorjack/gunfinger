@@ -1433,3 +1433,21 @@ changed.
   research front end (decisions queue items 12 and 17); one new
   unresolved relative pair (two files of catalogue RBDB 001) is for the
   user's ear. Notes: "Session 126" in `docs/session-notes.md`.
+
+## 2026-12-17: session 131, the pair on every test of the night
+
+- Session 126's pair (refined places on pooled-3 under R's rule), frozen,
+  run once on the material sessions 127, 128 and 130 searched with R and
+  the ladder, registered before any run (0730).
+- At 60 s it leads the ladder under heavy noise only (1 of 6 conditions,
+  as R), closes R's high-pass deficit (118 against 120) and not
+  broadcast's (108 against 119) (0731). Real pieces of 30 s: about 10
+  points over the ladder, level with R (0732). Whole mixes: every real
+  track by all three; generated short plays 127 against R's 122 and the
+  ladder's 141 (0733). UnmixDB: 2,835 against 2,795 and 2,368 (0734). No
+  unrelated file named by any system.
+- Judgment (0735): the front end improves R at short damaged audio and
+  does not change what the engine is good for; past a minute of play and
+  over whole mixes the ladder answers as often or more. Notes: "Session
+  131" in `docs/session-notes.md`.
+

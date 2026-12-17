@@ -166,3 +166,7 @@ Your final message: the primary answer, the one table, the errors, and the judgm
   the primary cells are complete there. The 90 s run is queued, UnmixDB
   runs; then the scans and the pieces (`nas.sh`). Final panel score with
   `score-panel.sh` once the 90 s reports of all three exist.
+- 07:10: every run ended with exit 0 (`work/s131/logs/queue.log`) and
+  each material is scored once (`work/s131/score/`); experiments
+  0731-0735 and the documents are written. Next: the numbers review,
+  then WORK-DONE.

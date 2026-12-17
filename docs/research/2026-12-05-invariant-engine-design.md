@@ -1597,3 +1597,33 @@ on a shared machine; the price is the analysis of audio, about three
 times version 0's in a synthetic probe (0654), and a store of its own
 (0683). All queries were 30 s excerpts. The pair is the next research front end; whether the
 research base moves to its points is the user's decision.
+
+## 41. The pair, frozen, on every test of the night (session 131)
+
+Session 126's pair (refined places on pooled-3 under R's rule) was run
+once, frozen, on the material that sessions 127, 128 and 130 had
+searched with R and the ladder: session 127's longer plays, session
+130's pieces of the three development mixes, the development mixes
+whole at the collection's size, four generated mix seeds and UnmixDB's
+open half (0730, registered before any run). The comparisons are
+paired, on the same renders or pieces, with R's and the ladder's counts
+recomputed and found equal to the other sessions' scores.
+
+At 60 s the pair leads the ladder on one of six conditions, heavy noise,
+as R does (0731): the front end does not change the 60 s picture. It
+closes R's high-pass deficit (118 against the ladder's 120, R 101) and
+leaves the broadcast deficit (108 against 119). On real pieces of 30 s
+it is about 10 points more sensitive than the ladder, as R is, and level
+with R (0732); on whole mixes all three find every real track, and on
+generated mixes the pair finds a few more short plays than R and fewer
+than the ladder (0733); on UnmixDB it adds 40 plays to R's lead (0734).
+No system names an unrelated recording; the pair's confident detections
+of other files are related versions (a VIP at 90 s, as R; two documented
+remixes or relatives in the real mixes).
+
+The front end therefore improves R at what R is good for, short damaged
+audio and heavy noise, most under the high-pass, and changes nothing
+past a minute of play or over whole mixes, where the ladder answers as
+often or more. Its price is the analysis: about twice R's CPU where
+whole mixes are analysed as queries. 0735 holds the one table and the
+judgment.

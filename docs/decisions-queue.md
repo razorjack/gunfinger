@@ -412,6 +412,15 @@ external review (`docs/research/2026-11-05-external-review.md`).
   research base's (R on `peaks-nas-pooled-3-refined`, opt-in, no default
   changes); the refined stores of item 12's earlier note may then be
   kept as the pair's twins or deleted (below, item 17).
+  *2026-12-17 (session 131, 0730-0735):* the pair, frozen, on the
+  night's other tests: at 60 s it leads the ladder under heavy noise
+  only, as R does; it closes R's high-pass deficit (118 against the
+  ladder's 120, R 101), not broadcast's; it is level with R on real
+  pieces and whole mixes and adds 40 plays on UnmixDB, with no unrelated
+  file named. It improves R where R is useful (short damaged audio) and
+  costs about twice R's CPU where whole mixes are analysed as queries.
+  The recommendation of session 126 stands for research; nothing
+  tonight argues for a default or a product use.
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 

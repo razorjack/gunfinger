@@ -149,6 +149,7 @@ that holds it.
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 - "Session 126" (2026-12-17): refined pooled event points against the research base at the collection's size; every bar met (+150 present answers, the absent arm unchanged), recommended as the next research front end. `this file`
+- "Session 131" (2026-12-17): the pair, frozen, on every test of the night beside R and the ladder; at 60 s it leads the ladder under noise only, closes the high-pass deficit, and does not change what the engine is good for. `this file`
 
 ## Session 70
 
@@ -7059,3 +7060,77 @@ experiments 0680-0683, design note section 36.
    ear; the pair under 0613's other conditions (rides, breaks) and on
    longer plays, where session 127 measures R; the analysis's cost
    (0654's shorter frame needs its own screening).
+
+## Session 131
+
+2026-12-17, branch `s131-pair-everywhere` from `s126-refined-pooled-nas`
+at `7962f5f` (crates equal master's `e278355`), beside sessions 127-130
+on a shared machine (load 18-37): no time here is a product timing.
+Brief `docs/brief-131.md` (the session's file, decisions D1-D7),
+checklist `docs/session-131-checklist.md`, experiments 0730-0735, design
+note section 41.
+
+### What changed
+
+- No Rust. `scripts/analysis/pair_everywhere.py` (new; `panel`,
+  `pieces`, `mixes`, `scans`, `unmixdb`, `cost`) with
+  `test_pair_everywhere.py`. It imports the scorers of sessions 127
+  (`longer_plays.py`, `composed.py`, `nas_panel.py` at `03870d1`), 128
+  (`unmixdb_r.py` at `886d5fd`) and 130 (`mix_pieces.py` at `a269081`)
+  inside its subcommands, so this branch's tests pass alone; the scores
+  ran from `work/s131/scorers/`, built by `work/s131/assemble.sh` as the
+  merged tree will hold those files (digests in
+  `work/s131/scorer-digests.txt`). After the merge it runs from
+  `scripts/analysis/` as it is.
+- Registration `168a6d0` (0730) before any run; the scorer `571ce19`
+  after review 1 and before any P2 report was opened (brief D1: the
+  runs started before the scorer's commit, a departure from the common
+  rules taken for time).
+- Review 1 (Codex `gpt-6.2-sol`, high), the scorer: eight findings, all
+  taken in code or in the write-up (D7). Review 2 (the numbers): below.
+
+### Results
+
+- 0731: at 60 s P2 leads the ladder on 1 of 6 conditions (noise); the
+  high-pass deficit closed, broadcast's not; 30, 60 and 90 s excerpts.
+- 0732: real pieces of 30 s, P2 - ladder +9.7 [+4.0, +16.3] ("more
+  sensitive"), P2 - R -1.5 [-4.4, +0.9].
+- 0733: every real track by all three; generated short plays 127, 122,
+  141 of 176 (P2, R, ladder); no wrong entry apart from P2's documented
+  remix in the Stakka scan.
+- 0734: UnmixDB 2,835, 2,795, 2,368 of 3,542 audible plays; no wrong
+  entry.
+- 0735: the one table and the judgment: the front end improves R at
+  short damaged audio and does not change what the engine is good for.
+
+### Question for listening (none answered by agents)
+
+1. `second-library/__youtube_archivists/dfect-dnb/Andy Skopes - Jah Jah Man.m4a`
+   played (session 127's panel, 90 s) against
+   `second-library/__youtube_archivists/rootzdnb/Andy Skopes - Jah Jah Man VIP.m4a`:
+   named confidently by P2 (4 queries, at most 121 hits) and R (3), not
+   by the ladder; no record or verdict links them. The VIP is probably
+   a different version; the identity is left open. It is not new against
+   R (session 127 meets it too).
+
+### Handoff
+
+1. Builds, both other sessions': `work/bin/s127-reg` (`4e4f6c3`) for the
+   panel, the scans, the generated mixes and UnmixDB; `work/bin/s130-a`
+   (`a826fc5`) for the pieces. No build of this branch; the crates are
+   unchanged, so no regress was needed.
+2. Stores, only read: `work/invariant/peaks-262-pooled-3-refined`,
+   `peaks-nas-pooled-3-refined`, `peaks-262`, `peaks-nas`, the ladder's
+   NAS store and saved index. Written: `work/s131/unmix/store-p2` (P2's
+   store of UnmixDB's open half, 2.1 MiB).
+3. Data: `work/s131/` (queues `run.sh`, `nas.sh`, `small.sh`; scoring
+   `score-panel.sh`, `score-mixes.sh`, `score-rest.sh`,
+   `score-unmixdb.sh`; logs in `logs/`, scores in `score/`; copied
+   panel files in `panel-files/`, kept out of the ledger's path because
+   they are session 127's and 128's draws). Reflink copies of session
+   127's panel renders (`panel/nas-panel`, 3.7 GiB apparent, shared
+   extents) and of the generated mixes (`mixes/mixes`) can be deleted
+   after the merge; the scores read only the reports, chains and the
+   source renders' digests.
+4. Open for the user: decisions queue item 12 (whether the research
+   base moves to the pair's points); the pair above by ear.
