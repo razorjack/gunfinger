@@ -1416,3 +1416,22 @@ changed.
 - The user knows of no own mix with a remembered skip. Some of the NAS's
   live sets may be searched for the ladder's pooling in the future, not
   in the night of 2026-12-17 (decisions queue items 6 and 18).
+
+## 2026-12-17: session 130, seconds of a real mix each engine needs
+
+Brief `docs/brief-130.md`, checklist `docs/session-130-checklist.md`,
+notes "Session 130"; experiments 0720-0724. On branch
+`s130-seconds-of-real-mix`.
+
+- The three development mixes (seen) cut into 2,317 pieces of 10-90 s
+  and each searched at NAS scale by R, the ladder and version 1 on the
+  same samples (`invariant-nas pieces`).
+- Registered primary (0720, 0721): at 30 s R answers 185 of 196
+  one-track pieces, the ladder 163: +11.2 points [+5.0, +18.1], R the
+  more sensitive. Level from 60 s; nothing confident below 30 s for
+  either; no confident wrong file (0722).
+- The lead is the rule's: the ladder holds the right file in its
+  misses at 91-239 hits against 240, and at 15-20 s its strongest file
+  is right as often as R's. R's search costs a third of the ladder's
+  (0723). No default and no decision changed (0724).
+

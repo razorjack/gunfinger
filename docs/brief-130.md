@@ -154,3 +154,6 @@ Your final message: the curve, the primary answer, the errors, the cost and the 
   does not run it. The pieces themselves are not files: `invariant-nas
   pieces` cuts them from the decoded mixes at every run, so the plan and
   the mixes are all a later run needs.
+- 05:03-06:07: the registered runs ended (R 15 min, the ladder 38
+  min, version 1 11 min; all exit 0). Scored at 06:00 and 06:08;
+  experiments 0721-0724 written in order.

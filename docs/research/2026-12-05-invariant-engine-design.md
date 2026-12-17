@@ -1565,3 +1565,29 @@ The gain across breaks belongs to the pooling, which is a way to accept
 evidence that both engines have, and the invariant engine's midpoint
 lead in 0613 is not an advantage of its hashes. Pooling stays opt-in in
 both engines; adopting it for the ladder is the user's decision.
+
+## 40. Seconds of a real mix each engine needs (session 130)
+
+Every condition on which the invariant engine led was measured on
+synthetic damage, and session 127 found the lead there at 30 s and gone
+at 60 s except under heavy noise. Session 130 asked the same of real
+mixing: the three development mixes (seen) were cut into pieces of 10
+to 90 s at 331 common starts, and each piece was searched as a query of
+its own at NAS scale by R (quota 40 under A40 or T3-36), the ladder and
+version 1, on identical samples (`invariant-nas pieces`, 0720).
+
+On one-track pieces of 30 s R answers 185 of 196 and the ladder 163,
++11.2 points [+5.0, +18.1] over 37 tracks; at 45 s the difference is
+inconclusive and from 60 s there is none (0721). Neither engine names a
+wrong or unresolved file confidently on 24.8 h of pieces (0722). The
+lead belongs to the rule: where only R answers, the ladder already
+holds the right file in 3 windows at 91-239 hits against its 240, and at
+15-20 s the ladder's strongest file is right as often as R's or more.
+Below 30 s neither engine is ever confident, because both rules count 3
+windows of 10 s. R's search costs a third of the ladder's per hour of
+audio (234 against 732 s, version 1 155 s) at about twice the memory
+(0723). UnmixDB's plays all last about 25 s audible, so it cannot test
+the length statement (0723). The invariant engine is the better choice
+for pieces of about 30 s at the confident level and the cheaper search
+where both answer; it is not shown to be better for a few seconds or for
+whole mixes (0724).

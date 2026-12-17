@@ -148,6 +148,7 @@ that holds it.
 - "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 recordings (772 never queried), version 1 keeps the union at its strangers. `this file`
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
+- "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, level from 60 s, neither confident below 30 s, at a third of the ladder's search. `this file`
 
 ## Session 70
 
@@ -6976,3 +6977,55 @@ committed in `bb6fe7a` before any scored query.
   product); a registered test of it on real mixes; the ladder's misses
   at 9-13 and 17-21 s, where one side likely holds a single window (a second
   grid of windows was never tested on the ladder).
+
+## Session 130
+
+Brief `docs/brief-130.md` (the session's file, decisions D1-D8, the
+running log), checklist `docs/session-130-checklist.md`, experiments
+0720-0724, design note section 40. On branch `s130-seconds-of-real-mix`
+from master at `e278355`; registration committed in `a269081` before
+any scored search.
+
+- **Code.** `invariant-nas pieces --plan FILE [--ladder-index FILE]`
+  (`crates/gunfinger-eval/src/pieces.rs`): each mix of a plan decoded
+  once at 8 kHz, every piece cut from those samples by rounded sample
+  index and searched as a query of its own on the whole index, by the
+  invariant engine (any variant and rule the global options name) or
+  by the ladder's matcher on its saved index read by its provenance,
+  nothing left out; each piece's SHA-256 of samples in the report.
+  Outside that file: the subcommand's arm in
+  `commands/invariant_scale.rs` and `mod pieces;` in `main.rs`. No
+  `--chain-windows` for `pieces` (`commands.rs` untouched). The ladder's
+  and the invariant engine's search code are unchanged, so no regression
+  was run for this branch. `scripts/analysis/mix_pieces.py`: `plan`,
+  `score`, `levels`, `unmixdb`.
+- **Checks.** `cargo fmt --check`, clippy `-D warnings` on
+  `gunfinger-eval` (all targets) and its tests are green (see the
+  checklist). `scripts/check.sh` is left to the merging session.
+- **Build.** `work/bin/s130-a` (`a826fc5`, the registered runs); the
+  pilot's `work/bin/s130-pilot` differs only by the plan-name check.
+- **Data** (kept for session 131, D8). Plan
+  `work/s130/plan/mix-pieces-seed-2300.json` (SHA-256 in 0720); reports
+  `work/s130/{r,ladder,v1}/reports/.../pieces-mix-pieces-seed-2300.json`;
+  scores `work/s130/score.json` and `.txt` (R, the ladder, version 1),
+  `work/s130/score-r-ladder.json` (the first scoring, the same primary);
+  `work/s130/levels.json`; the pilot under `work/s130/pilot/`; scripts
+  `pilot.sh`, `runs.sh`, logs in `work/s130/logs/`. The pieces are not
+  files: a later run needs only the plan and the mixes. Another engine
+  reads them with `invariant-nas pieces --plan` and its own
+  `--invariant-*` options in a scratch `--work`, then `mix_pieces.py
+  score` (its `EXPECTED` names each system's configuration).
+- **Reviews.** Codex `gpt-6.2-sol` at high effort for the code and the
+  scorer before `a826fc5` (findings taken: D6), and for the experiments'
+  numbers before the final commit.
+- **Result.** At 30 s R answers 185 of 196 one-track pieces, the
+  ladder 163, version 1 174; equal from 60 s; nothing confident below
+  30 s; no confident wrong or unresolved file. The ladder's 30 s misses
+  hold the right file at 91-239 hits under its 240. Search per hour of
+  audio: the ladder 732 s, R 234 s, version 1 155 s (indicative).
+- **Open.** Whether the ladder's confident threshold could ask less of
+  3 windows without new wrong answers (a NAS-scale null, never lowered
+  on a strongest-false figure alone, `docs/session-rules.md`); a rule
+  for fewer than 3 windows, for either engine, if recognition of a few
+  seconds becomes a use; real recordings of a different style.
+

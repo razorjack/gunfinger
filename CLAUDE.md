@@ -152,7 +152,10 @@ anything else:
    session 124's (`docs/brief-124.md`, `docs/session-124-checklist.md`,
    experiments 0660 and up: the same pooling across a break for the
    ladder, breaks placed at random; `--ladder-lines`,
-   `scripts/analysis/matched_pooling.py`);
+   `scripts/analysis/matched_pooling.py`), session 130's
+   (`docs/brief-130.md`, `docs/session-130-checklist.md`, experiments
+   0720 and up: how many seconds of a real mix each engine needs;
+   `invariant-nas pieces`, `scripts/analysis/mix_pieces.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
