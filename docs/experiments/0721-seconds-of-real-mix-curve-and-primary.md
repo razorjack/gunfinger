@@ -21,3 +21,5 @@ Pieces right, confident level, `one` pieces, matched starts (of 130 starts whose
 **Transitions** (pieces that reach a transition's margin): right at 30 / 45 / 60 / 90 s: R 68 / 122 / 143 / 186 of 131 / 153 / 167 / 199, the ladder 60 / 107 / 136 / 184; two or more tracks named on 1 / 4 / 8 / 33 and 0 / 3 / 5 / 28.
 
 **Unjudged share:** 18% of Stakka, 32% of razorjack and 36% of Nocny lies outside every referenced track's core (margins, noted blends, the ID); the primary says nothing about those stretches. **Proposed verdict lines** (13 pairs, secondary): no count changes.
+
+**Note (2026-12-17, session 132, 0741).** The registered reading holds at the engines' own rules only. With the ladder at R's count of related versions on the shared panels (131 hits in 3 windows), the one-track pieces of 30 s give the ladder 188 and R 185 (-1.5 points [-6.0, +2.5]); with R raised to the ladder's count, R 180 against 163 (+8.7 [+2.3, +15.5]). At the ladder's 131 its strongest unrelated file on NAS absent arms stands above the rule (0742).

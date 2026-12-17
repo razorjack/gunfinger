@@ -149,6 +149,7 @@ that holds it.
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 - "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
+- "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names an unrelated recording on the absent arms. `this file`
 
 ## Session 70
 
@@ -7035,3 +7036,62 @@ any scored search.
   for fewer than 3 windows, for either engine, if recognition of a few
   seconds becomes a use; real recordings of a different style.
 
+
+## Session 132
+
+Brief `docs/brief-132.md` (the session's file verbatim, decisions
+D1-D6), checklist `docs/session-132-checklist.md`, experiments
+0740-0743, design note section 42; the night's rules are in
+`work/night-2026-12-17/common.md`. On branch `s132-equal-cost` from
+`s130-seconds-of-real-mix` at `135a856`. Registration committed in
+`054f5de` before any answer count at a new rule was read.
+
+- **Code.** `scripts/analysis/equal_cost.py` (`cost`, `score`,
+  `--check`) and `test_equal_cost.py` (9 tests). No Rust, no search, no
+  render, so no regression was run: the ladder's and the invariant
+  engine's code are untouched.
+- **Reviews.** Codex `gpt-6.2-sol` at high effort: review 1 of the
+  scorer, the tests and 0740 before `054f5de` (six findings, all taken:
+  brief D6); review 2 of the experiments' numbers against the reports
+  before the final commit (see the brief).
+- **Data.** `work/s132/cost.json` (SHA-256 `1abefb97...`, pinned in the
+  scorer), `score.json` and `.txt` (the frozen snapshot), `score-trial.*`
+  (the 13 proposed lines of 2026-12-17). Inputs: the ladder's shared
+  run `work/s91/w`, R's `work/s105/p-q40`, P2's `work/s126/p262-P2`;
+  panels of sessions 109, 119 (`panel-arms` for the ladder), 124, 127
+  (30-60 s and 90 s) and the pilots of 127 and 129; session 130's
+  pieces. To rescore: from the main checkout,
+  `python3 <worktree>/scripts/analysis/equal_cost.py score
+  work/s132/cost.json OUT [--reading trial]` (about 3 minutes).
+- **Result.** Matched points: the ladder at 131 hits in 3 windows
+  (spread 118-141 with one family left out), R at A101 or T3-93 (k +21,
+  spread +18 to +27), P2 at k +25. At the ladder's 131, R's 30 s lead
+  on session 127's panel goes from +10.9 to -2.2 [-5.8, +1.5]
+  (inconclusive, the registered primary) and on the real-mix pieces
+  from +11.2 to -1.5; the ride and heavy noise survive both points. On
+  the absent arms the lowered ladder names 6 pairs of other recordings
+  against R's 3, among them Genotype - Code Reds as Just Jungle -
+  Bassline (155 hits); R's rule separates strangers better.
+- **Not done.** A ladder rule with a per-window floor (its saved
+  detections hold no windows' hits; D2); UnmixDB at equal cost; the
+  dated notes for 0682 and 0705, which are on unmerged branches (D5:
+  written in 0743 and design note 42 for the merging session).
+
+### Questions for listening (none answered by agents)
+
+1. Genotype - Code Reds against Just Jungle - Bassline (session 109,
+   absent arm; the ladder at 138-155 hits).
+2. Rampage - Red Alert against Rampage - Countdown (session 129's seen
+   pilot, absent arm; the ladder at 147-169 hits).
+3. Gremlinz - Frankie Gunns against Gremlinz - Frankie Gunns VIP
+   (session 109, absent arm; the ladder at 132-137).
+4. The four pairs without a record on session 119's relatives arm,
+   equal-level blend (0742).
+5. DJ Rap - Spiritual Aura (Basher Remix) against its Lavery Jungle
+   Remix (session 127, present arm, 140-155 hits).
+
+### Handoff
+
+1. Decisions queue item 20 (a second ladder level) waits for the user.
+2. If the ladder's per-window lines are wanted, they must be saved on
+   the shared panels and on an answer material in the same run.
