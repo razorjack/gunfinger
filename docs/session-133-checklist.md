@@ -16,6 +16,6 @@
 - [x] The decisions queue reconciled (items 1, 5, 7, 12, 16, 17, 18, 19)
 - [x] Review 3: numbers of the final text; findings 1-15 taken (D8)
 - [x] Merge 134 (done 07:45; D9)
-- [ ] Final build `work/bin/s133-final`, `check.sh`, both `regress --strict`
+- [x] Final build `work/bin/s133-final`, `check.sh`, both `regress --strict`: green
 - [x] Cleaning of the night's render caches
-- [ ] Notes and handoff final; READY-TO-MERGE
+- [x] Notes and handoff final; READY-TO-MERGE

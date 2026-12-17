@@ -7638,8 +7638,16 @@ own. Branch `s133-merge` from master at `e278355`. Design note 43.
   `work/bin/s133-eight`): `check.sh` exit 0 and both regressions equal
   apart from timing (`eight-*.log`). After every merge: fmt, clippy `-D
   warnings` on `gunfinger-eval` and its tests (605 after 127, 610 after
-  129, 611 after 134); the analysis scripts' tests. The final state:
-  below.
+  129, 611 after 134); the analysis scripts' tests. **The final state**
+  (all nine branches; Rust as committed in `be5f2b5`, build
+  `work/bin/s133-final` from `fea2b0d`, SHA-256 `e4c78bd5...` in its
+  `commit.txt`): `scripts/check.sh` exit 0 (`final-check.log`, 611 and
+  302 tests among the rest), and `regress listening-2026-12-15-linux
+  --strict` and `listening-2026-12-15-linux-nas --strict` (with
+  `--other-peaks-dir`), each under `work/regress.lock`, every report
+  equal to its baseline's apart from timing (`final-regress-262.log`,
+  `final-regress-nas.log`). Run in full because 129's and 134's code
+  reaches the ladder's harness paths (`scan`, `shared`, the panel).
 - **The query ledger** (`docs/experiments/data/0510-query-ledger.json`):
   4,493 to 5,488 exposed clusters: 545 from session 126's panel, 180
   from session 127's and 271 from session 129's (one cluster in both 126
