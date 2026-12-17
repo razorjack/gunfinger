@@ -12,4 +12,4 @@
 - [x] Draw (seed 2260), render, R, P2, P3
 - [x] Score once; experiments 0682-0683
 - [x] Documents: design note section 36, roadmap, session notes, status, decisions queue 12 and 17, CLAUDE.md item 16
-- [ ] Numbers review; fmt, clippy, tests of changed crates (none expected); WORK-DONE
+- [x] Numbers review (Codex, all taken); no crate changed (no fmt, clippy or Rust tests needed); Python tests pass; WORK-DONE

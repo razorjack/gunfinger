@@ -1426,9 +1426,10 @@ changed.
 - Registered on 200 present, 300 absent and 23 relatives clusters never
   used (0681, 5,753 queries per system): the pair met every bar, 1,854
   present answers against R's 1,704 (+75 under the high-pass, +74 other
-  damage), the absent arm unchanged; pooled-3 alone met every bar with
-  +72 (0682). Same search time and memory; the analysis costs about
-  three times version 0's (0683). The pair is recommended as the next
+  damage; 30 s excerpts), no new recording-file pair on the absent arm;
+  pooled-3 alone met every bar with +72 (0682). Wall time and memory
+  similar on a shared machine; the analysis costs about three times
+  version 0's in a synthetic probe (0683). The pair is recommended as the next
   research front end (decisions queue items 12 and 17); one new
   unresolved relative pair (two files of catalogue RBDB 001) is for the
   user's ear. Notes: "Session 126" in `docs/session-notes.md`.

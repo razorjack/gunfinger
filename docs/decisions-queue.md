@@ -404,10 +404,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   base at the collection's size under R's own rule, which names no more
   related versions on the seen shared panels (175 of 419 against 181):
   +150 of 2,200 present answers on 200 new recordings (+75 under the
-  high-pass, +74 under other damage, clean and key lock level), the
-  absent arm unchanged, one unresolved relative pair added and one
-  dropped, the same search time and memory, an analysis about three
-  times version 0's. **Recommendation:** make the pair's points the
+  high-pass, +74 under other damage, +1 under key lock, clean level; 30 s
+  excerpts), no new recording-file pair on the absent arm, one
+  unresolved relative pair added and one dropped, wall time and memory
+  similar on a shared machine, an analysis about three times version
+  0's in a synthetic probe. **Recommendation:** make the pair's points the
   research base's (R on `peaks-nas-pooled-3-refined`, opt-in, no default
   changes); the refined stores of item 12's earlier note may then be
   kept as the pair's twins or deleted (below, item 17).
@@ -615,9 +616,9 @@ external review (`docs/research/2026-11-05-external-review.md`).
   gain (0682, 0683). **Recommendation:** keep
   `work/invariant/peaks-nas-pooled-3-refined` and
   `peaks-262-pooled-3-refined` (with
-  `work/s126/invariant-other-pooled-3-refined`, 11 MB) as the pair's
+  `work/s126/invariant-other-pooled-3-refined`, 10.5 MB) as the pair's
   stores. Can be deleted, which the orchestrating thread or the user
-  does: `work/invariant/peaks-nas-pooled3` (partial, 792 MB; nothing reads
+  does: `work/invariant/peaks-nas-pooled3` (partial, 792 MiB; nothing reads
   it now), `work/invariant/peaks-262-pooled-3` and
   `work/s121/invariant-other-pooled-3` (pooled-3 without offsets; the
   refined twins serve pooled-3 through `--invariant-refined-records`).

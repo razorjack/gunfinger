@@ -165,9 +165,19 @@ Your final message: the derived rules and what set them, each bar, the table by 
   Ashabanapal (Dillinja RMX)); `work/s126/pilot/score/frozen-rules.txt`.
   Nothing in the registration changes on it.
 
-## Running now (05:45)
+- **D11 (review 2, Codex `gpt-6.2-sol`, high; all taken).** The numbers
+  review reproduced the registered score byte for byte and every bar;
+  its corrections were to the reporting: query-file changes on the
+  absent arm stated, the RBDB pair named by the played file, B6's base of
+  300 absent clusters, 52 blend queries rendered without a beat match,
+  P2's lead over P3 not attributed to refinement alone, the related
+  counts given per threshold, binary units for memory and disk, timing
+  called similar on a shared machine, the probe called synthetic, 30 s
+  excerpts named as such, and the scorer's run-rule check described as
+  it is.
+
+## Running now (06:00)
 
 - Nothing runs. Scored once at 05:18 (`work/s126/score/registered.txt`):
   every bar holds for P2 and P3; the secondary reading is identical.
-- Next: the numbers review (Codex), its fixes, the final commit and
-  `work/s126/WORK-DONE`.
+  Both reviews taken; `work/s126/WORK-DONE` written at the final commit.
