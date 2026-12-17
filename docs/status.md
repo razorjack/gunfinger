@@ -1416,3 +1416,23 @@ changed.
 - The user knows of no own mix with a remembered skip. Some of the NAS's
   live sets may be searched for the ladder's pooling in the future, not
   in the night of 2026-12-17 (decisions queue items 6 and 18).
+
+## 2026-12-17: session 128, where short plays, broadcast sound and blends are first lost
+
+Brief `docs/brief-128.md`, checklist `docs/session-128-checklist.md`,
+notes "Session 128"; experiments 0700-0705. On branch `s128-first-loss`.
+
+- On broadcast, clipping and blends both engines lose answers as linked
+  chains short of their rule's total; no loss is a failure to link
+  (0701). Broadcast's cost is its fast compressor, at the anchors, and
+  no safe rule recovers it (0702).
+- Short plays are lost to the 10 s windows; a second grid of windows
+  (`--second-grid`, configuration only) turns R's deficit of 8 short
+  plays against the ladder into a lead of 2 on seen recordings, with no
+  wrong entry (0703, 0704): a candidate for a later registration.
+- UnmixDB's open half (seen): R 2,795 of 3,542 audible whole plays, the
+  ladder 2,368, no wrong entry; the commands are in the reproduction
+  note (0705).
+- `grid` runs under `--engine invariant`; broadcast's stages are opt-in
+  panel conditions and `event-survival --broadcast-parts` damages. No
+  default changed.

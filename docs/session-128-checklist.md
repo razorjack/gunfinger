@@ -6,7 +6,7 @@
 - [x] Scripts: `first_loss.py`, `short_plays.py`, `unmixdb_r.py`
 - [x] Review of code and scripts (Codex `gpt-6.2-sol`, high; all findings taken); fixes; commit
 - [x] Registration 0700 committed before the runs
-- [ ] Runs: seen panel rerun (NAS slot), grid seeds 2280-2282, mixes 2283 and 2191, survival, UnmixDB
-- [ ] Experiments 0701 and up, each before the next
-- [ ] Documents: design note section 38, roadmap, session notes, status, decisions queue
+- [x] Runs: seen panel rerun (NAS slot), grid seeds 2280-2282, mixes 2283 and 2191, survival, UnmixDB
+- [x] Experiments 0701-0705, each before the next
+- [x] Documents: design note section 38, roadmap, session notes, status, decisions queue
 - [ ] Numbers review; fmt, clippy, tests of `gunfinger-eval`; WORK-DONE
