@@ -1657,3 +1657,13 @@ item 1). A second listening pack of 10 pairs left open by sessions 126,
 127, 132 and 135 is prepared in `work/listening-2026-12-17b/`
 and unanswered. The verdict lines from the first pack still wait for
 the user's approval.
+
+## 2026-12-17: a literature review for a publication
+
+The user had GPT Pro review the prior work on seven claims. The report
+and its source table are in `docs/research/2026-12-17-literature-*`,
+with notes on what was checked and what changes. The window grid with
+the hits fixed, and comparing engines at an equal rate of related
+versions, are the two claims worth a paper. One control is missing (a
+two-window rule at equal cost), and the Mixotic mixes need a split
+before any search.

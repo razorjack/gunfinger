@@ -204,3 +204,9 @@ anything else:
    extract, decode, fingerprint or search a file of the kept sets.
    For Panako on UnmixDB (session 99): `docs/brief-99.md`, the notes
    "Session 99" and experiments 0420-0429
+18. for a publication or the website's research pages: the notes
+   `docs/research/2026-12-17-literature-review-notes.md` first, then the
+   review they summarise (`2026-12-17-literature-review.md`, with
+   `2026-12-17-literature-sources.csv`). Do not decode, fingerprint or
+   search any file of the JKU Mixotic set before the user decides its
+   split: it shares recordings with UnmixDB's kept sets
