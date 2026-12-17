@@ -397,6 +397,8 @@ external review (`docs/research/2026-11-05-external-review.md`).
   then:** quota 40 under A40 or T3-36 without pooling is the next
   research base, opt-in; no default changes until the user decides
   this item (0616). Pooling is item 16.
+  *2026-12-17, decided in part:* see "Decided", the invariant engine's
+  research base. Whether quota 40 becomes the engine's default stays open.
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 
@@ -592,6 +594,9 @@ external review (`docs/research/2026-11-05-external-review.md`).
   log `work/night-2026-12-16/logs/nas-store-pair.log`). Whether it
   replaces `peaks-nas-pooled3` for good, and the NAS-scale panel, stay
   for the user.
+- *2026-12-16, 13:34:* the store is complete: 40,666 records, none
+  failed, 63,030,626 event points, 3.7 GB
+  (`work/night-2026-12-16/logs/nas-store-pair.log`).
 
 ### 18. Pooling across one break in the ladder (since 2026-12-16)
 
@@ -616,7 +621,23 @@ external review (`docs/research/2026-11-05-external-review.md`).
 - **Recommendation.** Keep it opt-in in the harness for now; worth a
   registered test on real mixes as the next step, since the gain is the
   pooling's and the ladder takes it as well as the invariant engine.
+- *2026-12-17, decided in part:* the registered test on real mixes is
+  approved (see "Decided"). Adoption stays open until its result.
+  Which mixes it may search depends on item 6: the three development
+  mixes are seen, and 0065's candidate mixes have no role yet.
 
 ## Decided
 
-(none yet)
+- **2026-12-17: the invariant engine's research base** (items 12, 14 and
+  16). Further invariant work starts from quota 40 under A40 or T3-36
+  (`--invariant-variant query-dense+quota-40 --invariant-rule
+  a40-or-t3-36`), without pooling. It stays opt-in: no default, profile
+  version or product behaviour changes. The user accepted its two known
+  costs: twice version 1's index, and more related versions named.
+- **2026-12-17: pooling across one break in the ladder is tested on real
+  mixes next** (item 18), as a registered test. Adoption in the product
+  is decided after its result.
+- **2026-12-17: another listening session.** Thirteen pairs left open by
+  sessions 115-122 (`work/listening-2026-12-17/`), Concord Dawn -
+  Morning Light and its ChaseR Bootleg first. Agents write no verdict
+  before the user approves the lines.

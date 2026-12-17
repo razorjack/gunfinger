@@ -1371,3 +1371,21 @@ notes "Session 124"; experiments 0660-0663. On branch
   answers 245: the gain across breaks is the pooling's (0663).
 - Decisions queue item 18: the ladder's pooling in the product, after a
   test on real mixes. No default changed.
+
+## 2026-12-17: three decisions, and a listening pack of the pairs sessions 115-122 left open
+
+- The user approved a registered test of the ladder's pooling on real
+  mixes (decisions queue item 18) and quota 40 under A40 or T3-36,
+  without pooling, as the base of further invariant work, opt-in (items
+  12, 14, 16). No default changed.
+- `work/listening-2026-12-17/` holds 13 questions, aligned with `pair`
+  and served by `audition`: Concord Dawn - Morning Light and its ChaseR
+  Bootleg (0613), The Heather and its BS7 Mix (0643), two rips of
+  Terminal 2 (0636), Funktion and its Marky & Bungle Remix (0640), and
+  nine pairs of sessions 115-120. Version 1's three strongest
+  strangers were left out: the research base is now quota 40, and
+  `pair` finds no alignment of 40 hits or more for them.
+- The test on real mixes needs mixes the rules allow: 0065's candidate
+  mixes have no role until the user gives them one (queue item 6).
+- The NAS store of refined pooled event points was completed on
+  2026-12-16 at 13:34: 40,666 records, none failed (item 17).
