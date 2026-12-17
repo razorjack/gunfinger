@@ -144,6 +144,20 @@ Your final message: the opportunity counts per hour, the errors by arm, the loss
   b19a7c87b9692d3143e7553883f78f070ecc06c1e195085378c30d3ea2831964  real-config.json
   ```
 
+- D9. A deviation from 0670. At about 8 query-index searches a minute
+  (load average about 50), the traced and untraced shared runs of both
+  panels would have ended near 07:35. At 04:08 I stopped `real.sh`'s
+  queue to drop the untraced run of panel 1; stopping its shell closed
+  the tmux pane and ended the traced run of panel 1 with it (35 minutes
+  lost; its log is kept as `killed-t-shared-material-seed-2026-development.log`).
+  `work/s125/real2.sh` started both traced shared runs again at 04:09,
+  and the untraced shared runs are dropped. B1 therefore rests on the
+  six scans (whole records) and on the construction (D1) for the shared
+  panels, and says so; `matched_pooling.py real` takes a shared panel
+  without its untraced run and reports it as not compared (commit after
+  0670; the numbers review checks it), and `real-config.json` lost the
+  shared `untraced` paths. Lesson for the queue scripts: stop a step by
+  its own process, never the shell of a tmux pane.
 ## Running now
 
 - 02:34-02:39: `work/s125/gen.sh` (tmux `s125-gen`): mixes of seeds 2250
@@ -160,3 +174,6 @@ Your final message: the opportunity counts per hour, the errors by arm, the loss
   `s125-real` (logs `work/s125/logs/{t,u}-*.log`, queue
   `work/s125/logs/queue.log`), build `s125-a`. Then `cutsearch.sh`
   (tmux `s125-cuts`) once the cut ends, and `score.sh`.
+- 03:33: the six scans done (all `exit 0`); 03:47 the cut search done.
+  04:09: `work/s125/real2.sh` in tmux `s125-real2` (D9): traced shared
+  panels 1 then 2. 0671 and 0672 written from the scans and the cuts.

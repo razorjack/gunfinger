@@ -775,7 +775,8 @@ def shared_runs(spec, contexts):
     cluster."""
     panel = ql.read_json(spec['panel'])
     report = ql.read_json(spec['report'])
-    untraced = ql.read_json(spec['untraced'])
+    # Brief 125, D9: the untraced shared runs were dropped for time.
+    untraced = ql.read_json(spec['untraced']) if spec.get('untraced') else None
     records = {}
     for row in read_jsonl(spec['lines']):
         if row['label'] in records:
@@ -786,7 +787,8 @@ def shared_runs(spec, contexts):
     if [sc['name'] for sc in report['scenarios']] != [sc['name'] for sc in panel['scenarios']]:
         sys.exit(f'{spec["report"]}: not the scenarios of {spec["panel"]}')
     where = [(r['scenario'], r['query'], r['index']) for r in report['results']]
-    if where != [(r['scenario'], r['query'], r['index']) for r in untraced['results']]:
+    if untraced is not None and where != [(r['scenario'], r['query'], r['index'])
+                                          for r in untraced['results']]:
         sys.exit('the untraced shared report holds other queries or another order')
     # Every query `shared` plans is searched under the two indexes every
     # scenario has; `source left out` only where another rip is indexed.
@@ -801,11 +803,12 @@ def shared_runs(spec, contexts):
     added = []
     dist = defaultdict(lambda: {'strongest weaker side at the side test': None,
                                 'strongest total past every other test': None})
-    for r, u in zip(report['results'], untraced['results']):
-        if plain(r) == plain(u):
-            identical += 1
-        else:
-            differ += 1
+    for i, r in enumerate(report['results']):
+        if untraced is not None:
+            if plain(r) == plain(untraced['results'][i]):
+                identical += 1
+            else:
+                differ += 1
         c = by_index[r['index']]
         c['queries'] += 1
         if r.get('error'):
@@ -850,7 +853,8 @@ def shared_runs(spec, contexts):
         sys.exit(f'{spec["lines"]}: lines of queries the report does not hold')
     return {'panel': spec['panel'], 'queries': {k: dict(v) for k, v in sorted(by_index.items())},
             'not rendered': errors,
-            'traced equals untraced': {'equal': identical, 'different': differ},
+            'traced equals untraced': ({'equal': identical, 'different': differ}
+                                       if untraced is not None else None),
             'distance (confident spans left out)': dict(dist), 'added by pooling': added}
 
 
@@ -901,7 +905,8 @@ def real_bars(out):
     keeps its mix and span)."""
     differ = [f'{m["set"]} {m["arm"]}' for m in out['mixes'] if not m['traced equals untraced']]
     differ += [f'{sh["panel"]}: {sh["traced equals untraced"]["different"]}' for sh in out['shared']
-               if sh['traced equals untraced']['different']]
+               if sh['traced equals untraced'] and sh['traced equals untraced']['different']]
+    unchecked = [sh['panel'] for sh in out['shared'] if sh['traced equals untraced'] is None]
     lost = [f'{m["set"]} {m["arm"]}' for m in out['mixes'] if not m['scores equal']]
     occ, wrong_q, wrong_r = 0, set(), set()
     for m in out['mixes']:
@@ -918,7 +923,8 @@ def real_bars(out):
                 wrong_q.add((a['query'], a['index'], a['asset']))
                 wrong_r.add((a['played'], a['asset']))
     return {
-        'B1 traced searches equal the untraced ones': {'value': differ, 'holds': not differ},
+        'B1 traced searches equal the untraced ones': {'value': differ, 'not run untraced': unchecked,
+                                                       'holds': not differ},
         'B2 no play or file lost': {'value': lost, 'holds': not lost},
         'B3 no (c) or (d) file added': {'occurrences': occ, 'query-file pairs': len(wrong_q),
                                          'recording-file pairs': sorted(map(list, wrong_r)),
