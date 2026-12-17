@@ -153,6 +153,10 @@ Your final message: the opportunity counts per hour, the errors by arm, the loss
   2252 (log `work/s125/logs/gen-long2.log`).
 - 02:45-02:57: review 1 (Codex `gpt-6.2-sol`, high) of the uncommitted diff,
   the run scripts and the registration draft.
-- Next: fixes, commit with 0670, then `real.sh` (tmux `s125-real`) and,
-  once gen2 ends, `cut_plays.py cut --seed 2253 --out work/s125/cuts/all`
-  over the three mix directories and `cutsearch.sh` (tmux `s125-cuts`).
+- 02:58-03:02: fixes; the pilot at 262 tracks again (`work/s125/pilot.sh`,
+  tmux `s125-pilot`, seen); `cut_plays.py cut --seed 2253` in tmux
+  `s125-cut` (log `work/s125/logs/cut.log`, output `work/s125/cuts/all`).
+- 03:03: 0670 committed (`1cd32db`); `work/s125/real.sh` in tmux
+  `s125-real` (logs `work/s125/logs/{t,u}-*.log`, queue
+  `work/s125/logs/queue.log`), build `s125-a`. Then `cutsearch.sh`
+  (tmux `s125-cuts`) once the cut ends, and `score.sh`.
