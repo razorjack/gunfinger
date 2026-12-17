@@ -179,7 +179,10 @@ anything else:
    `invariant-nas pieces`, `scripts/analysis/mix_pieces.py`),
    session 131's (`docs/brief-131.md`, `docs/session-131-checklist.md`,
    experiments 0730 and up: the pair, frozen, on every test of the
-   night beside R and the ladder; `scripts/analysis/pair_everywhere.py`);
+   night beside R and the ladder; `scripts/analysis/pair_everywhere.py`),
+   session 132's (`docs/brief-132.md`, `docs/session-132-checklist.md`,
+   experiments 0740 and up: the two engines at an equal count of related
+   versions named; `scripts/analysis/equal_cost.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
