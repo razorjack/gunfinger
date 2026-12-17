@@ -1068,6 +1068,13 @@ It would carry the engine's confident detections of unresolved files:
 20 inside the range against the ladder's 4 (4 shared), in 3 clusters,
 among them a minimix of the played track's EP.
 
+Added 2026-12-17 after sessions 127 and 130 (section 43): these
+advantages were measured on 30 s excerpts. Played 60 s from the same
+renders, the ladder answers every ride and is level or ahead under
+clipping and the blends; only noise at 0 dB keeps the invariant engine
+ahead (44 against 9 of 120; 0691, 0693). The named conditions for a
+second stage therefore reduce to heavy noise.
+
 ## 25. Finer places on new recordings, under the union (session 115)
 
 The listening of 2026-12-15 made the pair that failed `refined` at NAS
@@ -1309,6 +1316,13 @@ Added 2026-12-16 after session 124 (section 34): with the same pooling
 for both engines and cuts placed at random, the ladder leads (364 of
 400 breaks against 245; 0662-0663), so C's lead over the ladder on the
 midpoint breaks is the pooling's.
+
+Added 2026-12-17 after sessions 127 and 130 (section 43): the 69
+damaged answers and the 1,813 of 2,100 above are counts of 30 s
+excerpts. On plays of 60 s the ladder answers every ride itself and is
+level or ahead under clipping and the blends (0691), and on pieces of
+real mixes the two differ by one piece in 161 at 60 s (0721), so a
+first pass of C adds little to whole plays outside heavy noise.
 
 ## 30. The second record under a blend (session 120)
 

@@ -1169,6 +1169,10 @@ notes "Session 116"; experiments 0580-0583. On branch
   either end (99 of 100) but failed its error bar by one relative per
   configuration. Group (d) pairs listed for listening. No default
   changed.
+- Added 2026-12-17: with the same pooling for the ladder and cuts
+  placed at random, the ladder leads across breaks (364 of 400
+  against 245; 0662-0663); the counts above are of 30 s excerpts
+  (design note 43).
 
 ## 2026-12-16: session 117, which triplets the reference keeps, under equalisers and filters
 
@@ -1251,6 +1255,10 @@ notes "Session 119"; experiments 0610-0616. On branch
   engines and cuts placed at random, the ladder leads (364 of 400
   breaks against 245; 0662-0663), so the +215 on the midpoint breaks
   above is the pooling's.
+- Added 2026-12-17 after sessions 127 and 130: the damaged leads above
+  are on 30 s excerpts; on plays of 60 s only noise at 0 dB keeps the
+  invariant engine ahead (0691), and on pieces of real mixes the
+  engines differ by one piece in 161 at 60 s (0721). Design note 43.
 
 ## 2026-12-16: session 120, the second record under a blend
 

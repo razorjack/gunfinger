@@ -396,6 +396,8 @@ Each session takes the first item it can do without a pending decision.
     the range against the ladder's 4 (4 shared), in 3 clusters. The
     record supports a second stage for named conditions, untested
     (design note 24).
+    2026-12-17: on 30 s excerpts; at 60 s only the noise lead
+    remains (0691, design note 43).
     *Session 115 (0570-0574):* refined event points registered again
     on 500 new recordings under the union at quota 40: +97 damaged
     answers (+91 at the half-bin speed), no clean loss, no new related
@@ -459,6 +461,9 @@ Each session takes the first item it can do without a pending decision.
     Design note 29. Session 124 (2026-12-16): with the same pooling for
     both engines the ladder leads across breaks (364 of 400 against 245;
     0662-0663), so the +215 is the pooling's.
+    2026-12-17: the damaged leads are on 30 s excerpts; at 60 s the
+    ladder answers every ride and is level or ahead under clipping and
+    blends (0691, design note 43).
     *Session 120 (0620-0623):* a second pass that takes a confident
     detection's stored event points out of the query and forms the
     triplets again: at true places it would raise a blend's quieter
