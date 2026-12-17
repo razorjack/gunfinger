@@ -196,3 +196,4 @@ Your final message: the opportunity counts per hour, the errors by arm, the loss
   and expected gains, the Poisson assumption, `s` as a share of breaks,
   R as borrowed from 0662, and the protocol's hearing of every
   unresolved addition. The scores replayed exactly.
+- 06:08: renders, extracts and index copies deleted; WORK-DONE written.

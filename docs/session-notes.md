@@ -7009,8 +7009,10 @@ committed in `1cd32db` before the registered comparisons.
 - **Builds.** `work/bin/s125-a` (the Rust of `1cd32db`; every run).
 - **Data.** `work/s125/`: NAS scans and shared reports with lines in
   `nas/` (traced) and `nasu/` (untraced scans); generated mixes in
-  `gen/` (seeds 2250-2252), cut extracts in `cuts/all/` (1,234 WAVs,
-  7.2 GB, deleted at the end) with `cuts.json` and the search report;
+  `gen/` (seeds 2250-2252; truth files and reports kept, the MP3
+  renders deleted), cut extracts in `cuts/all/` (1,234 WAVs, 7.2 GB,
+  deleted; `cuts.json` and the search report in `cuts/reports/` kept);
+  the shared renders and the two copies of the saved index deleted;
   scores `score-scans.*`, `score-real.*`, `score-cuts.*`,
   `reproduce-0662.json`; pilots `pilot262*/` (seen); scripts `real.sh`,
   `real2.sh`, `cutsearch.sh`, `score.sh`, `pilot.sh`, `gen*.sh`,
