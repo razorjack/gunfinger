@@ -14,7 +14,7 @@
 | distortion (+20 dB) | 909 | 132 | 368 | 268 | 32 |
 | Timescale: none / resample / stretch | 1,212 / 1,118 / 1,212 | 890 / 734 / 744 | 1,029 / 849 / 917 | 162 / 134 / 186 | 23 / 19 / 13 |
 | Speed: native (within 0.5%) | 2,356 | 1,734 | 2,015 | 323 | 42 |
-| within 8% | 983 | 624 | 763 | 152 | 13 |
+| more than 0.5%, at most 8% | 983 | 624 | 763 | 152 | 13 |
 | past 8% | 203 | 10 | 17 | 7 | 0 |
 | Overlap with another play: under 25% | 2,309 | 1,617 | 1,896 | 318 | 39 |
 | 25-50% | 1,196 | 745 | 891 | 162 | 16 |
@@ -24,6 +24,6 @@
 - **R finds 427 more audible whole plays than the ladder** (2,795 against 2,368: 482 gained on 75 recordings, 55 lost on 19). The gains are mostly distortion (268) and bass (141); the losses mostly distortion (32) and bass (13). Under the compressor, the only processing on this dataset like broadcast's, the two are close (765 against 748; 23 against 6), unlike the panel of 0702: UnmixDB's compressor is a 3:1 compressor, not broadcast's 20:1 stage with a 0.5 ms attack.
 - **Against the other statements of quota 40's rule** (0487, the same chains): A58 2,567 and the union 2,694, so A40 or T3-36 adds 101 plays to the union here; the ladder's count is 0401's.
 - **Speed past 8%**: both engines search the ladder's speeds; R finds 17 of 203 and the ladder 10.
-- **Overlap** costs both about equally: the share found falls from 70.0% and 82.1% (ladder, R) under 25% overlap to 62.3% and 74.5% at 25-50%.
+- **Overlap**: the share found is 70.0% and 82.1% (ladder, R) for plays under 25% overlap and 62.3% and 74.5% for plays at 25-50%; these are different plays, so the gap is not a measured cost of overlap.
 
 **Conclusion.** On UnmixDB's open half R finds 78.9% of audible whole plays against the ladder's 66.9%, with no wrong entry from either, and loses 55 plays the ladder finds; its lead is in distortion and bass, not in compression. The reproduction (commands, files and digests) is in `docs/research/2026-12-06-unmixdb-reproduction.md`. Limits: seen data, 117 recordings in 303 playlist positions rendered 12 ways each, so the variants are paired, not independent.

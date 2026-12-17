@@ -171,7 +171,8 @@ defaults again against `W/defaults/refs`, R2 against `W/tprime/refs`
 R is quota 40 (`--invariant-variant query-dense+quota-40`) under "A40 or
 T3-36" (experiment 0642), read from each detection's hits per window;
 experiment 0705 holds the table. With the data, truth, library, stores
-and clusters as above (`W`, `D`, `$G`), at commit `59d7b5c` or later:
+and clusters as above (`W`, `D`, `$G`), with a build of commit `59d7b5c`
+or later and `unmixdb_r.py` of `7aa5c08` or later:
 
 ```sh
 $G --work W/ladder128 external-mixes --truth W/truth/truth.json

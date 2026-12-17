@@ -520,7 +520,8 @@ Each session takes the first item it can do without a pending decision.
     *Session 128 (0700-0705):* where R and the ladder first lose an
     answer: on broadcast, clipping and blends, linked chains short of the
     rule's total, never lines that fail to link (0701); broadcast's cost
-    is its fast compressor, at the anchors, beyond any rule (0702); short
+    is its fast compressor, at the anchors, where a lower rule would not be
+    safe (0702); short
     plays are lost to the grid's windows, and a second grid
     (`--second-grid`) turns R's deficit of 8 short plays into a lead of 2
     on seen recordings, with no wrong entry (0703, 0704); on UnmixDB's

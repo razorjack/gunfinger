@@ -1424,8 +1424,8 @@ notes "Session 128"; experiments 0700-0705. On branch `s128-first-loss`.
 
 - On broadcast, clipping and blends both engines lose answers as linked
   chains short of their rule's total; no loss is a failure to link
-  (0701). Broadcast's cost is its fast compressor, at the anchors, and
-  no safe rule recovers it (0702).
+  (0701). Broadcast's cost is its fast compressor, at the anchors;
+  lowering the rule to recover it would not be safe (0702).
 - Short plays are lost to the 10 s windows; a second grid of windows
   (`--second-grid`, configuration only) turns R's deficit of 8 short
   plays against the ladder into a lead of 2 on seen recordings, with no

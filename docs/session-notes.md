@@ -7005,8 +7005,11 @@ master at `e278355`, beside sessions 125-127 on a loaded machine (load
   `short_plays.py` (steps 3-4), `unmixdb_r.py` (step 5).
 - Reviews: Codex `gpt-6.2-sol` (high) of the code and three scripts
   before `59d7b5c` (all findings taken, D7) and of `broadcast_parts.py`
-  before `3e80766` (all taken, D8); the numbers check of 0700-0705
-  before the final commit (below). No fallback model was needed. Two
+  before `3e80766` (all taken, D8); the numbers check of 0700-0705 and
+  their summaries before the final commit (every finding taken: the
+  ladder's 2 losses with lines in 2 windows, inferences marked, the
+  grid's times, files against clusters, UnmixDB's speed band and
+  overlap wording, the scorer's commit in the reproduction note). No fallback model was needed. Two
   later fixes of a profile check (`3aa7067`, and `unmixdb_r.py`'s)
   read quota 40 from the report's own fields; no number depended on
   them before they were fixed.
@@ -7015,8 +7018,10 @@ master at `e278355`, beside sessions 125-127 on a loaded machine (load
 
 - Step 1 (0701): of 82 queries-sources only the ladder names, R's
   evidence is 51 linked chains under the rule, 7 in two windows and 24
-  missing; all 103 of the ladder's losses are linked chains under 240.
-  The five short plays of 0614 are too few windows (faded edges).
+  missing; all 103 of the ladder's losses are detections of 3 windows
+  under 240 (101 with lines on the mapping in 3 windows). The five short
+  plays of 0614 are too few windows (their edges faded; the fades' part
+  inferred).
 - Step 2 (0702): the fast compressor alone costs R 31 answers and the
   ladder 12; without it the chain costs 4 and 1. Candidates go at the
   anchor (19.1 per second against 7.0 clean).
@@ -7024,9 +7029,10 @@ master at `e278355`, beside sessions 125-127 on a loaded machine (load
   at 20 s and the ladder 46; nothing from 30 s on; 23 recordings.
 - Step 4 (0704): R+grid2 on seed 2283's mixes, under 31 s: ladder 68,
   R 60, R+grid2 70 of 82, no wrong entry; the registered criterion holds.
-  For broadcast and the blends no configuration recovers the loss: it
-  is at the front end, and a rule low enough would sit below the
-  strongest detection of no known relation seen (0485).
+  For broadcast and the blends no candidate is named: the loss is at
+  the anchors, and a rule low enough would sit below the strongest
+  detection of no known relation seen (0485); other configurations were
+  not tried.
 - Step 5 (0705): UnmixDB's open half, audible whole plays: R 2,795,
   ladder 2,368 of 3,542; only R 482 (75 recordings), only the ladder 55
   (19); no wrong entry.
