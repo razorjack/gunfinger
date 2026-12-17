@@ -156,7 +156,10 @@ anything else:
    (`docs/brief-126.md`, `docs/session-126-checklist.md`, experiments
    0680 and up: refined pooled event points against the research base
    at the NAS collection's size, each under a rule derived at R's count
-   of related versions; `scripts/analysis/pooled_refined.py`);
+   of related versions; `scripts/analysis/pooled_refined.py`), session
+   131's (`docs/brief-131.md`, `docs/session-131-checklist.md`,
+   experiments 0730 and up: the pair, frozen, on every test of the
+   night beside R and the ladder; `scripts/analysis/pair_everywhere.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
