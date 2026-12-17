@@ -1,0 +1,25 @@
+# 0763: the second grid, a lower threshold, B(15) or nothing: the outcome for decisions queue items 1 and 20
+
+**From 0760-0762** (the primary reading of 0761 is the only registered primary result; the secondary comparisons were named in 0760). Seen shared panels for the cost; 0712's new recordings for brief plays and strangers; seen pieces of the development mixes beside. Brief plays are generated (a recording between two passages of a left-out one), not plays in real mixes; pieces are excerpts of seen mixes.
+
+| Way to find short plays (ladder) | Related named of 419 | Brief plays of 900 | Absent arms: (d) pairs, margin over strongest (d) | Relatives arms: (d) pairs added | Search |
+|---|--:|--:|---|---|---|
+| nothing (240 in 3 windows) | 105 | 636 | 0; 126 hits (0742's arms: 3) | | one |
+| **second grid, 240** | **109** | **777** | **0; 126** | 1 (0712) | two |
+| second grid raised, 249 | 105 | 776 | 0; 135 | 1 | two |
+| lower threshold under the grid's cost, 187 | 107 | 637 | 0; 73 (0742's arms: 4) | 3 (0712), 15 (0742) | one |
+| B(15) | 106 | 599 | 0; 126 | 1 | one |
+| 240 or B(15) | 106 | 689 | 0; 126 | 1 | one |
+
+- **The grid's cost in related versions is small:** 4 of 419 shared queries (5 query-file pairs), all versions within the played recording's family. A post hoc reading of the same runs (not registered): the grid also adds 4 queries naming a file of the family outside the scenario's related role (two Fire remixes on 20 s excerpts, Phantom 2018 on two Phantom Force queries), the lowered ladder 1 such query and 2 blends naming the blend partner, which is in the audio.
+- **The matched comparison favours the grid** (+15.6 points [+13.3, +17.8] over the ladder at 187, which names 107 related versions under the grid's 109; 0761). A lower threshold buys 1 of these plays (a faded 15 s play at 203 hits) and no more at any sampled cost: the plain ladder's brief plays stay at 636-637 from 60 to 280 hits, because 263 of the 264 plays it misses lack a third window on the first grid. The same holds for R (580 at its rule and at k -23).
+- **Strangers:** neither names anything on 0712's absent arm; the grid keeps the ladder's margin (126 hits), the lower threshold cuts it to 73 and names more unresolved relatives (0762). R's second grid gains the same way (cost 181 to 197; +136 plays on 97 recordings at either matched point), but on strangers it does not separate from R lowered: 18 relatives pairs and a margin of 29 in k for R+2, 17 and 32 for R at k -23.
+- **B(15)** gains 20 s plays (cost 106; 51 of the grid's 55 at 20 s) but none at 15 s, and used alone it misses 91 plays the ladder at 187 finds (90 of those at 240; 88 of 15 s); as a union with 240 it adds 53 plays to the ladder at 240, 38% of the grid's 141, with one search.
+- **Pieces (seen, beside):** the grid answers 120 of 209 one-track pieces of 20 s, where the first grid's 3-window rule answers none at 240 or 187 and B(15) 115, and 2 more at 30 s; the lower threshold answers 20 more of 196 at 30 s (0741's finding at 131 and here at 187). Whether either holds in real mixes with short plays the engines now miss is not measured.
+
+**Recommendation.** Item 1: **the second grid**, not B(15) and not a lower threshold: it finds 141 of 900 brief plays more at a cost of 4 related queries of 419 and no stranger, where a lower threshold matched under that cost finds 1. Its price is a second search per query (about double the search time, 0713) and product code for merging plays across grids; nothing changes until the step below passes. Item 20: a lower level does not serve short plays; it buys 1 brief play of 900, and its gain is on 30 s excerpts (pieces +20 of 196 at 187), at more unresolved relatives named and a stranger margin cut from 126 to 73 hits, so the recommendation stays: no change now.
+
+**The last registered step before a default could change (item 1), proposed:**
+1. Freeze the rule in product code first (opt-in): the ladder's 240 in 3 windows on either of two grids, the second after a 5 s lead; plays merged across grids by file and overlapping span; regression-identical with the option off.
+2. Register, then search once: (a) the shared panels' **validation halves** (kept unsearched), scored per passage and over placement, adapting 0146-0148's F test (which also had a total wrong-pair criterion), bars: no unrelated file named that the plain ladder does not name on the same passage, related versions added at most 2% of queries; (b) a fresh NAS panel from the ledger at another seed: plays of 12-25 s at -6, -3, 0 and +3%, cuts and crossfades of 3 and 8 s, at least 150 present, 200 absent, 40 relatives; bars adapted from 0711 (gain at least half of 0712's rate, nothing lost, no absent pair added, group (d) and group (c) recording-file pairs each added minus dropped at most 2 over all arms); (c) 0285's perturbation panel on brief plays near 240; (d) real mixes with roles from the user, if any hold short plays.
+3. Both regressions (`listening-2026-12-15-linux` and `-nas`, `--strict`) with the option on and off, an ADR, and the user's decision.

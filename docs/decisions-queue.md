@@ -59,8 +59,25 @@ external review (`docs/research/2026-11-05-external-review.md`).
   measured: the fair shared-material test (F of 0146-0148), where
   B(15) failed on passages placed on a window border; a moved grid
   probably gives those passages the same third window (an inference).
+- **The grid's cost and a lower threshold (session 134, 0760-0763).**
+  On the shared panels' development halves the ladder's second grid
+  names a related version on 109 of 419 queries against 105 (all
+  versions within the played recording's family; no unrelated file).
+  Matched under that cost the ladder without a grid is 187 hits in 3
+  windows (107 related versions); on
+  0712's 900 brief plays it finds 637, the grid 777 (+15.6 points
+  [+13.3, +17.8], registered: favours the grid). A lower threshold
+  buys 1 of these plays (636-637 from 60 to 280 hits): 263 of the 264
+  it misses lack a third window, not hits. The grid keeps the stranger margin on the absent
+  arm (126 hits over the strongest unresolved detection, against 73 at
+  187, on 0712's absent arm); 240 or B(15) adds 53 plays (20 and 25 s
+  only, 38% of the grid's gain) with one search.
+  The placement-aware F test of 0146-0148 is still not run on the grid;
+  0763 proposes it on the shared panels' validation halves as part of
+  the last registered step.
 - **Recommendation.** Decide between B(15), A(20) and the second
-  grid. Session 129's view: the second grid answers 20 s plays at least
+  grid. Session 134's view: the second grid (0763), not a lower
+  threshold or B(15); nothing changes before 0763's registered step. Session 129's view: the second grid answers 20 s plays at least
   as often as B(15) and 15 s plays far more often, without a new threshold and with the
   rule's 3 windows kept, at the price of a second search; before the
   decision, a session should run the fair shared-material test on the
@@ -683,10 +700,19 @@ external review (`docs/research/2026-11-05-external-review.md`).
   invariant engine's at its rule, and a gain on present 30 s queries
   with an interval over clusters above zero. Only then an ADR, the
   output format, and both regressions.
+- **Short plays (session 134, 0761-0763).** A lower level does not
+  serve plays of 15-25 s: lowered to 187 hits (the cost of the second
+  grid, item 1) the ladder finds 1 more of 900 brief plays, and none
+  more at any level down to 60 hits, while it names more unresolved
+  relatives and cuts the stranger margin on 0712's absent arm from 126
+  to 73 hits. Its gain
+  stays on 30 s excerpts (seen real-mix pieces of 30 s: 183 of 196 at
+  187 against 163 at 240).
 - **Recommendation.** No change now. The level at R's cost is not safe
   on strangers on the evidence on disk; the gain seen is on 30 s
-  excerpts only. Run the registered test only if answers for plays of
-  about 30 s become a goal.
+  excerpts only, and short plays are served by item 1's second grid,
+  not by a lower level. Run the registered test only if answers for
+  plays of about 30 s become a goal.
 
 ## Decided
 

@@ -1727,3 +1727,42 @@ comparison with R at R's rule stands. 0705:
 R's UnmixDB lead (2,795 against 2,368 audible plays; median 25.0 s
 without fades) was not measured at equal cost; whether its lead in
 distortion and bass survives one is untested.
+
+## 44. What the second grid costs, against a lower threshold (session 134)
+
+Session 129 gave both engines a second grid of 10 s windows, moved 5 s
+by a lead of silence, and measured it on new recordings at each
+engine's own rule (section 39). Session 132 showed that a comparison at
+own rules can mislead when the rules do not cost the same in related
+versions named (section 42). Session 134 measured the grid's cost on the
+shared panels' development halves (419 queries, played file left out,
+both engines searched again at 262 tracks; first grids identical to the
+saved runs) and compared it with a lower threshold matched under the
+same cost (0760, registered before any answer count).
+
+The cost is small. The ladder's second grid names a related version on
+109 queries instead of 105, R's on 197 instead of 181. The plain ladder
+lowered as far as the grid's cost allows is 187 hits in 3 windows (107
+related versions; at 186 it names 111). On 0712's 900
+brief plays of new recordings it finds 637, the grid at 240 finds 777:
++15.6 points [+13.3, +17.8], which favours the grid by the registered
+reading. A lower threshold buys 1 of these plays and no more: the
+ladder's count stays at 636-637 from 60 to 280 hits while its cost runs from 237 to 76
+related versions, because 263 of the 264 plays it misses lack a third
+window on the first grid; hits do not decide them. R behaves alike (580 brief plays
+at its rule and at k -23). B(15) used beside 240 adds 53 plays, all of
+20 and 25 s (0761).
+
+On strangers the grid keeps the ladder's margin: no confident file on
+0712's absent arm for any system, the strongest unresolved detection
+there 114 hits in 3 windows (first grid; the second grid's 69), so the
+margin is 126 hits at 240 and 73 at 187; at 187 the ladder names 3 more unresolved relatives on 0712's seen relatives
+arm and 15 more on session 132's arms (0762). On seen pieces of the
+development mixes the grid answers 120 of 209 pieces of 20 s, where
+the first grid's 3 windows answer none (B(15) 115); the lower threshold answers 20 more of 196 pieces
+of 30 s. For the invariant engine nothing in section 39 changes: its
+second grid costs 16 related queries and keeps its 136 plays raised
+under R's cost (k +5), though on strangers it does not separate from R
+lowered (18 unresolved relatives pairs against 17). For the product, the evidence points to the second grid
+for short plays (decisions queue item 1) and leaves item 20 at no
+change; the protocol of the last registered step is in 0763.

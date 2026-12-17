@@ -552,6 +552,13 @@ Each session takes the first item it can do without a pending decision.
     and heavy noise survive both points. On the absent arms the lowered
     ladder names, read post hoc by names, an unrelated recording above
     its rule (design note 42; decisions queue item 20).
+    *Session 134 (0760-0763):* the second grid's cost on the shared
+    panels is 4 related queries of 419 for the ladder (105 to 109) and
+    16 for R; matched under that cost the ladder at 187 hits finds 637 of
+    0712's 900 brief plays, the grid 777 (+15.6 [+13.3, +17.8],
+    registered: favours the grid). A lower threshold buys 1 short play
+    (636-637 from 60 to 280 hits); the grid keeps the stranger margin
+    (design note 44; decisions queue items 1 and 20).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,

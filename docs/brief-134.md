@@ -128,12 +128,22 @@ Your final message: the grid's cost in related versions, the matched comparison,
   reading is not "favours" written into 0760; controls and pieces for
   every system read.
 
+- **D10 (results, 07:20-07:30).** Scored once (`work/s134/score.sh`):
+  primary +15.6 [+13.3, +17.8], favours the grid (0761); strangers and
+  pieces 0762; outcome 0763. Review 3 (Codex `gpt-6.2-sol`, high)
+  checked the numbers: the primary recomputed exactly; ten findings of
+  wording and secondary counts, all taken (session notes, "Session
+  134").
+
 ## Running now
 
 - 07:00-07:06 `work/s134/shared.sh ladder 8` and `shared.sh r 8`:
   done (exit 0); logs `work/s134/logs/`, lines `work/s134/lines/`,
   reports `work/s134/w/reports/`.
-- 07:04 `work/s134/pieces.sh` (tmux `s134-pieces`), log
+- 07:29 `work/s134/final.sh` (tmux `s134-final`): the 262-track
+  regression with `s134-c` under the shared lock, log
+  `work/s134/logs/final-regress-262.log`.
+- 07:04-07:17 `work/s134/pieces.sh` (done, exit 0), log
   `work/s134/logs/pieces-ladder.log`, lines
   `work/s134/lines/ladder-pieces.jsonl`, report under
   `work/s134/pieces/reports/`.
