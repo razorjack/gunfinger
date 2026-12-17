@@ -89,6 +89,12 @@ pub struct EventSurvivalArgs {
     /// (brief 121); the report's name then ends in `-lost-points`.
     #[arg(long)]
     pub lost_points: bool,
+    /// With `--variants`: also render each stage of the broadcast
+    /// processing alone at `robust`'s two speeds, and the chain without its
+    /// fast compressor, after every other damage (brief 128); the report's
+    /// name then ends in `-broadcast-parts`.
+    #[arg(long)]
+    pub broadcast_parts: bool,
     /// An earlier `event-survival` report whose recordings (every file of
     /// their duplicate clusters) are not drawn, so that a confirmation
     /// measures other recordings (brief 121).
@@ -257,8 +263,14 @@ pub fn event_survival(
         speeds,
         before_quota,
         lost_points,
+        broadcast_parts,
         avoid,
     } = args;
+    if broadcast_parts && variants.is_empty() {
+        return Err(String::from(
+            "--broadcast-parts renders damages, which need --variants",
+        ));
+    }
     let avoid: Vec<String> = match &avoid {
         Some(path) => {
             let text = std::fs::read_to_string(path)
@@ -338,6 +350,7 @@ pub fn event_survival(
                 survival::Breakdown::Standard
             },
             lost_points,
+            broadcast_parts,
             avoid: &avoid,
             jobs,
         },
@@ -349,8 +362,13 @@ pub fn event_survival(
     };
     let breakdown_part = if before_quota { "-before-quota" } else { "" };
     let lost_part = if lost_points { "-lost-points" } else { "" };
+    let parts_part = if broadcast_parts {
+        "-broadcast-parts"
+    } else {
+        ""
+    };
     let name = format!(
-        "event-survival-seed-{seed}{variants_part}{speeds_part}{breakdown_part}{lost_part}.json"
+        "event-survival-seed-{seed}{variants_part}{speeds_part}{breakdown_part}{lost_part}{parts_part}.json"
     );
     write_json(&reports(harness).join(name), &report)?;
     survival::print(&report);

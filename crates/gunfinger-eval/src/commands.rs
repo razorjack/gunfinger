@@ -340,8 +340,9 @@ const GAP_SEARCH_COMMANDS: [&str; 8] = [
 /// commands (`invariant-store`, `invariant-stats`, `event-density`,
 /// `event-survival`, `invariant-nas`) take no
 /// engine.
-const ENGINE_COMMANDS: [&str; 10] = [
+const ENGINE_COMMANDS: [&str; 11] = [
     "sweep",
+    "grid",
     "scan",
     "query-cost",
     "calibrate",
@@ -356,8 +357,9 @@ const ENGINE_COMMANDS: [&str; 10] = [
 /// The commands whose searches name their query in `--chain-windows`'s
 /// lines (`chain_windows::labelled`), the label `--stretches` and
 /// `--search-work` read too.
-const CHAIN_COMMANDS: [&str; 6] = [
+const CHAIN_COMMANDS: [&str; 7] = [
     "sweep",
+    "grid",
     "scan",
     "robust",
     "mixes",
@@ -501,11 +503,11 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                         ..
                     }
             ),
-            _ => invariant && name == "mixes",
+            _ => invariant && (name == "mixes" || name == "grid"),
         };
         if !lined {
             return Err(String::from(
-                "--break-lines needs invariant-nas scan, panel without --ladder-index, or --engine invariant with mixes",
+                "--break-lines needs invariant-nas scan, panel without --ladder-index, or --engine invariant with mixes or grid",
             ));
         }
         if harness.search.stretches.is_some() || harness.search.search_work.is_some() {
@@ -1088,14 +1090,32 @@ mod tests {
             &["calibrate"][..],
             &["robust"],
             &["mixes"],
+            &["grid"],
             &["seconds", "mixes.json"],
             &["shared", "plan.json"],
         ] {
             let arguments = [&["--engine", "invariant"], command].concat();
             assert_eq!(checked(&arguments), Ok(()), "{command:?}");
         }
+        assert_eq!(
+            checked(&[
+                "--engine",
+                "invariant",
+                "--chain-windows",
+                "chains.jsonl",
+                "--break-lines",
+                "lines.jsonl",
+                "--second-grid",
+                "grid"
+            ]),
+            Ok(())
+        );
         assert!(
-            checked(&["--engine", "invariant", "grid"])
+            checked(&["--break-lines", "lines.jsonl", "grid"])
+                .is_err_and(|message| message.contains("--break-lines needs"))
+        );
+        assert!(
+            checked(&["--engine", "invariant", "map-library"])
                 .is_err_and(|message| message.contains("does not take --engine"))
         );
         for ladder_option in [

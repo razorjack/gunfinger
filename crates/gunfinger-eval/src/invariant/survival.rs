@@ -54,7 +54,8 @@ use crate::clusters::Clusters;
 use crate::render::{Encoding, Playback, RENDER_RATE, encode, limited, render_samples_as_indexed};
 use crate::rng::Rng;
 use crate::robust::{
-    BASE_SPEEDS, BASS_BOOST, BASS_KILL, BROADCAST, HIGH_PASS_1K, LOW_PASS_2K, clipped, mixed,
+    BASE_SPEEDS, BASS_BOOST, BASS_KILL, BROADCAST, BroadcastPart, HIGH_PASS_1K, LOW_PASS_2K,
+    clipped, mixed,
 };
 use crate::sweep::SPEEDS_PERCENT;
 
@@ -418,6 +419,9 @@ enum Damage {
     Clipping,
     BassKill,
     LowPass2k,
+    /// A stage of the broadcast processing alone, or the chain without its
+    /// fast compressor (brief 128).
+    BroadcastPart(BroadcastPart),
 }
 
 impl Damage {
@@ -433,6 +437,14 @@ impl Damage {
     /// Brief 117's filters, after `MEASURED`, under
     /// `Breakdown::BeforeQuota` only.
     const FILTERS: [Damage; 2] = [Damage::BassKill, Damage::LowPass2k];
+    /// Brief 128's stages of the broadcast processing, last, with
+    /// `--broadcast-parts` only.
+    const BROADCAST_PARTS: [Damage; 4] = [
+        Damage::BroadcastPart(BroadcastPart::SlowCompressor),
+        Damage::BroadcastPart(BroadcastPart::FastCompressor),
+        Damage::BroadcastPart(BroadcastPart::Limiter),
+        Damage::BroadcastPart(BroadcastPart::WithoutFast),
+    ];
 
     /// `robust`'s name of the condition.
     fn name(self) -> Option<&'static str> {
@@ -445,6 +457,7 @@ impl Damage {
             Damage::Clipping => Some("clipping-12db"),
             Damage::BassKill => Some("bass-kill-26db"),
             Damage::LowPass2k => Some("low-pass-2khz"),
+            Damage::BroadcastPart(part) => Some(part.name()),
         }
     }
 
@@ -455,6 +468,7 @@ impl Damage {
             Damage::BassBoost => Some(BASS_BOOST),
             Damage::BassKill => Some(BASS_KILL),
             Damage::LowPass2k => Some(LOW_PASS_2K),
+            Damage::BroadcastPart(part) => Some(part.filter()),
             Damage::None | Damage::Blend | Damage::Clipping => None,
         }
     }
@@ -501,13 +515,15 @@ impl Start {
 
 /// The renders measured: every playback undamaged (`playbacks`), then,
 /// with `damages`, each damage at `robust`'s two turntable speeds, the
-/// filters too under `Breakdown::BeforeQuota`; then with `lost_points`
-/// speed 1.00 started on the grid and half a step off it.
+/// filters too under `Breakdown::BeforeQuota` and the broadcast parts with
+/// `broadcast_parts`; then with `lost_points` speed 1.00 started on the
+/// grid and half a step off it.
 fn renders(
     profile: &Profile,
     speeds: Speeds,
     damages: bool,
     breakdown: Breakdown,
+    broadcast_parts: bool,
     lost_points: bool,
 ) -> Vec<Render> {
     let undamaged = playbacks(profile, speeds)
@@ -521,8 +537,18 @@ fn renders(
         Breakdown::Standard => &[],
         Breakdown::BeforeQuota => &Damage::FILTERS,
     };
+    let parts: &[Damage] = if broadcast_parts {
+        &Damage::BROADCAST_PARTS
+    } else {
+        &[]
+    };
     let measured: Vec<Damage> = if damages {
-        Damage::MEASURED.iter().chain(filters).copied().collect()
+        Damage::MEASURED
+            .iter()
+            .chain(filters)
+            .chain(parts)
+            .copied()
+            .collect()
     } else {
         Vec::new()
     };
@@ -645,6 +671,9 @@ pub struct Options<'a> {
     /// Whether lost reference points are described and given a cause
     /// (brief 121).
     pub lost_points: bool,
+    /// Whether the stages of the broadcast processing are rendered after
+    /// the other damages (brief 128).
+    pub broadcast_parts: bool,
     /// Library files whose recordings (by `clusters`) are not drawn, so
     /// that a confirmation measures other recordings than a screening.
     pub avoid: &'a [String],
@@ -669,6 +698,7 @@ pub fn run(
         speeds,
         breakdown,
         lost_points,
+        broadcast_parts,
         avoid,
         jobs,
     } = *options;
@@ -716,36 +746,42 @@ pub fn run(
         .enumerate()
         .map(|(number, front_end)| {
             let profile = front_end.profile();
-            let conditions: Vec<Condition> =
-                renders(profile, speeds, damages, breakdown, lost_points)
-                    .into_iter()
-                    .enumerate()
-                    .map(|(position, render)| {
-                        let per_file = measured.iter().map(|file| &file[number][position]);
-                        let mut counts = Counts::new(profile);
-                        for file in per_file.clone() {
-                            counts.add(&file.counts);
-                        }
-                        let mapping = Mapping::new(profile, 0.0, render.playback);
-                        Condition {
-                            key_lock: matches!(render.playback, Playback::KeyLocked(_)),
-                            damage: render.damage.name(),
-                            speed_percent: (mapping.speed - 1.0) * 100.0,
-                            start: render.start.name(),
-                            bins_shifted: mapping.shift_bins,
-                            counts,
-                            meeting_share_per_file: per_file
-                                .clone()
-                                .map(|file| file.counts.meeting_share())
-                                .collect(),
-                            window_hits_per_file: per_file
-                                .clone()
-                                .filter_map(|file| file.window_hits)
-                                .collect(),
-                            offset_steps_per_file: per_file.map(|file| file.offset_steps).collect(),
-                        }
-                    })
-                    .collect();
+            let conditions: Vec<Condition> = renders(
+                profile,
+                speeds,
+                damages,
+                breakdown,
+                broadcast_parts,
+                lost_points,
+            )
+            .into_iter()
+            .enumerate()
+            .map(|(position, render)| {
+                let per_file = measured.iter().map(|file| &file[number][position]);
+                let mut counts = Counts::new(profile);
+                for file in per_file.clone() {
+                    counts.add(&file.counts);
+                }
+                let mapping = Mapping::new(profile, 0.0, render.playback);
+                Condition {
+                    key_lock: matches!(render.playback, Playback::KeyLocked(_)),
+                    damage: render.damage.name(),
+                    speed_percent: (mapping.speed - 1.0) * 100.0,
+                    start: render.start.name(),
+                    bins_shifted: mapping.shift_bins,
+                    counts,
+                    meeting_share_per_file: per_file
+                        .clone()
+                        .map(|file| file.counts.meeting_share())
+                        .collect(),
+                    window_hits_per_file: per_file
+                        .clone()
+                        .filter_map(|file| file.window_hits)
+                        .collect(),
+                    offset_steps_per_file: per_file.map(|file| file.offset_steps).collect(),
+                }
+            })
+            .collect();
             let mean = |key_lock: bool| {
                 let shares: Vec<f64> = conditions
                     .iter()
@@ -829,6 +865,7 @@ fn measure(
         speeds,
         breakdown,
         lost_points,
+        broadcast_parts,
         ..
     } = *options;
     let source = library.root.join(&excerpt.asset);
@@ -895,6 +932,7 @@ fn measure(
         speeds,
         damages,
         breakdown,
+        broadcast_parts,
         lost_points,
     ) {
         let playback = render.playback;
@@ -914,7 +952,8 @@ fn measure(
             | Damage::Broadcast
             | Damage::BassBoost
             | Damage::BassKill
-            | Damage::LowPass2k => limited(samples),
+            | Damage::LowPass2k
+            | Damage::BroadcastPart(_) => limited(samples),
             Damage::Clipping => limited(clipped(&samples)),
             Damage::Blend => {
                 let other = render_samples_as_indexed(
@@ -1578,8 +1617,22 @@ mod tests {
 
     #[test]
     fn the_damages_follow_the_playbacks_in_the_order_they_were_registered() {
-        let undamaged = renders(&PROFILE, Speeds::Sweep, false, Breakdown::Standard, false);
-        let all = renders(&PROFILE, Speeds::Sweep, true, Breakdown::Standard, false);
+        let undamaged = renders(
+            &PROFILE,
+            Speeds::Sweep,
+            false,
+            Breakdown::Standard,
+            false,
+            false,
+        );
+        let all = renders(
+            &PROFILE,
+            Speeds::Sweep,
+            true,
+            Breakdown::Standard,
+            false,
+            false,
+        );
         let names: Vec<&str> = all
             .iter()
             .filter_map(|render| render.damage.name())
@@ -1626,7 +1679,14 @@ mod tests {
         assert_eq!(filters, [Some(BASS_KILL), Some(LOW_PASS_2K)]);
         // Brief 117's filters follow the earlier damages, under its
         // breakdown alone.
-        let broken_down = renders(&PROFILE, Speeds::Sweep, true, Breakdown::BeforeQuota, false);
+        let broken_down = renders(
+            &PROFILE,
+            Speeds::Sweep,
+            true,
+            Breakdown::BeforeQuota,
+            false,
+            false,
+        );
         assert_eq!(broken_down.len(), all.len() + 4);
         assert!(
             broken_down[..all.len()]
@@ -1646,6 +1706,53 @@ mod tests {
                 "low-pass-2khz",
                 "low-pass-2khz"
             ]
+        );
+        // Brief 128's broadcast parts follow every earlier damage, with
+        // their flag alone.
+        let with_parts = renders(
+            &PROFILE,
+            Speeds::Sweep,
+            true,
+            Breakdown::BeforeQuota,
+            true,
+            false,
+        );
+        assert_eq!(with_parts.len(), broken_down.len() + 8);
+        assert!(
+            with_parts[..broken_down.len()]
+                .iter()
+                .zip(&broken_down)
+                .all(|(a, b)| a.damage == b.damage)
+        );
+        let parts: Vec<&str> = with_parts[broken_down.len()..]
+            .iter()
+            .filter_map(|render| render.damage.name())
+            .collect();
+        assert_eq!(
+            parts,
+            [
+                "broadcast-slow-compressor",
+                "broadcast-slow-compressor",
+                "broadcast-fast-compressor",
+                "broadcast-fast-compressor",
+                "broadcast-limiter",
+                "broadcast-limiter",
+                "broadcast-without-fast",
+                "broadcast-without-fast"
+            ]
+        );
+        let undamaged_with_parts = renders(
+            &PROFILE,
+            Speeds::Sweep,
+            false,
+            Breakdown::BeforeQuota,
+            true,
+            false,
+        );
+        assert!(
+            undamaged_with_parts
+                .iter()
+                .all(|render| render.damage == Damage::None)
         );
     }
 

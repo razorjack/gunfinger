@@ -405,11 +405,12 @@ pub fn grid(harness: &Harness, jobs: usize, args: GridArgs) -> Result<(), String
             same_titles: &harness.same_titles()?,
             seed,
             panels: &harness.paths.panels,
-            ladder_name: harness.search.ladder.name(),
+            ladder_name: harness.engine_name(harness.search.ladder),
             ladder: &harness.rungs(),
             matching: &harness.search.matching,
             padding: &harness.padding(&UNCHANGED_INDEX)?,
             verify: harness.search.verify,
+            invariant: harness.invariant_records()?.as_ref(),
             jobs,
         },
     )?;

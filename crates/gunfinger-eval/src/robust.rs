@@ -71,8 +71,52 @@ pub(crate) const LOW_PASS_2K: &str = "lowpass=f=2000,lowpass=f=2000";
 /// A 12 dB shelf at 100 Hz, as a DJ mixer's bass knob turned up.
 pub(crate) const BASS_BOOST: &str = "bass=g=12:f=100";
 /// FM broadcast processing: slow gain riding, fast compression, then a hard
-/// limiter.
+/// limiter (`BroadcastPart` names each stage).
 pub(crate) const BROADCAST: &str = "acompressor=threshold=0.05:ratio=6:attack=20:release=250:makeup=4,acompressor=threshold=0.2:ratio=20:attack=0.5:release=40:makeup=2,alimiter=limit=0.7:attack=0.5:release=20:level=false";
+
+/// A stage of `BROADCAST` played alone, or the chain without its fast
+/// compressor (brief 128): which stage costs the answers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum BroadcastPart {
+    SlowCompressor,
+    FastCompressor,
+    Limiter,
+    WithoutFast,
+}
+
+impl BroadcastPart {
+    pub(crate) const ALL: [BroadcastPart; 4] = [
+        BroadcastPart::SlowCompressor,
+        BroadcastPart::FastCompressor,
+        BroadcastPart::Limiter,
+        BroadcastPart::WithoutFast,
+    ];
+
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            BroadcastPart::SlowCompressor => "broadcast-slow-compressor",
+            BroadcastPart::FastCompressor => "broadcast-fast-compressor",
+            BroadcastPart::Limiter => "broadcast-limiter",
+            BroadcastPart::WithoutFast => "broadcast-without-fast",
+        }
+    }
+
+    /// The stage's filter, as `BROADCAST` writes it.
+    pub(crate) fn filter(self) -> &'static str {
+        match self {
+            BroadcastPart::SlowCompressor => {
+                "acompressor=threshold=0.05:ratio=6:attack=20:release=250:makeup=4"
+            }
+            BroadcastPart::FastCompressor => {
+                "acompressor=threshold=0.2:ratio=20:attack=0.5:release=40:makeup=2"
+            }
+            BroadcastPart::Limiter => "alimiter=limit=0.7:attack=0.5:release=20:level=false",
+            BroadcastPart::WithoutFast => {
+                "acompressor=threshold=0.05:ratio=6:attack=20:release=250:makeup=4,alimiter=limit=0.7:attack=0.5:release=20:level=false"
+            }
+        }
+    }
+}
 /// A beatmatched partner plays within this share of its native speed.
 const PARTNER_RANGE: f64 = 0.1;
 /// Ratios between a found beat period and the true one.
@@ -1323,6 +1367,28 @@ mod tests {
     use gunfinger_core::speed::{self, SpeedRatio};
 
     use super::*;
+
+    #[test]
+    fn the_broadcast_parts_are_the_stages_of_the_broadcast_chain() {
+        let stage = |part: BroadcastPart| part.filter().to_owned();
+        assert_eq!(
+            [
+                stage(BroadcastPart::SlowCompressor),
+                stage(BroadcastPart::FastCompressor),
+                stage(BroadcastPart::Limiter),
+            ]
+            .join(","),
+            BROADCAST
+        );
+        assert_eq!(
+            stage(BroadcastPart::WithoutFast),
+            [
+                stage(BroadcastPart::SlowCompressor),
+                stage(BroadcastPart::Limiter),
+            ]
+            .join(",")
+        );
+    }
 
     fn empty_result() -> QueryResult {
         QueryResult {

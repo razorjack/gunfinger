@@ -152,7 +152,12 @@ anything else:
    session 124's (`docs/brief-124.md`, `docs/session-124-checklist.md`,
    experiments 0660 and up: the same pooling across a break for the
    ladder, breaks placed at random; `--ladder-lines`,
-   `scripts/analysis/matched_pooling.py`);
+   `scripts/analysis/matched_pooling.py`),
+   session 128's (`docs/brief-128.md`, `docs/session-128-checklist.md`,
+   experiments 0700 and up: where short plays, broadcast sound and
+   blends are first lost, and R on UnmixDB's open half;
+   `scripts/analysis/first_loss.py`, `short_plays.py`, `unmixdb_r.py`,
+   `grid --engine invariant`, the broadcast stages);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

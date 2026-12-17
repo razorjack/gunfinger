@@ -24,8 +24,8 @@ use crate::padding::OTHER_LIBRARY_PREFIX;
 use crate::render::{self, Encoding, Playback, Recipe, encode, limited, render_samples};
 use crate::rng::Rng;
 use crate::robust::{
-    BASS_CUT_250, BASS_KILL, BROADCAST, HIGH_PASS_1K, LOW_PASS_2K, RAMP, SKIP_SECONDS,
-    beatmatched_partner, clipped, mixed, ramp, skip, with_noise,
+    BASS_CUT_250, BASS_KILL, BROADCAST, BroadcastPart, HIGH_PASS_1K, LOW_PASS_2K, RAMP,
+    SKIP_SECONDS, beatmatched_partner, clipped, mixed, ramp, skip, with_noise,
 };
 use crate::sweep::EXCERPT_SECONDS;
 
@@ -165,6 +165,9 @@ pub enum Condition {
     BassKill,
     LowPass2k,
     Broadcast,
+    /// A stage of the broadcast processing alone, or the chain without its
+    /// fast compressor (brief 128).
+    BroadcastPart(BroadcastPart),
     Blend {
         partner_db: i32,
     },
@@ -271,6 +274,9 @@ impl Condition {
                 && f64::from(at) + f64::from(times - 1) * length < EXCERPT_SECONDS)
                 .then_some(condition)
         };
+        let part = BroadcastPart::ALL
+            .into_iter()
+            .find(|part| part.name() == name);
         let parsed = match name {
             "control" => Some(Condition::Control),
             "clipping-12db" => Some(Condition::Clipping),
@@ -279,6 +285,7 @@ impl Condition {
             "bass-kill-26db" => Some(Condition::BassKill),
             "low-pass-2khz" => Some(Condition::LowPass2k),
             "broadcast" => Some(Condition::Broadcast),
+            _ if part.is_some() => part.map(Condition::BroadcastPart),
             "pitch-ride-2pct" => Some(Condition::PitchRide),
             "needle-skip-2s" => Some(Condition::NeedleSkip),
             "skip2s-drawn" => Some(Condition::DrawnSkip),
@@ -327,7 +334,7 @@ impl Condition {
         };
         parsed.ok_or_else(|| {
             format!(
-                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116); skip2s-drawn and cue-drawn (brief 124)"
+                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116); skip2s-drawn and cue-drawn (brief 124); broadcast-slow-compressor, broadcast-fast-compressor, broadcast-limiter and broadcast-without-fast (brief 128)"
             )
         })
     }
@@ -341,6 +348,7 @@ impl Condition {
             Condition::BassKill => String::from("bass-kill-26db"),
             Condition::LowPass2k => String::from("low-pass-2khz"),
             Condition::Broadcast => String::from("broadcast"),
+            Condition::BroadcastPart(part) => part.name().to_owned(),
             Condition::Blend { partner_db } => format!("blend-{partner_db}db"),
             Condition::Beatmatched { partner_db } => format!("beatmatched-{partner_db}db"),
             Condition::PitchRide => String::from("pitch-ride-2pct"),
@@ -397,6 +405,7 @@ impl Condition {
             Condition::BassKill => Some(BASS_KILL),
             Condition::LowPass2k => Some(LOW_PASS_2K),
             Condition::Broadcast => Some(BROADCAST),
+            Condition::BroadcastPart(part) => Some(part.filter()),
             _ => None,
         }
     }
@@ -1119,6 +1128,18 @@ mod tests {
         }
         assert!(Condition::Control.spliced().is_none());
         assert!(Condition::NeedleSkip.spliced().is_none());
+    }
+
+    #[test]
+    fn the_broadcast_parts_read_back_their_names_and_filter_their_stage() {
+        for part in BroadcastPart::ALL {
+            let condition = Condition::parse(part.name()).unwrap();
+            assert_eq!(condition, Condition::BroadcastPart(part));
+            assert_eq!(condition.name(), part.name());
+            assert_eq!(condition.filter(), Some(part.filter()));
+        }
+        assert_eq!(Condition::Broadcast.filter(), Some(BROADCAST));
+        assert!(Condition::parse("broadcast-codec").is_err());
     }
 
     #[test]
