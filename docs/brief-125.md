@@ -177,3 +177,8 @@ Your final message: the opportunity counts per hour, the errors by arm, the loss
 - 03:33: the six scans done (all `exit 0`); 03:47 the cut search done.
   04:09: `work/s125/real2.sh` in tmux `s125-real2` (D9): traced shared
   panels 1 then 2. 0671 and 0672 written from the scans and the cuts.
+- 04:11-04:14: `final.sh` (tmux `s125-final`): the regression equal.
+  Documents drafted (0674, design note 35, roadmap, queue item 18,
+  notes, status) at `9b3fbca`; waiting for `real2.sh` (traced shared
+  panel 1, then panel 2); then `matched_pooling.py real` with
+  `work/s125/real-config.json`, 0673, the numbers review, WORK-DONE.
