@@ -1872,7 +1872,7 @@ general result. Notes dated 2026-12-17 were added to 0613, 0618 and
 cost, and a ladder rule with a per-window floor (0743).
 
 *Notes for experiments on unmerged branches (session 132, 2026-12-17;
-the merging session may append them there).* 0682: P2 at the ladder's
+the merging session may append them there; session 133 appended both on 2026-12-17).* 0682: P2 at the ladder's
 cost (k +25, 102 related versions) answers 1,875 `robust` queries at
 262 tracks against the ladder's 1,937 (-2.4 points [-4.5, -0.3]); its
 comparison with R at R's rule stands. 0705:

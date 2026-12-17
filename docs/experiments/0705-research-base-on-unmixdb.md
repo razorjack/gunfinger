@@ -27,3 +27,5 @@
 - **Overlap**: the share found is 70.0% and 82.1% (ladder, R) for plays under 25% overlap and 62.3% and 74.5% for plays at 25-50%; these are different plays, so the gap is not a measured cost of overlap.
 
 **Conclusion.** On UnmixDB's open half R finds 78.9% of audible whole plays against the ladder's 66.9%, with no wrong entry from either, and loses 55 plays the ladder finds; its lead is in distortion and bass, not in compression. The reproduction (commands, files and digests) is in `docs/research/2026-12-06-unmixdb-reproduction.md`. Limits: seen data, 117 recordings in 303 playlist positions rendered 12 ways each, so the variants are paired, not independent.
+
+**Note (2026-12-17, session 132, 0743; appended at the merge by session 133).** This lead was not measured at an equal count of related versions named (median play 39.8 s, 25.0 s without fades); whether R's lead in distortion and bass survives an equal cost is untested.
