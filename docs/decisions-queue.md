@@ -55,7 +55,9 @@ external review (`docs/research/2026-11-05-external-review.md`).
   faded 20 s plays (142 against 149), and 7 of 300 at 15 s against the
   second grid's 178. Its cost is a second search, about double the search time; the
   product would need the second search, the union of both grids'
-  detections and, for mixes, plays merged across grids (0713). Not yet
+  detections and, for mixes, plays merged across grids (0713). With
+  hard cuts the grid's phase alone costs the ladder 46 of 480 queries
+  at 20 s and nothing from 30 s on (0703). Not yet
   measured: the fair shared-material test (F of 0146-0148), where
   B(15) failed on passages placed on a window border; a moved grid
   probably gives those passages the same third window (an inference).
@@ -181,6 +183,12 @@ external review (`docs/research/2026-11-05-external-review.md`).
   shared. Record that the zero-wrong bar is met at 262 tracks and that
   the 7 NAS detections are a known failure kept visible in every
   baseline, and change the register's "If it moves" text to say so.
+- *2026-12-17 (session 132, 0742; the recommendation stands):* on 8,540
+  absent queries at NAS scale (sessions 109, 119, 124 and 127) the
+  ladder at 240 names 3 unresolved recording-file pairs, none of them an
+  unrelated recording by a post hoc reading of file names; the strongest
+  unrelated one by that reading holds 155 hits. A second level below 240
+  is item 20.
 
 ### 6. Real mixes for development and a new held-out set
 
@@ -218,6 +226,14 @@ external review (`docs/research/2026-11-05-external-review.md`).
   shared passages" (for example marking a confident play whose file
   shares its passage with another library file), and the statistic work
   stops.
+- *2026-12-17 (sessions 125, 131 and 132; the recommendation stands):*
+  tonight's errors on shared material were related versions: the
+  ladder's pooling named other remixes of one record (0673), and the
+  invariant engine names a related version on 181 of 419 shared queries
+  against the ladder's 105 (0641, 0542). Compared at an equal count of
+  related versions, most of that engine's 30 s lead goes (0741), so the
+  price of a related version named decides comparisons between engines
+  and any second level for the ladder (item 20).
 
 ### 8. Diagnostic code kept after a negative result
 
@@ -373,7 +389,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   scale (128 met one registration on two fresh seeds); `docs/calibration.md`,
   the design note and the reports' directories. The stores do not
   change: the index is built from the same event points.
-- **Recommendation.** Adopt quota 40 as the invariant engine's next
+- *Recommendation of 2026-12-06 (replaced below, 2026-12-17):* adopt quota 40 as the invariant engine's next
   version, under its 262-track rule, with the NAS-scale rule kept as a
   measured, opt-in value until a second registration on fresh seeds
   confirms it. Quota 60 adds little over 40 for 24% more postings and
@@ -432,7 +448,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   excerpts), no new recording-file pair on the absent arm, one
   unresolved relative pair added and one dropped, wall time and memory
   similar on a shared machine, an analysis about three times version
-  0's in a synthetic probe. **Recommendation:** make the pair's points the
+  0's in a synthetic probe. Session 126 recommended making the pair's points the
   research base's (R on `peaks-nas-pooled-3-refined`, opt-in, no default
   changes); the refined stores of item 12's earlier note may then be
   kept as the pair's twins or deleted (below, item 17).
@@ -445,6 +461,14 @@ external review (`docs/research/2026-11-05-external-review.md`).
   used about twice R's CPU in the generated-mix and UnmixDB runs.
   The recommendation of session 126 stands for research; nothing
   tonight argues for a default or a product use.
+- **Recommendation (2026-12-17, session 133; design note 43).** Decide
+  item 19 first, since a default version matters only if the engine
+  stays a product candidate. For research, make the pair's points the
+  research base's (R on `peaks-nas-pooled-3-refined`, opt-in). Adopt
+  quota 40, with the pair's points, as the engine's next default version
+  only if item 19 keeps the engine as a candidate beside the ladder; no
+  test tonight showed it adding whole plays to the ladder's outside heavy
+  noise (0691, 0721, 0731, 0741).
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 
@@ -602,10 +626,15 @@ external review (`docs/research/2026-11-05-external-review.md`).
   Morning Light pair heard, and a registration of pooling on new
   recordings with K4 stated as a comparison of recording-file pairs or
   of query-file detections, chosen beforehand.
-- **Recommendation.** R as the base, as the adviser proposes; pooling
+- *Recommendation of 2026-12-16, decided in part on 2026-12-17 (R
+  without pooling is the base; see "Decided"):* R as the base, as the adviser proposes; pooling
   kept opt-in until the pair is heard and it is registered again. Its
   gain is large but limited to breaks, which this panel weights
   heavily.
+- **Recommendation (2026-12-17, session 133).** Register pooling for the
+  invariant engine no further: the gain across breaks is the pooling's,
+  and the ladder takes it as well (0663); its product question is item
+  18. Pooling stays opt-in in the harness.
 
 ### 17. What the next NAS store of the invariant engine holds (since 2026-12-16)
 
@@ -625,7 +654,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   with pooled-3's (0651: +43.6% at the half-bin speeds, +59.5% under the
   high-pass against the base), though one registered bar failed (the 2
   kHz low-pass, pooled-3's own loss). Answers at 262 tracks: 0652.
-- **Recommendation.** Build the next NAS store with refined places on
+- *Recommendation of 2026-12-16, carried out:* build the next NAS store with refined places on
   pooled-3 (`--invariant-variant refined+query-dense+quota-40
   --invariant-front-end pooled-3 invariant-store --sources-from
   "$HOME/.local/share/gunfinger/nas-dnb-peaks"`, into
@@ -646,7 +675,9 @@ external review (`docs/research/2026-11-05-external-review.md`).
 - *2026-12-17 (session 126):* the store checked (ten records extracted
   again, byte-identical) and searched: the pair met every bar of 0681
   against R at the collection's size, pooled-3 alone too with half the
-  gain (0682, 0683). **Recommendation:** keep
+  gain (0682, 0683); session 131 searched it again on the night's
+  other tests (0730-0735).
+- **Recommendation (2026-12-17).** Keep
   `work/invariant/peaks-nas-pooled-3-refined` and
   `peaks-262-pooled-3-refined` (with
   `work/s126/invariant-other-pooled-3-refined`, 10.5 MB) as the pair's
@@ -679,7 +710,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   both mappings; tracklists and confident seconds that take a play of
   two mappings; an ADR; both regressions; a registered test on real
   mixes with breaks and on the shared panels.
-- **Recommendation.** Keep it opt-in in the harness for now; worth a
+- *Recommendation of 2026-12-16, acted on (session 125):* keep it opt-in in the harness for now; worth a
   registered test on real mixes as the next step, since the gain is the
   pooling's and the ladder takes it as well as the invariant engine.
 - *2026-12-17, decided in part:* the registered test on real mixes is
@@ -722,6 +753,21 @@ external review (`docs/research/2026-11-05-external-review.md`).
   find all 190 plays; on short plays the ladder finds 13 that R misses
   and R 1 (0692, as 0614). R's search took about half the ladder's time
   on the same queries and twice its memory (indicative).
+- **The night's other evidence** (sessions 128-132; design note 43
+  reads it whole). On one-track pieces of 30 s cut from the three seen
+  development mixes R answers 185 of 196 and the ladder 163; from 60 s
+  the two differ by one piece, and neither is confident under 30 s
+  (0721). At an equal count of related versions named, with the ladder
+  at 131 hits, that lead becomes -1.5 points [-6.0, +2.5], and on
+  session 127's panel at 30 s -2.2 [-5.8, +1.5]; only the ride and
+  heavy noise survive both matched points (0741). Given the same second
+  grid, the ladder finds 63 brief plays R misses and R 2 (0712). The
+  pair's front end (item 12) leaves the 60 s picture as it is: noise
+  alone, the high-pass closed to 118 against 120, broadcast behind
+  (0731). On UnmixDB's plays of about 25 s R finds 2,795 of 3,542 and
+  the ladder 2,368, not measured at an equal cost (0705, 0743). On the
+  pieces R's search costs a third of the ladder's per hour of audio,
+  at about twice the memory (0723; indicative).
 - **What it would pay for.** Plays under noise within about 3 dB of the
   music's level (R's lead begins between +6 and +3 dB of signal over
   noise, 0694): R adds about 29% of such plays at 60 s (35 of 120 net),
@@ -729,10 +775,13 @@ external review (`docs/research/2026-11-05-external-review.md`).
   play an hour. No measured mix shows such plays: on the three
   development mixes and on 80 fresh generated mixes (0614, 0692) R
   found one play the ladder missed, a short one without noise.
-- **Recommendation.** Keep the engine in the tree as ADR 0026's research
+- **Recommendation** (session 127's, confirmed by the night's other
+  evidence, session 133). Keep the engine in the tree as ADR 0026's research
   record and stop developing it as a product engine, unless the user
   has mixes with plays under heavy noise (crowd recordings, worn
-  tapes) that the ladder misses; those would be the test to run.
+  tapes) that the ladder misses; those would be the test to run. Its
+  lower search cost is no case by itself: over whole mixes the ladder
+  answers as often, with its saved index and calibration (0724, 0735).
 
 ### 20. A second, lower confidence level for the ladder (since 2026-12-17)
 
