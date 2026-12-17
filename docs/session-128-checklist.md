@@ -9,4 +9,5 @@
 - [x] Runs: seen panel rerun (NAS slot), grid seeds 2280-2282, mixes 2283 and 2191, survival, UnmixDB
 - [x] Experiments 0701-0705, each before the next
 - [x] Documents: design note section 38, roadmap, session notes, status, decisions queue
-- [ ] Numbers review; fmt, clippy, tests of `gunfinger-eval`; WORK-DONE
+- [x] Numbers review (Codex `gpt-6.2-sol`, high; all findings taken); fmt, clippy, tests of `gunfinger-eval`; `regress listening-2026-12-15-linux --strict` equal
+- [x] WORK-DONE

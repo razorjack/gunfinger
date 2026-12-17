@@ -171,3 +171,5 @@ Your final message: the table of causes, what one change could recover at best, 
   `work/s128/late.sh` (tmux `s128-late`, the same step names, so
   `small.sh` skips them once their logs end in `exit 0`; its last line
   prints "small done" too). Experiment 0701 is written.
+- **Done (04:20).** Every run ended with exit 0; the documents and the
+  numbers check are committed; `WORK-DONE` holds the branch's head.

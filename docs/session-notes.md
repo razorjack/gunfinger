@@ -7055,10 +7055,18 @@ master at `e278355`, beside sessions 125-127 on a loaded machine (load
    panel was written.
 2. Data under `work/s128/`: `seen/` (the seen panel copy, reports,
    chains, R's and the ladder's lines), `grid/` (seeds 2280-2282),
-   `mixes/` (seed 2283), `mixes2191/` (seed 2191 with a second grid),
+   `mixes/` (seed 2283, renders kept), `mixes2191/` (seed 2191 with a
+   second grid; the renders are session 119's),
    `survival/`, `unmix/`; scores `first-loss-*.json`,
    `broadcast-*.json`, `grid-table.json`, `mixes-*.json`,
-   `unmixdb-r.json`; logs in `logs/`.
+   `unmixdb-r.json`; logs in `logs/`. The grid's and the seen panel's
+   renders were deleted.
+5. Final checks of this branch (before `WORK-DONE`): `cargo fmt
+   --check`, clippy with `-D warnings` and the 600 tests of
+   `gunfinger-eval` pass; `regress listening-2026-12-15-linux --strict`
+   with `s128-a` under the shared lock: every report equal to its
+   baseline's apart from timing (`work/s128/logs/final-regress-262.log`).
+   The full checks are the merging session's.
 3. Seeds 2280-2283 are used (all on seen recordings); 2284-2289 are
    not. No new recording was exposed: the ledger does not change.
 4. Next: register the second grid for short plays on new recordings,
