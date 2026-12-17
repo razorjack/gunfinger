@@ -643,8 +643,9 @@ external review (`docs/research/2026-11-05-external-review.md`).
   find all 190 plays; on short plays the ladder finds 13 that R misses
   and R 1 (0692, as 0614). R's search took about half the ladder's time
   on the same queries and twice its memory (indicative).
-- **What it would pay for.** Plays drowned in noise at about the
-  music's level: R adds about 29% of such plays at 60 s (35 of 120 net),
+- **What it would pay for.** Plays under noise within about 3 dB of the
+  music's level (R's lead begins between +6 and +3 dB of signal over
+  noise, 0694): R adds about 29% of such plays at 60 s (35 of 120 net),
   so a mix would need about three such plays an hour for R to add one
   play an hour. No measured mix shows such plays: on the three
   development mixes and on 80 fresh generated mixes (0614, 0692) R

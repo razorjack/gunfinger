@@ -7029,9 +7029,16 @@ machine: every time is indicative only.
 - No stranger on the absent arm at 90 s for either engine; on the
   present arm R names Andy Skopes - Jah Jah Man as its VIP on three
   90 s queries (group (d)), the ladder nothing (0693).
-- Mixes (0692): rides 2272 and 2273, both engines find all 190 plays,
-  the ladder covers 3.4% more seconds; short 2274, the ladder 281 of
-  302, R 269 (13 and 1 found alone). No wrong entry.
+- Mixes (0692): rides 2272 and 2273, both engines find all 190 indexed
+  plays, the ladder covers 3.5% more seconds than R; short 2274, the
+  ladder 281 of 302, R 269 (13 and 1 found alone). No wrong entry.
+- Descriptive (0694, after the registered runs, at the orchestrating
+  thread's request): R passes in fewer windows under clipping and the
+  equal-level blend, the ladder reaches as many within six windows; R's
+  lead under noise begins between +6 and +3 dB (at 60 s: +6 dB 114 and
+  108, +3 dB 101 and 62, 0 dB 52 and 8, -3 dB 12 and 0). 0694 was
+  written after review 2 and checked against its outputs by the
+  session.
 
 ### Questions for listening (none answered by agents)
 
@@ -7051,7 +7058,9 @@ machine: every time is indicative only.
    `work/s127/noise-levels/` and `work/s127/windows-60.json`,
    `noise-*.json`; scripts `panel.sh`, `mixes.sh`, `score.sh`,
    `descriptive.sh`, `final.sh`; logs `work/s127/logs/`. The pilot
-   (seed 2271, seen) in `work/s127/pilot/`.
+   (seed 2271, seen) in `work/s127/pilot/`. The pilot's and the noise
+   levels' renders and the identity check's were deleted; their reports
+   stay.
 2. Seeds 2270-2274 are used; 2275-2279 are not. The panel's 180
    clusters are now exposed.
 3. To rescore: `work/s127/score.sh`.

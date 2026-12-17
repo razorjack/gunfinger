@@ -186,13 +186,5 @@ Your final message: the table by condition, length and engine, the primary answe
 
 ## Running now
 
-- 04:32: the first half is scored (0691, `work/s127/FIRST-RESULT.md`),
-  the mixes too (0692). R at 90 s is running, then the ladder at 90 s.
-- 02:59: tmux `s127-panel` runs `work/s127/panel.sh` (renders, digests,
-  R and the ladder at 30 and 60 s, then at 90 s; logs
-  `work/s127/logs/{render,r-30-60,ladder-30-60,r-90,ladder-90}.log`,
-  queue `work/s127/logs/queue.log`). tmux `s127-mixes` runs
-  `work/s127/mixes.sh` (rides 2272 and 2273, short 2274; logs
-  `mixes-*.log`). Both scripts skip a step whose log ends in `exit 0`,
-  so either can be started again. After "first half done": score with
-  `work/s127/score.sh` and write `work/s127/FIRST-RESULT.md`.
+- 06:30: every run has ended with exit 0 (`work/s127/logs/queue.log`);
+  nothing of this session runs. Experiments 0690-0694 are written.

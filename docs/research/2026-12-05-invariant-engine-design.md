@@ -1596,4 +1596,8 @@ on each of them; only heavy noise keeps R ahead at 60 and 90 s (+29 and
 +40 points). The plays are centred on one place in each recording, so
 the panel compares lengths; it does not measure how soon either engine
 answers from the start of a play, nor which part of either engine
-causes the difference.
+causes the difference. Read from the start of the 60 s plays (0694), R
+passes its rule in fewer windows under clipping and the equal-level
+blend, and the ladder reaches as many answers within six windows; under
+noise R's lead begins between +6 and +3 dB of signal over noise and
+holds to 0 dB, where the ladder answers almost nothing.
