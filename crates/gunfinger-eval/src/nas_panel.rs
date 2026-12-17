@@ -9,7 +9,10 @@
 //! at the condition's own speed where it sets one (brief 114). The
 //! report lists every detection with its hits and windows; scoring by
 //! clusters, titles and relations is left to the analysis script, which
-//! reads the panel file's own fields beside these.
+//! reads the panel file's own fields beside these. A panel may play each
+//! excerpt at several lengths (brief 127): every play is cut from the
+//! middle of the longest, so that a longer play holds a shorter one's
+//! audio.
 
 use std::collections::BTreeSet;
 use std::fs;
@@ -25,7 +28,7 @@ use crate::render::{self, Encoding, Playback, Recipe, encode, limited, render_sa
 use crate::rng::Rng;
 use crate::robust::{
     BASS_CUT_250, BASS_KILL, BROADCAST, BroadcastPart, HIGH_PASS_1K, LOW_PASS_2K, RAMP,
-    SKIP_SECONDS, beatmatched_partner, clipped, mixed, ramp, skip, with_noise,
+    SKIP_SECONDS, beatmatched_partner_over, clipped, mixed, ramp, resampled_over, skip, with_noise,
 };
 use crate::sweep::EXCERPT_SECONDS;
 
@@ -42,6 +45,14 @@ pub struct Panel {
     /// Index paths (`second-library/<path>`) left out of the index.
     pub excluded: BTreeSet<String>,
     pub excerpts: Vec<PanelExcerpt>,
+    /// The lengths each excerpt is played at, in whole seconds (brief
+    /// 127); without them, one play of `EXCERPT_SECONDS`. An excerpt's
+    /// `start_seconds` is then where its longest play starts.
+    #[serde(default)]
+    pub lengths_seconds: Option<Vec<f64>>,
+    /// The lengths of the left-out arms' plays, where they differ.
+    #[serde(default)]
+    pub left_out_lengths_seconds: Option<Vec<f64>>,
 }
 
 #[derive(Deserialize)]
@@ -176,7 +187,13 @@ pub enum Condition {
         partner_db: i32,
     },
     /// The speed rises by `RAMP` over the excerpt from the panel's speed.
+    /// In a longer play the rise falls on its middle `EXCERPT_SECONDS`,
+    /// the speed held before and after it (brief 127).
     PitchRide,
+    /// In a longer play, the same rise at the same rate over the whole
+    /// play, so that its middle `EXCERPT_SECONDS` rise as `PitchRide`'s
+    /// do (brief 127). Only a panel with lengths plays it.
+    PitchRideThroughout,
     /// Pink noise this far below the excerpt's RMS level.
     PinkNoise {
         snr_db: i32,
@@ -287,6 +304,7 @@ impl Condition {
             "broadcast" => Some(Condition::Broadcast),
             _ if part.is_some() => part.map(Condition::BroadcastPart),
             "pitch-ride-2pct" => Some(Condition::PitchRide),
+            "pitch-ride-2pct-throughout" => Some(Condition::PitchRideThroughout),
             "needle-skip-2s" => Some(Condition::NeedleSkip),
             "skip2s-drawn" => Some(Condition::DrawnSkip),
             "cue-drawn" => Some(Condition::DrawnCue),
@@ -334,7 +352,7 @@ impl Condition {
         };
         parsed.ok_or_else(|| {
             format!(
-                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116); skip2s-drawn and cue-drawn (brief 124); broadcast-slow-compressor, broadcast-fast-compressor, broadcast-limiter and broadcast-without-fast (brief 128)"
+                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pitch-ride-2pct-throughout (in a panel with lengths), pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116); skip2s-drawn and cue-drawn (brief 124); broadcast-slow-compressor, broadcast-fast-compressor, broadcast-limiter and broadcast-without-fast (brief 128)"
             )
         })
     }
@@ -352,6 +370,7 @@ impl Condition {
             Condition::Blend { partner_db } => format!("blend-{partner_db}db"),
             Condition::Beatmatched { partner_db } => format!("beatmatched-{partner_db}db"),
             Condition::PitchRide => String::from("pitch-ride-2pct"),
+            Condition::PitchRideThroughout => String::from("pitch-ride-2pct-throughout"),
             Condition::PinkNoise { snr_db } => format!("pink-noise-snr-{snr_db}db"),
             Condition::NeedleSkip => String::from("needle-skip-2s"),
             Condition::KeyLock { percent } => format!("key-lock{percent:+}pct"),
@@ -410,6 +429,23 @@ impl Condition {
         }
     }
 
+    /// Whether the condition lasts the whole play, so that a longer play
+    /// can hold it: not the breaks, brief plays and cuts, which are placed
+    /// in 30 s.
+    fn plays_longer(self) -> bool {
+        !matches!(
+            self,
+            Condition::NeedleSkip
+                | Condition::Skip { .. }
+                | Condition::Cue { .. }
+                | Condition::Loop { .. }
+                | Condition::Brief { .. }
+                | Condition::Cut { .. }
+                | Condition::DrawnSkip
+                | Condition::DrawnCue
+        )
+    }
+
     fn has_partner(self) -> bool {
         matches!(
             self,
@@ -428,6 +464,8 @@ impl Condition {
 
 /// The panel's speeds lie inside the ladder's range.
 const MOST_SPEED_PERCENT: f64 = 8.0;
+/// The longest play a panel with lengths may hold.
+const MOST_PLAY_SECONDS: f64 = 180.0;
 /// A condition's own speed lies inside the widest range searched,
 /// 0.80..1.30.
 const OWN_SPEED_PERCENT: (f64, f64) = (-20.0, 30.0);
@@ -523,6 +561,7 @@ impl Panel {
                 "two of the panel's speeds give one render name (to a hundredth of a percent)",
             ));
         }
+        self.check_lengths(&conditions)?;
         if let Some(path) = self.excluded.iter().find(|path| !indexed.contains(*path)) {
             return Err(format!(
                 "the panel leaves out {path}, which the collection does not index"
@@ -591,6 +630,88 @@ impl Panel {
         Ok(())
     }
 
+    /// Refuses lengths that are not whole seconds from `EXCERPT_SECONDS`
+    /// to `MOST_PLAY_SECONDS` in rising order, a condition placed in 30 s
+    /// in a panel with lengths, and a ride throughout the play that leaves
+    /// the ladder's range or plays without lengths.
+    fn check_lengths(&self, conditions: &[Condition]) -> Result<(), String> {
+        let throughout = conditions.contains(&Condition::PitchRideThroughout);
+        let Some(lengths) = &self.lengths_seconds else {
+            if self.left_out_lengths_seconds.is_some() {
+                return Err(String::from(
+                    "the panel sets the left-out arms' lengths without its own",
+                ));
+            }
+            if throughout {
+                return Err(String::from(
+                    "pitch-ride-2pct-throughout differs from pitch-ride-2pct only in a panel with lengths",
+                ));
+            }
+            return Ok(());
+        };
+        for lengths in std::iter::once(lengths).chain(&self.left_out_lengths_seconds) {
+            let whole = lengths.iter().all(|&seconds| {
+                seconds.fract() == 0.0 && (EXCERPT_SECONDS..=MOST_PLAY_SECONDS).contains(&seconds)
+            });
+            if lengths.is_empty() || !whole || lengths.windows(2).any(|pair| pair[0] >= pair[1]) {
+                return Err(format!(
+                    "the panel's lengths {lengths:?} must be whole seconds from {EXCERPT_SECONDS} to {MOST_PLAY_SECONDS}, rising"
+                ));
+            }
+        }
+        if let Some(condition) = conditions
+            .iter()
+            .find(|condition| !condition.plays_longer())
+        {
+            return Err(format!(
+                "the condition {} is placed in 30 s and cannot be played at the panel's lengths",
+                condition.name()
+            ));
+        }
+        let longest = self.longest_play_seconds();
+        let rise = RAMP * 100.0 / EXCERPT_SECONDS;
+        let lead = (longest - EXCERPT_SECONDS) / 2.0;
+        if let Some(speed) = self.speeds_percent.iter().find(|&&speed| {
+            throughout
+                && ((speed - rise * lead).abs() > MOST_SPEED_PERCENT
+                    || (speed + rise * (longest - lead)).abs() > MOST_SPEED_PERCENT)
+        }) {
+            return Err(format!(
+                "a ride throughout {longest} s from the panel's speed {speed}% leaves +-{MOST_SPEED_PERCENT}%"
+            ));
+        }
+        Ok(())
+    }
+
+    /// The lengths an excerpt of `arm` is played at.
+    fn lengths_of(&self, arm: Arm) -> Vec<f64> {
+        match (&self.lengths_seconds, &self.left_out_lengths_seconds) {
+            (Some(_), Some(left_out)) if arm.left_out() => left_out.clone(),
+            (Some(lengths), _) => lengths.clone(),
+            (None, _) => vec![EXCERPT_SECONDS],
+        }
+    }
+
+    /// The longest play of the panel, which every play of an excerpt is
+    /// cut from.
+    fn longest_play_seconds(&self) -> f64 {
+        self.lengths_seconds
+            .iter()
+            .chain(&self.left_out_lengths_seconds)
+            .flatten()
+            .copied()
+            .fold(EXCERPT_SECONDS, f64::max)
+    }
+
+    /// Where `render` lies in its excerpt's longest play, in a panel with
+    /// lengths.
+    fn longer_play(&self, render: &Render) -> Option<LongerPlay> {
+        self.lengths_seconds.as_ref().map(|_| LongerPlay {
+            seconds: render.seconds,
+            longest: self.longest_play_seconds(),
+        })
+    }
+
     /// Refuses a left-out cluster (`members`, holding `file`) that keeps a
     /// file in the index.
     fn check_left_out(
@@ -622,26 +743,35 @@ impl Panel {
     }
 
     /// Every render: each excerpt under each condition at each speed (a
-    /// condition's own speed alone where it sets one), in that order, at
-    /// `dir/<condition>/<number>-<speed>.mp3`.
+    /// condition's own speed alone where it sets one) and each of its
+    /// arm's lengths, in that order, at
+    /// `dir/<condition>/<number>-<speed>.mp3`, or
+    /// `dir/<condition>/<number>-<speed>-<length>s.mp3` in a panel with
+    /// lengths.
     pub fn renders(&self, dir: &Path) -> Result<Vec<Render>, String> {
         let conditions = self.conditions()?;
         let mut renders = Vec::new();
-        for excerpt in 0..self.excerpts.len() {
+        for (excerpt, played) in self.excerpts.iter().enumerate() {
             for &condition in &conditions {
                 let speeds = match condition.own_speed_percent() {
                     Some(speed) => vec![speed],
                     None => self.speeds_percent.clone(),
                 };
                 for speed_percent in speeds {
-                    renders.push(Render {
-                        excerpt,
-                        condition,
-                        speed_percent,
-                        path: dir
-                            .join(condition.name())
-                            .join(format!("{excerpt:04}-{}.mp3", speed_name(speed_percent))),
-                    });
+                    for seconds in self.lengths_of(played.arm) {
+                        let speed = speed_name(speed_percent);
+                        let file = match self.lengths_seconds {
+                            None => format!("{excerpt:04}-{speed}.mp3"),
+                            Some(_) => format!("{excerpt:04}-{speed}-{seconds:.0}s.mp3"),
+                        };
+                        renders.push(Render {
+                            excerpt,
+                            condition,
+                            speed_percent,
+                            seconds,
+                            path: dir.join(condition.name()).join(file),
+                        });
+                    }
                 }
             }
         }
@@ -660,7 +790,59 @@ pub struct Render {
     pub excerpt: usize,
     pub condition: Condition,
     pub speed_percent: f64,
+    /// The play's length.
+    pub seconds: f64,
     pub path: PathBuf,
+}
+
+/// A play of `seconds` cut from the middle of the excerpt's longest play
+/// (brief 127).
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct LongerPlay {
+    seconds: f64,
+    longest: f64,
+}
+
+impl LongerPlay {
+    /// Where the middle `EXCERPT_SECONDS` of the longest play begin, which
+    /// every shorter play holds.
+    fn lead(self) -> f64 {
+        (self.longest - EXCERPT_SECONDS) / 2.0
+    }
+
+    /// The play cut from `longest`, the longest play's samples; `None`
+    /// when they end more than 0.5 s before it does.
+    fn cut(self, longest: &[f32]) -> Option<Vec<f32>> {
+        let rate = f64::from(render::RENDER_RATE);
+        let index = |seconds: f64| (seconds * rate).round() as usize;
+        let from = index((self.longest - self.seconds) / 2.0);
+        let to = from + index(self.seconds);
+        if to > longest.len() + index(0.5) {
+            return None;
+        }
+        Some(longest[from.min(longest.len())..to.min(longest.len())].to_vec())
+    }
+}
+
+/// The source time at output time `t` of a ride in a play whose middle
+/// `EXCERPT_SECONDS` begin `lead` seconds in (brief 127): the speed is
+/// `from` there and rises by `RAMP` over those seconds. `PitchRide` holds
+/// the speed before and after them; `PitchRideThroughout` rises at the
+/// same rate over the whole play, from `from - RAMP * lead / 30` (its
+/// source time starts above 0 so that both rides reach the middle at the
+/// same source time, `from * lead`). Source time is the speed integrated
+/// over output time.
+fn ride_source_time(condition: Condition, from: f64, lead: f64, t: f64) -> f64 {
+    let rate = RAMP / EXCERPT_SECONDS;
+    let since = t - lead;
+    match condition {
+        Condition::PitchRideThroughout => from * t + rate * since * since / 2.0,
+        _ => {
+            let rising = since.clamp(0.0, EXCERPT_SECONDS);
+            let after = (since - EXCERPT_SECONDS).max(0.0);
+            from * t + rate * rising * rising / 2.0 + RAMP * after
+        }
+    }
 }
 
 /// The file a collection's index path names, below `root`.
@@ -714,6 +896,15 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
     if matches!(render.condition, Condition::DrawnSkip | Condition::DrawnCue) {
         steps.push_str(&format!(", breaks {:?}", excerpt.breaks));
     }
+    let longer = panel.longer_play(render);
+    if let Some(play) = longer {
+        steps.push_str(&format!(
+            ", {} s from the middle of {} s",
+            play.seconds, play.longest
+        ));
+    }
+    // The longest play, which a shorter one is cut from.
+    let seconds = longer.map_or(EXCERPT_SECONDS, |play| play.longest);
     let recipe = Recipe::new(&sources, steps)?;
     render::once(&render.path, &recipe, || {
         if let Some(dir) = render.path.parent() {
@@ -724,27 +915,33 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
         let start = excerpt.start_seconds;
         // As `robust` renders its `Ramp` and `Skip`: the ride resamples
         // native-speed audio, the skip drops seconds of a longer render.
-        let samples = match render.condition {
-            Condition::PitchRide => {
+        let samples = match (render.condition, longer) {
+            (Condition::PitchRide | Condition::PitchRideThroughout, Some(play)) => {
+                let source_time = |t| ride_source_time(render.condition, speed, play.lead(), t);
+                let needed = source_time(play.longest) + 1.0;
+                let native = render_samples(&main, start, needed, Playback::Turntable(1.0), None)?;
+                resampled_over(&native, play.longest, source_time)
+            }
+            (Condition::PitchRide, None) => {
                 let needed = EXCERPT_SECONDS * (speed + RAMP / 2.0) + 1.0;
                 let native = render_samples(&main, start, needed, Playback::Turntable(1.0), None)?;
                 ramp(&native, speed, speed + RAMP)
             }
-            Condition::Brief { seconds } => {
+            (Condition::Brief { seconds }, _) => {
                 let seed = noise_seed.ok_or("a brief play needs the panel's seed")?;
                 let play = render_samples(&main, start, f64::from(seconds), playback, None)?;
                 placed(&play, brief_offset(seed))
             }
-            Condition::DrawnSkip | Condition::DrawnCue => {
+            (Condition::DrawnSkip | Condition::DrawnCue, _) => {
                 let stretches = drawn
                     .ok_or_else(|| format!("excerpt {} has no drawn breaks", render.excerpt))?;
                 spliced_render(&main, start, &stretches, playback, render)?
             }
-            condition if condition.spliced().is_some() => {
+            (condition, _) if condition.spliced().is_some() => {
                 let stretches = condition.spliced().unwrap_or_default();
                 spliced_render(&main, start, &stretches, playback, render)?
             }
-            Condition::NeedleSkip => {
+            (Condition::NeedleSkip, _) => {
                 let longer =
                     render_samples(&main, start, EXCERPT_SECONDS + SKIP_SECONDS, playback, None)?;
                 let seconds = longer.len() as f64 / f64::from(render::RENDER_RATE);
@@ -756,9 +953,7 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
                 }
                 skip(&longer)
             }
-            condition => {
-                render_samples(&main, start, EXCERPT_SECONDS, playback, condition.filter())?
-            }
+            (condition, _) => render_samples(&main, start, seconds, playback, condition.filter())?,
         };
         let label = format!("{} {:04}", render.condition.name(), render.excerpt);
         let samples = match (render.condition, &partner) {
@@ -768,11 +963,14 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
                 with_noise(&samples, f64::from(snr_db), &mut Rng::new(seed))
             }
             (Condition::Blend { partner_db }, Some((path, start))) => {
-                let partner = render_samples(path, *start, EXCERPT_SECONDS, playback, None)?;
+                let partner = render_samples(path, *start, seconds, playback, None)?;
+                let partner = under_longer_play(partner, &samples, longer, &label)?;
                 mixed(&samples, &partner, f64::from(partner_db))
             }
             (Condition::Beatmatched { partner_db }, Some((path, start))) => {
-                let partner = beatmatched_partner(&samples, (path, *start), speed, &label)?;
+                let partner =
+                    beatmatched_partner_over(&samples, (path, *start), speed, seconds, &label)?;
+                let partner = under_longer_play(partner, &samples, longer, &label)?;
                 mixed(&samples, &partner, f64::from(partner_db))
             }
             (Condition::Cut { at }, Some((path, start))) => {
@@ -795,8 +993,41 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
             }
             _ => samples,
         };
-        encode(&limited(samples), None, Encoding::Mp3(128), &render.path)
+        let samples = limited(samples);
+        let samples = match longer {
+            None => samples,
+            Some(play) => play.cut(&samples).ok_or_else(|| {
+                format!(
+                    "excerpt {} decodes too short for a play of {} s",
+                    render.excerpt, play.longest
+                )
+            })?,
+        };
+        encode(&samples, None, Encoding::Mp3(128), &render.path)
     })
+}
+
+/// A blend's partner in a longer play (brief 127): cut to the play's
+/// length, so that its level is set from the audio mixed, and refused when
+/// it ends more than 0.5 s early. A 30 s panel's partner is kept as it
+/// always was.
+fn under_longer_play(
+    partner: Vec<f32>,
+    play: &[f32],
+    longer: Option<LongerPlay>,
+    label: &str,
+) -> Result<Vec<f32>, String> {
+    if longer.is_none() {
+        return Ok(partner);
+    }
+    let short = play.len().saturating_sub(partner.len());
+    if short as f64 > 0.5 * f64::from(render::RENDER_RATE) {
+        return Err(format!(
+            "{label}: the partner decodes {:.1} s short of the play",
+            short as f64 / f64::from(render::RENDER_RATE)
+        ));
+    }
+    Ok(partner.into_iter().take(play.len()).collect())
 }
 
 /// Where a brief play starts in its excerpt, from the seed its render
@@ -936,6 +1167,9 @@ pub struct PanelReport {
     /// panel's.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub conditions_searched: Option<Vec<String>>,
+    /// The lengths searched, when `--lengths` names a part of the panel's.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lengths_searched: Option<Vec<f64>>,
     pub indexed_assets: usize,
     pub index_build_seconds: f64,
     pub audit: Audit,
@@ -950,6 +1184,9 @@ pub struct PanelQuery {
     pub asset: String,
     pub condition: String,
     pub speed_percent: f64,
+    /// The play's length, in a panel with lengths (brief 127).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub play_seconds: Option<f64>,
     /// The render searched, which names the query in `--chain-windows`'s
     /// lines.
     pub render: String,
@@ -1005,6 +1242,7 @@ impl PanelQuery {
             asset: excerpt.asset.clone(),
             condition: render.condition.name(),
             speed_percent: render.speed_percent,
+            play_seconds: panel.lengths_seconds.is_some().then_some(render.seconds),
             render: render.path.display().to_string(),
             search_seconds,
             detections,
@@ -1029,6 +1267,30 @@ pub fn of_conditions<'a>(
         .collect())
 }
 
+/// The renders of `renders` whose play lasts one of the lengths `only`
+/// names (all when it is empty), refusing a length the panel does not
+/// play.
+pub fn of_lengths<'a>(
+    panel: &Panel,
+    renders: Vec<&'a Render>,
+    only: &[f64],
+) -> Result<Vec<&'a Render>, String> {
+    let played: Vec<f64> = panel
+        .lengths_seconds
+        .iter()
+        .chain(&panel.left_out_lengths_seconds)
+        .flatten()
+        .copied()
+        .collect();
+    if let Some(seconds) = only.iter().find(|seconds| !played.contains(seconds)) {
+        return Err(format!("the panel plays no length of {seconds} s"));
+    }
+    Ok(renders
+        .into_iter()
+        .filter(|render| only.is_empty() || only.contains(&render.seconds))
+        .collect())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1041,6 +1303,8 @@ mod tests {
             speeds_percent: vec![-5.0, 4.0],
             excluded: excluded.iter().map(ToString::to_string).collect(),
             excerpts,
+            lengths_seconds: None,
+            left_out_lengths_seconds: None,
         }
     }
 
@@ -1527,6 +1791,141 @@ mod tests {
                 .unwrap_err()
                 .contains("not among")
         );
+    }
+
+    fn with_lengths(mut panel: Panel, lengths: &[f64], left_out: Option<&[f64]>) -> Panel {
+        panel.lengths_seconds = Some(lengths.to_vec());
+        panel.left_out_lengths_seconds = left_out.map(<[f64]>::to_vec);
+        panel
+    }
+
+    #[test]
+    fn a_panel_with_lengths_plays_each_arm_at_its_own() {
+        let panel = with_lengths(
+            panel(
+                &[B],
+                vec![
+                    excerpt(0, Arm::Present, A, C),
+                    excerpt(1, Arm::Absent, B, D),
+                ],
+            ),
+            &[30.0, 60.0, 90.0],
+            Some(&[90.0]),
+        );
+        let renders = panel.renders(Path::new("/r")).unwrap();
+        // Two conditions and two speeds: three lengths, then one.
+        assert_eq!(renders.len(), 2 * 2 * 3 + 2 * 2);
+        assert_eq!(renders[0].path, Path::new("/r/control/0000--5.00-30s.mp3"));
+        assert_eq!(renders[2].path, Path::new("/r/control/0000--5.00-90s.mp3"));
+        assert_eq!(renders[12].path, Path::new("/r/control/0001--5.00-90s.mp3"));
+        assert_eq!(renders[12].seconds, 90.0);
+        assert_eq!(panel.longest_play_seconds(), 90.0);
+
+        let sixty = of_lengths(&panel, renders.iter().collect(), &[60.0]).unwrap();
+        assert_eq!(sixty.len(), 4);
+        assert!(sixty.iter().all(|render| render.seconds == 60.0));
+        assert!(of_lengths(&panel, renders.iter().collect(), &[45.0]).is_err());
+    }
+
+    #[test]
+    fn a_shorter_play_is_the_middle_of_a_longer_one() {
+        let rate = f64::from(render::RENDER_RATE);
+        let longest: Vec<f32> = (0..(90.0 * rate) as usize).map(|i| i as f32).collect();
+        let play = |seconds| LongerPlay {
+            seconds,
+            longest: 90.0,
+        };
+        let thirty = play(30.0).cut(&longest).unwrap();
+        let sixty = play(60.0).cut(&longest).unwrap();
+        assert_eq!(thirty.len(), (30.0 * rate) as usize);
+        assert_eq!(thirty[0], longest[(30.0 * rate) as usize]);
+        assert_eq!(
+            &sixty[(15.0 * rate) as usize..(45.0 * rate) as usize],
+            &thirty[..]
+        );
+        assert_eq!(play(90.0).cut(&longest).unwrap(), longest);
+        assert!(play(90.0).cut(&longest[..(89.0 * rate) as usize]).is_none());
+    }
+
+    #[test]
+    fn both_rides_rise_alike_over_the_middle_of_the_play() {
+        let (from, lead) = (0.97, 30.0);
+        let held = |t| ride_source_time(Condition::PitchRide, from, lead, t);
+        let throughout = |t| ride_source_time(Condition::PitchRideThroughout, from, lead, t);
+        let speed = |f: &dyn Fn(f64) -> f64, t: f64| (f(t + 1e-4) - f(t - 1e-4)) / 2e-4;
+        // The same source time and speeds over the middle 30 s.
+        for t in [30.0, 40.0, 50.0, 60.0] {
+            assert!((held(t) - throughout(t)).abs() < 1e-9, "{t}");
+        }
+        assert!((held(30.0) - from * 30.0).abs() < 1e-9);
+        assert!((speed(&held, 45.0) - (from + RAMP / 2.0)).abs() < 1e-6);
+        // Held before and after; rising at the same rate throughout.
+        assert!((speed(&held, 10.0) - from).abs() < 1e-6);
+        assert!((speed(&held, 80.0) - (from + RAMP)).abs() < 1e-6);
+        assert!((speed(&throughout, 0.0) - (from - RAMP)).abs() < 1e-6);
+        assert!((speed(&throughout, 90.0) - (from + 2.0 * RAMP)).abs() < 1e-6);
+        assert!(throughout(0.0) > 0.0);
+        // In a play of 30 s both are the 30 s panel's ride.
+        let ramp = |t: f64| from * t + RAMP * t * t / (2.0 * EXCERPT_SECONDS);
+        for t in [0.0, 12.5, 29.9] {
+            assert!((ride_source_time(Condition::PitchRide, from, 0.0, t) - ramp(t)).abs() < 1e-9);
+            assert!(
+                (ride_source_time(Condition::PitchRideThroughout, from, 0.0, t) - ramp(t)).abs()
+                    < 1e-9
+            );
+        }
+    }
+
+    #[test]
+    fn lengths_are_checked_with_the_conditions_they_can_hold() {
+        let all = indexed(&[A, B]);
+        let two = || {
+            panel(
+                &[],
+                vec![
+                    excerpt(0, Arm::Present, A, B),
+                    excerpt(1, Arm::Present, B, A),
+                ],
+            )
+        };
+        assert_eq!(with_lengths(two(), &[30.0, 60.0], None).check(&all), Ok(()));
+        for lengths in [
+            &[60.0, 30.0][..],
+            &[30.0, 45.5],
+            &[20.0],
+            &[30.0, 200.0],
+            &[],
+        ] {
+            assert!(
+                with_lengths(two(), lengths, None)
+                    .check(&all)
+                    .unwrap_err()
+                    .contains("whole seconds"),
+                "{lengths:?}"
+            );
+        }
+        let mut left_out_alone = two();
+        left_out_alone.left_out_lengths_seconds = Some(vec![90.0]);
+        assert!(left_out_alone.check(&all).is_err());
+
+        let mut throughout = two();
+        throughout.conditions = vec![String::from("pitch-ride-2pct-throughout")];
+        assert!(
+            throughout
+                .check(&all)
+                .unwrap_err()
+                .contains("only in a panel with lengths")
+        );
+        let mut throughout = with_lengths(throughout, &[30.0, 60.0, 90.0], None);
+        throughout.speeds_percent = vec![-3.0];
+        assert_eq!(throughout.check(&all), Ok(()));
+        // From -7%, the ride over 90 s would start at -9%.
+        throughout.speeds_percent = vec![-7.0];
+        assert!(throughout.check(&all).unwrap_err().contains("leaves"));
+
+        let mut skip = with_lengths(two(), &[30.0, 60.0], None);
+        skip.conditions = vec![String::from("needle-skip-2s")];
+        assert!(skip.check(&all).unwrap_err().contains("placed in 30 s"));
     }
 
     #[test]

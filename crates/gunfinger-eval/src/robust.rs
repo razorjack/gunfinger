@@ -1027,13 +1027,25 @@ fn wow(source: &Path, start: f64, speed: f64, hz: f64) -> Result<Vec<f32>, Strin
 /// so, naming the query by `label`.
 pub(crate) fn beatmatched_partner(
     samples: &[f32],
+    partner: (&Path, f64),
+    speed: f64,
+    label: &str,
+) -> Result<Vec<f32>, String> {
+    beatmatched_partner_over(samples, partner, speed, EXCERPT_SECONDS, label)
+}
+
+/// `beatmatched_partner` for a play of `play_seconds` (brief 127's longer
+/// plays).
+pub(crate) fn beatmatched_partner_over(
+    samples: &[f32],
     (source, start): (&Path, f64),
     speed: f64,
+    play_seconds: f64,
     label: &str,
 ) -> Result<Vec<f32>, String> {
     let render =
         |seconds, speed| render_samples(source, start, seconds, Playback::Turntable(speed), None);
-    let plain = render(EXCERPT_SECONDS, speed)?;
+    let plain = render(play_seconds, speed)?;
     let ours = onset_envelope(samples, RENDER_RATE);
     let periods = beat_period(&ours).zip(beat_period(&onset_envelope(&plain, RENDER_RATE)));
     // A period found at a half, two thirds or three quarters of the beat
@@ -1053,7 +1065,7 @@ pub(crate) fn beatmatched_partner(
         eprintln!("{label}: partner not beatmatched ({tempos})");
         return Ok(plain);
     };
-    let longer = render(EXCERPT_SECONDS + period + 0.5, partner_speed)?;
+    let longer = render(play_seconds + period + 0.5, partner_speed)?;
     let lag = best_lag(
         &ours,
         &onset_envelope(&longer, RENDER_RATE),
@@ -1244,8 +1256,17 @@ fn ride(native: &[f32], from: f64, change: f64, at: f64) -> Vec<f32> {
 /// source time `source_time(t)`. Linear interpolation is enough here: the
 /// analysis band ends at 4 kHz, far below the 44.1 kHz rate.
 fn resampled(native: &[f32], source_time: impl Fn(f64) -> f64) -> Vec<f32> {
+    resampled_over(native, EXCERPT_SECONDS, source_time)
+}
+
+/// `resampled` for `seconds` of output.
+pub(crate) fn resampled_over(
+    native: &[f32],
+    seconds: f64,
+    source_time: impl Fn(f64) -> f64,
+) -> Vec<f32> {
     let rate = f64::from(RENDER_RATE);
-    (0..seconds_to_index(EXCERPT_SECONDS))
+    (0..seconds_to_index(seconds))
         .map(|index| {
             let source = source_time(index as f64 / rate) * rate;
             let before = source.floor() as usize;

@@ -150,6 +150,7 @@ that holds it.
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 - "Session 125" (2026-12-17): the ladder's pooling on the real material we may search: nothing to add and nothing wrong on the development mixes, related versions named on the shared panels (B3 failed); one break never cost the ladder a play of 2 minutes or more; product code not recommended, a protocol for released sets. `this file`
 - "Session 126" (2026-12-17): refined pooled event points against the research base at the collection's size; every bar met (+150 present answers, the absent arm unchanged), recommended as the next research front end. `this file`
+- "Session 127" (2026-12-17): does the invariant engine's lead survive a longer play? At 60 s on one of four conditions (noise at 0 dB); the ride, clipping and the blends are the ladder's or level, and on mixes the ladder finds every play R finds but one. `this file`
 - "Session 128" (2026-12-17): where short plays, broadcast sound and blends are first lost; a second grid as a candidate for short plays; R on UnmixDB's open half. `this file`
 
 ## Session 70
@@ -7038,6 +7039,7 @@ committed in `1cd32db` before the registered comparisons.
   harness change for `--ladder-lines` on a set without a manifest; how
   much pooling recovers of the short plays a break costs, in whole
   mixes (measured only on 30 s excerpts, 0662).
+
 ## Session 126
 
 2026-12-17, branch `s126-refined-pooled-nas` from master at `e278355`,
@@ -7119,6 +7121,96 @@ experiments 0680-0683, design note section 36.
    ear; the pair under 0613's other conditions (rides, breaks) and on
    longer plays, where session 127 measures R; the analysis's cost
    (0654's shorter frame needs its own screening).
+
+## Session 127
+
+Brief `docs/brief-127.md` (the session's file verbatim, decisions
+D1-D12, the running log), checklist `docs/session-127-checklist.md`,
+experiments 0690-0694, design note section 37; the night's rules are in
+`work/night-2026-12-17/common.md`. On branch `s127-longer-plays` from
+master at `e278355`, beside sessions 125, 126 and 128 on a shared
+machine: every time is indicative only.
+
+- **Code.** `nas_panel.rs`: a panel may set `lengths_seconds` (and
+  `left_out_lengths_seconds`); each excerpt and condition is rendered at
+  the longest length and the shorter plays are its middle
+  (`LongerPlay`), the blend's partner cut to the play before its level
+  is set. `pitch-ride-2pct` in a longer play rides over the middle 30 s
+  with the speed held around it; `pitch-ride-2pct-throughout` rises at
+  the same rate over the whole play (`ride_source_time`). `invariant-nas
+  panel --lengths` searches part of the lengths (report
+  `panel-<name>-<lengths>s.json`). Small changes elsewhere: `robust.rs`
+  (`beatmatched_partner_over`, `resampled_over`; `robust`'s renders
+  unchanged), `commands/invariant_scale.rs` (the option),
+  `composed.py` (`mix_label` accepts a kind's render folder, D11).
+  `nas_panel.py` draw design `s127`; `scripts/analysis/longer_plays.py`
+  (`score`, `digests`, `mixes`, and the descriptive `windows` and
+  `noise`) with `test_longer_plays.py`.
+- **Checks.** 28 renders of session 119's 30 s panel are byte for byte
+  as before (twice, before and after review 1's fixes). fmt, clippy
+  `-D warnings` on `gunfinger-eval` (all targets) and its 602 tests are
+  green. `regress listening-2026-12-15-linux --strict` under
+  `work/regress.lock` with build `s127-reg` (04:32-04:34,
+  `work/s127/logs/final-regress-262.log`): every report equal to its
+  baseline's apart from timing. `scripts/check.sh` is left to the
+  merging session.
+- **Reviews.** Codex `gpt-6.2-sol` (high): review 1 of the harness, the
+  scorer and the brief before `4e4f6c3` (eight findings, all taken,
+  D9); review 2 of the numbers of 0691-0693, the descriptive
+  subcommands and the `composed.py` change (see the brief's log). No
+  fallback model was needed.
+- **Builds.** `work/bin/s127-reg` (`4e4f6c3`, every scored and
+  descriptive run and the regression). `s127-dev` was deleted.
+
+### Results (0690-0694)
+
+- Registered (0690, seed 2270; 120 present recordings at 30, 60, 90 s,
+  60 absent at 90 s; 3,780 queries per engine): **the lead survives on
+  one of four conditions at 60 s**, noise at 0 dB (+29.2 points,
+  [+20.8, +37.5]). The held ride 0 (120 and 120), clipping -0.8, the
+  equal-level blend -4.2 (0691). At 90 s R leads on noise alone (+40)
+  and trails on the equal-level blend (-7.5) (0693).
+- No stranger on the absent arm at 90 s for either engine; on the
+  present arm R names Andy Skopes - Jah Jah Man as its VIP on three
+  90 s queries (group (d)), the ladder nothing (0693).
+- Mixes (0692): rides 2272 and 2273, both engines find all 190 indexed
+  plays, the ladder covers 3.5% more seconds than R; short 2274, the
+  ladder 281 of 302, R 269 (13 and 1 found alone). No wrong entry.
+- Descriptive (0694, after the registered runs, at the orchestrating
+  thread's request): R passes in fewer windows under clipping and the
+  equal-level blend, the ladder reaches as many within six windows; R's
+  lead under noise begins between +6 and +3 dB (at 60 s: +6 dB 114 and
+  108, +3 dB 101 and 62, 0 dB 52 and 8, -3 dB 12 and 0). 0694 was
+  written after review 2 and checked against its outputs by the
+  session.
+
+### Questions for listening (none answered by agents)
+
+1. Andy Skopes - Jah Jah Man against Andy Skopes - Jah Jah Man VIP,
+   named by R at 90 s on control and both rides (0693).
+
+### Handoff for the next session
+
+1. Data: the panel `work/s127/panels/s127-panel-seed-2270.json`
+   (SHA-256 in 0690), renders `work/s127/panel/nas-panel/` (kept for
+   session 131, with the mixes' renders of seeds 2272-2274 in
+   `work/s127/mixes/mixes/`; the merging session deletes them later),
+   reports under `work/s127/panel/reports/`, R's chains in
+   `work/s127/panel/chains/`, the ladder's 60 s lines in
+   `work/s127/panel/lines/`, digests `work/s127/render-digests.json`,
+   scores `work/s127/score-*.json`, the descriptive runs in
+   `work/s127/noise-levels/` and `work/s127/windows-60.json`,
+   `noise-*.json`; scripts `panel.sh`, `mixes.sh`, `score.sh`,
+   `descriptive.sh`, `final.sh`; logs `work/s127/logs/`. The pilot
+   (seed 2271, seen) in `work/s127/pilot/`. The pilot's and the noise
+   levels' renders and the identity check's were deleted; their reports
+   stay.
+2. Seeds 2270-2274 are used; 2275-2279 are not. The panel's 180
+   clusters are now exposed.
+3. To rescore: `work/s127/score.sh`.
+4. Next: the user's decision on the invariant engine's future
+   (decisions queue item 19).
+
 ## Session 128
 
 Brief `docs/brief-128.md` (the session's file verbatim, decisions D1-D9),

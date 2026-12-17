@@ -1447,6 +1447,25 @@ changed.
   research front end (decisions queue items 12 and 17); one new
   unresolved relative pair (two files of catalogue RBDB 001) is for the
   user's ear. Notes: "Session 126" in `docs/session-notes.md`.
+
+## 2026-12-17: session 127, does the invariant engine's lead survive a longer play?
+
+Brief `docs/brief-127.md`, checklist `docs/session-127-checklist.md`,
+notes "Session 127"; experiments 0690-0694. On branch
+`s127-longer-plays`.
+
+- Panels can play each excerpt at several lengths, every shorter play
+  cut from the middle of the longest (`lengths_seconds`, `--lengths`);
+  30 s panels render as before.
+- Registered on 120 new recordings at 30, 60 and 90 s (0690): R's lead
+  over the ladder survives at 60 s on one of four conditions, noise at
+  0 dB (44 against 9 of 120); the ride, clipping and the blends are
+  level or the ladder's (0691, 0693). On mixes whose plays ride, both
+  engines find every indexed play (0692). R's lead under noise begins
+  between +6 and +3 dB of signal over noise (0694, descriptive).
+- Decisions queue item 19: the invariant engine's future. No default
+  changed.
+
 ## 2026-12-17: session 128, where short plays, broadcast sound and blends are first lost
 
 Brief `docs/brief-128.md`, checklist `docs/session-128-checklist.md`,

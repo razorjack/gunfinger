@@ -96,6 +96,20 @@ DESIGNS = {
                        'beatmatched--6db', 'pink-noise-snr-0db', 'speed+5pct'],
         'speeds': [-4.0],
     },
+    # Session 127 (brief 127): each excerpt played at 30, 60 and 90 s, the
+    # shorter plays cut from the middle of the longest (`lengths`); the
+    # left-out arms at 90 s alone. The excerpt's start is the longest
+    # play's; the 30 s ride falls on the middle 30 s, held steady around
+    # it or rising throughout.
+    's127': {
+        'conditions': ['control', 'pitch-ride-2pct', 'pitch-ride-2pct-throughout',
+                       'clipping-12db', 'beatmatched-0db', 'beatmatched--6db',
+                       'pink-noise-snr-0db', 'high-pass-1khz', 'broadcast'],
+        'speeds': [-3.0],
+        'min_length': 180.0,
+        'lengths': [30.0, 60.0, 90.0],
+        'left_out_lengths': [90.0],
+    },
     # Session 124 (brief 124, step 3): a needle skip and a cue jump at a
     # place drawn for each excerpt (`drawn_breaks`), beside the intact
     # play, at one speed below 1 and one above.
@@ -167,10 +181,11 @@ def eligible(path, length, files, folders, min_length=MIN_LENGTH):
     return not any(path.startswith(folder) for folder in folders)
 
 
-def start_of(length, rng):
-    """The sweep's rule: clear of intros and outros."""
+def start_of(length, rng, excerpt=EXCERPT):
+    """The sweep's rule: clear of intros and outros. `excerpt` is the
+    longest play's length (brief 127)."""
     earliest = 0.15 * length
-    latest = 0.85 * length - EXCERPT
+    latest = 0.85 * length - excerpt
     return round(earliest + rng.random() * max(latest - earliest, 0.0), 3)
 
 
@@ -202,7 +217,7 @@ def exposure_kinds(ledger):
 
 
 def draw(seed, sizes, lengths, of, members, exposed, related, ineligible,
-         indexed, pilot=False, min_length=MIN_LENGTH):
+         indexed, pilot=False, min_length=MIN_LENGTH, excerpt=EXCERPT):
     """The panel's excerpts and left-out files. `exposed` maps a cluster to
     its exposure kinds; `related` is `relations`' map; `indexed` the
     collection's indexed paths. A pilot draws from exposed clusters only,
@@ -275,7 +290,7 @@ def draw(seed, sizes, lengths, of, members, exposed, related, ineligible,
             'cluster_members': ql.members_of(members, cid),
             'asset': asset,
             'duration_seconds': lengths[asset],
-            'start_seconds': start_of(lengths[asset], rng),
+            'start_seconds': start_of(lengths[asset], rng, excerpt),
             'relations': related.get(cid, {}),
         })
     for arm in order:
@@ -312,9 +327,11 @@ def cmd_draw(args, pilot=False):
     ineligible = ineligible_paths(ql.read_json(CANDIDATES_0065))
     sizes = {'present': args.present, 'absent': args.absent, 'relatives': args.relatives}
     design = DESIGNS[args.design]
+    plays = design.get('lengths', []) + design.get('left_out_lengths', [])
     excerpts, excluded = draw(args.seed, sizes, lengths, of, members, exposed, related,
                               ineligible, set(lengths), pilot=pilot,
-                              min_length=design.get('min_length', MIN_LENGTH))
+                              min_length=design.get('min_length', MIN_LENGTH),
+                              excerpt=max(plays, default=EXCERPT))
     if design.get('drawn_breaks'):
         drawn_breaks(args.seed, excerpts)
     name = f"{args.design}-{'pilot' if pilot else 'panel'}-seed-{args.seed}"
@@ -328,6 +345,9 @@ def cmd_draw(args, pilot=False):
         'excluded': excluded,
         'excerpts': excerpts,
     }
+    if 'lengths' in design:
+        panel['lengths_seconds'] = design['lengths']
+        panel['left_out_lengths_seconds'] = design['left_out_lengths']
     if args.design != 's109':
         panel['design'] = args.design
         panel['exposed_from'] = os.path.relpath(os.path.abspath(args.exposed), ROOT)
@@ -336,8 +356,11 @@ def cmd_draw(args, pilot=False):
         f.write('\n')
     counts = {arm: sum(1 for e in excerpts if e['arm'] == arm) for arm in sizes}
     plan = query_plan(design['conditions'], design['speeds'])
+    plays = {arm: len(design.get('left_out_lengths' if arm != 'present' else 'lengths', [EXCERPT]))
+             for arm in sizes}
+    queries = sum(counts[arm] * plays[arm] for arm in sizes) * len(plan)
     print(f'{name}: {counts}, {len(excluded)} files left out, '
-          f'{len(excerpts) * len(plan)} queries; wrote {args.out}')
+          f'{queries} queries; wrote {args.out}')
 
 
 # Scoring.

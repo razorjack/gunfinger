@@ -162,6 +162,10 @@ anything else:
    0680 and up: refined pooled event points against the research base
    at the NAS collection's size, each under a rule derived at R's count
    of related versions; `scripts/analysis/pooled_refined.py`),
+   session 127's (`docs/brief-127.md`, `docs/session-127-checklist.md`,
+   experiments 0690 and up: the same plays at 30, 60 and 90 s for both
+   engines; `lengths_seconds`, `--lengths`, `pitch-ride-2pct-throughout`,
+   `scripts/analysis/longer_plays.py`),
    session 128's (`docs/brief-128.md`, `docs/session-128-checklist.md`,
    experiments 0700 and up: where short plays, broadcast sound and
    blends are first lost, and R on UnmixDB's open half;

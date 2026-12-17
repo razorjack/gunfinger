@@ -132,6 +132,11 @@ pub enum Run {
         /// lists them.
         #[arg(long, value_delimiter = ',', value_name = "NAMES")]
         conditions: Vec<String>,
+        /// Search only the plays of these lengths in seconds
+        /// (comma-separated, of a panel with lengths); every render is
+        /// still made. The report lists them.
+        #[arg(long, value_delimiter = ',', value_name = "SECONDS")]
+        lengths: Vec<f64>,
     },
     /// Seconds per 30 s query, one query at a time: the analysis on one
     /// thread, the search on one thread and on every job.
@@ -394,13 +399,18 @@ pub fn invariant_nas(
             ladder_index,
             render_only,
             conditions,
+            lengths,
         } => {
             let panel_sha256 = crate::digest::of_file(panel)?;
             let panel = Panel::load(panel)?;
             let indexed = collection.indexed_paths();
             panel.check(&indexed)?;
             let renders = panel.renders(&work.join("nas-panel").join(&panel.name))?;
-            nas_panel::of_conditions(&panel, &renders, conditions)?;
+            nas_panel::of_lengths(
+                &panel,
+                nas_panel::of_conditions(&panel, &renders, conditions)?,
+                lengths,
+            )?;
             let failures: Vec<String> = map_in_order(&renders, jobs, |render| {
                 nas_panel::render_once(&panel, render, collection_root).err()
             })
@@ -422,7 +432,11 @@ pub fn invariant_nas(
             if *render_only {
                 return Ok(());
             }
-            let renders = nas_panel::of_conditions(&panel, &renders, conditions)?;
+            let renders = nas_panel::of_lengths(
+                &panel,
+                nas_panel::of_conditions(&panel, &renders, conditions)?,
+                lengths,
+            )?;
             let report = match ladder_index {
                 None => {
                     let built = scale::build(&corpus, &collection, &panel.excluded, jobs)?;
@@ -445,10 +459,15 @@ pub fn invariant_nas(
             };
             // A search of part of the conditions gets its own name, so that
             // it never replaces the report of the whole panel.
-            let file = match conditions.len() {
-                0 => format!("panel-{}.json", panel.name),
-                count => format!("panel-{}-{count}-conditions.json", panel.name),
+            let mut file = match conditions.len() {
+                0 => format!("panel-{}", panel.name),
+                count => format!("panel-{}-{count}-conditions", panel.name),
             };
+            if !lengths.is_empty() {
+                let seconds: Vec<String> = lengths.iter().map(|s| format!("{s:.0}")).collect();
+                file.push_str(&format!("-{}s", seconds.join("-")));
+            }
+            let file = format!("{file}.json");
             let path = match ladder_index {
                 None => reports.join(file),
                 Some(_) => {
@@ -463,6 +482,7 @@ pub fn invariant_nas(
             let report = PanelReport {
                 panel_sha256,
                 conditions_searched: (!conditions.is_empty()).then(|| conditions.clone()),
+                lengths_searched: (!lengths.is_empty()).then(|| lengths.clone()),
                 ..report
             };
             write_json(&path, &report)?;
@@ -655,6 +675,7 @@ fn panel_on_invariant(
         rule: gunfinger_core::confidence::invariant_rule().to_string(),
         rungs: None,
         conditions_searched: None,
+        lengths_searched: None,
         indexed_assets: index.assets().len(),
         index_build_seconds: built.build_seconds,
         audit,
@@ -760,6 +781,7 @@ fn panel_on_ladder(
         rungs: (harness.search.extra_rungs > 0)
             .then(|| rungs_label(&rungs, harness.search.extra_rungs)),
         conditions_searched: None,
+        lengths_searched: None,
         indexed_assets: index.assets().len(),
         index_build_seconds,
         audit,

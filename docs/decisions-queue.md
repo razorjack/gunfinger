@@ -674,6 +674,33 @@ external review (`docs/research/2026-11-05-external-review.md`).
   adoption is considered. Until then pooling stays opt-in in the
   harness.
 
+### 19. The invariant engine's future after longer plays (since 2026-12-17)
+
+- **Question.** Whether the invariant engine stays a candidate to run
+  beside the ladder in the product, or is kept as a research record
+  (ADR 0026) with no further development.
+- **Evidence.** Experiments 0690-0694 (session 127). On 120 new
+  recordings played 30, 60 and 90 s (every play cut from one render),
+  R's lead over the ladder survives at 60 s on noise at 0 dB alone
+  (44 against 9 of 120; at 90 s 75 against 27). At a minute the ladder
+  answers every ride (120 of 120) and is level under clipping and the
+  blend at -6 dB and ahead under the equal-level blend, high-pass and
+  broadcast. On generated mixes whose every play rides, both engines
+  find all 190 plays; on short plays the ladder finds 13 that R misses
+  and R 1 (0692, as 0614). R's search took about half the ladder's time
+  on the same queries and twice its memory (indicative).
+- **What it would pay for.** Plays under noise within about 3 dB of the
+  music's level (R's lead begins between +6 and +3 dB of signal over
+  noise, 0694): R adds about 29% of such plays at 60 s (35 of 120 net),
+  so a mix would need about three such plays an hour for R to add one
+  play an hour. No measured mix shows such plays: on the three
+  development mixes and on 80 fresh generated mixes (0614, 0692) R
+  found one play the ladder missed, a short one without noise.
+- **Recommendation.** Keep the engine in the tree as ADR 0026's research
+  record and stop developing it as a product engine, unless the user
+  has mixes with plays under heavy noise (crowd recordings, worn
+  tapes) that the ladder misses; those would be the test to run.
+
 ## Decided
 
 - **2026-12-17: the invariant engine's research base** (items 12, 14 and

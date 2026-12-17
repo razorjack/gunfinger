@@ -535,6 +535,12 @@ Each session takes the first item it can do without a pending decision.
     on a shared machine; the analysis costs about three times version
     0's in a synthetic probe. The pair is the next research front end
     (decisions queue items 12 and 17; design note 36).
+    *Session 127 (0690-0694):* the same 120 new recordings played 30,
+    60 and 90 s, every play cut from one render: R's lead over the
+    ladder survives at 60 s on noise at 0 dB alone (44 against 9 of 120);
+    at a minute the ladder answers every ride and is level or ahead under
+    clipping and blends, and on riding mixes both find every play
+    (design note 37; decisions queue item 19).
     *Session 128 (0700-0705):* where R and the ladder first lose an
     answer: on broadcast, clipping and blends, linked chains short of the
     rule's total, never lines that fail to link (0701); broadcast's cost
@@ -546,7 +552,8 @@ Each session takes the first item it can do without a pending decision.
     open half R finds 2,795 audible whole plays, the ladder 2,368, no
     wrong entry (0705). Next for it: the second grid registered on new
     recordings with both engines given it (design note 38).
-    Next: the user's decisions on quota 40, the wider range and the
+    Next: the user's decision on the engine's future (decisions queue
+    item 19); the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,
     0616); whether pooling joins it (item 16); the Morning Light pair of

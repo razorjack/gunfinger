@@ -1602,6 +1602,7 @@ a later test would first derive the total again above those related
 pairs;
 the harness keeps the trace and the scorer, and 0674 holds a protocol
 for the user's released sets.
+
 ## 36. Refined pooled places against the research base at the collection's size (session 126)
 
 Section 33's pair, refined places on pooled-3, was measured at the
@@ -1633,6 +1634,43 @@ on a shared machine; the price is the analysis of audio, about three
 times version 0's in a synthetic probe (0654), and a store of its own
 (0683). All queries were 30 s excerpts. The pair is the next research front end; whether the
 research base moves to its points is the user's decision.
+
+## 37. Does the lead survive a longer play? (session 127)
+
+Every condition on which the invariant engine led the ladder had been
+measured on 30 s excerpts (0613, 0618), while on fresh generated mixes it
+found no play the ladder missed (0614). Session 127 played the same 120
+new recordings at 30, 60 and 90 s under each condition, every shorter
+play cut from the middle of one 90 s render, so that a longer play holds
+the shorter one's audio and both engines search the same files (0690).
+The research base R (quota 40 under A40 or T3-36) and the ladder's
+default matcher were compared in pairs.
+
+At 30 s the panel repeats the known picture: R answers 120 of 120 held
+rides against 36, and leads on clipping, both blends and noise. At 60 s
+the ladder answers every ride and both engines are level on clipping
+and the blend at -6 dB; on the equal-level blend the ladder is ahead
+(81 against 76). The lead survives on one of the four registered
+conditions, noise at 0 dB (44 against 9 of 120), so by the registered
+answer it is a product of 30 s excerpts everywhere else (0691). Neither
+engine loses a recording from 30 to 60 s; the ladder gains most on the
+rides (84 and 86), R on high-pass and broadcast, where it stays behind.
+On generated mixes whose every play rides once (0692) both engines find
+all 190 indexed plays and the ladder covers more seconds; on short
+scenarios the ladder finds 13 plays R misses and R 1.
+
+On this panel R answers more 30 s plays than the ladder under a ride,
+clipping and blends, and at a minute the ladder answers as many or more
+on each of them; only heavy noise keeps R ahead at 60 and 90 s (+29 and
++40 points). The plays are centred on one place in each recording, so
+the panel compares lengths; it does not measure how soon either engine
+answers from the start of a play, nor which part of either engine
+causes the difference. Read from the start of the 60 s plays (0694), R
+passes its rule in fewer windows under clipping and the equal-level
+blend, and the ladder reaches as many answers within six windows; under
+noise R's lead begins between +6 and +3 dB of signal over noise and
+holds to 0 dB, where the ladder answers almost nothing.
+
 ## 38. Where short plays, broadcast sound and blends are first lost (session 128)
 
 Session 128 followed each disagreement between R (quota 40 under A40 or
