@@ -148,7 +148,7 @@ that holds it.
 - "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 recordings (772 never queried), version 1 keeps the union at its strangers. `this file`
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
-- "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, level from 60 s, neither confident below 30 s, at a third of the ladder's search. `this file`
+- "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
 
 ## Session 70
 
@@ -7000,8 +7000,8 @@ any scored search.
   was run for this branch. `scripts/analysis/mix_pieces.py`: `plan`,
   `score`, `levels`, `unmixdb`.
 - **Checks.** `cargo fmt --check`, clippy `-D warnings` on
-  `gunfinger-eval` (all targets) and its tests are green (see the
-  checklist). `scripts/check.sh` is left to the merging session.
+  `gunfinger-eval` (all targets) and its tests (598 passed) are
+  green. `scripts/check.sh` is left to the merging session.
 - **Build.** `work/bin/s130-a` (`a826fc5`, the registered runs); the
   pilot's `work/bin/s130-pilot` differs only by the plan-name check.
 - **Data** (kept for session 131, D8). Plan
@@ -7017,12 +7017,18 @@ any scored search.
   score` (its `EXPECTED` names each system's configuration).
 - **Reviews.** Codex `gpt-6.2-sol` at high effort for the code and the
   scorer before `a826fc5` (findings taken: D6), and for the experiments'
-  numbers before the final commit.
+  numbers before the final commit (every count reproduced; taken: exact
+  counts at 60 and 90 s in place of "equal", ranking in place of "finds
+  first", elapsed seconds named as such, GiB, the fades' range, the
+  scope to excerpts of three seen mixes).
 - **Result.** At 30 s R answers 185 of 196 one-track pieces, the
-  ladder 163, version 1 174; equal from 60 s; nothing confident below
-  30 s; no confident wrong or unresolved file. The ladder's 30 s misses
-  hold the right file at 91-239 hits under its 240. Search per hour of
-  audio: the ladder 732 s, R 234 s, version 1 155 s (indicative).
+  ladder 163, version 1 174; at 60 s 161, 160 and 157 of 161, at 90 s
+  130, 130 and 128 of 130; nothing confident at 10, 15 or 20 s; no
+  confident group (d) file or non-adjacent track of the mix (R: 3
+  documented relatives, 9 adjacent tracks). The ladder's misses that R
+  answers hold the right file at 91-239 hits under its 240. Summed
+  elapsed seconds per hour of audio: the ladder 732, R 234, version 1
+  155 (indicative).
 - **Open.** Whether the ladder's confident threshold could ask less of
   3 windows without new wrong answers (a NAS-scale null, never lowered
   on a strongest-false figure alone, `docs/session-rules.md`); a rule

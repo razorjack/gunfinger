@@ -7,7 +7,7 @@
 - [x] Registration (0720: plan of seed 2300, primary reading, bars, scorer) committed before any scored search
 - [x] Scored runs: R, the ladder, version 1 if time allows
 - [x] Scoring; 0721 (curve and primary), 0722 (errors and disagreements), 0723 (cost, UnmixDB), 0724 (outcome)
-- [ ] Review of the numbers
+- [x] Review of the numbers (Codex `gpt-6.2-sol`, high; findings taken)
 - [x] Documents: design note section 40, roadmap, session notes, status, decisions queue if needed, CLAUDE.md item 16
-- [ ] fmt, clippy, tests of gunfinger-eval
+- [x] fmt, clippy, tests of gunfinger-eval (598 passed)
 - [ ] WORK-DONE

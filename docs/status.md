@@ -1428,10 +1428,11 @@ notes "Session 130"; experiments 0720-0724. On branch
   same samples (`invariant-nas pieces`).
 - Registered primary (0720, 0721): at 30 s R answers 185 of 196
   one-track pieces, the ladder 163: +11.2 points [+5.0, +18.1], R the
-  more sensitive. Level from 60 s; nothing confident below 30 s for
-  either; no confident wrong file (0722).
-- The lead is the rule's: the ladder holds the right file in its
-  misses at 91-239 hits against 240, and at 15-20 s its strongest file
-  is right as often as R's. R's search costs a third of the ladder's
-  (0723). No default and no decision changed (0724).
+  more sensitive. At 60 s 161 against 160 of 161; nothing confident at
+  10-20 s for either; no confident group (d) file (0722).
+- On the pieces only R answers, the lead is the rule's: the ladder
+  counts the right file there at 91-239 hits against 240, and at 15 and
+  20 s it ranks the right file highest more often than R. R's search
+  costs a third of the ladder's (0723). Excerpts of three seen mixes of
+  one style. No default and no decision changed (0724).
 

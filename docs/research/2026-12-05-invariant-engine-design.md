@@ -1578,16 +1578,20 @@ version 1, on identical samples (`invariant-nas pieces`, 0720).
 
 On one-track pieces of 30 s R answers 185 of 196 and the ladder 163,
 +11.2 points [+5.0, +18.1] over 37 tracks; at 45 s the difference is
-inconclusive and from 60 s there is none (0721). Neither engine names a
-wrong or unresolved file confidently on 24.8 h of pieces (0722). The
-lead belongs to the rule: where only R answers, the ladder already
-holds the right file in 3 windows at 91-239 hits against its 240, and at
-15-20 s the ladder's strongest file is right as often as R's or more.
-Below 30 s neither engine is ever confident, because both rules count 3
-windows of 10 s. R's search costs a third of the ladder's per hour of
-audio (234 against 732 s, version 1 155 s) at about twice the memory
-(0723). UnmixDB's plays all last about 25 s audible, so it cannot test
-the length statement (0723). The invariant engine is the better choice
-for pieces of about 30 s at the confident level and the cheaper search
-where both answer; it is not shown to be better for a few seconds or for
-whole mixes (0724).
+inconclusive, at 60 s R answers 161 and the ladder 160 of 161 and at 90
+s both 130 of 130 (0721). Neither engine confidently names a group (d)
+file or a non-adjacent track of the mix on 24.8 h of pieces; R names 3
+documented relatives and 9 adjacent tracks, the ladder none (0722). On
+the 25 pieces only R answers, the lead belongs to the rule: the ladder
+already counts the right file in 3 windows at 91-239 hits against its
+240, and at 15 and 20 s the ladder ranks the right file highest more
+often than R. At the tested 10, 15 and 20 s neither engine is
+confident; both rules count 3 windows of 10 s. R's search costs a third
+of the ladder's per hour of audio (234 against 732 summed elapsed
+seconds per piece, version 1 155) at about twice the memory (0723).
+93% of UnmixDB's audible plays last 22-28 s, so it cannot test the
+length statement (0723). On excerpts of these three seen mixes of one
+style, the invariant engine is the better choice for pieces of about
+30 s at the confident level and the cheaper search where both answer;
+it is not shown to be better for a few seconds, for short whole plays or
+for whole mixes (0724).

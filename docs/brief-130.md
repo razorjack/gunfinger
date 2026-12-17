@@ -157,3 +157,8 @@ Your final message: the curve, the primary answer, the errors, the cost and the 
 - 05:03-06:07: the registered runs ended (R 15 min, the ladder 38
   min, version 1 11 min; all exit 0). Scored at 06:00 and 06:08;
   experiments 0721-0724 written in order.
+- 06:10-06:25: the numbers review (Codex `gpt-6.2-sol`, high)
+  reproduced every count, the digests and the UnmixDB table; its
+  wording findings were taken (exact counts at 60 and 90 s, ranking in
+  place of "finds first", elapsed seconds named as such, GiB, the
+  fades' range, the scope to excerpts of three seen mixes).
