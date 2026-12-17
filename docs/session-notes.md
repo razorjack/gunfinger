@@ -158,6 +158,7 @@ that holds it.
 - "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's aggregate 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names, by a post hoc reading of names, an unrelated recording on the absent arms. `this file`
 - "Session 133" (2026-12-17): the night's merges (sessions 125-132), the full checks, the query ledger extended (5,488 exposed clusters), and design note 43, where the invariant engine stands. `this file`
 - "Session 134" (2026-12-17): the second grid's cost in related versions named is small (ladder 105 to 109 of 419), and matched under that cost a lower threshold (187 hits) finds 1 more of 900 brief plays where the grid finds 141 (registered, favours the grid); no lower level buys more. `this file`
+- "Session 135" (2026-12-17): the strongest stranger on 3,000 new absent recordings for both engines and their second grids: no room for a second ladder level near 131-160; the ladder's strongest apparently unrelated file at 216-230 hits, R's rule crossed once. `this file`
 
 ## Session 70
 
@@ -7765,3 +7766,71 @@ scored before (new recordings, read again from its saved detections).
    tests pass. The full checks are the merging session's.
 4. Next: 0763's registered step for the second grid (product code
    opt-in first), if the user wants short plays answered.
+
+## Session 135
+
+Brief `docs/brief-135.md` (the session's file verbatim, decisions
+D1-D11), checklist `docs/session-135-checklist.md`, experiments
+0770-0773, design note section 45; the night's rules are in
+`work/night-2026-12-17/common.md`. On branch `s135-stranger-tail` from
+`s129-second-grid-both` at `81204af`, with `s132-equal-cost` merged
+first (`67efc56`). Registration 0770 committed in `1f7decc` before any
+scored search. The searches ran 07:28-08:42 beside session 133's checks
+(load 18-155): every time is indicative.
+
+- **Code.** `scripts/analysis/stranger_tail.py` (`draw`, `score`) and
+  `test_stranger_tail.py` (20 tests). No Rust change; the searches used
+  build `s129-a` (`77797c4`). No regression was needed.
+- **Reviews.** Codex `gpt-6.2-sol` at high effort: review 1 of the
+  scorer, tests, scripts and 0770 before `1f7decc` (every finding taken:
+  brief D10); review 2, the numbers of 0771-0773 against the scores,
+  before the final commit (every finding taken: bounds of 4 in 3,000
+  rounded to 0.30%; the reading's rates and bounds tied to their system;
+  the second grid's effect stated per level, none at 155 or 200;
+  passage shares and one listening time corrected; the trial files
+  described; the load range 18-155).
+- **Data** (main checkout, `work/s135/`): the ledger of tonight
+  (`ledger/`, SHA-256 `a3c5e515...`), panels (`panels/`: pilot seed 2350,
+  panel seed 2351 in 6 chunks), `pilot/` and `panel/` (reports, chains,
+  break lines, the ladder's grid lines; renders deleted at the end),
+  `score.json`, `score-trial.json`, `pilot-score.json`, the scripts
+  (`chunk.sh`, `render.sh`, `searches.sh`, `score.sh`,
+  `registered-scripts.txt`) and `logs/`. To rescore: `sh
+  work/s135/score.sh $PWD/work/s135/panel panel 2351 OUT 6` (about 20
+  s).
+- **Result.** On control, group (d2) detections (no shared artist or
+  title) on 7 recordings of 3,000 at the ladder's 100 hits, 5 at 131 and
+  155, 4 at 200, 1 at 240 (second grid: 8, 6, 5, 4, 2); R 3 at its rule
+  (both grids). No group (c) detection; nothing in (d2) at 100 or R's 48
+  on the 996 blends. Read by name: the two (d2) recordings at 240 are
+  plausibly the same material; the strongest apparently unrelated file
+  is at 216 hits (230 with the second grid) for the ladder and level 79
+  for R. The registered criterion for a second ladder level fails at
+  131, 155 and 200; R's rule does not keep its margin. The trial files
+  change nothing.
+- **Not done.** P2 on the same renders (time went to the size of the
+  panel); damaged conditions; plays.
+- **New recordings exposed:** the 3,000 clusters of the panel files
+  `work/s135/panels/s135-panel-seed-2351-c*.json` (each played; 996 also
+  as blend partners). Seeds 2350-2351 used, 2352-2359 not. The query
+  ledger holds them since the merge of 2026-12-17 (5,488 to 8,488
+  exposed clusters).
+
+### Questions for listening (none answered by agents)
+
+The ten pairs of 0772, with paths and times there; first Undercover
+Business - Opera against Cyba Space - I Bless The Day (Ray Keith Remix)
+(ladder 230 hits) and Chatter B - In To Sound against Sumone - Edge Of
+The Solar System (R level 79).
+
+### Handoff
+
+1. Decisions queue items 1 and 20 hold the evidence; no rule changed.
+2. A defect of the name rule found after the results: an invisible
+   left-to-right mark before a dash hides an artist (Mode-M - Harm). The
+   registered reading keeps that pair in (d2); a later use of
+   `name_link` should strip such marks first.
+3. If a later session wants the damage conditions on the same scale,
+   the renders are deleted but the panel files and draw are kept; a
+   chunk of 500 takes about 10 minutes for the ladder at 20 jobs on a
+   quiet machine (indicative).

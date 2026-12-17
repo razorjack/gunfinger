@@ -1966,7 +1966,9 @@ counted hits (0742). So at R's cost the aggregate 30 s lead is gone
 shrinks to a few points, and outside rides and noise it is mostly the
 rule's lower threshold; on one candidate each, R's lower threshold
 looks safer on strangers than the ladder's would. Neither is a general
-result.
+result: on 3,000 more recordings a file unrelated by name reaches 216
+ladder hits and level 79 for R, above its rule of 72 (0771, 0772;
+section 45).
 
 **Short plays and windows.** In generated mixes of the 262-track
 library the ladder finds short plays the invariant engine misses: 5
@@ -2082,8 +2084,8 @@ within about 3 dB of the music, the only condition where R adds plays
 of a minute; only the user's recordings can answer it (decisions queue
 item 19). (2) Whether the ladder could take a second, lower level of
 confidence near 30 s at a safe cost on strangers; it would serve 30 s
-excerpts, not short plays (0763; decisions queue item 20; the stranger
-tail is session 135's question). (3) The product's
+excerpts, not short plays (0763; decisions queue item 20); session 135
+finds no safe level at 131, 155 or 200 hits (section 45). (3) The product's
 answer to short plays: B(15), A(20) or the second grid, and the fair
 shared-material test the second grid has not had: session 134 favours
 the grid over B(15), A(20) and a lower threshold and proposes the last
@@ -2132,3 +2134,50 @@ under R's cost (k +5), though on strangers it does not separate from R
 lowered (18 unresolved relatives pairs against 17). For the product, the evidence points to the second grid
 for short plays (decisions queue item 1) and leaves item 20 at no
 change; the protocol of the last registered step is in 0763.
+
+## 45. The strongest stranger on 3,000 new absent recordings (session 135)
+
+What was known of the strongest file unrelated to a query rested on
+little: the ladder's 240 hits was set at about twice the strongest false
+candidate at 262 tracks, and at NAS scale every absent arm together held
+860 removed recordings, on which one apparently unrelated pair reached
+155 hits for the ladder and 67 counted hits for R (0742, read post hoc).
+Session 135 drew 3,000 recordings never exposed, left each out of the
+index with its whole cluster, and searched one intact 30 s excerpt of
+each at native speed, and 996 of them also as an equal-level blend, with
+the ladder and R, each with and without its second grid, on identical
+renders (0770). Group (d) was split before the run by a fixed name rule
+into (d1), sharing an artist or a title with the played recording, and
+(d2), neither.
+
+The (d2) tail is flat from 100 hits up: on control 7 recordings at the
+ladder's 100, 5 from 120 to 155, 4 at 200 and 1 at 240 (with the second
+grid 8, 6, 5, 4 and 2); R has 4 at its level 48 and 3 at its rule of 72
+(0771). No group (c) detection appeared, and the blend raised no (d2)
+detection to the ladder's 100 or R's 48. The registered criterion for a
+lower ladder level (no (d2) recording at H and the strongest at most
+0.8 H, under both grids) fails at 131, 155 and 200, and R's rule does not
+keep its margin.
+
+Read by name (0772, an agent's reading), the strongest (d2) detections
+of both engines are plausibly the same material under another name (a
+misspelled VIP, an artist's preview compilation), so no apparently
+unrelated file reaches 240. The strongest apparently unrelated one is
+Cyba Space - I Bless The Day (Ray Keith Remix), named on an excerpt of
+Undercover Business - Opera at 216 hits and 230 with the second grid,
+an excerpt that names 13 files from 100 hits up (plausibly a common
+break or sample). For R it is Sumone - Edge Of The Solar System on
+Chatter B - In To Sound at level 79, above R's rule.
+
+So 240 stands about 1.04-1.11 times above the strongest apparently
+unrelated file of this panel, not twice; the tail on 3,000 recordings is
+about 1.5 times higher than 0742's on 860. A second ladder level near
+131-160 would name a (d2) file on about 1 in 500 to 600 intact excerpts,
+by the reading an apparently unrelated one on 1 (2 with the second grid)
+in 3,000 (queue item 20). The second grid lifts one recording into the
+ladder's levels at 100, 120, 131 and 240, none at 155 or 200, and three
+into R's 48, none into R's 72 (queue item 1). R's rule
+stands at 0.91 times its strongest apparently unrelated file here. All
+of it is 30 s excerpts of the collection's style under two conditions;
+the damage that raised wrong files before, longer plays and listening
+remain (0773).

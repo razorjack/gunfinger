@@ -77,6 +77,15 @@ external review (`docs/research/2026-11-05-external-review.md`).
   The placement-aware F test of 0146-0148 is still not run on the grid;
   0763 proposes it on the shared panels' validation halves as part of
   the last registered step.
+- **Strangers under the second grid (session 135, 0770-0773).** On
+  3,000 new recordings left out of the index (one intact 30 s excerpt
+  each), the second grid lifts one recording into the ladder's levels
+  at 100, 120, 131 and 240 hits (none at 155 or 200) for files that
+  share no artist or title with the query: 2 such recordings at 240 instead of 1 (both, read by name,
+  plausibly the same material), and the strongest apparently unrelated
+  file from 216 to 230 hits. For the invariant engine it adds none at
+  its rule. The cost in strangers is small, but 240 then stands only
+  1.04 times above that file.
 - *Recommendations before 2026-12-17, kept as history:* decide between
   B(15) and A(20), then register the placement-aware scoring and 0285's
   perturbation panel, confirm once on the shared panels' validation
@@ -836,6 +845,17 @@ external review (`docs/research/2026-11-05-external-review.md`).
   documented relatives against none. Twice that one 155-hit candidate,
   about 310 (the register's factor of two), is a candidate point for a
   stranger-safe level, not an established one.
+- **Session 135 (0770-0773).** On 3,000 new recordings left out of
+  the index (intact 30 s excerpts), files sharing no artist or title
+  with the query reach the ladder's 131 hits on 5 recordings (6 with the
+  second grid) and 155 on 5; read by name (an agent's reading), 1 of
+  them looks unrelated (2 with the second grid), at 216-230 and 131 hits (Undercover Business
+  - Opera named as Cyba Space - I Bless The Day (Ray Keith Remix); MLO -
+  New Generation as Universal Traveller - Midnite). The registered
+  criterion for testing a second level at 131, 155 or 200 fails. The
+  strongest apparently unrelated file is now about 230 hits, so the
+  register's factor of two would put a stranger-safe level near 460, not
+  310.
 - **What a proposed test needs.** A frozen level H and its label (for example
   "probably" beside "possible"), derived on seen data from the
   strongest unrelated recording at NAS scale with a margin; fresh
@@ -855,7 +875,8 @@ external review (`docs/research/2026-11-05-external-review.md`).
   stays on 30 s excerpts (seen real-mix pieces of 30 s: 183 of 196 at
   187 against 163 at 240).
 - **Recommendation.** No change now. The level at R's cost is not safe
-  on strangers on the evidence on disk; the gain seen is on 30 s
+  on strangers on the evidence on disk (session 135 confirms it on 3,000
+  new recordings); the gain seen is on 30 s
   excerpts only, and short plays are served by item 1's second grid,
   not by a lower level. Run the registered test only if answers for
   plays of about 30 s become a goal.

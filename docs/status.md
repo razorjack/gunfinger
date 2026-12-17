@@ -1625,3 +1625,25 @@ notes "Session 134"; experiments 0760-0763. On branch
   209 pieces of 20 s (the first grid's 3 windows none), the lower threshold 20 more of 196 at 30 s.
 - Recommendation (0763, decisions queue items 1 and 20): the second
   grid for short plays after one more registered step; no lower level.
+
+## 2026-12-17: session 135, the strongest stranger on 3,000 new absent recordings
+
+Brief `docs/brief-135.md`, checklist `docs/session-135-checklist.md`,
+notes "Session 135"; experiments 0770-0773. On branch
+`s135-stranger-tail`. Script `scripts/analysis/stranger_tail.py`; no
+crate changed.
+
+- 3,000 recordings never exposed, each left out of the index with its
+  cluster; one intact 30 s excerpt each, 996 also blended; the ladder
+  and R with and without their second grids (0770, registered).
+- Files sharing no artist or title with the query (d2): 7 recordings at
+  the ladder's 100 hits, 5 at 131-155, 1 at 240 (2 with the second
+  grid); R 3 at its rule (0771). Read by name, the strongest apparently
+  unrelated file is at 216-230 hits for the ladder and level 79 for R
+  (0772).
+- No room for a second ladder level near 131-160 (queue item 20); 240
+  stands about 1.1 times above that file, not twice; the second grid
+  adds one recording at the ladder's 100, 120, 131 and 240, none at 155
+  or 200 (queue item 1) (0773).
+- Merged by the orchestrating thread after session 133's merges; the
+  query ledger now lists 8,488 exposed clusters (5,488 before).
