@@ -1565,3 +1565,33 @@ The gain across breaks belongs to the pooling, which is a way to accept
 evidence that both engines have, and the invariant engine's midpoint
 lead in 0613 is not an advantage of its hashes. Pooling stays opt-in in
 both engines; adopting it for the ladder is the user's decision.
+
+## 36. Refined pooled places against the research base at the collection's size (session 126)
+
+Section 33's pair, refined places on pooled-3, was measured at the
+collection's size on its own store (`peaks-nas-pooled-3-refined`, 40,666
+records, ten of them extracted again byte for byte) against the research
+base R, quota 40 under A40 or T3-36 on version 0's points. Each front end
+first took a rule of its own on seen data: both of R's thresholds raised
+together in whole hits until the front end named no more related
+versions on the shared panels' development halves than R's 181 of 419,
+with each of the nine families left out in turn (0680). The pair names
+175 at R's own rule, so it keeps it; pooled-3 alone names 179 but needs
+one hit more when Phantom Force or Star Trails is left out. Under the T3
+clause the pooled front ends' rise in hits adds few relatives; under a
+hits-only rule they add more (0656), so the clause, not the front end,
+sets the cost here.
+
+Registered on 200 present, 300 absent and 23 relatives clusters never
+used (0681, 5,753 queries per system, every query searched by all three
+systems on the same renders and indexes), the pair met every bar (0682):
+1,854 present answers against R's 1,704 (+160 -10; 110 clusters up, 6
+down), +75 of 200 under the high-pass and +74 under the other damage
+(broadcast, clipping, blends, noise), clean and key lock level, the
+absent arm unchanged, and on the relatives arm one unresolved pair added
+(two files of catalogue RBDB 001) and one dropped. Pooled-3 alone also
+met every bar with +72; refined places add 78 answers over it on the
+same store. The search time and memory equal R's; the price is the
+analysis of audio, about three times version 0's (0654), and a store of
+its own (0683). The pair is the next research front end; whether the
+research base moves to its points is the user's decision.

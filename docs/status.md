@@ -1416,3 +1416,19 @@ changed.
 - The user knows of no own mix with a remembered skip. Some of the NAS's
   live sets may be searched for the ladder's pooling in the future, not
   in the night of 2026-12-17 (decisions queue items 6 and 18).
+
+## 2026-12-17: session 126, refined pooled event points against the research base at the collection's size
+
+- The NAS store of refined places on pooled-3 checked (40,666 records,
+  ten extracted again byte for byte) and searched for the first time.
+- Rules on seen data at R's count of related versions (0680): the pair
+  keeps R's rule (175 of 419 against 181), pooled-3 alone one hit more.
+- Registered on 200 present, 300 absent and 23 relatives clusters never
+  used (0681, 5,753 queries per system): the pair met every bar, 1,854
+  present answers against R's 1,704 (+75 under the high-pass, +74 other
+  damage), the absent arm unchanged; pooled-3 alone met every bar with
+  +72 (0682). Same search time and memory; the analysis costs about
+  three times version 0's (0683). The pair is recommended as the next
+  research front end (decisions queue items 12 and 17); one new
+  unresolved relative pair (two files of catalogue RBDB 001) is for the
+  user's ear. Notes: "Session 126" in `docs/session-notes.md`.

@@ -165,17 +165,9 @@ Your final message: the derived rules and what set them, each bar, the table by 
   Ashabanapal (Dillinja RMX)); `work/s126/pilot/score/frozen-rules.txt`.
   Nothing in the registration changes on it.
 
-## Running now (03:47)
+## Running now (05:45)
 
-- tmux `s126-render` (`work/s126/panel.sh render 10`, log
-  `work/s126/logs/panel-render.log`), then `s126-panel-queue`
-  (`work/s126/panel-queue.sh`: R and P2 in two NAS slots, then P3; logs
-  `panel-R.log`, `panel-P2.log`, `panel-P3.log`); `s126-pilot-P3`
-  (pooled-3 on session 121's panel, seen, log `pilot-P3.log`).
-- Registered: 0681 at `2f66c75`, the panel's digest at `511b92e`
-  (`1a4a150d...`; 23 relatives: inconclusive arm).
-- Score when all three end: `python3 -I scripts/analysis/pooled_refined.py
-  score work/s126/panels/s126-panel-seed-2260.json --system R REPORT
-  work/s126/panel/chains/R.jsonl --system P2 ... --system P3 ...
-  --registered work/s126/score/registered.json`, then the secondary
-  reading with the trial files and `--secondary`.
+- Nothing runs. Scored once at 05:18 (`work/s126/score/registered.txt`):
+  every bar holds for P2 and P3; the secondary reading is identical.
+- Next: the numbers review (Codex), its fixes, the final commit and
+  `work/s126/WORK-DONE`.
