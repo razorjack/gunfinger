@@ -1389,3 +1389,30 @@ notes "Session 124"; experiments 0660-0663. On branch
   mixes have no role until the user gives them one (queue item 6).
 - The NAS store of refined pooled event points was completed on
   2026-12-16 at 13:34: 40,666 records, none failed (item 17).
+
+## 2026-12-17: the listening of the pack of 13 pairs
+
+The user answered all 13 questions (`work/audition/answers.jsonl`, 134 to
+150; comments edited in `work/audition/listening-comments-2026-12-17.md`).
+The verdict lines that follow are proposals until the user approves them
+(`work/listening-2026-12-17/proposed-pair-verdicts.txt` and
+`proposed-same-titles.txt`); no file under `docs/` that scoring reads has
+changed.
+
+- **Same recording:** Pinball and its 2024 remaster.
+- **Another version under one title** (naming either is right): the two
+  rips of Terminal 2, Archive and its VIP (after some hesitation), the
+  two versions of Energy, Rising and Rise, Kloakin Devices and the vocal
+  mix, Made In Two Minutes (edit and remix), The Lycan Revisited and
+  Autopsy.
+- **Different versions** (naming the other is wrong): Morning Light and
+  its ChaseR Bootleg, The Heather and its BS7 Mix, Funktion and its Marky
+  & Bungle Remix, Dead Limit (VIP and halftime edit), Mind Control and
+  its VIP.
+- Morning Light's bootleg shares the vocal, synth and melody but not the
+  beat, so the pair that failed K4 (0613) shares audio and is a wrong
+  version, not a stranger. The user adds that a match by title is still
+  worth having for the product.
+- The user knows of no own mix with a remembered skip. Some of the NAS's
+  live sets may be searched for the ladder's pooling in the future, not
+  in the night of 2026-12-17 (decisions queue items 6 and 18).

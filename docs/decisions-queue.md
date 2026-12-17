@@ -625,6 +625,8 @@ external review (`docs/research/2026-11-05-external-review.md`).
   approved (see "Decided"). Adoption stays open until its result.
   Which mixes it may search depends on item 6: the three development
   mixes are seen, and 0065's candidate mixes have no role yet.
+  *Later that day:* the user agrees in principle to releasing some of
+  the NAS's live sets for it, at a later time.
 
 ## Decided
 
