@@ -38,6 +38,7 @@ mod pair;
 mod pair_review;
 mod parts;
 mod passages;
+mod pieces;
 mod platform;
 mod pool_breaks;
 mod positions;

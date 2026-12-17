@@ -536,6 +536,22 @@ Each session takes the first item it can do without a pending decision.
     63 brief plays R misses and R 2: R's lead in 0704 came with the
     grid; short plays with faded edges remain R's weakness (design note
     39).
+    *Session 130 (0720-0724):* the three development mixes cut into
+    pieces of 10-90 s and searched one at a time at NAS scale
+    (`invariant-nas pieces`): at 30 s R answers 185 of 196 one-track
+    pieces and the ladder 163 (+11.2 [+5.0, +18.1], registered), 161
+    against 160 of 161 at 60 s, none confident at 10-20 s, no confident
+    group (d) file. The lead is the rule's (the ladder's misses hold the
+    right file at 91-239 hits); R's search costs 0.32 of the ladder's
+    (design note 40).
+    *Session 132 (0740-0743):* both engines at an equal count of related
+    versions named on the shared panels (the ladder at 131 hits, R
+    raised by 21 hits): with the ladder at 131 and R at its own rule,
+    R's 30 s lead becomes -2.2 [-5.8, +1.5] on session 127's panel and
+    -1.5 on the real-mix pieces; with R raised, +5.1 and +8.7. The ride
+    and heavy noise survive both points. On the absent arms the lowered
+    ladder names, read post hoc by names, an unrelated recording above
+    its rule (design note 42; decisions queue item 20).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,
