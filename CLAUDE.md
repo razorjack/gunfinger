@@ -161,7 +161,12 @@ anything else:
    (`docs/brief-126.md`, `docs/session-126-checklist.md`, experiments
    0680 and up: refined pooled event points against the research base
    at the NAS collection's size, each under a rule derived at R's count
-   of related versions; `scripts/analysis/pooled_refined.py`);
+   of related versions; `scripts/analysis/pooled_refined.py`),
+   session 128's (`docs/brief-128.md`, `docs/session-128-checklist.md`,
+   experiments 0700 and up: where short plays, broadcast sound and
+   blends are first lost, and R on UnmixDB's open half;
+   `scripts/analysis/first_loss.py`, `short_plays.py`, `unmixdb_r.py`,
+   `grid --engine invariant`, the broadcast stages);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

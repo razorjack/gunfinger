@@ -150,6 +150,7 @@ that holds it.
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 - "Session 125" (2026-12-17): the ladder's pooling on the real material we may search: nothing to add and nothing wrong on the development mixes, related versions named on the shared panels (B3 failed); one break never cost the ladder a play of 2 minutes or more; product code not recommended, a protocol for released sets. `this file`
 - "Session 126" (2026-12-17): refined pooled event points against the research base at the collection's size; every bar met (+150 present answers, the absent arm unchanged), recommended as the next research front end. `this file`
+- "Session 128" (2026-12-17): where short plays, broadcast sound and blends are first lost; a second grid as a candidate for short plays; R on UnmixDB's open half. `this file`
 
 ## Session 70
 
@@ -7118,3 +7119,98 @@ experiments 0680-0683, design note section 36.
    ear; the pair under 0613's other conditions (rides, breaks) and on
    longer plays, where session 127 measures R; the analysis's cost
    (0654's shorter frame needs its own screening).
+## Session 128
+
+Brief `docs/brief-128.md` (the session's file verbatim, decisions D1-D9),
+checklist `docs/session-128-checklist.md`, experiments 0700-0705, design
+note section 38; the night's rules are in
+`work/night-2026-12-17/common.md`. On branch `s128-first-loss` from
+master at `e278355`, beside sessions 125-127 on a loaded machine (load
+40-70): every time is indicative only. Registration 0700 committed in
+`59d7b5c` before any run.
+
+### What changed
+
+- `gunfinger-eval grid` runs under `--engine invariant` too, with
+  `--chain-windows`, `--break-lines` and `--second-grid` (`grid.rs`,
+  `commands.rs`, `commands/mixes.rs`); its report gains `invariant`
+  (profile and rule). Under the ladder it is unchanged.
+- `robust::BroadcastPart`: the broadcast chain's three stages and the
+  chain without its fast compressor, as opt-in panel conditions
+  (`broadcast-slow-compressor`, `broadcast-fast-compressor`,
+  `broadcast-limiter`, `broadcast-without-fast`; `nas_panel.rs`) and as
+  `event-survival --broadcast-parts` damages (`survival.rs`, rendered
+  after every earlier damage, report name ending `-broadcast-parts`).
+  A test checks that the stages joined are `BROADCAST`.
+- Scripts: `first_loss.py` (step 1), `broadcast_parts.py` (step 2),
+  `short_plays.py` (steps 3-4), `unmixdb_r.py` (step 5).
+- Reviews: Codex `gpt-6.2-sol` (high) of the code and three scripts
+  before `59d7b5c` (all findings taken, D7) and of `broadcast_parts.py`
+  before `3e80766` (all taken, D8); the numbers check of 0700-0705 and
+  their summaries before the final commit (every finding taken: the
+  ladder's 2 losses with lines in 2 windows, inferences marked, the
+  grid's times, files against clusters, UnmixDB's speed band and
+  overlap wording, the scorer's commit in the reproduction note). No fallback model was needed. Two
+  later fixes of a profile check (`3aa7067`, and `unmixdb_r.py`'s)
+  read quota 40 from the report's own fields; no number depended on
+  them before they were fixed.
+
+### Results (0701-0705)
+
+- Step 1 (0701): of 82 queries-sources only the ladder names, R's
+  evidence is 51 linked chains under the rule, 7 in two windows and 24
+  missing; all 103 of the ladder's losses are detections of 3 windows
+  under 240 (101 with lines on the mapping in 3 windows). The five short
+  plays of 0614 are too few windows (their edges faded; the fades' part
+  inferred).
+- Step 2 (0702): the fast compressor alone costs R 31 answers and the
+  ladder 12; without it the chain costs 4 and 1. Candidates go at the
+  anchor (19.1 per second against 7.0 clean).
+- Step 3 (0703): with hard cuts, phase alone costs R 85 of 480 queries
+  at 20 s and the ladder 46; nothing from 30 s on; 23 recordings.
+- Step 4 (0704): R+grid2 on seed 2283's mixes, under 31 s: ladder 68,
+  R 60, R+grid2 70 of 82, no wrong entry; the registered criterion holds.
+  For broadcast and the blends no candidate is named: the loss is at
+  the anchors, and a rule low enough would sit below the strongest
+  detection of no known relation seen (0485); other configurations were
+  not tried.
+- Step 5 (0705): UnmixDB's open half, audible whole plays: R 2,795,
+  ladder 2,368 of 3,542; only R 482 (75 recordings), only the ladder 55
+  (19); no wrong entry.
+
+### Reproduction digests (UnmixDB, 0705)
+
+- `work/s97/truth/truth.json` `af76ae670e9e7ba8c46f21564ba650d3535ccb77c9b6173e76dd61adf18f4181`
+- `work/s97/silent-plays.json` `1329fdbe95368a8a4d2c3848992a2ec1f55495ca4615cb04ff44e60eceafaf73`
+- `work/s97/clusters-singletons.json` `59dad624f9af2b060f72540dd1c9324c937daec5dd67307e670648994f09f92a`
+- ladder report `work/s128/unmix/ladder/reports/external-mixes-truth.json` `9ba589a910a66c0d1dadcc75cef495cfc1891f275770731f14088d49156e22ab`
+- quota 40's report `work/s128/unmix/q40/reports/engine-invariant/variant-query-dense+quota-40/external-mixes-truth.json` `f5f8b0c8c2569c25d555d64766e054252c59034167eed28c7fcf7338ce2de82a`
+- its chains `work/s128/unmix/q40/chains.jsonl` `8c09f1637d835a3ddff58cabfde640622a2613a4f204d8438d0504ee7e832ab7`
+
+### Handoff
+
+1. Build `work/bin/s128-a` (`59d7b5c`; SHA-256 in
+   `work/s128/registered-scripts.txt` with the run scripts). No code
+   changed after it. Stores, the NAS index and the NAS share were only
+   read; no ladder store, index, cluster file, manifest or committed
+   panel was written.
+2. Data under `work/s128/`: `seen/` (the seen panel copy, reports,
+   chains, R's and the ladder's lines), `grid/` (seeds 2280-2282),
+   `mixes/` (seed 2283, renders kept), `mixes2191/` (seed 2191 with a
+   second grid; the renders are session 119's),
+   `survival/`, `unmix/`; scores `first-loss-*.json`,
+   `broadcast-*.json`, `grid-table.json`, `mixes-*.json`,
+   `unmixdb-r.json`; logs in `logs/`. The grid's and the seen panel's
+   renders were deleted.
+5. Final checks of this branch (before `WORK-DONE`): `cargo fmt
+   --check`, clippy with `-D warnings` and the 600 tests of
+   `gunfinger-eval` pass; `regress listening-2026-12-15-linux --strict`
+   with `s128-a` under the shared lock: every report equal to its
+   baseline's apart from timing (`work/s128/logs/final-regress-262.log`).
+   The full checks are the merging session's.
+3. Seeds 2280-2283 are used (all on seen recordings); 2284-2289 are
+   not. No new recording was exposed: the ledger does not change.
+4. Next: register the second grid for short plays on new recordings,
+   with both engines given it and a null arm (0704); front-end work on
+   event points that survive fast compression, if broadcast matters to
+   the user (0702).

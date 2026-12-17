@@ -535,6 +535,17 @@ Each session takes the first item it can do without a pending decision.
     on a shared machine; the analysis costs about three times version
     0's in a synthetic probe. The pair is the next research front end
     (decisions queue items 12 and 17; design note 36).
+    *Session 128 (0700-0705):* where R and the ladder first lose an
+    answer: on broadcast, clipping and blends, linked chains short of the
+    rule's total, never lines that fail to link (0701); broadcast's cost
+    is its fast compressor, at the anchors, where a lower rule would not be
+    safe (0702); short
+    plays are lost to the grid's windows, and a second grid
+    (`--second-grid`) turns R's deficit of 8 short plays into a lead of 2
+    on seen recordings, with no wrong entry (0703, 0704); on UnmixDB's
+    open half R finds 2,795 audible whole plays, the ladder 2,368, no
+    wrong entry (0705). Next for it: the second grid registered on new
+    recordings with both engines given it (design note 38).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,

@@ -165,3 +165,30 @@ python3 -I scripts/analysis/panako_unmixdb.py compare L/truth.tsv SAMPLE \
 line of `mixes.txt`, from the first). R1 queries the sample at the
 defaults again against `W/defaults/refs`, R2 against `W/tprime/refs`
 (the same extraction settings), each into its own `out` and `logs`.
+
+## Session 128: the invariant engine's research base R beside the ladder
+
+R is quota 40 (`--invariant-variant query-dense+quota-40`) under "A40 or
+T3-36" (experiment 0642), read from each detection's hits per window;
+experiment 0705 holds the table. With the data, truth, library, stores
+and clusters as above (`W`, `D`, `$G`), with a build of commit `59d7b5c`
+or later and `unmixdb_r.py` of `7aa5c08` or later:
+
+```sh
+$G --work W/ladder128 external-mixes --truth W/truth/truth.json
+$G --work W/q40 --engine invariant --invariant-variant query-dense+quota-40 \
+  --invariant-rule a58-or-t3-44 --chain-windows W/q40/chains.jsonl \
+  external-mixes --truth W/truth/truth.json
+python3 -I scripts/analysis/unmixdb_r.py W/truth/truth.json W/r.json \
+  --ladder W/ladder128/reports/external-mixes-truth.json \
+  --report W/q40/reports/engine-invariant/variant-query-dense+quota-40/external-mixes-truth.json \
+  --chains W/q40/chains.jsonl --silent SILENT
+```
+
+The run's rule (the union "A58 or T3-44") only sets the report's own
+confidence; `unmixdb_r.py` applies A40 or T3-36 to the chains. `SILENT`
+is the list of the 31 whole plays below -70 dBFS for at least half their
+span (experiment 0402, D6), a JSON list of `[mix name, play index from
+0]`; ours is `work/s97/silent-plays.json`. Its SHA-256, and those of our
+truth and clusters, are in experiment 0705, so that a reader's files can
+be compared before the counts are.

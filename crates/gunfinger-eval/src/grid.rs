@@ -10,6 +10,13 @@
 //! Rules are compared offline on the same detections: the frozen rule (200
 //! hits in 3 windows) and a minimum aligned span in seconds instead of 3
 //! windows, which does not depend on the grid.
+//!
+//! Under `--engine invariant` (brief 128) the invariant engine searches the
+//! same queries in place of the ladder, under its own rule, and
+//! `--chain-windows` and `--break-lines` (with `--second-grid`) record its
+//! evidence as they do for `mixes`. The printed summary's columns of
+//! minimum spans keep the ladder's hits and do not apply to it; its
+//! levels do.
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -23,6 +30,8 @@ use gunfinger_core::store::{PeakRecord, PeakStore};
 use serde::{Deserialize, Serialize};
 
 use crate::clusters::Clusters;
+use crate::invariant::in_place::Records;
+use crate::invariant::variant::{Made, Panel};
 use crate::matching::Matching;
 use crate::mixes::{
     MixFound, PlannedMix, PlannedPlay, Pools, Searcher, SweepIndex, draw_unused, search_mix,
@@ -65,6 +74,9 @@ pub struct Brief {
 pub struct GridReport {
     pub seed: u64,
     pub ladder: String,
+    /// Under `--engine invariant`, the invariant engine's profile and rule.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub invariant: Option<Made>,
     pub indexed_assets: usize,
     pub briefs: Vec<Brief>,
     pub queries: Vec<GridQuery>,
@@ -108,6 +120,9 @@ pub struct Options<'a> {
     pub padding: &'a Padding,
     /// Measure every detection with the peak verifier.
     pub verify: bool,
+    /// The invariant engine's records, under `--engine invariant`: it
+    /// searches in place of the ladder.
+    pub invariant: Option<&'a Records>,
     pub jobs: usize,
 }
 
@@ -154,11 +169,15 @@ pub fn run(
             }
         }
     }
+    let in_place = options
+        .invariant
+        .map(|records| records.in_place(&index))
+        .transpose()?;
     let searcher = Searcher {
         index: &index,
         ladder: options.ladder,
         matching: options.matching,
-        in_place: None,
+        in_place: in_place.as_ref(),
         verifier: verifier.as_ref(),
         fault: None,
     };
@@ -198,9 +217,19 @@ pub fn run(
             })
         },
     );
+    let invariant = match options.invariant {
+        Some(_) => {
+            let panel = options
+                .panels
+                .join(format!("sweep-seed-{}.json", options.seed));
+            Some(Made::of_run("grid", Panel::file(&panel)?))
+        }
+        None => None,
+    };
     Ok(GridReport {
         seed: options.seed,
         ladder: options.ladder_name.to_owned(),
+        invariant,
         indexed_assets: index.assets().len(),
         briefs,
         queries: queries

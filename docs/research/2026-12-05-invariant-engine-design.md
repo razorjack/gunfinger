@@ -1633,3 +1633,43 @@ on a shared machine; the price is the analysis of audio, about three
 times version 0's in a synthetic probe (0654), and a store of its own
 (0683). All queries were 30 s excerpts. The pair is the next research front end; whether the
 research base moves to its points is the user's decision.
+## 38. Where short plays, broadcast sound and blends are first lost (session 128)
+
+Session 128 followed each disagreement between R (quota 40 under A40 or
+T3-36, no pooling) and the ladder on session 119's seen panel to the
+first place where the losing engine's evidence stops, on the recipe's
+mapping of each source (0700, 0701). On broadcast, clipping and both
+blends, both engines lose the same way: the true mapping's hits are
+linked across 3 windows and fall short of the rule's total (R: 51 of
+82 losses, median about 60 raw hits against 80; the ladder: all 103,
+median 102-184 against 240; 101 of them with lines in 3 windows). No
+loss in either direction is a failure to link lines. The rest of R's
+losses hold little evidence on the mapping (24 missing, 7 with 2
+windows), most of them blend sources, probably masked by the other.
+
+Broadcast's cost is one stage: the fast compressor (20:1, 0.5 ms
+attack). Alone it takes R from 150 to 119 answers and the ladder to
+138; the chain without it costs R 4 and the ladder 1 (0702). The
+candidates are lost at the anchor before any hash (19.1 anchors per
+second against 7.0 clean), and an index of every candidate adds 13% of
+true hits, so a re-ranking cannot recover it, and lowering the rule is
+not safe: R's linked broadcast losses hold at most 71 raw hits (35.5
+scaled), below the strongest detection of no known relation seen (38
+scaled, 0485). The loss most likely belongs to the front end's event
+points.
+
+Short plays are lost to windows (0701, 0703, 0704). The five plays of
+26-30 s that the ladder alone found in 0614 hold 126-219 raw hits in the
+two windows, and R links no line in a third, where their edges are
+faded (the fades' part is inferred). With hard cuts the grid's phase alone costs R 85 of 480 queries
+at 20 s and the ladder 46, and neither engine anything from 30 s on. A
+second grid of windows moved 5 s (`--second-grid`, configuration only)
+removes nearly all of R's phase loss at 20 s and, on fresh generated
+mixes of seed 2283, turns R's deficit of 8 short plays against the
+ladder into a lead of 2, with no wrong entry: the one candidate this
+session names, for a later registration with both engines given it.
+
+On UnmixDB's open half (seen; 0705) R finds 2,795 of 3,542 audible
+whole plays against the ladder's 2,368, gains 482 and loses 55, with no
+wrong entry from either; its lead is in distortion and bass, and the two
+are close under UnmixDB's 3:1 compressor.
