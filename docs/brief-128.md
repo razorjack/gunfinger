@@ -153,3 +153,14 @@ Your final message: the table of causes, what one change could recover at best, 
   printed span columns keep the ladder's hits (documented, not used).
   `broadcast_parts.py`, written after review 1 began, goes to review 2
   before its numbers are used.
+- **D8, review 2 (03:10).** Codex `gpt-6.2-sol` (high) read
+  `broadcast_parts.py`. Taken: the panel must hold broadcast and the
+  four stages at -3% alone; R must be quota 40 of `query-dense`; the
+  ladder's report the default matcher and rungs, each query once and
+  exactly the panel's; the survival report seed 2026, 24 files, quota
+  40's design, the chain and each stage at two speeds.
+- **Running now (03:05).** tmux `s128-seen` (`work/s128/seen.sh`: quota 40
+  then the ladder on the seen panel, NAS slot; logs
+  `work/s128/logs/seen-*.log`) and `s128-small` (`work/s128/small.sh`:
+  grid seeds 2280-2282, mixes 2283 and 2191, survival, UnmixDB; logs
+  `work/s128/logs/`). Queue: `work/s128/logs/queue.log`.
