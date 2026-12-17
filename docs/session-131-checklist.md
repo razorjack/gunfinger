@@ -8,7 +8,7 @@
 - [ ] Development mixes at NAS scale: P2, R, the ladder
 - [ ] Generated mixes 2272, 2273, 2274, 2283 at 262 tracks: P2
 - [ ] UnmixDB open half: P2's store, P2's run
-- [ ] Scorer `pair_everywhere.py`, review (Codex `gpt-6.2-sol`, high), commit before any P2 number is read
+- [x] Scorer `pair_everywhere.py`, review (Codex `gpt-6.2-sol`, high), commit before any P2 number is read
 - [ ] Score once; experiments 0731-0735
 - [ ] Documents: design note section 41, roadmap, session notes, status, decisions queue, CLAUDE.md item 16
 - [ ] Numbers review; Python tests; WORK-DONE

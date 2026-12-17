@@ -117,7 +117,45 @@ Your final message: the primary answer, the one table, the errors, and the judgm
   saved scan of R under A40 or T3-36 at NAS scale exists with a
   tonight's build, so R and the ladder are scanned again with
   `s127-reg`, beside P2.
+- **D5 (where the scorer runs).** `pair_everywhere.py` imports the
+  scorers of sessions 127, 128 and 130, which are not on this branch.
+  `work/s131/assemble.sh` builds `work/s131/scorers/` as the merged tree
+  will hold it: this branch's `scripts/analysis`, with the files those
+  sessions changed or added at `03870d1`, `a269081` and `886d5fd`, and
+  the frozen `docs/pair-verdicts.txt` and `docs/same-titles.txt`
+  (digests in `work/s131/scorer-digests.txt`). The script imports them
+  inside its subcommands, so this branch's tests pass alone. Smoke check
+  on seen numbers before the review: `mixes` on session 127's R and
+  ladder of seed 2272 gives its 93 and 93 plays and 18,991.2 and
+  19,665.4 s again.
+- **D7 (review 1, Codex `gpt-6.2-sol`, high).** Eight findings,
+  taken as follows before the scorer's commit and before any P2 report
+  was opened. (1) The generated mixes 2272, 2273, 2274 and 2283 hold 3,
+  1, 1 and 5 indexed plays of recordings that the shared development
+  panels query, on which P2's rule was derived (0680): the registered
+  totals stand, and the mixes are reported as new renders of partly seen
+  recordings; the panel of seed 2270 has none. (2) The pieces' `primary`
+  is now P2 - ladder; R - ladder is kept as `R primary (0720)`. (3) A
+  wrong entry in a generated mix is one that overlaps no indexed play of
+  its cluster; seconds are summed at full precision. (4) The panel's
+  final score needs every query of the panel and a non-empty check
+  against session 127's score (`--partial` for an interim one); the
+  length changes keep both systems of each pair. (5) UnmixDB checks the
+  ladder slot's engine, every report's plays against the truth
+  (`unmixdb_tables.plays_of`) and one chain line per mix. (6) Each panel
+  query must have searched the render its key names; the generated
+  mixes' render directories must be non-empty and below the prefixes the
+  chains name. (7) The panel requires equal index audits for the three
+  systems and the frozen judgment files by digest; the mixes require the
+  seed and quota 40 for R and P2; the scans require the three sets and
+  one report per system. Binding saved reports to run logs and build
+  digests is done in the notes, not in code. (8) Session 128's timing of
+  R on seed 2283 includes the second grid, so it is not used as R's
+  cost.
+- **D6 (slots).** At 05:35 all four NAS slots were held by other
+  sessions; the panel run waits in the queue.
 
 ## Running now
 
-- Nothing yet.
+- 05:35: tmux `s131-nasq` runs `work/s131/nas.sh` (panel 30-60 s, 90 s, the scans, then the pieces after session 130's "runs done"; log `work/s131/logs/queue.log`, one log per step). tmux `s131-smallq` runs `work/s131/small.sh` (mixes, then UnmixDB). Both skip a step whose log ends in `exit 0`.
+- 05:45: the scorer's review runs (Codex `gpt-6.2-sol`, high).
