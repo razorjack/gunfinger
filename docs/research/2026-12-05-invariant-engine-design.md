@@ -1894,7 +1894,7 @@ distortion and bass survives one is untested.
 ## 43. Where the invariant engine stands (session 133)
 
 Written on 2026-12-17 from the experiments merged that morning
-(sessions 125-132), for a reader who knows none of them. Every number
+(sessions 125-132 and 134), for a reader who knows none of them. Every number
 names its experiment, which holds the conditions and the limits.
 
 **What it is.** A second matching engine (ADR 0026), built from two
@@ -1983,7 +1983,14 @@ on the seen relatives arm; with two grids each, the ladder finds 63
 brief plays R misses and R 2, most of them with faded edges (0712).
 0704's mixes were not searched with both engines on two grids, but on
 this panel R's advantage came with the grid, and short plays with faded
-edges remain R's weakness. UnmixDB's open half (seen) points the other
+edges remain R's weakness. The grid costs little in related versions:
+the ladder's names one on 109 of the 419 shared queries against 105,
+R's on 197 against 181. Matched under that cost, the ladder lowered to
+187 hits finds 637 of the 900 brief plays and the ladder with the grid
+777 (+15.6 points [+13.3, +17.8], registered), because 263 of the 264
+plays the first grid misses lack a third window, not hits (0761); the
+grid keeps the ladder's stranger margin on 0712's absent arm, while R's
+grid does not separate from R lowered on strangers (0762). UnmixDB's open half (seen) points the other
 way: on its plays, 93% of which last 22-28 s without their labelled
 fades, R finds 2,795 of 3,542 and the ladder 2,368, gaining 482 and
 losing 55, mostly under distortion and bass, even 852 against 806 with
@@ -2074,12 +2081,54 @@ Dated notes point here from each (0613, 0618 and 0721 carry session
 within about 3 dB of the music, the only condition where R adds plays
 of a minute; only the user's recordings can answer it (decisions queue
 item 19). (2) Whether the ladder could take a second, lower level of
-confidence near 30 s at a safe cost on strangers (decisions queue item
-20; the stranger tail is session 135's question). (3) The product's
+confidence near 30 s at a safe cost on strangers; it would serve 30 s
+excerpts, not short plays (0763; decisions queue item 20; the stranger
+tail is session 135's question). (3) The product's
 answer to short plays: B(15), A(20) or the second grid, and the fair
-shared-material test the second grid has not had (decisions queue item
-1). (4) Whether UnmixDB's lead survives an equal cost, and why its
+shared-material test the second grid has not had: session 134 favours
+the grid over B(15), A(20) and a lower threshold and proposes the last
+registered step before a default could change (0763; decisions queue
+item 1). (4) Whether UnmixDB's lead survives an equal cost, and why its
 short plays favour R. (5) Event points that survive fast compression,
 untried. (6) Pairs for the user's ear: Andy Skopes - Jah Jah Man
 against its VIP (0693, 0731), the RBDB 001 pair (0682) and the pairs
 0742 lists.
+
+## 44. What the second grid costs, against a lower threshold (session 134)
+
+Session 129 gave both engines a second grid of 10 s windows, moved 5 s
+by a lead of silence, and measured it on new recordings at each
+engine's own rule (section 39). Session 132 showed that a comparison at
+own rules can mislead when the rules do not cost the same in related
+versions named (section 42). Session 134 measured the grid's cost on the
+shared panels' development halves (419 queries, played file left out,
+both engines searched again at 262 tracks; first grids identical to the
+saved runs) and compared it with a lower threshold matched under the
+same cost (0760, registered before any answer count).
+
+The cost is small. The ladder's second grid names a related version on
+109 queries instead of 105, R's on 197 instead of 181. The plain ladder
+lowered as far as the grid's cost allows is 187 hits in 3 windows (107
+related versions; at 186 it names 111). On 0712's 900
+brief plays of new recordings it finds 637, the grid at 240 finds 777:
++15.6 points [+13.3, +17.8], which favours the grid by the registered
+reading. A lower threshold buys 1 of these plays and no more: the
+ladder's count stays at 636-637 from 60 to 280 hits while its cost runs from 237 to 76
+related versions, because 263 of the 264 plays it misses lack a third
+window on the first grid; hits do not decide them. R behaves alike (580 brief plays
+at its rule and at k -23). B(15) used beside 240 adds 53 plays, all of
+20 and 25 s (0761).
+
+On strangers the grid keeps the ladder's margin: no confident file on
+0712's absent arm for any system, the strongest unresolved detection
+there 114 hits in 3 windows (first grid; the second grid's 69), so the
+margin is 126 hits at 240 and 73 at 187; at 187 the ladder names 3 more unresolved relatives on 0712's seen relatives
+arm and 15 more on session 132's arms (0762). On seen pieces of the
+development mixes the grid answers 120 of 209 pieces of 20 s, where
+the first grid's 3 windows answer none (B(15) 115); the lower threshold answers 20 more of 196 pieces
+of 30 s. For the invariant engine nothing in section 39 changes: its
+second grid costs 16 related queries and keeps its 136 plays raised
+under R's cost (k +5), though on strangers it does not separate from R
+lowered (18 unresolved relatives pairs against 17). For the product, the evidence points to the second grid
+for short plays (decisions queue item 1) and leaves item 20 at no
+change; the protocol of the last registered step is in 0763.

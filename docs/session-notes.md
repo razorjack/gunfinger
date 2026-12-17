@@ -157,6 +157,7 @@ that holds it.
 - "Session 131" (2026-12-17): the pair, frozen, on every test of the night beside R and the ladder; at 60 s it leads the ladder under noise only, meets the criterion for closing the high-pass deficit, and does not change what the engine is good for. `this file`
 - "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's aggregate 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names, by a post hoc reading of names, an unrelated recording on the absent arms. `this file`
 - "Session 133" (2026-12-17): the night's merges (sessions 125-132), the full checks, the query ledger extended (5,488 exposed clusters), and design note 43, where the invariant engine stands. `this file`
+- "Session 134" (2026-12-17): the second grid's cost in related versions named is small (ladder 105 to 109 of 419), and matched under that cost a lower threshold (187 hits) finds 1 more of 900 brief plays where the grid finds 141 (registered, favours the grid); no lower level buys more. `this file`
 
 ## Session 70
 
@@ -7642,3 +7643,88 @@ own. Branch `s133-merge` from master at `e278355`. Design note 43.
 - **Decisions queue**: items 1, 5, 7, 12, 16, 17, 18 and 19 state the
   night's evidence once with one recommendation each; nothing moved to
   "Decided".
+
+## Session 134
+
+Brief `docs/brief-134.md` (the session's file verbatim, decisions
+D1-D9), checklist `docs/session-134-checklist.md`, experiments
+0760-0763, design note section 44; the night's rules are in
+`work/night-2026-12-17/common.md`. On branch `s134-second-grid-cost`
+from `s129-second-grid-both` at `2552279`, with `s132-equal-cost`
+(`d745c0f`) and session 129's last commit (`349e33c`) merged. A loaded
+machine (load 10-140): every time is indicative only. Registration 0760
+committed in `f03ddea` before any answer count at a matched rule. No new
+recording was drawn: shared panels and pieces are seen, 0712's panel was
+scored before (new recordings, read again from its saved detections).
+
+### What changed
+
+- `shared --only-index NAME` (`everything`, `played left out`, `source
+  left out`): one index only; needed with either second grid, whose
+  lines name the render, not the index.
+- `--ladder-second-grid PATH` with `shared` (the ladder, downmix front
+  end) and with `invariant-nas pieces --ladder-index`
+  (`ladder_grid::record`, unchanged format); `--break-lines PATH
+  --second-grid` with `shared --engine invariant`. Reports keep the
+  first grid; no engine and no default changes.
+- `scripts/analysis/grid_cost.py` (`cost`, `score`, `--check`) and
+  `test_grid_cost.py` (11 tests).
+- Reviews: Codex `gpt-6.2-sol` (high) of the harness diff (review 1,
+  D6) and of the scorer and 0760 (review 2, D9); every finding taken
+  before the registration commit. Review 3 (the same model) checked
+  0761-0763 and their summaries against the data: the primary
+  recomputed exactly; its ten findings (the trial reading on session
+  132's absent arms, margins stated as numbers, R's strangers, the
+  matched point stated as a ceiling, the one play a lower threshold
+  buys, B(15)'s comparators, the pieces' claim, name readings as
+  inferences, the protocol as an adaptation) taken before the final
+  commit. No fallback model was needed.
+
+### Results (0760-0763)
+
+- Cost (0760): ladder 105, L+2 109, B(15) 106, 240 or B(15) 106; R 181,
+  R+2 197. Matched: H* 187 (107), H2* 249 (105); k* -23, k2* +5. Both
+  first grids equal the saved runs query by query.
+- Registered primary (0761): L+2 at 240 777, L at 187 637 of 900: +15.6
+  [+13.3, +17.8], favours the grid (L at 187 names 107 related versions,
+  under L+2's 109). The plain ladder's brief plays stay at 636-637 from
+  60 to 280 hits; R's at 580 at k 0 and -23.
+- Strangers (0762): no system names a file on 0712's absent arm; the
+  margin over the strongest unresolved detection 126 hits for the grid,
+  73 at 187. New unresolved pairs, for the user (none judged here):
+  - L+2 (and B(15)): 0712's Breakbeat Era - Rancid named as E-Z Rollers
+    - Science Funktion (Vocal Mix), already listed by session 129
+    (consistent with matching the surroundings; an inference).
+  - L at 187, 0712's seen relatives arm: Mad-E - Liquid Sky as another
+    upload, Marvellous Cain - The Hitman (Dream Team Remix) as a scene
+    rip, Krust - Transmission as DJ Krust - Transmission; on session
+    132's absent arms Krust - Freak Show as the Full Cycle LP file of
+    the same title, by name an apparent further upload (named by 0742
+    at 131).
+- Pieces (seen, 0762): at 20 s the grid answers 120 of 209 one-track
+  pieces, the first grid's 3 windows none at 240 or 187, B(15) 115; at 30 s 187 hits answers 183 of 196, the
+  grid 165, 240 163; no confident file of another track at any rule.
+- Outcome (0763): the second grid for item 1, after the registered step
+  0763 proposes; item 20 unchanged (no lower level).
+
+### Handoff
+
+1. Builds: `work/bin/s134-a` (`66c19649...`) ran the shared panels;
+   `s134-b` (`57b99d6c...`) the pieces; `s134-c` (`95cfa7e3...`, the code of
+   the final commit; review 1's validation changes only) the final
+   regression. Stores, the NAS index and the NAS share were only read;
+   no ladder store, index, cluster file, manifest or committed panel was
+   written.
+2. Data under `work/s134/`: `cost.json`, `score.json`, `score-trial.json`
+   (and `.txt`), `lines/` (both engines' grid lines on the shared panels
+   and the ladder's on the pieces), `w/reports/` (the shared panels'
+   reports; renders deleted), `pieces/` (the cut plan and its report),
+   scripts `shared.sh`, `pieces.sh`, `score.sh`, logs in `logs/`.
+3. Final check before `WORK-DONE`: `regress listening-2026-12-15-linux
+   --strict` with `s134-c` under the shared lock (07:29-07:34): every
+   report equal to its baseline's apart from timing
+   (`work/s134/logs/final-regress-262.log`). fmt, clippy with `-D
+   warnings` and the 606 tests of `gunfinger-eval` pass; the scorer's 11
+   tests pass. The full checks are the merging session's.
+4. Next: 0763's registered step for the second grid (product code
+   opt-in first), if the user wants short plays answered.

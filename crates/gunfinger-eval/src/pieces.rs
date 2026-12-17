@@ -361,9 +361,9 @@ pub fn on_ladder(
     let index_build_seconds = started.elapsed().as_secs_f64();
     drop(records);
     let rungs = harness.rungs();
-    let (pieces, mean_search_seconds) = cut.searched(jobs, |_, samples| {
-        matching
-            .search(&index, samples, &profile, &rungs, 1)
+    let (pieces, mean_search_seconds) = cut.searched(jobs, |clip, samples| {
+        let first = matching.search(&index, samples, &profile, &rungs, 1);
+        crate::ladder_grid::record(matching, &index, samples, &profile, &rungs, &clip.id, first)
             .iter()
             .map(|detection| PieceDetection::of(&index.asset(detection.asset).path, detection))
             .collect()

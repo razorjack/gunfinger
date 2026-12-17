@@ -1,7 +1,8 @@
 //! Every line of the invariant engine's search before chaining, and a
 //! second grid of windows (brief 116): with `--break-lines PATH`, every
-//! invariant search of `invariant-nas panel` and `scan` (and of `mixes`
-//! with `--engine invariant`, brief 119) writes one JSON
+//! invariant search of `invariant-nas panel` and `scan` (and of `mixes`,
+//! `grid` and `shared` with `--engine invariant`, briefs 119, 128 and
+//! 134) writes one JSON
 //! line to PATH holding its lines, so that evidence on both sides of a
 //! break in a play (a needle skip, a cue jump, a loop) can be pooled
 //! offline (`scripts/analysis/breaks.py`). With `--second-grid`, the same

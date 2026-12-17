@@ -1,6 +1,7 @@
 //! A second grid of windows for the ladder (brief 129): with
 //! `--ladder-second-grid PATH`, `invariant-nas panel --ladder-index`
-//! searches each render a second time with `LEAD_SECONDS` of silence in
+//! (and `invariant-nas pieces --ladder-index` and `shared` with the
+//! ladder, brief 134) searches each render a second time with `LEAD_SECONDS` of silence in
 //! front, so that its 10 s windows fall 5 s earlier on the music, as the
 //! invariant engine's second grid does (`break_lines::SECOND_GRID_SECONDS`).
 //! Both searches are `Matching::search` under the ladder's own rule. One

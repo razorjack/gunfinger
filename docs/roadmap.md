@@ -597,6 +597,13 @@ Each session takes the first item it can do without a pending decision.
     rule's cost in related versions; a gain on UnmixDB's short plays at
     the engines' own rules; short plays with faded edges still a
     weakness; on the NAS-scale pieces a search a third of the ladder's.
+    *Session 134 (0760-0763):* the second grid's cost on the shared
+    panels is 4 related queries of 419 for the ladder (105 to 109) and
+    16 for R; matched under that cost the ladder at 187 hits finds 637 of
+    0712's 900 brief plays, the grid 777 (+15.6 [+13.3, +17.8],
+    registered: favours the grid). A lower threshold buys 1 short play
+    (636-637 from 60 to 280 hits); the grid keeps the stranger margin
+    (design note 44; decisions queue items 1 and 20).
     Next: the user's decision on the engine's future (decisions queue
     item 19); the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session

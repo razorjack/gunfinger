@@ -1601,3 +1601,26 @@ notes "Session 133". On branch `s133-merge`.
   Dated notes point to it from the older summaries.
 - The decisions queue states the night's evidence once per item, with
   one recommendation each. No default changed.
+
+## 2026-12-17: session 134, what the second grid costs, and a lower threshold matched to it
+
+Brief `docs/brief-134.md`, checklist `docs/session-134-checklist.md`,
+notes "Session 134"; experiments 0760-0763. On branch
+`s134-second-grid-cost`. No new recording drawn.
+
+- Harness (opt-in): `shared --only-index`, second grids for `shared`
+  (both engines) and for `invariant-nas pieces` (the ladder).
+- Cost (0760): on the shared panels' development halves the ladder's
+  second grid names a related version on 109 of 419 queries (240 alone:
+  105), R's on 197 (181). Matched: the ladder without a grid at 187
+  hits names 107.
+- Registered primary (0761): on 0712's 900 brief plays the grid at 240
+  finds 777, the ladder at 187 finds 637: +15.6 points [+13.3, +17.8],
+  favours the grid. A lower threshold buys 1 brief play (636-637 from
+  60 to 280 hits).
+- Strangers (0762): nothing named on the absent arm by any system; the
+  grid keeps the margin (126 hits), 187 cuts it to 73 and names more
+  unresolved relatives. Seen real-mix pieces: the grid answers 120 of
+  209 pieces of 20 s (the first grid's 3 windows none), the lower threshold 20 more of 196 at 30 s.
+- Recommendation (0763, decisions queue items 1 and 20): the second
+  grid for short plays after one more registered step; no lower level.

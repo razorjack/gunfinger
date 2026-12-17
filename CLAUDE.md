@@ -185,7 +185,11 @@ anything else:
    versions named; `scripts/analysis/equal_cost.py`),
    session 133's (`docs/brief-133.md`, `docs/session-133-checklist.md`:
    the night's merges; design note 43, where the invariant engine
-   stands, the page to read first);
+   stands, the page to read first), session 134's
+   (`docs/brief-134.md`, `docs/session-134-checklist.md`, experiments
+   0760 and up: the second grid's cost in related versions named, and a
+   lower threshold at the same cost; `scripts/analysis/grid_cost.py`,
+   `shared --only-index`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
