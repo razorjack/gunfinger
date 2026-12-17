@@ -53,10 +53,11 @@ evidence: 0710-0713 and 0760-0763 for claim 2, 0740-0743 for claim 4.
 Our comparison of the second grid (0761) lowered the ladder's total hits
 and kept its three windows. The obvious reviewer's question is the other
 threshold: keep the hits and ask for two windows, or vote over windows
-every 5 s. B(15) is one such rule (0761, 0762), and A(10), close to a
-two-window rule, named remixes of one record on the older shared panel
-(0137). Neither was set to the same count of related versions on 0712's
-plays. A publication needs: the two-window rule, pooled 5 s steps and
+every 5 s. Two rules come near it. B(15) costs about as much as the
+second grid (106 related versions named against 109) and finds 599 of
+0712's 900 plays against 777 (0761). A(10), close to a two-window rule,
+named remixes of one record on the older shared panel (0137), and was
+not run on 0712's plays. A publication needs: the two-window rule, pooled 5 s steps and
 the second grid at an equal cost, with the hits fixed and the grid's
 start moved in steps of 1 s.
 
