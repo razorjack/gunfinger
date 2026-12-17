@@ -17,3 +17,5 @@
 **UnmixDB** (0723) cannot test the length statement: 93% of its audible plays last 22-28 s. It confirms R's lead at about 25 s on generated mixes (+11 to +16 points by bin).
 
 **Not shown:** any effect beyond these three mixes of one style; whole plays shorter than 30 s inside real mixes (a piece of 30 s inside a long track is not a short play); whether the ladder's 30 s misses would be safe to answer at a lower threshold.
+
+**Note (2026-12-17, session 133).** "R is the better choice" above is at each engine's own rule. At an equal count of related versions named (the ladder at 131 hits in 3 windows), the 30 s pieces give the ladder 188 and R 185, -1.5 points [-6.0, +2.5] (0741); design note 43.
