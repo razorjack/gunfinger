@@ -573,6 +573,15 @@ Each session takes the first item it can do without a pending decision.
     group (d) file. The lead is the rule's (the ladder's misses hold the
     right file at 91-239 hits); R's search costs 0.32 of the ladder's
     (design note 40).
+    *Session 131 (0730-0735):* the pair, frozen, on the night's other
+    tests beside R and the ladder: at 60 s it leads the ladder under
+    heavy noise only (1 of 6, as R); it meets the criterion for closing R's high-pass deficit
+    (118 against 120) but not broadcast's (108 against 119); real pieces
+    of 30 s +9.7 points over the ladder, level with R; whole mixes level
+    (generated short plays 127 against R's 122 and the ladder's 141);
+    UnmixDB 2,835 against R's 2,795 and the ladder's 2,368; one unresolved VIP
+    pair (as R) and documented relatives named. The front end improves R at short damaged audio and does
+    not change what the engine is good for (design note 41).
     Next: the user's decision on the engine's future (decisions queue
     item 19); the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session

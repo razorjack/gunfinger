@@ -176,7 +176,10 @@ anything else:
    recordings; `--ladder-second-grid`, `amid<n>s-cut` and `amid<n>s-fade`), session 130's
    (`docs/brief-130.md`, `docs/session-130-checklist.md`, experiments
    0720 and up: how many seconds of a real mix each engine needs;
-   `invariant-nas pieces`, `scripts/analysis/mix_pieces.py`);
+   `invariant-nas pieces`, `scripts/analysis/mix_pieces.py`),
+   session 131's (`docs/brief-131.md`, `docs/session-131-checklist.md`,
+   experiments 0730 and up: the pair, frozen, on every test of the
+   night beside R and the ladder; `scripts/analysis/pair_everywhere.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
