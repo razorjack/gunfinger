@@ -628,7 +628,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   *Later that day:* the user agrees in principle to releasing some of
   the NAS's live sets for it, at a later time.
 - *Session 125 (0670-0674), on seen material only:* on the three
-  development mixes at NAS scale every qualifying pair lies inside a
+  development mixes at NAS scale every qualifying pair overlaps a
   play the ladder already names, so pooling adds nothing, and it names
   no file of another recording there, intact or with every played
   recording left out. On the shared panels' development halves it

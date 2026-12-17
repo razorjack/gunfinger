@@ -1581,7 +1581,7 @@ into occurrences (`breaks.pairs_of`, `matched_pooling.occurrences`);
 on session 124's panel this names the same files as before.
 
 On 2.8 hours of the development mixes at NAS scale (0671), 64
-occurrences qualify under 0661's rule, all of them inside a play the
+occurrences qualify under 0661's rule, all of them overlapping a play the
 ladder already names: the two sides map to repeated bars of the record
 playing. None lies outside a confident span of its file, so pooling adds
 nothing, and with every played recording left out no file forms a pair

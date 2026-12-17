@@ -1419,8 +1419,8 @@ changed.
 
 ## 2026-12-17: session 125, the ladder's pooling on the real material we may search
 
-- On the three development mixes at NAS scale every qualifying pair lies
-  inside a play the ladder already names; pooling adds nothing and names
+- On the three development mixes at NAS scale every qualifying pair
+  overlaps a play the ladder already names; pooling adds nothing and names
   no file there, also with every played recording left out (0671). Seen
   material only: no yield. On the shared panels it failed its error bar:
   13 occurrences of other remixes of one record at 242-272 hits, files

@@ -11,10 +11,10 @@
 | | left out | 0/12 | 3 | 0 | 0 | 0 |
 | `nocny-trans-vertical-2002-08-23` (1.113) | intact | 17/17 | 46 | 14 (313) | 0 | 0 |
 | | left out | 0/17 | 4 | 0 | 0 | 0 |
-| **All** (2.818) | intact | 40/40 | | **64 (22.7 per hour)** | **0** | **0** |
+| **All** (2.819) | intact | 40/40 | | **64 (22.7 per hour; 24.57, 35.09 and 12.58 per mix)** | **0** | **0** |
 
-- **Where the qualifying pairs lie.** All 64 intact occurrences are group (a) and lie inside a confident detection of the same file: the two sides map to repeated material of the record playing (jumps of 0.5-27.6 s, mostly 2.7-2.8, 5.5, 11 and 22 s: one, two, four and eight bars at about 174 BPM). The rule leaves them out because a confident span of the file covers them; without that condition each would be a second mapping inside a play already named.
-- **Distance to the rule** (confident spans left out). Intact: one near pair, on `razorjack-2003-03-29` at 341-379 s, two uploads of Future Cut's record that the tracklist credits there (group (a), each confident elsewhere in the mix): weaker side 59.0 hits of 80 (the other 391), jump 2.8 s; other pairs there stop at the jump (under 0.5 s, or 152-155 s). Stakka and Nocny: no pair reaches the side test. Left out (the null): no file forms an eligible pair at all; 3-4 files per mix hold lines of 20 hits or more in two windows, the strongest line 37, 42 and 68 hits, and none link into segments of two lines.
+- **Where the qualifying pairs lie.** All 64 intact occurrences are group (a) and overlap a confident detection of the same file (47 lie wholly inside one): the two sides map to repeated material of the record playing (jumps of 0.5-27.6 s, mostly 2.7-2.8, 5.5, 11 and 22 s: one, two, four and eight bars at about 174 BPM). The rule leaves them out because a confident span of the file covers them; without that condition each would be a second mapping inside a play already named.
+- **Distance to the rule** (confident spans left out). Intact: one near pair, on `razorjack-2003-03-29` at 341-379 s, two uploads of Future Cut's record that the tracklist credits there (group (a), each confident elsewhere in the mix): weaker side 59.0 hits of 80 (the other 391), jump 2.8 s; other pairs there stop at the jump (under 0.5 s, or 152-155 s). Stakka and Nocny: no pair reaches the side test. Left out (the null): no file forms an eligible pair at all; 3-4 files per mix hold lines of 20 hits or more in two windows, the strongest line 37, 42 and 68 hits, and their 5, 6 and 4 segments of two lines or more form no eligible pair.
 
 | Bar (0670) | Value | |
 |---|---|---|
@@ -23,4 +23,4 @@
 | B3 no (c) or (d) occurrence added (scans) | 0 occurrences, 0 query-file, 0 recording-file pairs | holds |
 
 The proposed verdict lines of 2026-12-17 change nothing here (no addition to classify). The shared panels' part of B1 and B3 is 0673.
-**Conclusion.** On 2.8 hours of seen real mixing the ladder's pooling has nothing to add and adds nothing wrong: every qualifying pair lies inside a play the ladder already names, and with every played recording left out no file even forms a pair. These mixes hold no break that costs a play (the ladder identifies 40 of 40 lines), so they test the implementation and the exposure to errors, not the yield. Limits: three mixes, all seen; the null rests on about 3 hours with 10 files that have lines in two windows.
+**Conclusion.** On 2.8 hours of seen real mixing the ladder's pooling has nothing to add and adds nothing wrong: every qualifying pair overlaps a play the ladder already names, and with every played recording left out no file even forms a pair. These mixes hold no break that costs a play (the ladder identifies 40 of 40 lines), so they test the implementation and the exposure to errors, not the yield. Limits: three mixes, all seen; the null rests on about 3 hours with 10 files that have lines in two windows.

@@ -185,3 +185,14 @@ Your final message: the opportunity counts per hour, the errors by arm, the loss
 - 05:06 and 05:43: the traced shared runs ended (`exit 0`); scored
   (`work/s125/score-real.*`). B3 failed on shared panel 1 (0673); 0674
   and the documents updated. Then the numbers review.
+- 05:46-06:05: the numbers review (Codex `gpt-6.2-sol`, high). Taken:
+  0671's per-mix rates, "overlap" in place of "inside" (47 of 64 lie
+  wholly inside), the null's segments (5, 6 and 4, none pairing);
+  0672's index sizes and clipped context, the lengths of every lost play
+  (20.6-53.8 s) and what it leaves unmeasured; 0673's corrected runtime,
+  the rip of Playground Shades added where its source is left out, and
+  B1 reported as incomplete although the scorer prints `holds`; 0674's
+  0.8% labelled as an illustration (two breaks per play), the mean wait
+  and expected gains, the Poisson assumption, `s` as a share of breaks,
+  R as borrowed from 0662, and the protocol's hearing of every
+  unresolved addition. The scores replayed exactly.
