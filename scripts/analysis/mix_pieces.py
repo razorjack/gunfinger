@@ -59,6 +59,9 @@ LENGTHS = [10, 15, 20, 30, 45, 60, 90]
 STEP = 30.0
 MARGIN = 30.0
 PRIMARY_LENGTH = 30
+# The registered plan (0720): `plan --seed 2300`,
+# work/s130/plan/mix-pieces-seed-2300.json.
+REGISTERED = '9db5cad9e2103aa2243acd2c5faf1d0e6906d8b1d55836c4a60dd9524f6fed06'
 BOOT = 10000
 BOOT_SEED = 2301
 # The bars (brief 130, step 3), in points of the share of `one` pieces of
@@ -778,7 +781,7 @@ def main(argv=None):
     p.add_argument('--r', required=True)
     p.add_argument('--ladder', required=True)
     p.add_argument('--v1')
-    p.add_argument('--registered', default='', help="the registered plan's SHA-256")
+    p.add_argument('--registered', default=REGISTERED, help="the registered plan's SHA-256")
     p.add_argument('--pilot', action='store_true')
     p.add_argument('out')
     p = sub.add_parser('levels')

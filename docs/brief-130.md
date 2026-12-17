@@ -117,3 +117,24 @@ Your final message: the curve, the primary answer, the errors, the cost and the 
 - **D5. Version 1 as a third system** only if R and the ladder end
   before about 06:45, under its own default rule (the engine's shipped
   configuration), on the same plan.
+- **D6. The review's findings (Codex `gpt-6.2-sol`, high), all fixed
+  before commit `a826fc5`**: the scorer checks each report's
+  configuration and rule; an off-piece track adjacent to a track
+  playing is `neighbour` before any other match makes it `mix`; the
+  noted stretches are checked to name adjacent tracks; the curve is
+  also given on matched starts (the starts whose 90 s piece is `one`)
+  with right and total at each length, and tracks with no eligible
+  piece are listed; the bootstrap cuts the same count from each end and
+  decides at full precision; `levels` reads the harness's sample
+  indices; the UnmixDB reading checks quota 40 and the ladder's files
+  against the truth; the plan's name must be one file name component.
+  Not taken: the ladder's saved index is read twice (checked, then
+  loaded by `Replay`), as `panel --ladder-index` does.
+- **D7. Secondary readings `possible` and `top`.** Both confident rules
+  count 3 windows of 10 s, so below 30 s the confident reading measures
+  the rule. Registered beside the primary, without bars.
+
+## Running now
+
+- 04:41: the pilot (`work/s130/pilot.sh`, tmux `s130-pilot`, logs
+  `work/s130/logs/pilot-*.log`), waiting for a NAS slot.
