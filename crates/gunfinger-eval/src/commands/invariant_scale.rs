@@ -740,6 +740,7 @@ fn panel_on_ladder(
             &audio.samples,
             &profile,
             &rungs,
+            1,
             &render.path.display().to_string(),
         );
         let seconds = started.elapsed().as_secs_f64();

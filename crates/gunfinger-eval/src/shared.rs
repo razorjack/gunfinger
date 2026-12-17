@@ -318,6 +318,7 @@ pub fn run(
                 .transpose()?;
             let searcher = QuerySearcher {
                 index,
+                index_name,
                 in_place,
                 roles: &roles,
                 verifier: &verifier,
@@ -381,6 +382,8 @@ impl Roles<'_> {
 /// What a scenario's rendered queries are searched with under one index.
 struct QuerySearcher<'a> {
     index: Index,
+    /// As `indexes` names it, for the label of `--ladder-lines`.
+    index_name: &'static str,
     /// The invariant engine in place of the ladder, under `--engine
     /// invariant`.
     in_place: Option<InPlace<'a>>,
@@ -400,9 +403,14 @@ impl QuerySearcher<'_> {
         let audio = self.options.matching.decode_query(&path)?;
         let detections = crate::chain_windows::labelled(&path, || {
             search_either(self.in_place.as_ref(), &audio, 1, || {
-                self.options
-                    .matching
-                    .search_audio(&self.index, &audio, self.options.ladder, 1)
+                crate::ladder_lines::search_audio(
+                    self.options.matching,
+                    &self.index,
+                    &audio,
+                    self.options.ladder,
+                    1,
+                    &format!("{} | {}", path.display(), self.index_name),
+                )
             })
         })?;
         let query = detections

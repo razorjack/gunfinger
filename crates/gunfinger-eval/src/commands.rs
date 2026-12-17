@@ -523,11 +523,13 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                     ..
                 }
             ),
+            Command::Scan(_) => !invariant,
+            Command::Shared(args) => !invariant && !args.harmonic,
             _ => false,
         };
         if !lined || !harness.search.matching.gap_search().is_off() {
             return Err(String::from(
-                "--ladder-lines needs invariant-nas panel with --ladder-index, and no search over the gaps",
+                "--ladder-lines needs invariant-nas panel with --ladder-index, or the ladder's scan or shared without --harmonic, and no search over the gaps",
             ));
         }
     }
@@ -983,6 +985,37 @@ mod tests {
         assert!(checked(&[&rule[..], &sweep[..]].concat()).is_err());
         let stretches = ["--stretches", "s.json"];
         assert!(checked(&[&rule[..], &stretches[..], &scan[..]].concat()).is_err());
+    }
+
+    #[test]
+    fn the_ladders_lines_are_written_by_its_panel_scan_and_shared_searches_only() {
+        let lines = ["--ladder-lines", "l.jsonl"];
+        assert_eq!(checked(&[&lines[..], &["scan", "a-set"]].concat()), Ok(()));
+        assert_eq!(
+            checked(&[&lines[..], &["shared", "p.json"]].concat()),
+            Ok(())
+        );
+        assert!(checked(&[&lines[..], &["shared", "--harmonic", "p.json"]].concat()).is_err());
+        assert!(
+            checked(&[&lines[..], &["--engine", "invariant", "scan", "a-set"]].concat()).is_err()
+        );
+        assert!(checked(&[&lines[..], &["sweep"]].concat()).is_err());
+        assert!(checked(&[&lines[..], &["--gap-rungs", "2", "scan", "a-set"]].concat()).is_err());
+        let panel = [
+            "invariant-nas",
+            "--ladder-peaks-dir",
+            "ladder",
+            "--collection-peaks-dir",
+            "collection",
+            "panel",
+            "--panel",
+            "p.json",
+            "--collection-root",
+            "root",
+        ];
+        assert!(checked(&[&lines[..], &panel[..]].concat()).is_err());
+        let ladder = [&panel[..], &["--ladder-index", "i.index"]].concat();
+        assert_eq!(checked(&[&lines[..], &ladder[..]].concat()), Ok(()));
     }
 
     #[test]

@@ -161,10 +161,12 @@ pub struct SearchOptions {
     /// field do not change.
     #[arg(long, global = true)]
     pub pool_breaks: bool,
-    /// With invariant-nas panel --ladder-index: also write the lines the
-    /// ladder's search fits before chaining, and its detections' query
-    /// spans, to PATH, one JSON line per render (`ladder_lines.rs`, brief
-    /// 124). Reports and detections do not change.
+    /// With invariant-nas panel --ladder-index, or the ladder's scan or
+    /// shared: also write the lines the ladder's search fits before
+    /// chaining, and its detections' query spans, to PATH, one JSON line
+    /// per render, scanned mix, or shared query and index
+    /// (`ladder_lines.rs`, briefs 124 and 125). Reports and detections do
+    /// not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub ladder_lines: Option<PathBuf>,
     /// Where --chain-windows applies: search each query's windows of 10 s
