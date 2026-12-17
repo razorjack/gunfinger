@@ -136,5 +136,15 @@ Your final message: the curve, the primary answer, the errors, the cost and the 
 
 ## Running now
 
-- 04:41: the pilot (`work/s130/pilot.sh`, tmux `s130-pilot`, logs
-  `work/s130/logs/pilot-*.log`), waiting for a NAS slot.
+- 04:41-05:03: the pilot (`work/s130/pilot.sh`; seen pieces of seed
+  2309, 63 pieces from the first 1.5 minutes of each mix). Both engines
+  ran; the scorer passed its checks (digests, configurations). R: 3.0
+  min elapsed, 991 s user, 10.8 GB peak, mean search 3.2 s per piece;
+  the ladder: 1.5 min, 471 s, 5.1 GB, 7.1 s per piece (indicative, a
+  shared machine). Both answered every `one` piece of 30 s or more and
+  none shorter at the confident level, and both named the right file
+  at the possible level from 15 s.
+- From 05:03, in tmux `s130-runs`: `work/s130/runs.sh` (registered in 0720,
+  commit `a269081`): R, the ladder, version 1 if before 06:45; logs
+  `work/s130/logs/pieces-*.log`, reports in `work/s130/{r,ladder,v1}`.
+  If the pilot shows a defect, kill `s130-runs` before it starts.
