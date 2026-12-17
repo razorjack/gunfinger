@@ -170,7 +170,7 @@ defaults again against `W/defaults/refs`, R2 against `W/tprime/refs`
 
 R is quota 40 (`--invariant-variant query-dense+quota-40`) under "A40 or
 T3-36" (experiment 0642), read from each detection's hits per window;
-experiment 0704 holds the table. With the data, truth, library, stores
+experiment 0705 holds the table. With the data, truth, library, stores
 and clusters as above (`W`, `D`, `$G`), at commit `59d7b5c` or later:
 
 ```sh
@@ -189,5 +189,5 @@ confidence; `unmixdb_r.py` applies A40 or T3-36 to the chains. `SILENT`
 is the list of the 31 whole plays below -70 dBFS for at least half their
 span (experiment 0402, D6), a JSON list of `[mix name, play index from
 0]`; ours is `work/s97/silent-plays.json`. Its SHA-256, and those of our
-truth and clusters, are in experiment 0704, so that a reader's files can
+truth and clusters, are in experiment 0705, so that a reader's files can
 be compared before the counts are.

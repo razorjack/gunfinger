@@ -110,7 +110,7 @@ def main(argv=None):
         sys.exit('the report is not of the invariant engine')
     # Session 105's report records no profile; a later one does.
     made = report.get('invariant')
-    if made and not made['profile'].startswith('query-dense+quota-40'):
+    if made and not (made.get('quota') == 40 and 'query-quota=none' in made['profile']):
         sys.exit(f'not quota 40: {made}')
     found_r, wrong_r = r_found(report, wr.chains(args.chains))
     silent = {tuple(x) for x in json.load(open(args.silent))}
@@ -159,6 +159,8 @@ def main(argv=None):
            'audible recordings': len({p['asset'] for p in audible}),
            'mixes': len({p['mix'] for p in plays}),
            'wrong entries': {'ladder': len(ladder['wrong']), 'R': len(wrong_r)},
+           'recordings only R': len({p['asset'] for p in audible if p['R'] and not p['ladder']}),
+           'recordings only the ladder': len({p['asset'] for p in audible if p['ladder'] and not p['R']}),
            'R wrong': wrong_r, 'tables': tables,
            'only the ladder': [p for p in audible if p['ladder'] and not p['R']]}
     with open(args.out, 'w') as f:
