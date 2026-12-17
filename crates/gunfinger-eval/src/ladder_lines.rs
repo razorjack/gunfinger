@@ -7,7 +7,9 @@
 //! both sides of a break in a play can be pooled offline as the invariant
 //! engine's is (`scripts/analysis/matched_pooling.py`). Detections do
 //! not change; the search times reports give include the trace's
-//! serialisation and writing.
+//! serialisation and writing. Brief 125 adds the ladder's `scan` of a
+//! whole mix (one line, labelled with the set) and `shared` (one line per
+//! query and index, labelled with the query's file and the index's name).
 //!
 //! A line is kept when it holds `LINE_HITS` hits or more and its file has
 //! such lines in two windows or more; the trace's floor, below any
@@ -27,6 +29,7 @@ use gunfinger_core::speed::{Playback, Rung};
 use serde::Serialize;
 
 use crate::matching::Matching;
+use crate::stereo::QueryAudio;
 
 /// The fewest hits of a line written.
 pub const LINE_HITS: u32 = 5;
@@ -65,6 +68,41 @@ fn lock(sink: &Mutex<Sink>) -> std::sync::MutexGuard<'_, Sink> {
         .unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
+/// `matching.search_audio`'s detections of `audio`; when a sink is open,
+/// `search`'s of its one channel. A query of two channels is searched
+/// without its lines, and the sink fails at `finish`.
+pub fn search_audio(
+    matching: &Matching,
+    index: &Index,
+    audio: &QueryAudio,
+    ladder: &[Rung],
+    jobs: usize,
+    label: &str,
+) -> Vec<Detection> {
+    match (SINK.get(), audio.mono()) {
+        (Some(_), Some(samples)) => search(
+            matching,
+            index,
+            samples,
+            &matching.profile(),
+            ladder,
+            jobs,
+            label,
+        ),
+        (Some(sink), None) => {
+            let mut sink = lock(sink);
+            if sink.failed.is_none() {
+                sink.failed = Some(format!(
+                    "{label}: a query of two channels has no lines of one search"
+                ));
+            }
+            drop(sink);
+            matching.search_audio(index, audio, ladder, jobs)
+        }
+        (None, _) => matching.search_audio(index, audio, ladder, jobs),
+    }
+}
+
 /// `matching.search`'s detections of `samples`; when a sink is open, from
 /// `search::trace_with`, with its lines written under `label`.
 pub fn search(
@@ -73,17 +111,18 @@ pub fn search(
     samples: &[f32],
     profile: &Profile,
     ladder: &[Rung],
+    jobs: usize,
     label: &str,
 ) -> Vec<Detection> {
     let Some(sink) = SINK.get() else {
-        return matching.search(index, samples, profile, ladder, 1);
+        return matching.search(index, samples, profile, ladder, jobs);
     };
     let trace = search::trace_with(
         index,
         samples,
         profile,
         ladder,
-        1,
+        jobs,
         matching.options(),
         |_, _| {},
     );

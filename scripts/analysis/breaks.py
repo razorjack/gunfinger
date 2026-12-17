@@ -206,6 +206,39 @@ def pooled(lines, quota, rule, confident_spans=()):
     return best
 
 
+def pairs_of(lines, quota, rule, confident_spans=()):
+    """Every eligible pair of the asset's segments, as `pooled` takes them
+    (the second side starts in the first side's last window or the next,
+    after its last hit; at least 3 lines), each with the first condition
+    it fails or 'pass' (`pair_stage`): a list of (stage, info, s1, s2).
+    Pairs whose query span a confident detection of the asset covers in
+    part are left out, as in `pooled` (brief 125: every passing pair, not
+    the furthest one per file)."""
+    segs = segments(lines, 1 if rule.get('short_side') else 2)
+    # A segment that meets a confident span puts every pair holding it
+    # there; dropping it first leaves the same pairs.
+    if confident_spans:
+        segs = [s for s in segs
+                if not any(x < s[-1].last and s[0].first < y for x, y in confident_spans)]
+    starting = defaultdict(list)
+    for s in segs:
+        starting[s[0].window].append(s)
+    out = []
+    for s1 in segs:
+        for w in (s1[-1].window, s1[-1].window + 1):
+            for s2 in starting.get(w, ()):
+                if not s1[-1].last < s2[0].first:
+                    continue
+                if len(s1) + len(s2) < 3:
+                    continue
+                lo, hi = s1[0].first, s2[-1].last
+                if any(x < hi and lo < y for x, y in confident_spans):
+                    continue
+                stage, info = pair_stage(s1, s2, quota, rule)
+                out.append((stage, info, s1, s2))
+    return out
+
+
 def union_confident(window_hits, quota):
     """The union "A58 or T3-44" on a chain's hits per window."""
     return wr.passes('AT', 44, {'lines': list(window_hits)}, quota, None)
