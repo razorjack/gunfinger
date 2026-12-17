@@ -148,3 +148,9 @@ Your final message: the curve, the primary answer, the errors, the cost and the 
   commit `a269081`): R, the ladder, version 1 if before 06:45; logs
   `work/s130/logs/pieces-*.log`, reports in `work/s130/{r,ladder,v1}`.
   If the pilot shows a defect, kill `s130-runs` before it starts.
+- **D8 (05:30, from the orchestrating thread).** Keep the plan, the
+  reports and the builds (`work/s130/`, `work/bin/s130-a`): session 131
+  searches the same pieces with session 126's front end. This session
+  does not run it. The pieces themselves are not files: `invariant-nas
+  pieces` cuts them from the decoded mixes at every run, so the plan and
+  the mixes are all a later run needs.
