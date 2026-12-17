@@ -149,7 +149,7 @@ that holds it.
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 - "Session 126" (2026-12-17): refined pooled event points against the research base at the collection's size; every bar met (+150 present answers, the absent arm unchanged), recommended as the next research front end. `this file`
-- "Session 131" (2026-12-17): the pair, frozen, on every test of the night beside R and the ladder; at 60 s it leads the ladder under noise only, closes the high-pass deficit, and does not change what the engine is good for. `this file`
+- "Session 131" (2026-12-17): the pair, frozen, on every test of the night beside R and the ladder; at 60 s it leads the ladder under noise only, meets the criterion for closing the high-pass deficit, and does not change what the engine is good for. `this file`
 
 ## Session 70
 
@@ -7087,12 +7087,20 @@ note section 41.
   runs started before the scorer's commit, a departure from the common
   rules taken for time).
 - Review 1 (Codex `gpt-6.2-sol`, high), the scorer: eight findings, all
-  taken in code or in the write-up (D7). Review 2 (the numbers): below.
+  taken in code or in the write-up (D7). Review 2 (Codex `gpt-6.2-sol`,
+  high), the numbers: all 18 score files reproduced byte for byte; its
+  corrections were to wording and units, all taken (D8): both mix tests
+  partly seen at the level of recordings, UnmixDB's units, the closure
+  criterion named as such, errors by category (one unresolved VIP pair,
+  documented relatives, `neighbour` pieces), indexed plays as the
+  denominator, resident set size, the CPU ratio's scope. No fallback
+  model was needed.
 
 ### Results
 
 - 0731: at 60 s P2 leads the ladder on 1 of 6 conditions (noise); the
-  high-pass deficit closed, broadcast's not; 30, 60 and 90 s excerpts.
+  high-pass deficit closed by the registered criterion (118 against
+  120), broadcast's not; 30, 60 and 90 s excerpts.
 - 0732: real pieces of 30 s, P2 - ladder +9.7 [+4.0, +16.3] ("more
   sensitive"), P2 - R -1.5 [-4.4, +0.9].
 - 0733: every real track by all three; generated short plays 127, 122,
@@ -7129,8 +7137,8 @@ note section 41.
    panel files in `panel-files/`, kept out of the ledger's path because
    they are session 127's and 128's draws). Reflink copies of session
    127's panel renders (`panel/nas-panel`, 3.7 GiB apparent, shared
-   extents) and of the generated mixes (`mixes/mixes`) can be deleted
-   after the merge; the scores read only the reports, chains and the
-   source renders' digests.
+   extents) and of the generated mixes (`mixes/mixes`): the scorers hash
+   them again on every rerun, so keep them while the scores may be
+   rerun, and delete them together with session 127's and 128's renders.
 4. Open for the user: decisions queue item 12 (whether the research
    base moves to the pair's points); the pair above by ear.

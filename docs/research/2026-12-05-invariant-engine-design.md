@@ -1611,19 +1611,21 @@ recomputed and found equal to the other sessions' scores.
 
 At 60 s the pair leads the ladder on one of six conditions, heavy noise,
 as R does (0731): the front end does not change the 60 s picture. It
-closes R's high-pass deficit (118 against the ladder's 120, R 101) and
+meets the registered criterion for closing R's high-pass deficit (118
+against the ladder's 120, R 101) and
 leaves the broadcast deficit (108 against 119). On real pieces of 30 s
 it is about 10 points more sensitive than the ladder, as R is, and level
 with R (0732); on whole mixes all three find every real track, and on
 generated mixes the pair finds a few more short plays than R and fewer
 than the ladder (0733); on UnmixDB it adds 40 plays to R's lead (0734).
-No system names an unrelated recording; the pair's confident detections
-of other files are related versions (a VIP at 90 s, as R; two documented
-remixes or relatives in the real mixes).
+The pair's confident detections of other files are one unresolved pair
+(a VIP of the played title at 90 s, as R) and two documented relations
+of a track playing in the real mixes; it also names adjacent tracks of
+a mix on 6 pieces (R 9).
 
 The front end therefore improves R at what R is good for, short damaged
 audio and heavy noise, most under the high-pass, and changes nothing
 past a minute of play or over whole mixes, where the ladder answers as
-often or more. Its price is the analysis: about twice R's CPU where
-whole mixes are analysed as queries. 0735 holds the one table and the
+often or more. Its price is the analysis: about twice R's CPU in the
+generated-mix and UnmixDB runs (job counts differ). 0735 holds the one table and the
 judgment.

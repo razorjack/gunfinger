@@ -152,6 +152,16 @@ Your final message: the primary answer, the one table, the errors, and the judgm
   digests is done in the notes, not in code. (8) Session 128's timing of
   R on seed 2283 includes the second grid, so it is not used as R's
   cost.
+- **D8 (review 2, Codex `gpt-6.2-sol`, high; all taken).** The numbers
+  review reproduced all 18 score files byte for byte. Its corrections
+  were to the write-up: the real mixes and the generated mixes are both
+  partly seen at the level of recordings (the generated mixes hold 4, 2,
+  2 and 7 such plays counting the panels' blend source); UnmixDB's
+  queries are whole mixes of 51-198 s holding 40 s excerpts; the
+  high-pass result is the registered closure criterion, still 2 short;
+  the errors are stated by category; 809 is the count of indexed plays;
+  memory is peak resident set size; the CPU ratio is scoped to the runs
+  measured; the copied renders are kept for reruns.
 - **D6 (slots).** At 05:35 all four NAS slots were held by other
   sessions; the panel run waits in the queue.
 
@@ -159,7 +169,7 @@ Your final message: the primary answer, the one table, the errors, and the judgm
 
 - 05:35: tmux `s131-nasq` runs `work/s131/nas.sh` (panel 30-60 s, 90 s, the scans, then the pieces after session 130's "runs done"; log `work/s131/logs/queue.log`, one log per step). tmux `s131-smallq` runs `work/s131/small.sh` (mixes, then UnmixDB). Both skip a step whose log ends in `exit 0`.
 - 05:45: the scorer's review runs (Codex `gpt-6.2-sol`, high).
-- 06:05: scorer committed (`571ce19`). Generated mixes scored
+- 06:05: scorer committed (`571ce19`, at 05:46). Generated mixes scored
   (`work/s131/score-mixes.sh`, `work/s131/score/mixes-*`). The panel's
   30 and 60 s run ended at 06:04 and is scored as an interim reading
   (`work/s131/score-panel.sh`, `--partial`, `work/s131/score/panel-30-60.txt`):
@@ -170,3 +180,5 @@ Your final message: the primary answer, the one table, the errors, and the judgm
   each material is scored once (`work/s131/score/`); experiments
   0731-0735 and the documents are written. Next: the numbers review,
   then WORK-DONE.
+- 07:30: the numbers review taken (D8); final commit and
+  `work/s131/WORK-DONE`. Nothing runs.

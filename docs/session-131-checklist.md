@@ -11,4 +11,4 @@
 - [x] Scorer `pair_everywhere.py`, review (Codex `gpt-6.2-sol`, high), commit before any P2 number is read
 - [x] Score once; experiments 0731-0735
 - [x] Documents: design note section 41, roadmap, session notes, status, decisions queue, CLAUDE.md item 16
-- [ ] Numbers review; Python tests; WORK-DONE
+- [x] Numbers review (Codex, all taken); Python tests; WORK-DONE

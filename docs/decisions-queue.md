@@ -414,11 +414,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   kept as the pair's twins or deleted (below, item 17).
   *2026-12-17 (session 131, 0730-0735):* the pair, frozen, on the
   night's other tests: at 60 s it leads the ladder under heavy noise
-  only, as R does; it closes R's high-pass deficit (118 against the
+  only, as R does; it meets the criterion for closing R's high-pass deficit (118 against the
   ladder's 120, R 101), not broadcast's; it is level with R on real
-  pieces and whole mixes and adds 40 plays on UnmixDB, with no unrelated
-  file named. It improves R where R is useful (short damaged audio) and
-  costs about twice R's CPU where whole mixes are analysed as queries.
+  pieces and whole mixes and adds 40 plays on UnmixDB, naming one unresolved VIP pair (as R) and documented
+  relatives. It improves R where R is useful (short damaged audio) and
+  used about twice R's CPU in the generated-mix and UnmixDB runs.
   The recommendation of session 126 stands for research; nothing
   tonight argues for a default or a product use.
 
