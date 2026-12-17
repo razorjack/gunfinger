@@ -47,19 +47,21 @@ external review (`docs/research/2026-11-05-external-review.md`).
   is confident. On new recordings at NAS scale (plays of 15-25 s between
   recordings the index leaves out, cut or faded), it adds 141 of 900
   brief plays to the ladder (636 to 777), with no play lost, no
-  stranger on the absent arm and one undocumented copy on seen
-  recordings (0712). B(15), read from the same detections by `grid`'s
-  span rule (not the variant build's supported time), accepts 599: the
-  same plays at 20-25 s, 7 of 300 at 15 s against the second grid's
-  178. Its cost is a second search, about double the search time; the
+  confident group (d) detection on the absent arm and one unresolved
+  pair with measured shared material on seen recordings (0712). B(15),
+  read from the same detections as 240 hits over a 15 s query span
+  (`grid`'s span rule; the variant above was 200 hits over supported
+  time), accepts 599: the same plays at 25 s and on 20 s cuts, 7 fewer
+  faded 20 s plays (142 against 149), and 7 of 300 at 15 s against the
+  second grid's 178. Its cost is a second search, about double the search time; the
   product would need the second search, the union of both grids'
   detections and, for mixes, plays merged across grids (0713). Not yet
   measured: the fair shared-material test (F of 0146-0148), where
   B(15) failed on passages placed on a window border; a moved grid
   probably gives those passages the same third window (an inference).
 - **Recommendation.** Decide between B(15), A(20) and the second
-  grid. Session 129's view: the second grid answers 20 s plays as B(15)
-  does and 15 s plays far better, without a new threshold and with the
+  grid. Session 129's view: the second grid answers 20 s plays at least
+  as often as B(15) and 15 s plays far more often, without a new threshold and with the
   rule's 3 windows kept, at the price of a second search; before the
   decision, a session should run the fair shared-material test on the
   second grid (the shared panels' development halves, scored per

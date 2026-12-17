@@ -531,10 +531,11 @@ Each session takes the first item it can do without a pending decision.
     (the ladder by a 5 s silent lead, `--ladder-second-grid`,
     `--scan-lead`) passed its registration on new recordings for each:
     +141 of 900 brief plays for the ladder, +136 for R, nothing lost, no
-    stranger, one undocumented copy each on seen recordings (0712).
-    Given the same grid the ladder finds 63 brief plays R misses and R 2:
-    R's lead in 0704 was the grid's; short plays with faded edges remain
-    R's weakness (design note 39).
+    confident group (d) detection on the absent arm, one unresolved pair
+    each on seen recordings (0712). Given the same grid the ladder finds
+    63 brief plays R misses and R 2: R's lead in 0704 came with the
+    grid; short plays with faded edges remain R's weakness (design note
+    39).
     *Session 130 (0720-0724):* the three development mixes cut into
     pieces of 10-90 s and searched one at a time at NAS scale
     (`invariant-nas pieces`): at 30 s R answers 185 of 196 one-track
@@ -706,8 +707,9 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   (never merged). Session 129: a second grid of windows (each query
   searched again with its windows 5 s earlier, the rule unchanged) is a
   third answer: on new recordings it adds 141 of 900 brief plays of
-  15-25 s to the ladder with no stranger and one undocumented copy
-  (0712); B(15) by `grid`'s span rule accepts 599 against its 777. Next
+  15-25 s to the ladder with no confident group (d) detection on the
+  absent arm and one unresolved pair on seen recordings (0712); B(15)
+  read as 240 hits over a 15 s query span accepts 599 against its 777. Next
   for it: the fair shared-material test on the shared panels'
   development halves (decisions queue item 1).
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,

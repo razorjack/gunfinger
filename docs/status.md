@@ -1451,10 +1451,11 @@ notes "Session 129"; experiments 0710-0713. On branch
   listening-2026-12-15-linux --strict` equal.
 - Registered on new recordings at NAS scale (0711, 0712): both engines'
   second grids pass every bar: +141 of 900 brief plays for the ladder,
-  +136 for R, nothing lost, no stranger on the absent arm, one
-  undocumented copy each on seen recordings. Given the same grid the
-  ladder finds 63 brief plays R misses and R 2; R's lead in 0704 was
-  the grid's, and faded short plays remain R's weakness.
+  +136 for R, nothing lost, no confident group (d) detection on the
+  absent arm, one unresolved pair each on seen recordings (measured
+  shared material). Given the same grid the ladder finds 63 brief plays
+  R misses and R 2; R's lead in 0704 came with the grid, and faded short
+  plays remain R's weakness.
 - The development mixes (seen, 0713): nothing added or lost for either
   engine; all 40 referenced lines were found already.
 - Decisions queue item 1 gains the second grid as a third answer beside

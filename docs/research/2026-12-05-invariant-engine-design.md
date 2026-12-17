@@ -1619,20 +1619,23 @@ start, so the harness searches the query a second time after 5 s of
 silence and moves the spans back (`--ladder-second-grid`, and
 `--scan-lead` for whole mixes). A lead of a whole window puts the
 windows back in place; it changed one confident answer of 144 (a
-detection at exactly 240 hits), since the resampled lead moves the
-frame phase on the rungs off 1 (0710).
+detection at exactly 240 hits), plausibly because the resampled lead
+moves the frame phase on the rungs off 1 (0710).
 
 On new recordings at NAS scale, with plays of 15, 20 and 25 s between
 two passages of a recording the index leaves out, cut or faded in over
 3 s, both engines' second grids passed the registration (0711, 0712):
 the ladder gains 141 of 900 brief plays and R 136, neither loses one,
-no stranger appears on the absent arm, and each adds one undocumented
-copy on seen recordings (the surroundings' own mix named during the
-lead; another upload of the played track). On two grids the absent
+no confident group (d) detection appears on the absent arm, and each
+adds one unresolved pair with measured shared material on seen
+recordings (the surroundings' own mix named during the lead; another
+upload of the played track; that each is a copy is an inference). On
+two grids the absent
 arm's strongest detections rise by 7-23% and stay under each rule's
 window count. Given the same grid, the ladder finds 63 brief plays R
-misses and R 2 the ladder misses: R's lead on short plays in 0704 was
-the grid's. R's deficit is in faded edges and 15 s plays, probably
+misses and R 2 the ladder misses: R+2 leads the ladder without a grid
+by 80 brief plays, the direction of 0704, but with the same grid on
+both the ladder leads by 61. R's deficit is in faded edges and 15 s plays, probably
 because its edge window counts only with a linked line, which a fade
 starves (0703's inference, not traced here). So
 short plays remain a weakness of the invariant engine once both
@@ -1644,8 +1647,9 @@ no wrong entry for either engine; it lengthens R's credited spans by
 6-15 s per mix, and it costs a second search. For the product's open
 question of short plays (decisions queue item 1) the second grid is a
 third answer beside B(15) and A(20): it keeps the 240 hits in 3
-windows, answers 20 s plays as B(15) does and 15 s plays far more
-often (178 of 300 against 7 by `grid`'s span rule), and needs a second
+windows, accepts the 20 s cut plays B(15) accepts and seven more
+faded ones (149 against 142), and 15 s plays far more often (178 of
+300 against 7; B(15) here is 240 hits over a 15 s query span), and needs a second
 search, the union of both grids' detections and plays merged across
 grids. The fair shared-material test, where B(15) failed on passages
 placed on a window border, has not been run on it.

@@ -7108,17 +7108,21 @@ Registration 0711 committed in `ae0c79f` before any scored search.
   arm), `panel` (L, L+2, R, R+2, B(15); bars; strengths), `dev`.
 - Reviews: Codex `gpt-6.2-sol` (high) of the code and scripts before
   `77797c4`, twice (D5, D8; every finding taken or written down). The
-  numbers check of 0710-0713: see below. No fallback model was needed.
+  numbers check of 0710-0713 and their summaries by the same model
+  before the final commit (every finding taken, D10). No fallback model
+  was needed.
 
 ### Results (0710-0713)
 
 - Pilot (seen, 0710): gains of about 15% of brief plays for each
-  engine; the second grid's null as strong as the first's, not
-  stronger; a 10 s lead changes 1 confident answer of 144 (frame phase).
+  engine; on the absent and relatives arms the second grid's null as
+  strong as the first's, not stronger; a 10 s lead changes 1 confident
+  answer of 144 (plausibly the frame phase).
 - Registered (0712): both second grids pass every bar. Brief plays of
   900: L 636, L+2 777, R 580, R+2 716. Absent arm: no confident
-  detection under any system. New (d) pairs, both on the seen relatives
-  arm, both undocumented copies, for the user:
+  detection under any system. New (d) recording-file pairs, both on the
+  seen relatives arm, unresolved with measured shared material (that
+  each is a copy is an inference), for the user:
   - ladder: "Breakbeat Era - Rancid" (relatives arm, faded plays) names
     `full_scene/.../moving_shadow-ez_rollers_vocal_mixes-shadow146r-2000-sour/y-ez_rollers-science_funktion_(vocal_mix)-sour.mp3`
     during the lead, whose audio is an upload of that mix.
@@ -7146,8 +7150,9 @@ Registration 0711 committed in `ae0c79f` before any scored search.
 4. Final check before `WORK-DONE`: `regress listening-2026-12-15-linux
    --strict` with `s129-a` under the shared lock: every report equal to
    its baseline's apart from timing (`work/s129/logs/final-regress-262.log`).
-   fmt, clippy with `-D warnings` and the tests of `gunfinger-eval`: see
-   the checklist. The full checks are the merging session's.
+   `cargo fmt --check`, clippy with `-D warnings` and the 605 tests of
+   `gunfinger-eval` pass (`work/s129/logs/fmt.log`, `clippy.log`,
+   `test.log`). The full checks are the merging session's.
 5. Next: the fair shared-material test of the second grid on the shared
    panels' development halves (decisions queue item 1); for the
    invariant engine, short plays with faded edges (its edge window).
