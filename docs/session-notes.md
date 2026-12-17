@@ -7040,7 +7040,9 @@ experiments 0680-0683, design note section 36.
    `rules/`; the registered panel `panels/s126-panel-seed-2260.json`, its
    reports and chains in `panel/`, scores in `score/registered.*` and
    `secondary.*`. The registered renders (`panel/nas-panel`, 2.7 GB) are
-   kept until the merge for a rescore; delete them after it.
+   kept until the merge; delete them after it (the scorer reads only
+   reports and chains). The seen runs' render caches and the pilot's hard
+   links were deleted.
 4. Seeds: 2260 drew the panel (and ordered the store check's scratch
    queue); 2261-2269 are unused. The panel's 523 clusters are now
    exposed; the merging session adds them to the ledger.
