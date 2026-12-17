@@ -135,6 +135,25 @@ Your final message: the derived rules and what set them, each bar, the table by 
   `upper_panel.py` is not changed. Group (d) holds session 86's measured
   relatives (only `different` verdicts are group (c)), as in sessions
   109-121.
+- **D8 (review 1, Codex `gpt-6.2-sol`, high; all taken).** (1) The
+  audit counted files: `score` now also requires equal record-name sets
+  in each system's two stores (`STORES`), which with the same ladder
+  store, panel and complete audits gives the same indexed files. (2) The
+  interval's lower point was one rank high: now the 50th and 1,950th of
+  2,000 sums. (3) The primary reading now requires the frozen verdict
+  and same-title files and the cluster files by digest; other files need
+  `--secondary` and are labelled. (4) Scene-style names
+  (`a2-ed_rush-dozer`) now give an artist for B6. (5) Per-cluster nets
+  and the query-file pairs added and dropped are kept by name. (6) 0681
+  no longer claims that a uniform rise of hits passes B4-B6. (7) Wording.
+  Found afterwards and fixed before any number was used: the shared
+  panels' chain lines are joined by the query's own render first (two
+  renders can hold the same detections with other windows).
+- **D9 (the rules, 03:50; 0680).** P2 keeps R's rule (k = 0: 175
+  related against 181); P3 takes k = 1 (A 81, T3 73 hits), set by
+  leaving out Phantom Force or Star Trails. Session 121's panel predicts
+  that P2 fails B4 on +2 unresolved pairs at k = 0; the procedure of the
+  session's file stands and the rule is not moved on that reading.
 
 ## Running now (03:10)
 
