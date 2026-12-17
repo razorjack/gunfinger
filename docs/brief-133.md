@@ -132,3 +132,12 @@ Your final message: what was merged, the checks, the page's conclusions in five 
   records 131's endorsement as history, item 1 and item 19's noise
   projection scoped. Not taken (16): the page keeps a number per claim
   with its experiment, as the session's file asks.
+- **D9 (07:50).** Session 134's branch had merged 129 and 132 itself,
+  so git's merge of it gave nested conflicts in every document. Each
+  document was taken from this branch and session 134's own changes
+  (`349e33c..085aaee`) applied on top; its entries follow 133's.
+  `shared.rs`: 125's traced search of shared queries, then 134's second
+  grid's record of it. Item 1 of the decisions queue ends with one
+  recommendation drawn from sessions 129 and 134; the earlier ones are
+  kept as dated history. Section 43 takes 134's result into its short
+  plays and open questions.

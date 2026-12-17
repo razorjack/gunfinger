@@ -7600,7 +7600,7 @@ D1-D6), checklist `docs/session-132-checklist.md`, experiments
 
 ## Session 133
 
-Brief `docs/brief-133.md` (the session's file, decisions D1-D7 and the
+Brief `docs/brief-133.md` (the session's file, decisions D1-D9 and the
 plan), checklist `docs/session-133-checklist.md`; no experiment of its
 own. Branch `s133-merge` from master at `e278355`. Design note 43.
 
@@ -7608,14 +7608,22 @@ own. Branch `s133-merge` from master at `e278355`. Design note 43.
   (`5b10985`), `s126-refined-pooled-nas` (`7962f5f`), `s128-first-loss`
   (`886d5fd`), `s127-longer-plays` (`5ff61d1`), `s130-seconds-of-real-mix`
   (`135a856`), then `s129-second-grid-both` (`81204af`),
-  `s131-pair-everywhere` (`261281e`) and `s132-equal-cost` (`4a74be5`).
-  The documents keep every session's entry once, in session order (D1).
+  `s131-pair-everywhere` (`261281e`), `s132-equal-cost` (`4a74be5`)
+  and `s134-second-grid-cost` (`085aaee`, which had merged 129 and 132
+  itself; its documents were taken as its own changes on top, D9). The
+  documents keep every session's entry once, in session order (D1).
   Code conflicts: `nas_panel.rs` (127's lengths and 128's broadcast
   stages; then 129's `amid` conditions, placed like `brief` and refused
   in a panel with lengths), `scan.rs` (125's `--ladder-lines` trace and
   129's `--scan-lead`, combined; `commands.rs` refuses the two options
-  together and `--ladder-lines` and `--ladder-second-grid` on one path).
-  Session 132's notes for 0682 and 0705 were appended at the merge.
+  together and `--ladder-lines` and `--ladder-second-grid` on one path),
+  `shared.rs` (125's `--ladder-lines` for shared queries and 134's
+  second grid for them: the traced first search, then the second grid's
+  record). Session 132's notes for 0682 and 0705 were appended at the
+  merge. Not merged: `s135-stranger-tail` (running; the orchestrating
+  thread merges it on top) and `s136-product-second-grid` (the option in
+  the product's code, ADR 0027 as a draft; stays unmerged until the user
+  decides).
 - **Reviews** (Codex `gpt-6.2-sol`, high, read-only): review 1 of the
   first five merges (no code finding; trailing blank lines fixed), review
   2 of the last three (three findings taken, D6), review 3 of the final
@@ -7626,8 +7634,12 @@ own. Branch `s133-merge` from master at `e278355`. Design note 43.
   `listening-2026-12-15-linux-nas --strict` (with `--other-peaks-dir`),
   each under `work/regress.lock`: every report equal to its baseline's
   apart from timing (`five-regress-262.log`, `five-regress-nas.log`).
-  After every merge: fmt, clippy `-D warnings` on `gunfinger-eval` and
-  its tests (605 after 127, 610 after 129); the analysis scripts' tests.
+  On the eight branches 125-132 (`0d2701b`'s code, build
+  `work/bin/s133-eight`): `check.sh` exit 0 and both regressions equal
+  apart from timing (`eight-*.log`). After every merge: fmt, clippy `-D
+  warnings` on `gunfinger-eval` and its tests (605 after 127, 610 after
+  129, 611 after 134); the analysis scripts' tests. The final state:
+  below.
 - **The query ledger** (`docs/experiments/data/0510-query-ledger.json`):
   4,493 to 5,488 exposed clusters: 545 from session 126's panel, 180
   from session 127's and 271 from session 129's (one cluster in both 126
@@ -7641,8 +7653,25 @@ own. Branch `s133-merge` from master at `e278355`. Design note 43.
   notes 24, 29 and 40, the roadmap's lines of sessions 114 and 119, the
   status entries of sessions 116 and 119, and 0724.
 - **Decisions queue**: items 1, 5, 7, 12, 16, 17, 18 and 19 state the
-  night's evidence once with one recommendation each; nothing moved to
-  "Decided".
+  night's evidence once with one recommendation each (item 1 and item
+  20 with session 134's result); nothing moved to "Decided".
+- **Deleted** (07:40): the registered renders of sessions 126 and 127
+  (`work/s126/panel/nas-panel`, 2,675 MB; `work/s127/panel/nas-panel`,
+  3,732 MB) and the rendered mixes of sessions 127 and 128 (the `.mp3`
+  and `.complete` files under `work/s127/mixes/mixes`, 1,265 MB, and
+  `work/s128/mixes/mixes`, 203 MB; their `truth.json` files stay): 7,875
+  MB of files, 2.6 GB of disk, since session 131's kept copies of 127's
+  renders share their blocks. Sessions 129 and 130 had left no renders;
+  `work/s131/` is kept whole (its scorers check its copies), and so are
+  every report, chain, line, score, panel and log. Left for the user:
+  the stores decisions queue item 17 names, and session 125's copy of
+  the saved index (`work/s125/nas/indexes`, about 1.1 GB).
+- **Builds:** `work/bin/s133-eight` and `work/bin/s133-final` (each with
+  `commit.txt`, its commit and SHA-256); `s133-five` deleted.
+- **Open for the user:** decisions queue items 1 (the second grid's
+  last registered step), 12, 17, 18, 19 (the engine's future) and 20;
+  pairs for listening: Andy Skopes - Jah Jah Man against its VIP (0693,
+  0731), the RBDB 001 pair (0682), the pairs 0742 and 0762 list.
 
 ## Session 134
 
