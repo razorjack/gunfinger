@@ -6,9 +6,9 @@
 - [x] Review of code and scripts (Codex `gpt-6.2-sol`, high, twice; D5, D8); fixes; commit `77797c4`
 - [x] Pilot (seed 2290, seen): null strengths on two grids, the 10 s lead's control, B(15) beside the second grid, sizes (0710)
 - [x] Registration 0711 committed before the scored runs
-- [ ] Scored runs (seed 2291): renders, R, the ladder
-- [ ] Development mixes with both engines and the second grid (seen)
-- [ ] Experiments 0712 and on, each before the next
-- [ ] Documents: design note section 39, roadmap, session notes, status, decisions queue item 1
+- [x] Scored runs (seed 2291): renders, R, the ladder
+- [x] Development mixes with both engines and the second grid (seen)
+- [x] Experiments 0712 and 0713, each before the next
+- [x] Documents: design note section 39, roadmap, session notes, status, decisions queue item 1
 - [ ] Numbers review; fmt, clippy, tests of `gunfinger-eval`; `regress listening-2026-12-15-linux --strict`
 - [ ] WORK-DONE

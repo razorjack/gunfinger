@@ -41,11 +41,33 @@ external review (`docs/research/2026-11-05-external-review.md`).
   perturbed. The bounded fit for short chains only
   removes most of the movement but lifts shared material (0286; not a
   candidate as registered).
-- **Recommendation.** Decide between B(15) and A(20). Then a session
-  registers the placement-aware scoring and 0285's perturbation panel
-  on recall's brief plays near 200 hits, freezes the rule and confirms
-  it once on the shared panels' validation halves, which were kept
-  unsearched for this purpose, and writes the ADR.
+- **A second grid of windows (session 129, 0710-0713).** Another
+  answer to the same question: search each query a second time with its
+  windows moved 5 s, keep the rule, and accept a file when either grid
+  is confident. On new recordings at NAS scale (plays of 15-25 s between
+  recordings the index leaves out, cut or faded), it adds 141 of 900
+  brief plays to the ladder (636 to 777), with no play lost, no
+  stranger on the absent arm and one undocumented copy on seen
+  recordings (0712). B(15), read from the same detections by `grid`'s
+  span rule (not the variant build's supported time), accepts 599: the
+  same plays at 20-25 s, 7 of 300 at 15 s against the second grid's
+  178. Its cost is a second search, about double the search time; the
+  product would need the second search, the union of both grids'
+  detections and, for mixes, plays merged across grids (0713). Not yet
+  measured: the fair shared-material test (F of 0146-0148), where
+  B(15) failed on passages placed on a window border; a moved grid
+  probably gives those passages the same third window (an inference).
+- **Recommendation.** Decide between B(15), A(20) and the second
+  grid. Session 129's view: the second grid answers 20 s plays as B(15)
+  does and 15 s plays far better, without a new threshold and with the
+  rule's 3 windows kept, at the price of a second search; before the
+  decision, a session should run the fair shared-material test on the
+  second grid (the shared panels' development halves, scored per
+  passage and over placement), since that is where B(15) failed. Then
+  a session registers the placement-aware scoring and 0285's
+  perturbation panel on recall's brief plays near 200 hits, freezes the
+  rule and confirms it once on the shared panels' validation halves,
+  which were kept unsearched for this purpose, and writes the ADR.
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 

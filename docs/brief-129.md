@@ -201,17 +201,88 @@ Your final message: the null on two grids, the bars, the table by length and sur
   its own first grid, not the two engines against each other. None of
   these changes alters what the pilot's build measures (a 5 s lead is a
   whole number of samples; the renders are the same).
+- **D5, review 1 (04:35).** Codex `gpt-6.2-sol` (high) read the code
+  and the scripts. Taken: B2 is the absolute count of confident group
+  (d) recording-file pairs on the absent arm under the engine with its
+  second grid (the pairs the grid adds are written beside), as the
+  session's file says "no confident stranger"; the scorer checks every
+  detection of both engines on both grids against every cluster the
+  panel leaves out; R's report must carry quota 40's exact configuration
+  text; `amid<n>s-fade` needs at least 7 s; the strength tables give
+  groups (b), (c), (d) and the partner, with each engine's rule; the
+  option's help says the search times include both searches. Not
+  changed, written down instead: R's second grid is written from 40 raw
+  hits (20 scaled) up (`break_lines`), so the strength tables cut R's
+  first grid at the same floor and compare both grids from there (below
+  half of either clause's threshold; no confident count depends on it).
+  The 10 s lead restores the ladder's window places but, on rungs other
+  than 1, not its exact frame phase (resampled lead lengths are not
+  whole hops), so the 10 s check is a control that can differ a little,
+  and the 5 s grid is a moved grid plus a change of frame phase, as any
+  real query's phase is. The ladder's report does not record a matcher
+  other than its name: the run scripts are registered with their
+  SHA-256, which fixes the settings.
+- **D6, step 5 without a new manifest (04:35).** The ladder's `scan`
+  gets `--scan-lead SECONDS` (`ladder_grid.rs`, a few lines in
+  `scan.rs`, session 125's file): the decoded mix is searched after the
+  silence and every detection is moved back by the lead before plays
+  are grouped and the tracklist scored. R's development scans: session
+  116 scanned the three mixes at NAS scale with quota 40, chains and the
+  second grid (`work/s116/dev`); they are rerun with this session's
+  build, so that both engines are measured by one commit. Review 2
+  (Codex `gpt-6.2-sol`, high) reads this and review 1's fixes.
+- **D7, no unexposed relatives; a seen relatives arm; the panel's size
+  (04:35, before any scored search).** Tonight's shares keep connected
+  relatives in one share, and this session's ledger (`exposed-129.json`)
+  leaves no unexposed cluster with a relative: a draw of seed 2291 finds
+  0 for the relatives arm. As the adviser asks for an underfilled arm,
+  the shortfall is declared here, before search. The null of relatives
+  is drawn instead from seen clusters (`short_plays.py draw
+  --seen-relatives 30 --seen-ledger` the plain ledger, `--seen-seed
+  2292`, `--seen-avoid` the pilot's panel): 30 seen recordings with
+  their documented relatives kept in the index, marked `seen` in the
+  panel file and reported apart. None is a cluster reserved for another
+  session tonight (checked). The present and absent arms are new
+  recordings. Size: 150 present, 120 absent, 30 seen relatives, 7
+  conditions at -3%, 2,100 queries per engine, about half the session
+  file's 4,000: on the loaded machine one NAS slot at a time gives the
+  ladder about 1 s per 30 s query and search, so two grids of 2,100
+  queries take about 80 minutes for the ladder and 35 for R, which with
+  the waits for a slot (all four were held by sessions 125-127 at 04:30)
+  fills the time to about 07:30; 4,000 would not end before the night
+  does.
+- **D8, review 2 (04:36).** Codex `gpt-6.2-sol` (high) read review 1's
+  fixes and `--scan-lead`. Taken: the lead is padded in whole samples
+  and spans and the scan's duration are moved back by that padded
+  length; a led scan's report records `lead_seconds`, and `dev` refuses
+  a plain scan with a lead or a led scan without 5 s; `dev` credits an
+  entry by its file or recording cluster against the files any scan
+  credits to a line (the led scan's harness credit included), and
+  merges overlapping uncredited entries of one file over the grids;
+  the joins are an enum (`Join::Cut`, `Join::Fade`); the help and D1
+  call the 10 s lead a control. Written down instead: the reports do
+  not record every search setting (pitch limits, a `--ladder` choice):
+  the registered run scripts and their SHA-256 fix them; the ladder's
+  scan times decoding with its search and R's break line its search
+  alone, so the step 5 table gives each engine's second grid against
+  its own first grid, not the two engines against each other. None of
+  these changes alters what the pilot's build measures (a 5 s lead is a
+  whole number of samples; the renders are the same).
 - **Running now (04:40).** tmux `s129-pilot` (`work/s129/pilot.sh`:
   renders done; R, the ladder with its second grid, the ladder with a
   10 s lead on two conditions, each waiting for a NAS slot; logs
   `work/s129/logs/pilot-*.log`, queue `work/s129/logs/queue.log`).
   Review 2 (Codex) of review 1's fixes and `--scan-lead` is running.
   Nothing is committed yet; the code is in the worktree.
-- **D9, the registration (05:10).** From the pilot (0710): B1's numbers
+- **D9, the registration (05:00).** From the pilot (0710): B1's numbers
   are half the pilot's gain rates scaled to the panel's 900 brief plays
   (ladder 65, R 71); B2 counts the absent arm's group (d) pairs the
   second grid adds, not all of them, because both engines already name
   an undocumented copy of an absent recording on its intact play (the
   absolute count is reported beside). The panel (seed 2291) was drawn
-  at 04:55 before any search of it. Registration 0711 is committed
+  at 04:50 before any search of it. Registration 0711 is committed
   before `panel.sh` starts.
+- **Running now (06:55).** Nothing. The panel's runs ended at 06:32
+  (0712), the development scans at 06:48 (0713) and the regression at
+  06:37 (equal), all with exit 0. Left: the numbers review, the final
+  checks and `WORK-DONE`.

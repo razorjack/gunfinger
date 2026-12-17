@@ -526,8 +526,15 @@ Each session takes the first item it can do without a pending decision.
     (`--second-grid`) turns R's deficit of 8 short plays into a lead of 2
     on seen recordings, with no wrong entry (0703, 0704); on UnmixDB's
     open half R finds 2,795 audible whole plays, the ladder 2,368, no
-    wrong entry (0705). Next for it: the second grid registered on new
-    recordings with both engines given it (design note 38).
+    wrong entry (0705).
+    *Session 129 (0710-0713):* the second grid given to both engines
+    (the ladder by a 5 s silent lead, `--ladder-second-grid`,
+    `--scan-lead`) passed its registration on new recordings for each:
+    +141 of 900 brief plays for the ladder, +136 for R, nothing lost, no
+    stranger, one undocumented copy each on seen recordings (0712).
+    Given the same grid the ladder finds 63 brief plays R misses and R 2:
+    R's lead in 0704 was the grid's; short plays with faded edges remain
+    R's weakness (design note 39).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,
@@ -680,7 +687,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   confirmation on the shared panels' validation halves, a new ADR); the
   hit threshold stays fixed to isolate the change. Evidence: 0020, 0047,
   0057, 0136-0142, 0146-0148, 0285-0287; the variant worktree `s29-span`
-  (never merged).
+  (never merged). Session 129: a second grid of windows (each query
+  searched again with its windows 5 s earlier, the rule unchanged) is a
+  third answer: on new recordings it adds 141 of 900 brief plays of
+  15-25 s to the ladder with no stranger and one undocumented copy
+  (0712); B(15) by `grid`'s span rule accepts 599 against its 777. Next
+  for it: the fair shared-material test on the shared panels'
+  development halves (decisions queue item 1).
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed
