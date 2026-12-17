@@ -1649,3 +1649,77 @@ often (178 of 300 against 7 by `grid`'s span rule), and needs a second
 search, the union of both grids' detections and plays merged across
 grids. The fair shared-material test, where B(15) failed on passages
 placed on a window border, has not been run on it.
+## 40. Seconds of a real mix each engine needs (session 130)
+
+Every condition on which the invariant engine led was measured on
+synthetic damage, and session 127 found the lead there at 30 s and gone
+at 60 s except under heavy noise. Session 130 asked the same of real
+mixing: the three development mixes (seen) were cut into pieces of 10
+to 90 s at 331 common starts, and each piece was searched as a query of
+its own at NAS scale by R (quota 40 under A40 or T3-36), the ladder and
+version 1, on identical samples (`invariant-nas pieces`, 0720).
+
+On one-track pieces of 30 s R answers 185 of 196 and the ladder 163,
++11.2 points [+5.0, +18.1] over 37 tracks; at 45 s the difference is
+inconclusive, at 60 s R answers 161 and the ladder 160 of 161 and at 90
+s both 130 of 130 (0721). Neither engine confidently names a group (d)
+file or a non-adjacent track of the mix on 24.8 h of pieces; R names 3
+documented relatives and 9 adjacent tracks, the ladder none (0722). On
+the 25 pieces only R answers, the lead belongs to the rule: the ladder
+already counts the right file in 3 windows at 91-239 hits against its
+240, and at 15 and 20 s the ladder ranks the right file highest more
+often than R. At the tested 10, 15 and 20 s neither engine is
+confident; both rules count 3 windows of 10 s. R's search costs a third
+of the ladder's per hour of audio (234 against 732 summed elapsed
+seconds per piece, version 1 155) at about twice the memory (0723).
+93% of UnmixDB's audible plays last 22-28 s, so it cannot test the
+length statement (0723). On excerpts of these three seen mixes of one
+style, the invariant engine is the better choice for pieces of about
+30 s at the confident level and the cheaper search where both answer;
+it is not shown to be better for a few seconds, for short whole plays or
+for whole mixes (0724).
+
+## 42. Both engines at an equal cost in related versions named (session 132)
+
+The two engines had always been compared at their own confident rules,
+which do not cost the same: on the shared panels' development halves,
+with the played file left out, R names a related version on 181 of 419
+queries and the ladder at 240 hits on 105. Session 132 matched the cost
+from saved reports (0740): the ladder at 131 hits in 3 windows names
+181, and R with both thresholds raised by 21 hits (A101 or T3-93) names
+105; P2 needs 25.
+
+At the ladder's 131 (point i, R at its own rule), R's lead on 30 s excerpts goes: session 127's
+panel from +10.9 points to -2.2 [-5.8, +1.5] (the registered primary,
+inconclusive), session 130's real-mix pieces from +11.2 to -1.5; at 60
+and 90 s, on session 119's panel and on `robust` the ladder leads. With
+R raised to the ladder's 105, R keeps +5.1 and +8.7 at 30 s, but the
+ladder's 240 lies on a flat stretch of its own curve (220 names the same
+105 and narrows those leads to +2.9 and +3.1). On 30 s material the
+curves are level at the common sampled cost of 115, the ladder ahead at
+181 and R below 105. What survives at both matched points is the pitch
+ride and heavy noise; at point (i) broadcast, the high-pass, clipping
+and the equal-level blend go to the ladder, at point (ii) broadcast and
+the high-pass (0741).
+
+The second cost points the other way. On 8,540 absent queries at NAS
+scale the ladder at 131 names 6 unresolved group (d) recording-file
+pairs against R's 3. Read post hoc by file names, one of them is an
+unrelated recording at 138-155 hits, so the lowered rule falls below
+it (0.85 times), while R's rule stands just above its own strongest
+unrelated recording (1.07 times, the T3 clause) (0742). So the
+invariant engine's aggregate 30 s lead outside rides and noise was
+mostly a lower threshold, and on one pair each its lower threshold
+looks safer on strangers than the ladder's would be; that is not yet a
+general result. Notes dated 2026-12-17 were added to 0613, 0618 and
+0721. Not yet in this section's evidence: whole plays, UnmixDB at equal
+cost, and a ladder rule with a per-window floor (0743).
+
+*Notes for experiments on unmerged branches (session 132, 2026-12-17;
+the merging session may append them there).* 0682: P2 at the ladder's
+cost (k +25, 102 related versions) answers 1,875 `robust` queries at
+262 tracks against the ladder's 1,937 (-2.4 points [-4.5, -0.3]); its
+comparison with R at R's rule stands. 0705:
+R's UnmixDB lead (2,795 against 2,368 audible plays; median 25.0 s
+without fades) was not measured at equal cost; whether its lead in
+distortion and bass survives one is untested.

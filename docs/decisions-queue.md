@@ -650,6 +650,42 @@ external review (`docs/research/2026-11-05-external-review.md`).
   *Later that day:* the user agrees in principle to releasing some of
   the NAS's live sets for it, at a later time.
 
+### 20. A second, lower confidence level for the ladder (since 2026-12-17)
+
+- **Question.** Whether the product engine should name a track at a
+  second level below its confident 240 hits in 3 windows, for example
+  for plays of about 30 s, given that a related version named for the
+  track playing is acceptable to the user (item 7).
+- **Evidence.** Experiments 0740-0743 (session 132, saved reports). At
+  131 hits in 3 windows the ladder names a related version on 181 of the
+  419 shared queries, as the invariant engine's research base does, and
+  on the tested 30 s excerpts answers as many as that engine, not the
+  same ones (session 127's panel 763 against 739; real-mix pieces of
+  30 s 188 against 185; at 240: 621 and 163). The cost on the NAS-scale
+  arms: on 8,540 absent queries it names 6 unresolved group (d)
+  recording-file pairs against 3 at 240, one of them, read post hoc by
+  file names, an unrelated recording (Genotype - Code Reds named as
+  Just Jungle - Bassline, 138 and 155 hits); on the 1,114 relatives
+  queries 94 such pairs against 67; on real-mix pieces (24.8 h summed
+  over overlapping pieces of 2.82 h of mixes) 11 piece-file pairs of
+  documented relatives against none. Twice that one 155-hit candidate,
+  about 310 (the register's factor of two), is a candidate point for a
+  stranger-safe level, not an established one.
+- **What a proposed test needs.** A frozen level H and its label (for example
+  "probably" beside "possible"), derived on seen data from the
+  strongest unrelated recording at NAS scale with a margin; fresh
+  absent and relatives arms drawn by the ledger (at least 300 removed
+  recordings), present arms at 30 s under the panel's conditions, and
+  real-mix pieces; bars: no unrelated recording at the level on the
+  fresh absent arm, documented relatives at most as many as the
+  invariant engine's at its rule, and a gain on present 30 s queries
+  with an interval over clusters above zero. Only then an ADR, the
+  output format, and both regressions.
+- **Recommendation.** No change now. The level at R's cost is not safe
+  on strangers on the evidence on disk; the gain seen is on 30 s
+  excerpts only. Run the registered test only if answers for plays of
+  about 30 s become a goal.
+
 ## Decided
 
 - **2026-12-17: the invariant engine's research base** (items 12, 14 and

@@ -150,6 +150,8 @@ that holds it.
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 - "Session 128" (2026-12-17): where short plays, broadcast sound and blends are first lost; a second grid as a candidate for short plays; R on UnmixDB's open half. `this file`
 - "Session 129" (2026-12-17): a second grid of windows for both engines, registered on new recordings; both pass; the ladder leads on short plays once both have it. `this file`
+- "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
+- "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's aggregate 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names, by a post hoc reading of names, an unrelated recording on the absent arms. `this file`
 
 ## Session 70
 
@@ -7150,3 +7152,126 @@ Registration 0711 committed in `ae0c79f` before any scored search.
    panels' development halves (decisions queue item 1); for the
    invariant engine, short plays with faded edges (its edge window).
 
+## Session 130
+
+Brief `docs/brief-130.md` (the session's file, decisions D1-D8, the
+running log), checklist `docs/session-130-checklist.md`, experiments
+0720-0724, design note section 40. On branch `s130-seconds-of-real-mix`
+from master at `e278355`; registration committed in `a269081` before
+any scored search.
+
+- **Code.** `invariant-nas pieces --plan FILE [--ladder-index FILE]`
+  (`crates/gunfinger-eval/src/pieces.rs`): each mix of a plan decoded
+  once at 8 kHz, every piece cut from those samples by rounded sample
+  index and searched as a query of its own on the whole index, by the
+  invariant engine (any variant and rule the global options name) or
+  by the ladder's matcher on its saved index read by its provenance,
+  nothing left out; each piece's SHA-256 of samples in the report.
+  Outside that file: the subcommand's arm in
+  `commands/invariant_scale.rs` and `mod pieces;` in `main.rs`. No
+  `--chain-windows` for `pieces` (`commands.rs` untouched). The ladder's
+  and the invariant engine's search code are unchanged, so no regression
+  was run for this branch. `scripts/analysis/mix_pieces.py`: `plan`,
+  `score`, `levels`, `unmixdb`.
+- **Checks.** `cargo fmt --check`, clippy `-D warnings` on
+  `gunfinger-eval` (all targets) and its tests (598 passed) are
+  green. `scripts/check.sh` is left to the merging session.
+- **Build.** `work/bin/s130-a` (`a826fc5`, the registered runs); the
+  pilot's `work/bin/s130-pilot` differs only by the plan-name check.
+- **Data** (kept for session 131, D8). Plan
+  `work/s130/plan/mix-pieces-seed-2300.json` (SHA-256 in 0720); reports
+  `work/s130/{r,ladder,v1}/reports/.../pieces-mix-pieces-seed-2300.json`;
+  scores `work/s130/score.json` and `.txt` (R, the ladder, version 1),
+  `work/s130/score-r-ladder.json` (the first scoring, the same primary);
+  `work/s130/levels.json`; the pilot under `work/s130/pilot/`; scripts
+  `pilot.sh`, `runs.sh`, logs in `work/s130/logs/`. The pieces are not
+  files: a later run needs only the plan and the mixes. Another engine
+  reads them with `invariant-nas pieces --plan` and its own
+  `--invariant-*` options in a scratch `--work`, then `mix_pieces.py
+  score` (its `EXPECTED` names each system's configuration).
+- **Reviews.** Codex `gpt-6.2-sol` at high effort for the code and the
+  scorer before `a826fc5` (findings taken: D6), and for the experiments'
+  numbers before the final commit (every count reproduced; taken: exact
+  counts at 60 and 90 s in place of "equal", ranking in place of "finds
+  first", elapsed seconds named as such, GiB, the fades' range, the
+  scope to excerpts of three seen mixes).
+- **Result.** At 30 s R answers 185 of 196 one-track pieces, the
+  ladder 163, version 1 174; at 60 s 161, 160 and 157 of 161, at 90 s
+  130, 130 and 128 of 130; nothing confident at 10, 15 or 20 s; no
+  confident group (d) file or non-adjacent track of the mix (R: 3
+  documented relatives, 9 adjacent tracks). The ladder's misses that R
+  answers hold the right file at 91-239 hits under its 240. Summed
+  elapsed seconds per hour of audio: the ladder 732, R 234, version 1
+  155 (indicative).
+- **Open.** Whether the ladder's confident threshold could ask less of
+  3 windows without new wrong answers (a NAS-scale null, never lowered
+  on a strongest-false figure alone, `docs/session-rules.md`); a rule
+  for fewer than 3 windows, for either engine, if recognition of a few
+  seconds becomes a use; real recordings of a different style.
+
+
+## Session 132
+
+Brief `docs/brief-132.md` (the session's file verbatim, decisions
+D1-D6), checklist `docs/session-132-checklist.md`, experiments
+0740-0743, design note section 42; the night's rules are in
+`work/night-2026-12-17/common.md`. On branch `s132-equal-cost` from
+`s130-seconds-of-real-mix` at `135a856`. Registration committed in
+`054f5de` before any answer count at a new rule was read.
+
+- **Code.** `scripts/analysis/equal_cost.py` (`cost`, `score`,
+  `--check`) and `test_equal_cost.py` (9 tests). No Rust, no search, no
+  render, so no regression was run: the ladder's and the invariant
+  engine's code are untouched.
+- **Reviews.** Codex `gpt-6.2-sol` at high effort: review 1 of the
+  scorer, the tests and 0740 before `054f5de` (six findings, all taken:
+  brief D6); review 2 of the experiments' numbers against the reports
+  before the final commit (every count reproduced; corrections taken:
+  R's strongest unrelated file is governed by T3, 1.07 and 1.39 times,
+  not 1.19 and 1.51; the name reading labelled post hoc; group (d)
+  named as such; the trial reading's changes in full; Rampage has a
+  measured passage; the curves at common sampled costs; point (ii)
+  against the ladder at 220; condition claims scoped to each point).
+- **Data.** `work/s132/cost.json` (SHA-256 `1abefb97...`, pinned in the
+  scorer), `score.json` and `.txt` (the frozen snapshot), `score-trial.*`
+  (the 13 proposed lines of 2026-12-17). Inputs: the ladder's shared
+  run `work/s91/w`, R's `work/s105/p-q40`, P2's `work/s126/p262-P2`;
+  panels of sessions 109, 119 (`panel-arms` for the ladder), 124, 127
+  (30-60 s and 90 s) and the pilots of 127 and 129; session 130's
+  pieces. To rescore: from the main checkout,
+  `python3 <worktree>/scripts/analysis/equal_cost.py score
+  work/s132/cost.json OUT [--reading trial]` (about 3 minutes).
+- **Result.** Matched points: the ladder at 131 hits in 3 windows
+  (spread 118-141 with one family left out), R at A101 or T3-93 (k +21,
+  spread +18 to +27), P2 at k +25. At the ladder's 131, R's 30 s lead
+  on session 127's panel goes from +10.9 to -2.2 [-5.8, +1.5]
+  (inconclusive, the registered primary) and on the real-mix pieces
+  from +11.2 to -1.5; the ride and heavy noise survive both points. On
+  the absent arms the lowered ladder names 6 unresolved group (d)
+  pairs against R's 3, among them (post hoc, by names) the unrelated
+  Genotype - Code Reds as Just Jungle - Bassline (155 hits); R's rule
+  stands just above its strongest unrelated file (1.07 times).
+- **Not done.** A ladder rule with a per-window floor (its saved
+  detections hold no windows' hits; D2); UnmixDB at equal cost; the
+  dated notes for 0682 and 0705, which are on unmerged branches (D5:
+  written in 0743 and design note 42 for the merging session).
+
+### Questions for listening (none answered by agents)
+
+1. Genotype - Code Reds against Just Jungle - Bassline (session 109,
+   absent arm; the ladder at 138-155 hits).
+2. Rampage - Red Alert against Rampage - Countdown (session 129's seen
+   pilot, absent arm; the ladder at 147-169 hits; a measured shared
+   passage, no verdict).
+3. Gremlinz - Frankie Gunns against Gremlinz - Frankie Gunns VIP
+   (session 109, absent arm; the ladder at 132-137).
+4. The four pairs without a record on session 119's relatives arm,
+   equal-level blend (0742).
+5. DJ Rap - Spiritual Aura (Basher Remix) against its Lavery Jungle
+   Remix (session 127, present arm, 140-155 hits).
+
+### Handoff
+
+1. Decisions queue item 20 (a second ladder level) waits for the user.
+2. If the ladder's per-window lines are wanted, they must be saved on
+   the shared panels and on an answer material in the same run.

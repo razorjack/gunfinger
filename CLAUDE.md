@@ -160,7 +160,14 @@ anything else:
    `grid --engine invariant`, the broadcast stages), session 129's
    (`docs/brief-129.md`, `docs/session-129-checklist.md`, experiments
    0710 and up: a second grid of windows for both engines on new
-   recordings; `--ladder-second-grid`, `amid<n>s-cut` and `amid<n>s-fade`);
+   recordings; `--ladder-second-grid`, `amid<n>s-cut` and `amid<n>s-fade`),
+   session 130's
+   (`docs/brief-130.md`, `docs/session-130-checklist.md`, experiments
+   0720 and up: how many seconds of a real mix each engine needs;
+   `invariant-nas pieces`, `scripts/analysis/mix_pieces.py`), session
+   132's (`docs/brief-132.md`, `docs/session-132-checklist.md`,
+   experiments 0740 and up: the two engines at an equal count of related
+   versions named; `scripts/analysis/equal_cost.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
