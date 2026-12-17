@@ -8,7 +8,7 @@
 - [x] Review of code and scorer (Codex `gpt-6.2-sol`, high); fixes (D9)
 - [x] Registration (0690) with the panel's digest committed before any search
 - [x] Renders; R and the ladder at 30 and 60 s; score; `work/s127/FIRST-RESULT.md` (0691)
-- [ ] R and the ladder at 90 s (both arms); whole mixes (step 4)
+- [x] R and the ladder at 90 s (both arms); whole mixes (step 4) (0692, 0693)
 - [x] Step 5 only if the lead survives at 60 s before 05:00: not run (D10)
 - [ ] Experiments 0691 and up; review of the numbers
 - [ ] Documents: design note section 37, roadmap, session notes, status, decisions queue

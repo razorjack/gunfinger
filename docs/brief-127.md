@@ -156,6 +156,20 @@ Your final message: the table by condition, length and engine, the primary answe
   `seed-` (short mixes unchanged; 0614's seed 2191 scores as before).
   The change goes to the numbers review.
 
+- **D12. The orchestrating thread's requests.** At 04:35: drop step 5;
+  with the time left, read from saved data (no new registration) how
+  many windows each engine needs between 30 and 60 s, and at which
+  noise level R's lead begins. The window lines need the ladder searched
+  again on the registered 60 s renders with `--ladder-lines` (five
+  conditions); the 0 dB panel's plays lie within 0.5 dB of one another,
+  so the noise levels need a small descriptive panel
+  (`work/s127/panels/s127-noise-levels-seed-2270.json`: the same 120
+  present recordings, the registered 60 s plays' source audio, noise at
+  +6, +3, 0 and -3 dB; R and the ladder). Both run after the
+  registered runs (`work/s127/descriptive.sh`). At 05:30: keep the
+  panel's renders (every length and arm) and the mixes' renders of seeds
+  2272-2274 for session 131; the merging session deletes them later.
+
 ## Running now
 
 - 04:32: the first half is scored (0691, `work/s127/FIRST-RESULT.md`),

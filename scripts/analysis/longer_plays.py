@@ -31,13 +31,34 @@ search) every render must still hold the bytes it held then. The trial
 files give a labelled secondary reading (common.md, "Data").
 
     longer_plays.py digests PANEL RENDERS_DIR OUT
+
+Two descriptions after the registered runs (the orchestrating thread's
+request of 2026-12-17, 04:35; no bar):
+
+    longer_plays.py windows PANEL --invariant REPORT,CHAINS \\
+        --ladder REPORT,LINES OUT
+    longer_plays.py noise PANEL --invariant REPORT [...] \\
+        --ladder REPORT [...] RENDERS_DIR OUT
+
+`windows`: on the 60 s plays, the fewest windows of 10 s from the play's
+start after which each engine's rule passes on the right file's
+evidence in those windows alone: R's chain lines under A40 or T3-36, and
+for the ladder the strongest first-pass line of the file in each window
+(`--ladder-lines`) under 240 hits in 3 windows, a proxy whose agreement
+with the ladder's own answer on the whole play is reported. `noise`:
+each noise play's signal-to-noise ratio (the noise's level is set over
+the 90 s play, so a shorter play has its own: the control play's RMS
+level less the 90 s control play's, read by FFmpeg's `astats`), and the
+answers of both engines by bands of it.
 """
 
 import argparse
+import functools
 import hashlib
 import json
 import os
 import random
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -489,6 +510,137 @@ def cmd_mixes(args):
             print(f"only {e}: {r['mix']} {r['asset']} ({r['seconds']:.1f} s, {r[e]:.1f} s covered)")
 
 
+WINDOW_SECONDS = 10.0
+LADDER_TOTAL = 240
+LADDER_WINDOWS = 3
+
+
+def right_assets(q, excerpt, blend, of, titles, documented):
+    return {d['asset'] for d in q['detections']
+            if group_of(d['asset'], excerpt, blend, of, titles, documented)[0] in ('a', 'b')}
+
+
+def ladder_needed(lines, windows):
+    """The fewest leading windows whose strongest line per window sum to
+    LADDER_TOTAL hits in LADDER_WINDOWS windows or more; None if all
+    `windows` do not."""
+    best = {}
+    for row in lines:
+        best[row[0]] = max(best.get(row[0], 0), row[1])
+    for k in range(1, windows + 1):
+        kept = [h for w, h in best.items() if w < k]
+        if len(kept) >= LADDER_WINDOWS and sum(kept) >= LADDER_TOTAL:
+            return k
+    return None
+
+
+def invariant_needed(lines, windows):
+    for k in range(1, windows + 1):
+        if cp.confident('A40T36', [x[1] for x in lines if x[0] < k], 40):
+            return k
+    return None
+
+
+def cmd_windows(args):
+    panel = ql.read_json(args.panel)
+    digest = file_digest(args.panel)
+    of, _ = ql.load_clusters([os.path.join(ROOT, p) for p in ql.CLUSTER_FILES])
+    titles, documented = relations(np_.VERDICTS, np_.SAME_TITLES, of)
+    blends = {c for c in panel['conditions'] if c.startswith(('blend-', 'beatmatched-'))}
+    ireport, ichains = args.invariant.split(',')
+    lreport, llines = args.ladder.split(',')
+    inv = joined_reports([ireport], panel, digest, 'invariant')
+    lad = joined_reports([lreport], panel, digest, 'ladder')
+    chains = {c['label']: c for c in (json.loads(x) for x in open(ichains))}
+    lines = {c['label']: c for c in (json.loads(x) for x in open(llines))}
+    windows = int(args.seconds // WINDOW_SECONDS)
+    rows = {}
+    agree = {'invariant': [0, 0], 'ladder': [0, 0]}
+    for k, lq in sorted(lad.items()):
+        if k[3] != args.seconds or panel['excerpts'][k[0]]['arm'] != 'present':
+            continue
+        iq = inv[k]
+        excerpt = panel['excerpts'][k[0]]
+        right = right_assets(iq, excerpt, k[1] in blends, of, titles, documented)
+        right |= {d['asset'] for d in lq['detections']
+                  if group_of(d['asset'], excerpt, k[1] in blends, of, titles, documented)[0] in ('a', 'b')}
+        chain = chains[iq['render']]
+        traced = lines[lq['render']]
+        i_need = min((n for d in chain['detections'] if d['asset'] in right
+                      for n in [invariant_needed(d['lines'], windows)] if n), default=None)
+        candidates = [ql.cluster_of(of, a) for a in right] or [excerpt['cluster']]
+        l_need = min((n for asset, ls in traced['lines'].items()
+                      if ql.cluster_of(of, asset) in candidates or asset in right
+                      for n in [ladder_needed(ls, windows)] if n), default=None)
+        i_right = any(d['confident'] and d['asset'] in right for d in iq['detections'])
+        l_right = any(d['confident'] and d['asset'] in right for d in lq['detections'])
+        for engine, need, actual in (('invariant', i_need, i_right), ('ladder', l_need, l_right)):
+            agree[engine][0] += (need is not None) == actual
+            agree[engine][1] += 1
+        row = rows.setdefault(k[1], {e: {str(n): 0 for n in range(1, windows + 1)} | {'never': 0}
+                                     for e in ENGINES})
+        row['invariant'][str(i_need) if i_need else 'never'] += 1
+        row['ladder'][str(l_need) if l_need else 'never'] += 1
+    out = {'seconds': args.seconds, 'window_seconds': WINDOW_SECONDS, 'needed': rows,
+           'agreement_with_the_whole_play': agree}
+    with open(args.out, 'w') as f:
+        json.dump(out, f, indent=1)
+        f.write('\n')
+    print(f"agreement of the proxy with each engine's own answer on the whole play: {agree}")
+    for condition, row in rows.items():
+        for engine in ENGINES:
+            print(f"{condition:22} {engine:9} " + ' '.join(f"{n}:{v}" for n, v in row[engine].items()))
+
+
+@functools.cache
+def rms_level(path):
+    err = subprocess.run(['ffmpeg', '-nostdin', '-v', 'info', '-i', path, '-af',
+                          'astats=measure_overall=RMS_level:measure_perchannel=none', '-f', 'null', '-'],
+                         capture_output=True, text=True).stderr
+    for line in err.splitlines():
+        if 'RMS level dB:' in line:
+            return float(line.rsplit(':', 1)[1])
+    sys.exit(f'no RMS level for {path}')
+
+
+NOISE_BANDS = [(-99.0, -3.0), (-3.0, -1.5), (-1.5, -0.5), (-0.5, 0.5), (0.5, 1.5), (1.5, 3.0), (3.0, 99.0)]
+
+
+def cmd_noise(args):
+    panel = ql.read_json(args.panel)
+    digest = file_digest(args.panel)
+    of, _ = ql.load_clusters([os.path.join(ROOT, p) for p in ql.CLUSTER_FILES])
+    queries = {'invariant': joined_reports(args.invariant, panel, digest, 'invariant'),
+               'ladder': joined_reports(args.ladder, panel, digest, 'ladder')}
+    keys = checked_queries(panel, queries)
+    scored = score(panel, keys, queries, of, *relations(np_.VERDICTS, np_.SAME_TITLES, of))
+    longest = max(panel['lengths_seconds'])
+    rows = []
+    for k in keys:
+        e = panel['excerpts'][k[0]]
+        if k[1] != 'pink-noise-snr-0db' or e['arm'] != 'present':
+            continue
+        play = os.path.join(args.renders, f"control/{k[0]:04d}-{k[2]:+.2f}-{k[3]:.0f}s.mp3")
+        whole = os.path.join(args.renders, f"control/{k[0]:04d}-{k[2]:+.2f}-{longest:.0f}s.mp3")
+        snr = rms_level(play) - rms_level(whole)
+        rows.append({'number': k[0], 'seconds': k[3], 'snr_db': snr,
+                     'invariant': scored[k]['invariant'][0], 'ladder': scored[k]['ladder'][0]})
+    bands = []
+    for lo, hi in NOISE_BANDS:
+        for seconds in sorted({r['seconds'] for r in rows}):
+            inside = [r for r in rows if lo <= r['snr_db'] < hi and r['seconds'] == seconds]
+            if inside:
+                bands.append({'from_db': lo, 'to_db': hi, 'seconds': seconds, 'plays': len(inside),
+                              'invariant': sum(r['invariant'] for r in inside),
+                              'ladder': sum(r['ladder'] for r in inside)})
+    with open(args.out, 'w') as f:
+        json.dump({'rows': rows, 'bands': bands}, f, indent=1)
+        f.write('\n')
+    for b in bands:
+        print(f"SNR {b['from_db']:+.1f} to {b['to_db']:+.1f} dB, {b['seconds']:.0f} s: {b['plays']} plays, "
+              f"R {b['invariant']}, ladder {b['ladder']}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
@@ -503,6 +655,18 @@ def main(argv=None):
     p.add_argument('--trial-verdicts')
     p.add_argument('--trial-same-titles')
     p.add_argument('out')
+    p = sub.add_parser('windows')
+    p.add_argument('panel')
+    p.add_argument('--invariant', required=True, help='REPORT,CHAINS')
+    p.add_argument('--ladder', required=True, help='REPORT,LINES (--ladder-lines)')
+    p.add_argument('--seconds', type=float, default=60.0)
+    p.add_argument('out')
+    p = sub.add_parser('noise')
+    p.add_argument('panel')
+    p.add_argument('--invariant', action='append', required=True)
+    p.add_argument('--ladder', action='append', required=True)
+    p.add_argument('renders', help="the run's nas-panel/<name> directory")
+    p.add_argument('out')
     p = sub.add_parser('digests')
     p.add_argument('panel')
     p.add_argument('renders', help="the run's nas-panel/<name> directory")
@@ -516,8 +680,8 @@ def main(argv=None):
     if args.command == 'mixes':
         cmd_mixes(args)
         return
-    if args.command == 'digests':
-        cmd_digests(args)
+    if args.command in ('digests', 'windows', 'noise'):
+        {'digests': cmd_digests, 'windows': cmd_windows, 'noise': cmd_noise}[args.command](args)
         return
     if bool(args.trial_verdicts) != bool(args.trial_same_titles):
         sys.exit('--trial-verdicts and --trial-same-titles go together')

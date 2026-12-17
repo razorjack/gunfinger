@@ -92,5 +92,20 @@ class OverLength(unittest.TestCase):
         self.assertEqual((out['ladder']['gained'], out['ladder']['lost']), (2, 0))
 
 
+class Windows(unittest.TestCase):
+    def test_the_ladder_needs_240_hits_in_3_leading_windows(self):
+        # (window, hits, ...): the strongest line per window counts.
+        lines = [(0, 50), (0, 90), (1, 70), (2, 60), (3, 40), (5, 200)]
+        self.assertEqual(lp.ladder_needed(lines, 6), 4)
+        self.assertIsNone(lp.ladder_needed(lines, 3))
+        self.assertEqual(lp.ladder_needed([(0, 300), (1, 300)], 6), None)
+
+    def test_r_needs_its_rule_on_the_leading_windows(self):
+        # A40 at quota 40: 80 hits in 3 windows.
+        lines = [[0, 30, 0.0, 9.0], [1, 30, 10.0, 19.0], [2, 10, 20.0, 29.0], [3, 30, 30.0, 39.0]]
+        self.assertEqual(lp.invariant_needed(lines, 6), 4)
+        self.assertIsNone(lp.invariant_needed(lines[:3], 3))
+
+
 if __name__ == '__main__':
     unittest.main()

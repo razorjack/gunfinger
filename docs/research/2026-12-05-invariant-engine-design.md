@@ -1565,3 +1565,32 @@ The gain across breaks belongs to the pooling, which is a way to accept
 evidence that both engines have, and the invariant engine's midpoint
 lead in 0613 is not an advantage of its hashes. Pooling stays opt-in in
 both engines; adopting it for the ladder is the user's decision.
+
+## 37. Does the lead survive a longer play? (session 127)
+
+Every condition on which the invariant engine led the ladder had been
+measured on 30 s excerpts (0613, 0618), while on fresh generated mixes it
+found no play the ladder missed (0614). Session 127 played the same 120
+new recordings at 30, 60 and 90 s under each condition, every shorter
+play cut from the middle of one 90 s render, so that a longer play holds
+the shorter one's audio and both engines search the same files (0690).
+The research base R (quota 40 under A40 or T3-36) and the ladder's
+default matcher were compared in pairs.
+
+At 30 s the panel repeats the known picture: R answers 120 of 120 held
+rides against 36, and leads on clipping, both blends and noise. At 60 s
+the ladder answers every ride and both engines are level on clipping
+and the blend at -6 dB; on the equal-level blend the ladder is ahead
+(81 against 76). The lead survives on one of the four registered
+conditions, noise at 0 dB (44 against 9 of 120), so by the registered
+answer it is a product of 30 s excerpts everywhere else (0691). Neither
+engine loses a recording from 30 to 60 s; the ladder gains most on the
+rides (84 and 86), R on high-pass and broadcast, where it stays behind.
+On generated mixes whose every play rides once (0692) both engines find
+all 190 plays and the ladder covers more seconds; on short scenarios the
+ladder finds 13 plays R misses and R 1.
+
+The invariant engine's speed-invariant hashes answer sooner, in fewer
+seconds of a play, under a ride, clipping and blends; the ladder's
+chains reach the same answers within a minute of play. Only heavy noise
+keeps a difference at a minute.
