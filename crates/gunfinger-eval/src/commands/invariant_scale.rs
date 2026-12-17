@@ -133,6 +133,20 @@ pub enum Run {
         #[arg(long, value_delimiter = ',', value_name = "NAMES")]
         conditions: Vec<String>,
     },
+    /// Pieces of real mixes, each searched as a query of its own on the
+    /// whole index (brief 130, `pieces.rs`): every mix of the plan decoded
+    /// once and its pieces cut from those samples
+    /// (`pieces-<plan name>.json`).
+    Pieces {
+        /// The plan, as `scripts/analysis/mix_pieces.py plan` writes it.
+        #[arg(long, value_name = "FILE")]
+        plan: PathBuf,
+        /// Search with the ladder's matcher instead, on this saved index
+        /// of the corpus and the collection, only read; the report goes to
+        /// the ladder's reports of the collection.
+        #[arg(long, value_name = "FILE")]
+        ladder_index: Option<PathBuf>,
+    },
     /// Seconds per 30 s query, one query at a time: the analysis on one
     /// thread, the search on one thread and on every job.
     Cost {
@@ -210,6 +224,9 @@ pub fn invariant_nas(
                 Run::Specificity {
                     ladder_index: Some(_)
                 } | Run::Panel {
+                    ladder_index: Some(_),
+                    ..
+                } | Run::Pieces {
                     ladder_index: Some(_),
                     ..
                 }
@@ -468,6 +485,78 @@ pub fn invariant_nas(
             write_json(&path, &report)?;
             print_panel(&report);
             println!("wrote {}", path.display());
+        }
+        Run::Pieces { plan, ladder_index } => {
+            let plan_sha256 = crate::digest::of_file(plan)?;
+            let plan = crate::pieces::Plan::load(plan)?;
+            let cut = plan.cut(jobs)?;
+            println!(
+                "plan {}: {} pieces of {} mixes",
+                plan.name,
+                cut.len(),
+                plan.mixes.len()
+            );
+            let file = format!("pieces-{}.json", plan.name);
+            let (report, path) = match ladder_index {
+                None => {
+                    let built = scale::build(&corpus, &collection, &Default::default(), jobs)?;
+                    drop(corpus);
+                    let search = search_options(args, &built.index);
+                    let (pieces, mean_search_seconds) =
+                        crate::pieces::on_invariant(&cut, &built, &search, jobs);
+                    let report = crate::pieces::PiecesReport {
+                        plan: plan.name.clone(),
+                        plan_sha256,
+                        engine: "invariant",
+                        configuration: format!(
+                            "{}; {}",
+                            variant::design_label(),
+                            variant::profile_label()
+                        ),
+                        rule: gunfinger_core::confidence::invariant_rule().to_string(),
+                        indexed_assets: built.index.assets().len(),
+                        index_build_seconds: built.build_seconds,
+                        missing: built.missing,
+                        audio: cut.audio,
+                        mean_search_seconds,
+                        pieces,
+                    };
+                    (report, reports.join(file))
+                }
+                Some(saved) => {
+                    drop(corpus);
+                    let run = crate::pieces::on_ladder(
+                        harness,
+                        &args.ladder_peaks_dir,
+                        &collection.name,
+                        &cut,
+                        saved,
+                        jobs,
+                    )?;
+                    let report = crate::pieces::PiecesReport {
+                        plan: plan.name.clone(),
+                        plan_sha256,
+                        engine: "ladder",
+                        configuration: run.configuration,
+                        rule: gunfinger_core::confidence::Pass::Fitted.rule().to_string(),
+                        indexed_assets: run.indexed_assets,
+                        index_build_seconds: run.index_build_seconds,
+                        missing: Vec::new(),
+                        audio: cut.audio,
+                        mean_search_seconds: run.mean_search_seconds,
+                        pieces: run.pieces,
+                    };
+                    (report, scale::reports_of(work, &collection.name).join(file))
+                }
+            };
+            write_json(&path, &report)?;
+            println!(
+                "{} engine: {} pieces, mean search {:.3} s; wrote {}",
+                report.engine,
+                report.pieces.len(),
+                report.mean_search_seconds,
+                path.display()
+            );
         }
         Run::Cost {
             seed,
