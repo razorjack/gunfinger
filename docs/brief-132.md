@@ -157,3 +157,20 @@ Your final message: the matched rules, the table at equal cost, the strangers, a
 ## Running now
 
 - Nothing. `--check` passes on every input after review 1's fixes.
+
+## Log
+
+- 06:39 scored once (both readings; `work/s132/score*.{json,txt}`).
+- 06:40 post hoc, descriptive and labelled so in 0742: the strongest
+  unrelated recordings on the four registered absent arms read by file
+  names (`panel_rows` and `r_reach` in a one-off script, not the
+  scorer).
+- Review 2 (Codex `gpt-6.2-sol`, high) of the numbers: every count
+  reproduced; corrections taken in 0741-0743, the dated notes, design
+  note 42, queue item 20, roadmap, notes and status (R's strongest
+  unrelated file is governed by T3: 1.07 and 1.39 times; the name
+  reading labelled post hoc; group (d) named; the trial reading in full;
+  Rampage has a measured passage; Halogenix 135-182 hits; the pieces'
+  hours are summed over overlapping pieces; curves at common sampled
+  costs; point (ii) against the ladder at 220; condition claims scoped
+  to each point; `robust` at 262 tracks; P2 at 102 related versions).

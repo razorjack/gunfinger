@@ -149,7 +149,7 @@ that holds it.
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 - "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
-- "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names an unrelated recording on the absent arms. `this file`
+- "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's aggregate 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names, by a post hoc reading of names, an unrelated recording on the absent arms. `this file`
 
 ## Session 70
 
@@ -7053,7 +7053,12 @@ D1-D6), checklist `docs/session-132-checklist.md`, experiments
 - **Reviews.** Codex `gpt-6.2-sol` at high effort: review 1 of the
   scorer, the tests and 0740 before `054f5de` (six findings, all taken:
   brief D6); review 2 of the experiments' numbers against the reports
-  before the final commit (see the brief).
+  before the final commit (every count reproduced; corrections taken:
+  R's strongest unrelated file is governed by T3, 1.07 and 1.39 times,
+  not 1.19 and 1.51; the name reading labelled post hoc; group (d)
+  named as such; the trial reading's changes in full; Rampage has a
+  measured passage; the curves at common sampled costs; point (ii)
+  against the ladder at 220; condition claims scoped to each point).
 - **Data.** `work/s132/cost.json` (SHA-256 `1abefb97...`, pinned in the
   scorer), `score.json` and `.txt` (the frozen snapshot), `score-trial.*`
   (the 13 proposed lines of 2026-12-17). Inputs: the ladder's shared
@@ -7069,9 +7074,10 @@ D1-D6), checklist `docs/session-132-checklist.md`, experiments
   on session 127's panel goes from +10.9 to -2.2 [-5.8, +1.5]
   (inconclusive, the registered primary) and on the real-mix pieces
   from +11.2 to -1.5; the ride and heavy noise survive both points. On
-  the absent arms the lowered ladder names 6 pairs of other recordings
-  against R's 3, among them Genotype - Code Reds as Just Jungle -
-  Bassline (155 hits); R's rule separates strangers better.
+  the absent arms the lowered ladder names 6 unresolved group (d)
+  pairs against R's 3, among them (post hoc, by names) the unrelated
+  Genotype - Code Reds as Just Jungle - Bassline (155 hits); R's rule
+  stands just above its strongest unrelated file (1.07 times).
 - **Not done.** A ladder rule with a per-window floor (its saved
   detections hold no windows' hits; D2); UnmixDB at equal cost; the
   dated notes for 0682 and 0705, which are on unmerged branches (D5:
@@ -7082,7 +7088,8 @@ D1-D6), checklist `docs/session-132-checklist.md`, experiments
 1. Genotype - Code Reds against Just Jungle - Bassline (session 109,
    absent arm; the ladder at 138-155 hits).
 2. Rampage - Red Alert against Rampage - Countdown (session 129's seen
-   pilot, absent arm; the ladder at 147-169 hits).
+   pilot, absent arm; the ladder at 147-169 hits; a measured shared
+   passage, no verdict).
 3. Gremlinz - Frankie Gunns against Gremlinz - Frankie Gunns VIP
    (session 109, absent arm; the ladder at 132-137).
 4. The four pairs without a record on session 119's relatives arm,

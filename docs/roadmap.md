@@ -527,12 +527,12 @@ Each session takes the first item it can do without a pending decision.
     (design note 40).
     *Session 132 (0740-0743):* both engines at an equal count of related
     versions named on the shared panels (the ladder at 131 hits, R
-    raised by 21 hits): R's 30 s lead becomes -2.2 [-5.8, +1.5] on
-    session 127's panel and -1.5 on the real-mix pieces; the ride and
-    heavy noise survive, broadcast, high-pass, clipping and the
-    equal-level blend go to the ladder. On the absent arms the lowered
-    ladder names an unrelated recording, R's rule separates strangers
-    better (design note 42; decisions queue item 20).
+    raised by 21 hits): with the ladder at 131 and R at its own rule,
+    R's 30 s lead becomes -2.2 [-5.8, +1.5] on session 127's panel and
+    -1.5 on the real-mix pieces; with R raised, +5.1 and +8.7. The ride
+    and heavy noise survive both points. On the absent arms the lowered
+    ladder names, read post hoc by names, an unrelated recording above
+    its rule (design note 42; decisions queue item 20).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,

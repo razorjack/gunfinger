@@ -637,17 +637,19 @@ external review (`docs/research/2026-11-05-external-review.md`).
 - **Evidence.** Experiments 0740-0743 (session 132, saved reports). At
   131 hits in 3 windows the ladder names a related version on 181 of the
   419 shared queries, as the invariant engine's research base does, and
-  answers what that engine answers on 30 s excerpts (session 127's
-  panel 763 against 739; real-mix pieces of 30 s 188 against 185; at
-  240: 621 and 163). The cost on the NAS-scale arms: on 8,540 absent
-  queries it names 6 recording-file pairs of other recordings against 3
-  at 240, one of them by its names an unrelated recording (Genotype -
-  Code Reds named as Just Jungle - Bassline, 138 and 155 hits); on the
-  1,114 relatives queries 94 pairs against 67; on 24.8 h of real-mix
-  pieces 11 piece-file pairs of documented relatives against none. The
-  calibration register's rule (about twice the strongest false
-  candidate) would put a stranger-safe threshold near 310, above 240.
-- **What a test needs.** A frozen level H and its label (for example
+  on the tested 30 s excerpts answers as many as that engine, not the
+  same ones (session 127's panel 763 against 739; real-mix pieces of
+  30 s 188 against 185; at 240: 621 and 163). The cost on the NAS-scale
+  arms: on 8,540 absent queries it names 6 unresolved group (d)
+  recording-file pairs against 3 at 240, one of them, read post hoc by
+  file names, an unrelated recording (Genotype - Code Reds named as
+  Just Jungle - Bassline, 138 and 155 hits); on the 1,114 relatives
+  queries 94 such pairs against 67; on real-mix pieces (24.8 h summed
+  over overlapping pieces of 2.82 h of mixes) 11 piece-file pairs of
+  documented relatives against none. Twice that one 155-hit candidate,
+  about 310 (the register's factor of two), is a candidate point for a
+  stranger-safe level, not an established one.
+- **What a proposed test needs.** A frozen level H and its label (for example
   "probably" beside "possible"), derived on seen data from the
   strongest unrelated recording at NAS scale with a margin; fresh
   absent and relatives arms drawn by the ledger (at least 300 removed
@@ -658,8 +660,8 @@ external review (`docs/research/2026-11-05-external-review.md`).
   with an interval over clusters above zero. Only then an ADR, the
   output format, and both regressions.
 - **Recommendation.** No change now. The level at R's cost is not safe
-  on strangers on the evidence on disk; the gain is limited to excerpts
-  of about 30 s. Run the registered test only if answers for plays of
+  on strangers on the evidence on disk; the gain seen is on 30 s
+  excerpts only. Run the registered test only if answers for plays of
   about 30 s become a goal.
 
 ## Decided

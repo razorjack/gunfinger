@@ -7,6 +7,6 @@
 - [x] Registration 0740; review 1 (Codex `gpt-6.2-sol`, high); fixes; commit before any answer count
 - [x] Score (present reading and the trial reading); 0741 (answers at equal cost), 0742 (strangers), 0743 (outcome)
 - [x] Dated notes in 0613, 0618, 0682, 0705, 0721 and the design note; decisions queue (a second ladder level)
-- [ ] Review 2 of the numbers (Codex `gpt-6.2-sol`, high)
+- [x] Review 2 of the numbers (Codex `gpt-6.2-sol`, high)
 - [x] Documents: design note section 42, roadmap, session notes, status, CLAUDE.md item 16
-- [ ] Tests of the scorer; WORK-DONE
+- [x] Tests of the scorer (9 passed); WORK-DONE

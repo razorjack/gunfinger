@@ -1446,14 +1446,15 @@ No search: saved reports only (`scripts/analysis/equal_cost.py`).
 - Matched on the shared panels (0740): the ladder at 131 hits in 3
   windows names 181 related versions, as R; R raised by 21 hits names
   105, as the ladder at 240.
-- Registered primary (0741): at the ladder's 131, R - L on session
+- Registered primary (0741): at the ladder's 131 (R at its own rule), R - L on session
   127's 30 s queries is -2.2 points [-5.8, +1.5] (own rules +10.9),
   inconclusive; real-mix pieces of 30 s -1.5. The ride and heavy noise
   stay with R at both matched points; the ladder leads at equal cost at
   60 and 90 s, on session 119's panel and on `robust`.
 - Strangers (0742): on 8,540 absent queries the lowered ladder names 6
-  pairs of other recordings against R's 3, one an unrelated recording
-  at 155 hits; R separates strangers better.
+  unresolved group (d) pairs against R's 3; read post hoc by file
+  names, one is an unrelated recording at 155 hits, above the lowered
+  rule, while R's rule stands just above its strongest (1.07 times).
 - A second, lower ladder level is written up as decisions queue item 20
   (no change recommended now). Dated notes in 0613, 0618, 0721 and
   design note 42 (0743).
