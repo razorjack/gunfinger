@@ -779,9 +779,10 @@ external review (`docs/research/2026-11-05-external-review.md`).
   the 0 dB panel; 0694's descriptive levels give +32.5 points at +3 dB
   and +5.0 at +6 dB), so, if real plays behaved like these synthetic
   excerpts, a mix would need about three such plays an hour for R to add
-  one play an hour. No measured mix shows such plays: on the three
-  development mixes and on 80 fresh generated mixes (0614, 0692) R
-  found one play the ladder missed, a short one without noise.
+  one play an hour. In the measured mixes (the three development mixes
+  and 80 fresh generated mixes, 0614, 0692) R found one play the ladder
+  missed, a short one without noise; how often real mixes hold such
+  noise is not measured.
 - **Recommendation** (session 127's, confirmed by the night's other
   evidence, session 133). Keep the engine in the tree as ADR 0026's research
   record and stop developing it as a product engine, unless the user
