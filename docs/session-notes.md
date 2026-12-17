@@ -153,6 +153,7 @@ that holds it.
 - "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
 - "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's aggregate 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names, by a post hoc reading of names, an unrelated recording on the absent arms. `this file`
 - "Session 134" (2026-12-17): the second grid's cost in related versions named is small (ladder 105 to 109 of 419), and matched under that cost a lower threshold (187 hits) finds 1 more of 900 brief plays where the grid finds 141 (registered, favours the grid); no lower level buys more. `this file`
+- "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
 
 ## Session 70
 
@@ -7366,3 +7367,77 @@ scored before (new recordings, read again from its saved detections).
    tests pass. The full checks are the merging session's.
 4. Next: 0763's registered step for the second grid (product code
    opt-in first), if the user wants short plays answered.
+
+## Session 136
+
+2026-12-17, branch `s136-product-second-grid` (from `s134-second-grid-cost`),
+**not merged tonight: the user decides** (decisions queue item 1). Brief
+`docs/brief-136.md`, checklist `docs/session-136-checklist.md`,
+experiments 0780-0783, ADR 0027 (proposed, not decided).
+
+### What was built
+
+- `gunfinger identify --shifted-windows` (off by default): the search
+  runs again with the 10 s windows shifted by 5 s and the two lists are
+  merged before plays are grouped. Core: `search::Options::grid`
+  (`Grid::First`, the default, or `Grid::Second`), applied to the window
+  index of the first pass (`lines::on_ladder`, `in_blocks`,
+  `in_windows`) and of the second pass's count (`refine::hits_near`,
+  `per_stretch`); `search::search_both_grids_with_progress`;
+  `search::merged_grids` (the rule: brief "One play from two grids",
+  ADR 0027); `search::both_grids_design`. CLI: the flag, the report's
+  `search.second_grid`, `SearchSettings::with_second_grid` and its
+  difference for `--save-dir`; README paragraph.
+- Harness (small changes outside the session's crates, named here):
+  `--ladder-grid-shifted` beside `--ladder-second-grid`
+  (`ladder_grid.rs`, `matching.rs::search_on_second_grid`, `harness.rs`,
+  `commands.rs`), which writes what the product's merge adds;
+  `short_plays.py` accepts such grid files; `shifted_grid.py` compares
+  two `short_plays.py panel` scores of one panel.
+- Reviews: Codex `gpt-6.2-sol` (high), twice before the code commit
+  (`5fcb6d0`). Review 1 found that the first merge rule (by detections)
+  could add hits of both grids in one play, extend a confident play by
+  a disjoint second-grid segment within 90 s and drop one side of a
+  pitch ride; the rule now works on the first grid's plays. Review 2
+  found the revised rule sound and asked for checks in the harness and
+  the comparison script, taken (brief D6, D7). The numbers review is
+  named below.
+
+### Results (0780-0783)
+
+- Off (0780): byte-identical JSON, tracklist and table on the three
+  development mixes at 262 tracks against the start build (`085aaee`);
+  `regress listening-2026-12-15-linux --strict` identical.
+- On, development mixes (0780, 0782): no play, level, gap or gap repeat
+  changes at 262 tracks or at NAS scale; only the setting line.
+- On, 0712's panel (0781, seen): 776 of 900 brief plays (harness 777,
+  L 636), +140 on 95 recordings, none lost; first grid identical on all
+  2,100 queries; group (d) recording-file pairs 14, the harness's; none
+  on the absent arm. One play only the harness finds (Futurist Shock,
+  250 hits on the harness's frames).
+- Cost: search 1.7-2.1 times; at NAS scale +28-32 s per hour of mix;
+  peak memory unchanged (+0.04 GiB at most).
+- 0783: the fresh NAS panel of 0763 step 2(b), drafted for the product's
+  path; not registered, not run.
+
+### Handoff
+
+1. Builds: `work/bin/s136-start` (`085aaee`, `b2889e66...`),
+   `work/bin/s136-a` (`5fcb6d0`, `gunfinger` `dabbb7c1...`,
+   `gunfinger-eval` `2a846f1f...`). Stores, indexes, clusters and the
+   NAS were only read; the saved indexes `identify` built are in
+   `work/s136/cache` (delete when done), not the user's cache.
+2. Data under `work/s136/`: `dev262/` (pre-review build), `dev262b/`,
+   `devnas/`, `panel/` (reports and the grid file; renders deleted),
+   `scoring/` (`panel-score*.json`, `compare*.json`), scripts
+   `render.sh`, `panel.sh`, `nasdev.sh`, `dev262b.sh`, `regress.sh`,
+   `score.sh`, logs in `logs/`.
+3. Not run: the NAS-scale regression (`listening-2026-12-15-linux-nas`);
+   the code change touches the ladder's search path, so the merging
+   session runs both regressions with the option off.
+4. For the user (decisions queue item 1, not edited here): the option
+   is ready to try (ADR 0027, "Trying it"). What is missing before a
+   default could change is 0763's steps 2 and 3 (0783 drafts 2(b)).
+5. Possible optimisation, not built: share the first pass's analysis
+   between the grids (one STFT per rung and block, two window loops).
+

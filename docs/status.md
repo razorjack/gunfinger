@@ -1526,3 +1526,23 @@ notes "Session 134"; experiments 0760-0763. On branch
   209 pieces of 20 s (the first grid's 3 windows none), the lower threshold 20 more of 196 at 30 s.
 - Recommendation (0763, decisions queue items 1 and 20): the second
   grid for short plays after one more registered step; no lower level.
+
+
+## 2026-12-17: session 136, the second grid in the product's code, opt-in
+
+Brief `docs/brief-136.md`, checklist `docs/session-136-checklist.md`,
+notes "Session 136"; experiments 0780-0783; ADR 0027 (proposed, not
+decided). On branch `s136-product-second-grid`, **not merged until the
+user decides** (decisions queue item 1).
+
+- `gunfinger identify --shifted-windows` (off by default): a second
+  search with the 10 s windows shifted by 5 s over the same peaks,
+  merged by the first grid's plays so that no play holds hits of both
+  grids and a confident first-grid play never changes.
+- Off: every output byte-identical; the 262-track regression identical
+  (0780). On: no change on the three development mixes at either scale
+  (0780, 0782); on 0712's brief plays 776 of 900 against the harness's
+  777 and the ladder's 636 (0781). Cost: about twice the search, no
+  memory (0782).
+- 0783 drafts the fresh NAS panel of 0763 step 2(b); not run.
+

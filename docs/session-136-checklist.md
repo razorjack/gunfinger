@@ -4,8 +4,8 @@
 - [x] Design in the brief (step 1)
 - [x] Code: shifted windows in `lines` and `refine`, the merge, `identify --shifted-windows`, the report's setting; tests (step 2)
 - [x] Reviews 1 and 2 (Codex `gpt-6.2-sol`, high); findings taken; commit; builds
-- [ ] Off: byte-identical outputs against the start build on the development mixes
-- [ ] Step 3: development mixes on and off; 0712's brief plays with the product's grid; time and memory, alternating
-- [ ] Step 4 if time allows: regressions with the option off; the registration of 0763 step 2(b), not run
+- [x] Off: byte-identical outputs against the start build on the development mixes (0780)
+- [x] Step 3: development mixes on and off; 0712's brief plays with the product's grid; time and memory, alternating (0780-0782)
+- [x] Step 4 in part: the 262-track regression (identical); 0783 drafted, not run; the NAS-scale regression not run
 - [ ] ADR draft 0027; experiments 0780-; session notes, status, CLAUDE.md item 16; numbers review
 - [ ] fmt, clippy, tests of the changed crates; WORK-DONE

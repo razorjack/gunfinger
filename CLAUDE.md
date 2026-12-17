@@ -171,7 +171,11 @@ anything else:
    (`docs/brief-134.md`, `docs/session-134-checklist.md`, experiments
    0760 and up: the second grid's cost in related versions named, and a
    lower threshold at the same cost; `scripts/analysis/grid_cost.py`,
-   `shared --only-index`);
+   `shared --only-index`), session 136's (`docs/brief-136.md`,
+   `docs/session-136-checklist.md`, experiments 0780 and up: the second
+   grid in the product's code, `identify --shifted-windows`, ADR 0027
+   proposed; `--ladder-grid-shifted`, `scripts/analysis/shifted_grid.py`;
+   the branch stays unmerged until the user decides);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

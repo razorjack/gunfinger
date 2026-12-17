@@ -187,13 +187,12 @@ The harness gets `--ladder-grid-shifted` beside `--ladder-second-grid`
   registration: the question is whether the product's grid reproduces
   the harness's gain, query by query.
 
+- D8 (09:00). The NAS-scale development runs left out the start build
+  (time): the off path is compared with it at 262 tracks (0780) and by
+  the regression. The NAS-scale regression is left to the merging
+  session (its slot held the panel).
+
 ## Running now
 
-- Renders of the panel done (`work/s136/panel/nas-panel/`, 07:52).
-- The 262-track runs of the pre-review build done (`work/s136/dev262/`;
-  off equals the start build apart from stderr's timing lines; on changes
-  no tracklist). To be run again with the committed build.
-- Review 2 (Codex, the revised merge) and the tests of the changed crates
-  running (08:00). Next: commit, build `s136-a`, then
-  `work/s136/nasdev.sh work/bin/s136-a/gunfinger` and the panel's ladder
-  run with `--ladder-second-grid ... --ladder-grid-shifted`.
+Nothing (09:10). Panel, NAS runs and the 262-track regression done;
+numbers review next, then WORK-DONE.
