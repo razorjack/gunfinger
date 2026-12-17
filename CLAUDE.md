@@ -153,6 +153,10 @@ anything else:
    experiments 0660 and up: the same pooling across a break for the
    ladder, breaks placed at random; `--ladder-lines`,
    `scripts/analysis/matched_pooling.py`);
+   session 127's (`docs/brief-127.md`, `docs/session-127-checklist.md`,
+   experiments 0690 and up: the same plays at 30, 60 and 90 s for both
+   engines; `lengths_seconds`, `--lengths`, `pitch-ride-2pct-throughout`,
+   `scripts/analysis/longer_plays.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
