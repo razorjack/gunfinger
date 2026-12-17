@@ -1069,11 +1069,13 @@ It would carry the engine's confident detections of unresolved files:
 among them a minimix of the played track's EP.
 
 Added 2026-12-17 after sessions 127 and 130 (section 43): these
-advantages were measured on 30 s excerpts. Played 60 s from the same
-renders, the ladder answers every ride and is level or ahead under
-clipping and the blends; only noise at 0 dB keeps the invariant engine
-ahead (44 against 9 of 120; 0691, 0693). The named conditions for a
-second stage therefore reduce to heavy noise.
+advantages were measured on 30 s excerpts. Session 127 repeated them
+for R, quota 40, on 30 s excerpts of 120 other recordings; played 60 s
+from the same renders, the ladder answers every ride and is level
+under clipping and the blends (the equal-level blend 81 against 76,
+an interval spanning zero), and only noise at 0 dB met the registered
+lead (44 against 9 of 120; 0691, 0693). On that evidence the named
+conditions for a second stage reduce to heavy noise.
 
 ## 25. Finer places on new recordings, under the union (session 115)
 
@@ -1318,11 +1320,13 @@ for both engines and cuts placed at random, the ladder leads (364 of
 midpoint breaks is the pooling's.
 
 Added 2026-12-17 after sessions 127 and 130 (section 43): the 69
-damaged answers and the 1,813 of 2,100 above are counts of 30 s
-excerpts. On plays of 60 s the ladder answers every ride itself and is
-level or ahead under clipping and the blends (0691), and on pieces of
-real mixes the two differ by one piece in 161 at 60 s (0721), so a
-first pass of C adds little to whole plays outside heavy noise.
+damaged answers (0613) and the projected 1,813 of 2,100 (0615) above
+are counts of 30 s excerpts. On plays of 60 s R's lead met the
+registered bar only under heavy noise, the ladder answering every ride
+itself (0691), and on pieces of real mixes the two differ by one piece
+in 161 at 60 s (0721), so these counts do not show what a first pass
+of C would add to whole plays; on UnmixDB's short plays inside
+generated mixes R does find more than the ladder (0705).
 
 ## 30. The second record under a blend (session 120)
 
@@ -1806,7 +1810,9 @@ for whole mixes (0724).
 Added 2026-12-17 after session 132 (sections 42 and 43): the 30 s
 lead above is at each engine's own rule. With the ladder at R's count
 of related versions on the shared panels (131 hits in 3 windows) the
-pieces give -1.5 points [-6.0, +2.5], inconclusive (0741).
+pieces give -1.5 points [-6.0, +2.5], inconclusive; with R raised to
+the ladder's count R keeps +8.7, and +3.1 against the ladder at 220
+(0741).
 
 ## 41. The pair, frozen, on every test of the night (session 131)
 
@@ -1893,13 +1899,15 @@ names its experiment, which holds the conditions and the limits.
 
 **What it is.** A second matching engine (ADR 0026), built from two
 papers (Six & Leman 2014, Six 2021): triplets of event points from a
-constant-Q analysis, hashed so that a turntable's change of speed
-leaves the hash alone, and aligned along one line per 10 s window. It
+constant-Q analysis, hashed from quantities that an ideal turntable
+change of speed leaves unchanged, with alignment lines chained across
+10 s windows. It
 runs in the evaluation harness, opt-in, beside the product's engine,
 the ladder, which searches 82 speed rungs with pair hashes (section 28).
 Since 2026-12-17 its research base is R: quota 40 (40 reference
-triplets per second) under the rule A40 or T3-36, that is 80 hits in 3
-windows, or 3 windows of at least 10 hits summing to 72 (0641;
+triplets per second) under the rule A40 or T3-36, that is 80 hits in at
+least 3 windows, or at least 3 windows of at least 10 hits each summing
+to 72 (0641;
 decisions queue, "Decided"). Unless a sentence says otherwise, the
 comparisons are R against the ladder's default matcher on the same
 renders, each under its own confident rule, and a "30 s excerpt" is
@@ -1913,29 +1921,31 @@ clipping (83 against 78), the equal-level blend (47 against 35), the
 blend at -6 dB (108 against 97) and pink noise at 0 dB (18 against 0),
 as 0613 found on other recordings. At 60 s the ladder answers every
 ride, clipping and the -6 dB blend are level, and the equal-level
-blend is the ladder's, 81 against 76; only noise keeps R ahead, 44
-against 9 (+29.2 points [+20.8, +37.5]; 0691). At 90 s R's noise lead
+blend gives the ladder 81 against 76 (an interval spanning zero); only
+noise meets the registered lead, 44 against 9 (+29.2 points [+20.8,
++37.5]; 0691). At 90 s R's noise lead
 grows (75 against 27, +40.0) and the ladder leads the equal-level
 blend (102 against 93, -7.5 [-14.2, -0.8]; 0693). The ladder leads
 under the 1 kHz high-pass and broadcast at every length (at 60 s 120
 against 101 and 119 against 104). On generated mixes whose every play
-rides once, both engines find all 190 plays (0692). The ride, clipping
-and blend leads are leads on 30 s excerpts.
+rides once, both engines find all 190 indexed plays (0692). The ride,
+clipping and blend leads are leads on 30 s excerpts.
 
 **Noise.** The one lead that lasts. On 60 s plays of the same 120
 recordings it begins between +6 and +3 dB of signal over noise: at +6
 dB 114 against 108, at +3 dB 101 against 62, at 0 dB 52 against 8, at
 -3 dB 12 against 0 (0694, descriptive, recordings seen since 0691). How
-often real mixes hold plays this noisy is not measured; no measured mix
-has shown one (decisions queue item 19).
+often real mixes hold plays this noisy is not measured (decisions queue
+item 19).
 
 **30 s, the rule and its cost.** The three development mixes (seen),
 cut into pieces of 10-90 s and searched one at a time at NAS scale: on
 one-track pieces of 30 s R answers 185 of 196 and the ladder 163
 (+11.2 points [+5.0, +18.1], registered as "R the more sensitive"); at
 45 s +2.3 [-1.5, +7.1], inconclusive; at 60 s 161 against 160 of 161;
-at 90 s 130 each; under 30 s neither engine is confident, because both
-rules count 3 windows of 10 s (0721). On every one of the 25 pieces
+at 90 s 130 each; neither engine answers the tested pieces of 10, 15
+and 20 s, because both rules count 3 windows of 10 s and a piece that
+short rarely fills a third (0721). On every one of the 25 pieces
 only R answers, the ladder already holds the right file in 3 windows
 with 91-239 hits against its 240 (0722). The two rules do not cost the
 same: on the shared panels R names a related version on 181 of 419
@@ -1947,29 +1957,35 @@ s lead becomes -2.2 points [-5.8, +1.5] on session 127's panel and
 hits, a rule that names the same 105. What survives both matched points
 is condition-specific: the pitch ride (+55 to +72 points at 30 s) and
 heavy noise (0741). The lowered ladder pays elsewhere: on 8,540 absent
-queries it names 6 unresolved recording-file pairs against R's 3, and,
-read post hoc by file names, one unrelated recording at 138-155 hits,
-above 131; R's rule stands 1.07 times above its own strongest such
-recording (0742). So most of R's 30 s lead outside rides and noise is
-a lower threshold, and on one pair each R's lower threshold looks
-safer on strangers than the ladder's would; neither is a general
+queries it names 6 unresolved recording-file pairs against R's 3. On a
+post hoc reading of file names, the strongest apparently unrelated
+ladder candidate holds 155 hits, above 131 and below 240, while R's T3
+threshold of 72 stands about 7% above its own such candidate, 67
+counted hits (0742). So at R's cost the aggregate 30 s lead is gone
+(the registered comparison is inconclusive), at the ladder's cost it
+shrinks to a few points, and outside rides and noise it is mostly the
+rule's lower threshold; on one candidate each, R's lower threshold
+looks safer on strangers than the ladder's would. Neither is a general
 result.
 
 **Short plays and windows.** In generated mixes of the 262-track
-library the ladder finds short plays R misses: 5 and 0 (0614), 13 and
-1 (0692). They are lost to windows, not hits: the five of 0614 hold
+library the ladder finds short plays the invariant engine misses: 5
+and 0 against C, R with pooling (0614), 13 and 1 against R (0692). They are lost to windows, not hits: the five of 0614 hold
 126-219 raw hits in two windows and no line in a third, at faded edges
 (0701), and with hard cuts the grid's phase alone costs R 85 of 480
 queries at 20 s against the ladder's 46 (0703). A second grid of
 windows moved 5 s turned R's deficit of 8 short plays into a lead of 2
-against a ladder without one (0704). Given to both engines on new
-recordings, it gains 141 of 900 brief plays for the ladder and 136 for
-R with nothing lost and no confident unresolved file on the absent arm,
-and then the ladder finds 63 brief plays R misses and R 2, most of them
-with faded edges (0712). R's lead in 0704 came with the grid; short
-plays with faded edges remain R's weakness. UnmixDB's open half (seen)
-points the other way: on its plays of about 25 s audible (93% last
-22-28 s) R finds 2,795 of 3,542 and the ladder 2,368, gaining 482 and
+against a ladder without one (0704). On a new panel with both engines
+given the grid, it gains 141 of 900 brief plays for the ladder and 136
+for R with nothing lost, no confident unresolved file on the absent
+arm and one unresolved pair with measured shared material per engine
+on the seen relatives arm; with two grids each, the ladder finds 63
+brief plays R misses and R 2, most of them with faded edges (0712).
+0704's mixes were not searched with both engines on two grids, but on
+this panel R's advantage came with the grid, and short plays with faded
+edges remain R's weakness. UnmixDB's open half (seen) points the other
+way: on its plays, 93% of which last 22-28 s without their labelled
+fades, R finds 2,795 of 3,542 and the ladder 2,368, gaining 482 and
 losing 55, mostly under distortion and bass, even 852 against 806 with
 no effect, and neither makes a wrong entry (0705, 0723). That lead was
 not measured at an equal cost (0743), and nothing measured explains why
@@ -1983,19 +1999,24 @@ real mixes we may search, the ladder's pooling has nothing to add, and
 on the shared panels it names other remixes of one record (0671, 0673).
 
 **Broadcast.** The fast compressor of the broadcast chain (20:1, 0.5
-ms attack) costs the answers: alone it takes R from 150 to 119 of 150
-and the ladder to 138; the candidates are lost at their anchors before
-any hash, and a rule low enough to recover them would sit below the
-strongest unrelated detection seen (0702). It is a weakness of the
-event points.
+ms attack) costs most of the answers: alone it takes R from 150 to 119
+and the ladder to 138 (the whole chain: 93 and 129). On 24 other
+recordings the largest measured loss of candidates is at their anchors,
+before any hash, and a rule low enough to recover half of R's 31 linked
+whole-chain misses would sit below the strongest unrelated detection
+seen (0702). It is most likely a weakness of the event points.
 
-**Cost.** On the pieces R's search costs 234 s per hour of audio
-against the ladder's 732 (a third), at 11.3 against 5.3 GB of peak
-memory, with its index built from its store in about 2.5 minutes where
-the ladder loads a saved one in seconds (0723; summed elapsed seconds
-on a shared machine, indicative); session 118 measured 215 against 701
-(0600). Run first to choose the ladder's rungs, it saved too little:
-the cascade cost 75.8% of the ladder (0603, 0605).
+**Cost.** On the NAS-scale pieces R's analysis and search cost 234 s
+per hour of audio against the ladder's 732 (a third; summed elapsed
+seconds per piece on a shared machine, indicative), at 11.3 against 5.3
+GB of peak memory, with its index built from its store in about 2.5
+minutes where the ladder loads a saved one in seconds (0723). Session
+118 measured search CPU on the whole development scans: 215 s for quota
+40, then under the union, against 701 (0600). On the three whole scans
+of tonight, which include each engine's index preparation, R used 2,273
+CPU seconds and the ladder 1,604 (0735). Run first to choose the
+ladder's rungs, quota 40 saved too little: the registered charge was
+75.8% of the ladder's at NAS scale, version 1's 61% (0603, 0605).
 
 **The new front end.** Refined places on pooled-3 analyses (the pair,
 sections 31, 33 and 36) keep R's rule, since they name no more related
@@ -2003,9 +2024,13 @@ versions on the seen shared panels (175 of 419 against 181; 0680). On
 200 new recordings at NAS scale they answered 1,854 of 2,200 present
 30 s excerpts against R's 1,704, +75 under the high-pass (82 to 157 of
 200) and +74 under other damage, with no new recording-file pair on
-the absent arm (0682); the analysis costs about three times version
-0's (0683). Frozen and run on the night's other tests (0730-0735), the
-pair leads the ladder at 60 s under heavy noise only (49 against 9),
+the absent arm; on the relatives arm, inconclusive with 23 clusters,
+one unresolved pair was added and one dropped (0682), and on seen
+recordings the same rule added two (0680). Its analysis costs about
+three times version 0's in a single-thread synthetic probe (0654,
+0683). Frozen and run on the night's other tests (0730-0735), the pair
+leads the ladder at 60 s on one of six registered conditions, heavy
+noise (49 against 9),
 meets the registered criterion for closing R's high-pass deficit (118
 against 120; R 101) but not broadcast's (108 against 119), is level
 with R on the real pieces (182 against 185 of 196) and finds 127 of
@@ -2019,9 +2044,10 @@ plays with faded edges, once both engines have the same windows (0712);
 not the source of the gain across breaks (0663); not robust to fast
 compression (0702, 0731); not a cheap first pass for the ladder (0605);
 not a recogniser of a few seconds, since neither engine's rule answers
-under 30 s (0721, 0724). It names more related versions than the
+the tested standalone pieces of 10-20 s (0721, 0724). It names more related versions than the
 ladder at their own rules (181 against 105 of 419 shared queries; 0641,
-0542), a VIP of the played track on three 90 s plays (0693), and on
+0542), a file labelled as the played title's VIP, unresolved, on three
+90 s plays (0693), and on
 real pieces a documented relative and adjacent tracks where the ladder
 named none (0722). On the absent arms of sessions 109, 119, 124 and
 127 each engine at its own rule names 3 unresolved recording-file
@@ -2031,13 +2057,16 @@ unrelated recording (0742).
 **Sentences of the record that read too strongly now.** Section 24 and
 the roadmap's session 114 line, which read the 30 s advantages under a
 ride, noise and blends as the case for a second stage behind the
-ladder: at 60 s only noise remains (0691). Section 29's 69 damaged
-answers and the 1,813 of 2,100 for C first and the ladder after, and
-the status entries of sessions 116 and 119 (2026-12-16): counts of 30 s
-excerpts. Section 40 and 0724, which call R the better choice for
-pieces of about 30 s: at an equal cost in related versions the
-difference is inconclusive (0741). 0704's lead of R+2 over the ladder,
-which reverses once both have the grid (0712; section 39 says so).
+ladder: session 127 repeated them for R on 30 s excerpts of other
+recordings, and at 60 s only noise met the registered lead (0691).
+Section 29's 69 damaged answers (0613) and the projected 1,813 of
+2,100 for C first and the ladder after (0615), and the status entries
+of sessions 116 and 119 (2026-12-16): counts of 30 s excerpts. Section 40 and 0724, which call R the better choice for
+pieces of about 30 s: with the ladder at R's cost in related versions
+the difference is inconclusive, and with R at the ladder's cost it
+shrinks to +8.7 points, +3.1 against the ladder at 220 (0741). 0704's
+lead of R+2 over the ladder, which on a new panel reverses once both
+have the grid (0712; section 39 says so).
 Dated notes point here from each (0613, 0618 and 0721 carry session
 132's).
 

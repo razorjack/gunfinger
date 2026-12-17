@@ -18,4 +18,4 @@
 
 **Not shown:** any effect beyond these three mixes of one style; whole plays shorter than 30 s inside real mixes (a piece of 30 s inside a long track is not a short play); whether the ladder's 30 s misses would be safe to answer at a lower threshold.
 
-**Note (2026-12-17, session 133).** "R is the better choice" above is at each engine's own rule. At an equal count of related versions named (the ladder at 131 hits in 3 windows), the 30 s pieces give the ladder 188 and R 185, -1.5 points [-6.0, +2.5] (0741); design note 43.
+**Note (2026-12-17, session 133).** "R is the better choice" above is at each engine's own rule. At an equal count of related versions named (the ladder at 131 hits in 3 windows), the 30 s pieces give the ladder 188 and R 185, -1.5 points [-6.0, +2.5], inconclusive; with R raised to the ladder's count R keeps +8.7 [+2.3, +15.5], and +3.1 against the ladder at 220 (0741); design note 43.

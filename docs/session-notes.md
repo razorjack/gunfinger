@@ -7618,7 +7618,7 @@ own. Branch `s133-merge` from master at `e278355`. Design note 43.
 - **Reviews** (Codex `gpt-6.2-sol`, high, read-only): review 1 of the
   first five merges (no code finding; trailing blank lines fixed), review
   2 of the last three (three findings taken, D6), review 3 of the final
-  text (D7).
+  text (D8).
 - **Checks.** On the five first branches (`ad112d3`, build
   `work/bin/s133-five`): `scripts/check.sh` exit 0 (`work/s133/logs/five-check.log`);
   `regress listening-2026-12-15-linux --strict` and

@@ -1171,8 +1171,8 @@ notes "Session 116"; experiments 0580-0583. On branch
   changed.
 - Added 2026-12-17: with the same pooling for the ladder and cuts
   placed at random, the ladder leads across breaks (364 of 400
-  against 245; 0662-0663); the counts above are of 30 s excerpts
-  (design note 43).
+  against 245; 0662-0663); the recovery counts above are from 30 s
+  excerpts (design note 43).
 
 ## 2026-12-16: session 117, which triplets the reference keeps, under equalisers and filters
 
@@ -1256,8 +1256,8 @@ notes "Session 119"; experiments 0610-0616. On branch
   breaks against 245; 0662-0663), so the +215 on the midpoint breaks
   above is the pooling's.
 - Added 2026-12-17 after sessions 127 and 130: the damaged leads above
-  are on 30 s excerpts; on plays of 60 s only noise at 0 dB keeps the
-  invariant engine ahead (0691), and on pieces of real mixes the
+  are on 30 s excerpts; on plays of 60 s only noise at 0 dB met the
+  registered lead (0691), and on pieces of real mixes the
   engines differ by one piece in 161 at 60 s (0721). Design note 43.
 
 ## 2026-12-16: session 120, the second record under a blend
@@ -1584,16 +1584,20 @@ Brief `docs/brief-133.md`, checklist `docs/session-133-checklist.md`,
 notes "Session 133". On branch `s133-merge`.
 
 - Sessions 125-132 merged, each with formatting, clippy and its crate's
-  tests; the full checks and both strict regressions equal to their
-  baselines apart from timing (notes "Session 133").
+  tests. On the first five branches (`ad112d3`) `scripts/check.sh`
+  passed and both strict regressions were equal to their baselines
+  apart from timing; the final state's checks are in the notes
+  "Session 133".
 - The query ledger lists 5,488 exposed clusters (4,493 before; sessions
   126, 127 and 129 drew new recordings).
 - Design note 43 reads the record for a reader who knows none of it: the
-  invariant engine's lasting lead over the ladder is heavy noise on
-  plays of a minute or more (0691, 0693, 0694); its other leads are on
-  30 s excerpts and mostly come from a rule that names more related
-  versions (0741); given the same second grid the ladder finds more
-  short plays (0712); its search costs a third of the ladder's (0723).
+  invariant engine's lead over the ladder on plays of a minute or more
+  is heavy noise (0691, 0693, 0694). Most of its gains on the controlled
+  panels were at 30 s and mostly come from a rule that names more
+  related versions (0741); UnmixDB also showed a gain on short plays
+  inside generated mixes, at the engines' own rules (0705). Given the
+  same second grid the ladder finds more short plays (0712). On the
+  NAS-scale pieces its search costs a third of the ladder's (0723).
   Dated notes point to it from the older summaries.
 - The decisions queue states the night's evidence once per item, with
   one recommendation each. No default changed.

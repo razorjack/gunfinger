@@ -117,3 +117,18 @@ Your final message: what was merged, the checks, the page's conclusions in five 
   last if its WORK-DONE is there by 09:15; keep `work/s129/` and
   `work/s130/` until 134 ends, and session 131's copied renders; do not
   wait for 135.
+- **D8 (07:45).** Review 3 (Codex `gpt-6.2-sol`, high) of the final
+  text: no number differed from its experiment and no merged entry was
+  lost; sixteen findings on scope and wording. Taken (1-15): the
+  UnmixDB exception stated wherever the page, the status, the roadmap
+  and items 12 and 19 speak of whole plays; "under 30 s" narrowed to the
+  tested standalone pieces of 10-20 s; both matched points of 0741
+  given wherever one is; session 127's evidence attributed to R on its
+  own panel in the pointers of section 24 and the roadmap; 0614's 5
+  and 0 attributed to C; 0712's reversal scoped to its panel; the
+  broadcast, cost, stranger and pair paragraphs scoped to their
+  experiments; the opening's rule stated with "at least 3 windows";
+  items 5 and 7 give the evidence before one recommendation, item 12
+  records 131's endorsement as history, item 1 and item 19's noise
+  projection scoped. Not taken (16): the page keeps a number per claim
+  with its experiment, as the session's file asks.

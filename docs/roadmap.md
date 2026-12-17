@@ -396,8 +396,9 @@ Each session takes the first item it can do without a pending decision.
     the range against the ladder's 4 (4 shared), in 3 clusters. The
     record supports a second stage for named conditions, untested
     (design note 24).
-    2026-12-17: on 30 s excerpts; at 60 s only the noise lead
-    remains (0691, design note 43).
+    2026-12-17: on 30 s excerpts; session 127 repeated them for R,
+    and at 60 s only noise met the registered lead (0691, design
+    note 43).
     *Session 115 (0570-0574):* refined event points registered again
     on 500 new recordings under the union at quota 40: +97 damaged
     answers (+91 at the half-bin speed), no clean loss, no new related
@@ -462,7 +463,7 @@ Each session takes the first item it can do without a pending decision.
     both engines the ladder leads across breaks (364 of 400 against 245;
     0662-0663), so the +215 is the pooling's.
     2026-12-17: the damaged leads are on 30 s excerpts; at 60 s the
-    ladder answers every ride and is level or ahead under clipping and
+    ladder answers every ride and is level under clipping and the
     blends (0691, design note 43).
     *Session 120 (0620-0623):* a second pass that takes a confident
     detection's stored event points out of the query and forms the
@@ -591,10 +592,11 @@ Each session takes the first item it can do without a pending decision.
     ladder names, read post hoc by names, an unrelated recording above
     its rule (design note 42; decisions queue item 20).
     *Session 133:* the night's branches merged; design note 43 says
-    where the engine stands: a lasting lead under heavy noise only, the
-    other leads on 30 s excerpts and mostly the rule's cost in related
-    versions, short plays with faded edges still a weakness, a search a
-    third of the ladder's.
+    where the engine stands: a lead on plays of a minute under heavy
+    noise only; most gains on the controlled panels at 30 s, mostly the
+    rule's cost in related versions; a gain on UnmixDB's short plays at
+    the engines' own rules; short plays with faded edges still a
+    weakness; on the NAS-scale pieces a search a third of the ladder's.
     Next: the user's decision on the engine's future (decisions queue
     item 19); the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session

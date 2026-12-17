@@ -57,7 +57,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   product would need the second search, the union of both grids'
   detections and, for mixes, plays merged across grids (0713). With
   hard cuts the grid's phase alone costs the ladder 46 of 480 queries
-  at 20 s and nothing from 30 s on (0703). Not yet
+  at 20 s and nothing at the tested 30 and 40 s (0703). Not yet
   measured: the fair shared-material test (F of 0146-0148), where
   B(15) failed on passages placed on a window border; a moved grid
   probably gives those passages the same third window (an inference).
@@ -178,17 +178,17 @@ external review (`docs/research/2026-11-05-external-review.md`).
   calibration register's rule says to keep the confident threshold
   about twice the strongest false candidate; that candidate is 282 hits
   and the threshold is 240. At 262 tracks the bar holds (0 accepted).
+- *2026-12-17 (session 132, 0742):* on 8,540
+  absent queries at NAS scale (sessions 109, 119, 124 and 127) the
+  ladder at 240 names 3 unresolved recording-file pairs, none of them an
+  unrelated recording by a post hoc reading of file names; the strongest
+  unrelated one by that reading holds 155 hits, below 240. A second level below 240
+  is item 20.
 - **Recommendation.** Keep the threshold: raising it to about 564 would
   cost brief plays and still not separate long passages that are truly
   shared. Record that the zero-wrong bar is met at 262 tracks and that
   the 7 NAS detections are a known failure kept visible in every
   baseline, and change the register's "If it moves" text to say so.
-- *2026-12-17 (session 132, 0742; the recommendation stands):* on 8,540
-  absent queries at NAS scale (sessions 109, 119, 124 and 127) the
-  ladder at 240 names 3 unresolved recording-file pairs, none of them an
-  unrelated recording by a post hoc reading of file names; the strongest
-  unrelated one by that reading holds 155 hits. A second level below 240
-  is item 20.
 
 ### 6. Real mixes for development and a new held-out set
 
@@ -221,19 +221,21 @@ external review (`docs/research/2026-11-05-external-review.md`).
   recount matched the second pass within 5% for 85% of played
   detections (validity line 90%). No candidate statistic is left in the
   queue.
-- **Recommendation.** If the user confirms this view, the roadmap's "A
+- *2026-12-17 (sessions 125, 131 and 132):*
+  tonight's errors on shared material were related versions: the
+  ladder's pooling named other remixes of one record (0673), and the
+  invariant engine names a related version on 181 of 419 shared queries
+  against the ladder's 105 (0641, 0542). With the ladder lowered to that
+  engine's count, the engine's 30 s lead on session 127's panel becomes
+  inconclusive (-2.2 points [-5.8, +1.5]); with the engine raised to the
+  ladder's count it shrinks to +5.1 (0741). The price of a related
+  version named therefore decides comparisons between engines and any
+  second level for the ladder (item 20).
+- **Recommendation** (unchanged on 2026-12-17). If the user confirms this view, the roadmap's "A
   confidence statistic for shared material" becomes "presentation of
   shared passages" (for example marking a confident play whose file
   shares its passage with another library file), and the statistic work
   stops.
-- *2026-12-17 (sessions 125, 131 and 132; the recommendation stands):*
-  tonight's errors on shared material were related versions: the
-  ladder's pooling named other remixes of one record (0673), and the
-  invariant engine names a related version on 181 of 419 shared queries
-  against the ladder's 105 (0641, 0542). Compared at an equal count of
-  related versions, most of that engine's 30 s lead goes (0741), so the
-  price of a related version named decides comparisons between engines
-  and any second level for the ladder (item 20).
 
 ### 8. Diagnostic code kept after a negative result
 
@@ -459,16 +461,19 @@ external review (`docs/research/2026-11-05-external-review.md`).
   pieces and whole mixes and adds 40 plays on UnmixDB, naming one unresolved VIP pair (as R) and documented
   relatives. It improves R where R is useful (short damaged audio) and
   used about twice R's CPU in the generated-mix and UnmixDB runs.
-  The recommendation of session 126 stands for research; nothing
-  tonight argues for a default or a product use.
+  Session 131 found that session 126's recommendation held for
+  research and that nothing that night argued for a default or a
+  product use.
 - **Recommendation (2026-12-17, session 133; design note 43).** Decide
   item 19 first, since a default version matters only if the engine
   stays a product candidate. For research, make the pair's points the
   research base's (R on `peaks-nas-pooled-3-refined`, opt-in). Adopt
   quota 40, with the pair's points, as the engine's next default version
-  only if item 19 keeps the engine as a candidate beside the ladder; no
-  test tonight showed it adding whole plays to the ladder's outside heavy
-  noise (0691, 0721, 0731, 0741).
+  only if item 19 keeps the engine as a candidate beside the ladder.
+  Tonight it added plays of a minute to the ladder's only under heavy
+  noise (0691, 0721, 0731); it found more of UnmixDB's short plays
+  inside generated mixes at the engines' own rules (0705), not measured
+  at an equal cost.
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 
@@ -750,14 +755,14 @@ external review (`docs/research/2026-11-05-external-review.md`).
   answers every ride (120 of 120) and is level under clipping and the
   blend at -6 dB and ahead under the equal-level blend, high-pass and
   broadcast. On generated mixes whose every play rides, both engines
-  find all 190 plays; on short plays the ladder finds 13 that R misses
+  find all 190 indexed plays; on short plays the ladder finds 13 that R misses
   and R 1 (0692, as 0614). R's search took about half the ladder's time
   on the same queries and twice its memory (indicative).
 - **The night's other evidence** (sessions 128-132; design note 43
   reads it whole). On one-track pieces of 30 s cut from the three seen
-  development mixes R answers 185 of 196 and the ladder 163; from 60 s
-  the two differ by one piece, and neither is confident under 30 s
-  (0721). At an equal count of related versions named, with the ladder
+  development mixes R answers 185 of 196 and the ladder 163; at 60 s
+  the two differ by one piece and at 90 s they tie, and neither answers
+  the tested pieces of 10-20 s (0721). At an equal count of related versions named, with the ladder
   at 131 hits, that lead becomes -1.5 points [-6.0, +2.5], and on
   session 127's panel at 30 s -2.2 [-5.8, +1.5]; only the ride and
   heavy noise survive both matched points (0741). Given the same second
@@ -770,9 +775,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   at about twice the memory (0723; indicative).
 - **What it would pay for.** Plays under noise within about 3 dB of the
   music's level (R's lead begins between +6 and +3 dB of signal over
-  noise, 0694): R adds about 29% of such plays at 60 s (35 of 120 net),
-  so a mix would need about three such plays an hour for R to add one
-  play an hour. No measured mix shows such plays: on the three
+  noise, 0694): R adds about 29% of such plays at 60 s (35 of 120 net,
+  the 0 dB panel; 0694's descriptive levels give +32.5 points at +3 dB
+  and +5.0 at +6 dB), so, if real plays behaved like these synthetic
+  excerpts, a mix would need about three such plays an hour for R to add
+  one play an hour. No measured mix shows such plays: on the three
   development mixes and on 80 fresh generated mixes (0614, 0692) R
   found one play the ladder missed, a short one without noise.
 - **Recommendation** (session 127's, confirmed by the night's other
@@ -780,8 +787,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   record and stop developing it as a product engine, unless the user
   has mixes with plays under heavy noise (crowd recordings, worn
   tapes) that the ladder misses; those would be the test to run. Its
-  lower search cost is no case by itself: over whole mixes the ladder
-  answers as often, with its saved index and calibration (0724, 0735).
+  lower search cost on the pieces is no case by itself: on the
+  development mixes and the 262-track generated mixes the ladder answers
+  as often or more, with its saved index and calibration (0724, 0735);
+  UnmixDB's short plays, where R finds more at its own rule (0705), are
+  the exception not yet measured at an equal cost.
 
 ### 20. A second, lower confidence level for the ladder (since 2026-12-17)
 
