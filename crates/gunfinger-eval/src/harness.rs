@@ -185,7 +185,9 @@ pub struct SearchOptions {
     /// With scan (the ladder, without --verify): search the mix after
     /// SECONDS of silence and move every detection back by them, so that
     /// the ladder's windows fall that much earlier on the mix
-    /// (`ladder_grid.rs`, brief 129). Run it in a scratch work directory.
+    /// (`ladder_grid.rs`, brief 129). Not with --ladder-lines, whose query
+    /// times would include the leading silence. Run it in a scratch work
+    /// directory.
     #[arg(long, global = true, value_name = "SECONDS")]
     pub scan_lead: Option<f64>,
     /// Where --chain-windows applies: search each query's windows of 10 s

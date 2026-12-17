@@ -551,6 +551,11 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                 "--ladder-second-grid needs invariant-nas panel with --ladder-index",
             ));
         }
+        if harness.search.ladder_lines == harness.search.ladder_second_grid {
+            return Err(String::from(
+                "--ladder-lines and --ladder-second-grid write two files: give them different paths",
+            ));
+        }
     }
     if harness.search.scan_lead.is_some()
         && (!matches!(command, Command::Scan(_))
@@ -559,7 +564,7 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             || harness.search.ladder_lines.is_some())
     {
         return Err(String::from(
-            "--scan-lead needs scan with the ladder, without --verify and without --ladder-lines (its lines would be in the led time)",
+            "--scan-lead needs scan with the ladder, without --verify and without --ladder-lines (the lines' query times would include the leading silence)",
         ));
     }
     if harness.search.pool_breaks {
