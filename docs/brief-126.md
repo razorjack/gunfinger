@@ -155,6 +155,16 @@ Your final message: the derived rules and what set them, each bar, the table by 
   that P2 fails B4 on +2 unresolved pairs at k = 0; the procedure of the
   session's file stands and the rule is not moved on that reading.
 
+- **D10 (04:15).** The renders took 17:34 (10 jobs). The registered R
+  search started at 04:01 and P2 at 04:08, when a slot freed, while P3's
+  seen pilot still ran until 04:13: for five minutes three NAS-scale runs
+  of this session ran at once, one over the two the common rules allow.
+  P3's pilot (seen) scored at the frozen rules: P2 +110 present (B1-B3,
+  B5, B6 hold; B4 +2 -0), P3 +49 (B1's interval [-2, 24], B4 +3 -0, and
+  B6 one stranger: Asend - Intelone against Funki Porcini - King
+  Ashabanapal (Dillinja RMX)); `work/s126/pilot/score/frozen-rules.txt`.
+  Nothing in the registration changes on it.
+
 ## Running now (03:47)
 
 - tmux `s126-render` (`work/s126/panel.sh render 10`, log
