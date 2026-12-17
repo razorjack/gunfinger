@@ -282,7 +282,21 @@ Your final message: the null on two grids, the bars, the table by length and sur
   absolute count is reported beside). The panel (seed 2291) was drawn
   at 04:50 before any search of it. Registration 0711 is committed
   before `panel.sh` starts.
-- **Running now (06:55).** Nothing. The panel's runs ended at 06:32
-  (0712), the development scans at 06:48 (0713) and the regression at
-  06:37 (equal), all with exit 0. Left: the numbers review, the final
-  checks and `WORK-DONE`.
+- **D10, the numbers review (07:05).** Codex `gpt-6.2-sol` (high)
+  recomputed every score from the saved reports and traces, checked
+  the five registered digests and that `ae0c79f` (05:00:58) preceded
+  the scored search (05:07:10). Every finding taken: distinct
+  recordings for the pilot's gains (14, 16) and for 0712's one-sided
+  comparison (88, 30); the added (d) pairs described as unresolved
+  pairs with measured shared material, their query counts (3 and 1)
+  apart from all added query-file pairs (6 and 9); the files behind the
+  relatives arm's maxima; B(15)'s definition here (240 hits over a 15 s
+  query span) and its 20 s difference (7 faded plays); "no stranger"
+  as no confident group (d) detection on the absent arm; R's lead in
+  0704 tied to its own data; the frame phase as plausible; the
+  headroom of 0713 scoped to the referenced lines. In 0711, after the
+  runs, only a description changed: the relatives arm's "documented"
+  relatives are "known" ones (a verdict or measured shared material);
+  no bar or number changed.
+- **Done (07:10).** Every run ended with exit 0; the documents and the
+  numbers review are committed; `WORK-DONE` holds the branch's head.

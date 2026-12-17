@@ -10,5 +10,5 @@
 - [x] Development mixes with both engines and the second grid (seen)
 - [x] Experiments 0712 and 0713, each before the next
 - [x] Documents: design note section 39, roadmap, session notes, status, decisions queue item 1
-- [ ] Numbers review; fmt, clippy, tests of `gunfinger-eval`; `regress listening-2026-12-15-linux --strict`
-- [ ] WORK-DONE
+- [x] Numbers review (Codex `gpt-6.2-sol`, high; every finding taken, D10); fmt, clippy, the 605 tests of `gunfinger-eval`; `regress listening-2026-12-15-linux --strict` equal
+- [x] WORK-DONE
