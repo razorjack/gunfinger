@@ -164,3 +164,21 @@ Your final message: the number of recordings, the tail for each system, the stro
   measured passage is looked up against the partner's cluster as well.
   The blend's bounds are binomial readings only: adjacent blends share a
   recording.
+- **D11, jobs by load.** The searches started at 07:27 with 20 and 12
+  jobs while session 133's checks held the load at 75-85, above the
+  night's limit of 30 for more than 8 jobs. They were stopped within a
+  minute and restarted at 07:28 with the job count chosen as each run
+  starts (8 when the load is 30 or more). The killed runs had written
+  nothing (their three line files were empty and were removed, since the
+  harness never overwrites one). Job counts do not change detections.
+
+## Running now (07:28)
+
+`work/s135/searches.sh` in tmux session `s135-search`: two queues, the
+ladder and R, over chunks c1-c6 (control, then blend), each run in a NAS
+slot. Log of the queue: `work/s135/logs/queue.log`; each run's log
+`work/s135/logs/{ladder,r}-s135-panel-seed-2351-cN-{control,blend}.log`
+(ends in `exit 0`). Outputs under `work/s135/panel/` (reports, `chains/`,
+`lines/`). To stop after the current chunk: `touch work/s135/STOP`.
+Score with `work/s135/score.sh WORKDIR panel 2351 OUT K`, K the chunks
+both engines finished.
