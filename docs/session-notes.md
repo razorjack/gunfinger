@@ -152,6 +152,7 @@ that holds it.
 - "Session 129" (2026-12-17): a second grid of windows for both engines, registered on new recordings; both pass; the ladder leads on short plays once both have it. `this file`
 - "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
 - "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's aggregate 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names, by a post hoc reading of names, an unrelated recording on the absent arms. `this file`
+- "Session 135" (2026-12-17): the strongest stranger on 3,000 new absent recordings for both engines and their second grids: no room for a second ladder level near 131-160; the ladder's strongest apparently unrelated file at 216-230 hits, R's rule crossed once. `this file`
 
 ## Session 70
 
@@ -7280,3 +7281,66 @@ D1-D6), checklist `docs/session-132-checklist.md`, experiments
 1. Decisions queue item 20 (a second ladder level) waits for the user.
 2. If the ladder's per-window lines are wanted, they must be saved on
    the shared panels and on an answer material in the same run.
+
+## Session 135
+
+Brief `docs/brief-135.md` (the session's file verbatim, decisions
+D1-D11), checklist `docs/session-135-checklist.md`, experiments
+0770-0773, design note section 45; the night's rules are in
+`work/night-2026-12-17/common.md`. On branch `s135-stranger-tail` from
+`s129-second-grid-both` at `81204af`, with `s132-equal-cost` merged
+first (`67efc56`). Registration 0770 committed in `1f7decc` before any
+scored search. The searches ran 07:28-08:42 beside session 133's checks
+(load 22-155): every time is indicative.
+
+- **Code.** `scripts/analysis/stranger_tail.py` (`draw`, `score`) and
+  `test_stranger_tail.py` (20 tests). No Rust change; the searches used
+  build `s129-a` (`77797c4`). No regression was needed.
+- **Reviews.** Codex `gpt-6.2-sol` at high effort: review 1 of the
+  scorer, tests, scripts and 0770 before `1f7decc` (every finding taken:
+  brief D10); review 2, the numbers of 0771-0773 against the scores,
+  before the final commit (see the commit that follows it).
+- **Data** (main checkout, `work/s135/`): the ledger of tonight
+  (`ledger/`, SHA-256 `a3c5e515...`), panels (`panels/`: pilot seed 2350,
+  panel seed 2351 in 6 chunks), `pilot/` and `panel/` (reports, chains,
+  break lines, the ladder's grid lines; renders deleted at the end),
+  `score.json`, `score-trial.json`, `pilot-score.json`, the scripts
+  (`chunk.sh`, `render.sh`, `searches.sh`, `score.sh`,
+  `registered-scripts.txt`) and `logs/`. To rescore: `sh
+  work/s135/score.sh $PWD/work/s135/panel panel 2351 OUT 6` (about 20
+  s).
+- **Result.** On control, group (d2) detections (no shared artist or
+  title) on 7 recordings of 3,000 at the ladder's 100 hits, 5 at 131 and
+  155, 4 at 200, 1 at 240 (second grid: 8, 6, 5, 4, 2); R 3 at its rule
+  (both grids). No group (c) detection; nothing in (d2) at 100 or R's 48
+  on the 996 blends. Read by name: the two (d2) recordings at 240 are
+  plausibly the same material; the strongest apparently unrelated file
+  is at 216 hits (230 with the second grid) for the ladder and level 79
+  for R. The registered criterion for a second ladder level fails at
+  131, 155 and 200; R's rule does not keep its margin. The trial files
+  change nothing.
+- **Not done.** P2 on the same renders (time went to the size of the
+  panel); damaged conditions; plays.
+- **New recordings exposed:** the 3,000 clusters of the panel files
+  `work/s135/panels/s135-panel-seed-2351-c*.json` (each played; 996 also
+  as blend partners). Seeds 2350-2351 used, 2352-2359 not. The merging
+  session extends the ledger.
+
+### Questions for listening (none answered by agents)
+
+The ten pairs of 0772, with paths and times there; first Undercover
+Business - Opera against Cyba Space - I Bless The Day (Ray Keith Remix)
+(ladder 230 hits) and Chatter B - In To Sound against Sumone - Edge Of
+The Solar System (R level 79).
+
+### Handoff
+
+1. Decisions queue items 1 and 20 hold the evidence; no rule changed.
+2. A defect of the name rule found after the results: an invisible
+   left-to-right mark before a dash hides an artist (Mode-M - Harm). The
+   registered reading keeps that pair in (d2); a later use of
+   `name_link` should strip such marks first.
+3. If a later session wants the damage conditions on the same scale,
+   the renders are deleted but the panel files and draw are kept; a
+   chunk of 500 takes about 10 minutes for the ladder at 20 jobs on a
+   quiet machine (indicative).

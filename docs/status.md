@@ -1502,3 +1502,23 @@ No search: saved reports only (`scripts/analysis/equal_cost.py`).
 - A second, lower ladder level is written up as decisions queue item 20
   (no change recommended now). Dated notes in 0613, 0618, 0721 and
   design note 42 (0743).
+
+## 2026-12-17: session 135, the strongest stranger on 3,000 new absent recordings
+
+Brief `docs/brief-135.md`, checklist `docs/session-135-checklist.md`,
+notes "Session 135"; experiments 0770-0773. On branch
+`s135-stranger-tail`. Script `scripts/analysis/stranger_tail.py`; no
+crate changed.
+
+- 3,000 recordings never exposed, each left out of the index with its
+  cluster; one intact 30 s excerpt each, 996 also blended; the ladder
+  and R with and without their second grids (0770, registered).
+- Files sharing no artist or title with the query (d2): 7 recordings at
+  the ladder's 100 hits, 5 at 131-155, 1 at 240 (2 with the second
+  grid); R 3 at its rule (0771). Read by name, the strongest apparently
+  unrelated file is at 216-230 hits for the ladder and level 79 for R
+  (0772).
+- No room for a second ladder level near 131-160 (queue item 20); 240
+  stands about 1.1 times above that file, not twice; the second grid
+  adds one recording to each ladder level (queue item 1) (0773).
+

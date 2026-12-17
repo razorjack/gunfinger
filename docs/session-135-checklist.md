@@ -7,8 +7,8 @@
 - [x] Draw (seed 2351, 3,000 recordings, 6 chunks) and renders
 - [x] `stranger_tail.py` and its tests
 - [x] Brief, registration 0770, review (Codex `gpt-6.2-sol`, high), commit
-- [ ] Searches: the ladder and R, chunk by chunk, both grids
-- [ ] Score (frozen snapshot, trial reading); read the (d2) pairs by names
-- [ ] Experiments 0771-0773; numbers review
-- [ ] Design note 45, roadmap, notes "Session 135", status, decisions queue items 1 and 20, CLAUDE.md item 16
+- [x] Searches: the ladder and R, chunk by chunk, both grids
+- [x] Score (frozen snapshot, trial reading); read the (d2) pairs by names
+- [x] Experiments 0771-0773; numbers review
+- [x] Design note 45, roadmap, notes "Session 135", status, decisions queue items 1 and 20, CLAUDE.md item 16
 - [ ] fmt, clippy, tests of changed crates (none changed); WORK-DONE

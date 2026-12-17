@@ -552,6 +552,14 @@ Each session takes the first item it can do without a pending decision.
     and heavy noise survive both points. On the absent arms the lowered
     ladder names, read post hoc by names, an unrelated recording above
     its rule (design note 42; decisions queue item 20).
+    *Session 135 (0770-0773):* 3,000 new recordings left out of the
+    index, one 30 s control excerpt each (996 also blended), both
+    engines with and without their second grids: group (d2) detections
+    on 7 recordings at the ladder's 100 hits, 5 at 131-155, 1 at 240 (2
+    with the second grid), R 3 at its rule. Read by name, the strongest
+    apparently unrelated file is at 216 hits (230 with the second grid)
+    for the ladder and level 79 for R: no room for a second ladder level
+    near 131-160, and R's rule is crossed once (design note 45).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,
