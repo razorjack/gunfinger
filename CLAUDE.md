@@ -167,7 +167,11 @@ anything else:
    `invariant-nas pieces`, `scripts/analysis/mix_pieces.py`), session
    132's (`docs/brief-132.md`, `docs/session-132-checklist.md`,
    experiments 0740 and up: the two engines at an equal count of related
-   versions named; `scripts/analysis/equal_cost.py`);
+   versions named; `scripts/analysis/equal_cost.py`), session 135's
+   (`docs/brief-135.md`, `docs/session-135-checklist.md`, experiments
+   0770 and up: the strongest unrelated file on 3,000 new absent
+   recordings for both engines and their second grids;
+   `scripts/analysis/stranger_tail.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
