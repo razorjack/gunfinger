@@ -159,3 +159,10 @@ Your final message: the primary answer, the one table, the errors, and the judgm
 
 - 05:35: tmux `s131-nasq` runs `work/s131/nas.sh` (panel 30-60 s, 90 s, the scans, then the pieces after session 130's "runs done"; log `work/s131/logs/queue.log`, one log per step). tmux `s131-smallq` runs `work/s131/small.sh` (mixes, then UnmixDB). Both skip a step whose log ends in `exit 0`.
 - 05:45: the scorer's review runs (Codex `gpt-6.2-sol`, high).
+- 06:05: scorer committed (`571ce19`). Generated mixes scored
+  (`work/s131/score-mixes.sh`, `work/s131/score/mixes-*`). The panel's
+  30 and 60 s run ended at 06:04 and is scored as an interim reading
+  (`work/s131/score-panel.sh`, `--partial`, `work/s131/score/panel-30-60.txt`):
+  the primary cells are complete there. The 90 s run is queued, UnmixDB
+  runs; then the scans and the pieces (`nas.sh`). Final panel score with
+  `score-panel.sh` once the 90 s reports of all three exist.
