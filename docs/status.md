@@ -1494,6 +1494,30 @@ notes "Session 128"; experiments 0700-0705. On branch `s128-first-loss`.
   panel conditions and `event-survival --broadcast-parts` damages. No
   default changed.
 
+## 2026-12-17: session 129, a second grid of windows for both engines
+
+Brief `docs/brief-129.md`, checklist `docs/session-129-checklist.md`,
+notes "Session 129"; experiments 0710-0713. On branch
+`s129-second-grid-both`.
+
+- The ladder gets a second grid of windows in the harness by a 5 s
+  silent lead (`--ladder-second-grid` in the NAS panel, `--scan-lead`
+  for `scan`); the panel plays brief plays between two passages of a
+  recording the index leaves out, cut or faded (`amid<n>s-cut`,
+  `amid<n>s-fade`). No default changed; `regress
+  listening-2026-12-15-linux --strict` equal.
+- Registered on new recordings at NAS scale (0711, 0712): both engines'
+  second grids pass every bar: +141 of 900 brief plays for the ladder,
+  +136 for R, nothing lost, no confident group (d) detection on the
+  absent arm, one unresolved pair each on seen recordings (measured
+  shared material). Given the same grid the ladder finds 63 brief plays
+  R misses and R 2; R's lead in 0704 came with the grid, and faded short
+  plays remain R's weakness.
+- The development mixes (seen, 0713): nothing added or lost for either
+  engine; all 40 referenced lines were found already.
+- Decisions queue item 1 gains the second grid as a third answer beside
+  B(15) and A(20); the shared-material test of it is the next step.
+
 ## 2026-12-17: session 130, seconds of a real mix each engine needs
 
 Brief `docs/brief-130.md`, checklist `docs/session-130-checklist.md`,

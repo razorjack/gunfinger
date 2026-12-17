@@ -169,6 +169,25 @@ pub struct SearchOptions {
     /// not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub ladder_lines: Option<PathBuf>,
+    /// With invariant-nas panel --ladder-index: also search each render
+    /// with 5 s of silence in front, so that the ladder's windows fall 5 s
+    /// earlier on the music, and write both searches' detections to PATH,
+    /// one JSON line per render (`ladder_grid.rs`, brief 129). Reports keep
+    /// the first grid's detections; their search times include both
+    /// searches.
+    #[arg(long, global = true, value_name = "PATH")]
+    pub ladder_second_grid: Option<PathBuf>,
+    /// With --ladder-second-grid: the lead of silence in seconds (a whole
+    /// window, 10, puts the windows back in place: a control for the
+    /// silence, though the frame phase can differ on rungs other than 1).
+    #[arg(long, global = true, value_name = "SECONDS", requires = "ladder_second_grid", default_value_t = crate::ladder_grid::LEAD_SECONDS)]
+    pub ladder_grid_lead: f64,
+    /// With scan (the ladder, without --verify): search the mix after
+    /// SECONDS of silence and move every detection back by them, so that
+    /// the ladder's windows fall that much earlier on the mix
+    /// (`ladder_grid.rs`, brief 129). Run it in a scratch work directory.
+    #[arg(long, global = true, value_name = "SECONDS")]
+    pub scan_lead: Option<f64>,
     /// Where --chain-windows applies: search each query's windows of 10 s
     /// that the stretches PATH gives it reach (a JSON file of `queries`,
     /// each a `query`, the audio file searched, and its `spans` of query

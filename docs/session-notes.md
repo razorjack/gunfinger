@@ -152,6 +152,7 @@ that holds it.
 - "Session 126" (2026-12-17): refined pooled event points against the research base at the collection's size; every bar met (+150 present answers, the absent arm unchanged), recommended as the next research front end. `this file`
 - "Session 127" (2026-12-17): does the invariant engine's lead survive a longer play? At 60 s on one of four conditions (noise at 0 dB); the ride, clipping and the blends are the ladder's or level, and on mixes the ladder finds every play R finds but one. `this file`
 - "Session 128" (2026-12-17): where short plays, broadcast sound and blends are first lost; a second grid as a candidate for short plays; R on UnmixDB's open half. `this file`
+- "Session 129" (2026-12-17): a second grid of windows for both engines, registered on new recordings; both pass; the ladder leads on short plays once both have it. `this file`
 - "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
 
 ## Session 70
@@ -7307,6 +7308,86 @@ master at `e278355`, beside sessions 125-127 on a loaded machine (load
    with both engines given it and a null arm (0704); front-end work on
    event points that survive fast compression, if broadcast matters to
    the user (0702).
+
+## Session 129
+
+Brief `docs/brief-129.md` (the session's file verbatim, decisions
+D1-D9), checklist `docs/session-129-checklist.md`, experiments
+0710-0713, design note section 39; the night's rules are in
+`work/night-2026-12-17/common.md`. On branch `s129-second-grid-both`
+from `s128-first-loss` at `886d5fd`, beside sessions 125-127 on a
+loaded machine (load 30-47): every time is indicative only.
+Registration 0711 committed in `ae0c79f` before any scored search.
+
+### What changed
+
+- `--ladder-second-grid PATH` (`ladder_grid.rs`): in `invariant-nas
+  panel --ladder-index`, each render is searched again after 5 s of
+  silence (`--ladder-grid-lead`, default 5), and both searches'
+  detections are written with levels and spans in the render's time.
+  Reports keep the first grid's detections; their search times include
+  both searches.
+- `--scan-lead SECONDS`: the ladder's `scan` searches the mix after the
+  silence and moves every detection back before plays are grouped and
+  scored; the report records `lead_seconds`. Run it in its own work
+  directory (a few lines in `scan.rs`, session 125's file).
+- Panel conditions `amid<n>s-cut` (1-30 s) and `amid<n>s-fade` (7-30 s)
+  (`nas_panel.rs`, session 127's file; `Join`): a play between two
+  passages of the excerpt's partner, which must be left out of the
+  index, at a phase under one window.
+- `short_plays.py draw` (`nas_panel.draw` with absent-arm surroundings
+  for the present arm, and `--seen-relatives` for a seen relatives
+  arm), `panel` (L, L+2, R, R+2, B(15); bars; strengths), `dev`.
+- Reviews: Codex `gpt-6.2-sol` (high) of the code and scripts before
+  `77797c4`, twice (D5, D8; every finding taken or written down). The
+  numbers check of 0710-0713 and their summaries by the same model
+  before the final commit (every finding taken, D10). No fallback model
+  was needed.
+
+### Results (0710-0713)
+
+- Pilot (seen, 0710): gains of about 15% of brief plays for each
+  engine; on the absent and relatives arms the second grid's null as
+  strong as the first's, not stronger; a 10 s lead changes 1 confident
+  answer of 144 (plausibly the frame phase).
+- Registered (0712): both second grids pass every bar. Brief plays of
+  900: L 636, L+2 777, R 580, R+2 716. Absent arm: no confident
+  detection under any system. New (d) recording-file pairs, both on the
+  seen relatives arm, unresolved with measured shared material (that
+  each is a copy is an inference), for the user:
+  - ladder: "Breakbeat Era - Rancid" (relatives arm, faded plays) names
+    `full_scene/.../moving_shadow-ez_rollers_vocal_mixes-shadow146r-2000-sour/y-ez_rollers-science_funktion_(vocal_mix)-sour.mp3`
+    during the lead, whose audio is an upload of that mix.
+  - R: `youtube_archivists/cryptic-jungle/Mad-E - Liquid Sky.opus` (its
+    intact play) names `youtube_archivists/michal-slabosz/Mad-E  - Liquid Sky.m4a`.
+- Development mixes (seen, 0713): nothing added or lost.
+
+### Handoff
+
+1. Build `work/bin/s129-a` (`77797c4`; SHA-256 in
+   `work/s129/registered-scripts.txt` with the run scripts). Later
+   commits change scripts and documents only. Stores, the NAS index and
+   the NAS share were only read; no ladder store, index, cluster file,
+   manifest or committed panel was written.
+2. Data under `work/s129/`: `panels/` (pilot seed 2290, panel seed
+   2291), `pilot/`, `panel/` and `dev/` (reports, chains, break lines,
+   the ladder's grid lines; renders and index copies deleted), scores
+   `pilot-score.json`, `panel-score.json`, `panel-score-trial.json`,
+   `dev-score.json`, scripts `score.sh`, `score-dev.sh`; logs in `logs/`.
+3. Seeds 2290-2292 are used; 2293-2299 are not. New recordings exposed:
+   the present and absent arms of `s129-panel-seed-2291.json` (150 and
+   120 clusters, each played; the absent ones also as the present arm's
+   surroundings); its 30 relatives are seen. The merging session extends
+   the ledger.
+4. Final check before `WORK-DONE`: `regress listening-2026-12-15-linux
+   --strict` with `s129-a` under the shared lock: every report equal to
+   its baseline's apart from timing (`work/s129/logs/final-regress-262.log`).
+   `cargo fmt --check`, clippy with `-D warnings` and the 605 tests of
+   `gunfinger-eval` pass (`work/s129/logs/fmt.log`, `clippy.log`,
+   `test.log`). The full checks are the merging session's.
+5. Next: the fair shared-material test of the second grid on the shared
+   panels' development halves (decisions queue item 1); for the
+   invariant engine, short plays with faded edges (its edge window).
 
 ## Session 130
 

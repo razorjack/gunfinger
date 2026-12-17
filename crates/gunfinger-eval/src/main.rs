@@ -24,6 +24,7 @@ mod hash_cost;
 mod holders;
 mod identifiability;
 mod invariant;
+mod ladder_grid;
 mod ladder_lines;
 mod library_map;
 mod loss;

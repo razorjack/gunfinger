@@ -535,6 +535,33 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
+    if harness.search.ladder_second_grid.is_some() {
+        let ladder_panel = matches!(
+            command,
+            Command::InvariantNas(args) if matches!(
+                args.run,
+                invariant_scale::Run::Panel {
+                    ladder_index: Some(_),
+                    ..
+                }
+            )
+        );
+        if !ladder_panel {
+            return Err(String::from(
+                "--ladder-second-grid needs invariant-nas panel with --ladder-index",
+            ));
+        }
+    }
+    if harness.search.scan_lead.is_some()
+        && (!matches!(command, Command::Scan(_))
+            || invariant
+            || harness.search.verify
+            || harness.search.ladder_lines.is_some())
+    {
+        return Err(String::from(
+            "--scan-lead needs scan with the ladder, without --verify and without --ladder-lines (its lines would be in the led time)",
+        ));
+    }
     if harness.search.pool_breaks {
         let pooling = match command {
             Command::InvariantNas(args) => matches!(
@@ -834,6 +861,12 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     if let Some(path) = &harness.search.ladder_lines {
         crate::ladder_lines::open(path)?;
     }
+    if let Some(seconds) = harness.search.scan_lead {
+        crate::ladder_grid::lead_scans(seconds)?;
+    }
+    if let Some(path) = &harness.search.ladder_second_grid {
+        crate::ladder_grid::open(path, harness.search.ladder_grid_lead)?;
+    }
     if let Some(path) = &harness.search.stretches {
         crate::stretches::open_stretches(path)?;
     }
@@ -901,6 +934,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     crate::chain_windows::finish()?;
     crate::break_lines::finish()?;
     crate::ladder_lines::finish()?;
+    crate::ladder_grid::finish()?;
     crate::stretches::finish()
 }
 

@@ -170,7 +170,10 @@ anything else:
    experiments 0700 and up: where short plays, broadcast sound and
    blends are first lost, and R on UnmixDB's open half;
    `scripts/analysis/first_loss.py`, `short_plays.py`, `unmixdb_r.py`,
-   `grid --engine invariant`, the broadcast stages), session 130's
+   `grid --engine invariant`, the broadcast stages), session 129's
+   (`docs/brief-129.md`, `docs/session-129-checklist.md`, experiments
+   0710 and up: a second grid of windows for both engines on new
+   recordings; `--ladder-second-grid`, `amid<n>s-cut` and `amid<n>s-fade`), session 130's
    (`docs/brief-130.md`, `docs/session-130-checklist.md`, experiments
    0720 and up: how many seconds of a real mix each engine needs;
    `invariant-nas pieces`, `scripts/analysis/mix_pieces.py`);

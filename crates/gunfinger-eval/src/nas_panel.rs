@@ -235,12 +235,47 @@ pub enum Condition {
     Cut {
         at: u32,
     },
+    /// A play of `seconds` seconds between two stretches of the partner,
+    /// a recording the index leaves out (brief 129): the partner from its
+    /// start for `AMID_LEAD_SECONDS` plus an offset under one window
+    /// (`brief_offset`), the play, then the partner from
+    /// `AMID_TAIL_FROM_SECONDS` after its start for `AMID_TAIL_SECONDS`.
+    /// Joined as `join` says.
+    Amid {
+        seconds: u32,
+        join: Join,
+    },
     /// A needle skip at the place and in the direction the excerpt's own
     /// `breaks` give (brief 124).
     DrawnSkip,
     /// A cue jump of the length and at the place the excerpt's own
     /// `breaks` give.
     DrawnCue,
+}
+
+/// How a play between stretches of another recording meets them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Join {
+    Cut,
+    /// Linear crossfades of `AMID_FADE_SECONDS` over the play's first and
+    /// last seconds.
+    Fade,
+}
+
+impl Join {
+    fn name(self) -> &'static str {
+        match self {
+            Join::Cut => "cut",
+            Join::Fade => "fade",
+        }
+    }
+
+    fn overlap_seconds(self) -> f64 {
+        match self {
+            Join::Cut => 0.0,
+            Join::Fade => AMID_FADE_SECONDS,
+        }
+    }
 }
 
 /// A beat at 174 beats per minute, a drum & bass tempo, in seconds of
@@ -250,6 +285,15 @@ pub const BEAT_SECONDS: f64 = 60.0 / 174.0;
 /// The longest brief play: one that fits whole after an offset of up to a
 /// window (`brief_offset`).
 const MOST_BRIEF_SECONDS: u32 = 20;
+
+/// A play between stretches of another recording (`Condition::Amid`):
+/// the longest play, the lead before the offset, the tail and where it
+/// starts in the partner, and the crossfade.
+const MOST_AMID_SECONDS: u32 = 30;
+pub const AMID_LEAD_SECONDS: f64 = 5.0;
+pub const AMID_TAIL_SECONDS: f64 = 5.0;
+pub const AMID_TAIL_FROM_SECONDS: f64 = 20.0;
+pub const AMID_FADE_SECONDS: f64 = 3.0;
 
 impl Condition {
     pub fn parse(name: &str) -> Result<Condition, String> {
@@ -343,6 +387,22 @@ impl Condition {
                         .map(|at| Condition::Cut { at })
                 })
                 .or_else(|| {
+                    let (seconds, join) = name.strip_prefix("amid")?.split_once("s-")?;
+                    let join = [Join::Cut, Join::Fade]
+                        .into_iter()
+                        .find(|candidate| candidate.name() == join)?;
+                    seconds
+                        .parse()
+                        .ok()
+                        // A faded play holds both crossfades and a second
+                        // at full level.
+                        .filter(|&seconds: &u32| {
+                            let least = 2 * join.overlap_seconds() as u32 + 1;
+                            (least..=MOST_AMID_SECONDS).contains(&seconds)
+                        })
+                        .map(|seconds| Condition::Amid { seconds, join })
+                })
+                .or_else(|| {
                     name.strip_prefix("brief")
                         .and_then(|rest| rest.strip_suffix('s'))
                         .and_then(|seconds| seconds.parse().ok())
@@ -352,7 +412,7 @@ impl Condition {
         };
         parsed.ok_or_else(|| {
             format!(
-                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pitch-ride-2pct-throughout (in a panel with lengths), pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116); skip2s-drawn and cue-drawn (brief 124); broadcast-slow-compressor, broadcast-fast-compressor, broadcast-limiter and broadcast-without-fast (brief 128)"
+                "no condition {name}: the panel plays control, clipping-12db, high-pass-1khz, bass-cut-250hz, bass-kill-26db, low-pass-2khz, broadcast, blend-<level>db and beatmatched-<level>db (the partner's level relative to the excerpt's at most 0), pitch-ride-2pct, pitch-ride-2pct-throughout (in a panel with lengths), pink-noise-snr-<level>db, needle-skip-2s, and key-lock<+-n>pct and speed<+-n>pct at their own speed (`robust`'s names); skip<+-n>s-at<t>s, cue<+-n>b-at<t>s, loop<n>bx<k>-at<t>s, brief<n>s and cut-at<t>s (brief 116); skip2s-drawn and cue-drawn (brief 124); broadcast-slow-compressor, broadcast-fast-compressor, broadcast-limiter and broadcast-without-fast (brief 128); amid<n>s-cut (1-30 s) and amid<n>s-fade (7-30 s) (brief 129)"
             )
         })
     }
@@ -380,6 +440,9 @@ impl Condition {
             Condition::Loop { beats, times, at } => format!("loop{beats}bx{times}-at{at}s"),
             Condition::Brief { seconds } => format!("brief{seconds}s"),
             Condition::Cut { at } => format!("cut-at{at}s"),
+            Condition::Amid { seconds, join } => {
+                format!("amid{seconds}s-{}", join.name())
+            }
             Condition::DrawnSkip => String::from("skip2s-drawn"),
             Condition::DrawnCue => String::from("cue-drawn"),
         }
@@ -440,6 +503,7 @@ impl Condition {
                 | Condition::Cue { .. }
                 | Condition::Loop { .. }
                 | Condition::Brief { .. }
+                | Condition::Amid { .. }
                 | Condition::Cut { .. }
                 | Condition::DrawnSkip
                 | Condition::DrawnCue
@@ -449,7 +513,10 @@ impl Condition {
     fn has_partner(self) -> bool {
         matches!(
             self,
-            Condition::Blend { .. } | Condition::Beatmatched { .. } | Condition::Cut { .. }
+            Condition::Blend { .. }
+                | Condition::Beatmatched { .. }
+                | Condition::Cut { .. }
+                | Condition::Amid { .. }
         )
     }
 
@@ -871,7 +938,7 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
         sources.push(path);
     }
     let noise_seed = match render.condition {
-        Condition::PinkNoise { .. } | Condition::Brief { .. } => {
+        Condition::PinkNoise { .. } | Condition::Brief { .. } | Condition::Amid { .. } => {
             panel.seed.map(|seed| seed ^ ((render.excerpt as u64) << 8))
         }
         _ => None,
@@ -886,7 +953,10 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
     if let Some(seed) = noise_seed {
         steps.push_str(&format!(", noise seed {seed}"));
     }
-    if matches!(render.condition, Condition::Brief { .. }) {
+    if matches!(
+        render.condition,
+        Condition::Brief { .. } | Condition::Amid { .. }
+    ) {
         let offset = noise_seed.map(brief_offset);
         steps.push_str(&format!(", placed at {offset:?} s"));
     }
@@ -931,6 +1001,30 @@ pub fn render_once(panel: &Panel, render: &Render, root: &Path) -> Result<(), St
                 let seed = noise_seed.ok_or("a brief play needs the panel's seed")?;
                 let play = render_samples(&main, start, f64::from(seconds), playback, None)?;
                 placed(&play, brief_offset(seed))
+            }
+            (Condition::Amid { seconds, join }, _) => {
+                let seed = noise_seed.ok_or("a play between recordings needs the panel's seed")?;
+                let (path, from) = partner
+                    .as_ref()
+                    .ok_or_else(|| format!("excerpt {} has no partner", render.excerpt))?;
+                let at = AMID_LEAD_SECONDS + brief_offset(seed);
+                let overlap = join.overlap_seconds();
+                let play = render_samples(&main, start, f64::from(seconds), playback, None)?;
+                let lead = render_samples(path, *from, at + overlap, playback, None)?;
+                let tail = render_samples(
+                    path,
+                    from + AMID_TAIL_FROM_SECONDS,
+                    AMID_TAIL_SECONDS + overlap,
+                    playback,
+                    None,
+                )?;
+                amid(&lead, &play, &tail, at, overlap, f64::from(seconds)).ok_or_else(|| {
+                    format!(
+                        "excerpt {} or its partner decodes too short for {}",
+                        render.excerpt,
+                        render.condition.name()
+                    )
+                })?
             }
             (Condition::DrawnSkip | Condition::DrawnCue, _) => {
                 let stretches = drawn
@@ -1069,6 +1163,57 @@ fn placed(play: &[f32], offset: f64) -> Vec<f32> {
     let fits = play.len().min(length - from);
     samples[from..from + fits].copy_from_slice(&play[..fits]);
     samples
+}
+
+/// `play` placed at `at` seconds between `lead` and `tail`, which it
+/// meets by linear crossfades of `overlap` seconds inside its first and
+/// last seconds (cuts when 0): the lead runs to `at + overlap`, the tail
+/// starts `overlap` before the play ends. `None` when a piece is more than
+/// 0.5 s shorter than it should be (the play `seconds` long).
+fn amid(
+    lead: &[f32],
+    play: &[f32],
+    tail: &[f32],
+    at: f64,
+    overlap: f64,
+    seconds: f64,
+) -> Option<Vec<f32>> {
+    let rate = f64::from(render::RENDER_RATE);
+    let index = |seconds: f64| (seconds * rate).round() as usize;
+    let (from, fade) = (index(at), index(overlap));
+    let short = |piece: &[f32], seconds: f64| piece.len() + index(0.5) < index(seconds);
+    if short(lead, at + overlap)
+        || short(play, seconds)
+        || short(tail, AMID_TAIL_SECONDS + overlap)
+        || play.len() < 2 * fade
+    {
+        return None;
+    }
+    let tail_from = from + play.len() - fade;
+    let mut samples = vec![0.0_f32; tail_from + tail.len()];
+    let rising = |i: usize| {
+        if fade == 0 {
+            1.0
+        } else {
+            i as f32 / fade as f32
+        }
+    };
+    for (i, &sample) in lead.iter().enumerate().take(from + fade) {
+        let gain = if i < from {
+            1.0
+        } else {
+            1.0 - rising(i - from)
+        };
+        samples[i] += gain * sample;
+    }
+    for (i, &sample) in play.iter().enumerate() {
+        let gain = rising(i.min(fade)).min(rising((play.len() - i).min(fade)));
+        samples[from + i] += gain * sample;
+    }
+    for (i, &sample) in tail.iter().enumerate() {
+        samples[tail_from + i] += rising(i.min(fade)) * sample;
+    }
+    Some(samples)
 }
 
 /// The `stretches` of `longer` (start and length in seconds) one after
@@ -1451,6 +1596,84 @@ mod tests {
         assert_eq!(joined.len(), 3 * rate);
         assert_eq!((joined[0], joined[rate], joined[2 * rate]), (0.0, 2.0, 1.0));
         assert!(super::joined(&longer, &[(3.0, 2.0)]).is_none());
+    }
+
+    #[test]
+    fn a_play_between_recordings_reads_back_its_name() {
+        for name in ["amid15s-cut", "amid25s-fade", "amid30s-cut"] {
+            assert_eq!(Condition::parse(name).unwrap().name(), name);
+        }
+        for name in [
+            "amid0s-cut",
+            "amid31s-fade",
+            "amid6s-fade",
+            "amid20s-blend",
+            "amid20s",
+        ] {
+            assert!(Condition::parse(name).is_err(), "{name}");
+        }
+        assert!(Condition::parse("amid20s-fade").unwrap().has_partner());
+    }
+
+    #[test]
+    fn a_play_between_recordings_is_cut_or_faded_into_them() {
+        let rate = render::RENDER_RATE as usize;
+        let piece = |seconds: usize, value: f32| vec![value; seconds * rate];
+        let cut = amid(
+            &piece(7, 1.0),
+            &piece(15, 2.0),
+            &piece(5, 3.0),
+            7.0,
+            0.0,
+            15.0,
+        )
+        .unwrap();
+        assert_eq!(cut.len(), 27 * rate);
+        assert_eq!(
+            (
+                cut[7 * rate - 1],
+                cut[7 * rate],
+                cut[22 * rate - 1],
+                cut[22 * rate]
+            ),
+            (1.0, 2.0, 2.0, 3.0)
+        );
+
+        let faded = amid(
+            &piece(10, 1.0),
+            &piece(15, 1.0),
+            &piece(8, 1.0),
+            7.0,
+            3.0,
+            15.0,
+        )
+        .unwrap();
+        assert_eq!(faded.len(), 27 * rate);
+        // Equal pieces sum to the same level through both crossfades.
+        assert!(faded.iter().all(|&sample| (sample - 1.0).abs() < 1e-4));
+        let play_only = amid(
+            &piece(10, 0.0),
+            &piece(15, 1.0),
+            &piece(8, 0.0),
+            7.0,
+            3.0,
+            15.0,
+        )
+        .unwrap();
+        assert_eq!(play_only[7 * rate], 0.0);
+        assert!((play_only[8 * rate + rate / 2] - 0.5).abs() < 1e-3);
+        assert_eq!(play_only[12 * rate], 1.0);
+        assert!(
+            amid(
+                &piece(9, 1.0),
+                &piece(15, 1.0),
+                &piece(8, 1.0),
+                7.0,
+                3.0,
+                15.0
+            )
+            .is_none()
+        );
     }
 
     #[test]

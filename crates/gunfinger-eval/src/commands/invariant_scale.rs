@@ -853,6 +853,15 @@ fn panel_on_ladder(
             1,
             &render.path.display().to_string(),
         );
+        let detections = crate::ladder_grid::record(
+            matching,
+            &index,
+            &audio.samples,
+            &profile,
+            &rungs,
+            &render.path.display().to_string(),
+            detections,
+        );
         let seconds = started.elapsed().as_secs_f64();
         let detections = detections
             .iter()
