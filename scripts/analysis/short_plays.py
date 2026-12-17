@@ -625,10 +625,11 @@ def errors(rows):
 def bars_129(out, rows, gains):
     """Brief 129's bars, each engine with its second grid against itself:
     B1 the present arm's brief plays right gained at least the registered
-    number, none of its queries lost; B2 no confident group (d) file on the
-    absent arm under the engine with its second grid (the pairs the second
-    grid adds are written beside); B3 group (d) recording-file pairs added
-    net of those dropped at most 2; B4 group (c) at most 2."""
+    number, none of its queries lost; B2 no confident group (d)
+    recording-file pair on the absent arm that the second grid adds (the
+    count under the engine with its grid, the first grid's pairs included,
+    is written beside; registration 0711); B3 group (d) recording-file
+    pairs added net of those dropped at most 2; B4 group (c) at most 2."""
     result = {}
     present = [r for r in rows if r['arm'] == 'present']
     for base, grid in ENGINES:
@@ -637,7 +638,7 @@ def bars_129(out, rows, gains):
         lost = sum(r['systems'][base]['right'] and not r['systems'][grid]['right'] for r in present)
         e = out['errors']
         b1 = gains[base] is not None and gained >= gains[base] and lost == 0
-        b2 = e[f'{grid} (d)']['absent recording-file pairs'] == 0
+        b2 = len(e[f'{base}->{grid} (d) absent']['added recording-file']) == 0
         b3 = e[f'{base}->{grid} (d)']['net recording-file'] <= 2
         b4 = e[f'{base}->{grid} (c)']['net recording-file'] <= 2
         result[grid] = {'B1 gained': gained, 'B1 registered': gains[base], 'B1 lost': lost, 'B1': b1,

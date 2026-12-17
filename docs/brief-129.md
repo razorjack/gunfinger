@@ -207,3 +207,11 @@ Your final message: the null on two grids, the bars, the table by length and sur
   `work/s129/logs/pilot-*.log`, queue `work/s129/logs/queue.log`).
   Review 2 (Codex) of review 1's fixes and `--scan-lead` is running.
   Nothing is committed yet; the code is in the worktree.
+- **D9, the registration (05:10).** From the pilot (0710): B1's numbers
+  are half the pilot's gain rates scaled to the panel's 900 brief plays
+  (ladder 65, R 71); B2 counts the absent arm's group (d) pairs the
+  second grid adds, not all of them, because both engines already name
+  an undocumented copy of an absent recording on its intact play (the
+  absolute count is reported beside). The panel (seed 2291) was drawn
+  at 04:55 before any search of it. Registration 0711 is committed
+  before `panel.sh` starts.
