@@ -102,6 +102,17 @@ external review (`docs/research/2026-11-05-external-review.md`).
   fresh NAS panel of brief plays; 0285's perturbation panel; both
   regressions with the option on and off; an ADR; then the user's
   decision.
+- **The option in the product's code (session 136, on the unmerged
+  branch `s136-product-second-grid`, head `d92f864`).** `identify
+  --shifted-windows`, off by default: the windows shifted by 5 s over
+  the same peaks, merged with the first search's plays without adding
+  hits (ADR 0027 there, proposed). Its experiments 0780-0783 are on
+  that branch: off, every output is byte-identical; on 0712's panel it
+  finds 776 of 900 brief plays (the harness's grid 777, the ladder 636);
+  on the three development mixes it changes no entry; the search takes
+  twice as long (28-32 s more per hour of mix, indicative). To decide:
+  whether the option is merged, still off by default. The registered
+  panel before a default could change is drafted there (0783).
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 

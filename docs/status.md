@@ -1647,3 +1647,13 @@ crate changed.
   or 200 (queue item 1) (0773).
 - Merged by the orchestrating thread after session 133's merges; the
   query ledger now lists 8,488 exposed clusters (5,488 before).
+
+## 2026-12-17: the night's state on master
+
+Sessions 125-135 are merged (design note 43 is the page to read first).
+Session 136, `identify --shifted-windows`, stays on its branch
+`s136-product-second-grid` until the user decides (decisions queue
+item 1). A second listening pack of 10 pairs left open by sessions 126,
+127, 132 and 135 is prepared in `work/listening-2026-12-17b/`
+and unanswered. The verdict lines from the first pack still wait for
+the user's approval.
