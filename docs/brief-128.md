@@ -164,3 +164,10 @@ Your final message: the table of causes, what one change could recover at best, 
   `work/s128/logs/seen-*.log`) and `s128-small` (`work/s128/small.sh`:
   grid seeds 2280-2282, mixes 2283 and 2191, survival, UnmixDB; logs
   `work/s128/logs/`). Queue: `work/s128/logs/queue.log`.
+- **D9, the queue split (03:45).** The seen runs ended at 03:39 and
+  reproduced session 119 on all 600 saved queries for both engines. The
+  grid runs take about 15 minutes each on the loaded machine, so the
+  survival and UnmixDB steps of `small.sh` run beside it from
+  `work/s128/late.sh` (tmux `s128-late`, the same step names, so
+  `small.sh` skips them once their logs end in `exit 0`; its last line
+  prints "small done" too). Experiment 0701 is written.
