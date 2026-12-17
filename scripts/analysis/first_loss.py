@@ -136,7 +136,8 @@ def first_class(per_file):
     the cluster classed on its own (no file's windows lend to another's)."""
     if not per_file:
         return 'missing', {'files': {}}
-    asset, (cls, ev) = min(per_file.items(), key=lambda kv: ORDER[kv[1][0]])
+    # Of the files in the furthest class, the one with the most hits.
+    asset, (cls, ev) = min(per_file.items(), key=lambda kv: (ORDER[kv[1][0]], -kv[1][1].get('hits', 0)))
     return cls, dict(ev, asset=asset)
 
 
