@@ -80,6 +80,10 @@ pub struct ScanReport {
     pub audio_file: String,
     pub duration_seconds: f64,
     pub wall_seconds: f64,
+    /// With `--scan-lead`: the silence searched before the mix, in seconds
+    /// (detections are in the mix's time).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lead_seconds: Option<f64>,
     /// Labels of the tracks whose whole clusters were left out of the index.
     pub left_out_tracks: Vec<String>,
     /// The slots named with `--leave-out-slots`, as written.
@@ -140,8 +144,10 @@ pub fn run(
     drop(records);
 
     let started = Instant::now();
-    let audio = matching.decode_query(&set.audio)?;
-    let detections = matching.search_audio(&index, &audio, ladder, jobs);
+    let (audio, lead_seconds) =
+        crate::ladder_grid::led_scan(matching.decode_query(&set.audio)?, profile.sample_rate)?;
+    let mut detections = matching.search_audio(&index, &audio, ladder, jobs);
+    crate::ladder_grid::moved_back(&mut detections, lead_seconds.unwrap_or(0.0));
     let wall_seconds = started.elapsed().as_secs_f64();
     let plays: Vec<FoundPlay> = plays::group(&detections)
         .iter()
@@ -168,7 +174,8 @@ pub fn run(
             found(&index, detection, verified)
         })
         .collect();
-    let duration_seconds = audio.signal().len() as f64 / f64::from(profile.sample_rate);
+    let duration_seconds =
+        audio.signal().len() as f64 / f64::from(profile.sample_rate) - lead_seconds.unwrap_or(0.0);
 
     Ok(ScanReport {
         set: set_name.to_owned(),
@@ -179,6 +186,7 @@ pub fn run(
             .unwrap_or_default(),
         duration_seconds,
         wall_seconds,
+        lead_seconds,
         left_out_tracks,
         left_out_slots: match leave_out {
             Some(LeaveOut::Slots(runs)) => runs.iter().map(|run| run.name()).collect(),

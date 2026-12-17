@@ -157,7 +157,10 @@ anything else:
    experiments 0700 and up: where short plays, broadcast sound and
    blends are first lost, and R on UnmixDB's open half;
    `scripts/analysis/first_loss.py`, `short_plays.py`, `unmixdb_r.py`,
-   `grid --engine invariant`, the broadcast stages);
+   `grid --engine invariant`, the broadcast stages), session 129's
+   (`docs/brief-129.md`, `docs/session-129-checklist.md`, experiments
+   0710 and up: a second grid of windows for both engines on new
+   recordings; `--ladder-second-grid`, `amid<n>s-cut` and `amid<n>s-fade`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
