@@ -155,13 +155,17 @@ Your final message: the derived rules and what set them, each bar, the table by 
   that P2 fails B4 on +2 unresolved pairs at k = 0; the procedure of the
   session's file stands and the rule is not moved on that reading.
 
-## Running now (03:10)
+## Running now (03:47)
 
-- tmux `s126-p262-P` (pooled-3 `robust` done, shared half 1 running;
-  its shared half 2 will stop at once on the existing chain file),
-  `s126-p262-P2` (the pair's `robust`), `s126-sh-P2-1`, `s126-sh-P2-2`,
-  `s126-sh-P3-2` (`work/s126/shared1.sh`). Logs
-  `work/s126/logs/p262-*.log`, queue `work/s126/logs/queue.log`.
-- Review 1 (Codex `gpt-6.2-sol`, high): the scorer and the draft
-  registration 0681.
-- Next: `pooled_refined.py rules --system R work/s105/p-q40/reports/engine-invariant/variant-query-dense+quota-40 work/s105/p-q40/chains --system P2 work/s126/p262-P2/reports/... work/s126/p262-P2/chains --system P3 ...`, fill the rules, 0680, commit, draw.
+- tmux `s126-render` (`work/s126/panel.sh render 10`, log
+  `work/s126/logs/panel-render.log`), then `s126-panel-queue`
+  (`work/s126/panel-queue.sh`: R and P2 in two NAS slots, then P3; logs
+  `panel-R.log`, `panel-P2.log`, `panel-P3.log`); `s126-pilot-P3`
+  (pooled-3 on session 121's panel, seen, log `pilot-P3.log`).
+- Registered: 0681 at `2f66c75`, the panel's digest at `511b92e`
+  (`1a4a150d...`; 23 relatives: inconclusive arm).
+- Score when all three end: `python3 -I scripts/analysis/pooled_refined.py
+  score work/s126/panels/s126-panel-seed-2260.json --system R REPORT
+  work/s126/panel/chains/R.jsonl --system P2 ... --system P3 ...
+  --registered work/s126/score/registered.json`, then the secondary
+  reading with the trial files and `--secondary`.
