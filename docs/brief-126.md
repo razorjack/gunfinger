@@ -110,3 +110,39 @@ Your final message: the derived rules and what set them, each bar, the table by 
   absent arm fewer would change the harness for one saving, so every arm
   carries all of them and the panel's size is set by the count of
   conditions.
+- **D2, checked (02:55).** R's `robust` seed 2026 under
+  `a40-or-t3-36` with build `s126-a`: all 3,250 chain lines (detections
+  and hits per window) equal session 105's run under 100,95
+  (`work/s105/p-q40`), labels aside.
+- **D5 (R's shared halves; jobs).** The shared runs take about 30 min
+  each at 4 jobs under this load, one after another. R's are therefore
+  session 105's (`work/s105/p-q40`, the same profile, chains identical on
+  `robust` by D2; they reproduce 0641's 181 of 419 and `robust` 1,900 in
+  `pooled_refined.py rules`), and this session's own R shared runs were
+  stopped (logs `p262-R-shared-1-stopped.log`). The pair's two halves
+  and pooled-3's second half run beside the other steps
+  (`work/s126/shared1.sh`, 3 jobs each), and P3's pilot was stopped to
+  make room (`pilot-P3-stopped.log`); for some minutes this session
+  holds about 17 jobs, over the 14 of the common rules, while the
+  pilot's two runs have ended.
+- **D6 (the pilot's cost).** Session 121's panel at full size, 5,170
+  queries, 7 jobs each, both at once on a machine at load 25-38: R 28:28
+  wall, 10,204 s user, 10.96 GB peak; the pair 29:34, 10,778 s user,
+  10.82 GB; index builds 144 s and 140 s. A panel of about 5,800 queries
+  should take about 35 min per system, so R, P2 and P3 all fit.
+- **D7 (the scorer).** A new scorer, `scripts/analysis/pooled_refined.py`
+  (`rules`, `draw`, `score`) with tests `test_pooled_refined.py`;
+  `upper_panel.py` is not changed. Group (d) holds session 86's measured
+  relatives (only `different` verdicts are group (c)), as in sessions
+  109-121.
+
+## Running now (03:10)
+
+- tmux `s126-p262-P` (pooled-3 `robust` done, shared half 1 running;
+  its shared half 2 will stop at once on the existing chain file),
+  `s126-p262-P2` (the pair's `robust`), `s126-sh-P2-1`, `s126-sh-P2-2`,
+  `s126-sh-P3-2` (`work/s126/shared1.sh`). Logs
+  `work/s126/logs/p262-*.log`, queue `work/s126/logs/queue.log`.
+- Review 1 (Codex `gpt-6.2-sol`, high): the scorer and the draft
+  registration 0681.
+- Next: `pooled_refined.py rules --system R work/s105/p-q40/reports/engine-invariant/variant-query-dense+quota-40 work/s105/p-q40/chains --system P2 work/s126/p262-P2/reports/... work/s126/p262-P2/chains --system P3 ...`, fill the rules, 0680, commit, draw.
