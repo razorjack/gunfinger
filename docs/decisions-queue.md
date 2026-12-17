@@ -627,6 +627,21 @@ external review (`docs/research/2026-11-05-external-review.md`).
   mixes are seen, and 0065's candidate mixes have no role yet.
   *Later that day:* the user agrees in principle to releasing some of
   the NAS's live sets for it, at a later time.
+- *Session 125 (0670-0674), on seen material only:* on the three
+  development mixes at NAS scale every qualifying pair lies inside a
+  play the ladder already names, so pooling adds nothing, and it names
+  no file of another recording on any arm (the mixes intact and with
+  every played recording left out, both shared panels' development
+  halves). On generated mixes one break never cost the ladder a play of
+  2 minutes or more (0 of 386 breaks); it costs plays of 20-45 s often.
+  The expected gain is the unknown rate of breaks inside plays times at
+  most 0.8% per break in mixes of long plays.
+- **Recommendation (2026-12-17).** Do not write the product code now.
+  When the user releases live sets for development, register 0674's
+  protocol: the traced ladder on each set, every pair outside a known
+  play heard blind, at least 3 verified new plays in 3 sets before
+  adoption is considered. Until then pooling stays opt-in in the
+  harness.
 
 ## Decided
 

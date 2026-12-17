@@ -517,6 +517,13 @@ Each session takes the first item it can do without a pending decision.
     nothing lost, no new file), and the invariant engine with the same
     pooling answers 245. The gain across breaks is the pooling's, not the
     invariant hashes' (design note 34).
+    *Session 125 (0670-0674):* the ladder's pooling on the material the
+    rules let us search: on the three development mixes at NAS scale
+    every qualifying pair lies inside a play the ladder names, pooling
+    adds nothing and names no file on any arm (shared panels included);
+    on generated mixes one break never cost the ladder a play of 2
+    minutes or more (0 of 386). Product code is not recommended; the
+    protocol for released sets is in 0674 (design note 35).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,

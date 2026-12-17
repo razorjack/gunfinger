@@ -1,0 +1,28 @@
+# 0674: the outcome for the ladder's pooling, and a protocol for released mixes
+
+**Question** (brief 125, step 7). How many plays per hour could the ladder's pooling add in real mixes, how many hours of new mixes would a test need, and is the product code worth writing?
+**Method.** No new search. From 0662 (pooling on 30 s excerpts), 0671 (the development mixes), 0672 (the loss of a cut play) and 0673 (the shared panels).
+**The product.** Plays gained per hour G = r x L x R, with r the breaks per hour that fall inside an indexed play (unknown: neither the user nor any annotation knows it), L the chance that one break costs the ladder the whole play, and R the chance that pooling then names the play.
+
+| Part | Measured | Rests on |
+|---|---|---|
+| L, plays of 2-6 minutes | 0 of 386 breaks (95% upper bound 0.8%) | 0672, generated mixes, 136 clusters |
+| L, plays of 45-60 s | 0 of 80 skips, 5 of 80 cue jumps | 0672 |
+| L, plays of 20-45 s | 26 of 130 skips, 47 of 130 cue jumps | 0672 |
+| R | 57 of 93 breaks the ladder missed (61%) | 0662, 30 s excerpts, cuts at 4-26 s |
+| Plays under 100 s in the development mixes | none of 41 tracklist entries (shortest 105 s, median about 4 minutes) | 0671's scans' tracklists |
+| Qualifying pairs outside any known play | 0 in 2.82 hours (95% upper bound 1.06 per hour) | 0671, seen |
+
+- **In mixes like the development mixes**, whose plays last minutes, L is at most 0.8% per break, so G is at most 0.008 r per hour even with R = 1. At one break inside a play per hour, a gain is expected once in about 125 hours at the upper bound, and the point estimate is zero. Three gains, the adviser's threshold for considering adoption, need at least 375/r hours.
+- **In mixes with quick cuts**, where a share s of the time lies in plays of 20-45 s, G is about r x s x (0.20 to 0.36) x 0.61 (skips to cue jumps): with s = 10%, about 0.012-0.022 r per hour, a gain in 45-82 hours at one break per hour.
+- **Hours a test needs.** A test sees nothing until a candidate occurs. With no candidate in H hours the 95% upper bound on the rate is 3/H per hour: 10 empty hours bound it at 0.3 per hour, 30 hours at 0.1. Given the bound above, an empty result is the expected outcome of 30 hours of ordinary sets.
+- **Errors.** No arm added a file of any group: 6 scans intact and with every played recording left out (0671), and both shared panels' development halves under every index (0673).
+
+**Protocol, ready to register when the user releases mixes** (decisions queue items 6 and 18).
+1. The user names which live sets on the NAS may be searched for development; the evaluator draws them by a recorded seed, one per broadcast, stratified by source, after excluding duplicates of one broadcast, sets whose whole recording is indexed, mixed CDs, 0065's candidates (unless the user releases them by name) and the held-out set. Names, order and exclusions are frozen in a commit before any search. 10 hours first; 30 if the user extends it.
+2. Each set is searched once by the ladder's default matcher at NAS scale with `--ladder-lines` and once without (the harness's `scan` needs a manifest; a set without a tracklist needs `--ladder-lines` on a search of plain audio, a small harness change, registered with the test).
+3. Count per set and per hour, as 0671: qualifying occurrences, those outside a confident span of the file, those outside any known play of its cluster, with the distance to the rule.
+4. The user hears every occurrence of the last kind blind, mixed with as many controls (confident ladder plays and stretches with no play), system and score hidden, and answers whether the same recording plays on both sides of the break and whether the jump matches the one heard. A title alone verifies nothing; uncertain answers stay unresolved.
+5. Bars: the untraced and traced detections equal; nothing lost; no wrong or unresolved file occurrence added, per query and per recording-file pair; at least 3 verified new plays across at least 3 sets to consider adoption; one or two gains justify more hours, not adoption; stop at the first confirmed error.
+
+**Recommendation.** The product code is not worth writing now. A break costs the ladder a play only when both sides are short (every loss in 0672 had both sides under 24 s), real sets hold few such plays, and the seen mixes offered no opportunity. Keep `--ladder-lines` and the scorer in the harness; run step 2 of the protocol on the first released sets, and write product code only if released sets show occurrences outside known plays that the user verifies. Limits: L comes from generated mixes and one break per play; R from 30 s excerpts; r is unknown.

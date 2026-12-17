@@ -1416,3 +1416,16 @@ changed.
 - The user knows of no own mix with a remembered skip. Some of the NAS's
   live sets may be searched for the ladder's pooling in the future, not
   in the night of 2026-12-17 (decisions queue items 6 and 18).
+
+## 2026-12-17: session 125, the ladder's pooling on the real material we may search
+
+- On the three development mixes at NAS scale every qualifying pair lies
+  inside a play the ladder already names; pooling adds nothing and names
+  no file on any arm, the mixes with every played recording left out and
+  the shared panels included (0671, 0673). Seen material only: no yield.
+- On generated mixes one break never cost the ladder a play of 2 minutes
+  or more (0 of 386); it costs plays of 20-45 s often (0672).
+- The product code is not recommended; 0674 holds the expected gain per
+  hour and a protocol for released sets (decisions queue item 18).
+  Design note 35, notes "Session 125".
+

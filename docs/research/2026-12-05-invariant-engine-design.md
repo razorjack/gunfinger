@@ -1565,3 +1565,35 @@ The gain across breaks belongs to the pooling, which is a way to accept
 evidence that both engines have, and the invariant engine's midpoint
 lead in 0613 is not an advantage of its hashes. Pooling stays opt-in in
 both engines; adopting it for the ladder is the user's decision.
+
+## 35. The ladder's pooling on real material (session 125)
+
+Session 124 showed that the gain across one break belongs to the
+pooling, and that the ladder takes it (section 34). Session 125 asked
+how often real mixing gives pooling something to do. Only seen material
+may be searched: the three development mixes and the shared panels'
+development halves. New mixes have no role yet.
+
+`--ladder-lines` now also traces the ladder's scan of a whole mix and
+its shared queries, so pooling is read over a whole play's evidence
+instead of 30 s cut out of it. Every passing pair is listed and grouped
+into occurrences (`breaks.pairs_of`, `matched_pooling.occurrences`);
+on session 124's panel this names the same files as before.
+
+On 2.8 hours of the development mixes at NAS scale (0671), 64
+occurrences qualify under 0661's rule, all of them inside a play the
+ladder already names: the two sides map to repeated bars of the record
+playing. None lies outside a confident span of its file, so pooling adds
+nothing, and with every played recording left out no file forms a pair
+at all. On the shared panels (0673) pooling adds no file of another
+recording either.
+
+Generated mixes measure the other factor (0672): one needle skip or cue
+jump never cost the ladder a play of 2 minutes or more (0 of 386 breaks),
+because one side alone still holds three windows of evidence; it costs
+plays of 20-45 s often. Pooling can therefore only add short plays, and
+the development mixes hold none under 105 s. The expected gain is the
+unknown rate of breaks times at most 0.8% per break in mixes of long
+plays (0674). The product code is not worth writing on this evidence;
+the harness keeps the trace and the scorer, and 0674 holds a protocol
+for the user's released sets.
