@@ -157,7 +157,11 @@ anything else:
    0670 and up: the ladder's pooling on the real material we may
    search, and the loss of a cut play by its length;
    `--ladder-lines` for `scan` and `shared`,
-   `scripts/analysis/cut_plays.py`);
+   `scripts/analysis/cut_plays.py`), session 126's
+   (`docs/brief-126.md`, `docs/session-126-checklist.md`, experiments
+   0680 and up: refined pooled event points against the research base
+   at the NAS collection's size, each under a rule derived at R's count
+   of related versions; `scripts/analysis/pooled_refined.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

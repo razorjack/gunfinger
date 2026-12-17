@@ -1,0 +1,21 @@
+# 0683: refined pooled places at the collection's size, the outcome and the cost
+
+**Question** (brief 126, steps 4 and 5). What does the pair cost beside R, and is it the next research front end, a front end for filtered material only, or finished?
+**Method.** No new run: 0680 (rules, seen data), 0682 (the registered result), the three registered runs' logs (`work/s126/logs/panel-*.log`, `/usr/bin/time -v`; the runs shared the machine with sessions 125, 127 and 128 at load 30-60, so times are indicative) and 0654 (the analysis, a single-thread probe).
+
+| Cost | R | P2 (the pair) | P3 (pooled-3) |
+|---|---|---|---|
+| Registered panel, 5,753 queries, 7 jobs: wall | 32:37 | 32:46 | 35:11 |
+| CPU seconds, user + system | 12,122 | 12,544 (+3.5%) | 14,343 (+18%) |
+| Mean seconds per query, present / absent arm | 1.93 / 1.74 | 1.93 / 1.89 | 2.14 / 2.14 |
+| Peak memory (RSS) | 10.24 GiB | 10.15 GiB | 10.22 GiB |
+| Index build (40,048 collection and 265 corpus files) | 186 s | 150 s | 139 s |
+| NAS store, 40,666 records | 3.8 GiB (`peaks-nas`) | 3.7 GiB (one store for P2 and P3) | |
+| Analysis of audio (0654, a 60 s synthetic track, one thread) | 0.23 s | 0.66-0.70 s (2.9-3.0 times) | the same as the pair |
+
+- **Search time and memory are similar to R's.** On the shared machine the pair's wall time and peak memory match R's, its whole-run processor time is 3.5% higher, and its mean search time is 1.93 s against 1.93 s on present queries and 1.89 s against 1.74 s on absent ones. The logs give file counts and build times, not index bytes or postings read per query. P3 reads the refined records and rounds each place, and used 14% more processor time than the pair here; the cause is not measured. The cost the pair adds is the analysis: about three times version 0's per second of audio in 0654's synthetic probe, paid once per library file (5.9 CPU seconds per file at 262 tracks, 0654) and once per query. A shorter frame for the upper octaves took 0.25-0.26 s there against the base's 0.23 s, but changes 0.5% of points and needs its own screening (0654).
+- **Where the gain is.** Of the pair's +150 present answers, +75 are under the high-pass (82 to 157 of 200), +74 spread over broadcast (+17), clipping (+20), both blends (+13, +16), noise (+7) and bass kill (+1), and +1 under key lock at -5%; clean excerpts are at the ceiling for all. P2 answers 78 more queries than P3 on the same store under their frozen rules (A80/T72 against A81/T73) (+27 high-pass, +16 broadcast, +12 clipping, +19 blends, +4 noise), as the pair led pooled-3 at 262 tracks (0652); no refinement-only arm was run here, so how the two changes interact is not measured at this size.
+- **What the rule shows.** At R's operating point neither candidate names more related versions on the seen shared panels (0680), so the pair's gain here is not a lower threshold: its rule is R's, and the negative arms move by one pair each way. The difference depends on the threshold (seen chains, R, P2, P3): 87, 102, 103 at A100 alone; 163, 159, 160 at A80 alone; 175, 169, 177 at T3-72 alone; 181, 175, 179 under the union.
+- **Limits.** 30 s excerpts, not plays, at one damaged speed (-3.31%, a half-bin speed, where refinement's gain is largest, 0651); one seed; 200 present clusters; 23 relatives (inconclusive arm); the seen pilot (session 121's recordings) showed +2 unresolved relative pairs at the same rule, so B4's margin is thin. No claim rests on full plays.
+
+**Conclusion and recommendation.** The pair is the next research front end: on new recordings at the collection's size it met every registered bar against R under R's own rule, with +150 present answers (+75 under the high-pass, +74 under other damage, +1 under key lock), no new recording-file pair on the absent arm, and wall time and peak memory similar to R's on the shared machine. Its price is about three times the analysis time in the synthetic probe and a store of its own (built, 3.7 GiB). It is not a front end for filtered material only: under the other damage it answers +74 queries net, interval [55, 92]. Pooled-3 alone is superseded by it. Nothing changes in the product or in either engine's defaults; whether the research base becomes R on the pair's points is the user's decision (decisions queue items 12 and 17).

@@ -149,6 +149,7 @@ that holds it.
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
 - "Session 125" (2026-12-17): the ladder's pooling on the real material we may search: nothing to add and nothing wrong on the development mixes, related versions named on the shared panels (B3 failed); one break never cost the ladder a play of 2 minutes or more; product code not recommended, a protocol for released sets. `this file`
+- "Session 126" (2026-12-17): refined pooled event points against the research base at the collection's size; every bar met (+150 present answers, the absent arm unchanged), recommended as the next research front end. `this file`
 
 ## Session 70
 
@@ -7036,3 +7037,84 @@ committed in `1cd32db` before the registered comparisons.
   harness change for `--ladder-lines` on a set without a manifest; how
   much pooling recovers of the short plays a break costs, in whole
   mixes (measured only on 30 s excerpts, 0662).
+## Session 126
+
+2026-12-17, branch `s126-refined-pooled-nas` from master at `e278355`,
+beside sessions 125, 127 and 128 on a shared machine (load 25-67): no
+time here is a product timing. Brief `docs/brief-126.md` (the session's
+file, decisions D1-D10), checklist `docs/session-126-checklist.md`,
+experiments 0680-0683, design note section 36.
+
+### What changed
+
+- No Rust. `scripts/analysis/pooled_refined.py` (new; `rules`, `draw`,
+  `score`) with `test_pooled_refined.py`; `upper_panel.py` is unchanged.
+  The scorer refuses another panel, configuration (quota and front-end
+  markers) or renders, run rules that differ between reports, unequal
+  audits or store record sets, and cluster files other than the
+  frozen ones; the primary reading needs the frozen verdict and
+  same-title files by digest, other files `--secondary`.
+- Registration `2f66c75` (0680, 0681, the scorer), the panel's digest
+  `511b92e`, both before any search.
+- Review 1 (Codex `gpt-6.2-sol`, high) of the scorer and the draft
+  registration: seven findings, all taken (D8). Review 2 (Codex
+  `gpt-6.2-sol`, high), the numbers against the reports before the final
+  commit: it reproduced `registered.json` byte for byte and every bar;
+  its findings on wording and units were all taken (query-file changes
+  on the absent arm, the RBDB pair's played file, B6's 300 clusters, the
+  52 blends without a beat match, P2 against P3 not called refinement's
+  share, thresholds stated per rule, binary units, timing as similar on
+  a shared machine, 30 s excerpts). No fallback model was needed.
+- Deviations (D5, D10): R's seen shared runs are session 105's (the
+  same chains on `robust`, 3,250 of 3,250); for some minutes the session
+  held about 17 jobs, and for five minutes three NAS-scale runs.
+
+### Results
+
+- 0680: the store is sound; the pair keeps R's rule (A 80 hits or T3
+  72), pooled-3 takes A 81 or T3 73.
+- 0682: every bar of 0681 met by both; the pair +150 of 2,200 present
+  (110 clusters up, 6 down), pooled-3 +72; errors: no new recording-file
+  pair on the absent arm, relatives arm +1 -1 each; 30 s excerpts.
+- 0683: wall time and memory similar to R's on a shared machine; the
+  analysis about three times version 0's in a synthetic probe. The pair is recommended as the next research front
+  end.
+
+### Question for listening (none answered by agents)
+
+1. The played excerpt `second-library/__youtube_archivists/i-witness-dnb/Brian McKnight - Stay Or Let it Go (Danny Byrd Drum & Bass Mix).m4a`
+   (its cluster is named after `second-library/__full_scene/dnb_scene - 2000 - Part 2/2000-09/r_and_b_vs_d_and_b_vol1-rbdb001-2000-sour/a-r_and_b_vs_d_and_b-volume_1-unknown-sour.mp3`)
+   against `second-library/__youtube_archivists/alien5ive/NOT ON LABEL [ RBDB 001 ： DANNY BYRD - should i stay or should i go - ] drum and bass.m4a`:
+   the only new confident group (d) pair (the pair and pooled-3, on
+   broadcast and clipping, 73-82 hits); the shared catalogue number is a
+   clue, and the identity is left open.
+
+### Handoff
+
+1. Build `work/bin/s126-a` (`e278355`'s code; every run). No other
+   build was made; the crates are unchanged, so no regress was needed.
+2. Stores, only read: `work/invariant/peaks-262`, `peaks-nas`,
+   `peaks-262-pooled-3-refined`, `peaks-nas-pooled-3-refined`; written:
+   `work/s126/invariant-other-pooled-3-refined` (the shared panels'
+   other files for the pair, 10.5 MB). Which stores can be deleted:
+   decisions queue item 17 (for the orchestrating thread).
+3. Data: `work/s126/` (scripts `run.sh`, `timed.sh`, `systems.sh`,
+   `pilot.sh`, `proto262.sh`, `shared1.sh`, `panel.sh`,
+   `panel-queue.sh`, `score.sh`; logs in `logs/`); seen runs
+   `p262-R` (`robust` only), `p262-P2`, `p262-P3`, `pilot/` (session
+   121's panel at full size, all three systems; renders hard-linked from
+   `work/s121/panel/nas-panel/`, scores in `pilot/score/`); rules in
+   `rules/`; the registered panel `panels/s126-panel-seed-2260.json`, its
+   reports and chains in `panel/`, scores in `score/registered.*` and
+   `secondary.*`. The registered renders (`panel/nas-panel`, 2.7 GiB) are
+   kept until the merge; delete them after it (the scorer reads only
+   reports and chains). The seen runs' render caches and the pilot's hard
+   links were deleted.
+4. Seeds: 2260 drew the panel (and ordered the store check's scratch
+   queue); 2261-2269 are unused. The panel's 523 clusters are now
+   exposed; the merging session adds them to the ledger.
+5. To rescore: `sh work/s126/score.sh`.
+6. Next: the user's decision on items 12 and 17; the RBDB 001 pair by
+   ear; the pair under 0613's other conditions (rides, breaks) and on
+   longer plays, where session 127 measures R; the analysis's cost
+   (0654's shorter frame needs its own screening).

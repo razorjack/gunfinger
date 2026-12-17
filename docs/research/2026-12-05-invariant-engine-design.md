@@ -1602,3 +1602,34 @@ a later test would first derive the total again above those related
 pairs;
 the harness keeps the trace and the scorer, and 0674 holds a protocol
 for the user's released sets.
+## 36. Refined pooled places against the research base at the collection's size (session 126)
+
+Section 33's pair, refined places on pooled-3, was measured at the
+collection's size on its own store (`peaks-nas-pooled-3-refined`, 40,666
+records, ten of them extracted again byte for byte) against the research
+base R, quota 40 under A40 or T3-36 on version 0's points. Each front end
+first took a rule of its own on seen data: both of R's thresholds raised
+together in whole hits until the front end named no more related
+versions on the shared panels' development halves than R's 181 of 419,
+with each of the nine families left out in turn (0680). The pair names
+175 at R's own rule, so it keeps it; pooled-3 alone names 179 but needs
+one hit more when Phantom Force or Star Trails is left out. The
+comparison depends on the threshold: at 100 hits in 3 windows alone R,
+the pair and pooled-3 name 87, 102 and 103 related versions (0656), at
+80 hits 163, 159 and 160, under the union 181, 175 and 179.
+
+Registered on 200 present, 300 absent and 23 relatives clusters never
+used (0681, 5,753 queries per system, every query searched by all three
+systems on the same renders and indexes), the pair met every bar (0682):
+1,854 present answers against R's 1,704 (+160 -10; 110 clusters up, 6
+down), +75 of 200 under the high-pass, +74 under the other damage
+(broadcast, clipping, blends, noise, bass kill) and +1 under key lock
+at -5%, clean excerpts level, no new recording-file pair on the absent
+arm, and on the relatives arm one unresolved pair added
+(two files of catalogue RBDB 001) and one dropped. Pooled-3 alone also
+met every bar with +72; the pair answers 78 more under the two frozen
+rules on the same store. Wall time and peak memory were similar to R's
+on a shared machine; the price is the analysis of audio, about three
+times version 0's in a synthetic probe (0654), and a store of its own
+(0683). All queries were 30 s excerpts. The pair is the next research front end; whether the
+research base moves to its points is the user's decision.

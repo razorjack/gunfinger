@@ -399,6 +399,19 @@ external review (`docs/research/2026-11-05-external-review.md`).
   this item (0616). Pooling is item 16.
   *2026-12-17, decided in part:* see "Decided", the invariant engine's
   research base. Whether quota 40 becomes the engine's default stays open.
+  *2026-12-17 (session 126, 0680-0683):* refined places on pooled-3
+  (the pair, item 17) met every registered bar against the research
+  base at the collection's size under R's own rule, which names no more
+  related versions on the seen shared panels (175 of 419 against 181):
+  +150 of 2,200 present answers on 200 new recordings (+75 under the
+  high-pass, +74 under other damage, +1 under key lock, clean level; 30 s
+  excerpts), no new recording-file pair on the absent arm, one
+  unresolved relative pair added and one dropped, wall time and memory
+  similar on a shared machine, an analysis about three times version
+  0's in a synthetic probe. **Recommendation:** make the pair's points the
+  research base's (R on `peaks-nas-pooled-3-refined`, opt-in, no default
+  changes); the refined stores of item 12's earlier note may then be
+  kept as the pair's twins or deleted (below, item 17).
 
 ### 13. The invariant engine's search past 8% of speed (since 2026-12-06)
 
@@ -597,6 +610,21 @@ external review (`docs/research/2026-11-05-external-review.md`).
 - *2026-12-16, 13:34:* the store is complete: 40,666 records, none
   failed, 63,030,626 event points, 3.7 GB
   (`work/night-2026-12-16/logs/nas-store-pair.log`).
+- *2026-12-17 (session 126):* the store checked (ten records extracted
+  again, byte-identical) and searched: the pair met every bar of 0681
+  against R at the collection's size, pooled-3 alone too with half the
+  gain (0682, 0683). **Recommendation:** keep
+  `work/invariant/peaks-nas-pooled-3-refined` and
+  `peaks-262-pooled-3-refined` (with
+  `work/s126/invariant-other-pooled-3-refined`, 10.5 MB) as the pair's
+  stores. Can be deleted, which the orchestrating thread or the user
+  does: `work/invariant/peaks-nas-pooled3` (partial, 792 MiB; nothing reads
+  it now), `work/invariant/peaks-262-pooled-3` and
+  `work/s121/invariant-other-pooled-3` (pooled-3 without offsets; the
+  refined twins serve pooled-3 through `--invariant-refined-records`).
+  `peaks-nas-refined` and its 262-track twin (refined places on version
+  0's points, item 12) are no longer a candidate of their own; delete
+  them unless the user wants refinement alone kept as a reference.
 
 ### 18. Pooling across one break in the ladder (since 2026-12-16)
 

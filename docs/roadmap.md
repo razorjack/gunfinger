@@ -526,6 +526,15 @@ Each session takes the first item it can do without a pending decision.
     on generated mixes one break never cost the ladder a play of 2
     minutes or more (0 of 386). Product code is not recommended; the
     protocol for released sets is in 0674 (design note 35).
+    *Session 126 (0680-0683):* refined places on pooled-3, on their NAS
+    store, against the research base R under a rule derived at R's count
+    of related versions (R's own rule; 175 of 419 against 181): on 200
+    new present recordings +150 answers (1,704 to 1,854; +75 under the
+    high-pass, +74 other damage; 30 s excerpts), every bar met, no new
+    recording-file pair on the absent arm, wall time and memory similar
+    on a shared machine; the analysis costs about three times version
+    0's in a synthetic probe. The pair is the next research front end
+    (decisions queue items 12 and 17; design note 36).
     Next: the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,

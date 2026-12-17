@@ -1,0 +1,6 @@
+R: 181 of 419 shared queries name a related version; by family {'dozer-1': 18, 'fire-1': 65, 'phantom-force-1': 20, 'playground-shades-1': 0, 'pyro-1': 19, 'sonar-1': 19, 'star-trails-1': 20, 'watermelon-1': 0, 'we-r-the-ones-1': 20}
+R robust: 1900 of 2600, high-pass 38
+P2: at R's rule 175; derived k 0 (175); families left out [('dozer-1', 0, 163, 157), ('fire-1', 0, 116, 109), ('phantom-force-1', 0, 161, 159), ('playground-shades-1', 0, 181, 175), ('pyro-1', 0, 162, 154), ('sonar-1', 0, 162, 157), ('star-trails-1', 0, 161, 156), ('watermelon-1', 0, 181, 175), ('we-r-the-ones-1', 0, 161, 158)]; taken k 0 = A 80 hits, T 72 hits
+  robust at R's rule 1955, at its own 1955; high-pass 65 and 65
+P3: at R's rule 179; derived k 0 (179); families left out [('dozer-1', 0, 163, 161), ('fire-1', 0, 116, 114), ('phantom-force-1', 1, 161, 160), ('playground-shades-1', 0, 181, 179), ('pyro-1', 0, 162, 160), ('sonar-1', 0, 162, 160), ('star-trails-1', 1, 161, 160), ('watermelon-1', 0, 181, 179), ('we-r-the-ones-1', 0, 161, 154)]; taken k 1 = A 81 hits, T 73 hits (set by one family)
+  robust at R's rule 1933, at its own 1931; high-pass 61 and 61
