@@ -1583,11 +1583,12 @@ No search: saved reports only (`scripts/analysis/equal_cost.py`).
 Brief `docs/brief-133.md`, checklist `docs/session-133-checklist.md`,
 notes "Session 133". On branch `s133-merge`.
 
-- Sessions 125-132 merged, each with formatting, clippy and its crate's
-  tests. On the first five branches (`ad112d3`) `scripts/check.sh`
-  passed and both strict regressions were equal to their baselines
-  apart from timing; the final state's checks are in the notes
-  "Session 133".
+- Sessions 125-132 and 134 merged, each with formatting, clippy and
+  its crate's tests. On the first five branches (`ad112d3`) and on the
+  eight of 125-132 (`0d2701b`) `scripts/check.sh` passed and both strict
+  regressions were equal to their baselines apart from timing; the final
+  state's checks are in the notes "Session 133". Sessions 135 and 136
+  are not merged here.
 - The query ledger lists 5,488 exposed clusters (4,493 before; sessions
   126, 127 and 129 drew new recordings).
 - Design note 43 reads the record for a reader who knows none of it: the
