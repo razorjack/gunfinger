@@ -167,7 +167,11 @@ anything else:
    `invariant-nas pieces`, `scripts/analysis/mix_pieces.py`), session
    132's (`docs/brief-132.md`, `docs/session-132-checklist.md`,
    experiments 0740 and up: the two engines at an equal count of related
-   versions named; `scripts/analysis/equal_cost.py`);
+   versions named; `scripts/analysis/equal_cost.py`), session 134's
+   (`docs/brief-134.md`, `docs/session-134-checklist.md`, experiments
+   0760 and up: the second grid's cost in related versions named, and a
+   lower threshold at the same cost; `scripts/analysis/grid_cost.py`,
+   `shared --only-index`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

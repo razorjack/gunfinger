@@ -493,6 +493,15 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
+    if let Command::Shared(args) = command {
+        let lined =
+            harness.search.ladder_second_grid.is_some() || harness.search.break_lines.is_some();
+        if lined && args.only_index.is_none() {
+            return Err(String::from(
+                "shared with --ladder-second-grid or --break-lines needs --only-index: their lines name the render, not the index",
+            ));
+        }
+    }
     if harness.search.break_lines.is_some() {
         let lined = match command {
             Command::InvariantNas(args) => matches!(
@@ -503,11 +512,11 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                         ..
                     }
             ),
-            _ => invariant && (name == "mixes" || name == "grid"),
+            _ => invariant && (name == "mixes" || name == "grid" || name == "shared"),
         };
         if !lined {
             return Err(String::from(
-                "--break-lines needs invariant-nas scan, panel without --ladder-index, or --engine invariant with mixes or grid",
+                "--break-lines needs invariant-nas scan, panel without --ladder-index, or --engine invariant with mixes, grid or shared",
             ));
         }
         if harness.search.stretches.is_some() || harness.search.search_work.is_some() {
@@ -541,12 +550,18 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                 invariant_scale::Run::Panel {
                     ladder_index: Some(_),
                     ..
+                } | invariant_scale::Run::Pieces {
+                    ladder_index: Some(_),
+                    ..
                 }
             )
         );
-        if !ladder_panel {
+        let ladder_shared = matches!(command, Command::Shared(_))
+            && !invariant
+            && harness.search.matching.front_end == FrontEnd::Downmix;
+        if !ladder_panel && !ladder_shared {
             return Err(String::from(
-                "--ladder-second-grid needs invariant-nas panel with --ladder-index",
+                "--ladder-second-grid needs invariant-nas panel or pieces with --ladder-index, or shared with the ladder and the downmix front end",
             ));
         }
     }
@@ -1162,6 +1177,50 @@ mod tests {
                 "{ladder_option:?}"
             );
         }
+    }
+
+    #[test]
+    fn shared_takes_a_second_grid_for_one_index_of_the_ladder_or_the_invariant_engine() {
+        let one = ["shared", "plan.json", "--only-index", "played left out"];
+        let grid = ["--ladder-second-grid", "grid.jsonl"];
+        let lines = [
+            "--engine",
+            "invariant",
+            "--break-lines",
+            "l.jsonl",
+            "--second-grid",
+        ];
+        assert_eq!(checked(&[&grid[..], &one].concat()), Ok(()));
+        assert_eq!(checked(&[&lines[..], &one].concat()), Ok(()));
+        for arguments in [
+            [&grid[..], &["shared", "plan.json"]].concat(),
+            [&lines[..], &["shared", "plan.json"]].concat(),
+        ] {
+            assert!(
+                checked(&arguments).is_err_and(|message| message.contains("needs --only-index")),
+                "{arguments:?}"
+            );
+        }
+        for refused in [
+            [&["--engine", "invariant"], &grid[..], &one].concat(),
+            [&["--front-end", "power-sum"], &grid[..], &one].concat(),
+        ] {
+            assert!(
+                checked(&refused)
+                    .is_err_and(|message| message.contains("--ladder-second-grid needs")),
+                "{refused:?}"
+            );
+        }
+        assert!(
+            Cli::try_parse_from(
+                [
+                    &["gunfinger-eval"],
+                    &["shared", "plan.json", "--only-index", "all"][..]
+                ]
+                .concat()
+            )
+            .is_err()
+        );
     }
 
     #[test]

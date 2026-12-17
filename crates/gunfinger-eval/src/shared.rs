@@ -269,7 +269,12 @@ pub struct Options<'a> {
     /// Measure the hits' rarity of every detection the second pass counted
     /// with `rarity::MIN_HITS` or more (brief 85).
     pub rarity: bool,
+    /// Search under this index only (`--only-index`).
+    pub only_index: Option<&'a str>,
 }
+
+/// The names `indexes` gives.
+pub const INDEX_NAMES: [&str; 3] = ["everything", "played left out", "source left out"];
 
 pub fn run(
     plan: &Plan,
@@ -309,6 +314,9 @@ pub fn run(
             partner: &partner,
         };
         for (index_name, left_out) in indexes(&scenario.played, &roles.played, &indexed) {
+            if options.only_index.is_some_and(|only| only != index_name) {
+                continue;
+            }
             let index = options
                 .matching
                 .index(options.padding.index(&records, &profile, &left_out)?);
@@ -400,9 +408,24 @@ impl QuerySearcher<'_> {
         let audio = self.options.matching.decode_query(&path)?;
         let detections = crate::chain_windows::labelled(&path, || {
             search_either(self.in_place.as_ref(), &audio, 1, || {
-                self.options
-                    .matching
-                    .search_audio(&self.index, &audio, self.options.ladder, 1)
+                let first =
+                    self.options
+                        .matching
+                        .search_audio(&self.index, &audio, self.options.ladder, 1);
+                // With --ladder-second-grid, also searched after a lead of
+                // silence; the downmix front end only (commands.rs).
+                match audio.mono() {
+                    Some(samples) => crate::ladder_grid::record(
+                        self.options.matching,
+                        &self.index,
+                        samples,
+                        &self.options.matching.profile(),
+                        self.options.ladder,
+                        &path.display().to_string(),
+                        first,
+                    ),
+                    None => first,
+                }
             })
         })?;
         let query = detections

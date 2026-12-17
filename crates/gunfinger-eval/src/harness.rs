@@ -138,7 +138,8 @@ pub struct SearchOptions {
     #[arg(long, global = true, value_name = "PATH")]
     pub chain_windows: Option<PathBuf>,
     /// With invariant-nas panel (without --ladder-index) or scan, or
-    /// --engine invariant with mixes: also
+    /// --engine invariant with mixes, grid or shared (with --only-index):
+    /// also
     /// write the lines each invariant search fits, before chaining, to
     /// PATH, one JSON line per search (`break_lines.rs`, brief 116; lines
     /// of a quarter of the quota in hits or more, of files with such
@@ -167,7 +168,9 @@ pub struct SearchOptions {
     /// 124). Reports and detections do not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub ladder_lines: Option<PathBuf>,
-    /// With invariant-nas panel --ladder-index: also search each render
+    /// With invariant-nas panel or pieces --ladder-index, or shared with
+    /// the ladder, the downmix front end and --only-index (brief 134):
+    /// also search each query
     /// with 5 s of silence in front, so that the ladder's windows fall 5 s
     /// earlier on the music, and write both searches' detections to PATH,
     /// one JSON line per render (`ladder_grid.rs`, brief 129). Reports keep

@@ -28,6 +28,14 @@ pub struct SharedArgs {
     /// queries added; the report is `<name>-harmonic.json`.
     #[arg(long)]
     pub harmonic: bool,
+    /// Search the queries under this index only: `everything`, `played
+    /// left out` or `source left out` (brief 134); the report holds that
+    /// index's results alone. `source left out` exists only for
+    /// scenarios whose played recording has another indexed file. Needed
+    /// with `--ladder-second-grid` and `--break-lines`, whose lines are
+    /// labelled by the render alone.
+    #[arg(long, value_name = "NAME", value_parser = shared::INDEX_NAMES)]
+    pub only_index: Option<String>,
 }
 
 #[derive(clap::Args)]
@@ -84,6 +92,7 @@ pub fn shared(harness: &Harness, jobs: usize, args: SharedArgs) -> Result<(), St
     let SharedArgs {
         plan: plan_file,
         harmonic,
+        only_index,
     } = args;
     let views = if harmonic {
         shared::Views::Harmonic
@@ -123,8 +132,14 @@ pub fn shared(harness: &Harness, jobs: usize, args: SharedArgs) -> Result<(), St
             jobs,
             views,
             rarity: harness.search.rarity,
+            only_index: only_index.as_deref(),
         },
     )?;
+    if let (Some(name), true) = (only_index.as_deref(), report.results.is_empty()) {
+        return Err(format!(
+            "--only-index {name}: no scenario of the plan has that index"
+        ));
+    }
     if harness.search.engine == Engine::Invariant {
         report.invariant = Some(Made::of_run(
             "the panel's scenarios",
