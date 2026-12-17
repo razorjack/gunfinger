@@ -147,9 +147,24 @@ Your final message: the table by condition, length and engine, the primary answe
   byte as before. The pilot's blends were rendered before the partner
   fix; the pilot is development only.
 
+- **D10. Step 5 is not run.** The primary answer at 60 s is 1 of 4
+  (0691), below the two that the session file sets for the lead to
+  survive, so the continuation test has no lead to protect.
+- **D11. A scoring bug after the runs:** `composed.mix_label` did not
+  accept the rides' render folder (`rides-seed-<seed>`), so the mixes'
+  scores stopped with an error; the pattern now accepts a kind before
+  `seed-` (short mixes unchanged; 0614's seed 2191 scores as before).
+  The change goes to the numbers review.
+
 ## Running now
 
-- 02:53: the review of the harness and the scorer (Codex `gpt-6.2-sol`,
-  high) is running; nothing of the scored panel is drawn yet. The pilot's
-  renders and reports are in `work/s127/pilot/`, its score in
-  `work/s127/pilot-score.json`; logs in `work/s127/logs/`.
+- 04:32: the first half is scored (0691, `work/s127/FIRST-RESULT.md`),
+  the mixes too (0692). R at 90 s is running, then the ladder at 90 s.
+- 02:59: tmux `s127-panel` runs `work/s127/panel.sh` (renders, digests,
+  R and the ladder at 30 and 60 s, then at 90 s; logs
+  `work/s127/logs/{render,r-30-60,ladder-30-60,r-90,ladder-90}.log`,
+  queue `work/s127/logs/queue.log`). tmux `s127-mixes` runs
+  `work/s127/mixes.sh` (rides 2272 and 2273, short 2274; logs
+  `mixes-*.log`). Both scripts skip a step whose log ends in `exit 0`,
+  so either can be started again. After "first half done": score with
+  `work/s127/score.sh` and write `work/s127/FIRST-RESULT.md`.

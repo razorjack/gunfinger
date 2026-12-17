@@ -432,7 +432,8 @@ def print_table(out):
 # Generated mixes at 262 tracks.
 
 def mix_label(render):
-    m = re.search(r'/(seed-\d+)/(mix-\d+)\.mp3$', render or '')
+    # A kind other than `short` renders into `<kind>-seed-<seed>/`.
+    m = re.search(r'/(?:[a-z]+-)?(seed-\d+)/(mix-\d+)\.mp3$', render or '')
     return f'{m.group(1)}/{m.group(2)}' if m else None
 
 
