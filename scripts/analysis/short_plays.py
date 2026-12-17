@@ -63,6 +63,13 @@ def r_named(chain_line, break_line, quota):
     return out
 
 
+def is_quota_40(report):
+    """Whether the report's profile is `query-dense+quota-40`, by its
+    design's text."""
+    profile = report['invariant']['profile']
+    return 'quota=40/s' in profile and 'query-quota=none' in profile
+
+
 def quota_of(report):
     q = re.search(r'at quota (\d+) ', report['invariant']['rule'])
     if not q:
@@ -92,7 +99,7 @@ def cmd_grid(args):
             sys.exit(f'{spec}: the two reports are not of the same briefs')
         if lr['ladder'] == 'invariant' or ir['ladder'] != 'invariant':
             sys.exit(f'{spec}: give the ladder\'s report, then the invariant engine\'s')
-        if not ir['invariant']['profile'].startswith('query-dense+quota-40'):
+        if not is_quota_40(ir):
             sys.exit(f'{spec}: the invariant report is not quota 40: {ir["invariant"]["profile"]}')
         quota = quota_of(ir)
 
@@ -174,7 +181,7 @@ def cmd_mixes(args):
     lr, ir = ql.read_json(args.ladder), ql.read_json(args.report)
     if [m['mix'] for m in lr['mixes']] != [m['mix'] for m in ir['mixes']]:
         sys.exit('the reports hold other mixes')
-    if not ir['invariant']['profile'].startswith('query-dense+quota-40'):
+    if not is_quota_40(ir):
         sys.exit('the invariant report is not quota 40')
     quota = quota_of(ir)
     lnamed, _ = cp.mix_rows('ladder', lr, None, None, None, False, args.prefix)
