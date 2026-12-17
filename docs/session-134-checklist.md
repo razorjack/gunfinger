@@ -9,4 +9,4 @@
 - [x] Score (snapshot and trial readings); 0761 (the matched comparison and curves), 0762 (strangers and pieces), 0763 (outcome)
 - [x] Numbers review (Codex `gpt-6.2-sol`, high)
 - [x] Documents: design note section 44, roadmap, session notes, status, decisions queue items 1 and 20, CLAUDE.md item 16
-- [ ] fmt, clippy, tests of `gunfinger-eval`, the scorer's tests; the 262-track regression (the ladder's search path is touched in `shared` and `pieces`); WORK-DONE
+- [x] fmt, clippy, tests of `gunfinger-eval`, the scorer's tests; the 262-track regression (the ladder's search path is touched in `shared` and `pieces`); WORK-DONE

@@ -7358,7 +7358,10 @@ scored before (new recordings, read again from its saved detections).
    and the ladder's on the pieces), `w/reports/` (the shared panels'
    reports; renders deleted), `pieces/` (the cut plan and its report),
    scripts `shared.sh`, `pieces.sh`, `score.sh`, logs in `logs/`.
-3. Final check before `WORK-DONE`: REGRESS_LINE. fmt, clippy with `-D
+3. Final check before `WORK-DONE`: `regress listening-2026-12-15-linux
+   --strict` with `s134-c` under the shared lock (07:29-07:34): every
+   report equal to its baseline's apart from timing
+   (`work/s134/logs/final-regress-262.log`). fmt, clippy with `-D
    warnings` and the 606 tests of `gunfinger-eval` pass; the scorer's 11
    tests pass. The full checks are the merging session's.
 4. Next: 0763's registered step for the second grid (product code

@@ -137,11 +137,14 @@ Your final message: the grid's cost in related versions, the matched comparison,
 
 ## Running now
 
+Nothing (07:35); WORK-DONE written.
+
+
 - 07:00-07:06 `work/s134/shared.sh ladder 8` and `shared.sh r 8`:
   done (exit 0); logs `work/s134/logs/`, lines `work/s134/lines/`,
   reports `work/s134/w/reports/`.
-- 07:29 `work/s134/final.sh` (tmux `s134-final`): the 262-track
-  regression with `s134-c` under the shared lock, log
+- 07:29-07:34 `work/s134/final.sh`: the 262-track regression with
+  `s134-c` under the shared lock, every report equal apart from timing; log
   `work/s134/logs/final-regress-262.log`.
 - 07:04-07:17 `work/s134/pieces.sh` (done, exit 0), log
   `work/s134/logs/pieces-ladder.log`, lines
