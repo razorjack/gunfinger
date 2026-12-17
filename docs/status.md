@@ -1577,3 +1577,23 @@ No search: saved reports only (`scripts/analysis/equal_cost.py`).
 - A second, lower ladder level is written up as decisions queue item 20
   (no change recommended now). Dated notes in 0613, 0618, 0721 and
   design note 42 (0743).
+
+## 2026-12-17: session 133, the night's merges and where the invariant engine stands
+
+Brief `docs/brief-133.md`, checklist `docs/session-133-checklist.md`,
+notes "Session 133". On branch `s133-merge`.
+
+- Sessions 125-132 merged, each with formatting, clippy and its crate's
+  tests; the full checks and both strict regressions equal to their
+  baselines apart from timing (notes "Session 133").
+- The query ledger lists 5,488 exposed clusters (4,493 before; sessions
+  126, 127 and 129 drew new recordings).
+- Design note 43 reads the record for a reader who knows none of it: the
+  invariant engine's lasting lead over the ladder is heavy noise on
+  plays of a minute or more (0691, 0693, 0694); its other leads are on
+  30 s excerpts and mostly come from a rule that names more related
+  versions (0741); given the same second grid the ladder finds more
+  short plays (0712); its search costs a third of the ladder's (0723).
+  Dated notes point to it from the older summaries.
+- The decisions queue states the night's evidence once per item, with
+  one recommendation each. No default changed.

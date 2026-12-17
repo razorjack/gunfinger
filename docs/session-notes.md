@@ -156,6 +156,7 @@ that holds it.
 - "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
 - "Session 131" (2026-12-17): the pair, frozen, on every test of the night beside R and the ladder; at 60 s it leads the ladder under noise only, meets the criterion for closing the high-pass deficit, and does not change what the engine is good for. `this file`
 - "Session 132" (2026-12-17): both engines at an equal cost in related versions named: R's aggregate 30 s lead is mostly the lower threshold (the ride and heavy noise survive), and the lowered ladder names, by a post hoc reading of names, an unrelated recording on the absent arms. `this file`
+- "Session 133" (2026-12-17): the night's merges (sessions 125-132), the full checks, the query ledger extended (5,488 exposed clusters), and design note 43, where the invariant engine stands. `this file`
 
 ## Session 70
 
@@ -7595,3 +7596,49 @@ D1-D6), checklist `docs/session-132-checklist.md`, experiments
 1. Decisions queue item 20 (a second ladder level) waits for the user.
 2. If the ladder's per-window lines are wanted, they must be saved on
    the shared panels and on an answer material in the same run.
+
+## Session 133
+
+Brief `docs/brief-133.md` (the session's file, decisions D1-D7 and the
+plan), checklist `docs/session-133-checklist.md`; no experiment of its
+own. Branch `s133-merge` from master at `e278355`. Design note 43.
+
+- **Merged**, with merge commits, in this order: `s125-ladder-pooling-real`
+  (`5b10985`), `s126-refined-pooled-nas` (`7962f5f`), `s128-first-loss`
+  (`886d5fd`), `s127-longer-plays` (`5ff61d1`), `s130-seconds-of-real-mix`
+  (`135a856`), then `s129-second-grid-both` (`81204af`),
+  `s131-pair-everywhere` (`261281e`) and `s132-equal-cost` (`4a74be5`).
+  The documents keep every session's entry once, in session order (D1).
+  Code conflicts: `nas_panel.rs` (127's lengths and 128's broadcast
+  stages; then 129's `amid` conditions, placed like `brief` and refused
+  in a panel with lengths), `scan.rs` (125's `--ladder-lines` trace and
+  129's `--scan-lead`, combined; `commands.rs` refuses the two options
+  together and `--ladder-lines` and `--ladder-second-grid` on one path).
+  Session 132's notes for 0682 and 0705 were appended at the merge.
+- **Reviews** (Codex `gpt-6.2-sol`, high, read-only): review 1 of the
+  first five merges (no code finding; trailing blank lines fixed), review
+  2 of the last three (three findings taken, D6), review 3 of the final
+  text (D7).
+- **Checks.** On the five first branches (`ad112d3`, build
+  `work/bin/s133-five`): `scripts/check.sh` exit 0 (`work/s133/logs/five-check.log`);
+  `regress listening-2026-12-15-linux --strict` and
+  `listening-2026-12-15-linux-nas --strict` (with `--other-peaks-dir`),
+  each under `work/regress.lock`: every report equal to its baseline's
+  apart from timing (`five-regress-262.log`, `five-regress-nas.log`).
+  After every merge: fmt, clippy `-D warnings` on `gunfinger-eval` and
+  its tests (605 after 127, 610 after 129); the analysis scripts' tests.
+- **The query ledger** (`docs/experiments/data/0510-query-ledger.json`):
+  4,493 to 5,488 exposed clusters: 545 from session 126's panel, 180
+  from session 127's and 271 from session 129's (one cluster in both 126
+  and 129); sessions 125, 128, 130, 131 and 132 drew no new recordings.
+  Built by `query_ledger.py ledger` and `compact` through
+  `work/s133/ledger.py`, which leaves out session 135's panels (drawn
+  while this session ran; the orchestrating thread merges 135); output
+  `work/s133/ledger/`. No entry of the earlier copy was lost.
+- **Design note 43**, where the invariant engine stands, and dated notes
+  where older summaries read the 30 s leads as leads on plays: design
+  notes 24, 29 and 40, the roadmap's lines of sessions 114 and 119, the
+  status entries of sessions 116 and 119, and 0724.
+- **Decisions queue**: items 1, 5, 7, 12, 16, 17, 18 and 19 state the
+  night's evidence once with one recommendation each; nothing moved to
+  "Decided".

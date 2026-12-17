@@ -100,3 +100,20 @@ Your final message: what was merged, the checks, the page's conclusions in five 
   written without them, and the merges keep that form); the machine
   load in the notes of sessions 126 and 128 (their own sections, which
   explain their times).
+- **D5 (07:30).** The query ledger is extended through
+  `work/s133/ledger.py`, which runs `query_ledger.py` with session 135's
+  panels left out (the orchestrating thread's instruction: 135 draws
+  while this session runs and is merged later).
+- **D6 (07:30).** Review 2 (Codex `gpt-6.2-sol`, high) of the merges of
+  129, 131 and 132: no misordered or lost entry. Taken: 0682's
+  appended note states P2's 102 against the ladder's 105 (not an equal
+  count), as does design note 42; `--ladder-lines` and
+  `--ladder-second-grid` are refused on one path; `--scan-lead`'s help
+  names its refusal of `--ladder-lines`. The eight-branch check
+  (`work/bin/s133-eight`) compiled its test binaries before these
+  edits, so it tests the merged code as committed in `0d2701b`; the
+  final check covers the fixes.
+- **D7.** The orchestrating thread's messages (06:57, 07:15): merge 134
+  last if its WORK-DONE is there by 09:15; keep `work/s129/` and
+  `work/s130/` until 134 ends, and session 131's copied renders; do not
+  wait for 135.

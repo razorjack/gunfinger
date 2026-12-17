@@ -590,6 +590,11 @@ Each session takes the first item it can do without a pending decision.
     and heavy noise survive both points. On the absent arms the lowered
     ladder names, read post hoc by names, an unrelated recording above
     its rule (design note 42; decisions queue item 20).
+    *Session 133:* the night's branches merged; design note 43 says
+    where the engine stands: a lasting lead under heavy noise only, the
+    other leads on 30 s excerpts and mostly the rule's cost in related
+    versions, short plays with faded edges still a weakness, a search a
+    third of the ladder's.
     Next: the user's decision on the engine's future (decisions queue
     item 19); the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
