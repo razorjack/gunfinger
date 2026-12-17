@@ -9,8 +9,8 @@ Proposed, not decided (2026-12-17). Built in session 136 behind
 search, the confidence rule (ADR 0006, ADR 0013), plays, the entries,
 the gaps (ADR 0023, ADR 0024) and `--under` (ADR 0025) run as before,
 and the JSON reports, tracklists and tables of the three development
-mixes and the 262-track regression are byte-identical (experiment
-0780).
+mixes are byte-identical, and the 262-track regression's reports equal
+its baseline's apart from timing (experiment 0780).
 
 ## Context
 
@@ -37,7 +37,7 @@ last steps before a default could change.
 the query's start) or `Grid::Second` (windows start half a window
 earlier, so that their edges fall at the first grid's window centres).
 The first pass puts an anchor at query frame `f` in window
-`(f + shift) / W` (`lines::in_windows`, `in_blocks`), and the second
+`floor((f + shift) / W)` (`lines::in_windows`, `in_blocks`), and the second
 pass counts its hits per window the same way (`refine::hits_near`). The
 first grid's shift is 0.0, and adding 0.0 leaves every frame as it is.
 The first pass's STFT frames do not move, so its peaks are the first
@@ -93,12 +93,13 @@ windows and was left out of the smallest version.
 - **Off is inert** (0780): `identify` without the option gives
   byte-identical JSON, tracklists and tables to the build before the
   change on the three development mixes at 262 tracks, and
-  `regress listening-2026-12-15-linux --strict` is identical.
+  `regress listening-2026-12-15-linux --strict` gives reports equal to
+  its baseline's apart from timing.
 - **On, the development mixes** (0780, 0782): at 262 tracks and at NAS
   scale the reports equal those without the option apart from the
   `second_grid` setting: the same plays, levels, gaps and gap repeats.
-  These mixes hold no short play the ladder misses (as 0713 found with
-  the harness's grid).
+  On these mixes every referenced line is already found (0713), and the
+  option adds no confident play.
 - **On, 0712's brief plays** (0781, seen): the product's grid finds 776
   of 900 against the harness's 777 and the plain ladder's 636: 140 plays
   more on 95 recordings, none lost; the first grid reproduced 0712 on
@@ -107,8 +108,8 @@ windows and was left out of the smallest version.
   pairs are the harness grid's 14 (the ladder alone 13); nothing is
   named on the absent arm.
 - **Cost** (0780-0782, a shared machine): the search takes 1.7-2.1
-  times as long (at NAS scale 28-32 s more per hour of mix); peak memory
-  does not change (at most 0.04 GiB more at NAS scale).
+  times as long (the means of each mix's runs; at NAS scale 28-32 s more
+  per hour of mix); peak memory rises by at most 0.04 GiB at NAS scale.
 
 ## What is missing before a default could change
 

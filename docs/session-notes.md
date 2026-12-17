@@ -7371,7 +7371,7 @@ scored before (new recordings, read again from its saved detections).
 ## Session 136
 
 2026-12-17, branch `s136-product-second-grid` (from `s134-second-grid-cost`),
-**not merged tonight: the user decides** (decisions queue item 1). Brief
+**left unmerged until the user decides** (decisions queue item 1). Brief
 `docs/brief-136.md`, checklist `docs/session-136-checklist.md`,
 experiments 0780-0783, ADR 0027 (proposed, not decided).
 
@@ -7400,14 +7400,18 @@ experiments 0780-0783, ADR 0027 (proposed, not decided).
   a disjoint second-grid segment within 90 s and drop one side of a
   pitch ride; the rule now works on the first grid's plays. Review 2
   found the revised rule sound and asked for checks in the harness and
-  the comparison script, taken (brief D6, D7). The numbers review is
-  named below.
+  the comparison script, taken (brief D6, D7). The numbers review
+  (Codex `gpt-6.2-sol`, high) of 0780-0782 and their summaries confirmed
+  the headline figures; its findings (units, the scope of claims, the
+  regression's timing fields, how ratios are taken) were taken before
+  the final commit. No fallback model was needed.
 
 ### Results (0780-0783)
 
 - Off (0780): byte-identical JSON, tracklist and table on the three
   development mixes at 262 tracks against the start build (`085aaee`);
-  `regress listening-2026-12-15-linux --strict` identical.
+  `regress listening-2026-12-15-linux --strict` equal to its baseline
+  apart from timing.
 - On, development mixes (0780, 0782): no play, level, gap or gap repeat
   changes at 262 tracks or at NAS scale; only the setting line.
 - On, 0712's panel (0781, seen): 776 of 900 brief plays (harness 777,
@@ -7415,8 +7419,8 @@ experiments 0780-0783, ADR 0027 (proposed, not decided).
   2,100 queries; group (d) recording-file pairs 14, the harness's; none
   on the absent arm. One play only the harness finds (Futurist Shock,
   250 hits on the harness's frames).
-- Cost: search 1.7-2.1 times; at NAS scale +28-32 s per hour of mix;
-  peak memory unchanged (+0.04 GiB at most).
+- Cost: search 1.7-2.1 times (means per mix); at NAS scale +28-32 s
+  per hour of mix; peak memory at most 0.04 GiB more.
 - 0783: the fresh NAS panel of 0763 step 2(b), drafted for the product's
   path; not registered, not run.
 
@@ -7425,14 +7429,18 @@ experiments 0780-0783, ADR 0027 (proposed, not decided).
 1. Builds: `work/bin/s136-start` (`085aaee`, `b2889e66...`),
    `work/bin/s136-a` (`5fcb6d0`, `gunfinger` `dabbb7c1...`,
    `gunfinger-eval` `2a846f1f...`). Stores, indexes, clusters and the
-   NAS were only read; the saved indexes `identify` built are in
-   `work/s136/cache` (delete when done), not the user's cache.
+   NAS were only read; the saved indexes `identify` built went to
+   `work/s136/cache`, not the user's cache, and were deleted at the end,
+   with the panel's renders and the start build's target directory.
 2. Data under `work/s136/`: `dev262/` (pre-review build), `dev262b/`,
    `devnas/`, `panel/` (reports and the grid file; renders deleted),
    `scoring/` (`panel-score*.json`, `compare*.json`), scripts
    `render.sh`, `panel.sh`, `nasdev.sh`, `dev262b.sh`, `regress.sh`,
    `score.sh`, logs in `logs/`.
-3. Not run: the NAS-scale regression (`listening-2026-12-15-linux-nas`);
+3. Checks on the final code: fmt, clippy with `-D warnings`, and the
+   tests of `gunfinger` (122), `gunfinger-core` (352) and
+   `gunfinger-eval` (606) pass (`work/s136/logs/final-checks.log`).
+   Not run: the NAS-scale regression (`listening-2026-12-15-linux-nas`);
    the code change touches the ladder's search path, so the merging
    session runs both regressions with the option off.
 4. For the user (decisions queue item 1, not edited here): the option

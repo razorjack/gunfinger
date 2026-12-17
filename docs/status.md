@@ -1539,10 +1539,11 @@ user decides** (decisions queue item 1).
   search with the 10 s windows shifted by 5 s over the same peaks,
   merged by the first grid's plays so that no play holds hits of both
   grids and a confident first-grid play never changes.
-- Off: every output byte-identical; the 262-track regression identical
-  (0780). On: no change on the three development mixes at either scale
-  (0780, 0782); on 0712's brief plays 776 of 900 against the harness's
-  777 and the ladder's 636 (0781). Cost: about twice the search, no
-  memory (0782).
+- Off: the nine JSON, tracklist and table outputs of the development
+  mixes at 262 tracks byte-identical to the start build; the 262-track
+  regression equal apart from timing (0780). On: no change on the three development mixes at either scale
+  (0780, 0782; JSON adds its setting); on 0712's brief plays 776 of 900 against the harness's
+  777 and the ladder's 636 (0781). Cost: about twice the search, at most
+  0.04 GiB more memory (0782).
 - 0783 drafts the fresh NAS panel of 0763 step 2(b); not run.
 

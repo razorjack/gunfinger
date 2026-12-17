@@ -194,5 +194,5 @@ The harness gets `--ladder-grid-shifted` beside `--ladder-second-grid`
 
 ## Running now
 
-Nothing (09:10). Panel, NAS runs and the 262-track regression done;
-numbers review next, then WORK-DONE.
+Nothing. Every run done; the numbers review taken; WORK-DONE written
+after the final commit.
