@@ -11,4 +11,4 @@
 - [x] Score (frozen snapshot, trial reading); read the (d2) pairs by names
 - [x] Experiments 0771-0773; numbers review
 - [x] Design note 45, roadmap, notes "Session 135", status, decisions queue items 1 and 20, CLAUDE.md item 16
-- [ ] fmt, clippy, tests of changed crates (none changed); WORK-DONE
+- [x] fmt, clippy, tests of changed crates (none changed; the 290 analysis tests pass); WORK-DONE

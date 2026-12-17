@@ -7291,7 +7291,7 @@ D1-D11), checklist `docs/session-135-checklist.md`, experiments
 `s129-second-grid-both` at `81204af`, with `s132-equal-cost` merged
 first (`67efc56`). Registration 0770 committed in `1f7decc` before any
 scored search. The searches ran 07:28-08:42 beside session 133's checks
-(load 22-155): every time is indicative.
+(load 18-155): every time is indicative.
 
 - **Code.** `scripts/analysis/stranger_tail.py` (`draw`, `score`) and
   `test_stranger_tail.py` (20 tests). No Rust change; the searches used
@@ -7299,7 +7299,11 @@ scored search. The searches ran 07:28-08:42 beside session 133's checks
 - **Reviews.** Codex `gpt-6.2-sol` at high effort: review 1 of the
   scorer, tests, scripts and 0770 before `1f7decc` (every finding taken:
   brief D10); review 2, the numbers of 0771-0773 against the scores,
-  before the final commit (see the commit that follows it).
+  before the final commit (every finding taken: bounds of 4 in 3,000
+  rounded to 0.30%; the reading's rates and bounds tied to their system;
+  the second grid's effect stated per level, none at 155 or 200;
+  passage shares and one listening time corrected; the trial files
+  described; the load range 18-155).
 - **Data** (main checkout, `work/s135/`): the ledger of tonight
   (`ledger/`, SHA-256 `a3c5e515...`), panels (`panels/`: pilot seed 2350,
   panel seed 2351 in 6 chunks), `pilot/` and `panel/` (reports, chains,

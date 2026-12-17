@@ -61,9 +61,9 @@ external review (`docs/research/2026-11-05-external-review.md`).
   probably gives those passages the same third window (an inference).
 - **Strangers under the second grid (session 135, 0770-0773).** On
   3,000 new recordings left out of the index (one intact 30 s excerpt
-  each), the second grid lifts one recording into each of the ladder's
-  levels from 100 hits up for files that share no artist or title with
-  the query: 2 such recordings at 240 instead of 1 (both, read by name,
+  each), the second grid lifts one recording into the ladder's levels
+  at 100, 120, 131 and 240 hits (none at 155 or 200) for files that
+  share no artist or title with the query: 2 such recordings at 240 instead of 1 (both, read by name,
   plausibly the same material), and the strongest apparently unrelated
   file from 216 to 230 hits. For the invariant engine it adds none at
   its rule. The cost in strangers is small, but 240 then stands only
@@ -685,8 +685,8 @@ external review (`docs/research/2026-11-05-external-review.md`).
 - **Session 135 (0770-0773).** On 3,000 new recordings left out of
   the index (intact 30 s excerpts), files sharing no artist or title
   with the query reach the ladder's 131 hits on 5 recordings (6 with the
-  second grid) and 155 on 5; read by name (an agent's reading), at least
-  2 of them look unrelated, at 216-230 and 131 hits (Undercover Business
+  second grid) and 155 on 5; read by name (an agent's reading), 1 of
+  them looks unrelated (2 with the second grid), at 216-230 and 131 hits (Undercover Business
   - Opera named as Cyba Space - I Bless The Day (Ray Keith Remix); MLO -
   New Generation as Universal Traveller - Midnite). The registered
   criterion for testing a second level at 131, 155 or 200 fails. The

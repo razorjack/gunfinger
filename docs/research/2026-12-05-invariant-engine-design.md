@@ -1766,9 +1766,10 @@ So 240 stands about 1.04-1.11 times above the strongest apparently
 unrelated file of this panel, not twice; the tail on 3,000 recordings is
 about 1.5 times higher than 0742's on 860. A second ladder level near
 131-160 would name a (d2) file on about 1 in 500 to 600 intact excerpts,
-an apparently unrelated one on at least 1 in 1,500 (queue item 20). The
-second grid lifts one recording into each of the ladder's levels from 100
-up and three into R's 48, none into R's 72 (queue item 1). R's rule
+by the reading an apparently unrelated one on 1 (2 with the second grid)
+in 3,000 (queue item 20). The second grid lifts one recording into the
+ladder's levels at 100, 120, 131 and 240, none at 155 or 200, and three
+into R's 48, none into R's 72 (queue item 1). R's rule
 stands at 0.91 times its strongest apparently unrelated file here. All
 of it is 30 s excerpts of the collection's style under two conditions;
 the damage that raised wrong files before, longer plays and listening

@@ -1520,5 +1520,6 @@ crate changed.
   (0772).
 - No room for a second ladder level near 131-160 (queue item 20); 240
   stands about 1.1 times above that file, not twice; the second grid
-  adds one recording to each ladder level (queue item 1) (0773).
+  adds one recording at the ladder's 100, 120, 131 and 240, none at 155
+  or 200 (queue item 1) (0773).
 
