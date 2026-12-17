@@ -118,6 +118,11 @@ pub struct SearchSettings {
     /// them (`identify --under`); absent when that step did not run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub under: Option<String>,
+    /// How the search with the windows shifted by half a window was merged
+    /// with the first (`identify --shifted-windows`, ADR 0027); absent when
+    /// it did not run.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second_grid: Option<String>,
 }
 
 impl SearchSettings {
@@ -129,6 +134,7 @@ impl SearchSettings {
             confidence: format!("{}; play=max-segment", matcher.pass().rule()),
             library_revision: library_revision.to_owned(),
             under: None,
+            second_grid: None,
         }
     }
 
@@ -136,6 +142,15 @@ impl SearchSettings {
     pub fn with_under(self) -> SearchSettings {
         SearchSettings {
             under: Some(under::design()),
+            ..self
+        }
+    }
+
+    /// The settings with the second search of `identify --shifted-windows`
+    /// (ADR 0027).
+    pub fn with_second_grid(self) -> SearchSettings {
+        SearchSettings {
+            second_grid: Some(search::both_grids_design()),
             ..self
         }
     }
@@ -156,6 +171,8 @@ impl SearchSettings {
             )
         } else if self.under != other.under {
             Some("another setting of --under")
+        } else if self.second_grid != other.second_grid {
+            Some("another setting of --shifted-windows")
         } else {
             None
         }
@@ -791,6 +808,29 @@ mod tests {
             title: Some(title.to_owned()),
             album: None,
         })
+    }
+
+    #[test]
+    fn the_shifted_windows_are_recorded_only_when_searched() {
+        let plain = SearchSettings::current(Matcher::default(), "library");
+        let shifted = plain.clone().with_second_grid();
+
+        let json = serde_json::to_string(&plain).unwrap();
+        assert!(!json.contains("second_grid"), "{json}");
+        let restored: SearchSettings = serde_json::from_str(&json).unwrap();
+        assert_eq!(restored, plain);
+        let json = serde_json::to_string(&shifted).unwrap();
+        let restored: SearchSettings = serde_json::from_str(&json).unwrap();
+        assert_eq!(restored, shifted);
+        assert_eq!(
+            plain.difference(&shifted),
+            Some("another setting of --shifted-windows")
+        );
+        assert_eq!(shifted.difference(&shifted.clone()), None);
+        assert_eq!(
+            plain.clone().with_under().difference(&shifted.with_under()),
+            Some("another setting of --shifted-windows")
+        );
     }
 
     #[test]

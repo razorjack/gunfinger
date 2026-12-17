@@ -11,6 +11,17 @@
 //! time. Reports and detections do not change: they are the first grid's.
 //! The search times reports give include the second search.
 //!
+//! `--ladder-grid-shifted` (brief 136) makes the second grid the
+//! product's instead (`identify --shifted-windows`, `Grid::Second`): the
+//! same samples searched again with the windows shifted by half a window,
+//! no silence and no lead, and merged with the first grid as `identify`
+//! merges them (`search::merged_grids`). Its lines record `lead_seconds` 0
+//! and `shifted: true`, and `second` holds only the detections the merge
+//! adds, so that the first grid's confident files and `second`'s are the
+//! product's (the first-grid detections the merge replaces are never
+//! confident). Spans are in the render's time as searched. It takes no
+//! search over the gaps (`--gap-rungs`, `--gap-key-lock`).
+//!
 //! `--ladder-grid-lead SECONDS` sets another lead; a lead of a whole
 //! window (10 s) puts the windows back where the first grid has them, a
 //! control for the silence (on rungs other than 1 the frame phase can
@@ -30,7 +41,7 @@ use std::sync::{Mutex, OnceLock};
 use gunfinger_core::confidence::Confidence;
 use gunfinger_core::index::Index;
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::Detection;
+use gunfinger_core::search::{Detection, merged_grids};
 use gunfinger_core::speed::Rung;
 use serde::Serialize;
 
@@ -46,13 +57,15 @@ static SINK: OnceLock<Mutex<Sink>> = OnceLock::new();
 struct Sink {
     file: File,
     lead_seconds: f64,
+    shifted: bool,
     failed: Option<String>,
 }
 
 /// Starts searching every ladder query a second time, after
-/// `lead_seconds` of silence, and writing both searches' detections to
+/// `lead_seconds` of silence (or, when `shifted`, with the product's
+/// shifted windows and no lead), and writing both searches' detections to
 /// `path`, a new file.
-pub fn open(path: &Path, lead_seconds: f64) -> Result<(), String> {
+pub fn open(path: &Path, lead_seconds: f64, shifted: bool) -> Result<(), String> {
     if !(lead_seconds > 0.0 && lead_seconds <= 10.0) {
         return Err(format!(
             "--ladder-grid-lead {lead_seconds}: give a lead above 0 and at most 10 s"
@@ -66,6 +79,7 @@ pub fn open(path: &Path, lead_seconds: f64) -> Result<(), String> {
     SINK.set(Mutex::new(Sink {
         file,
         lead_seconds,
+        shifted,
         failed: None,
     }))
     .map_err(|_| String::from("--ladder-second-grid is open already"))
@@ -154,10 +168,32 @@ pub fn record(
     let Some(sink) = SINK.get() else {
         return first;
     };
-    let lead = lead_samples(lock(sink).lead_seconds, profile.sample_rate);
-    let lead_seconds = lead as f64 / f64::from(profile.sample_rate);
-    let padded = led(samples, lead);
-    let second = matching.search(index, &padded, profile, ladder, 1);
+    let (lead_seconds, shifted) = {
+        let sink = lock(sink);
+        (sink.lead_seconds, sink.shifted)
+    };
+    let (second, lead_seconds) = if shifted {
+        if matching.gap_rungs > 0 || matching.gap_key_lock {
+            let mut sink = lock(sink);
+            sink.failed.get_or_insert_with(|| {
+                String::from("--ladder-grid-shifted takes no search over the gaps")
+            });
+            return first;
+        }
+        let second = matching.search_on_second_grid(index, samples, profile, ladder, 1);
+        let added = merged_grids(first.clone(), second)
+            .into_iter()
+            .filter(|detection| !first.contains(detection))
+            .collect();
+        (added, 0.0)
+    } else {
+        let lead = lead_samples(lead_seconds, profile.sample_rate);
+        let padded = led(samples, lead);
+        (
+            matching.search(index, &padded, profile, ladder, 1),
+            lead as f64 / f64::from(profile.sample_rate),
+        )
+    };
     let assets: Vec<&str> = index
         .assets()
         .iter()
@@ -166,6 +202,7 @@ pub fn record(
     let record = Record {
         label,
         lead_seconds,
+        shifted,
         first: first
             .iter()
             .map(|detection| Spanned::of(&assets, detection, 0.0))
@@ -194,6 +231,8 @@ pub fn record(
 struct Record<'a> {
     label: &'a str,
     lead_seconds: f64,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    shifted: bool,
     first: Vec<Spanned<'a>>,
     second: Vec<Spanned<'a>>,
 }
@@ -272,7 +311,7 @@ mod tests {
     #[test]
     fn a_lead_outside_one_window_is_refused() {
         let dir = std::env::temp_dir();
-        assert!(open(&dir.join("never-written.jsonl"), 0.0).is_err());
-        assert!(open(&dir.join("never-written.jsonl"), 10.5).is_err());
+        assert!(open(&dir.join("never-written.jsonl"), 0.0, false).is_err());
+        assert!(open(&dir.join("never-written.jsonl"), 10.5, false).is_err());
     }
 }

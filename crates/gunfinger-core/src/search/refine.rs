@@ -187,6 +187,7 @@ fn at_fitted_speed(
         profile,
         detection,
         span: first_sample..last_sample,
+        shift: options.grid.shift_frames(profile),
     };
     let mut hits = candidate.hits_near(fitted, candidate.span.clone(), .., SEARCH_FRAMES);
     let measured = measure(&mut hits, fitted);
@@ -226,14 +227,17 @@ fn at_fitted_speed(
     })
 }
 
-/// A candidate being measured again: its detection, the audio and the
-/// span of samples analysed.
+/// A candidate being measured again: its detection, the audio, the span
+/// of samples analysed and the grid's shift (`Grid::shift_frames`): a hit
+/// at query frame `f` counts in window `(f + shift) / W`, as in the first
+/// pass.
 struct Candidate<'a> {
     index: &'a Index,
     samples: Signal<'a>,
     profile: &'a Profile,
     detection: &'a Detection,
     span: Range<usize>,
+    shift: f64,
 }
 
 impl Candidate<'_> {
@@ -252,6 +256,7 @@ impl Candidate<'_> {
             samples,
             profile,
             detection,
+            shift,
             ..
         } = *self;
         let rate = f64::from(profile.sample_rate);
@@ -263,7 +268,7 @@ impl Candidate<'_> {
         let mut hits = Vec::new();
         for_each_pair(&points, |hash, anchor_point| {
             let query_frame = start_frame + points[anchor_point].frame / alignment.speed;
-            let window = (query_frame / window_frames) as u32;
+            let window = ((query_frame + shift) / window_frames) as u32;
             if !windows.contains(&window) {
                 return;
             }
@@ -357,7 +362,7 @@ fn per_stretch(candidate: &Candidate, fitted: Alignment, measured: Vec<Measured>
             continue;
         };
         let around = |window: u32, margin: f64| {
-            let frame = f64::from(window) * window_frames + margin;
+            let frame = f64::from(window) * window_frames - candidate.shift + margin;
             ((frame.max(0.0) * hop) as usize).clamp(span.start, span.end)
         };
         let samples_span = around(stretch.start, -STRETCH_MARGIN_FRAMES)

@@ -875,7 +875,23 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         crate::ladder_grid::lead_scans(seconds)?;
     }
     if let Some(path) = &harness.search.ladder_second_grid {
-        crate::ladder_grid::open(path, harness.search.ladder_grid_lead)?;
+        if harness.search.ladder_grid_shifted {
+            if harness.search.matching.gap_rungs > 0 || harness.search.matching.gap_key_lock {
+                return Err(String::from(
+                    "--ladder-grid-shifted takes no search over the gaps (--gap-rungs, --gap-key-lock)",
+                ));
+            }
+            if harness.search.ladder_grid_lead != crate::ladder_grid::LEAD_SECONDS {
+                return Err(String::from(
+                    "--ladder-grid-shifted takes no --ladder-grid-lead: the shifted grid has no lead",
+                ));
+            }
+        }
+        crate::ladder_grid::open(
+            path,
+            harness.search.ladder_grid_lead,
+            harness.search.ladder_grid_shifted,
+        )?;
     }
     if let Some(path) = &harness.search.stretches {
         crate::stretches::open_stretches(path)?;
