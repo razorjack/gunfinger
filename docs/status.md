@@ -1512,4 +1512,3 @@ notes "Session 130"; experiments 0720-0724. On branch
   20 s it ranks the right file highest more often than R. R's search
   costs a third of the ladder's (0723). Excerpts of three seen mixes of
   one style. No default and no decision changed (0724).
-

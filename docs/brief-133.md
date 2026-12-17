@@ -80,4 +80,23 @@ Your final message: what was merged, the checks, the page's conclusions in five 
   the numbers review of the final text, cleaning, READY-TO-MERGE.
 
 ## Decisions
-
+- **D1 (06:35).** Conflicts in the documents are resolved by keeping
+  both sides, in session order: entries of 127 are placed before those
+  of 128 although 128 merged first; the roadmap's single "Next:"
+  sentence takes 127's wording (it adds decisions queue item 19).
+  Blank lines lost between headings in the unions were restored.
+- **D2 (06:40).** `nas_panel.rs`: the import list takes 127's
+  `beatmatched_partner_over` and `resampled_over` with 128's
+  `BroadcastPart`; the help text of conditions lists 127's
+  `pitch-ride-2pct-throughout` and 128's broadcast stages.
+- **D3 (06:45).** The target directory was seeded with a reflink copy
+  of session 124's (`cp --reflink`), so that dependencies need not be
+  compiled again; cargo rebuilds what changed.
+- **D4 (07:05).** Review 1 (Codex `gpt-6.2-sol`, high) of the merge
+  resolutions: no finding in the code or scripts. Taken: trailing blank
+  lines at the ends of `status.md`, `session-notes.md` and this file.
+  Not taken: blank lines between the roadmap's session entries and
+  before dated notes in the decisions queue (the existing entries are
+  written without them, and the merges keep that form); the machine
+  load in the notes of sessions 126 and 128 (their own sections, which
+  explain their times).

@@ -7364,4 +7364,3 @@ any scored search.
   on a strongest-false figure alone, `docs/session-rules.md`); a rule
   for fewer than 3 windows, for either engine, if recognition of a few
   seconds becomes a use; real recordings of a different style.
-
