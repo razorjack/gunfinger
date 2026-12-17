@@ -10,4 +10,4 @@
 - [x] Review of the numbers (Codex `gpt-6.2-sol`, high; findings taken)
 - [x] Documents: design note section 40, roadmap, session notes, status, decisions queue if needed, CLAUDE.md item 16
 - [x] fmt, clippy, tests of gunfinger-eval (598 passed)
-- [ ] WORK-DONE
+- [x] WORK-DONE (`work/s130/WORK-DONE` names the head)
