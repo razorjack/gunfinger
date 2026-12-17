@@ -1485,3 +1485,23 @@ notes "Session 128"; experiments 0700-0705. On branch `s128-first-loss`.
 - `grid` runs under `--engine invariant`; broadcast's stages are opt-in
   panel conditions and `event-survival --broadcast-parts` damages. No
   default changed.
+
+## 2026-12-17: session 130, seconds of a real mix each engine needs
+
+Brief `docs/brief-130.md`, checklist `docs/session-130-checklist.md`,
+notes "Session 130"; experiments 0720-0724. On branch
+`s130-seconds-of-real-mix`.
+
+- The three development mixes (seen) cut into 2,317 pieces of 10-90 s
+  and each searched at NAS scale by R, the ladder and version 1 on the
+  same samples (`invariant-nas pieces`).
+- Registered primary (0720, 0721): at 30 s R answers 185 of 196
+  one-track pieces, the ladder 163: +11.2 points [+5.0, +18.1], R the
+  more sensitive. At 60 s 161 against 160 of 161; nothing confident at
+  10-20 s for either; no confident group (d) file (0722).
+- On the pieces only R answers, the lead is the rule's: the ladder
+  counts the right file there at 91-239 hits against 240, and at 15 and
+  20 s it ranks the right file highest more often than R. R's search
+  costs a third of the ladder's (0723). Excerpts of three seen mixes of
+  one style. No default and no decision changed (0724).
+

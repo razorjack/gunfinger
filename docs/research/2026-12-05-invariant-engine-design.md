@@ -1711,3 +1711,33 @@ On UnmixDB's open half (seen; 0705) R finds 2,795 of 3,542 audible
 whole plays against the ladder's 2,368, gains 482 and loses 55, with no
 wrong entry from either; its lead is in distortion and bass, and the two
 are close under UnmixDB's 3:1 compressor.
+
+## 40. Seconds of a real mix each engine needs (session 130)
+
+Every condition on which the invariant engine led was measured on
+synthetic damage, and session 127 found the lead there at 30 s and gone
+at 60 s except under heavy noise. Session 130 asked the same of real
+mixing: the three development mixes (seen) were cut into pieces of 10
+to 90 s at 331 common starts, and each piece was searched as a query of
+its own at NAS scale by R (quota 40 under A40 or T3-36), the ladder and
+version 1, on identical samples (`invariant-nas pieces`, 0720).
+
+On one-track pieces of 30 s R answers 185 of 196 and the ladder 163,
++11.2 points [+5.0, +18.1] over 37 tracks; at 45 s the difference is
+inconclusive, at 60 s R answers 161 and the ladder 160 of 161 and at 90
+s both 130 of 130 (0721). Neither engine confidently names a group (d)
+file or a non-adjacent track of the mix on 24.8 h of pieces; R names 3
+documented relatives and 9 adjacent tracks, the ladder none (0722). On
+the 25 pieces only R answers, the lead belongs to the rule: the ladder
+already counts the right file in 3 windows at 91-239 hits against its
+240, and at 15 and 20 s the ladder ranks the right file highest more
+often than R. At the tested 10, 15 and 20 s neither engine is
+confident; both rules count 3 windows of 10 s. R's search costs a third
+of the ladder's per hour of audio (234 against 732 summed elapsed
+seconds per piece, version 1 155) at about twice the memory (0723).
+93% of UnmixDB's audible plays last 22-28 s, so it cannot test the
+length statement (0723). On excerpts of these three seen mixes of one
+style, the invariant engine is the better choice for pieces of about
+30 s at the confident level and the cheaper search where both answer;
+it is not shown to be better for a few seconds, for short whole plays or
+for whole mixes (0724).

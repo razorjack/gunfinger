@@ -552,6 +552,14 @@ Each session takes the first item it can do without a pending decision.
     open half R finds 2,795 audible whole plays, the ladder 2,368, no
     wrong entry (0705). Next for it: the second grid registered on new
     recordings with both engines given it (design note 38).
+    *Session 130 (0720-0724):* the three development mixes cut into
+    pieces of 10-90 s and searched one at a time at NAS scale
+    (`invariant-nas pieces`): at 30 s R answers 185 of 196 one-track
+    pieces and the ladder 163 (+11.2 [+5.0, +18.1], registered), 161
+    against 160 of 161 at 60 s, none confident at 10-20 s, no confident
+    group (d) file. The lead is the rule's (the ladder's misses hold the
+    right file at 91-239 hits); R's search costs 0.32 of the ladder's
+    (design note 40).
     Next: the user's decision on the engine's future (decisions queue
     item 19); the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session

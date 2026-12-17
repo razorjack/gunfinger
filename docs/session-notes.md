@@ -152,6 +152,7 @@ that holds it.
 - "Session 126" (2026-12-17): refined pooled event points against the research base at the collection's size; every bar met (+150 present answers, the absent arm unchanged), recommended as the next research front end. `this file`
 - "Session 127" (2026-12-17): does the invariant engine's lead survive a longer play? At 60 s on one of four conditions (noise at 0 dB); the ride, clipping and the blends are the ladder's or level, and on mixes the ladder finds every play R finds but one. `this file`
 - "Session 128" (2026-12-17): where short plays, broadcast sound and blends are first lost; a second grid as a candidate for short plays; R on UnmixDB's open half. `this file`
+- "Session 130" (2026-12-17): seconds of a real mix each engine needs: on pieces of the development mixes R is the more sensitive at 30 s (+11 points) by its rule, 161 against 160 of 161 at 60 s, neither confident at 10-20 s, at a third of the ladder's search. `this file`
 
 ## Session 70
 
@@ -7306,3 +7307,61 @@ master at `e278355`, beside sessions 125-127 on a loaded machine (load
    with both engines given it and a null arm (0704); front-end work on
    event points that survive fast compression, if broadcast matters to
    the user (0702).
+
+## Session 130
+
+Brief `docs/brief-130.md` (the session's file, decisions D1-D8, the
+running log), checklist `docs/session-130-checklist.md`, experiments
+0720-0724, design note section 40. On branch `s130-seconds-of-real-mix`
+from master at `e278355`; registration committed in `a269081` before
+any scored search.
+
+- **Code.** `invariant-nas pieces --plan FILE [--ladder-index FILE]`
+  (`crates/gunfinger-eval/src/pieces.rs`): each mix of a plan decoded
+  once at 8 kHz, every piece cut from those samples by rounded sample
+  index and searched as a query of its own on the whole index, by the
+  invariant engine (any variant and rule the global options name) or
+  by the ladder's matcher on its saved index read by its provenance,
+  nothing left out; each piece's SHA-256 of samples in the report.
+  Outside that file: the subcommand's arm in
+  `commands/invariant_scale.rs` and `mod pieces;` in `main.rs`. No
+  `--chain-windows` for `pieces` (`commands.rs` untouched). The ladder's
+  and the invariant engine's search code are unchanged, so no regression
+  was run for this branch. `scripts/analysis/mix_pieces.py`: `plan`,
+  `score`, `levels`, `unmixdb`.
+- **Checks.** `cargo fmt --check`, clippy `-D warnings` on
+  `gunfinger-eval` (all targets) and its tests (598 passed) are
+  green. `scripts/check.sh` is left to the merging session.
+- **Build.** `work/bin/s130-a` (`a826fc5`, the registered runs); the
+  pilot's `work/bin/s130-pilot` differs only by the plan-name check.
+- **Data** (kept for session 131, D8). Plan
+  `work/s130/plan/mix-pieces-seed-2300.json` (SHA-256 in 0720); reports
+  `work/s130/{r,ladder,v1}/reports/.../pieces-mix-pieces-seed-2300.json`;
+  scores `work/s130/score.json` and `.txt` (R, the ladder, version 1),
+  `work/s130/score-r-ladder.json` (the first scoring, the same primary);
+  `work/s130/levels.json`; the pilot under `work/s130/pilot/`; scripts
+  `pilot.sh`, `runs.sh`, logs in `work/s130/logs/`. The pieces are not
+  files: a later run needs only the plan and the mixes. Another engine
+  reads them with `invariant-nas pieces --plan` and its own
+  `--invariant-*` options in a scratch `--work`, then `mix_pieces.py
+  score` (its `EXPECTED` names each system's configuration).
+- **Reviews.** Codex `gpt-6.2-sol` at high effort for the code and the
+  scorer before `a826fc5` (findings taken: D6), and for the experiments'
+  numbers before the final commit (every count reproduced; taken: exact
+  counts at 60 and 90 s in place of "equal", ranking in place of "finds
+  first", elapsed seconds named as such, GiB, the fades' range, the
+  scope to excerpts of three seen mixes).
+- **Result.** At 30 s R answers 185 of 196 one-track pieces, the
+  ladder 163, version 1 174; at 60 s 161, 160 and 157 of 161, at 90 s
+  130, 130 and 128 of 130; nothing confident at 10, 15 or 20 s; no
+  confident group (d) file or non-adjacent track of the mix (R: 3
+  documented relatives, 9 adjacent tracks). The ladder's misses that R
+  answers hold the right file at 91-239 hits under its 240. Summed
+  elapsed seconds per hour of audio: the ladder 732, R 234, version 1
+  155 (indicative).
+- **Open.** Whether the ladder's confident threshold could ask less of
+  3 windows without new wrong answers (a NAS-scale null, never lowered
+  on a strongest-false figure alone, `docs/session-rules.md`); a rule
+  for fewer than 3 windows, for either engine, if recognition of a few
+  seconds becomes a use; real recordings of a different style.
+
