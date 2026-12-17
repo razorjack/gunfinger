@@ -519,8 +519,10 @@ Each session takes the first item it can do without a pending decision.
     invariant hashes' (design note 34).
     *Session 125 (0670-0674):* the ladder's pooling on the material the
     rules let us search: on the three development mixes at NAS scale
-    every qualifying pair lies inside a play the ladder names, pooling
-    adds nothing and names no file on any arm (shared panels included);
+    every qualifying pair lies inside a play the ladder names, and
+    pooling adds nothing there; on the shared panels it failed its error
+    bar (13 occurrences of other Fire remixes at 242-272 hits, files the
+    ladder names on other queries of the same scenarios, 0673);
     on generated mixes one break never cost the ladder a play of 2
     minutes or more (0 of 386). Product code is not recommended; the
     protocol for released sets is in 0674 (design note 35).

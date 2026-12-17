@@ -1421,8 +1421,10 @@ changed.
 
 - On the three development mixes at NAS scale every qualifying pair lies
   inside a play the ladder already names; pooling adds nothing and names
-  no file on any arm, the mixes with every played recording left out and
-  the shared panels included (0671, 0673). Seen material only: no yield.
+  no file there, also with every played recording left out (0671). Seen
+  material only: no yield. On the shared panels it failed its error bar:
+  13 occurrences of other remixes of one record at 242-272 hits, files
+  the ladder names on other queries of the same scenarios (0673).
 - On generated mixes one break never cost the ladder a play of 2 minutes
   or more (0 of 386); it costs plays of 20-45 s often (0672).
 - The product code is not recommended; 0674 holds the expected gain per

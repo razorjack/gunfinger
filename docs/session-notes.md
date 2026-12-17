@@ -148,7 +148,7 @@ that holds it.
 - "Session 122" (2026-12-16): the invariant engine's rule derived again after the listening; quota 40 under A40 or T3-36 met its registration on 777 recordings (772 never queried), version 1 keeps the union at its strangers. `this file`
 - "Session 123" (2026-12-16): refined places with pooled steps, and one store for both readings: nearly multiplicative in true hits, the registered screening failed on the 2 kHz low-pass (pooled-3's own loss); +24 `robust` answers over pooled-3 at 262 tracks; the next NAS store should hold refined pooled places. `this file`
 - "Session 124" (2026-12-16): the same pooling across a break for the ladder, cuts placed at random; it met every bar (+57 of 400 breaks, nothing lost, no new file), and the gain across breaks is the pooling's, not the invariant engine's. `this file`
-- "Session 125" (2026-12-17): the ladder's pooling on the real material we may search: nothing to add and nothing wrong on the development mixes and the shared panels; one break never cost the ladder a play of 2 minutes or more; product code not recommended, a protocol for released sets. `this file`
+- "Session 125" (2026-12-17): the ladder's pooling on the real material we may search: nothing to add and nothing wrong on the development mixes, related versions named on the shared panels (B3 failed); one break never cost the ladder a play of 2 minutes or more; product code not recommended, a protocol for released sets. `this file`
 
 ## Session 70
 
@@ -7003,7 +7003,8 @@ committed in `1cd32db` before the registered comparisons.
   `work/regress.lock` with build `s125-a` (04:11-04:14,
   `work/s125/logs/final-regress-262.log`): every report equal to its
   baseline's apart from timing. B1 (0671): the six traced scans equal
-  their untraced runs record for record. `scripts/check.sh` and the NAS
+  their untraced runs record for record (the shared panels were not run
+  untraced, D9). `scripts/check.sh` and the NAS
   regression are left to the merging session.
 - **Builds.** `work/bin/s125-a` (the Rust of `1cd32db`; every run).
 - **Data.** `work/s125/`: NAS scans and shared reports with lines in
@@ -7021,11 +7022,15 @@ committed in `1cd32db` before the registered comparisons.
 - **Deviation.** The untraced shared runs were dropped for time, and the
   first traced run of shared panel 1 ended when I stopped the queue's
   shell (D9); both traced shared runs ran again from 04:09.
-- **Result.** Pooling adds nothing and names no file on any arm (0671,
-  0673); one break never cost the ladder a play of 2 minutes or more
+- **Result.** On the development mixes pooling adds nothing and names no
+  file, intact or left out (0671); on the shared panels it failed B3
+  with 13 occurrences of other Fire remixes at 242-272 hits, none new to
+  its recording (0673); one break never cost the ladder a play of 2 minutes or more
   (0672); the product code is not recommended, and 0674 holds the
   protocol for released sets (decisions queue item 18).
-- **Open.** The user's release of live sets (items 6 and 18); the
+- **Open.** The ladder's pooled total derived again above the related
+  pairs of 0673 (272 hits) before any further test; the user's release
+  of live sets (items 6 and 18); the
   harness change for `--ladder-lines` on a set without a manifest; how
   much pooling recovers of the short plays a break costs, in whole
   mixes (measured only on 30 s excerpts, 0662).

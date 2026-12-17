@@ -630,15 +630,18 @@ external review (`docs/research/2026-11-05-external-review.md`).
 - *Session 125 (0670-0674), on seen material only:* on the three
   development mixes at NAS scale every qualifying pair lies inside a
   play the ladder already names, so pooling adds nothing, and it names
-  no file of another recording on any arm (the mixes intact and with
-  every played recording left out, both shared panels' development
-  halves). On generated mixes one break never cost the ladder a play of
+  no file of another recording there, intact or with every played
+  recording left out. On the shared panels' development halves it
+  failed its error bar: 13 occurrences of other remixes of one record
+  (Fire), 242-272 hits against a total of 240, each a file the ladder
+  alone names on another query of the same scenario (0673). On generated mixes one break never cost the ladder a play of
   2 minutes or more (0 of 386 breaks); it costs plays of 20-45 s often.
   The expected gain is the unknown rate of breaks inside plays times at
   most 0.8% per break in mixes of long plays.
 - **Recommendation (2026-12-17).** Do not write the product code now.
   When the user releases live sets for development, register 0674's
-  protocol: the traced ladder on each set, every pair outside a known
+  protocol, with the total derived again above 0673's related pairs:
+  the traced ladder on each set, every pair outside a known
   play heard blind, at least 3 verified new plays in 3 sets before
   adoption is considered. Until then pooling stays opt-in in the
   harness.

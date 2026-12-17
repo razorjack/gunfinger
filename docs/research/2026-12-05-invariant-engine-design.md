@@ -1585,8 +1585,11 @@ occurrences qualify under 0661's rule, all of them inside a play the
 ladder already names: the two sides map to repeated bars of the record
 playing. None lies outside a confident span of its file, so pooling adds
 nothing, and with every played recording left out no file forms a pair
-at all. On the shared panels (0673) pooling adds no file of another
-recording either.
+at all. On the shared panels (0673) the error bar failed: pooling named
+other remixes of one record (Fire) 13 times, with 242-272 hits against
+the total of 240, each a file the ladder alone names on another query of
+the same scenario. Session 124 had found no stranger near the total;
+related versions on shared material reach it.
 
 Generated mixes measure the other factor (0672): one needle skip or cue
 jump never cost the ladder a play of 2 minutes or more (0 of 386 breaks),
@@ -1595,5 +1598,7 @@ plays of 20-45 s often. Pooling can therefore only add short plays, and
 the development mixes hold none under 105 s. The expected gain is the
 unknown rate of breaks times at most 0.8% per break in mixes of long
 plays (0674). The product code is not worth writing on this evidence;
+a later test would first derive the total again above those related
+pairs;
 the harness keeps the trace and the scorer, and 0674 holds a protocol
 for the user's released sets.

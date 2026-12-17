@@ -182,3 +182,6 @@ Your final message: the opportunity counts per hour, the errors by arm, the loss
   notes, status) at `9b3fbca`; waiting for `real2.sh` (traced shared
   panel 1, then panel 2); then `matched_pooling.py real` with
   `work/s125/real-config.json`, 0673, the numbers review, WORK-DONE.
+- 05:06 and 05:43: the traced shared runs ended (`exit 0`); scored
+  (`work/s125/score-real.*`). B3 failed on shared panel 1 (0673); 0674
+  and the documents updated. Then the numbers review.
