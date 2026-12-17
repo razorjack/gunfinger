@@ -10,7 +10,7 @@
 - [x] Renders; R and the ladder at 30 and 60 s; score; `work/s127/FIRST-RESULT.md` (0691)
 - [x] R and the ladder at 90 s (both arms); whole mixes (step 4) (0692, 0693)
 - [x] Step 5 only if the lead survives at 60 s before 05:00: not run (D10)
-- [ ] Experiments 0691 and up; review of the numbers
+- [x] Experiments 0691-0693; review of the numbers (review 2, D13)
 - [ ] Documents: design note section 37, roadmap, session notes, status, decisions queue
 - [ ] fmt, clippy, tests of gunfinger-eval; `regress listening-2026-12-15-linux --strict` (robust.rs touched)
 - [ ] WORK-DONE

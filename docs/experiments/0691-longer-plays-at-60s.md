@@ -1,7 +1,7 @@
 # 0691: R's lead over the ladder at 30 and 60 s: it survives on noise alone
 
 **Question** (registered in 0690). At 60 s, on how many of the held ride, clipping, the equal-level blend and noise at 0 dB does R (quota 40 under A40 or T3-36) answer at least 10 points more than the ladder, paired, with the interval above 0?
-**Method.** As registered: panel seed 2270 (120 new present recordings at -3%), renders made once before any search (`work/s127/logs/render.log`, 22:33 wall) and their digests recorded; build `s127-reg` (`4e4f6c3`); R with `--lengths 30,60` (21:52 wall, 10.8 GB) and then the ladder (46:14 wall, 5.1 GB), 03:21-04:30, both exit 0; shared machine, times indicative. Scored by `work/s127/score.sh` (`longer_plays.py score`, `work/s127/score-panel.json`, `.txt`): digests checked, both engines on the same 2,160 queries.
+**Method.** As registered: panel seed 2270 (120 new present recordings at -3%), renders made once before any search (`work/s127/logs/render.log`, 22:33 wall) and their digests recorded; build `s127-reg` (`4e4f6c3`); R with `--lengths 30,60` (21:52 wall, 11.1 GB) and then the ladder (46:14 wall, 5.2 GB), 03:21-04:30, both exit 0; shared machine, times indicative. Scored by `work/s127/score.sh` (`longer_plays.py score`, `work/s127/score-panel.json`, `.txt`): digests checked, both engines on the same 2,160 queries.
 
 | Condition (120 each) | 30 s R | 30 s L | R only / L only | 60 s R | 60 s L | R only / L only | 60 s, points [95%] |
 |---|--:|--:|--:|--:|--:|--:|--:|

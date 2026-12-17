@@ -1587,10 +1587,13 @@ answer it is a product of 30 s excerpts everywhere else (0691). Neither
 engine loses a recording from 30 to 60 s; the ladder gains most on the
 rides (84 and 86), R on high-pass and broadcast, where it stays behind.
 On generated mixes whose every play rides once (0692) both engines find
-all 190 plays and the ladder covers more seconds; on short scenarios the
-ladder finds 13 plays R misses and R 1.
+all 190 indexed plays and the ladder covers more seconds; on short
+scenarios the ladder finds 13 plays R misses and R 1.
 
-The invariant engine's speed-invariant hashes answer sooner, in fewer
-seconds of a play, under a ride, clipping and blends; the ladder's
-chains reach the same answers within a minute of play. Only heavy noise
-keeps a difference at a minute.
+On this panel R answers more 30 s plays than the ladder under a ride,
+clipping and blends, and at a minute the ladder answers as many or more
+on each of them; only heavy noise keeps R ahead at 60 and 90 s (+29 and
++40 points). The plays are centred on one place in each recording, so
+the panel compares lengths; it does not measure how soon either engine
+answers from the start of a play, nor which part of either engine
+causes the difference.

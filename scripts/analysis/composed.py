@@ -433,7 +433,7 @@ def print_table(out):
 
 def mix_label(render):
     # A kind other than `short` renders into `<kind>-seed-<seed>/`.
-    m = re.search(r'/(?:[a-z]+-)?(seed-\d+)/(mix-\d+)\.mp3$', render or '')
+    m = re.search(r'/((?:[a-z]+-)?seed-\d+)/(mix-\d+)\.mp3$', render or '')
     return f'{m.group(1)}/{m.group(2)}' if m else None
 
 
@@ -471,7 +471,8 @@ def mix_rows(name, r, chains, lines, rule, pool, prefix):
     if len(chain) != len(mixes) or (pool and len(lined) != len(mixes)):
         sys.exit(f'{name}: the chain or break lines do not hold one line per mix')
     for k, m in mixes.items():
-        key = f"seed-{r['seed']}/{k}"
+        kind = '' if r.get('kind', 'short') == 'short' else f"{r['kind']}-"
+        key = f"{kind}seed-{r['seed']}/{k}"
         c = chain.get(key)
         if c is None:
             sys.exit(f'{name}: no chain line for {key}')

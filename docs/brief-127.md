@@ -153,8 +153,9 @@ Your final message: the table by condition, length and engine, the primary answe
 - **D11. A scoring bug after the runs:** `composed.mix_label` did not
   accept the rides' render folder (`rides-seed-<seed>`), so the mixes'
   scores stopped with an error; the pattern now accepts a kind before
-  `seed-` (short mixes unchanged; 0614's seed 2191 scores as before).
-  The change goes to the numbers review.
+  `seed-` and keeps it in the key, which `mix_rows` builds from the
+  report's `kind` (short mixes unchanged; 0614's seed 2191 scores as
+  before). Reviewed in review 2.
 
 - **D12. The orchestrating thread's requests.** At 04:35: drop step 5;
   with the time left, read from saved data (no new registration) how
@@ -166,9 +167,22 @@ Your final message: the table by condition, length and engine, the primary answe
   (`work/s127/panels/s127-noise-levels-seed-2270.json`: the same 120
   present recordings, the registered 60 s plays' source audio, noise at
   +6, +3, 0 and -3 dB; R and the ladder). Both run after the
-  registered runs (`work/s127/descriptive.sh`). At 05:30: keep the
+  registered runs (`work/s127/descriptive.sh`); the levels panel is
+  read with `longer_plays.py score` (its SNR is the condition's), the
+  registered 0 dB panel's spread with `noise`. At 05:30: keep the
   panel's renders (every length and arm) and the mixes' renders of seeds
   2272-2274 for session 131; the merging session deletes them later.
+
+- **D13. Review 2** (Codex `gpt-6.2-sol`, high, of the numbers of
+  0691-0693, FIRST-RESULT, section 37 and the code after `6635e9e`):
+  every count agrees; taken: `windows` applies the group (a) or (b)
+  rule to each traced file and refuses different renders; `noise` is
+  stated for the registered panel only; section 37 no longer claims how
+  soon either engine answers from a play's start or the cause; 0691's
+  memory in decimal GB (11.1, 5.2); 0692's 3.5% (against R's seconds)
+  and "indexed" plays; FIRST-RESULT's 39,928 s; `mix_label` keeps the
+  mix's kind. 0694 (the descriptive runs) was written after this
+  review and checked against its outputs by the session.
 
 ## Running now
 

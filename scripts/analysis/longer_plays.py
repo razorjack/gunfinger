@@ -45,11 +45,14 @@ start after which each engine's rule passes on the right file's
 evidence in those windows alone: R's chain lines under A40 or T3-36, and
 for the ladder the strongest first-pass line of the file in each window
 (`--ladder-lines`) under 240 hits in 3 windows, a proxy whose agreement
-with the ladder's own answer on the whole play is reported. `noise`:
-each noise play's signal-to-noise ratio (the noise's level is set over
-the 90 s play, so a shorter play has its own: the control play's RMS
-level less the 90 s control play's, read by FFmpeg's `astats`), and the
-answers of both engines by bands of it.
+with the ladder's own answer on the whole play is reported. `noise`, on
+a panel with lengths and one noise condition at 0 dB (the registered
+one): each noise play's signal-to-noise ratio, assuming the noise's RMS
+is the same in every cut (pink noise is stationary; its level is set
+over the longest play, so a shorter play has its own ratio: the control
+play's RMS level less the longest control play's, read by FFmpeg's
+`astats`), and the answers of both engines by bands of it. A panel of
+several noise levels at one length is read with `score` instead.
 """
 
 import argparse
@@ -564,13 +567,16 @@ def cmd_windows(args):
         right = right_assets(iq, excerpt, k[1] in blends, of, titles, documented)
         right |= {d['asset'] for d in lq['detections']
                   if group_of(d['asset'], excerpt, k[1] in blends, of, titles, documented)[0] in ('a', 'b')}
-        chain = chains[iq['render']]
-        traced = lines[lq['render']]
+        chain = chains.get(iq['render'])
+        traced = lines.get(lq['render'])
+        if chain is None or traced is None:
+            sys.exit(f'query {k}: no chain or ladder line for its render')
         i_need = min((n for d in chain['detections'] if d['asset'] in right
                       for n in [invariant_needed(d['lines'], windows)] if n), default=None)
-        candidates = [ql.cluster_of(of, a) for a in right] or [excerpt['cluster']]
+        if iq['render'] != lq['render'] or traced['label'] != lq['render'] or chain['label'] != iq['render']:
+            sys.exit(f'query {k}: the engines or their traces name different renders')
         l_need = min((n for asset, ls in traced['lines'].items()
-                      if ql.cluster_of(of, asset) in candidates or asset in right
+                      if group_of(asset, excerpt, k[1] in blends, of, titles, documented)[0] in ('a', 'b')
                       for n in [ladder_needed(ls, windows)] if n), default=None)
         i_right = any(d['confident'] and d['asset'] in right for d in iq['detections'])
         l_right = any(d['confident'] and d['asset'] in right for d in lq['detections'])

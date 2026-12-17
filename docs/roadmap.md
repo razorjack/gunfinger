@@ -517,7 +517,14 @@ Each session takes the first item it can do without a pending decision.
     nothing lost, no new file), and the invariant engine with the same
     pooling answers 245. The gain across breaks is the pooling's, not the
     invariant hashes' (design note 34).
-    Next: the user's decisions on quota 40, the wider range and the
+    *Session 127 (0690-0694):* the same 120 new recordings played 30,
+    60 and 90 s, every play cut from one render: R's lead over the
+    ladder survives at 60 s on noise at 0 dB alone (44 against 9 of 120);
+    at a minute the ladder answers every ride and is level or ahead under
+    clipping and blends, and on riding mixes both find every play
+    (design note 37; decisions queue item 19).
+    Next: the user's decision on the engine's future (decisions queue
+    item 19); the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
     119: quota 40 under A40 or T3-36 as the next research base, opt-in,
     0616); whether pooling joins it (item 16); the Morning Light pair of
