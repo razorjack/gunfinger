@@ -1719,3 +1719,23 @@ times, decisions and links are in 0821. The roles decided on
 2026-12-20 are recorded in 0822 with an estimate of the annotation
 work. Nothing was decoded, fingerprinted or searched. Experiments
 0820-0822; brief `docs/brief-140.md`; notes "Session 140".
+
+## 2026-12-20: session 143, one evidence format and an offline check
+
+Brief `docs/brief-143.md`, checklist `docs/session-143-checklist.md`,
+notes "Session 143"; experiments 0840-0843; `docs/publication/`.
+Saved reports only, nothing searched; `scripts/analysis/evidence_bundle.py`.
+
+- Inventory of the saved evidence behind the two publishable findings,
+  and what was never saved (0840).
+- Schema `gunfinger-evidence/1`: material, opportunity (every saved
+  candidate at or above the run's floor, per query and search) and timed evidence, with keyed opaque
+  identifiers and a validator that refuses paths and titles.
+- `evidence_bundle.py check` passes 241 of 241 comparisons with the
+  published values of 0712, 0742, 0760-0762 and 0802-0803, from the bundle
+  alone (0841); a three-grid rule scored on session 137's timed hits finds
+  820 of 900 seen brief plays against 778 for two grids, at the same cost
+  of 106 related versions named of 419 (0842; seen, not registered).
+- The bundle (56.1 MB) is not released: experiment texts name recordings
+  beside exact hit counts, which labels identifiers (0843; decisions
+  queue item 21).

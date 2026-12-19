@@ -229,4 +229,8 @@ anything else:
    downloaded the five (`docs/brief-140.md`, `docs/session-140-checklist.md`,
    experiments 0820-0822; the manifest
    `docs/experiments/data/0820-public-mixes-manifest.tsv`; the files in
-   `work/datasets/public-mixes/`, its README first)
+   `work/datasets/public-mixes/`, its README first).
+   For the evidence bundle and the offline check of published tables:
+   `docs/publication/` (README, `evidence-schema.md`), session 143's
+   `docs/brief-143.md` and experiments 0840 and up
+   (`scripts/analysis/evidence_bundle.py`).

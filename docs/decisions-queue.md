@@ -910,6 +910,37 @@ external review (`docs/research/2026-11-05-external-review.md`).
   not by a lower level. Run the registered test only if answers for
   plays of about 30 s become a goal.
 
+### 21. Releasing the evidence bundle (since 2026-12-20)
+
+- **Question.** Whether to release the evidence bundle of session 143
+  (`work/release/2026-12-20/`, 56.1 MB, schema `gunfinger-evidence/1`,
+  `docs/publication/`) with the website or a paper, and in which form.
+  From it, `evidence_bundle.py check` regenerates every published value
+  of 0712, 0742, 0760-0762 and 0802-0803 that it covers (0841); no audio,
+  peak, hash, title or path is in it.
+- **What it discloses** (0843). That files are versions of one track
+  (clusters, families, the classes), by design; a lower bound on the
+  collection (33,922 distinct candidate files of the NAS panels) and the
+  share of duplicates among the files observed; nothing that names a recording without the key.
+  **But** the committed experiment files name recordings beside their
+  exact hit counts (for example 0742's Technical Itch - Relic at 639
+  hits); a reader holding both can label those identifiers and follow
+  them through every other query of the bundle.
+- **Options.** (a) Release the bundle only with a public text that names
+  no private recording with a strength (the website's pages, not the
+  repository's history). (b) Release beside the repository and accept
+  the disclosure for the named recordings, which the texts already
+  disclose as being in the collection. (c) Drop the named recordings'
+  queries and candidates, which breaks the counts that include them.
+  Separately: release every candidate of the NAS runs (569,643) or only those at
+  or above the floors the published curves need.
+- **Conditions in any case.** The key in `work/s143/bundle-key.txt` stays
+  private (a leaked key lets anyone test identifiers against guessed
+  paths). A later bundle whose queries are public audio searched against
+  the private collection carries timed hits only for public candidates.
+- **Recommendation.** Option (a) for the website; decide (b) or (c)
+  before a paper's supplementary material.
+
 ## Decided
 
 - **2026-12-20: the roles of five public mixes.** Of the mixes found by

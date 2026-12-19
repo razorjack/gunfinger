@@ -162,6 +162,7 @@ that holds it.
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
 - "Session 138" (2026-12-19): risk curves for both engines, rules chosen on development recordings and read on others; at the most lenient budget the ladder leads at 30 s and the engines tie at 60 s; by condition R leads under rides (and heavy noise at strict budgets); a blind 58-question pack of strongest wrong names. `this file`
 - "Session 140" (2026-12-20): five public mixes and their source tracks downloaded with a manifest (4 of 5 mixes, 78 of 79 located tracks); nothing decoded or searched; licences, rights questions and the decided roles. `this file`
+- "Session 143" (2026-12-20): one evidence format for publication and an offline check; 241 of 241 comparisons with the published values of 0712, 0742, 0760-0762 and 0802-0803 pass on a bundle without audio, names or paths; release left to the user. `this file`
 
 ## Session 70
 
@@ -8037,3 +8038,49 @@ experiments 0820-0822.
    count of frame headers); a later session that may decode the
    development files can compare those durations with decoded lengths.
 
+## Session 143
+
+2026-12-20, branch `s143-evidence-bundle` (from `night-2026-12-19`).
+Brief `docs/brief-143.md`, checklist `docs/session-143-checklist.md`;
+experiments 0840-0843; `docs/publication/` (README and the schema).
+Nothing searched, rendered or read from the NAS; no crate changed.
+
+**Handoff.**
+- Code: `scripts/analysis/evidence_bundle.py` (`export`, `check`, `rule`)
+  and `test_evidence_bundle.py` (34 tests). `export` needs the main
+  checkout's `work/`; `check` and `rule` need the bundle and the standard
+  library only.
+- The bundle: `work/release/2026-12-20/` (untracked, not released),
+  manifest SHA-256 `9878b04499b408da7030ec6ccad1abb374a349eec3fc2292d0d24f0a99b51f12`;
+  22,749 queries, 55,574 searches, 580,026 candidates, 6,650 timed
+  candidates (session 137's seen panel and shared queries); 56.1 MB. The
+  check's output `work/s143/check.txt`, `check.json` (`184b4b7b...`); the
+  second rule `work/s143/rule.json` (`b7514404...`); the mutation run
+  `work/s143/mutation.txt`.
+- **The key**: `work/s143/bundle-key.txt` (mode 0600). Never commit,
+  copy into a bundle or release it; a later export must use the same key
+  for its identifiers to join this bundle's. `export` refuses a key inside
+  its output directory or readable by others.
+- Reviews: code and schema by Codex `gpt-6.2-sol` (high), 12 findings,
+  all taken (brief, D8); the experiment files' numbers by the same model
+  (below).
+
+**Findings that no experiment holds.**
+- The scorers' loaders agree with each other where they overlap: on
+  0712's panel R's first grid from the chains equals the report's
+  detections on all 2,100 queries, and `grid_cost.py`'s group (d) equals
+  `risk_curves.py`'s f, d1 and d2 on every detection.
+- Session 137's seen re-render of 0712's panel gives the ladder 636 brief
+  plays on the first grid, as 0712's original renders; the product's
+  shifted windows give 776, as 0781 on session 136's re-renders of the same panel (0712's harness grid on the original renders: 777).
+
+**Requests to the harness** (no crate was changed tonight): write each
+render's play onset (`play_onset_seconds`) and each ladder detection's
+span into the NAS panel reports; save timed hits (`--ladder-evidence`) on
+every panel that a publication cites, so a window rule can be scored on
+it; for R, save hits per window on every run (the T3 clause can be
+replayed only from them).
+
+**Open.** Queue item 21 (releasing the bundle). The bundle does not yet
+cover 0741's answer tables, 0802's intervals and readings by condition,
+0703-0705, 0710, 0713, or session 137's fresh panel.

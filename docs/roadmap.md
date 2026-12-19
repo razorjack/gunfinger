@@ -1322,6 +1322,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
 - **Before publishing.** *Open.* Check that the history holds no audio
   from `corpus/` (`git log --all --stat`). We keep the library file
   names in `docs/` as they are (2026-10-06).
+  *Session 143 (0840-0843):* the evidence bundle (`docs/publication/`,
+  schema `gunfinger-evidence/1`, `evidence_bundle.py`): 241 of 241
+  comparisons with the published values of 0712, 0742, 0760-0762 and
+  0802-0803 pass from it alone; a three-grid rule, seen, 820 of 900 brief
+  plays at the two grids' cost (0842); not released (decisions queue item 21: experiment texts
+  name recordings beside exact hit counts). Next: export session 137's
+  fresh panel, 0741's tables and UnmixDB's open half in the same format.
 - **GitHub Actions.** *Open.* Run `scripts/check.sh` on push. FFmpeg must
   be installed in the runner for the codec tests.
 
