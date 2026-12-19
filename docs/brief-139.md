@@ -208,3 +208,19 @@ standard output (or of each saved report), no tolerance.
   apart: the option off only, Stakka at NAS scale, `--jobs 4`, start a a
   start start a a start (`work/s139/t3.sh`, after the regressions).
   Reported as measured, beside the load; no bar.
+
+## Registration added at 00:05 (T4 replaces T3, before either runs)
+
+- The orchestrating thread freed the machine at 00:05 (10 threads for
+  this session from then, one NAS slot, the end time unchanged) and
+  asked for the final before/after ratio again in one alternating
+  series under the new load. T1 and T2 (23:22-23:37) ran under the
+  earlier load (other sessions and desktop use, load average 10-15);
+  they stay in 0812 and are labelled so.
+- T4, after I3 and before the regressions (`work/s139/t4.sh`): Stakka
+  at 262 tracks, then at NAS scale, `--jobs 4`, start off, start on, a
+  on, a off, a off, a on, start on, start off; the same measures as T1
+  and T2 (`work/s139/timing.py t4`). It also answers T3's question (the
+  two builds off, alternated), so T3 is not run. T4's ratios are the
+  final ones; no bar.
+- The regressions (I4) now wait for T4 and take 8 jobs.
