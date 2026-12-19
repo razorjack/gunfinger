@@ -7855,7 +7855,9 @@ experiments 0820-0822.
   (ccMixter redirects it to `ccmixtermedia.org`, which does not
   resolve). Position 8 of volume 3 stays unlocated.
 - **How the sites behave.** ccMixter serves its MP3s only with the
-  track page as referrer (403 otherwise). Toucan serves files from
+  track page as referrer (403 otherwise). Volume 2's positions 1 and 3
+  failed three times before the referrer was added and came on a fourth
+  try, one more than the session file allows; recorded in 0820. Toucan serves files from
   `click.php` without a redirect, with a Content-Disposition name and no
   length; its HEAD requests take up to a minute. The Archive publishes
   MD5 for each file, ccMixter base32 SHA-1 for most; all 43 match.
@@ -7878,7 +7880,10 @@ experiments 0820-0822.
    with the featured vocal) and T10 #2, #13 and #15 (the mix page links
    other files, two of them shorter); listening settles it, and for the
    development mixes this may be done at annotation.
-4. The rights questions of 0821, Q2, Q6, Q7, Q9 and Q10 above all.
+4. The rights questions of 0821; Q4, Q5, Q7, Q8 and Q9 bear on the
+   planned release itself.
+5. How the kept mixes are to be played for annotation by ear, since
+   the decision of 2026-12-20 bars sessions from decoding them (0822).
 
 ### Handoff
 

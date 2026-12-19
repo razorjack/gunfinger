@@ -60,7 +60,7 @@ Your final message: what was downloaded and what failed, the differences from th
   a pause of 4-5 s; the stricter reading of the session file. Pages and
   APIs are fetched first (`work/s140/scripts/fetch_pages.sh`), then the
   files (`fetch_files.sh`), with curl's own user agent, which names no
-  person or project. Four pages read while learning the sites' layout
+  person or project. Five pages read while learning the sites' layout
   (the Archive metadata of volume 1, ccMixter upload 14404 and its API
   record, Toucan's 2017 mix page and release `tou330`) were fetched
   with a generic browser user agent; they were kept, not fetched again.
@@ -157,4 +157,12 @@ Your final message: what was downloaded and what failed, the differences from th
   the durations: the frame count, the Xing duration where present and
   the page's length agree for every file (0820).
 - 00:20 Numbers of 0820-0822 checked by a second Codex `gpt-6.2-sol`
-  review (high) against the manifest, logs and tables.
+  review (high) against the manifest, logs and tables. Fixed: 113
+  logged page fetches plus 5 earlier (not 4); 89 data rows; B2 #1 and
+  #3 took a fourth try after the referrer was added, one more than the
+  session file allows (recorded, not hidden); T17's second try has no
+  recorded byte count; integrity is "consistent with complete files",
+  not proof; eight Toucan served names differ from the titles; 0821's
+  questions reworded so that none states what a licence allows; 0822's
+  T17 length, the BPM tags (not evidence of speed changes) and the
+  conflict between listening and the decode ban, left to the user.

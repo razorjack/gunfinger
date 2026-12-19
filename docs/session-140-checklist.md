@@ -12,4 +12,5 @@
 - [x] Experiments 0820 (fetched), 0821 (rights), 0822 (decided roles, annotation)
 - [x] Roles recorded as decided (2026-12-20), no new queue item; `work/datasets/public-mixes/README.txt`
 - [x] Roadmap, notes "Session 140", status, CLAUDE.md item 18
-- [ ] Numbers review; commit; WORK-DONE
+- [x] Numbers review (Codex `gpt-6.2-sol`, high); corrections made
+- [x] Commit; WORK-DONE
