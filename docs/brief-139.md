@@ -146,3 +146,37 @@ session.
 - Pre-review check during development (seen): the three development
   mixes at 262 tracks, off and on, start build against the pre-review
   build: 6 of 6 JSON reports byte-identical (`work/s139/pre262/`).
+
+## Registration of the checks and timings (before any of them runs)
+
+Builds: `s139-start` (`ce14e84`, the base) and `s139-a` (`38a7a7f`, the
+shared first pass). Every comparison is the start build against
+`s139-a` on the same inputs and settings; the bar is byte identity of
+standard output (or of each saved report), no tolerance.
+
+- I1, 262 tracks: the three development mixes, `identify -f json`,
+  `-f tracklist`, `-f human`, off and on (18 pairs of files).
+- I2, NAS scale (`--config nas-dnb.toml --store-only`, saved index in
+  `work/s139/cache`): the three development mixes, `-f json`, off and on
+  (6 pairs; Stakka's come from the timing runs T2).
+- I3, brief plays at NAS scale: of session 129's registered panel (seed
+  2291, 300 excerpts in 7 conditions, rendered again by
+  `work/s139/render.sh` as session 136 rendered them), the queries of
+  every excerpt whose number is a multiple of 4 in all 7 conditions (525)
+  and the 146 queries in which session 136's grid file
+  (`work/s136/panel/lines/ladder-grid.jsonl`) lists a second-grid
+  addition (100 of them not already in the first set): 625 queries,
+  `identify --shifted-windows --store-only --save-dir`, one call per
+  condition, both builds. Then, if time allows, the same 625 off.
+- I4: `regress listening-2026-12-15-linux --strict` and
+  `listening-2026-12-15-linux-nas --strict` with `s139-a` (the harness
+  searches one grid), under `work/regress.lock`.
+- T1, 262 tracks, and T2, NAS scale: Stakka, `--jobs 4`, `--verbose -f
+  json`, in the order start off, start on, a on, a off, a off, a on,
+  start on, start off. Measured: search time (the time `--verbose`
+  reports less decoding), user plus system CPU seconds and peak memory
+  (`/usr/bin/time -v`). Reported: the mean ratio on to off per build,
+  and what else ran on the machine. No bar: the result is the measured
+  ratio.
+- Stop rule as the session file states it; already passed on the step
+  1 measurement (20% of the second search shareable at NAS scale).
