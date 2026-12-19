@@ -160,6 +160,7 @@ that holds it.
 - "Session 134" (2026-12-17): the second grid's cost in related versions named is small (ladder 105 to 109 of 419), and matched under that cost a lower threshold (187 hits) finds 1 more of 900 brief plays where the grid finds 141 (registered, favours the grid); no lower level buys more. `this file`
 - "Session 135" (2026-12-17): the strongest stranger on 3,000 new absent recordings for both engines and their second grids: no room for a second ladder level near 131-160; the ladder's strongest apparently unrelated file at 216-230 hits, R's rule crossed once. `this file`
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
+- "Session 138" (2026-12-19): risk curves for both engines, rules chosen on development recordings and read on others; the ladder leads at 30 s at equal risk, the engines tie at 60 s, R leads only under rides; a blind pack of 58 strongest wrong names. `this file`
 
 ## Session 70
 
@@ -7916,3 +7917,55 @@ experiments 0780-0783, ADR 0027 (proposed, not decided).
    default could change is 0763's steps 2 and 3 (0783 drafts 2(b)).
 5. Possible optimisation, not built: share the first pass's analysis
    between the grids (one STFT per rung and block, two window loops).
+
+## Session 138
+
+Brief `docs/brief-138.md` (the session's file verbatim, decisions
+D1-D7), checklist `docs/session-138-checklist.md`, experiments
+0800-0805, design note section 46; the night's rules are in
+`work/night-2026-12-19/common.md`. On branch `s138-risk-curves` from
+`base-2026-12-19` at `ce14e84`. Registration 0801 committed in
+`89d46fd` before any curve was read. Beside sessions 137 and 139 on a
+shared machine (2 threads); times are indicative.
+
+- **Code.** `scripts/analysis/risk_curves.py` (`inventory`, `split`,
+  `score`, `pack-pairs`, `pack`) and `test_risk_curves.py` (25 tests).
+  No crate changed; no regression needed.
+- **Reviews.** Codex `gpt-6.2-sol` at high effort: review 1 of the
+  scorer and the registration before `89d46fd` (findings taken: brief
+  D7; among them queries whose audible partner falls on the other side
+  are left out of both sides, clusters read from the frozen map by
+  file, tolerances on every ranking), review 2 of those fixes (taken),
+  and review 3, the numbers of 0802-0805 against the scores, before
+  the final commit.
+- **Data** (main checkout, `work/s138/`): `inventory.json`,
+  `split.json` (SHA-256 `d703a065...`), `score.json` (snapshot),
+  `score-trial.json` (trial files of 2026-12-17), `score.txt`,
+  `listening/` (the pack), `pair/` (`gunfinger-eval pair` with build
+  `s133-final` on the pack's 62 pairs; the peak store only). To rescore:
+  `python3 scripts/analysis/risk_curves.py score OUT.json` (about 30 s).
+  Committed curves: `docs/experiments/data/0803-risk-curves.json`.
+- **Result.** At the most lenient budget both engines meet (4 related
+  and 0.5 other wrong names per hour; the ladder at 75 hits, R at level
+  17), the ladder leads at 30 s (-9.6 [-12.7, -5.8]) and the engines tie
+  at 60 s (-0.2 [-2.8, +4.7]); the user's reading agrees. The 30 s gap
+  is session 119's six break conditions (post hoc +1.7 without them).
+  At equal risk R leads under rides only; clipping turns to the ladder.
+  At the strict budgets the ladder leads by 10-19 points.
+- **No new recordings exposed**; nothing searched or rendered.
+
+### Questions for listening (none answered by agents)
+
+The pack `work/s138/listening/questions/13-pack-s138.json`: 48 sampled
+strongest wrong names (sampling probabilities in `sample-s138.json`)
+and the 10 pairs of `work/listening-2026-12-17b/`, blind to the engine.
+Run `gunfinger-eval audition work/s138/listening/questions/13-pack-s138.json`.
+
+### Handoff
+
+1. Decisions queue items 19 and 20 carry the new numbers; no rule
+   changed.
+2. Not drawn: the second grids (s129, s135 only) and P2 (s127 only).
+3. A prospective reading of the same curves needs new recordings, real
+   mixes and the Mixotic split of 2026-12-19; the registration (0801)
+   can be reused unchanged with a new split salt.
