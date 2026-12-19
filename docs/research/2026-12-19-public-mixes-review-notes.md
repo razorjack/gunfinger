@@ -60,12 +60,12 @@ decision of the user, and nothing here is legal advice.
    release is times and decisions with links to the pages, without
    copies of audio.
 
-## Proposed roles, for the user to decide before anything is searched
+## Roles, decided by the user on 2026-12-20
 
 - Development: volume 1 (electro breaks) and Toucan 2010.
 - Kept for the one final test: volumes 2 and 3 and Toucan 2017.
 
-Session 140 only downloads the five mixes and their tracks with a
-manifest of checksums and licences. No file is decoded, fingerprinted
-or searched until the roles are decided and the kept mixes are
-committed as kept.
+Session 140 downloads the five mixes and their tracks with a manifest
+of checksums and licences. The kept mixes and their tracks are never
+decoded, fingerprinted, indexed or searched before the final test is
+registered.

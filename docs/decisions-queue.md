@@ -894,6 +894,15 @@ external review (`docs/research/2026-11-05-external-review.md`).
 
 ## Decided
 
+- **2026-12-20: the roles of five public mixes.** Of the mixes found by
+  the review of 2026-12-19
+  (`docs/research/2026-12-19-public-mixes-review-notes.md`): "Break the
+  Mixter" volume 1 (electro breaks) and "Toucan Music presents 2010" are
+  development material. "Break the Mixter" volumes 2 and 3 (drum and
+  bass) and "Toucan Music presents 2017" are kept for the one final
+  test with everything frozen; no session decodes, fingerprints,
+  indexes or searches them or their source tracks before that test is
+  registered. Session 140 downloads all five with a manifest.
 - **2026-12-19: the work turns to publication.** The product does what
   it was made for. From now on about two thirds of the sessions' effort
   goes to what can be published (the harness, benchmarks, data,

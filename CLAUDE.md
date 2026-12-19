@@ -211,4 +211,8 @@ anything else:
    in `docs/decisions-queue.md` ("Decided"). Of the JKU Mixotic set,
    mixes 044, 222 and 281 are development material; never decode,
    fingerprint or search mixes 123, 230, 275, 278, 282, 285 and 286 or
-   reference tracks played only in them
+   reference tracks played only in them. Of the public mixes of
+   `docs/research/2026-12-19-public-mixes-review-notes.md`, "Break the
+   Mixter" volume 1 and "Toucan Music presents 2010" are development
+   material; never decode, fingerprint, index or search volumes 2 and 3
+   or "Toucan Music presents 2017" or their source tracks
