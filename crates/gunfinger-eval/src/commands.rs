@@ -534,13 +534,13 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                     ..
                 }
             ),
-            Command::Scan(_) => !invariant,
+            Command::Scan(_) | Command::ExternalMixes(_) => !invariant,
             Command::Shared(args) => !invariant && !args.harmonic,
             _ => false,
         };
         if !lined || !harness.search.matching.gap_search().is_off() {
             return Err(String::from(
-                "--ladder-lines and --ladder-evidence need invariant-nas panel with --ladder-index, or the ladder's scan or shared without --harmonic, and no search over the gaps",
+                "--ladder-lines and --ladder-evidence need invariant-nas panel with --ladder-index, or the ladder's scan, external-mixes or shared without --harmonic, and no search over the gaps",
             ));
         }
         if harness.search.ladder_evidence.is_some()

@@ -235,4 +235,10 @@ anything else:
    downloaded the five (`docs/brief-140.md`, `docs/session-140-checklist.md`,
    experiments 0820-0822; the manifest
    `docs/experiments/data/0820-public-mixes-manifest.tsv`; the files in
-   `work/datasets/public-mixes/`, its README first)
+   `work/datasets/public-mixes/`, its README first). Session 141 read
+   the window effect on plays generated from UnmixDB's open half, which
+   anyone can regenerate (`docs/brief-141.md`,
+   `docs/session-141-checklist.md`, experiments 0850 and up;
+   `scripts/analysis/unmixdb_window_plays.py`, `unmixdb_window_score.py`
+   and `unmixdb_transfer.py`; the recipe
+   `docs/publication/unmixdb-window-test.md`)

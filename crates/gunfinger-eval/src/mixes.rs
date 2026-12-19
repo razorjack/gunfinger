@@ -1970,7 +1970,7 @@ pub fn search_rendered(
     let audio = matching.decode_query(path)?;
     let found = crate::chain_windows::labelled(path, || {
         search_either(in_place, &audio, 1, || {
-            matching.search_audio(index, &audio, ladder, 1)
+            crate::ladder_lines::search_audio(matching, index, &audio, ladder, 1, &mix.name)
         })
     })?;
     let ladder_counts = in_place
