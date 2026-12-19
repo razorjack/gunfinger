@@ -181,11 +181,24 @@ standard output (or of each saved report), no tolerance.
 - Stop rule as the session file states it; already passed on the step
   1 measurement (20% of the second search shareable at NAS scale).
 
+- D3 (23:48): I3's first start failed at once (`-f json` refuses several
+  recordings in one call); it now prints tracklists to its log while
+  `--save-dir` keeps each JSON report, which is what I3 compares. The
+  failure released the waiting regression early: `regress-262` started
+  at 23:48 with 8 jobs, before 00:15, and was stopped after about a
+  minute; its log is in `work/s139/logs/failed/`, nothing of it is used,
+  and the regressions now take 4 or 8 jobs by the clock.
+- Results so far: I1 18 of 18 files identical; I2 and T2 10 of 10
+  reports identical (both builds, all runs of a setting). T1 and T2 in
+  0812.
+
 ## Running now
 
-- 23:05 `work/s139/render.sh` (tmux `s139-render`), then
-  `work/s139/checks.sh` (I1, T1, T2, I2), then `work/s139/i3.sh`. Logs
-  in `work/s139/logs/` (`queue.log` lists starts and ends).
+- Done: renders (23:05-23:11), `checks.sh` (I1, T1, T2, I2; 23:11-23:48).
+- 23:49 `work/s139/i3.sh` (tmux `s139-i3`), then `work/s139/regress.sh`
+  (tmux `s139-regress`), then `work/s139/t3.sh` (tmux `s139-t3`). Logs
+  in `work/s139/logs/` (`queue.log` lists starts and ends); comparisons
+  by `work/s139/compare.sh`, timings by `work/s139/timing.py`.
 
 ## Registration added after T2 (before T3 runs)
 
