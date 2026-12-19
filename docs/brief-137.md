@@ -147,3 +147,9 @@ at 22:50; D2-D5 say what this session does with each.
   ties by the margin over the strongest such file. The choice is V3 at
   200 (W2 at 187 ties on plays with a smaller margin). Decided on seen
   data before any fresh query was searched.
+- **Running** (00:19, after the registration commit `fa91108`): the
+  fresh renders (tmux `s137-frender`, 10 jobs), then the registered
+  search (`s137-queue3`: `work/s137/fresh.sh 13`, log
+  `work/s137/logs/fresh-ladder.log`); beside it session 135's chunks
+  (`s137-queue4`: `work/s137/chunk135.sh`, 3 jobs; stop with
+  `work/s137/STOP135`).
