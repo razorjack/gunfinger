@@ -21,11 +21,11 @@
 //! counts each window's densest run of deviations within 2 frames, holding
 //! 3 hits or more, which a replay does for any grid. The grid of the search
 //! still decides which candidates exist, their alignment and the span
-//! analysed (from the chain's lines). The floor counts every hit within
-//! the reach, before any window, so it does not depend on the rule
-//! replayed: no rule counts more hits than lie within the reach. The hits
-//! are collected 1 frame wider than the second pass's reach (24 frames),
-//! so that a replay applies the reach itself; values are written unrounded.
+//! analysed (from the chain's lines). The hits are collected 1 frame wider
+//! than the second pass's reach (24 frames), so that a replay applies the
+//! reach itself; values are written unrounded. The floor counts every hit
+//! collected, before any window, so it does not depend on the rule
+//! replayed: no rule counts more hits than lie within the reach.
 //!
 //! A chain whose strongest line starts before the file's first frame has
 //! its reference time clamped at 0 in the trace, so its alignment cannot be
@@ -53,8 +53,8 @@ use gunfinger_core::spectrogram::Signal;
 use gunfinger_core::speed::{Playback, Rung, SpeedRatio};
 use serde::Serialize;
 
-/// Detections of the second pass with fewer hits within the reach are
-/// written without their hits: below every rule replayed (the lowest is 60
+/// Detections of the second pass with fewer hits collected (within
+/// `COLLECT_FRAMES`) are written without their hits: below every rule replayed (the lowest is 60
 /// hits).
 pub const FLOOR_HITS: usize = 40;
 /// The second pass looks for hits this far either side of the alignment

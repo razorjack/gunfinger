@@ -100,7 +100,7 @@ BRIEF_LONGEST = 25.0
 RULES = ['L', 'L+S'] + [f'L@{g}' for g in STARTS] + ALTERNATIVES
 BOOT = 10000
 BOOT_SEED = 2360
-MARGIN = 5.0
+MARGIN = 3.0
 AMID = re.compile(r'^amid(\d+(?:\.\d)?)s-(cut|fade)$')
 AMID_LEAD = 5.0
 
@@ -557,25 +557,27 @@ def found_table(rows, systems):
 
 def miss_conditions(rows):
     """Why the first grid's search misses each play it misses: no candidate
-    of the right file, one below the evidence's floor, too few hits (below
-    240), or 240 hits or more in too few windows."""
+    of the right file, too few hits (below 240), or 240 hits or more in too
+    few windows; beside, how many of the missed plays have saved evidence
+    of the right file (40 hits or more within the reach)."""
     out = Counter()
     by_hits = Counter()
+    unsaved = Counter()
     for r in plays(rows):
         if right(r, 'L', LADDER_RULE):
             continue
         s = r['right_search']
+        unsaved[bool(r['right_first'])] += 1
         if not s['detected']:
             why = 'no candidate'
-        elif s['first'] < 40:
-            why = 'below the floor'
         elif s['first'] < LADDER_RULE:
             why = 'too few hits'
         else:
             why = 'too few windows'
         out[why] += 1
         by_hits[f'{r["seconds"]:g} {r["edge"]}: {why}'] += 1
-    return {'all': dict(out), 'by_cell': dict(sorted(by_hits.items())), 'missed': sum(out.values())}
+    return {'all': dict(out), 'by_cell': dict(sorted(by_hits.items())), 'missed': sum(out.values()),
+            'with_saved_evidence': unsaved[True], 'without_saved_evidence': unsaved[False]}
 
 
 def crossing(rows):
@@ -607,7 +609,8 @@ def crossing(rows):
         units.append((r['cluster'], product, g == 'rescued on unchanged evidence'))
     # The share of the product's rescues made on unchanged evidence, a
     # ratio of sums over every present recording with a missed play,
-    # resampled by recording.
+    # resampled by recording; a draw without a rescue has no share and is
+    # left out (their number is reported).
     share = None
     if any(p for _, p, _ in units):
         by = defaultdict(lambda: [0, 0])
@@ -619,10 +622,12 @@ def crossing(rows):
 
         def frac(sample):
             den = sum(by[u][0] for u in sample)
-            return sum(by[u][1] for u in sample) / den if den else 0.0
-        stats = sorted(frac([rng.choice(keys) for _ in keys]) for _ in range(BOOT))
-        share = {'share': round(frac(keys), 4), 'low': round(stats[int(0.025 * BOOT)], 4),
-                 'high': round(stats[BOOT - 1 - int(0.025 * BOOT)], 4),
+            return sum(by[u][1] for u in sample) / den if den else None
+        draws = [frac([rng.choice(keys) for _ in keys]) for _ in range(BOOT)]
+        stats = sorted(x for x in draws if x is not None)
+        n = len(stats)
+        share = {'share': round(frac(keys), 4), 'low': round(stats[int(0.025 * n)], 4),
+                 'high': round(stats[n - 1 - int(0.025 * n)], 4), 'draws_without_a_rescue': BOOT - n,
                  'rescues': sum(p for _, p, _ in units),
                  'recordings_with_a_rescue': len({u for u, p, _ in units if p}),
                  'recordings_resampled': len(keys)}
@@ -635,10 +640,12 @@ def continuous(rows):
     gain of two grids is the difference), on the first grid's evidence;
     beside, the 10 integer starts."""
     by = defaultdict(lambda: {'plays': 0, 'one': 0.0, 'either': 0.0, 'integer': 0, 'integer_either': 0})
+    each = []
     for r in plays(rows):
         cell = by[f'{r["seconds"]:g} {r["edge"]}']
         cell['plays'] += 1
         best = found_shares(r['right_first'])
+        each.append({'render': r['render'], 'cluster': r['cluster'], 'one': best[0], 'either': best[1]})
         cell['one'] += best[0]
         cell['either'] += best[1]
         cell['integer'] += sum(any(c.today(g) >= LADDER_RULE for c in r['right_first']) for g in STARTS) / 10
@@ -648,6 +655,7 @@ def continuous(rows):
            for k, v in sorted(by.items())}
     tot = {k: sum(v[k] for v in by.values()) for k in ('plays', 'one', 'either', 'integer', 'integer_either')}
     out['all'] = {k: round(v, 3) for k, v in tot.items()}
+    out['plays_each'] = each
     return out
 
 
@@ -659,7 +667,7 @@ def figure_rows(rows, systems):
         for g in STARTS:
             phase = int(((r['onset'] - g) % 10.0) // 1)
             ok = any(c.today(g) >= LADDER_RULE for c in r['right_first'])
-            key = (r['seconds'], r['edge'], phase, 'L@start')
+            key = (r['seconds'], r['edge'], phase, f'L@{g}')
             cells[key][0] += 1
             cells[key][1] += ok
         phase = int((r['onset'] % 10.0) // 1)
@@ -667,6 +675,9 @@ def figure_rows(rows, systems):
             key = (r['seconds'], r['edge'], phase, f'{rule}@{h}')
             cells[key][0] += 1
             cells[key][1] += right(r, rule, h)
+    # Rows `L@g` replay today's rule with windows from g s (so each play
+    # appears once per start, at its onset's place in that grid); the
+    # other rows are each rule as searched, at the play's own onset.
     return [{'seconds': k[0], 'edge': k[1], 'onset_in_window': k[2], 'rule': k[3],
              'plays': v[0], 'found': v[1]} for k, v in sorted(cells.items())]
 
@@ -687,7 +698,7 @@ def errors(rows, rule, h):
                         pairs.add((r['cluster'], a))
                         queries.add((r['render'], a))
             out[f'{arm} {group}'] = {'recording_file': len(pairs), 'query_file': len(queries),
-                                     'pairs': sorted(pairs)}
+                                     'pairs': sorted(pairs), 'query_pairs': sorted(queries)}
     return out
 
 
@@ -828,12 +839,23 @@ def cmd_score(args):
     with open(args.cost, 'rb') as f:
         if hashlib.sha256(f.read()).hexdigest() != args.cost_sha256:
             sys.exit('the cost is not the registered one')
+    with open(args.panel, 'rb') as f:
+        if hashlib.sha256(f.read()).hexdigest() != args.panel_sha256:
+            sys.exit('the panel is not the registered one')
+    for path in (args.verdicts, args.same_titles):
+        with open(path, 'rb') as f:
+            digest = hashlib.sha256(f.read()).hexdigest()
+        if digest not in ec.SNAPSHOT.values():
+            sys.exit(f'{path} is not the frozen snapshot: the primary reads the snapshot only')
     choice = ql.read_json(args.seen_score)['choice']
     cost = ql.read_json(args.cost)
     best, h = choice['alternative'], choice['threshold']
     if matched_rules(cost).get(best) != h:
         sys.exit('the frozen threshold is not the cost\'s matched one')
     out, rows = panel_out(args)
+    # The fresh panel's own best alternative is reported under another
+    # name: the registered choice is the seen panel's.
+    out['best_on_this_panel_not_registered'] = out.pop('choice')
     if not plays(rows, BRIEF_LONGEST):
         sys.exit('no plays of 11-25 s on the present arm')
     prim = paired(rows, (best, h), ('L+S', LADDER_RULE), BRIEF_LONGEST)
@@ -869,6 +891,7 @@ def main(argv=None):
             c.add_argument('--seen-score', required=True)
             c.add_argument('--seen-sha256', required=True)
             c.add_argument('--cost-sha256', required=True)
+            c.add_argument('--panel-sha256', required=True)
         c.add_argument('out')
     c = sub.add_parser('draw')
     c.add_argument('--seed', type=int, required=True)

@@ -113,3 +113,20 @@ at 22:50; D2-D5 say what this session does with each.
   (log `work/s137/logs/seen-ladder.log`, evidence
   `work/s137/seen/evidence.jsonl`); then `work/s137/shared.sh` at 8
   jobs after 00:15.
+- **D7** (23:25, review 2 and the registration). Review 2 (Codex
+  `gpt-6.2-sol`, high) of the scorer and the draft registration: the
+  scorer's margin (5) differed from the draft's (3): both 3 now; the
+  scorer now pins the panel's SHA-256 and refuses verdict or same-title
+  files other than the frozen snapshot for the primary; the miss
+  breakdown no longer guesses the floor from counted hits; the D4
+  interval leaves out draws without a rescue and counts them; Z20's text
+  says that the band is chosen before the stretch; the fresh output's
+  own best alternative is renamed so it cannot be read as the
+  registered choice; per-play continuous shares and every start's rows
+  are written; the registration states that D4 speaks of the alignments
+  each search kept (each search's suppression and clamped alignments
+  are outside the evidence). The registered panel: seed 2360, 200
+  present and 120 absent new recordings, 15 conditions, 4,800 queries,
+  sized from the seen run's rate (about 45 queries a minute at 6 jobs)
+  so that the search at 14 jobs ends near 01:45. The margin of the
+  primary reading is 3 points.
