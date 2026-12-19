@@ -839,9 +839,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   development recordings for budgets of wrong names per hour and read
   on others (19,406 NAS-scale queries of six panels; retrospective),
   R leads at no registered budget at 30 or 60 s: at the most lenient
-  one the ladder leads at 30 s (-9.6 points [-12.7, -5.8], carried by
-  session 119's break conditions) and the engines tie at 60 s (-0.2
-  [-2.8, +4.7]). R keeps a lead under rides only (+35 to +39 at 30 s).
+  one the ladder leads at 30 s (-9.5 points [-12.7, -5.8], mostly from
+  six break conditions of sessions 119 and 124) and the engines tie at
+  60 s (-0.2 [-2.8, +4.7]). By condition R keeps a lead under rides
+  (+35 to +39 at 30 s at that budget) and, at the strict budgets,
+  under heavy noise.
 
 ### 20. A second, lower confidence level for the ladder (since 2026-12-17)
 
@@ -894,8 +896,8 @@ external review (`docs/research/2026-11-05-external-review.md`).
   stays on 30 s excerpts (seen real-mix pieces of 30 s: 183 of 196 at
   187 against 163 at 240).
 - *2026-12-19 (session 138, 0802-0803):* on the test half of six
-  NAS-scale panels the ladder's other false names (no relation, no name
-  link) stay at 0.01-0.04 per hour of query audio from 240 down to 100
+  NAS-scale panels the ladder's other false names (no verified or
+  measured relation and no name link) stay at 0.01-0.04 per hour of query audio from 240 down to 100
   hits and rise to 0.59 at 60; related versions named rise from 1.18 per
   hour at 240 to 2.37 at 130 and 2.90 at 100, while 30 s excerpts found
   rise from 72.1% to 78.8% and 81.2%. A level near 100-130 would trade

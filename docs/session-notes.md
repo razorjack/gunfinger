@@ -160,7 +160,7 @@ that holds it.
 - "Session 134" (2026-12-17): the second grid's cost in related versions named is small (ladder 105 to 109 of 419), and matched under that cost a lower threshold (187 hits) finds 1 more of 900 brief plays where the grid finds 141 (registered, favours the grid); no lower level buys more. `this file`
 - "Session 135" (2026-12-17): the strongest stranger on 3,000 new absent recordings for both engines and their second grids: no room for a second ladder level near 131-160; the ladder's strongest apparently unrelated file at 216-230 hits, R's rule crossed once. `this file`
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
-- "Session 138" (2026-12-19): risk curves for both engines, rules chosen on development recordings and read on others; the ladder leads at 30 s at equal risk, the engines tie at 60 s, R leads only under rides; a blind pack of 58 strongest wrong names. `this file`
+- "Session 138" (2026-12-19): risk curves for both engines, rules chosen on development recordings and read on others; at the most lenient budget the ladder leads at 30 s and the engines tie at 60 s; by condition R leads under rides (and heavy noise at strict budgets); a blind 58-question pack of strongest wrong names. `this file`
 
 ## Session 70
 
@@ -7925,8 +7925,8 @@ D1-D7), checklist `docs/session-138-checklist.md`, experiments
 0800-0805, design note section 46; the night's rules are in
 `work/night-2026-12-19/common.md`. On branch `s138-risk-curves` from
 `base-2026-12-19` at `ce14e84`. Registration 0801 committed in
-`89d46fd` before any curve was read. Beside sessions 137 and 139 on a
-shared machine (2 threads); times are indicative.
+`89d46fd` before any curve was read. Beside sessions 137 and 139;
+times are indicative.
 
 - **Code.** `scripts/analysis/risk_curves.py` (`inventory`, `split`,
   `score`, `pack-pairs`, `pack`) and `test_risk_curves.py` (25 tests).
@@ -7937,7 +7937,10 @@ shared machine (2 threads); times are indicative.
   are left out of both sides, clusters read from the frozen map by
   file, tolerances on every ranking), review 2 of those fixes (taken),
   and review 3, the numbers of 0802-0805 against the scores, before
-  the final commit.
+  the final commit (taken: relatives-arm rates per query, not per hour;
+  the break conditions span sessions 119 and 124; R's lead under heavy
+  noise at the strict budgets; one-step rounding; the pack's estimand).
+  No fallback model was needed.
 - **Data** (main checkout, `work/s138/`): `inventory.json`,
   `split.json` (SHA-256 `d703a065...`), `score.json` (snapshot),
   `score-trial.json` (trial files of 2026-12-17), `score.txt`,
@@ -7947,10 +7950,12 @@ shared machine (2 threads); times are indicative.
   Committed curves: `docs/experiments/data/0803-risk-curves.json`.
 - **Result.** At the most lenient budget both engines meet (4 related
   and 0.5 other wrong names per hour; the ladder at 75 hits, R at level
-  17), the ladder leads at 30 s (-9.6 [-12.7, -5.8]) and the engines tie
-  at 60 s (-0.2 [-2.8, +4.7]); the user's reading agrees. The 30 s gap
-  is session 119's six break conditions (post hoc +1.7 without them).
-  At equal risk R leads under rides only; clipping turns to the ladder.
+  17), the ladder leads at 30 s (-9.5 [-12.7, -5.8]) and the engines tie
+  at 60 s (-0.2 [-2.8, +4.7]); the user's reading agrees. Six break
+  conditions of sessions 119 and 124 carry most of the 30 s gap (post
+  hoc +1.7 without them, -3.0 without session 119's four). By condition
+  R leads under rides at every budget with a claim and under heavy
+  noise at B1-B3; at B4 clipping turns to the ladder.
   At the strict budgets the ladder leads by 10-19 points.
 - **No new recordings exposed**; nothing searched or rendered.
 

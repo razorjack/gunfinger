@@ -1698,8 +1698,9 @@ reports only, nothing searched; `scripts/analysis/risk_curves.py`.
   development for four budgets of related and other wrong names per
   hour, read on test (0801, registered before any curve was read).
 - Primary (0802): at the most lenient budget the ladder leads at 30 s
-  (-9.6 [-12.7, -5.8]) and the engines tie at 60 s (-0.2 [-2.8, +4.7]);
-  the 30 s gap comes from session 119's break conditions (post hoc);
-  R leads only under rides at equal risk (0803). Retrospective.
-- A blind pack of 58 strongest wrong names (0804),
+  (-9.5 [-12.7, -5.8]) and the engines tie at 60 s (-0.2 [-2.8, +4.7]);
+  most of the 30 s gap comes from six break conditions (post hoc); by
+  condition R leads under rides, and under heavy noise at strict
+  budgets (0803). Retrospective.
+- A blind 58-question pack of strongest wrong names (0804),
   `work/s138/listening/`, unanswered.

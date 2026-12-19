@@ -11,5 +11,5 @@
 - [x] Listening pack (step 5): sample, `pair`, questions; 0804
 - [x] Data file `docs/experiments/data/0803-risk-curves.json`; outcome 0805 with its paragraph
 - [x] Design note 46, roadmap, notes "Session 138", status, decisions queue 19 and 20, CLAUDE.md items 16 and 18
-- [ ] Numbers review (Codex `gpt-6.2-sol`, high); findings taken
-- [ ] Analysis tests green; WORK-DONE
+- [x] Numbers review (Codex `gpt-6.2-sol`, high); findings taken
+- [x] Analysis tests green (25); WORK-DONE

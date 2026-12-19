@@ -2200,24 +2200,28 @@ repeated in every resample of families (0801).
 At the most lenient budget both met, 4 related and 0.5 other wrong names
 per hour, the ladder at 75 hits in 3 windows and R at level 17 (k -55)
 read the test side within the registered tolerances: at 30 s the ladder
-answers 82.95% of 2,200 excerpts and R 73.41% (-9.6 [-12.7, -5.8], the
+answers 82.95% of 2,200 excerpts and R 73.41% (-9.5 [-12.7, -5.8], the
 ladder leads); at 60 s 95.85 against 95.64 (no difference). The user's
 reading (other false names only) gives the same picture. At the strict
 budgets R must rise far above its own rule and the ladder leads by 10-19
 points at both lengths (0802).
 
-By condition (0803), R's lead under pitch rides survives equal risk
-(+35 to +39 points at 30 s), heavy noise stays inconclusive, clipping
+By condition at that budget (0803), R's lead under pitch rides survives
+(+35 to +39 points at 30 s), heavy noise stays inconclusive (R leads
+under it at the stricter budgets B1-B3), clipping
 turns to the ladder and the blends become inconclusive; the ladder's
 leads under broadcast and the high-pass shrink but hold, and the break
 conditions of session 119 (skips, cues, a loop) do not move with any
-threshold. Those six conditions carry the 30 s gap: without them the
-engines are level at the own rules and at the primary budget (post hoc).
-R names related versions less at every threshold read, and its other
-false names rise below its rule.
+threshold much (four of session 119, two of session 124). They carry
+most of the 30 s gap: without them the point difference is under two
+points at the own rules and at the primary budget (post hoc, no
+interval). Below its own rule R names relatives at a rate that
+saturates near 36% of relatives queries (the ladder's reaches 72%),
+while its other false names rise.
 
 So on this material the comparison at equal risk does not favour R at
-30 or 60 s outside the rides; the earlier 30 s lead (0690, 0741) rested
+30 or 60 s over the pooled recipes, only under rides and, at strict
+budgets, heavy noise; the earlier 30 s lead (0690, 0741) rested
 on session 127's panel, whose recipes (rides, noise, clipping, blends)
 favour R. The reading is retrospective; a
 prospective one needs new recordings and real mixes. The strongest wrong

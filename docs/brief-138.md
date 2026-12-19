@@ -129,3 +129,8 @@ Your final message: the material, the two risks' definitions, the table at each 
   budget the full development side cannot meet; Technical Itch - Relic
   (a file of its cluster left indexed on s109's absent arm) is named in
   0800; brief plays keep their expected length, stated in 0801.
+- **D8, the numbers review** (review 3, the same model) corrected the
+  relatives-arm rates (per query, not per hour), the origin of the
+  break conditions (sessions 119 and 124), the condition-level readings
+  across budgets (heavy noise at B1-B3), rounding and the pack's
+  estimand; no scored number changed.
