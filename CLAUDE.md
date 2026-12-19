@@ -48,7 +48,10 @@ anything else:
 10. for the confidence rule's window condition and per-second scoring:
    the roadmap's "A minimum span instead of 3 windows", session 27's
    experiments (0136-0142) and session 29's fair test (0146-0148; the
-   variant worktree `s29-span`, never merged)
+   variant worktree `s29-span`, never merged); session 137's window
+   rules replayed on fixed evidence (`docs/brief-137.md`,
+   `docs/session-137-checklist.md`, experiments 0790 and up;
+   `--ladder-evidence`, `scripts/analysis/window_rules.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)
@@ -216,7 +219,10 @@ anything else:
    `docs/research/2026-12-17-literature-review-notes.md` first, then the
    review they summarise (`2026-12-17-literature-review.md`, with
    `2026-12-17-literature-sources.csv`), and the decisions of 2026-12-19
-   in `docs/decisions-queue.md` ("Decided"). Of the JKU Mixotic set,
+   in `docs/decisions-queue.md` ("Decided"); for claim 2 (short plays
+   and the window grid), session 137's experiments 0790 and up and the
+   figure's data `docs/experiments/data/0794-window-rules-figure.json`.
+   Of the JKU Mixotic set,
    mixes 044, 222 and 281 are development material; never decode,
    fingerprint or search mixes 123, 230, 275, 278, 282, 285 and 286 or
    reference tracks played only in them. Of the public mixes of
