@@ -1648,6 +1648,25 @@ crate changed.
 - Merged by the orchestrating thread after session 133's merges; the
   query ledger now lists 8,488 exposed clusters (5,488 before).
 
+## 2026-12-17: session 136, the second grid in the product's code, opt-in
+
+Brief `docs/brief-136.md`, checklist `docs/session-136-checklist.md`,
+notes "Session 136"; experiments 0780-0783; ADR 0027 (proposed, not
+decided). On branch `s136-product-second-grid`, **not merged until the
+user decides** (decisions queue item 1).
+
+- `gunfinger identify --shifted-windows` (off by default): a second
+  search with the 10 s windows shifted by 5 s over the same peaks,
+  merged by the first grid's plays so that no play holds hits of both
+  grids and a confident first-grid play never changes.
+- Off: the nine JSON, tracklist and table outputs of the development
+  mixes at 262 tracks byte-identical to the start build; the 262-track
+  regression equal apart from timing (0780). On: no change on the three development mixes at either scale
+  (0780, 0782; JSON adds its setting); on 0712's brief plays 776 of 900 against the harness's
+  777 and the ladder's 636 (0781). Cost: about twice the search, at most
+  0.04 GiB more memory (0782).
+- 0783 drafts the fresh NAS panel of 0763 step 2(b); not run.
+
 ## 2026-12-17: the night's state on master
 
 Sessions 125-135 are merged (design note 43 is the page to read first).

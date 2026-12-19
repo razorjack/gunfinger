@@ -162,6 +162,16 @@ enum Command {
         /// measured).
         #[arg(long)]
         under: bool,
+        /// Also search with the 10 s windows shifted by 5 s, and list the
+        /// tracks only that search makes confident. A play of 15-25 s
+        /// reaches the third window the rule needs only at some places on
+        /// one set of windows; the shifted set gives many of them their
+        /// third. A track the first search finds confidently is listed as
+        /// without the option, and the matches of the two searches are
+        /// never added together. About doubles the search time (ADR 0027,
+        /// proposed; off by default).
+        #[arg(long)]
+        shifted_windows: bool,
     },
     /// List every candidate around a moment of a recording, weak ones
     /// included, with what each lacks for the next level.
@@ -364,6 +374,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             save_dir,
             again,
             under,
+            shifted_windows,
         } => identify::run(&identify::Request {
             audio: &audio,
             source: source(
@@ -380,6 +391,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             save_dir: save_dir.as_deref(),
             again,
             under,
+            shifted_windows,
             style: stdout_style,
             jobs,
             console,

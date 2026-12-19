@@ -13,7 +13,7 @@ use std::time::{Duration, Instant};
 
 use gunfinger_core::decode::{Audio, Excerpt, decode};
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{Matcher, search_with_progress};
+use gunfinger_core::search::{Matcher, search_both_grids_with_progress, search_with_progress};
 use gunfinger_core::timecode::format_timecode;
 use miette::{IntoDiagnostic, WrapErr, miette};
 
@@ -40,6 +40,10 @@ pub struct Request<'a> {
     /// Search under each confident track once its audio is taken out
     /// (`--under`, ADR 0025).
     pub under: bool,
+    /// Search again with the windows shifted by half a window and add the
+    /// plays only that search makes confident (`--shifted-windows`, ADR
+    /// 0027).
+    pub shifted_windows: bool,
     pub style: Style,
     pub jobs: usize,
     pub console: &'a Console,
@@ -140,8 +144,13 @@ fn plan(
         .any(|audio| report_path(dir, audio).exists());
     let current = if any_saved && !request.again {
         let settings = SearchSettings::current(request.matcher, &indexable.revision());
-        Some(if under {
+        let settings = if under {
             settings.with_under()
+        } else {
+            settings
+        };
+        Some(if request.shifted_windows {
+            settings.with_second_grid()
         } else {
             settings
         })
@@ -337,19 +346,32 @@ fn identify(
         took: decoding,
     } = decoded;
     let ladder = request.playback.rungs();
-    let detections = search_with_progress(
-        &catalog.index,
-        &audio.samples,
-        &profile,
-        &ladder,
-        request.jobs,
-        catalog.matcher.options(),
-        |done, parts| {
-            request
-                .console
-                .progress(format_args!("searching: {}%", 100 * done / parts));
-        },
-    );
+    let progress = |done, parts| {
+        request
+            .console
+            .progress(format_args!("searching: {}%", 100 * done / parts));
+    };
+    let detections = if request.shifted_windows {
+        search_both_grids_with_progress(
+            &catalog.index,
+            &audio.samples,
+            &profile,
+            &ladder,
+            request.jobs,
+            catalog.matcher.options(),
+            progress,
+        )
+    } else {
+        search_with_progress(
+            &catalog.index,
+            &audio.samples,
+            &profile,
+            &ladder,
+            request.jobs,
+            catalog.matcher.options(),
+            progress,
+        )
+    };
     request.console.progress_done();
     request.console.detail(format_args!(
         "searched {} of audio in {:.1} s (decoding {:.1} s)",
@@ -366,6 +388,9 @@ fn identify(
         &detections,
     );
     report.query.source = Some(source);
+    if request.shifted_windows {
+        report.search = report.search.take().map(SearchSettings::with_second_grid);
+    }
     if under {
         report.under = Some(under::find(
             &report,
@@ -445,6 +470,7 @@ mod tests {
             save_dir: None,
             again: false,
             under: false,
+            shifted_windows: false,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,
             console: &console,

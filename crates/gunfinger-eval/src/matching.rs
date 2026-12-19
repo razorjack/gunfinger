@@ -10,8 +10,8 @@ use gunfinger_core::confidence::{Pass, Rule};
 use gunfinger_core::index::Index;
 use gunfinger_core::profile::Profile;
 use gunfinger_core::search::{
-    Detection, Matcher, Options, SAME_SPEED_SHARE, SKIPPED_SHARE, SecondOverlap, SecondPassFit,
-    Trace, search_signal_with, search_with, trace_with,
+    Detection, Grid, Matcher, Options, SAME_SPEED_SHARE, SKIPPED_SHARE, SecondOverlap,
+    SecondPassFit, Trace, search_signal_with, search_with, trace_with,
 };
 use gunfinger_core::spectrogram::Signal;
 use gunfinger_core::speed::Rung;
@@ -309,6 +309,25 @@ impl Matching {
         jobs: usize,
     ) -> Vec<Detection> {
         let first = search_with(index, samples, profile, ladder, jobs, self.options());
+        self.over_gaps(index, Signal::Mono(samples), profile, ladder, jobs, first)
+    }
+
+    /// Like `search`, with the windows of the product's second grid
+    /// (`Grid::Second`, `identify --shifted-windows`): the same peaks, the
+    /// windows shifted by half a window.
+    pub fn search_on_second_grid(
+        &self,
+        index: &Index,
+        samples: &[f32],
+        profile: &Profile,
+        ladder: &[Rung],
+        jobs: usize,
+    ) -> Vec<Detection> {
+        let options = Options {
+            grid: Grid::Second,
+            ..self.options()
+        };
+        let first = search_with(index, samples, profile, ladder, jobs, options);
         self.over_gaps(index, Signal::Mono(samples), profile, ladder, jobs, first)
     }
 

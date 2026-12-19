@@ -18,7 +18,7 @@ use std::cmp::Reverse;
 use std::collections::HashMap;
 use std::ops::Range;
 
-use crate::confidence::{Evidence, Pass};
+use crate::confidence::{Confidence, Evidence, Pass};
 use crate::hash::Point;
 use crate::index::{AssetId, Index};
 use crate::peaks::Peak;
@@ -180,6 +180,37 @@ pub struct Options {
     pub second_overlap: SecondOverlap,
     /// Which alignment the second pass measures a candidate at.
     pub second_pass_fit: SecondPassFit,
+    /// Where the windows of query time fall: the product's search uses the
+    /// first grid; `search_both_grids_with_progress` adds the second.
+    pub grid: Grid,
+}
+
+/// Where the 10 s windows of query time fall (ADR 0027, proposed). Both
+/// grids count the same peaks: only the window an anchor or a hit belongs
+/// to changes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Grid {
+    /// Windows start at the query's start.
+    #[default]
+    First,
+    /// Windows start half a window earlier, so that their edges fall at
+    /// the first grid's window centres: the first window covers the
+    /// query's first 5 s. A play of 15-25 s that the first grid gives
+    /// two windows can get three on this one (experiment 0712).
+    Second,
+}
+
+impl Grid {
+    /// The query frames added to a query frame before it is divided by the
+    /// window's length to give its window. Adding 0.0 leaves every finite
+    /// frame as it is, so the first grid's windows are those of the search
+    /// before the second grid existed.
+    pub(crate) fn shift_frames(self, profile: &Profile) -> f64 {
+        match self {
+            Grid::First => 0.0,
+            Grid::Second => profile.frames(WINDOW_SECONDS) / 2.0,
+        }
+    }
 }
 
 /// The alignment the second pass measures a candidate at. Only the default
@@ -528,6 +559,7 @@ impl Search<'_> {
             self.profile,
             self.ladder,
             self.jobs,
+            self.options.grid.shift_frames(self.profile),
             progress,
         );
         let mut chained = chains::detections(
@@ -651,6 +683,108 @@ pub fn joined(mut detections: Vec<Detection>, options: Options) -> Vec<Detection
         .into_iter()
         .map(|chained| chained.detection)
         .collect()
+}
+
+/// Searches on both grids of windows (`Grid`, ADR 0027, proposed): the
+/// first grid's search, then the same search with the second grid, merged
+/// by `merged_grids`. Each search applies its options' rule unchanged.
+/// `progress` gets the parts of both searches' first passes, the first
+/// grid's first.
+pub fn search_both_grids_with_progress(
+    index: &Index,
+    samples: &[f32],
+    profile: &Profile,
+    ladder: &[Rung],
+    jobs: usize,
+    options: Options,
+    progress: impl Fn(usize, usize) + Sync,
+) -> Vec<Detection> {
+    let on = |grid, before| {
+        let options = Options { grid, ..options };
+        search_with_progress(
+            index,
+            samples,
+            profile,
+            ladder,
+            jobs,
+            options,
+            |done, parts| progress(before * parts + done, 2 * parts),
+        )
+    };
+    merged_grids(on(Grid::First, 0), on(Grid::Second, 1))
+}
+
+/// What `search_both_grids_with_progress` adds to a search, as reports
+/// record it. The version changes when the merge changes in a way these
+/// numbers do not show.
+pub fn both_grids_design() -> String {
+    format!(
+        "second-grid-v1 shift={}s add=confident same-speed={SAME_SPEED_SHARE}",
+        WINDOW_SECONDS / 2.0
+    )
+}
+
+/// The detections of one query on two grids as one search's (ADR 0027,
+/// proposed), so that every play `plays::group` makes of them holds one
+/// grid's detections only. The first grid's plays (its detections at least
+/// possible, grouped) decide:
+///
+/// - A second-grid detection that is not confident is dropped.
+/// - A confident one within `plays::MAX_GAP_SECONDS` of a confident
+///   first-grid play of its asset (that is, one that would join it) is
+///   dropped: that play stays as the first grid found it.
+/// - Otherwise it is added, and every first-grid play of its asset within
+///   that reach (none of them confident) gives up its detections.
+///
+/// So the hits of the two grids are never counted in one play, a play the
+/// first grid makes confident keeps its segments, span and evidence, and
+/// the first grid's detections change only where the second grid makes a
+/// play confident that the first did not. Added detections keep the second
+/// search's own suppression (both sides of a pitch ride, ADR 0021). Weak
+/// first-grid detections, which no play holds, are kept. Strongest first,
+/// as a search returns them.
+pub fn merged_grids(first: Vec<Detection>, second: Vec<Detection>) -> Vec<Detection> {
+    let reach = |play: &crate::plays::Play, detection: &Detection| {
+        play.asset == detection.asset
+            && detection.start_seconds - play.end_seconds() <= crate::plays::MAX_GAP_SECONDS
+            && play.start_seconds() - detection.end_seconds <= crate::plays::MAX_GAP_SECONDS
+    };
+    let plays = crate::plays::group(&first);
+    let mut given_up = vec![false; plays.len()];
+    let mut added: Vec<Detection> = Vec::new();
+    for detection in second {
+        if !detection.evidence.is_confident() {
+            continue;
+        }
+        let near: Vec<usize> = (0..plays.len())
+            .filter(|&play| reach(&plays[play], &detection))
+            .collect();
+        if near
+            .iter()
+            .any(|&play| plays[play].confidence() == Confidence::Confident)
+        {
+            continue;
+        }
+        for play in near {
+            given_up[play] = true;
+        }
+        added.push(detection);
+    }
+    let replaced: Vec<&Detection> = plays
+        .iter()
+        .zip(&given_up)
+        .filter(|(_, given_up)| **given_up)
+        .flat_map(|(play, _)| play.segments())
+        .collect();
+    let mut merged: Vec<Detection> = first
+        .into_iter()
+        .filter(|detection| !replaced.contains(&detection))
+        .chain(added)
+        .collect();
+    // Stable: first-grid detections stay before second-grid ones of equal
+    // hits.
+    merged.sort_by_key(|detection| Reverse(detection.evidence.hits));
+    merged
 }
 
 /// `detections`, strongest first, less those `overlap` drops.
@@ -1001,6 +1135,208 @@ mod tests {
             .map(|detection| (detection.start_seconds, detection.evidence.hits))
             .collect();
         assert_eq!(kept, [(0.0, 500), (40.0, 400), (110.0, 300), (150.0, 50)]);
+    }
+
+    /// `seconds` of the test track from `from` s, at speed 1, after
+    /// `lead` s of silence and before `tail` s of it.
+    fn brief_play(track: &[f32], lead: f64, from: f64, seconds: f64, tail: f64) -> Vec<f32> {
+        let rate = Profile::CURRENT.sample_rate;
+        let silence = |seconds: f64| vec![0.0; (seconds * f64::from(rate)) as usize];
+        let mut query = silence(lead);
+        query.extend(test_audio::played(track, 1.0, from, seconds, rate));
+        query.extend(silence(tail));
+        query
+    }
+
+    fn turntable(speeds: &[f64]) -> Vec<Rung> {
+        speeds
+            .iter()
+            .map(|&speed| Rung::Turntable(SpeedRatio(speed)))
+            .collect()
+    }
+
+    #[test]
+    fn a_brief_play_that_only_the_shifted_windows_complete_is_found() {
+        let profile = Profile::CURRENT;
+        let track = test_audio::track(120.0, profile.sample_rate);
+        let index = Index::build(&[test_audio::record("a.wav", &track)]).unwrap();
+        let ladder = turntable(&[0.996, 1.0, 1.004]);
+        // 18 s at 1-19 s: two windows of the first grid (0-10 s, 10-20 s),
+        // three of the second (to 5 s, 5-15 s, 15-25 s).
+        let query = brief_play(&track, 1.0, 40.0, 18.0, 6.0);
+        let options = Matcher::Fitted.options();
+
+        let first = search_with(&index, &query, &profile, &ladder, 1, options);
+        let both = search_both_grids_with_progress(
+            &index,
+            &query,
+            &profile,
+            &ladder,
+            1,
+            options,
+            |_, _| {},
+        );
+
+        let strongest = &first[0];
+        assert_eq!(strongest.evidence.windows, 2, "{strongest:?}");
+        assert!(!first.iter().any(|found| found.evidence.is_confident()));
+        let confident: Vec<&Detection> = both
+            .iter()
+            .filter(|found| found.evidence.is_confident())
+            .collect();
+        assert_eq!(confident.len(), 1, "{both:?}");
+        let found = confident[0];
+        assert_eq!(found.evidence.windows, 3);
+        // In the query's own time and the track's: nothing moved by the
+        // shift.
+        assert!((found.start_seconds - 1.0).abs() < 0.5, "{found:?}");
+        assert!((found.end_seconds - 19.0).abs() < 0.5, "{found:?}");
+        assert!((found.track_start_seconds - 40.0).abs() < 0.5, "{found:?}");
+        // The first grid's possible detection of the play is replaced, not
+        // kept beside it.
+        assert!(
+            first
+                .iter()
+                .any(|other| other.evidence.confidence() == Confidence::Possible)
+        );
+        assert_eq!(
+            crate::plays::group(&both)[0].segments(),
+            std::slice::from_ref(found)
+        );
+        // Its hits are the second grid's alone.
+        let second = search_with(
+            &index,
+            &query,
+            &profile,
+            &ladder,
+            1,
+            Options {
+                grid: Grid::Second,
+                ..options
+            },
+        );
+        assert_eq!(Some(found), second.first());
+    }
+
+    #[test]
+    fn a_long_play_both_grids_find_is_the_first_grids_detection_unchanged() {
+        let profile = Profile::CURRENT;
+        let track = test_audio::track(120.0, profile.sample_rate);
+        let index = Index::build(&[test_audio::record("a.wav", &track)]).unwrap();
+        let ladder = turntable(&[0.996, 1.0, 1.004]);
+        let query = brief_play(&track, 3.0, 20.0, 60.0, 4.0);
+        let options = Matcher::Fitted.options();
+
+        let first = search_with(&index, &query, &profile, &ladder, 1, options);
+        let second = search_with(
+            &index,
+            &query,
+            &profile,
+            &ladder,
+            1,
+            Options {
+                grid: Grid::Second,
+                ..options
+            },
+        );
+        let both = search_both_grids_with_progress(
+            &index,
+            &query,
+            &profile,
+            &ladder,
+            1,
+            options,
+            |_, _| {},
+        );
+
+        let confident = |found: &[Detection]| {
+            found
+                .iter()
+                .filter(|found| found.evidence.is_confident())
+                .count()
+        };
+        assert_eq!((confident(&first), confident(&second)), (1, 1));
+        assert_ne!(first[0], second[0], "the grids count their windows apart");
+        // One detection, the first grid's: one start and end, the span not
+        // shrunk, no hits of the second grid added.
+        assert_eq!(both, first);
+    }
+
+    #[test]
+    fn the_first_grid_is_the_search_without_a_grid() {
+        assert_eq!(Options::default().grid, Grid::First);
+        assert_eq!(Matcher::Fitted.options().grid, Grid::First);
+        assert_eq!(Grid::First.shift_frames(&Profile::CURRENT), 0.0);
+        assert_eq!(
+            Profile::CURRENT.seconds(Grid::Second.shift_frames(&Profile::CURRENT)),
+            5.0
+        );
+    }
+
+    #[test]
+    fn a_confident_second_grid_detection_replaces_unconfident_plays_within_reach() {
+        // Evidence of the single-pass rule: confident at 200 hits in 3
+        // windows, possible from 60 hits.
+        let found = |asset, start, end, hits, windows, speed| Detection {
+            speed: SpeedRatio(speed),
+            evidence: Evidence::new(windows, hits),
+            ..detection(asset, start, end, hits)
+        };
+        let first = vec![
+            found(1, 100.0, 400.0, 900, 30, 1.0),
+            found(5, 800.0, 900.0, 900, 10, 1.0),
+            found(2, 500.0, 515.0, 150, 2, 1.0), // a brief play, two windows
+            found(3, 600.0, 620.0, 150, 2, 1.0),
+            found(2, 505.0, 520.0, 120, 2, 1.02), // the same play at another speed
+            found(5, 1000.0, 1010.0, 30, 1, 1.0), // weak: no play holds it
+        ];
+        let second = vec![
+            found(1, 95.0, 405.0, 950, 30, 1.0), // a confident play's: dropped
+            found(1, 450.0, 470.0, 300, 3, 1.0), // would join that play: dropped
+            found(2, 498.0, 517.0, 260, 3, 1.001), // completes the brief play
+            found(4, 700.0, 720.0, 250, 3, 1.0), // only the second grid's: added
+            found(5, 1000.0, 1012.0, 250, 3, 1.0), // 100 s after play 5: added
+            found(2, 510.0, 530.0, 240, 3, 1.02), // the ride's other side: added
+            found(3, 598.0, 622.0, 190, 3, 1.0), // not confident: dropped
+        ];
+
+        let merged = merged_grids(first.clone(), second.clone());
+
+        let summary: Vec<(u32, f64, u32)> = merged
+            .iter()
+            .map(|found| (found.asset.0, found.start_seconds, found.evidence.hits))
+            .collect();
+        assert_eq!(
+            summary,
+            [
+                (1, 100.0, 900),
+                (5, 800.0, 900),
+                (2, 498.0, 260),
+                (4, 700.0, 250),
+                (5, 1000.0, 250),
+                (2, 510.0, 240),
+                (3, 600.0, 150),
+                (5, 1000.0, 30),
+            ]
+        );
+        // Every play holds one grid's detections: no hits of the two grids
+        // are added in a play's total.
+        for play in crate::plays::group(&merged) {
+            let of =
+                |grid: &[Detection]| play.segments().iter().all(|segment| grid.contains(segment));
+            assert!(of(&first) || of(&second), "{play:?}");
+        }
+    }
+
+    #[test]
+    fn merging_an_empty_second_grid_changes_nothing() {
+        let first = vec![
+            detection(1, 0.0, 60.0, 500),
+            detection(2, 30.0, 90.0, 500),
+            detection(1, 100.0, 160.0, 100),
+        ];
+
+        assert_eq!(merged_grids(first.clone(), Vec::new()), first);
     }
 
     #[test]

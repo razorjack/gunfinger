@@ -193,7 +193,11 @@ anything else:
    (`docs/brief-135.md`, `docs/session-135-checklist.md`, experiments
    0770 and up: the strongest unrelated file on 3,000 new absent
    recordings for both engines and their second grids;
-   `scripts/analysis/stranger_tail.py`);
+   `scripts/analysis/stranger_tail.py`), session 136's (`docs/brief-136.md`,
+   `docs/session-136-checklist.md`, experiments 0780 and up: the second
+   grid in the product's code, `identify --shifted-windows`, ADR 0027
+   proposed; `--ladder-grid-shifted`, `scripts/analysis/shifted_grid.py`;
+   the branch stays unmerged until the user decides);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,

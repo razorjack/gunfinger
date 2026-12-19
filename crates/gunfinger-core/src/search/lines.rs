@@ -314,17 +314,32 @@ const BLOCK_WINDOWS: u32 = 12;
 /// searching the whole query on each rung and merging at the end:
 /// `distinct` compares lines of one asset and window only, and a window's
 /// hits come from the same anchors in the same order.
+///
+/// An anchor at query frame `f` lies in window `(f + shift) / W`, `W`
+/// frames each (`Grid::shift_frames`): with a shift of 0 the first
+/// window starts at the query's start.
 pub(super) fn on_ladder(
     index: &Index,
     query: Query,
     profile: &Profile,
     ladder: &[Rung],
     jobs: usize,
+    shift: f64,
     progress: impl Fn(usize, usize) + Sync,
 ) -> Vec<Line> {
-    in_blocks(index, query, profile, ladder, jobs, BLOCK_WINDOWS, progress)
+    in_blocks(
+        index,
+        query,
+        profile,
+        ladder,
+        jobs,
+        BLOCK_WINDOWS,
+        shift,
+        progress,
+    )
 }
 
+#[allow(clippy::too_many_arguments)]
 fn in_blocks(
     index: &Index,
     query: Query,
@@ -332,9 +347,10 @@ fn in_blocks(
     ladder: &[Rung],
     jobs: usize,
     block_windows: u32,
+    shift: f64,
     progress: impl Fn(usize, usize) + Sync,
 ) -> Vec<Line> {
-    let windows = (query.frames(profile) / profile.frames(WINDOW_SECONDS)) as u32 + 1;
+    let windows = ((query.frames(profile) + shift) / profile.frames(WINDOW_SECONDS)) as u32 + 1;
     let blocks = windows.div_ceil(block_windows);
     let groups = rung_groups(ladder, profile);
     let work: Vec<_> = (0..blocks)
@@ -371,6 +387,7 @@ fn in_blocks(
                     profile,
                     ladder[rung],
                     first..end,
+                    shift,
                     hits,
                     &mut cached,
                 );
@@ -433,15 +450,18 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// Looks up the query hashes of the anchors in `windows` at one assumed
-/// speed and collects the lines each window's hits form. `hits` holds no
-/// hit before and after.
+/// Looks up the query hashes of the anchors in `windows` (on the grid
+/// `shift` places, as `on_ladder` says) at one assumed speed and collects
+/// the lines each window's hits form. `hits` holds no hit before and
+/// after.
+#[allow(clippy::too_many_arguments)]
 fn in_windows<'i>(
     index: &'i Index,
     query: Query,
     profile: &Profile,
     rung: Rung,
     windows: Range<u32>,
+    shift: f64,
     hits: &mut WindowHits<'i>,
     cached: &mut KeyLockPeaks,
 ) -> Vec<Line> {
@@ -453,14 +473,15 @@ fn in_windows<'i>(
     let points = query.points_near(
         rung,
         profile,
-        f64::from(windows.start) * window_frames..f64::from(windows.end) * window_frames + reach,
+        f64::from(windows.start) * window_frames - shift
+            ..f64::from(windows.end) * window_frames - shift + reach,
         cached,
     );
     hits.phases.find(&points);
     let mut lines = Vec::new();
     let mut window = 0;
     for_each_pair(&points, |hash, anchor| {
-        let anchor_window = (points[anchor].frame / speed.0 / window_frames) as u32;
+        let anchor_window = ((points[anchor].frame / speed.0 + shift) / window_frames) as u32;
         // Anchors are ordered by frame to within a frame, so a window only
         // ever moves forward. Anchors of earlier STFT frames lie earlier, so
         // the points before `points` cannot move it.
@@ -1296,35 +1317,44 @@ pub(super) mod tests {
             Rung::KeyLocked(SpeedRatio(1.004)),
             Rung::KeyLocked(SpeedRatio(1.008)),
         ]);
-        for query in [Query::Samples(Signal::Mono(&played)), Query::Peaks(&peaks)] {
-            let whole = distinct(
-                ladder
-                    .iter()
-                    .flat_map(|&rung| {
-                        in_windows(
-                            &index,
-                            query,
-                            &profile,
-                            rung,
-                            0..u32::MAX,
-                            &mut WindowHits::new(index.assets().len()),
-                            &mut KeyLockPeaks::default(),
-                        )
-                    })
-                    .collect(),
-            );
-            assert!(whole.len() >= 4, "{}", whole.len());
-            for block_windows in [1, 2, 4] {
-                let blocks = in_blocks(
-                    &index,
-                    query,
-                    &profile,
-                    &ladder,
-                    3,
-                    block_windows,
-                    |_, _| {},
+        // The second grid's shift too (`Grid::Second`): half a window.
+        let half_window = profile.frames(WINDOW_SECONDS) / 2.0;
+        for shift in [0.0, half_window] {
+            for query in [Query::Samples(Signal::Mono(&played)), Query::Peaks(&peaks)] {
+                let whole = distinct(
+                    ladder
+                        .iter()
+                        .flat_map(|&rung| {
+                            in_windows(
+                                &index,
+                                query,
+                                &profile,
+                                rung,
+                                0..u32::MAX,
+                                shift,
+                                &mut WindowHits::new(index.assets().len()),
+                                &mut KeyLockPeaks::default(),
+                            )
+                        })
+                        .collect(),
                 );
-                assert!(blocks == whole, "blocks of {block_windows} windows");
+                assert!(whole.len() >= 4, "{}", whole.len());
+                for block_windows in [1, 2, 4] {
+                    let blocks = in_blocks(
+                        &index,
+                        query,
+                        &profile,
+                        &ladder,
+                        3,
+                        block_windows,
+                        shift,
+                        |_, _| {},
+                    );
+                    assert!(
+                        blocks == whole,
+                        "blocks of {block_windows} windows, shift {shift}"
+                    );
+                }
             }
         }
     }

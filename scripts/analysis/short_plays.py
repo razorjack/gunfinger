@@ -409,8 +409,12 @@ def query_systems(lq, iq, lgrid, chain, lined):
     detection either engine made on either grid (for the strengths and
     the removal check)."""
     first = lgrid['first']
-    if lgrid['lead_seconds'] != 5.0:
-        sys.exit(f'{lq["render"]}: the ladder\'s second grid is not led by 5 s')
+    # Session 129's grid: 5 s of silence in front. Brief 136's: the
+    # product's shifted windows (`--ladder-grid-shifted`), whose `second`
+    # holds what `identify --shifted-windows` adds to the first grid.
+    if not (lgrid['lead_seconds'] == 5.0 and not lgrid.get('shifted')
+            or lgrid['lead_seconds'] == 0.0 and lgrid.get('shifted') is True):
+        sys.exit(f'{lq["render"]}: the ladder\'s second grid is neither led by 5 s nor shifted')
     if [(d['asset'], d['hits'], d['windows'], d['confident']) for d in first] != \
             [(d['asset'], d['hits'], d['windows'], d['confident']) for d in lq['detections']]:
         sys.exit(f'{lq["render"]}: the ladder\'s grid line does not hold its report\'s detections')

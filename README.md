@@ -187,6 +187,20 @@ with it or is tagged alike) are not reported. The step needs the
 library's audio, so it does not run on the peak store's own records
 (`--store-only`); `identify` says so.
 
+`--shifted-windows` searches the recording a second time with its 10 s
+windows shifted by 5 s (ADR 0027, proposed; off by default). A track is
+confident only with matches in three windows, and a play of 15-25 s
+reaches a third window only at some places on one set of windows; the
+shifted set gives many of those plays their third. A track that only
+the second search finds confidently gets its entry, unless the first
+search has a confident play of the same file within 90 s; a track the
+first search finds confidently is listed exactly as without the option,
+and the matches of the two searches are never added together. Without a
+new entry the output is the same as without the option, apart from the
+search settings a JSON report records (`search.second_grid`). It about
+doubles the search time. `--under` still searches under each confident track
+with the windows unshifted.
+
 `--format` (`-f`) also takes:
 
 - `human`: a table of every play: the span in the mix, the part of the

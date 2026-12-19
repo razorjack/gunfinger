@@ -287,6 +287,7 @@ mod tests {
                 profile: &Profile::CURRENT,
                 detection: &self.detection,
                 span: 0..self.query.len(),
+                shift: 0.0,
             };
             let mut hits =
                 candidate.hits_near(self.chain, candidate.span.clone(), .., SEARCH_FRAMES);
@@ -380,6 +381,7 @@ mod tests {
             profile: &Profile::CURRENT,
             detection: &off.detection,
             span: 0..off.query.len(),
+            shift: 0.0,
         };
         let mut hits = candidate.hits_near(off.chain, candidate.span.clone(), .., SEARCH_FRAMES);
         let mut weak = measure(&mut hits, off.chain);
