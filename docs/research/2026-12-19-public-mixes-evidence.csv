@@ -1,0 +1,522 @@
+﻿reference,kind,reading,source,evidence,url,access_date
+J1,evidence,F,"JKU · Audio fingerprinting data sets, 2017",Distribution and separate Jamendo IDs,https://www.cp.jku.at/datasets/fingerprinting/,2026-12-19
+J2,evidence,F,"Sonnleitner, Arzt & Widmer · ISMIR 2016","DJ mix monitoring, §§3, 5–6 and Tables 1–2",https://www.cp.jku.at/research/papers/Sonnleitner_etal_ISMIR_2016.pdf,2026-12-19
+J3,evidence,S,"Sonnleitner · Robust Audio Fingerprinting, PhD","Table 7.1, §§7.1, 7.4 and 8.4, scale estimates",https://www.cp.jku.at/research/papers/Sonnleitner_Dissertation.pdf#page=127,2026-12-19
+J4,evidence,F,Mixotic · label policy,CC umbrella statement,https://www.mixotic.net/about.php,2026-12-19
+J5,evidence,F,"UnmixDB · Zenodo v1, 2018","Files, dataset rights and description",https://zenodo.org/records/1422385,2026-12-19
+J6,evidence,F,Schwarz & Fourer · ISMIR LBD 2018,"UnmixDB, §2 and Table 1 for set 123",https://zenodo.org/records/1422385/files/schwarz-fourer-ismir2018late-breaking-unmixdb.pdf?download=1,2026-12-19
+J7,evidence,F,"Kim, Yang & Nam · DAFx 2022","Fader/EQ gain study, Table 1 and §4",https://www.dafx.de/paper-archive/2022/papers/DAFx20in22_paper_33.pdf,2026-12-19
+J8,evidence,L,The DJ Mix Dataset · Hugging Face,"Beat and transition tables, collection index",https://huggingface.co/djmix,2026-12-19
+J9,evidence,F,"Kim et al. · Raveform, TISMIR 2026","§§2–4, Fig. 6, Table 3, exclusion criteria",https://transactions.ismir.net/articles/10.5334/tismir.288,2026-12-19
+J10,evidence,F,Raveform · dataset documentation,"Schema, links, automatic vs human labels",https://mir-aidj.github.io/raveform/,2026-12-19
+J11,evidence,L,Raveform · Hugging Face,Archive entry and dataset licence,https://huggingface.co/datasets/taejunkim/raveform/tree/main,2026-12-19
+J12,evidence,F,Toucan Music · licensing,Label use in mixes and commercial licensing,https://www.toucanmusic.com/licensing/,2026-12-19
+J13,evidence,L,Toucan Music · publisher’s Mixcloud listings,Run times where the label rounds minutes,https://www.mixcloud.com/toucanmusic/,2026-12-19
+J14,evidence,F,Toucan 2016 · Internet Archive,Rights conflict with publisher page,https://archive.org/details/tou2016,2026-12-19
+J15,evidence,F,Divide By Zero · Internet Archive,"EP rights conflict, TOU341",https://archive.org/details/tou341,2026-12-19
+J16,evidence,F,Snowflake · Open (the song),Underlying vocal credited by TOU339,https://ccmixter.org/files/snowflake/29362,2026-12-19
+J17,evidence,F,DJ Basilisk · The Colours of Ektoplazm,"Artist’s release notes, platform incident",https://djbasilisk.com/mixes/the-colours-of-ektoplazm/,2026-12-19
+J18,evidence,F,Plainaudio · official catalogue,"Vault, release notices, tracklists, MP3 links",https://www.plainaudio.com/,2026-12-19
+M1,evidence,F,Bertin-Mahieux et al. · ISMIR 2011,"Million Song Dataset, §§2–4",https://ismir2011.ismir.net/papers/OS6-1.pdf,2026-12-19
+M2,evidence,F,Bittner et al. · ISMIR 2019,"mirdata, §§3–4, Beatles and SALAMI audits",https://archives.ismir.net/ismir2019/paper/000009.pdf,2026-12-19
+M3,evidence,F,"Yesiler et al. · Da-TACOS, ISMIR 2019","Dataset v1.1.0, scope, features and licence",https://zenodo.org/records/4717628,2026-12-19
+M4,evidence,F,Araz et al. · ISMIR 2024,"Discogs-VI, §§2–4 and 5.4",https://arxiv.org/pdf/2410.17400,2026-12-19
+M5,evidence,F,Discogs-VI · Zenodo,Metadata release,https://zenodo.org/records/13983028,2026-12-19
+M6,evidence,F,AudioSet · ICASSP 2017 companion,"Downloads, IDs, embeddings and terms",https://research.google.com/audioset/download.html,2026-12-19
+M7,evidence,F,Kong et al. · TASLP 2020,"PANNs, §VI.A and Table VIII",https://arxiv.org/pdf/1912.10211,2026-12-19
+M8,evidence,F,Meseguer-Brocal et al. · TISMIR 2020,"Creating DALI, §§3.2–3.4",https://reference-global.com/article/10.5334/tismir.30?tab=article,2026-12-19
+M9,evidence,F,Chivriga & Roy · Interspeech 2023,"MusicLyric, p. 1473 and §2.5",https://www.isca-archive.org/interspeech_2023/chivriga23_interspeech.pdf,2026-12-19
+M10,evidence,F,Hachmeier et al. · ISMIR 2026,"DiVers, §§2, 3.2, 7",https://archives.ismir.net/ismir2026/paper/000024.pdf,2026-12-19
+M11,evidence,F,ISMIR 2026 · paper 49 reviews,"DiVers meta-review, R1, author response",https://ismir2026program.ismir.net/poster_49.html,2026-12-19
+M12,evidence,F,Isophonics · reference annotations,"QMUL corpus notes, quality and releases",https://isophonics.net/content/reference-annotations.html,2026-12-19
+M13,evidence,F,SALAMI · official annotation data,Availability of labels and feature conditions,https://ddmal.ca/research/salami/annotation/,2026-12-19
+M14,evidence,F,Ens & Pasquier · ISMIR 2021,"MetaMIDI, §4 and Table 2, identifier mapping",https://archives.ismir.net/ismir2021/paper/000022.pdf,2026-12-19
+M15,evidence,F,MusicBrainz · Recording style,"Dataset rules for mixes, edits and masters",https://musicbrainz.org/doc/Style/Recording,2026-12-19
+M16,evidence,F,"Yesiler, Serrà & Gómez · ICASSP 2020","Version identification, private training and tests",https://dihana.cps.unizar.es/proceedings/ICASSP/2020/pdfs/0000021.pdf,2026-12-19
+M17,evidence,F,De Man & Reiss · DAFx 2017,"Mix Evaluation Dataset, Table 1 and §3",https://www.brechtdeman.com/publications/pdf/DAFx-17.pdf,2026-12-19
+P1,evidence,F,Sonnleitner & Widmer · TASLP 2016,"Robust Quad-Based Audio Fingerprinting, §VIII",https://www.cp.jku.at/research/papers/preprint_TASLP2509248.pdf,2026-12-19
+P2,evidence,F,Pons et al. · ISMIR 2018,"End-to-end music tagging, §§3, 5",https://arxiv.org/pdf/1711.02520,2026-12-19
+P3,evidence,F,Won et al. · 2020,"Music tagging reassessment, §§2.3, 4",https://arxiv.org/pdf/2006.00751,2026-12-19
+P4,evidence,F,City · MagnaTagATune,Archive and notice on original site loss,https://mirg.city.ac.uk/codeapps/the-magnatagatune-dataset,2026-12-19
+P5,evidence,F,MIREX 2021 · Audio Fingerprinting,"Organizer evaluation, queries and scoring",https://music-ir.org/mirex/wiki/2021:Audio_Fingerprinting,2026-12-19
+P6,evidence,F,"McFee, Humphrey & Urbano · ISMIR 2016","MIREX model, §2",https://brianmcfee.net/papers/ismir2016_eval.pdf,2026-12-19
+P7,evidence,F,Panda & Paiva · DAFx 2012,"Music emotion classification, §§1, 4.1, 5",https://www.dafx.de/paper-archive/2012/papers/dafx12_submission_77.pdf,2026-12-19
+P8,evidence,F,Fabbro et al. · TISMIR 2024,"Sound Demixing Challenge 2023, §2.4",https://storage.googleapis.com/jnl-up-j-tismir-files/journals/1/articles/171/66210ffd7fc02.pdf,2026-12-19
+P9,evidence,F,AIcrowd · MDX 2023,Official archived music demixing track,https://www.aicrowd.com/challenges/sound-demixing-challenge-2023/problems/music-demixing-track,2026-12-19
+P10,evidence,F,ISMIR 2026 · paper 250 reviews,"Unified Music Identification, R1 and R4",https://ismir2026program.ismir.net/poster_250.html,2026-12-19
+V1,evidence,F,TISMIR · submission guidelines,"Article types, permissions, repository, checklist",https://transactions.ismir.net/about/submissions,2026-12-19
+V2,evidence,F,TISMIR · editorial policies,Review criteria and reproducibility,https://transactions.ismir.net/about/editorialpolicies,2026-12-19
+V3,evidence,F,ISMIR 2027 · call for papers,"London, published requirements for next call",https://ismir2027.ismir.net/call-for-papers.html,2026-12-19
+V4,evidence,F,ISMIR 2026 · author guidelines,Most recent completed edition,https://ismir2026.ismir.net/authors/author-guidelines,2026-12-19
+V5,evidence,F,ISMIR 2022 · official review form,"Historical guidance only, question 13",https://ismir2022.ismir.net/static/ISMIR2022-ReviewForm-b882bbea824a91002e451e193410dd34.pdf,2026-12-19
+L1,evidence,F,"Karydi, Karydis & Deliyannis · 2012","Legal issues in MIR, §§4.1–4.2, UK and US",https://icil.gr/download.php?fen=years%2F2012%2Fdownloads%2Fspeakers%2F009-karydis-full_text-en-v001.pdf,2026-12-19
+L2,evidence,F,"McKay, McEnnis & Fujinaga · ISMIR 2006","Codaich, limits on reconstructable outputs",https://ismir2006.ismir.net/PAPERS/ISMIR067_Paper.pdf,2026-12-19
+L3,evidence,S,"Harte · PhD, 2010","Chapter 7, pp. 179–191, alignment fingerprints",https://theses.eurasip.org/media/theses/documents/harte-christopher-towards-automatic-extraction-of-harmony-information-from-music-signals.pdf#page=179,2026-12-19
+L4,evidence,F,AcoustID · database,Daily updates and public mappings,https://acoustid.org/database,2026-12-19
+L5,evidence,F,AcoustID · licence,Database grant and mapping exception,https://acoustid.org/license,2026-12-19
+L6,evidence,F,"Holzapfel, Sturm & Coeckelbergh · TISMIR 2018","Ethical Dimensions of MIR Technology, §3",https://reference-global.com/article/10.5334/tismir.13?tab=article,2026-12-19
+L7,evidence,A,Pfister et al. · DIMVA 2024,"Listening Between the Bits, author abstract",https://www.bifold.berlin/impact-transfer/publications/view/publication-detail/listening-between-the-bits-privacy-leaks-in-audio-fingerprints,2026-12-19
+L8,evidence,F,Open Source Initiative · MIT,Software licence text,https://opensource.org/license/mit,2026-12-19
+L9,evidence,F,Creative Commons · CC0 1.0,"Public domain dedication, deed",https://creativecommons.org/publicdomain/zero/1.0/,2026-12-19
+J19,evidence,F,Digital Diamonds · label imprint,All releases policy and sample responsibility,https://www.digital-diamonds.com/imprint,2026-12-19
+J20,evidence,L,Digital Diamonds · DD020M reissue listing,Duration of the 2018 label edition only,https://volumo.com/track/4800040-digital-diamonds-mixed-by-anyer-quantum-continuous-dj-mix,2026-12-19
+J21,evidence,F,DJ Basilisk · Digital Diamonds Podcast 35,Artist notes on editing a released track,https://djbasilisk.com/mixes/digital-diamonds-podcast-35/,2026-12-19
+J22,evidence,L,Mixotic · 281–290 index,Index only for 281,https://www.mixotic.net/free-dj-sets/mixes/list/281,2026-12-19
+J23,evidence,L,Plainaudio Mix 01 · Archive catalogue,Historical description of dubs,https://archive.org/details/ppm01d,2026-12-19
+J24,evidence,L,FMA · Building A New Chicago,"Album-level listing, check individual grants",https://freemusicarchive.org/music/Track_Jackit/Building_A_New_Chicago,2026-12-19
+J25,evidence,L,Toucan · Best Bytes Vol. 3,"Alternate edit, not credited as a match",https://www.toucanmusic.com/albums/toulp8/,2026-12-19
+J26,evidence,L,DJ mix transitions · dataset listing,Transition IDs and estimated alignments,https://huggingface.co/datasets/djmix/transitions,2026-12-19
+J27,evidence,L,"FMA · Metre, Fault Line","Artist upload, no exact playlist established",https://freemusicarchive.org/music/Metre/fault-line-45min-techno-trance-mix/fault-line-45min-techno-trance-mix/,2026-12-19
+J28,evidence,L,Internet Archive · netlabels,"Collection search, separate from community DJ sets",https://archive.org/details/netlabels,2026-12-19
+J29,evidence,L,Jamendo · music catalogue,"Search error during check, no completeness inference",https://www.jamendo.com/,2026-12-19
+L10,evidence,F,BY-NC-SA 2.5 · legal code,"§4(b), distribution of adaptations",https://creativecommons.org/licenses/by-nc-sa/2.5/legalcode.en,2026-12-19
+L11,evidence,F,BY-NC-ND 2.5 · legal code,"§§1, 3–4, scope of rights",https://creativecommons.org/licenses/by-nc-nd/2.5/legalcode.en,2026-12-19
+L12,evidence,F,BY-NC-ND 3.0 · legal code,"§§1, 3–4, collections and adaptations",https://creativecommons.org/licenses/by-nc-nd/3.0/legalcode.en,2026-12-19
+L13,evidence,F,BY-NC-ND 4.0 · legal code,"§2(a), parts, adaptations and technical changes",https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en,2026-12-19
+L14,evidence,F,Sampling Plus 1.0 · legal code,"§3, transformation and whole-work copying",https://creativecommons.org/licenses/sampling%2B/1.0/legalcode.en,2026-12-19
+L15,evidence,F,NC Sampling Plus 1.0 · legal code,"§3, noncommercial grant and exclusions",https://creativecommons.org/licenses/nc-sampling%2B/1.0/legalcode.en,2026-12-19
+L16,evidence,F,BY-NC 3.0 · legal code,"§§3–4, grant and conditions",https://creativecommons.org/licenses/by-nc/3.0/legalcode.en,2026-12-19
+L17,evidence,F,BY-NC 4.0 · legal code,"§§2–4, copying, adaptation, database rights",https://creativecommons.org/licenses/by-nc/4.0/legalcode.en,2026-12-19
+L18,evidence,F,BY 4.0 · legal code,Attribution and rights covered,https://creativecommons.org/licenses/by/4.0/legalcode.en,2026-12-19
+J30,evidence,F,Section 27 · PT01,First ordered tracklist of 14YRS-MX,https://section27.bandcamp.com/track/pt01,2026-12-19
+J31,evidence,F,Section 27 · PT02,Second ordered tracklist of 14YRS-MX,https://section27.bandcamp.com/track/pt02,2026-12-19
+J32,evidence,L,Internet Archive · Unconceptual LP,"S27 position 3, file listing",https://archive.org/download/UnconceptualUnconceptualLP10Haste,2026-12-19
+J33,evidence,F,Digital Diamonds · DD037,EP download for Mixotic 281,https://www.digital-diamonds.com/digitaldiamonds037,2026-12-19
+J34,evidence,F,Digital Diamonds · DD030L,Compilation download for Mixotic 281,https://www.digital-diamonds.com/digitaldiamonds030l,2026-12-19
+J35,evidence,F,Digital Diamonds · DD040L,Compilation download for Mixotic 281,https://www.digital-diamonds.com/digitaldiamonds040l,2026-12-19
+J36,evidence,F,Digital Diamonds · DD033,EP download for Mixotic 281,https://www.digital-diamonds.com/digitaldiamonds033,2026-12-19
+J37,evidence,L,CYAN · Vintage 02,"Alternate label terms, Mixotic 282",https://cyannetlabel.bandcamp.com/album/vintage-02,2026-12-19
+J38,evidence,L,Smooth · Blue,"Alternate track terms, Mixotic 282",https://smooth-cyan.bandcamp.com/track/blue,2026-12-19
+M18,evidence,F,ISMIR 2024 · paper 166 reviews,"Discogs-VI, reviewers 1–2 and author changes",https://ismir2024program.ismir.net/poster_166.html,2026-12-19
+J39,evidence,L,Deep-X · Lossless Vol. 5,Different issue of two Mixotic 285 recordings,https://deepxrec.bandcamp.com/album/deepx-flac05-various-lossless-vol-5,2026-12-19
+J40,evidence,L,The Nautilus Project · Mind Floating,"Free original, paid reissue. Mixotic 278",https://thenautilusproject.bandcamp.com/album/mind-floating,2026-12-19
+L19,evidence,F,"Arcos · RDB 100 Claraprints, 2020","Chord and melody fingerprints, metadata and terms",https://zenodo.org/records/3911754,2026-12-19
+B2,mix,F,Break the Mixter · Vol. 2 · Warm-up Drum & Bass,s.c.mixer,https://archive.org/details/BreakTheMixterVol2,2026-12-19
+B2-list,playlist,L,Break the Mixter · Vol. 2 · Warm-up Drum & Bass,Source credits,https://ccmixter.org/playlist/browse/3158,2026-12-19
+B2-01,track,L,The.Spirit.Of.Light – Slippershell (dnb - techstep),CC BY-NC 3.0,https://ccmixter.org/files/thespiritoflight/14404,2026-12-19
+B2-02,track,L,disharmonic – Behind The Doors,CC BY-NC 2.5,https://ccmixter.org/files/disharmonic/2978,2026-12-19
+B2-03,track,L,Alan Lu – Free of Your Silence,CC BY-NC 3.0,https://ccmixter.org/files/cag/15184,2026-12-19
+B2-04,track,L,Tomas PhUsIoN – communication is breaking down,CC BY 2.5,https://ccmixter.org/files/phusion/3280,2026-12-19
+B2-05,track,L,Tekno_Eddy – Blue Skys,CC BY-NC 3.0,https://ccmixter.org/files/Tekno_Eddy/14377,2026-12-19
+B2-06,track,L,Brad Reiss – Cuckoo (Funk Chaos Remix),CC BY-NC-SA 2.5,https://ccmixter.org/files/brad_reiss/2189,2026-12-19
+B2-07,track,L,teru – Fell Out of the Sky/Eternal Truth mash,CC BY-NC 3.0,https://ccmixter.org/files/teru/17696,2026-12-19
+B2-08,track,L,s.c.mixer – Blue Mind,CC BY-NC 3.0,https://ccmixter.org/files/scmixer/10199,2026-12-19
+B2-09,track,L,cdk – It's all in your mind,CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/cdk/3869,2026-12-19
+B2-10,track,L,LiquidEyes – Oh Lord,CC BY-NC 3.0,https://ccmixter.org/files/LiquidEyes/11040,2026-12-19
+B2-11,track,L,Shaelibri – Hips,CC BY-NC 3.0,https://ccmixter.org/files/GirlSonic/13047,2026-12-19
+B2-12,track,L,shagrugge – Bravelove (MIDInight mash mix),CC SAMPLING+ 1.0,https://ccmixter.org/files/shagrugge/3961,2026-12-19
+B2-13,track,L,Prof. m.Stereo – D&B 3000 - The Revenge of Drum & Bass,CC SAMPLING+ 1.0,https://ccmixter.org/files/munhoz77/269,2026-12-19
+B2-14,track,L,Morr – Morr's Ruff Produckshunz Dub,CC BY 2.5,https://ccmixter.org/files/Morr/9749,2026-12-19
+B2-15,track,L,Stab – Nature's Revenge,CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/stab/809,2026-12-19
+B3,mix,F,Break the Mixter · Vol. 3 · Hi-energy Drum & Bass,s.c.mixer,https://archive.org/details/BreakTheMixterVol3,2026-12-19
+B3-list,playlist,L,Break the Mixter · Vol. 3 · Hi-energy Drum & Bass,Source credits,https://ccmixter.org/playlist/browse/3186,2026-12-19
+B3-01,track,L,octoocta – Game Blocks,CC BY 2.5,https://ccmixter.org/files/octoocta/8655,2026-12-19
+B3-02,track,L,paradigmshifter – I've Killed MCs (Pshifter DnB remix),CC BY-NC 3.0,https://ccmixter.org/files/paradigmshifter/14638,2026-12-19
+B3-03,track,L,PorchCat – Blue Eyed Silicon,CC BY 2.5,https://ccmixter.org/files/PorchCat/3705,2026-12-19
+B3-04,track,L,FuriousStereo – Purple - FuriousStereo feat. MC Wanna-,CC BY-NC 2.5,https://ccmixter.org/files/FuriousStereo/2721,2026-12-19
+B3-05,track,L,hidden ninja – hidden ninja vs. Fort Minor - Remember The Name (Ol' Skool Dn'B Remix),CC BY-NC 2.5,https://ccmixter.org/files/hidden_ninja/5659,2026-12-19
+B3-06,track,L,Gerador Zero – Fuckin' Rock! (cc version),CC BY-NC 2.5,https://ccmixter.org/files/geradorzero/515,2026-12-19
+B3-07,track,L,djsociopath – 2012,CC BY-NC 2.5,https://ccmixter.org/files/djsociopath/10456,2026-12-19
+B3-09,track,L,switchbladedisco – Reflections On The Metro Line,CC BY 2.5,https://ccmixter.org/files/switchbladedisco/9675,2026-12-19
+B3-10,track,L,bluebottle – This Old Conway Station Road (Bluebottle Drum 'n' Bass/Jungle Edit),CC BY-NC 3.0,https://ccmixter.org/files/bluebottle/17857,2026-12-19
+B3-11,track,L,amplifier – Need,CC BY-NC 3.0,https://ccmixter.org/files/amplifier/11930,2026-12-19
+B3-12,track,L,kiret – Cibelle - Noite de Carnaval (kiret remix),CC BY-NC 2.5,https://ccmixter.org/files/kiret/5794,2026-12-19
+B3-13,track,L,LAVOURA ELETRO – Freak Sunday,CC BY-NC 2.5,https://ccmixter.org/files/lavouraeletro/3270,2026-12-19
+B3-14,track,L,cdk – Blue Panther (a little drum and bass mix),CC BY-NC 3.0,https://ccmixter.org/files/cdk/9452,2026-12-19
+B3-15,track,L,Stab – A New System DNB,CC BY 2.5,https://ccmixter.org/files/stab/4209,2026-12-19
+B1,mix,F,Break the Mixter · Vol. 1 · Electro Breaks,s.c.mixer,https://archive.org/details/BreakTheMixterVol1,2026-12-19
+B1-list,playlist,L,Break the Mixter · Vol. 1 · Electro Breaks,Source credits,https://ccmixter.org/playlist/browse/3115,2026-12-19
+B1-01,track,L,djkrizs – Gettin' busy,CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/djkrizs/327,2026-12-19
+B1-02,track,L,Freelancer – Just Between Us,CC BY 2.5,https://ccmixter.org/files/Freelancer/11806,2026-12-19
+B1-03,track,L,Andrew Maze – Identity of Self (Andrew MAze mix),CC BY-NC 2.5,https://ccmixter.org/files/Andrew_MAze/14512,2026-12-19
+B1-04,track,L,Scott Altham – This Mystery (Scottz Plastic Spoons Mix),CC BY-NC 3.0,https://ccmixter.org/files/scottaltham/16085,2026-12-19
+B1-05,track,L,Olenergy – Day & Night,CC BY-NC 3.0,https://ccmixter.org/files/qpec/16673,2026-12-19
+B1-06,track,L,Derek Wright – The Dead,CC BY-NC 3.0,https://ccmixter.org/files/derekmwright/17530,2026-12-19
+B1-07,track,L,Lasswell – Get It On Mix,CC BY-NC 3.0,https://ccmixter.org/files/lazztunes07/14527,2026-12-19
+B1-08,track,L,s.c.mixer – X - The target,CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/scmixer/16069,2026-12-19
+B1-09,track,L,William Berry – Water is Bad (bill berry mix),CC BY-NC 3.0,https://ccmixter.org/files/williamberry/11743,2026-12-19
+B1-10,track,L,Pat Chilla The Beat Gorilla – 5:00 AM Sunrise,CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/beatgorilla/4724,2026-12-19
+B1-11,track,L,Wakesleeping – Wait (Wakesleeping Dub),CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/Wakesleeping/14464,2026-12-19
+B1-12,track,L,shockshadow – Tekneek,CC BY-NC 2.5,https://ccmixter.org/files/shockshadow/2906,2026-12-19
+B1-13,track,L,Decaying Machine – Autumn Thoughts in a Nuclear Winter,CC BY-NC 3.0,https://ccmixter.org/files/Decaying_Machine/13297,2026-12-19
+B1-14,track,L,mighty_myte – Let me remember this,CC BY-NC 2.5,https://ccmixter.org/files/mighty_myte/9603,2026-12-19
+B1-15,track,L,"cdk – ""Certified High""",CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/cdk/6993,2026-12-19
+T17,mix,F,Toucan Music presents 2017,"Toucan Music (label, no named DJ)",https://www.toucanmusic.com/mixes/tou2017/,2026-12-19
+T17-01,track,F,Frau Holle – Propaganda Machine,CC BY-NC 3.0,https://www.toucanmusic.com/albums/toulp11/,2026-12-19
+T17-02,track,F,Blastculture – Kill The Drummers (original mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou330,2026-12-19
+T17-03,track,F,Blastculture – Waiting Area,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou337,2026-12-19
+T17-04,track,F,Blastculture – Kill The Drummers (JD Breakbeat mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou330,2026-12-19
+T17-05,track,F,JAde Wii – Blue Leaves (EE7A remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou338,2026-12-19
+T17-06,track,F,Frau Holle – Chasing Rainbows (Marc Burt and Notch remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou336,2026-12-19
+T17-07,track,F,Redmann – Turn The Corner (Notch remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou333,2026-12-19
+T17-08,track,F,Psychadelik Pedestrian – Tears In My Heart (Notch remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou339,2026-12-19
+T17-09,track,F,Notch – Descent (original mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou331,2026-12-19
+T17-10,track,F,Blastculture – Waiting Area (Notch remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou337,2026-12-19
+T17-11,track,F,Psychadelik Pedestrian – Drones (Aerologic remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou332,2026-12-19
+T17-12,track,F,Redmann – Plastic Explosive (Notch remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou333,2026-12-19
+T17-13,track,F,Psychadelik Pedestrian – Unprovoked Attack (Aerologic remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou332,2026-12-19
+T17-14,track,F,Psychadelik Pedestrian – Upside Down feat. Snowflake (Aerologic remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou339,2026-12-19
+T17-15,track,F,Marc Burt – Lies (Aerologic Remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou335,2026-12-19
+T17-16,track,F,Marc Burt – Twenty Ten (Aerologic Twenty Seventeen Remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou335,2026-12-19
+T17-17,track,F,EE7A – 110,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou338,2026-12-19
+T10,mix,F,Toucan Music presents 2010,"Toucan Music (label, no named DJ)",https://www.toucanmusic.com/mixes/tou2010,2026-12-19
+T10-01,track,F,Psychadelik Pedestrian – The Interloper,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou278,2026-12-19
+T10-02,track,F,Redmann – You Make Me (Beat Doctor remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou268,2026-12-19
+T10-03,track,F,Phish Funk – The Squelch,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou276,2026-12-19
+T10-04,track,F,Psychadelik Pedestrian – World of Fantasy (Beat Doctor remix),CC BY 4.0,https://www.toucanmusic.com/releases/tou272,2026-12-19
+T10-05,track,F,Psychadelik Pedestrian – Eternal Truth (Beat Doctor remix),CC BY 4.0,https://www.toucanmusic.com/releases/tou272,2026-12-19
+T10-06,track,F,Beat Doctor – Big Fat Star,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou269,2026-12-19
+T10-07,track,F,Beat Doctor – Anaconda,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou269,2026-12-19
+T10-08,track,F,Beat Doctor – Nosedive,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou275,2026-12-19
+T10-09,track,F,Phish Funk – Lava Lamp (Dave Kent mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou276,2026-12-19
+T10-10,track,F,Marc Burt – 36 Miles,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou271,2026-12-19
+T10-11,track,F,Psychadelik Pedestrian – Tears In My Heart,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou278,2026-12-19
+T10-12,track,F,Phish Funk – Beautiful Geometry (Marc Burt remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou273,2026-12-19
+T10-13,track,F,Marc Burt – Twenty Ten,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou271,2026-12-19
+T10-14,track,F,Beat Doctor – Got Me (club mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou275,2026-12-19
+T10-15,track,F,Phish Funk – Aquarius (JMD remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou273,2026-12-19
+T10-16,track,F,Yakoozai – Caribbean Dream (Hyperterminal remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou260,2026-12-19
+T10-17,track,F,JMD – Airstrike (JMD remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou270,2026-12-19
+T10-18,track,F,Redmann – Take On The Dancefloor (Rawbase remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou277,2026-12-19
+XGN,mix,F,Exegene’s 1st Birthday Mix,Enicma,https://archive.org/details/xgnmix_-_exegene_first_birthday_mix_by_enicma,2026-12-19
+XGN-01,track,L,Dozuki – IO,CC BY-ND 2.0,https://archive.org/details/xgn010_-_dozuki,2026-12-19
+XGN-02,track,L,Cube – Sound Engine (Paradigm X Remix),CC BY-ND 2.0,https://archive.org/details/xgnrmx001-cube_-_sound_engine_remixes_lp,2026-12-19
+XGN-03,track,L,Dissident – Fluter in Hell,CC BY-NC-ND 2.5,https://archive.org/details/xgn017_-_dissident,2026-12-19
+XGN-04,track,L,Macc – Non-Linear Phrasing,CC BY-ND 2.0,https://archive.org/details/xgn013_-_macc,2026-12-19
+XGN-05,track,L,dgoHn – Vase,CC BY-NC-ND 2.5,https://archive.org/details/xgn023_-_dgoHn,2026-12-19
+XGN-06,track,L,Martsman – Vert,CC BY-ND 2.0,https://archive.org/details/xgn012_-_martsman,2026-12-19
+XGN-07,track,L,Alpha Omega – Straight Circles,CC BY-NC-ND 2.5,https://archive.org/details/xgn009_-_alpha_omega,2026-12-19
+XGN-08,track,L,Malevolent Wavelength – Latin Roulette,CC BY-ND 2.0,https://archive.org/details/xgn011-malevolent_wavelength,2026-12-19
+XGN-09,track,L,Throttler – Obey,CC BY-NC-ND 2.5,https://archive.org/details/xgn020_-_shadow_infestation_ep,2026-12-19
+XGN-12,track,L,Temulent & J.Initial – Domino Effect,CC BY-NC-ND 2.5 (Usage) vs 2.0 (Notes),https://archive.org/details/xgn016_-_temulent,2026-12-19
+XGN-13,track,L,The Destruction Process – Revenge Tactics,Label download. No separate source licence found,https://archive.org/details/xgn002-The_Destruction_Process_vs_Auan,2026-12-19
+XGN-14,track,L,Psychodelic – Mainline,CC BY-NC-ND 2.0,https://archive.org/details/xgn003-psychodelic,2026-12-19
+XGN-17,track,L,Fucoza – Cheer Up,CC BY-NC-ND 2.0,https://archive.org/details/xgn015_-_fucoza_-_deeper_and_deeper_ep,2026-12-19
+XGN-18,track,L,Kondencuotas Pienas – Nevertheless (feat. Synaesthetic Society),CC BY-NC-ND 2.5,https://archive.org/details/xgn019_-_kondencuotas_pienas,2026-12-19
+XGN-19,track,L,MF – Last Prediction,CC BY-NC-ND 2.5,https://archive.org/details/xgn018_-_mf,2026-12-19
+XGN-21,track,L,Cube – Sound Engine (Cloak and Dagger Remix),CC BY-ND 2.0,https://archive.org/details/xgnrmx001-cube_-_sound_engine_remixes_lp,2026-12-19
+XGN-22,track,L,dgoHn – Squish,CC BY-NC-ND 2.5,https://archive.org/details/xgn023_-_dgoHn,2026-12-19
+PP2,mix,F,Plainaudio 2007 Mixtape,Flowpro b2b Martsman,https://www.plainaudio.com/,2026-12-19
+PP2-01,track,L,Buzz – Neo’s Dream,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp003md/buzz-soulburn,2026-12-19
+PP2-02,track,F,Hek 187 – Mc Guyver,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp011md/hek187-enemy-s-inside,2026-12-19
+PP2-03,track,F,Cycom – Blow Up,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp008md/cycom-mathematics,2026-12-19
+PP2-04,track,L,Hek 187 – Blue Haze,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp022md/hek187-big-dawg-ep,2026-12-19
+PP2-05,track,F,Bad Matter – Look,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp013md/bad-matter-soul-on-fire,2026-12-19
+PP2-06,track,L,Alpha Omega – Shades Of The Past,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp023md/alpha-omega-bad-karma,2026-12-19
+PP2-08,track,F,Barth – Cyclotron,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp002vd/barth-schizophrenic,2026-12-19
+PP2-09,track,F,Martsman – Antifunny,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp009md/martsman-genom,2026-12-19
+PP2-10,track,L,Iaka – Rumpelkiste,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp020md/iaka-es-rappelt-im-karton,2026-12-19
+PP2-11,track,F,Cycom – The Dream,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp008md/cycom-mathematics,2026-12-19
+PP2-12,track,L,Macc – Refuge,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp014md/macc-air-drumming,2026-12-19
+PP2-13,track,L,Alpha Omega – Bad Karma,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp023md/alpha-omega-bad-karma,2026-12-19
+PP2-14,track,L,Iaka – Zappenduster,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp020md/iaka-es-rappelt-im-karton,2026-12-19
+PP2-15,track,L,Cartridge – Mystic Key,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp019md/cartridge-no-data,2026-12-19
+M180,mix,F,Variable Gravity Area,Basskaya,https://www.mixotic.net/dj-sets/drum-n-bass/180,2026-12-19
+M180-01,track,L,DJ Scape – Your Soul Can Rest,CC BY-NC-SA 3.0,https://archive.org/details/ZRD017LP,2026-12-19
+M180-02,track,F,Sub – ID,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp030md/sub-id,2026-12-19
+M180-03,track,L,Integer – Decibel,CC BY-NC-SA 3.0,https://archive.org/details/ZRD017LP,2026-12-19
+M180-05,track,F,Sub – The Monk Tune,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp030md/sub-id,2026-12-19
+M180-06,track,L,Budoka – Morphball,CC BY-NC-ND 4.0,https://archive.org/details/T-FREE,2026-12-19
+M180-07,track,L,Azrael – Breach,CC BY-NC-ND 4.0,https://archive.org/details/T-FREE,2026-12-19
+M180-08,track,L,P739 – Acid Bath (Eepz Remix),Label download. No separate source licence found,https://archive.org/details/ZRD008EP,2026-12-19
+M180-09,track,L,Protech – We Believe (Mark Tailor Remix),Label download. No separate source licence found,https://archive.org/details/ZRD004,2026-12-19
+M180-10,track,L,Budoka – Invisible Killer,CC BY-NC-ND 4.0,https://archive.org/details/T-FREE,2026-12-19
+M180-11,track,L,B-Complex – Acid Trip,Label download. No separate source licence found,https://archive.org/details/ZRD016,2026-12-19
+M180-12,track,L,Robot Death Squad – Machine Sentry,CC BY-NC-ND 4.0,https://archive.org/details/T-FREE,2026-12-19
+M180-13,track,L,amex – Egoschwein (amex + Kaiza RMX),CC BY-NC-ND 4.0,https://archive.org/details/T-FREE,2026-12-19
+M180-15,track,L,Zardonic & Malsum – Natural Born Killers,CC BY-NC-SA 3.0,https://archive.org/details/ZRD014,2026-12-19
+M180-16,track,L,Zardonic – Oceanic Mysteria,Label download. No separate source licence found,https://archive.org/details/ZRD019EP,2026-12-19
+DTR,mix,F,b57 Presents D-Trash Records In A Continuous Mix,b57,https://archive.org/details/DTRASH12-B57-B57PresentsDTrash,2026-12-19
+DTR-02,track,L,Redlevel Terrorism – The Death Of Us All,CC BY-NC 2.5 CA,https://archive.org/details/DTRASH05-RedlevelTerrorism-WeKillRockStars,2026-12-19
+DTR-03,track,L,Bastards United – Fist This!!! (b57 Remix),CC BY-NC 2.5 CA,https://archive.org/details/DTRASH06-VariousArtists-1999,2026-12-19
+DTR-04,track,L,DJ Rabies – In America,Label download. No separate source licence found,https://archive.org/details/DTRASH09-DJRabies-Rabiestelevisionsystems,2026-12-19
+DTR-05,track,L,Renegade Android – N3g4t1v3 V1ru5,CC BY-NC 2.5 CA,https://archive.org/details/DTRASH13-RenegadeAndroid-RenegadeAndroid,2026-12-19
+DTR-07,track,L,Schizoid – Avoiding Eye Contact,CC BY-NC 2.5 CA,https://archive.org/details/DTRASH08-Schizoid-EnoughIsEnough,2026-12-19
+DTR-09,track,L,Bastards United – I Don’t Feel Like,CC BY-NC 2.5 CA,https://archive.org/details/DTRASH10-BastardsUnited-BastardsUnited,2026-12-19
+DTR-10,track,L,Redlevel Terrorism – Pretty Faced Pretenders,CC BY-NC 2.5 CA,https://archive.org/details/DTRASH05-RedlevelTerrorism-WeKillRockStars,2026-12-19
+DTR-11,track,L,Renegade Android – Black Dali (Mychine Mix),CC BY-NC 2.5 CA,https://archive.org/details/DTRASH13-RenegadeAndroid-RenegadeAndroid,2026-12-19
+DTR-13,track,L,DJ Rabies – Watch Your Back Punk,Label download. No separate source licence found,https://archive.org/details/DTRASH09-DJRabies-Rabiestelevisionsystems,2026-12-19
+DTR-14,track,L,Schizoid – At War With All,CC BY-NC 2.5 CA,https://archive.org/details/DTRASH08-Schizoid-EnoughIsEnough,2026-12-19
+T14,mix,F,Toucan Music presents 2014,"Toucan Music (label, no named DJ)",https://www.toucanmusic.com/mixes/tou2014,2026-12-19
+T14-01,track,F,Marc Burt – Pages From Ceefax,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou295,2026-12-19
+T14-02,track,F,Marc Burt – Human Intelligence,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou304,2026-12-19
+T14-03,track,F,Marc Burt – Bungee Jump,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou295,2026-12-19
+T14-04,track,F,Pitchcraft – Pinball,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou296,2026-12-19
+T14-05,track,F,Redmann – Born Into It (Aerologic remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou302,2026-12-19
+T14-06,track,F,Excelsior – Why Not (Aerologic piano mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou300,2026-12-19
+T14-07,track,F,Pitchcraft – Follow Me,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou296,2026-12-19
+T14-08,track,F,Marc Burt – Amazonia,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou304,2026-12-19
+T14-09,track,F,Blastculture – Grooveiera (JD Breakbeat mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou301,2026-12-19
+T14-10,track,F,Psychadelik Pedestrian – Needle Drop,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou298,2026-12-19
+T14-11,track,F,JMD & Kube – Interference (Blastculture sad wave mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou305,2026-12-19
+T14-12,track,F,The Toucan – The Enemy Within (Blastculture twisted form remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou303,2026-12-19
+T14-13,track,F,Marc Burt – Ethereal (Aerologic uplifting remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou299,2026-12-19
+T14-14,track,F,JMD – Polar (Aerologic remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou305,2026-12-19
+T14-15,track,F,Redmann & Hyperterminal – Neurotic (Aerologic remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou294,2026-12-19
+T14-16,track,F,The Toucan – Audial Assault (Red Hot Poker 2014 remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou303,2026-12-19
+T14-17,track,F,Blastculture – Hotter Again,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou301,2026-12-19
+T14-18,track,F,Blastculture – No1 Is Safe (replica mix),CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou297,2026-12-19
+T14-19,track,F,Blastculture – Speak Out,CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou297,2026-12-19
+T16,mix,F,Toucan Music presents 2016,"Toucan Music (label, no named DJ)",https://www.toucanmusic.com/mixes/tou2016/,2026-12-19
+T16-01,track,F,Psychadelik Pedestrian – Sleep Tight (Sergio's Last Remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou321,2026-12-19
+T16-02,track,F,Psychadelik Pedestrian – Drones,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou324,2026-12-19
+T16-03,track,F,Phish Funk & Dave Kent – Strum,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou319,2026-12-19
+T16-04,track,F,Phish Funk & Dave Kent – Hold On,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou319,2026-12-19
+T16-05,track,F,Blastculture – Gravitation,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou318,2026-12-19
+T16-06,track,F,Psychadelik Pedestrian – Sleep Tight (Notch house remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou321,2026-12-19
+T16-07,track,F,Notch – Lose You,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou320,2026-12-19
+T16-08,track,F,Notch – Listen To The Rhythm,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou328,2026-12-19
+T16-09,track,F,Beat Doctor – Remote Control System,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou325,2026-12-19
+T16-10,track,F,Beat Doctor – Clockwatchers,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou325,2026-12-19
+T16-11,track,F,Notch – Spirals,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou320,2026-12-19
+T16-12,track,F,Notch – Do U Like,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou328,2026-12-19
+T16-13,track,F,Beat Doctor – Shot In The Dark,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou325,2026-12-19
+T16-14,track,F,Marc Burt – Poles Apart,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou327,2026-12-19
+T16-15,track,F,Marc Burt – Wheels In Motion,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou327,2026-12-19
+T16-16,track,F,Blastculture – Moving The Ocean,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou326,2026-12-19
+T16-17,track,F,Blastculture – Moving The Ocean (Aerologic remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou326,2026-12-19
+T16-18,track,F,Marc Burt – Elements (Marc Burt and Aerologic remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou322,2026-12-19
+T16-19,track,F,Aerologic – Breathless,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou329,2026-12-19
+T16-20,track,F,Aerologic & Notch – Uneven Symmetry (Psychadelik Pedestrian chillout mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou323,2026-12-19
+T09,mix,F,Toucan Music presents 2009,"Toucan Music (label, no named DJ)",https://www.toucanmusic.com/mixes/tou2009,2026-12-19
+T09-01,track,F,Psychadelik Pedestrian – Solidarity,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou267,2026-12-19
+T09-02,track,F,Marc Burt – Last Flight Home (remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou263,2026-12-19
+T09-03,track,F,Yakoozai – Self Inflicted (John Carr remix),CC BY-NC-ND 4.0,https://www.toucanmusic.com/releases/tou266,2026-12-19
+T09-04,track,F,Beat Doctor – Twisted Orchestra,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou261,2026-12-19
+T09-05,track,F,Fioko – Zipper,CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou259,2026-12-19
+T09-06,track,F,Beat Doctor – Beast,CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou256,2026-12-19
+T09-07,track,F,Fioko – Baby Crying,CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou259,2026-12-19
+T09-08,track,F,Beat Doctor – Alright,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou261,2026-12-19
+T09-09,track,F,Redmann – Let There Be,CC BY 4.0,https://www.toucanmusic.com/releases/tou264,2026-12-19
+T09-10,track,F,Beat Doctor – Far Too Retro,CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou256,2026-12-19
+T09-11,track,F,Psychadelik Pedestrian – World Of Fantasy (original mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou258,2026-12-19
+T09-12,track,F,Marc Burt – Pioneers (Psychadelik Pedestrian remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou263,2026-12-19
+T09-13,track,F,Psychadelik Pedestrian – Cry Over You,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou258,2026-12-19
+T09-14,track,F,Fioko – Sinking To The Ocean,CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou259,2026-12-19
+T09-15,track,F,Yakoozai – Caribbean Dream (Hyperterminal remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou260,2026-12-19
+T09-16,track,F,Risey – Closer (JMD club mix),Free download from label. Standalone CC variant unconfirmed.,https://www.toucanmusic.com/mixes/tou2009,2026-12-19
+T09-17,track,F,JMD – Starscape,CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou265,2026-12-19
+T09-18,track,F,Risey – Tribal Echo (JMD remake),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou255,2026-12-19
+T09-19,track,F,sea envy – Excerpt From The Rift (JMD remix),CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou257,2026-12-19
+T09-20,track,F,JMD – Jet Stream,CC BY-NC-SA 4.0,https://www.toucanmusic.com/releases/tou265,2026-12-19
+T09-21,track,F,Hyperterminal – Thirty One (2009 remake),Free download from label. Standalone CC variant unconfirmed.,https://www.toucanmusic.com/mixes/tou2009,2026-12-19
+T21,mix,F,Toucan Music 2005 to 2021,"Toucan Music (label, no named DJ)",https://www.toucanmusic.com/mixes/tou2021/,2026-12-19
+T21-01,track,F,Beat Doctor – Remote Control System,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou325,2026-12-19
+T21-02,track,F,Beat Doctor – Alright,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou261,2026-12-19
+T21-03,track,F,Phish Funk & Dave Kent – Strum,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou319,2026-12-19
+T21-04,track,F,Notch – Listen To The Rhythm,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou328,2026-12-19
+T21-05,track,F,Marc Burt – Bungee Jump,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou295,2026-12-19
+T21-06,track,F,JVS – Tunnel Vision,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou344,2026-12-19
+T21-07,track,F,Notch – Lose You,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou320,2026-12-19
+T21-08,track,F,Beat Doctor – Organic (electric mix),Free download from label. Standalone CC variant unconfirmed.,https://www.toucanmusic.com/mixes/tou2021/,2026-12-19
+T21-09,track,F,Beat Doctor – Shot In The Dark,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou325,2026-12-19
+T21-10,track,F,Redmann – Scorpion (Marc Burt Back To 98 Remix),CC BY-SA 4.0,https://www.toucanmusic.com/releases/tou214,2026-12-19
+T21-11,track,F,Aerologic – Renegade (original mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou306,2026-12-19
+T21-12,track,F,Notch – Descent (original mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou331,2026-12-19
+T21-13,track,F,Marc Burt & Beat Doctor – Aerial Photograph (Marc Burt mix),CC BY-SA 4.0,https://www.toucanmusic.com/releases/tou220,2026-12-19
+T21-14,track,F,Aerologic – Digital Nation,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou292,2026-12-19
+T21-15,track,F,Aerologic – Emotions Taking Over,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou340,2026-12-19
+T21-16,track,F,JMD – Subfusion (original mix),CC BY-SA 4.0,https://www.toucanmusic.com/releases/tou245,2026-12-19
+T21-17,track,F,JMD – Airstrike (original mix),CC BY-ND 4.0,https://www.toucanmusic.com/releases/tou223,2026-12-19
+DD,mix,F,Digital Diamonds mixed by Anyer Quantum,Anyer Quantum,https://www.digital-diamonds.com/digitaldiamonds020m,2026-12-19
+DD-01,track,F,Deto & Gleam – Kisses,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds014,2026-12-19
+DD-02,track,F,Hiroshi Oki – Tobosaku,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds015l,2026-12-19
+DD-03,track,F,Kino Oko – The Doggy Bag,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds009,2026-12-19
+DD-04,track,F,Dan Rotor – Gemüsemann,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds008l,2026-12-19
+DD-05,track,F,David Laake – Sulebjär Bounce,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds013,2026-12-19
+DD-06,track,F,Kemonoid – Squishy Fish,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds012,2026-12-19
+DD-07,track,F,Kalumet – Elephant And Castle,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds008l,2026-12-19
+DD-08,track,F,Max Pollyul – Concentrate (ADHD Remix),CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds017,2026-12-19
+DD-09,track,F,Knifestyle – Somnia,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds015l,2026-12-19
+DD-10,track,F,Thompson & Kuhl – Heisse Luft,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds008l,2026-12-19
+DD-11,track,F,Opsy – Reactor 4 (Eric Brandy Remix),CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds015l,2026-12-19
+DD-12,track,F,October Rust – Devil Is In Detail,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds003,2026-12-19
+DD-13,track,F,Alic – Proper Language (Excizen Curse Rmx),CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds016,2026-12-19
+DD-14,track,F,Simmetune – Philosophie,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds001,2026-12-19
+DD-15,track,F,Kino Oko – Sound Of Instant Returns,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds015l,2026-12-19
+DD-16,track,F,Alic – Snake,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds016,2026-12-19
+DD-17,track,F,Nuclear Ramjet – iBrator 1.21,CC BY-NC-ND 3.0,https://www.digital-diamonds.com/digitaldiamonds002,2026-12-19
+T18,mix,F,Toucan Music presents 2018,"EE7A (licence credit, heading says Various Artists)",https://www.toucanmusic.com/mixes/tou2018,2026-12-19
+T18-01,track,F,Marc Burt – The Human Race,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou346,2026-12-19
+T18-02,track,F,EE7A – Clandestine Operation,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou341,2026-12-19
+T18-03,track,F,Marc Burt – Five Senses (Notch Remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou342,2026-12-19
+T18-04,track,F,Marc Burt – Tundra,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou346,2026-12-19
+T18-05,track,F,Aerologic – White Label (Blastculture techeaven mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou345,2026-12-19
+T18-06,track,F,JVS – Proven Reality,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou344,2026-12-19
+T18-07,track,F,Marc Burt – Caledonia,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou346,2026-12-19
+T18-08,track,F,Redmann – Got Me Thinking (Notch Remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou343,2026-12-19
+T18-09,track,F,JVS – Tunnel Vision,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou344,2026-12-19
+T18-10,track,F,Marc Burt – 36 Miles (Marc Burt remix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou342,2026-12-19
+T18-11,track,F,Aerologic – Carousel,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou340,2026-12-19
+T18-12,track,F,Aerologic – Cranberry (extended mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou345,2026-12-19
+T18-13,track,F,Redmann – Earworm (original mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou343,2026-12-19
+T18-14,track,F,Aerologic – Emotions Taking Over,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou340,2026-12-19
+T18-15,track,F,Aerologic – Blueberry (extended mix),CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou345,2026-12-19
+T18-16,track,F,EE7A – Lean,CC BY-NC 4.0,https://www.toucanmusic.com/releases/tou341,2026-12-19
+S27,mix,F,14YRS-MX,"Section 27 (compiler, no DJ named)",https://section27.bandcamp.com/album/14yrs-mx,2026-12-19
+S27-list,playlist,L,14YRS-MX,Source credits,https://section27.bandcamp.com/track/pt01,2026-12-19
+S27-01,track,L,illl – Caspian,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/v80,2026-12-19
+S27-02,track,L,DasF – Bordata,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-03,track,L,Unconceptual – Lone Scouts,CC BY-ND 4.0,https://archive.org/details/UnconceptualUnconceptualLP10Haste,2026-12-19
+S27-04,track,L,Christopher Lombardo – Adherance,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-05,track,L,exm|Mitoma – e|m (I),CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/e-m,2026-12-19
+S27-06,track,L,Panopticum – Inventory of Memories,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-07,track,L,Spycker – Fire The Kilns,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/pertaining-to-the-birds-of-prey,2026-12-19
+S27-08,track,L,Anastasia Davydova – Second Star (Remix by Backdoor Beauty),CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-09,track,L,Metalogue – False Dawn,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/v80,2026-12-19
+S27-10,track,L,Peltiform – Thermophosphor,All rights reserved. Label album GBP no minimum.,https://section27.bandcamp.com/album/futurism,2026-12-19
+S27-11,track,L,Dissolved – Gazing Signal,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-12,track,L,Polyidus – Run,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-13,track,L,DJ Vermin – Are You A Badman,All rights reserved. Label album GBP no minimum.,https://section27.bandcamp.com/album/astronauts-report,2026-12-19
+S27-14,track,L,Urban 209 – Installer Matter,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/v80,2026-12-19
+S27-15,track,L,Acell & Hashira – PolyJargon,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/v80,2026-12-19
+S27-16,track,L,Veronica Green – Green Acid,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/v80,2026-12-19
+S27-17,track,L,Datolar – Rewop,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-18,track,L,Nefon Tapes – Tunnel,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-19,track,L,KimCosmik – Southern Wind,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/v80,2026-12-19
+S27-20,track,L,HATCH – Oncorde,All rights reserved. Label album GBP no minimum.,https://section27.bandcamp.com/album/bumda-ep,2026-12-19
+S27-21,track,L,ADJ – Natural State,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-22,track,L,AtOm_AnT – CuRrEnT pOsItIoN,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-23,track,L,ûføløgist – Flying High Altitude,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/v80,2026-12-19
+S27-24,track,L,Alya Alex – You Are Created But Who Are You,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/human-is-humans-master-vol-2,2026-12-19
+S27-25,track,L,[OTP] – straumible_II,CC BY-NC-ND 4.0,https://section27.bandcamp.com/album/v80,2026-12-19
+C2,mix,F,Deep in the House of ccMixter,musikpirat,https://ccmixter.org/files/musikpirat/46932,2026-12-19
+C2-01,track,L,Madam Snowflake – Shattered,CC BY-NC 3.0,https://ccmixter.org/files/snowflake/44844,2026-12-19
+C2-02,track,L,Robbero – Overloaded machine,CC BY-NC 3.0,https://ccmixter.org/files/Robbero/45328,2026-12-19
+C2-03,track,L,Q6 – Nadeya Deep House Remix,CC BY-NC 3.0,https://ccmixter.org/files/Q6/45394,2026-12-19
+C2-04,track,L,Martijn de Boer (NiGiD) – Sooner or later (WadeDeep's Basement dub) ft. Trifonic,CC BY-NC 3.0,https://ccmixter.org/files/NiGiD/45421,2026-12-19
+C2-05,track,L,willdeop – MindMapThat - Shape Shifting Aliens - Soundfloats remix,CC BY-NC 3.0,https://ccmixter.org/files/willdeop/45460,2026-12-19
+C2-06,track,L,WadeDeep – WadeDeep - Night in the Arabs (Original mix),CC BY-NC 3.0,https://ccmixter.org/files/Wadedeep/45530,2026-12-19
+C2-07,track,L,turkdirty – another tune,CC BY-NC 3.0,https://ccmixter.org/files/turkdirty/45614,2026-12-19
+C2-08,track,L,Elias May – Bring It Clearly,CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/Lingeree/45637,2026-12-19
+C2-09,track,L,Q6 – In between House Remix,CC BY-NC 3.0,https://ccmixter.org/files/Q6/45743,2026-12-19
+C2-10,track,L,reiswerk – New Earth feat Snowflake,CC BY-NC 3.0,https://ccmixter.org/files/Reiswerk/45910,2026-12-19
+C2-11,track,L,Turano – This Beat (Turano Remix),CC BY-NC 3.0,https://ccmixter.org/files/Turano/45978,2026-12-19
+C2-12,track,L,waterpartys – lies,CC BY-NC 3.0,https://ccmixter.org/files/waterpartys/46667,2026-12-19
+C1,mix,F,9+1 years of Creative Commons,musikpirat,https://ccmixter.org/files/musikpirat/40464,2026-12-19
+C1-01,track,L,DJ Tripp – No Meaning No (DJ Tripp No Jazz Dub Mix),CC NC-SAMPLING+ 1.0,https://ccmixter.org/files/djtripp/145,2026-12-19
+C1-02,track,L,Antony Raijekov – Be Brave (Dub-TripHop RMX),CC SAMPLING+ 1.0,https://ccmixter.org/files/zeos/2601,2026-12-19
+C1-03,track,L,Trifonic – The Next Step,CC BY-NC 2.5,https://ccmixter.org/files/trifonic/4163,2026-12-19
+C1-04,track,L,Tomas PhUsIoN – ophelias symphony,CC BY 2.5,https://ccmixter.org/files/phusion/6442,2026-12-19
+C1-05,track,L,"Ghost_k (Ghost Kollective) – ""Stop"" (blue mix)",CC BY 2.5,https://ccmixter.org/files/Ghost_k/8721,2026-12-19
+C1-06,track,L,loveshadow – The Sweetest Sin,CC BY-NC 3.0,https://ccmixter.org/files/Loveshadow/14582,2026-12-19
+C1-07,track,L,Madam Snowflake – Gloria (angel mix w/DoKashiteru),CC SAMPLING+ 1.0,https://ccmixter.org/files/snowflake/22692,2026-12-19
+C1-08,track,L,7OOP3D – Feeling Dark (Behind The Mask),CC BY-NC 3.0,https://ccmixter.org/files/7OOP3D/29126,2026-12-19
+C1-09,track,L,texasradiofish – Radio Moscow: Funk in A,CC BY-NC 3.0,https://ccmixter.org/files/texasradiofish/31355,2026-12-19
+C1-10,track,L,Admiral Bob – I Won't Play,CC BY-NC 3.0,https://ccmixter.org/files/admiralbob77/35780,2026-12-19
+TAM,mix,F,Straight meets Breakz (Taktalsmittel Labelmix),ORG,https://archive.org/details/TAM_labelmix_1,2026-12-19
+TAM-01,track,L,Ronan Dec. – Amplitude,CC BY-NC-SA 2.5,https://archive.org/details/TAM024-Ronan_Dec,2026-12-19
+TAM-02,track,L,Sascha Mueller – Flatsbee,"Free in label collection. No separate source licence found, uploader unknown.",https://archive.org/details/TAM006_mueller_frequencies,2026-12-19
+TAM-03,track,L,Microfluid – Alone,CC BY-SA 3.0,https://archive.org/details/TAM026-microfluid,2026-12-19
+TAM-04,track,L,Matthias Heiderich – Helloplum,CC BY-NC-SA 2.0 DE,https://archive.org/details/TAM032_Heiderich,2026-12-19
+TAM-05,track,L,Schaua – A Mad Disease,CC BY-NC-SA 3.0 DE,https://archive.org/details/TAM037-schaua,2026-12-19
+TAM-07,track,L,Summer – Nachts um halb zwei,CC BY-NC-SA 3.0,https://archive.org/details/TAM028-Summer,2026-12-19
+TAM-08,track,L,Ronan Dec. – Hypnotized,CC BY-NC-ND 2.5,https://archive.org/details/TAM019-ronandec,2026-12-19
+TAM-09,track,L,Matthias Heiderich – Wall,CC BY-NC-ND 2.5,https://archive.org/details/TAM020-M_Heiderich,2026-12-19
+TAM-10,track,L,Hardbass MX – Deadly Venom,CC BY-NC-ND 2.0,https://archive.org/details/TAM009-hardbass_mx,2026-12-19
+TAM-11,track,L,ORG – Redds Smooth,CC BY-NC-SA 3.0,https://archive.org/details/TAM029-ORG,2026-12-19
+M238,mix,F,Spring’s Coming,Karel Craft,https://www.mixotic.net/dj-sets/drum-n-bass-downtempo-breaks/238,2026-12-19
+M238-07,track,L,Suhov – Skunn,CC BY-NC-SA 3.0 US,https://archive.org/details/Symphaty_Modul-2929,2026-12-19
+M238-12,track,L,Merlune & Daakoon – Apocalypse,CC BY-NC-ND 3.0,https://www.dustedwax.org/dwk036.html,2026-12-19
+M238-13,track,L,Tracky Birthday – Balla!,CC BY-NC-SA 3.0 US,https://www.upitup.com/releases/upfree26,2026-12-19
+M238-15,track,L,Gone (x3) – Gone Gone Gone,CC BY-NC-ND 3.0,https://www.dustedwax.org/dwk037.html,2026-12-19
+M238-18,track,L,Suhov – Exx Fuck,CC BY-NC-SA 3.0 US,https://archive.org/details/Symphaty_Modul-2929,2026-12-19
+M238-20,track,L,Merlune & Daakoon – No Money (feat. Soul-J),CC BY-NC-ND 3.0,https://www.dustedwax.org/dwk036.html,2026-12-19
+M170,mix,F,Dynamite Breaks,Cuetec,https://www.mixotic.net/dj-sets/drum-bass-breakbeat/170,2026-12-19
+M170-01,track,L,Buzz – Ziony,CC BY-NC-ND 2.5,https://archive.org/details/xgn024_-_buzz,2026-12-19
+M170-03,track,F,Bad Matter – Look,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp013md/bad-matter-soul-on-fire,2026-12-19
+M170-06,track,L,Exorcist – Braindead (Phony & Lean Remix),CC BY-NC-ND 2.5 HU,https://archive.org/details/bh050lpa,2026-12-19
+M170-10,track,L,Hek187 – Rockwool VIP,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp022md/hek187-big-dawg-ep,2026-12-19
+M170-11,track,L,Macc – Hallucination First,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp014md/macc-air-drumming,2026-12-19
+M170-12,track,L,Cycom – Static Electrikal,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp001vd/cycom-void,2026-12-19
+M170-13,track,L,Exorcist – Disillusion (Phony Remix),CC BY-NC-ND 2.5 HU,https://archive.org/details/bh050lpb,2026-12-19
+M170-14,track,L,Zero Method – Inferno VIP,CC BY-NC-ND 2.5 HU,https://archive.org/details/bh050lpa,2026-12-19
+M015,mix,F,Fast Path,Elliptic,https://www.mixotic.net/free-dj-sets/mixes/15/elliptic-fast-path,2026-12-19
+M015-05,track,L,Buzz – Neo’s Dream,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp003md/buzz-soulburn,2026-12-19
+M015-06,track,L,Dissident – Operated Dream,CC BY-NC-ND 2.5,https://archive.org/details/xgn017_-_dissident,2026-12-19
+M015-07,track,F,Barth – Cyclotron,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp002vd/barth-schizophrenic,2026-12-19
+M015-08,track,L,Cycom – Static Electrikal,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp001vd/cycom-void,2026-12-19
+M015-09,track,F,Iaka – The One You Like,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp005md/iaka-the-one-we-like,2026-12-19
+PP1,mix,F,Plainaudio Mix 01,Buzz,https://www.plainaudio.com/,2026-12-19
+PP1-01,track,F,Buzz – Revelation,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp017md/buzz-revelation,2026-12-19
+PP1-02,track,F,Bad Matter – Look,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp013md/bad-matter-soul-on-fire,2026-12-19
+PP1-03,track,F,Cycom – Distractions,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp029md/cycom-isotope,2026-12-19
+PP1-04,track,F,Iaka – The One You Like,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp005md/iaka-the-one-we-like,2026-12-19
+PP1-05,track,F,Martsman – Genom,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp009md/martsman-genom,2026-12-19
+PP1-07,track,F,Bad Matter – Soul On Fire,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp013md/bad-matter-soul-on-fire,2026-12-19
+PP1-08,track,L,Hek 187 – Rockwool VIP,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp022md/hek187-big-dawg-ep,2026-12-19
+PP1-10,track,F,Cycom – The Dream,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp008md/cycom-mathematics,2026-12-19
+PP1-11,track,F,Hek 187 – Enemy’s Inside,CC BY-NC-ND 2.5,https://www.plainaudio.com/releases/pp011md/hek187-enemy-s-inside,2026-12-19
+M235,mix,F,Netaudio Nacht Promo Mix,Audite,https://www.mixotic.net/dj-mixes/drum-n-bass/235,2026-12-19
+M235-04,track,L,Beatokko – Southwest,CC BY-NC-ND 2.0,https://archive.org/details/xgn005-beatokko_-_new_dimension_ep,2026-12-19
+M235-10,track,L,Peet – Sequoyah,Label download. No separate source licence found,https://archive.org/details/xgn006_-_paradigm_x_vs_peet,2026-12-19
+M235-19,track,L,Valis – 23rd Theme,Label download. No separate source licence found,https://archive.org/details/ZRD020LP,2026-12-19
+J123,mix,F,Antiritmo Label Mix,Jemset,https://www.mixotic.net/dj-mixes/techno-detroit-house/123,2026-12-19
+J285,mix,F,DeepX Labelmix,Basskaya,https://www.mixotic.net/dj-mixes/deep-tech-dub-techno/285,2026-12-19
+J285-06,track,L,Mudar Mahayni – In The Beginning,CC BY-NC-SA 4.0,https://deepxrec.bandcamp.com/track/mudar-mahayni-in-the-beginning,2026-12-19
+J285-11,track,L,Mudar Mahayni – Keep The Fuckin Music,CC BY-NC-SA 4.0,https://deepxrec.bandcamp.com/track/mudar-mahayni-keep-the-fuckin-music,2026-12-19
+J286,mix,F,Mesías,Carlos Villagómez,https://www.mixotic.net/dj-sets/techno-chicago-house/286,2026-12-19
+J286-08,track,F,Hermetico – No Data,CC BY-NC-SA 4.0,https://inoquo.bandcamp.com/album/no-data,2026-12-19
+J286-09,track,F,Hermetico – Codec,CC BY-NC-SA 4.0,https://inoquo.bandcamp.com/album/no-data,2026-12-19
+J286-10,track,L,"Track Jackit – Soul, Funk, & Disco",CC BY-NC-SA 4.0,https://freemusicarchive.org/music/Track_Jackit/Building_A_New_Chicago/TRACK_JACKIT_-_SOUL_FUNK__DISCO_FEATURING_GENE_FARRIS/,2026-12-19
+J286-11,track,L,Track Jackit – Night In Chicago,CC BY-NC-SA 4.0,https://freemusicarchive.org/music/Track_Jackit/Building_A_New_Chicago/TRACK_JACKIT_-_NIGHT_IN_CHICAGO_FEATURING_JAMES_CURD/,2026-12-19
+J286-12,track,F,Miami Slice – Cloud Nine,All rights reserved,https://miamislice.bandcamp.com/album/brooklyn-2-brooklyn,2026-12-19
+J286-13,track,F,Miami Slice – Step Into Me,All rights reserved,https://miamislice.bandcamp.com/album/brooklyn-2-brooklyn,2026-12-19
+J286-14,track,L,Track Jackit – Questions Answered,CC BY-NC-SA 4.0,https://freemusicarchive.org/music/Track_Jackit/Building_A_New_Chicago/TRACK_JACKIT_-_QUESTIONS_ANSWERED_FEATURING_MILO/,2026-12-19
+J044,mix,F,Pentagonik Labelmix,Cotumo,https://www.mixotic.net/free-dj-sets/mixes/44/cotumo-pentagonik-labelmix,2026-12-19
+J281,mix,F,Schadenfreude,EE7A,https://www.mixotic.net/dj-mixes/hypnotic-techno/281,2026-12-19
+J281-02,track,L,Rabitza – Shitting Machines,All rights reserved,https://russiantechno.bandcamp.com/track/shitting-machines,2026-12-19
+J281-04,track,L,Drugstore – Hope (John Massey Remix),CC BY-NC-SA 4.0,https://bleepsequence.bandcamp.com/album/blpsq017-hope-mr-shtingitz-chair,2026-12-19
+J281-06,track,L,Daäna – Little Animals (Digital Committee Remix),CC BY-NC-ND 4.0,https://digitaldiamonds.bandcamp.com/album/dd037-little-animals-ep,2026-12-19
+J281-07,track,L,Himmelkompass – Golfstrom (Trylon Remix),CC BY-NC-ND 4.0,https://digitaldiamonds.bandcamp.com/album/dd030l-digital-family-vol-4-compiled-by-alic,2026-12-19
+J281-09,track,L,Trilingo – Kalix,CC BY-NC-ND 4.0,https://digitaldiamonds.bandcamp.com/album/dd040l-digital-family-vol-5-compiled-by-alic,2026-12-19
+J281-10,track,L,Simmetune – Endless Moments,CC BY-NC-ND 4.0,https://digitaldiamonds.bandcamp.com/album/dd040l-digital-family-vol-5-compiled-by-alic,2026-12-19
+J281-11,track,L,Trilingo – Splease,CC BY-NC-ND 3.0,https://digitaldiamonds.bandcamp.com/album/dd033-higher-ep,2026-12-19
+J281-12,track,L,Trilingo and Cosimo – Higher,CC BY-NC-ND 3.0,https://digitaldiamonds.bandcamp.com/album/dd033-higher-ep,2026-12-19
+J281-14,track,L,Trilingo – Mateo,CC BY-NC-ND 3.0,https://digitaldiamonds.bandcamp.com/album/dd033-higher-ep,2026-12-19
+J282,mix,F,Siempre Fiel,X.V.P.,https://www.mixotic.net/dj-sets/tech-house-dub-techno/282,2026-12-19
+J282-01,track,L,Smooth – Oceandrive,CC BY-NC-ND 4.0,https://smooth-cyan.bandcamp.com/album/vintage-02,2026-12-19
+J282-02,track,L,Baumfreund – Lapidosus,All rights reserved,https://dreiton.bandcamp.com/track/baumfreund-lapidosus-2,2026-12-19
+J282-04,track,L,Smooth – Chicago Sunset,CC BY-NC-ND 4.0,https://cyannetlabel.bandcamp.com/album/vintage-01,2026-12-19
+J282-06,track,F,Akusmatic – Scamos,CC BY-NC-ND 4.0,https://akusmatic.bandcamp.com/album/microsphere-swm009,2026-12-19
+J282-07,track,L,Smooth – Depth Remote,CC BY-NC-ND 4.0,https://smooth-cyan.bandcamp.com/album/vintage-02,2026-12-19
+J282-08,track,L,Smooth – Aura IV,CC BY-NC-ND 4.0,https://smooth-cyan.bandcamp.com/album/vintage-02,2026-12-19
+J282-09,track,L,Martin Nonstatic – Inward Flow,All rights reserved,https://dreiton.bandcamp.com/track/martin-nonstatic-inward-flow-2,2026-12-19
+J282-10,track,L,Smooth – Blue,"CC BY-NC-ND 3.0 album, 4.0 track",https://smooth-cyan.bandcamp.com/album/colors-of-dub,2026-12-19
+J282-11,track,L,Federsen – Gravity Mass Weight,"CC BY-NC-ND 4.0 link, 2.5 Italy in release notes",https://deepindub.bandcamp.com/album/federsen-magnetic-transmissions,2026-12-19
+J282-14,track,L,Weld – Organic Meter,CC BY-NC-ND 4.0,https://minicromusic.bandcamp.com/track/organic-meter,2026-12-19
+J222,mix,F,finale.GRANDE,echtZEIT,https://www.mixotic.net/dj-sets/rave-progressive-tech/222,2026-12-19
+J278,mix,F,Insectorama Labelmix,PM_Murdock,https://www.mixotic.net/dj-sets/tech-house-minimal-techno/278,2026-12-19
+J275,mix,F,Drama Queen,Wout,https://www.mixotic.net/dj-mixes/drama-tech-tech-house/275,2026-12-19
+J275-05,track,L,Stereopathy – Slow Excitement,CC BY-NC-ND 4.0,https://deepindub.bandcamp.com/track/slow-excitement,2026-12-19
+J275-06,track,L,Giriu Dvasios – Linguoja,"CC BY-NC-ND 4.0 link, 3.0 in release notes",https://deepindub.bandcamp.com/track/linguoja,2026-12-19
+J275-09,track,L,Echoton – Heut Nacht,"CC BY-NC-ND 4.0 track, 3.0 album, 2.5 Italy notes",https://deepindub.bandcamp.com/track/heut-nacht,2026-12-19
+J230,mix,F,Drowning Souls,Plug,https://www.mixotic.net/dj-sets/electro-tech-deep-tech/230,2026-12-19
+J230-01,track,L,Antonio Bruno – Morning,All rights reserved,https://dreiton.bandcamp.com/track/antonio-bruno-morning,2026-12-19
+J230-04,track,L,Frank Hellmond ft. Britta Keil – Zwei Sommer (AB Remix),All rights reserved,https://dreiton.bandcamp.com/track/frank-hellmond-vs-britta-keil-zwei-sommer-ab-remix,2026-12-19
+J230-08,track,L,The Marx Trukker – Erfurt,All rights reserved,https://dreiton.bandcamp.com/track/the-marx-trukker-erfurt,2026-12-19
+J230-09,track,L,Nitro – Pluton,All rights reserved,https://dreiton.bandcamp.com/track/nitro-pluton,2026-12-19
+CC1,licence,F,by-nc-nd/2.0/,CC deed,https://creativecommons.org/licenses/by-nc-nd/2.0/,2026-12-19
+CC2,licence,F,by-nc-nd/2.5/,CC deed,https://creativecommons.org/licenses/by-nc-nd/2.5/,2026-12-19
+CC3,licence,F,by-nc-nd/2.5/hu/,CC deed,https://creativecommons.org/licenses/by-nc-nd/2.5/hu/,2026-12-19
+CC4,licence,F,by-nc-nd/3.0/,CC deed,https://creativecommons.org/licenses/by-nc-nd/3.0/,2026-12-19
+CC5,licence,F,by-nc-nd/4.0/,CC deed,https://creativecommons.org/licenses/by-nc-nd/4.0/,2026-12-19
+CC6,licence,F,by-nc-sa/2.0/de/,CC deed,https://creativecommons.org/licenses/by-nc-sa/2.0/de/,2026-12-19
+CC7,licence,F,by-nc-sa/2.5/,CC deed,https://creativecommons.org/licenses/by-nc-sa/2.5/,2026-12-19
+CC8,licence,F,by-nc-sa/3.0/,CC deed,https://creativecommons.org/licenses/by-nc-sa/3.0/,2026-12-19
+CC9,licence,F,by-nc-sa/3.0/de/,CC deed,https://creativecommons.org/licenses/by-nc-sa/3.0/de/,2026-12-19
+CC10,licence,F,by-nc-sa/3.0/us/,CC deed,https://creativecommons.org/licenses/by-nc-sa/3.0/us/,2026-12-19
+CC11,licence,F,by-nc-sa/4.0/,CC deed,https://creativecommons.org/licenses/by-nc-sa/4.0/,2026-12-19
+CC12,licence,F,by-nc/2.5/,CC deed,https://creativecommons.org/licenses/by-nc/2.5/,2026-12-19
+CC13,licence,F,by-nc/2.5/ca/,CC deed,https://creativecommons.org/licenses/by-nc/2.5/ca/,2026-12-19
+CC14,licence,F,by-nc/3.0/,CC deed,https://creativecommons.org/licenses/by-nc/3.0/,2026-12-19
+CC15,licence,F,by-nc/4.0/,CC deed,https://creativecommons.org/licenses/by-nc/4.0/,2026-12-19
+CC16,licence,F,by-nd/2.0/,CC deed,https://creativecommons.org/licenses/by-nd/2.0/,2026-12-19
+CC17,licence,F,by-nd/4.0/,CC deed,https://creativecommons.org/licenses/by-nd/4.0/,2026-12-19
+CC18,licence,F,by-sa/3.0/,CC deed,https://creativecommons.org/licenses/by-sa/3.0/,2026-12-19
+CC19,licence,F,by-sa/3.0/de/,CC deed,https://creativecommons.org/licenses/by-sa/3.0/de/,2026-12-19
+CC20,licence,F,by-sa/4.0/,CC deed,https://creativecommons.org/licenses/by-sa/4.0/,2026-12-19
+CC21,licence,F,by/2.5/,CC deed,https://creativecommons.org/licenses/by/2.5/,2026-12-19
+CC22,licence,F,by/4.0/,CC deed,https://creativecommons.org/licenses/by/4.0/,2026-12-19
+CC23,licence,F,nc-sampling%2B/1.0/,CC deed,https://creativecommons.org/licenses/nc-sampling%2B/1.0/,2026-12-19
+CC24,licence,F,sampling%2B/1.0/,CC deed,https://creativecommons.org/licenses/sampling%2B/1.0/,2026-12-19
