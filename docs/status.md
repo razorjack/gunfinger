@@ -1667,3 +1667,18 @@ the hits fixed, and comparing engines at an equal rate of related
 versions, are the two claims worth a paper. One control is missing (a
 two-window rule at equal cost), and the Mixotic mixes need a split
 before any search.
+
+## 2026-12-20: session 140, five public mixes and their source tracks downloaded
+
+Download and describe only. "Break the Mixter" volumes 1-3 (Internet
+Archive, tracks on ccMixter) and "Toucan Music presents 2010" and
+"2017" (the label's pages): 4 of 5 mixes and 78 of 79 located tracks,
+1.12 GB, with SHA-256, the publishers' checksums (all 43 match), header
+facts and licences in `docs/experiments/data/0820-public-mixes-manifest.tsv`.
+Toucan 2017's whole-mix link sends nothing, and ccMixter's host for one
+contest remix (volume 3, position 5) no longer resolves. Every licence
+agrees with the review's table; ten rights questions for a release of
+times, decisions and links are in 0821. The roles decided on
+2026-12-20 are recorded in 0822 with an estimate of the annotation
+work. Nothing was decoded, fingerprinted or searched. Experiments
+0820-0822; brief `docs/brief-140.md`; notes "Session 140".

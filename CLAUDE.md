@@ -215,4 +215,8 @@ anything else:
    `docs/research/2026-12-19-public-mixes-review-notes.md`, "Break the
    Mixter" volume 1 and "Toucan Music presents 2010" are development
    material; never decode, fingerprint, index or search volumes 2 and 3
-   or "Toucan Music presents 2017" or their source tracks
+   or "Toucan Music presents 2017" or their source tracks. Session 140
+   downloaded the five (`docs/brief-140.md`, `docs/session-140-checklist.md`,
+   experiments 0820-0822; the manifest
+   `docs/experiments/data/0820-public-mixes-manifest.tsv`; the files in
+   `work/datasets/public-mixes/`, its README first)
