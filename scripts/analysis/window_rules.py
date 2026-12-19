@@ -749,19 +749,27 @@ def matched_rules(cost):
 
 def choice_of(rows, matched, cost):
     """The alternative frozen for the registered comparison: of the
-    alternatives (not `L2r`, the second grid's own decision) matched in
-    cost, the one finding the most plays of 11-25 s; ties go to the lower
-    attained cost, then to the name."""
+    alternatives matched in cost (not `L2r`, the second grid's own
+    decision), those naming no file of group (c) or (d) on the absent arm
+    are eligible; the one finding the most plays of 11-25 s wins, ties
+    going to the larger margin of its threshold over the strongest (c) or
+    (d) file on the absent arm, then to the lower attained cost, then to
+    the name."""
     best = None
     for r in CHOICES:
         h = matched.get(r)
         if h is None:
             continue
-        key = (-sum(right(x, r, h) for x in plays(rows, BRIEF_LONGEST)), cost['matched'][r]['cost'], r)
+        absent = errors(rows, r, h)
+        if absent['absent c']['recording_file'] or absent['absent d']['recording_file']:
+            continue
+        margin = strongest_wrong(rows, r, h, 'absent')['margin']
+        key = (-sum(right(x, r, h) for x in plays(rows, BRIEF_LONGEST)), -margin,
+               cost['matched'][r]['cost'], r)
         if best is None or key < best[0]:
             best = (key, r, h)
     return {'alternative': best[1], 'threshold': best[2], 'plays_found': -best[0][0],
-            'attained_cost': best[0][1]} if best else None
+            'absent_margin': -best[0][1], 'attained_cost': best[0][2]} if best else None
 
 
 def panel_out(args):

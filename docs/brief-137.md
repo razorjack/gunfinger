@@ -130,3 +130,20 @@ at 22:50; D2-D5 say what this session does with each.
   sized from the seen run's rate (about 45 queries a minute at 6 jobs)
   so that the search at 14 jobs ends near 01:45. The margin of the
   primary reading is 3 points.
+- **D8** (00:05). The orchestrating thread lifted the thread limit (16
+  threads, four NAS slots for the night, WORK-DONE by 03:30 if the panel
+  needs it) and asked for a larger fresh panel. The panel of D7 (200
+  and 120, SHA-256 `ee3a863a...`) was never rendered or searched; it is
+  kept as `work/s137/panels/unused-200-120-seed-2360.json`. The
+  registered panel is drawn again at the same seed with 400 present and
+  200 absent recordings (9,000 queries).
+- **D9** (00:20, before the registration commit). On the seen panel,
+  the first choice rule (most plays at the matched threshold) picked
+  Z20 at 114 hits, which names an unresolved file on the absent arm
+  (Dub-One - Gwarn Amen VIP, 114 hits, margin 0), where L+S names none.
+  A rule matched only in related versions can still fall to the level
+  of the strongest stranger, so the registered choice admits only rules
+  that name no group (c) or (d) file on the seen absent arm, and breaks
+  ties by the margin over the strongest such file. The choice is V3 at
+  200 (W2 at 187 ties on plays with a smaller margin). Decided on seen
+  data before any fresh query was searched.
