@@ -1714,12 +1714,13 @@ Saved reports only, nothing searched; `scripts/analysis/evidence_bundle.py`.
 - Inventory of the saved evidence behind the two publishable findings,
   and what was never saved (0840).
 - Schema `gunfinger-evidence/1`: material, opportunity (every saved
-  candidate per query and search) and timed evidence, with keyed opaque
+  candidate at or above the run's floor, per query and search) and timed evidence, with keyed opaque
   identifiers and a validator that refuses paths and titles.
-- `evidence_bundle.py check` regenerates 239 of 239 published values of
-  0712, 0742, 0760-0762 and 0802-0803 from the bundle alone (0841); a
-  three-grid rule scored on session 137's timed hits finds 820 of 900
-  seen brief plays against 778 for two grids, without a cost (0842).
-- The bundle (49.5 MB) is not released: experiment texts name recordings
+- `evidence_bundle.py check` passes 241 of 241 comparisons with the
+  published values of 0712, 0742, 0760-0762 and 0802-0803, from the bundle
+  alone (0841); a three-grid rule scored on session 137's timed hits finds
+  820 of 900 seen brief plays against 778 for two grids, at the same cost
+  of 106 related versions named of 419 (0842; seen, not registered).
+- The bundle (56.1 MB) is not released: experiment texts name recordings
   beside exact hit counts, which labels identifiers (0843; decisions
   queue item 21).

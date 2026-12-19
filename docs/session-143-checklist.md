@@ -10,6 +10,6 @@
 - [x] The second rule on the bundle (0842)
 - [x] Size and privacy (0843), decisions queue item
 - [x] `docs/publication/README.md`
-- [ ] Numbers review of 0840-0843 against the outputs
-- [ ] Roadmap, notes "Session 143", status, CLAUDE.md item 18
-- [ ] Analysis tests green; commit; WORK-DONE
+- [x] Numbers review of 0840-0843 against the outputs (Codex `gpt-6.2-sol`, high); findings taken (brief, D9); session 137's shared evidence added, bundle written again and checked
+- [x] Roadmap, notes "Session 143", status, CLAUDE.md item 18
+- [x] Analysis tests green; commit; WORK-DONE

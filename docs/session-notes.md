@@ -161,7 +161,7 @@ that holds it.
 - "Session 135" (2026-12-17): the strongest stranger on 3,000 new absent recordings for both engines and their second grids: no room for a second ladder level near 131-160; the ladder's strongest apparently unrelated file at 216-230 hits, R's rule crossed once. `this file`
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
 - "Session 138" (2026-12-19): risk curves for both engines, rules chosen on development recordings and read on others; at the most lenient budget the ladder leads at 30 s and the engines tie at 60 s; by condition R leads under rides (and heavy noise at strict budgets); a blind 58-question pack of strongest wrong names. `this file`
-- "Session 143" (2026-12-20): one evidence format for publication and an offline check; 239 of 239 published values of 0712, 0742, 0760-0762 and 0802-0803 regenerated from a bundle without audio, names or paths; release left to the user. `this file`
+- "Session 143" (2026-12-20): one evidence format for publication and an offline check; 241 of 241 comparisons with the published values of 0712, 0742, 0760-0762 and 0802-0803 pass on a bundle without audio, names or paths; release left to the user. `this file`
 
 ## Session 70
 
@@ -7989,11 +7989,12 @@ Nothing searched, rendered or read from the NAS; no crate changed.
   checkout's `work/`; `check` and `rule` need the bundle and the standard
   library only.
 - The bundle: `work/release/2026-12-20/` (untracked, not released),
-  manifest SHA-256 `6c054198a2e3de63287aa5d62636baad1e83b8bcee582eb34f2b84b07341badc`;
-  22,749 queries, 54,736 searches, 575,956 candidates, 4,525 timed
-  candidates; 49.5 MB. The check's output `work/s143/check.txt`,
-  `check.json` (`42643356...`); the second rule `work/s143/rule.json`
-  (`6632ddab...`).
+  manifest SHA-256 `9878b04499b408da7030ec6ccad1abb374a349eec3fc2292d0d24f0a99b51f12`;
+  22,749 queries, 55,574 searches, 580,026 candidates, 6,650 timed
+  candidates (session 137's seen panel and shared queries); 56.1 MB. The
+  check's output `work/s143/check.txt`, `check.json` (`184b4b7b...`); the
+  second rule `work/s143/rule.json` (`b7514404...`); the mutation run
+  `work/s143/mutation.txt`.
 - **The key**: `work/s143/bundle-key.txt` (mode 0600). Never commit,
   copy into a bundle or release it; a later export must use the same key
   for its identifiers to join this bundle's. `export` refuses a key inside
@@ -8009,7 +8010,7 @@ Nothing searched, rendered or read from the NAS; no crate changed.
   `risk_curves.py`'s f, d1 and d2 on every detection.
 - Session 137's seen re-render of 0712's panel gives the ladder 636 brief
   plays on the first grid, as 0712's original renders; the product's
-  shifted windows give 776 (0781 had 776 on the original renders).
+  shifted windows give 776, as 0781 on session 136's re-renders of the same panel (0712's harness grid on the original renders: 777).
 
 **Requests to the harness** (no crate was changed tonight): write each
 render's play onset (`play_onset_seconds`) and each ladder detection's

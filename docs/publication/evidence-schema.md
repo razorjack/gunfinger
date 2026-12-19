@@ -84,7 +84,7 @@ a title in any field fails the export.
 | Field | Type | Meaning |
 |---|---|---|
 | `query` | id:q | the query |
-| `run` | vocabulary | the saved search: a session's panel run (`s109` ... `s135-c6-blend`), `s91` and `s105` (the shared panels at 262 tracks), `s134` (their second grids), `s137-seen` (session 137's search of 0712's panel with timed hits) |
+| `run` | vocabulary | the saved search: a session's panel run (`s109` ... `s135-c6-blend`), `s91` and `s105` (the shared panels at 262 tracks), `s134` (their second grids), `s137-seen` (session 137's search of 0712's panel with timed hits), `s137-shared` (its search of the 419 shared queries with timed hits) |
 | `config` | vocabulary | `ladder/g0` (the default matcher, 10 s windows from the query's start); `ladder/lead5` (session 129's second grid: the same search after 5 s of silence put in front); `ladder/shift5` (the product's shifted windows, `Grid::Second`, windows 5 s earlier); `invariant/g0` (quota 40, dense query); `invariant/shift5` (its second grid, `--second-grid`) |
 | `engine`, `grid_offset_seconds` | vocabulary, seconds | from the configuration |
 | `floor_hits` | integer | candidates with fewer raw hits are not in the row: the run's saved floor or the export's (`manifest.floors`). The ladder's NAS runs are exported from 20 hits (the lowest rule any published table reads). `check` refuses a rule below the floor of any configuration it reads: the ladder's H, or R's level t (a candidate at level t holds t counted hits or t + 8 raw hits) |

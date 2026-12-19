@@ -113,3 +113,19 @@ in this session; 6 CPU threads.
   window. Its first finding, that published experiment texts name
   recordings beside exact hit counts and so label identifiers, is a
   release condition and goes to the user (0843, decisions queue).
+- **D9, the numbers review** (Codex `gpt-6.2-sol`, high, of 0840-0843
+  and the other documents against the outputs): it reran `check` (all
+  comparisons passed) and found that session 137's shared-panel evidence
+  (419 queries, `s137/lines/`) was complete before the export, against
+  0840 and 0842. Taken: the exporter adds it as run `s137-shared`, `rule`
+  scores the three-grid rule's cost (106 of 419, as two grids replayed),
+  the bundle was written again and checked (241 comparisons). Also taken:
+  point values are matched at the printed precision, not "exactly";
+  0841's counts describe comparisons, not values; 0842 states "at least"
+  in its rule; 0843's sizes and the candidates of the NAS runs apart from
+  the shared panels; the duplicate share is of the files observed; the
+  mutation run is saved (`work/s143/mutation.txt`); 0781's 776 was on
+  session 136's re-renders; the README's stranger arms and "every rule"
+  limited to the saved floors. The code change (one more source read by
+  the same loaders, one more summary in `rule`) had no second review, as
+  the common rules allow for small fixes.

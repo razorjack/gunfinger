@@ -89,7 +89,7 @@ VOCAB = {
     },
     'run': {'s109', 's119', 's124', 's127-30-60', 's127-90', 's129',
             *(f's135-c{n}-{k}' for n in range(1, 7) for k in ('control', 'blend')),
-            's91', 's105', 's134', 's137-seen'},
+            's91', 's105', 's134', 's137-seen', 's137-shared'},
     'config': {'ladder/g0', 'ladder/lead5', 'ladder/shift5', 'invariant/g0', 'invariant/shift5'},
     'engine': {'ladder', 'invariant'},
     'class': {'a', 'b', 'partner', 'c', 'f', 'd1', 'd2'},
@@ -328,6 +328,8 @@ def read_table(bundle, table, manifest=None):
 
 LADDER_EXPORT_FLOOR = 20  # the lowest rule any published table reads (0803: H 20)
 S137_EVIDENCE = 'work/s137/seen/evidence.jsonl'
+S137_SHARED = ('work/s137/lines/evidence-shared-material-seed-2026-development.jsonl',
+               'work/s137/lines/evidence-shared-material-2-seed-2026-development.jsonl')
 CONFIG_DOC = {
     'ladder/g0': ('ladder', 0.0, 'the default matcher, windows of 10 s from the query\'s start'),
     'ladder/lead5': ('ladder', 5.0, 'the same search after 5 s of silence put in front (session 129, '
@@ -511,12 +513,14 @@ def export_shared(keyed, mods, materials, opportunities):
         for f in g:
             of.setdefault(f, rep)
     cluster = lambda a: keyed('c', of.get(a, a))
+    out = {}
     for lrow, irow in zip(lq, iq):
         if (lrow['panel'], lrow['query']) != (irow['panel'], irow['query']):
             sys.exit('the shared queries of the two engines differ')
         plan = ql.read_json(os.path.join(ql.REPO, 'docs/panels', lrow['panel'] + '.json'))
         scen = {s['name']: s for s in plan['scenarios']}[lrow['scenario']]
         qid = keyed('q', json.dumps(['shared', lrow['panel'], lrow['query']]))
+        out[lrow['panel'], lrow['query']] = (qid, scen, plan.get('blend_partner'))
         materials.append(dict(
             schema=VERSION, query=qid, kind='excerpt', mix=None, play_onset_seconds=None, collection='shared-262',
             panel=lrow['panel'], seed=2026,
@@ -545,6 +549,51 @@ def export_shared(keyed, mods, materials, opportunities):
                     cands.append(c)
                 floor = 3 if engine == 'ladder' else (6 if grid == 1 else 40)
                 opportunities.append(_opportunity(qid, run, config, cands, 'role', floor))
+    return out, roles, cluster
+
+
+def export_s137_shared(keyed, mods, shared, opportunities, evidence):
+    """Session 137's search of the 419 shared queries (262 tracks, played
+    file left out) with `--ladder-evidence`: both grids' detections with
+    their roles, and the timed hits of every candidate with 40 or more."""
+    ec, gc, npn, ql, rcv, rc, wr = mods
+    queries, roles, cluster = shared
+    seen = set()
+    for rel in S137_SHARED:
+        with open(os.path.join(ql.ROOT, rel)) as f:
+            for line in f:
+                rec = json.loads(line)
+                path, index = rec['label'].split(' | ')
+                if index != 'played left out':
+                    sys.exit(f'{rec["label"]}: not the left-out index')
+                panel = re.sub(r'-[0-9a-f]{16}$', '', path.split('/')[-2])
+                name = os.path.splitext(path.split('/')[-1])[0]
+                qid, scen, partner = queries[panel, name]
+                if qid in seen:
+                    sys.exit(f'{rec["label"]}: twice')
+                seen.add(qid)
+                for key, config in (('first', 'ladder/g0'), ('second', 'ladder/shift5')):
+                    cands = []
+                    for d in rec[key]:
+                        measured = d.get('measured')
+                        c = dict(file=keyed('f', d['asset']), cluster=cluster(d['asset']), **{'class': None},
+                                 role=roles.of(scen, d['asset'], partner), hits=int(d['hits']),
+                                 windows=int(d['windows']), counted_windows=None, counted_hits=None,
+                                 window_hits=None, start_seconds=_num(d['start_seconds']),
+                                 end_seconds=_num(d['end_seconds']), speed_percent=_num((d['speed'] - 1.0) * 100.0),
+                                 confident=d.get('confident'), evidence=bool(measured),
+                                 untimed=None if measured else ('clamped' if d.get('clamped') else 'under-floor'),
+                                 play_classes=None, reference_seconds=None)
+                        if measured:
+                            evidence.append(dict(
+                                schema=VERSION, query=qid, run='s137-shared', config=config, candidate=len(cands),
+                                frames_per_second=rec['frames_per_second'], window_frames=rec['window_frames'],
+                                reach_frames=rec['reach_frames'], hit_frames=measured['hit_frames'],
+                                hit_deviations=measured['hit_deviations']))
+                        cands.append(c)
+                    opportunities.append(_opportunity(qid, 's137-shared', config, cands, 'role', 3))
+    if len(seen) != len(queries):
+        sys.exit(f'session 137\'s shared evidence covers {len(seen)} of {len(queries)} queries')
 
 
 def export_s137(keyed, mods, s129_keys, opportunities, evidence):
@@ -592,8 +641,9 @@ def cmd_export(args):
     keyed = Keyed(load_key(args.key, args.outdir))
     materials, opportunities, evidence = [], [], []
     s129_keys = export_nas(keyed, mods, materials, opportunities)
-    export_shared(keyed, mods, materials, opportunities)
+    shared = export_shared(keyed, mods, materials, opportunities)
     export_s137(keyed, mods, s129_keys, opportunities, evidence)
+    export_s137_shared(keyed, mods, shared, opportunities, evidence)
     os.makedirs(args.outdir, exist_ok=True)
     counts = {'material': write_table(args.outdir, 'material', materials),
               'opportunity': write_table(args.outdir, 'opportunity', opportunities),
@@ -1287,17 +1337,17 @@ def cmd_check(args):
     c4 = check_claim4(b)
     n, bad = check_evidence(b)
     rows = compare(c2, c4)
-    announced = sum(c['evidence'] for o in b.opp[('s137-seen', 'ladder/g0')].values() for c in o['candidates']) + \
-        sum(c['evidence'] for o in b.opp[('s137-seen', 'ladder/shift5')].values() for c in o['candidates'])
-    rows.append(('timed candidates (announced in s137-seen), replayed on their own grid, give their detection',
+    announced = sum(c['evidence'] for rs in b.opp.values() for o in rs.values() for c in o['candidates'])
+    rows.append(('timed candidates (announced in the opportunities), replayed on their own grid, give their detection',
                  announced, n - bad, bad == 0 and n == announced))
-    for config in ('ladder/g0', 'ladder/shift5'):
-        got = len(b.opp[('s137-seen', config)])
-        rows.append((f'0790 s137-seen {config} queries (0712\'s panel)', 2100, got, got == 2100))
+    for run, want in (('s137-seen', 2100), ('s137-shared', 419)):
+        for config in ('ladder/g0', 'ladder/shift5'):
+            got = len(b.opp[(run, config)])
+            rows.append((f'0790 {run} {config} queries', want, got, got == want))
     failed = [r for r in rows if not r[3]]
     for name, pub, got, ok in rows:
         print(f'{"ok  " if ok else "FAIL"} {name}: published {pub}, recomputed {shown(got)}')
-    print(f'{len(rows) - len(failed)} of {len(rows)} published values recomputed from the bundle')
+    print(f'{len(rows) - len(failed)} of {len(rows)} comparisons with the published values pass')
     print(f'0761 primary from the bundle: {c2["primary"]} (interval over recordings in opaque order; '
           'published [+13.3, +17.8])')
     if args.out:
@@ -1312,33 +1362,49 @@ def cmd_check(args):
 THIRDS = (0.0, 10.0 / 3.0, 20.0 / 3.0)
 
 
+def shared_related(c):
+    return c['role'] == 'related'
+
+
 def cmd_rule(args):
     """Three grids every 10/3 s on the first grid's evidence (a file named
-    when one of its timed candidates holds 240 counted hits in 3 windows
-    on any of them), beside the replayed L@0 and L@0-or-L@5 and the two
-    searches' own decisions, on session 137's seen search of 0712's panel."""
+    when one of its timed candidates holds at least 240 counted hits in at
+    least 3 windows on any of them), beside the replayed L@0 and
+    L@0-or-L@5 and the two searches' own decisions: brief plays found on
+    session 137's seen search of 0712's panel, and related versions named
+    on its search of the 419 shared queries."""
     b = Bundle(args.bundle)
     run = 's137-seen'
     plays = [q for q in b.opp[(run, 'ladder/g0')] if b.material[q]['arm'] == 'present'
              and b.material[q]['condition'] != 'control']
     out = {'plays': len(plays), 'rules': {}, 'unscorable': {}}
 
-    def timed(q):
+    def timed(q, run=run):
         row = b.opp[(run, 'ladder/g0')][q]
         return [(c, b.evidence.get((q, run, 'ladder/g0', i))) for i, c in enumerate(row['candidates'])]
 
-    def replayed(q, starts, h=240, ok=right):
-        for c, ev in timed(q):
-            if ev is None or not ok(c):
-                continue
-            for s in starts:
-                hits, windows, _, _ = replay(ev, s)
-                if windows >= 3 and hits >= h:
-                    return True
-        return False
+    memo = {}
 
-    def searched(q, configs, h=240):
-        return any(right(c) and passes_ladder(c, h) for cfg in configs for c in b.opp[(run, cfg)][q]['candidates'])
+    def strength(q, starts, ok, run):
+        """The most counted hits in at least 3 windows that a timed candidate
+        accepted by `ok` holds on one of the grids `starts`; 0 if none."""
+        key = (q, starts, ok, run)
+        if key not in memo:
+            best = 0
+            for c, ev in timed(q, run):
+                if ev is not None and ok(c):
+                    for st in starts:
+                        hits, windows, _, _ = replay(ev, st)
+                        if windows >= 3:
+                            best = max(best, hits)
+            memo[key] = best
+        return memo[key]
+
+    def replayed(q, starts, h=240, ok=right, run=run):
+        return strength(q, tuple(starts), ok, run) >= h
+
+    def searched(q, configs, h=240, ok=right, run=run):
+        return any(ok(c) and passes_ladder(c, h) for cfg in configs for c in b.opp[(run, cfg)][q]['candidates'])
 
     rules = {'L (search, first grid)': lambda q: searched(q, ('ladder/g0',)),
              'L+S (both searches)': lambda q: searched(q, ('ladder/g0', 'ladder/shift5')),
@@ -1358,6 +1424,27 @@ def cmd_rule(args):
     out['T3 against L@0 or L@5'] = boot_diff([two[q] for q in plays], [t3[q] for q in plays], units)
     out['T3 against L@0 or L@5']['only_T3'] = sum(t3[q] and not two[q] for q in plays)
     out['T3 against L@0 or L@5']['only_two'] = sum(two[q] and not t3[q] for q in plays)
+    # The cost: shared queries on which a file of the scenario's related role is named.
+    related = shared_related
+    shared = list(b.opp[('s137-shared', 'ladder/g0')])
+    out['related_named_of_shared'] = {
+        'queries': len(shared),
+        'L (search, first grid)': sum(searched(q, ('ladder/g0',), ok=related, run='s137-shared') for q in shared),
+        'L+S (both searches)': sum(searched(q, ('ladder/g0', 'ladder/shift5'), ok=related, run='s137-shared')
+                                   for q in shared),
+        'L@0 (replayed)': sum(replayed(q, (0,), ok=related, run='s137-shared') for q in shared),
+        'L@0 or L@5 (replayed)': sum(replayed(q, (0, 5), ok=related, run='s137-shared') for q in shared),
+        'T3 (replayed)': sum(replayed(q, THIRDS, ok=related, run='s137-shared') for q in shared),
+    }
+    for h in range(240, 401):
+        if sum(replayed(q, THIRDS, h=h, ok=related, run='s137-shared') for q in shared) <= \
+                out['related_named_of_shared']['L@0 or L@5 (replayed)']:
+            res = {q: replayed(q, THIRDS, h=h) for q in plays}
+            out['T3 raised to the cost of L@0 or L@5'] = {
+                'H': h, 'related named': sum(replayed(q, THIRDS, h=h, ok=related, run='s137-shared') for q in shared),
+                'brief plays': sum(res.values()),
+                'against L@0 or L@5': boot_diff([two[q] for q in plays], [res[q] for q in plays], units)}
+            break
     # Wrong files, classes (c), (f), (d1), (d2), on every arm as recording-file pairs, for each
     # replayed rule.
     out['wrong_recording_file_pairs'] = {}
@@ -1380,9 +1467,9 @@ def cmd_rule(args):
         'of them clamped or not saved (their count on another grid is unknown)': untimed_240,
         'candidates under 40 hits collected': 'hold fewer than 40 hits within the reach on any grid, so none '
         'reaches 240 on another grid',
-        'cost in related versions named (the 419 shared queries)': 'not in the bundle: session 137\'s '
-        'evidence of the shared panels was incomplete at export',
-        'runs without timed hits': sorted({f'{r} {c}' for (r, c) in b.opp if r != run}),
+        'shared queries, untimed first-grid candidates by reason': dict(Counter(
+            c['untimed'] for q in shared for c, ev in timed(q, 's137-shared') if ev is None)),
+        'runs without timed hits': sorted({f'{r} {c}' for (r, c) in b.opp if not r.startswith('s137')}),
     }
     print(json.dumps(out, indent=1))
     if args.out:
