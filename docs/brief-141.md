@@ -96,7 +96,7 @@ FFmpeg is 9.0.3 on this machine (common.md says 9.0.2).
   session 97): three mixes, one with its plays removed; the evidence's
   replay check found 0 of 18 measured detections differing. No generated
   query was searched before the registration.
-- **D7** (00:58, review 1). Review 1 (Codex `gpt-6.2-sol`, high) of
+- **D7** (00:38, review 1). Review 1 (Codex `gpt-6.2-sol`, high) of
   the harness change, the generator, the scorer and the draft
   registration. Fixed before the registration: the cause split of (c)
   now replays only the target's saved hits within the play's labelled
@@ -112,11 +112,25 @@ FFmpeg is 9.0.3 on this machine (common.md says 9.0.2).
   the phases continuous and equal to the rendered starts, the splices
   and labelled spans consistent with the truth rows, and every held-out
   target absent from its library.
-- **D8** (00:50). Step 3 needs no search and no choice: 0741's operating
+- **D8** (00:33). Step 3 needs no search and no choice: 0741's operating
   points are fixed and 0705's saved reports are seen data, so it was run
   before the registration (`unmixdb_transfer.py`, which stops unless the
   engines' own rules give 0705's 2,368 and 2,795; they do).
-- **D9** (00:55). The regeneration test: `generate.sh` into an empty
+- **D9** (00:36). The regeneration test: `generate.sh` into an empty
   folder at 3 jobs gave the 843 digests (702 queries, 141 decoded
   excerpts) and `plays.json` byte for byte as the 6-job run. It is run
   again with the committed code at the end (step 4).
+- **Registered** (00:40, commit `7eea7db`); digests in
+  `work/s141/registered.txt`. The plan's times ran ahead: the
+  registration came 21 minutes after the start.
+- **Running** (00:40): `work/s141/search.sh` in tmux `s141-search`
+  (log `work/s141/logs/search.log`; each run's `run.log` and
+  `evidence.jsonl` under `work/s141/runs/<present|fold-K>/`).
+- **D10** (00:46). Step 5 is skipped. The harness adds the NAS store to
+  a search only through `--other-peaks-dir`, which `external-mixes` does
+  not take (`OTHER_LIBRARY_COMMANDS`; with it, the library map, the
+  clusters and the index check of `external.rs` would need changes), and
+  `scan`, which takes it, scans one set per run, so the NAS index would
+  be built once for each of 702 queries. Either is more harness work
+  than the session file allows before steps 1-4 are written up; session
+  145 measures the collection around public tracks on two real mixes.
