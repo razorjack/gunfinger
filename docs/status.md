@@ -1704,3 +1704,22 @@ reports only, nothing searched; `scripts/analysis/risk_curves.py`.
   budgets (0803). Retrospective.
 - A blind 58-question pack of strongest wrong names (0804),
   `work/s138/listening/`, unanswered.
+
+## 2026-12-20: session 143, one evidence format and an offline check
+
+Brief `docs/brief-143.md`, checklist `docs/session-143-checklist.md`,
+notes "Session 143"; experiments 0840-0843; `docs/publication/`.
+Saved reports only, nothing searched; `scripts/analysis/evidence_bundle.py`.
+
+- Inventory of the saved evidence behind the two publishable findings,
+  and what was never saved (0840).
+- Schema `gunfinger-evidence/1`: material, opportunity (every saved
+  candidate per query and search) and timed evidence, with keyed opaque
+  identifiers and a validator that refuses paths and titles.
+- `evidence_bundle.py check` regenerates 239 of 239 published values of
+  0712, 0742, 0760-0762 and 0802-0803 from the bundle alone (0841); a
+  three-grid rule scored on session 137's timed hits finds 820 of 900
+  seen brief plays against 778 for two grids, without a cost (0842).
+- The bundle (49.5 MB) is not released: experiment texts name recordings
+  beside exact hit counts, which labels identifiers (0843; decisions
+  queue item 21).

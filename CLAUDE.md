@@ -225,4 +225,8 @@ anything else:
    material; never decode, fingerprint, index or search volumes 2 and 3
    or "Toucan Music presents 2017" or their source tracks. For claim 4 (engines compared
    at equal risk): session 138's risk curves (`docs/brief-138.md`,
-   experiments 0800 and up, `docs/experiments/data/0803-risk-curves.json`)
+   experiments 0800 and up, `docs/experiments/data/0803-risk-curves.json`).
+   For the evidence bundle and the offline check of published tables:
+   `docs/publication/` (README, `evidence-schema.md`), session 143's
+   `docs/brief-143.md` and experiments 0840 and up
+   (`scripts/analysis/evidence_bundle.py`).
