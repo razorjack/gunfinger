@@ -72,10 +72,10 @@ start moved in steps of 1 s.
   and 275 are our kept half: searching those Mixotic mixes or their
   references would expose recordings we keep unsearched.
 - **Mixes 278, 282, 285 and 286 have no UnmixDB counterpart** (55 plays,
-  48 with a reference). A possible split, for the user to decide before
-  anything is searched: 044, 222 and 281 for development, the other
-  seven mixes for one final test together with UnmixDB's kept half. Until
-  then, do not decode, fingerprint or search any Mixotic file.
+  48 with a reference). The split, decided by the user on 2026-12-19:
+  044, 222 and 281 for development, the other seven mixes for one final
+  test together with UnmixDB's kept half. The archives are not
+  downloaded yet.
 - Mixotic is techno and house. Raveform lists real drum and bass mixes,
   without audio.
 

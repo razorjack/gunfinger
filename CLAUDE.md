@@ -211,6 +211,8 @@ anything else:
 18. for a publication or the website's research pages: the notes
    `docs/research/2026-12-17-literature-review-notes.md` first, then the
    review they summarise (`2026-12-17-literature-review.md`, with
-   `2026-12-17-literature-sources.csv`). Do not decode, fingerprint or
-   search any file of the JKU Mixotic set before the user decides its
-   split: it shares recordings with UnmixDB's kept sets
+   `2026-12-17-literature-sources.csv`), and the decisions of 2026-12-19
+   in `docs/decisions-queue.md` ("Decided"). Of the JKU Mixotic set,
+   mixes 044, 222 and 281 are development material; never decode,
+   fingerprint or search mixes 123, 230, 275, 278, 282, 285 and 286 or
+   reference tracks played only in them
