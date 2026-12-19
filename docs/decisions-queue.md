@@ -894,6 +894,24 @@ external review (`docs/research/2026-11-05-external-review.md`).
 
 ## Decided
 
+- **2026-12-19: the work turns to publication.** The product does what
+  it was made for. From now on about two thirds of the sessions' effort
+  goes to what can be published (the harness, benchmarks, data,
+  experiments and their record, for the website and possibly a paper)
+  and about one third to the product. The literature review of
+  2026-12-17 and its notes are the starting point
+  (`docs/research/2026-12-17-literature-review-notes.md`).
+- **2026-12-19: the split of the JKU Mixotic set.** Mixes 044, 222 and
+  281 are development material. Mixes 123, 230, 275, 278, 282, 285 and
+  286 are kept for one final test with everything frozen, together with
+  UnmixDB's kept half; no session decodes, fingerprints or searches
+  them, or reference tracks played only in them, before that test is
+  registered. The set is not downloaded yet: the user cannot fetch it
+  at present.
+- **2026-12-19: the two-window control is run** (the notes above, "A
+  control we have not run"): the second grid against a rule of fewer
+  windows and against pooled 5 s steps at an equal cost, with the hits
+  fixed and the grid's start moved.
 - **2026-12-17: the invariant engine's research base** (items 12, 14 and
   16). Further invariant work starts from quota 40 under A40 or T3-36
   (`--invariant-variant query-dense+quota-40 --invariant-rule
