@@ -88,7 +88,8 @@ Your final message: tracks found per mix and engine, what was not found and why,
 - **D3 (the harness's ladder scan).** The product's JSON lists plays of
   60 hits or more only, so the strongest candidate below that level for
   a track L misses is read from the harness's ladder scan of the same
-  mix at the same store (named L-scan), which reports every candidate.
+  mix at the same store (named L-scan), which reports every detection
+  of 2 windows or more.
   L-scan is scored but neither compared nor drawn on for the times.
 - **D4 (smoke test).** Report formats were checked on one source track
   (T10 #18) as its own query, 90 s by `identify` and whole by the
@@ -101,3 +102,38 @@ Your final message: tracks found per mix and engine, what was not found and why,
   `3b7a2fbaba4572ad`, P2 `ffade6a381f602c3`
   (`work/s145/store-digests.txt`). Build `s145-a`: `gunfinger`
   `367c4e46...`, `gunfinger-eval` `68ef2159...`.
+- **D6 (kept tracks inside the collection).** The NAS-scale runs
+  search the collection's own records, which the file lists do not
+  control. A kept track the collection holds would be indexed there. A
+  check by fingerprint would need the kept files read, which is barred,
+  so the check is by name: the 40,666 collection paths
+  (`invariant-nas files`, `work/s145/private/nas-files.json`) were
+  searched for each kept position's title and artist (letters and
+  digits only, parentheses dropped). No path holds a kept track's artist
+  and title. Six kept titles occur in paths of other artists' tracks
+  (common words such as "Descent" or "Upside Down"), and one kept artist
+  name ("Notch") occurs only as other artists' titles. The runs go
+  ahead. The limit: a rip of a kept track under another name cannot be
+  excluded, and any confident collection name in those runs that reads
+  as a kept track would be reported.
+- **D7 (review 1, Codex `gpt-6.2-sol`, high, before any search).**
+  Findings taken: `lists` now refuses a corpus holding files it did not
+  put there and a development mix with a kept file's digest (tests
+  added); the product's plays are read by segment with each segment's
+  confidence, so the 20 s merge acts alike on every engine, `--under`
+  plays are merged apart and `same_audio` files count as names; the
+  exporter of times checks each file against the position's public
+  files, and scores refuse an output path inside the repository; the
+  reasons for not being confident give raw and counted figures beside
+  the rule instead of naming one branch; the overlap of successive
+  plays is the seconds both cover; disagreements include different
+  files of one position; L-scan's strongest detection is attached to
+  L's misses; `compare` reads the collection runs (distinct files, kept,
+  lost and gained positions). The registration was revised to say all
+  of this, that off-list plays are left out before consecutive plays of
+  one position are counted once, and that lengths are detected spans.
+  Kept tracks in the collection: D6.
+- **D8 (tempo tags).** The session file cites tags of 151 to 190 BPM;
+  0822 attributes them to the drum and bass mixes B2 and B3, which are
+  kept. B1 (electro breaks) and T10 hold no such claim, so no speed is
+  expected in advance; the speeds are measured.
