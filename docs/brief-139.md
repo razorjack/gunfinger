@@ -118,3 +118,31 @@ session.
   panel subset), timing runs in alternation, 8 threads after 00:15.
 - 01:00-01:45 regressions under the lock, ADR's "Cost", experiments,
   notes, numbers review, WORK-DONE.
+
+## Decisions and review
+
+- D1 (23:00): choice A as above, written with a const number of grids
+  (`lines::on_ladder::<GRIDS>`, `Search::first_passes`), so that the
+  default search is the same code with one grid and the two grids'
+  results are destructured without a fallback.
+- D2: the harness's `--ladder-grid-shifted` runs two separate searches
+  (`matching.rs::search_on_second_grid`), so it does not exercise the
+  shared pass. The identity check on 0712's panel therefore goes through
+  the product's path: `gunfinger identify --shifted-windows --store-only`
+  on a registered subset of the panel's renders (below), start build
+  against the new build, JSON byte for byte. The full store is indexed
+  (the panel's absent arm is not left out), which is irrelevant to an
+  identity check and is said so.
+- Review (Codex `gpt-6.2-sol`, high) of the code: no output or merge
+  defect found; the wider point range, the block count, the per-grid
+  window state, `Phases` and the key-locked cache were argued sound.
+  Taken: the line test now includes adjacent key-locked rungs of one
+  hop (the shared analysis cache); the end-to-end test indexes the brief
+  and the long play in different files, so the brief play's second-grid
+  detection must survive the merge; `on_grid`'s comment says why it
+  exists. Not changed: with the option on, progress now counts the one
+  shared first pass (0-100%) and then both second passes run (3-4% of
+  the time), where before it counted two first passes (0-50%, 50-100%).
+- Pre-review check during development (seen): the three development
+  mixes at 262 tracks, off and on, start build against the pre-review
+  build: 6 of 6 JSON reports byte-identical (`work/s139/pre262/`).
