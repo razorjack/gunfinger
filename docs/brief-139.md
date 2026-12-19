@@ -180,3 +180,18 @@ standard output (or of each saved report), no tolerance.
   ratio.
 - Stop rule as the session file states it; already passed on the step
   1 measurement (20% of the second search shareable at NAS scale).
+
+## Running now
+
+- 23:05 `work/s139/render.sh` (tmux `s139-render`), then
+  `work/s139/checks.sh` (I1, T1, T2, I2), then `work/s139/i3.sh`. Logs
+  in `work/s139/logs/` (`queue.log` lists starts and ends).
+
+## Registration added after T2 (before T3 runs)
+
+- T2 gave the new build 2.7% more search time than the start build with
+  the option off (means of two runs each, 58.1 s against 56.6 s), while
+  the machine's load rose during the sequence. T3, to tell the two
+  apart: the option off only, Stakka at NAS scale, `--jobs 4`, start a a
+  start start a a start (`work/s139/t3.sh`, after the regressions).
+  Reported as measured, beside the load; no bar.
