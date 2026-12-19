@@ -197,7 +197,11 @@ anything else:
    `docs/session-136-checklist.md`, experiments 0780 and up: the second
    grid in the product's code, `identify --shifted-windows`, ADR 0027
    proposed; `--ladder-grid-shifted`, `scripts/analysis/shifted_grid.py`;
-   the branch stays unmerged until the user decides);
+   the branch stays unmerged until the user decides), session 138's
+   (`docs/brief-138.md`, `docs/session-138-checklist.md`, experiments
+   0800 and up: curves of plays found against wrong names for both
+   engines, each rule chosen on development recordings and read on
+   others; `scripts/analysis/risk_curves.py`);
    experiments 0001, 0014 and 0150. Never open the source code of a
    fingerprinting implementation, and never read `work/panako/`
 17. for work on UnmixDB (the public dataset of generated DJ mixes,
@@ -219,4 +223,6 @@ anything else:
    `docs/research/2026-12-19-public-mixes-review-notes.md`, "Break the
    Mixter" volume 1 and "Toucan Music presents 2010" are development
    material; never decode, fingerprint, index or search volumes 2 and 3
-   or "Toucan Music presents 2017" or their source tracks
+   or "Toucan Music presents 2017" or their source tracks. For claim 4 (engines compared
+   at equal risk): session 138's risk curves (`docs/brief-138.md`,
+   experiments 0800 and up, `docs/experiments/data/0803-risk-curves.json`)

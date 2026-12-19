@@ -1686,3 +1686,21 @@ the hits fixed, and comparing engines at an equal rate of related
 versions, are the two claims worth a paper. One control is missing (a
 two-window rule at equal cost), and the Mixotic mixes need a split
 before any search.
+
+## 2026-12-19: session 138, risk curves for both engines
+
+Brief `docs/brief-138.md`, checklist `docs/session-138-checklist.md`,
+notes "Session 138"; experiments 0800-0805; design note 46. Saved
+reports only, nothing searched; `scripts/analysis/risk_curves.py`.
+
+- Six NAS-scale panels where both engines searched the same renders
+  (0800), split by a hash of the recording family; rules chosen on
+  development for four budgets of related and other wrong names per
+  hour, read on test (0801, registered before any curve was read).
+- Primary (0802): at the most lenient budget the ladder leads at 30 s
+  (-9.5 [-12.7, -5.8]) and the engines tie at 60 s (-0.2 [-2.8, +4.7]);
+  most of the 30 s gap comes from six break conditions (post hoc); by
+  condition R leads under rides, and under heavy noise at strict
+  budgets (0803). Retrospective.
+- A blind 58-question pack of strongest wrong names (0804),
+  `work/s138/listening/`, unanswered.

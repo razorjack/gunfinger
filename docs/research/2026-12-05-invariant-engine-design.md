@@ -2181,3 +2181,50 @@ stands at 0.91 times its strongest apparently unrelated file here. All
 of it is 30 s excerpts of the collection's style under two conditions;
 the damage that raised wrong files before, longer plays and listening
 remain (0773).
+
+## 46. Risk curves calibrated on development recordings and read on others (session 138)
+
+Session 132 matched the engines at one point of related versions named,
+on 419 shared queries, and read the answers on seen panels (section 42).
+Session 138 drew the curves instead, from the saved reports of every
+NAS-scale panel where both engines searched the same renders (0800:
+sessions 109, 119, 124, 127, 129 and 135; 22,330 queries of 4,720
+recordings). Every wrong name was put in a class by program (a verified
+relation, a measured family, a name link, neither), and two risks were
+counted per hour of query audio: related versions (the first three) and
+other false names (the last). The recordings were split by a hash of
+their family; each engine's rule for each of four budgets was chosen on
+the development half and read on the other, with the calibration
+repeated in every resample of families (0801).
+
+At the most lenient budget both met, 4 related and 0.5 other wrong names
+per hour, the ladder at 75 hits in 3 windows and R at level 17 (k -55)
+read the test side within the registered tolerances: at 30 s the ladder
+answers 82.95% of 2,200 excerpts and R 73.41% (-9.5 [-12.7, -5.8], the
+ladder leads); at 60 s 95.85 against 95.64 (no difference). The user's
+reading (other false names only) gives the same picture. At the strict
+budgets R must rise far above its own rule and the ladder leads by 10-19
+points at both lengths (0802).
+
+By condition at that budget (0803), R's lead under pitch rides survives
+(+35 to +39 points at 30 s), heavy noise stays inconclusive (R leads
+under it at the stricter budgets B1-B3), clipping
+turns to the ladder and the blends become inconclusive; the ladder's
+leads under broadcast and the high-pass shrink but hold, and the break
+conditions of session 119 (skips, cues, a loop) do not move with any
+threshold much (four of session 119, two of session 124). They carry
+most of the 30 s gap: without them the point difference is under two
+points at the own rules and at the primary budget (post hoc, no
+interval). Below its own rule R names relatives at a rate that
+saturates near 36% of relatives queries (the ladder's reaches 72%),
+while its other false names rise.
+
+So on this material the comparison at equal risk does not favour R at
+30 or 60 s over the pooled recipes, only under rides and, at strict
+budgets, heavy noise; the earlier 30 s lead (0690, 0741) rested
+on session 127's panel, whose recipes (rides, noise, clipping, blends)
+favour R. The reading is retrospective; a
+prospective one needs new recordings and real mixes. The strongest wrong
+names of both engines are sampled into a blind pack of 58 questions for
+the ear (0804), which decides whether the classes by name and measured
+passage are what they suggest.

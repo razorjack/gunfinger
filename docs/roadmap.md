@@ -612,6 +612,15 @@ Each session takes the first item it can do without a pending decision.
     apparently unrelated file is at 216 hits (230 with the second grid)
     for the ladder and level 79 for R: no room for a second ladder level
     near 131-160, and R's rule is crossed once (design note 45).
+    *Session 138 (0800-0805):* risk curves from saved reports of six
+    NAS-scale panels (19,406 queries split by family hash; rules chosen
+    on development, read on test, retrospective): at the most lenient
+    registered budget (4 related, 0.5 other wrong names per hour) the
+    ladder leads at 30 s (-9.5 [-12.7, -5.8], mostly break conditions of
+    s119 and s124; post hoc +1.7 without them) and the engines tie at 60 s
+    (-0.2 [-2.8, +4.7]); by condition R leads under rides (and heavy
+    noise at strict budgets). A blind
+    pack of 58 strongest wrong names waits for the ear (design note 46).
     Next: the user's decision on the engine's future (decisions queue
     item 19); the user's decisions on quota 40, the wider range and the
     union as a default (decisions queue items 12, 13 and 14; session
