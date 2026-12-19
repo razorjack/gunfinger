@@ -7975,6 +7975,7 @@ Run `gunfinger-eval audition work/s138/listening/questions/13-pack-s138.json`.
 3. A prospective reading of the same curves needs new recordings, real
    mixes and the Mixotic split of 2026-12-19; the registration (0801)
    can be reused unchanged with a new split salt.
+
 ## Session 140
 
 Download and describe only, on the night of 2026-12-19, at one CPU
