@@ -225,4 +225,8 @@ anything else:
    material; never decode, fingerprint, index or search volumes 2 and 3
    or "Toucan Music presents 2017" or their source tracks. For claim 4 (engines compared
    at equal risk): session 138's risk curves (`docs/brief-138.md`,
-   experiments 0800 and up, `docs/experiments/data/0803-risk-curves.json`)
+   experiments 0800 and up, `docs/experiments/data/0803-risk-curves.json`). Session 140
+   downloaded the five (`docs/brief-140.md`, `docs/session-140-checklist.md`,
+   experiments 0820-0822; the manifest
+   `docs/experiments/data/0820-public-mixes-manifest.tsv`; the files in
+   `work/datasets/public-mixes/`, its README first)

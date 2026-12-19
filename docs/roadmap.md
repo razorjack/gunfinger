@@ -1289,6 +1289,15 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   Reproduction: `docs/research/2026-12-06-unmixdb-reproduction.md`.
   Next: if the user decides, one registered confirmation on the kept
   half, Panako included.
+  *Session 140 (0820-0822):* five real public mixes with open source
+  tracks downloaded with a manifest (SHA-256, header facts, licences):
+  "Break the Mixter" 1-3 (Archive, ccMixter) and Toucan 2010 and 2017.
+  4 of 5 mixes (Toucan 2017's link sends nothing) and 78 of 79 located
+  tracks (one ccMixter host gone); nothing decoded or searched. Roles
+  (user, 2026-12-20): volume 1 and Toucan 2010 development, the rest
+  kept. Next: start and end times by ear (estimate 11-22 h per listener
+  for all five), a copy of Toucan 2017, and the rights questions of
+  0821 before more than times, decisions and links is published.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds

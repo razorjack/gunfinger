@@ -161,6 +161,7 @@ that holds it.
 - "Session 135" (2026-12-17): the strongest stranger on 3,000 new absent recordings for both engines and their second grids: no room for a second ladder level near 131-160; the ladder's strongest apparently unrelated file at 216-230 hits, R's rule crossed once. `this file`
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
 - "Session 138" (2026-12-19): risk curves for both engines, rules chosen on development recordings and read on others; at the most lenient budget the ladder leads at 30 s and the engines tie at 60 s; by condition R leads under rides (and heavy noise at strict budgets); a blind 58-question pack of strongest wrong names. `this file`
+- "Session 140" (2026-12-20): five public mixes and their source tracks downloaded with a manifest (4 of 5 mixes, 78 of 79 located tracks); nothing decoded or searched; licences, rights questions and the decided roles. `this file`
 
 ## Session 70
 
@@ -7974,3 +7975,64 @@ Run `gunfinger-eval audition work/s138/listening/questions/13-pack-s138.json`.
 3. A prospective reading of the same curves needs new recordings, real
    mixes and the Mixotic split of 2026-12-19; the registration (0801)
    can be reused unchanged with a new split salt.
+## Session 140
+
+Download and describe only, on the night of 2026-12-19, at one CPU
+thread. Branch `s140-public-mixes`, made from master and fast-forwarded
+to `bc7853d4` (the user's decision on the roles); no code changed.
+Brief `docs/brief-140.md`, checklist `docs/session-140-checklist.md`,
+experiments 0820-0822.
+
+- **What is on disk.** `work/datasets/public-mixes/` (main checkout,
+  untracked; README first): `<mix>/mix/` and `<mix>/tracks/<position>/`,
+  one file per directory, 86 files, 1.12 GB. The manifest is tracked:
+  `docs/experiments/data/0820-public-mixes-manifest.tsv` (90 rows,
+  relative paths, a `role` column). Scripts, saved pages and logs:
+  `work/s140/scripts/`, `work/s140/pages/`, `work/s140/logs/`.
+- **What failed.** Toucan 2017's whole mix (the label's link held the
+  connection without a byte, three times) and volume 3's position 5
+  (ccMixter redirects it to `ccmixtermedia.org`, which does not
+  resolve). Position 8 of volume 3 stays unlocated.
+- **How the sites behave.** ccMixter serves its MP3s only with the
+  track page as referrer (403 otherwise). Volume 2's positions 1 and 3
+  failed three times before the referrer was added and came on a fourth
+  try, one more than the session file allows; recorded in 0820. Toucan serves files from
+  `click.php` without a redirect, with a Content-Disposition name and no
+  length; its HEAD requests take up to a minute. The Archive publishes
+  MD5 for each file, ccMixter base32 SHA-1 for most; all 43 match.
+- **Reviews.** Codex `gpt-6.2-sol` (high) reviewed the scripts (eight
+  findings, seven fixed; brief 140) and, in a second run, the numbers
+  of 0820-0822.
+- **Changes outside the session's own files.** CLAUDE.md item 18 (the
+  documents of this session), the roadmap ("Public DJ-mix datasets and
+  per-second scoring"), status. No decisions-queue item: the roles were
+  decided by the user during the session.
+
+### Questions for the user
+
+1. Annotating start and end times by ear: whether, by whom, and the
+   licence of the published annotations (0822 gives the form and an
+   estimate of 11-22 h per listener for all five mixes).
+2. Toucan 2017's whole mix: try the label's link again another day,
+   or ask the label; the tracks are on disk.
+3. Which file is the one played, for B1 #15 (the upload's second file,
+   with the featured vocal) and T10 #2, #13 and #15 (the mix page links
+   other files, two of them shorter); listening settles it, and for the
+   development mixes this may be done at annotation.
+4. The rights questions of 0821; Q4, Q5, Q7, Q8 and Q9 bear on the
+   planned release itself.
+5. How the kept mixes are to be played for annotation by ear, since
+   the decision of 2026-12-20 bars sessions from decoding them (0822).
+
+### Handoff
+
+1. The kept mixes (B2, B3, T17) and their tracks must not be decoded,
+   fingerprinted, indexed or searched before the final test is
+   registered (CLAUDE.md item 18, the dataset README).
+2. A development run on B1 and T10 needs annotations first; 0822
+   proposes indexing only the development mixes' tracks during
+   development, so that no search can name a kept track.
+3. `describe.py` reads durations without decoding (Xing header or a
+   count of frame headers); a later session that may decode the
+   development files can compare those durations with decoded lengths.
+
