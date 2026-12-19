@@ -36,6 +36,12 @@ pub struct SharedArgs {
     /// labelled by the render alone.
     #[arg(long, value_name = "NAME", value_parser = shared::INDEX_NAMES)]
     pub only_index: Option<String>,
+    /// Make each scenario's only queries its `alone` cuts after 0, 1,
+    /// ..., 9 s of digital silence (brief 142, as experiment 0146's), so
+    /// that each passage starts at every offset of the window grid; the
+    /// report is `<name>-silence-offsets.json`.
+    #[arg(long, conflicts_with = "harmonic")]
+    pub silence_offsets: bool,
 }
 
 #[derive(clap::Args)]
@@ -93,6 +99,7 @@ pub fn shared(harness: &Harness, jobs: usize, args: SharedArgs) -> Result<(), St
         plan: plan_file,
         harmonic,
         only_index,
+        silence_offsets,
     } = args;
     let views = if harmonic {
         shared::Views::Harmonic
@@ -108,11 +115,15 @@ pub fn shared(harness: &Harness, jobs: usize, args: SharedArgs) -> Result<(), St
     let name = stem_or(&plan_file, "shared-material");
     let other_root = other_library_root(harness.other_store()?.as_ref())?;
     let library = harness.library()?;
-    let renders = harness
-        .paths
-        .work
-        .join("shared")
-        .join(format!("{name}-{}", shared::render_key(&plan, views)));
+    let renders = harness.paths.work.join("shared").join(format!(
+        "{name}-{}{}",
+        shared::render_key(&plan, views),
+        if silence_offsets {
+            "-silence-offsets"
+        } else {
+            ""
+        }
+    ));
     eprintln!("queries rendered in {}", renders.display());
     let mut report = shared::run(
         &plan,
@@ -133,6 +144,7 @@ pub fn shared(harness: &Harness, jobs: usize, args: SharedArgs) -> Result<(), St
             views,
             rarity: harness.search.rarity,
             only_index: only_index.as_deref(),
+            silence_offsets,
         },
     )?;
     if let (Some(name), true) = (only_index.as_deref(), report.results.is_empty()) {
@@ -154,6 +166,11 @@ pub fn shared(harness: &Harness, jobs: usize, args: SharedArgs) -> Result<(), St
     let report_name = match views {
         shared::Views::Off => report_name,
         shared::Views::Harmonic => format!("{report_name}-harmonic"),
+    };
+    let report_name = if silence_offsets {
+        format!("{report_name}-silence-offsets")
+    } else {
+        report_name
     };
     write_json(
         &harness.reports().join(format!("{report_name}.json")),
