@@ -525,7 +525,7 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
-    if harness.search.ladder_lines.is_some() {
+    if harness.search.ladder_lines.is_some() || harness.search.ladder_evidence.is_some() {
         let lined = match command {
             Command::InvariantNas(args) => matches!(
                 args.run,
@@ -540,7 +540,26 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
         };
         if !lined || !harness.search.matching.gap_search().is_off() {
             return Err(String::from(
-                "--ladder-lines needs invariant-nas panel with --ladder-index, or the ladder's scan or shared without --harmonic, and no search over the gaps",
+                "--ladder-lines and --ladder-evidence need invariant-nas panel with --ladder-index, or the ladder's scan or shared without --harmonic, and no search over the gaps",
+            ));
+        }
+        if harness.search.ladder_evidence.is_some()
+            && (harness.search.ladder_second_grid.is_some() || harness.search.scan_lead.is_some())
+        {
+            return Err(String::from(
+                "--ladder-evidence searches both grids itself: give neither --ladder-second-grid nor --scan-lead",
+            ));
+        }
+        if harness.search.ladder_evidence.is_some() && harness.search.matching.name().is_some() {
+            return Err(String::from(
+                "--ladder-evidence rebuilds the default matcher's second pass: give no matching option",
+            ));
+        }
+        if harness.search.ladder_evidence.is_some()
+            && harness.search.ladder_evidence == harness.search.ladder_lines
+        {
+            return Err(String::from(
+                "--ladder-lines and --ladder-evidence write two files: give them different paths",
             ));
         }
     }
@@ -881,6 +900,9 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     if let Some(path) = &harness.search.ladder_lines {
         crate::ladder_lines::open(path)?;
     }
+    if let Some(path) = &harness.search.ladder_evidence {
+        crate::ladder_evidence::open(path)?;
+    }
     if let Some(seconds) = harness.search.scan_lead {
         crate::ladder_grid::lead_scans(seconds)?;
     }
@@ -970,6 +992,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     crate::chain_windows::finish()?;
     crate::break_lines::finish()?;
     crate::ladder_lines::finish()?;
+    crate::ladder_evidence::finish()?;
     crate::ladder_grid::finish()?;
     crate::stretches::finish()
 }
