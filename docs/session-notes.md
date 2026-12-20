@@ -168,7 +168,7 @@ that holds it.
 - "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
 - "Session 141" (2026-12-20): the window effect on 702 plays generated from UnmixDB's open half, regenerated bit for bit; the second grid +13.7 points, placement 69% of today's misses in the replay, V3 at 200 ahead by 12.5, nothing named with the target held out; 0705 at 0741's points. `this file`
 - "Session 145" (2026-12-20): both engines on the two development public mixes: 31 of 33 positions found in order by every system at a public index, none lost and no collection file named with the NAS collection around; what the mixes contain; proposed times, unchecked. `this file`
-- "Session 144" (2026-12-20): key lock searched only over the turntable ladder's gaps as `identify --playback gaps` (ADR 0028, proposed): off byte-identical; every bar of 0293 holds on a fresh seed; 0.57-0.59 times both ladders' CPU on the development mixes; recommended: keep `both` as the default. `this file`
+- "Session 144" (2026-12-20): key lock searched only over the turntable ladder's gaps as `identify --playback gaps` (ADR 0029, proposed): off byte-identical; every bar of 0293 holds on a fresh seed; 0.57-0.59 times both ladders' CPU on the development mixes; recommended: keep `both` as the default. `this file`
 
 ## Session 70
 
@@ -8482,7 +8482,7 @@ Times are indicative (shared machine).
 2026-12-20, branch `s144-gap-key-lock` (from `night-2026-12-19` at
 `e64e1ce`, which holds session 139's shared first pass). Brief
 `docs/brief-144.md`, checklist `docs/session-144-checklist.md`,
-experiments 0860-0864, ADR 0028 (proposed). A product session: key lock
+experiments 0860-0864, ADR 0029 (proposed). A product session: key lock
 searched only where the turntable ladder finds nothing confident, as an
 option of `identify`.
 
@@ -8542,8 +8542,8 @@ option of `identify`.
    checkout's `docs/panels/` (here `sweep-seed-1441.json`, moved to
    `work/s144/panels/`); while such a file is there, every
    `regress --strict` fails on the panels digest (brief D12).
-4. ADR number 0028 is taken here; session 148 takes the next one if it
-   writes an ADR.
+4. ADR 0029: drafted as 0028, renumbered when session 148's ADR 0028
+   (windows every 5 s on one search) was merged first.
 5. `--verbose` printed "-0.0 s" for a mix without stretches (an empty
    sum of floats) in `s144-a`; fixed after the scored runs in `s144-b`
    (a fold from 0.0), which changes no report; `s144-b`'s

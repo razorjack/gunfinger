@@ -1,4 +1,4 @@
-//! A second search over the gaps (brief 84, ADR 0028, proposed): after a
+//! A second search over the gaps (brief 84, ADR 0029, proposed): after a
 //! search, the stretches of the query that no segment of a confident play
 //! covers (`gaps::uncovered`, ADR 0023) are searched again on other rungs
 //! only, and the detections of both searches are joined as one search's.
@@ -198,7 +198,7 @@ impl Moved for [Vec<Detection>; 2] {
     }
 }
 
-/// `identify --playback gaps` (ADR 0028, proposed): the turntable ladder
+/// `identify --playback gaps` (ADR 0029, proposed): the turntable ladder
 /// over all of `samples`, then the key-locked rungs at the same tempos over
 /// the stretches where that search has no confident play, joined
 /// confident detections first (`GapJoin::ConfidentFirst`). `progress` gets

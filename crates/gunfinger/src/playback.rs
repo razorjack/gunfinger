@@ -1,7 +1,7 @@
 //! Which playbacks a search assumes: the turntable ladder, key-locked rungs
 //! (tempo only, as on CDJs with master tempo), both, the default, or both
 //! with the key-locked rungs searched only where the turntable ladder finds
-//! no confident play (`gaps`, ADR 0028, proposed). Both costs about half
+//! no confident play (`gaps`, ADR 0029, proposed). Both costs about half
 //! again the search time of one ladder (experiment 0016).
 
 use clap::ValueEnum;

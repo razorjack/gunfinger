@@ -96,7 +96,7 @@ pub struct Matching {
     /// With `--gap-rungs` or `--gap-key-lock`: how the detections over the
     /// gaps join the first search's (`GapJoin`): `hits`, strongest first
     /// by hits (session 84's join), or `confident-first`, confident
-    /// detections first (the join of `identify --playback gaps`, ADR 0028).
+    /// detections first (the join of `identify --playback gaps`, ADR 0029).
     #[arg(long, global = true, value_enum, default_value_t = Join::Hits)]
     pub gap_join: Join,
 }

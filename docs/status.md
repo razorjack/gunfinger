@@ -1822,7 +1822,7 @@ a median overlap of successive detected spans of about 15 s. Proposed times, unc
 
 ## 2026-12-20: session 144, key lock over the gaps in `identify`
 
-`identify --playback gaps` (ADR 0028, proposed; off by default): the
+`identify --playback gaps` (ADR 0029, proposed; off by default): the
 turntable ladder over the whole mix, key lock only over the stretches
 without a confident play, joined with confident detections first. Off,
 `identify`'s outputs are byte-identical and both regressions equal

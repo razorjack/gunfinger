@@ -9,5 +9,5 @@
 - [x] K1 both seeds and scales (0862)
 - [x] T and D at NAS scale (0864)
 - [x] C5, C3, I1 at NAS scale (again after D12), D with shifted windows (0861, 0863, 0864)
-- [x] ADR 0028, decisions queue item 9, roadmap, notes, status, CLAUDE.md item 10
+- [x] ADR 0029, decisions queue item 9, roadmap, notes, status, CLAUDE.md item 10
 - [ ] Numbers review; fmt, clippy, tests; scratch data deleted; WORK-DONE

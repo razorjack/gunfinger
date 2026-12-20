@@ -126,7 +126,7 @@ pub struct SearchSettings {
     pub second_grid: Option<String>,
     /// How key lock was searched over the stretches the turntable search
     /// left without a confident play (`identify --playback gaps`, ADR
-    /// 0028); absent for the other playbacks.
+    /// 0029); absent for the other playbacks.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub key_lock_over_gaps: Option<String>,
 }
@@ -163,7 +163,7 @@ impl SearchSettings {
     }
 
     /// The settings with key lock searched over the gaps of the turntable
-    /// search (`identify --playback gaps`, ADR 0028).
+    /// search (`identify --playback gaps`, ADR 0029).
     pub fn with_key_lock_over_gaps(self) -> SearchSettings {
         SearchSettings {
             key_lock_over_gaps: Some(gap_search::key_lock_over_gaps_design()),

@@ -1,4 +1,4 @@
-# 0028: Key lock searched only over the gaps (`identify --playback gaps`)
+# 0029: Key lock searched only over the gaps (`identify --playback gaps`)
 
 ## Status
 

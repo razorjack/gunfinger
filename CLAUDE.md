@@ -62,7 +62,7 @@ anything else:
    lock searched only where the turntable ladder finds nothing
    confident, session 144's (`docs/brief-144.md`,
    `docs/session-144-checklist.md`, experiments 0860-0864:
-   `identify --playback gaps`, ADR 0028 proposed, the harness's
+   `identify --playback gaps`, ADR 0029 proposed, the harness's
    `--gap-join`; `scripts/analysis/gap_key_lock.py`), with experiments
    0292-0293
 11. for recall beyond the corpus recordings: the roadmap's "Recall

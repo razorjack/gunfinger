@@ -287,7 +287,7 @@ Turntable playback and key lock need different searches, and by default
 Gunfinger runs both, so it finds a track however it was played. If you only
 identify vinyl mixes, `playback = "turntable"` skips the key-lock search and
 makes searches about a third faster. `--playback both` still handles the
-occasional digital set. `playback = "gaps"` (proposed, ADR 0028) searches
+occasional digital set. `playback = "gaps"` (proposed, ADR 0029) searches
 the turntable ladder over the whole mix and key lock only where it finds no
 confident track; it misses a key-locked track that plays under a confident
 one.

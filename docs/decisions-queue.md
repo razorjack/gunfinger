@@ -353,7 +353,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   against 99 for both ladders over the whole mix (the turntable ladder
   alone 25). Adopting it would change `identify`'s search and needs an
   ADR.
-  *In the product (session 144, ADR 0028 proposed, experiments
+  *In the product (session 144, ADR 0029 proposed, experiments
   0860-0864).* `identify --playback gaps`, off by default: the turntable
   ladder over the whole mix, key lock over its stretches without a
   confident play, joined with confident detections first (session 84's
@@ -377,7 +377,7 @@ external review (`docs/research/2026-11-05-external-review.md`).
   offer `gaps` as an option for collections where the cost matters
   (the README can point to it); before a default, search a real
   CDJ set with master tempo and register a covered time that does not
-  hide returning plays (ADR 0028, "What would have to hold").
+  hide returning plays (ADR 0029, "What would have to hold").
 - **Public datasets.** UnmixDB is downloaded (session 90) and its open
   half measured (session 97, 0400-0403: no confident wrong entry; the
   ladder finds 66% of whole plays, the invariant engine 78%). Its kept

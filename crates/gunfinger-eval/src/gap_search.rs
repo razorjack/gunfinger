@@ -4,7 +4,7 @@
 //! ADR 0023) are searched again on other rungs only, and the detections of
 //! both searches are joined (`GapJoin`: by hits through the search's last
 //! suppression, session 84's join, or confident detections first, the join
-//! of `identify --playback gaps`, ADR 0028). Every detection keeps its own
+//! of `identify --playback gaps`, ADR 0029). Every detection keeps its own
 //! evidence and so meets the same confidence rule.
 
 use gunfinger_core::gap_search::{GapJoin, over_gaps};

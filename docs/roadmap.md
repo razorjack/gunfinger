@@ -118,7 +118,7 @@ Each session takes the first item it can do without a pending decision.
    its registration: 0.56-0.58 times both ladders' CPU on the
    development scans, the same answers, 97 and 94 of 109 key-locked
    plays in generated mixes against 99 (decisions queue item 9).
-   *Session 144 (0860-0864, ADR 0028 proposed):* in the product as
+   *Session 144 (0860-0864, ADR 0029 proposed):* in the product as
    `identify --playback gaps`, off by default, the join ordering
    confident detections first; every bar of 0293 holds with the
    product's code on a fresh seed (110 and 109 of 117 key-locked plays

@@ -126,7 +126,7 @@ enum Command {
         /// `both`, but key lock only where the turntable search finds no
         /// confident track, at little more than the turntable search's
         /// cost when it finds most of a mix; it misses a key-locked track
-        /// that plays under a confident one (ADR 0028, proposed)
+        /// that plays under a confident one (ADR 0029, proposed)
         /// [default: `playback` in the configuration file, else both].
         #[arg(long, value_enum)]
         playback: Option<PlaybackChoice>,
