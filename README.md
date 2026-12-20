@@ -197,8 +197,12 @@ search has a confident play of the same file within 90 s; a track the
 first search finds confidently is listed exactly as without the option,
 and the matches of the two searches are never added together. Without a
 new entry the output is the same as without the option, apart from the
-search settings a JSON report records (`search.second_grid`). It about
-doubles the search time. `--under` still searches under each confident track
+search settings a JSON report records (`search.second_grid`). The two
+searches share the analysis of the audio and the lookups in the index,
+so the option adds about 10% to the search time with a library of a few
+hundred files and about 80% with one of 40,000, where making each
+window's matches into lines takes most of the time (one 56-minute mix,
+4 threads). `--under` still searches under each confident track
 with the windows unshifted.
 
 `--format` (`-f`) also takes:

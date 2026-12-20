@@ -195,20 +195,10 @@ standard output (or of each saved report), no tolerance.
 
 ## Running now
 
-- Done: renders (23:05-23:11), `checks.sh` (I1, T1, T2, I2; 23:11-23:48).
-- 23:49 `work/s139/i3.sh` (tmux `s139-i3`), then `work/s139/regress.sh`
-  (tmux `s139-regress`), then `work/s139/t3.sh` (tmux `s139-t3`). Logs
-  in `work/s139/logs/` (`queue.log` lists starts and ends); comparisons
-  by `work/s139/compare.sh`, timings by `work/s139/timing.py`.
-
-## Registration added after T2 (before T3 runs)
-
-- T2 gave the new build 2.7% more search time than the start build with
-  the option off (means of two runs each, 58.1 s against 56.6 s), while
-  the machine's load rose during the sequence. T3, to tell the two
-  apart: the option off only, Stakka at NAS scale, `--jobs 4`, start a a
-  start start a a start (`work/s139/t3.sh`, after the regressions).
-  Reported as measured, beside the load; no bar.
+- Nothing. Everything ran to its exit line: renders, `checks.sh`, `i3.sh`,
+  `t4.sh`, `regress2.sh` (the regressions; `regress.sh` was replaced by
+  it at 00:52 so that `regress-262` could run beside T4 with 6 jobs),
+  `t5.sh`. Results in 0811 and 0812 and the notes "Session 139".
 
 ## Registration added at 00:05 (T4 replaces T3, before either runs)
 

@@ -168,8 +168,10 @@ enum Command {
         /// one set of windows; the shifted set gives many of them their
         /// third. A track the first search finds confidently is listed as
         /// without the option, and the matches of the two searches are
-        /// never added together. About doubles the search time (ADR 0027,
-        /// proposed; off by default).
+        /// never added together. The second search shares the first one's
+        /// analysis of the audio: it adds about a tenth to the search time
+        /// with a few hundred library files and about four fifths with
+        /// 40,000 (ADR 0027, proposed; off by default).
         #[arg(long)]
         shifted_windows: bool,
     },

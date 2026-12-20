@@ -160,6 +160,7 @@ that holds it.
 - "Session 134" (2026-12-17): the second grid's cost in related versions named is small (ladder 105 to 109 of 419), and matched under that cost a lower threshold (187 hits) finds 1 more of 900 brief plays where the grid finds 141 (registered, favours the grid); no lower level buys more. `this file`
 - "Session 135" (2026-12-17): the strongest stranger on 3,000 new absent recordings for both engines and their second grids: no room for a second ladder level near 131-160; the ladder's strongest apparently unrelated file at 216-230 hits, R's rule crossed once. `this file`
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
+- "Session 139" (2026-12-19): `--shifted-windows` with one first pass for both grids, every report checked unchanged; the option costs 1.11 times the search at 262 tracks and 1.80 at NAS scale (2.0 before). `this file`
 
 ## Session 70
 
@@ -7916,3 +7917,88 @@ experiments 0780-0783, ADR 0027 (proposed, not decided).
    default could change is 0763's steps 2 and 3 (0783 drafts 2(b)).
 5. Possible optimisation, not built: share the first pass's analysis
    between the grids (one STFT per rung and block, two window loops).
+
+## Session 139
+
+2026-12-19, branch `s139-shifted-windows-cost` (from `base-2026-12-19`:
+master with `s136-product-second-grid`). Brief `docs/brief-139.md`,
+checklist `docs/session-139-checklist.md`, experiments 0810-0812, ADR
+0027's "Cost" rewritten. A product session: the cost of `identify
+--shifted-windows`.
+
+### What was built
+
+- Core (`search.rs`, `search/lines.rs`): one first pass for any number
+  of grids, as a const generic (`lines::on_ladder::<GRIDS>`,
+  `in_blocks`, `in_windows`, `Search::first_passes`). Each block and
+  rung is analysed once over the frames every grid's windows need, each
+  pair hash looked up once, its postings kept in each grid's own
+  `WindowHits`; lines, `distinct`, chains, the second pass and
+  suppression per grid as before. `search_both_grids_with_progress`
+  calls it with both grids; `merged_grids` is unchanged. The default
+  search is the same code with one grid.
+- CLI: `--shifted-windows`'s help (and so the man page) and the README
+  say what it costs now. Nothing in `gunfinger-eval` changed (its
+  `--ladder-grid-shifted` still runs two separate searches).
+- Tests: the two grids searched together find the lines of each alone
+  (several block sizes, adjacent key-locked rungs of one hop); the
+  search on both grids equals the two searches merged.
+- Review: Codex `gpt-6.2-sol` (high), once before the code commit
+  (`38a7a7f`): no output or merge defect; two test gaps and a comment
+  taken; progress reporting left as is (brief, "Decisions and
+  review"). The numbers review (Codex `gpt-6.2-sol`, high) of 0810-0812,
+  the ADR, README, help, queue and roadmap lines found no wrong number;
+  its findings on scope (identity on the outputs checked, `--jobs`
+  differing in part of I3, the I2 row mixing two kinds of comparison),
+  on 0810's denominators and on how much of the NAS time is grouping
+  were taken. It ran before T4, T5 and I4, whose figures were checked
+  here against `timing-t4.json` and the logs. No fallback model was
+  needed.
+
+### Results (0810-0812)
+
+- Where the time goes (0810, a scratch build with counters, Stakka,
+  4 jobs): at 262 tracks the STFT and peaks are 89% of a grid's search;
+  at NAS scale making each window's lines is 77% (grouping about 1.8
+  million hits per window and rung by file), the STFT 19%, the second
+  pass 3%. Shared between the grids: STFT, peaks, pair hashes, posting
+  lists (91% and 20%).
+- Identity (0811): I1 18 of 18 files, I2 10 of 10 reports, I3 625 of
+  625 reports on and 625 of 625 off (the option changes 196 of these
+  625 reports against off, so the merge is exercised), I4: both regressions with `s139-a`, `--strict`, every report equal to its baseline's apart from timing (`logs/regress-262.log`, `regress-nas.log`).
+- Cost (0812): under the earlier load (T1, T2, 23:22-23:37, load
+  average 10-15) the option costs 1.11 times the search at 262 tracks
+  (2.01 before) and 1.80 at NAS scale (2.00 before); peak memory +0.1
+  GiB at NAS scale. After the machine was freed at 00:05 (T4, load
+  average 35-42 on 32 threads) 262 tracks gave 1.14 against 2.15, while
+  at NAS scale the series drifted by more than the change (1.87 against
+  1.91). T5: the default search costs the same CPU in both builds
+  (100.05 s against 99.98 s, 12 alternated runs).
+
+### Handoff
+
+1. Builds: `work/bin/s139-start` (`ce14e84`, `gunfinger`
+   `a66799e0...`), `work/bin/s139-a` (`38a7a7f`, `gunfinger`
+   `11a719df...`, `gunfinger-eval` `dba07d16...`). The scratch probe
+   builds (`work/s139/gunfinger-probe*`, `probe*.patch`) are not
+   products; the patches are kept for a later measurement.
+2. Stores, indexes, clusters and the NAS were only read. Saved indexes
+   that `identify` built went to `work/s139/cache` and were deleted at
+   the end, with the panel's renders (`work/s139/panel/nas-panel`).
+3. Data under `work/s139/`: `probe/`, `pre262/`, `i1/`, `i2/`,
+   `t-262/`, `t-nas/`, `t4-262/`, `t4-nas/`, `i3/` (the subset's lists,
+   `subset.json` and the saved reports of both builds, on and off);
+   scripts `checks.sh`, `i3.sh`, `t4.sh`, `regress.sh`, `render.sh`,
+   `compare.sh`, `timing.py`; logs in `logs/` (`logs/failed/`: I3's
+   first start and the regression stopped at 23:48, brief D3).
+4. Not changed: `gunfinger-eval` (its `--ladder-grid-shifted` still runs
+   two separate searches, so the harness's panel runs cost what they
+   did); the merge rule; every default.
+5. For a later session: the further saving at NAS scale is grouping the
+   hits once for both grids (ADR 0027, "Cost"; brief 139, "Not chosen
+   tonight (B)"); 0810's counters say it could share another 119 of
+   163 thread seconds of a grid's lines. The progress line with the
+   option counts the shared first pass only.
+6. For the user (decisions queue item 1, updated): the option now costs
+   1.11 times the search with 262 tracks and 1.80 at NAS scale (one mix,
+   the lighter load), every report checked unchanged.

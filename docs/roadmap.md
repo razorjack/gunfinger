@@ -772,7 +772,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   absent arm and one unresolved pair on seen recordings (0712); B(15)
   read as 240 hits over a 15 s query span accepts 599 against its 777. Next
   for it: the fair shared-material test on the shared panels'
-  development halves (decisions queue item 1).
+  development halves (decisions queue item 1). Session 139: the
+  product's two grids (`identify --shifted-windows`) share one first
+  pass with every report checked unchanged; the option costs 1.11 times
+  the search at 262 tracks and 1.80 at NAS scale (2.0 before; one mix
+  at 4 jobs, the NAS figure under the lighter of two loads; 0810-0812);
+  a further saving would group each window's hits once for both grids
+  (ADR 0027, "Cost").
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed

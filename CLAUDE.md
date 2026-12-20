@@ -48,7 +48,10 @@ anything else:
 10. for the confidence rule's window condition and per-second scoring:
    the roadmap's "A minimum span instead of 3 windows", session 27's
    experiments (0136-0142) and session 29's fair test (0146-0148; the
-   variant worktree `s29-span`, never merged)
+   variant worktree `s29-span`, never merged); for the cost of
+   `identify --shifted-windows`, session 139's (`docs/brief-139.md`,
+   `docs/session-139-checklist.md`, experiments 0810-0812: one first
+   pass for both grids)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)
