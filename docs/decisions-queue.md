@@ -1012,7 +1012,7 @@ evidence of sessions 27-155 and every earlier recommendation, is in
   0970-0971); item 1 keeps what is still open.
 - **2026-12-20: the evidence bundle's public part is released; the
   private timed hits wait (item 21).** The part built from UnmixDB's
-  open half alone (`work/release/2026-12-20-b-public/`, 9.4 MB: the 702
+  open half alone (`work/release/2026-12-20-b-public/`, 9.7 MB: the 702
   generated plays of 0851 in both arms, with their candidates and timed
   hits; no audio, no fingerprint, nothing from the private collection)
   may be published with the website. Whether the private queries' timed
