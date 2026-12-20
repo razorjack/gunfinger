@@ -1157,7 +1157,7 @@ pub fn speed(
     let span = Span::new(start_seconds, seconds, &reference.profile);
     let view = reference_view(&whole.samples, &reference, span);
     let made = Made {
-        command: std::env::args().collect::<Vec<_>>().join(" "),
+        command: command_line(),
         source_file: name.clone(),
         ladder_profile: ladder.id(),
         ladder_hash_design: gunfinger_core::hash::design(),
@@ -1334,6 +1334,18 @@ pub fn grid(
     }
     fs::remove_file(scratch).map_err(|error| error.to_string())?;
     crate::ladder_evidence::finish()
+}
+
+/// The command line with every path reduced to its file name, so that no
+/// local directory is written.
+fn command_line() -> String {
+    std::env::args()
+        .map(|arg| match arg.rsplit_once('/') {
+            Some((_, name)) => name.to_owned(),
+            None => arg,
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 fn write_json(path: &PathBuf, value: &impl Serialize) -> Result<(), String> {
