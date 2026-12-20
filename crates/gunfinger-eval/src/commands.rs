@@ -577,12 +577,12 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
                 }
             )
         );
-        let ladder_shared = matches!(command, Command::Shared(_))
+        let ladder_shared = matches!(command, Command::Shared(_) | Command::Grid(_))
             && !invariant
             && harness.search.matching.front_end == FrontEnd::Downmix;
         if !ladder_panel && !ladder_shared {
             return Err(String::from(
-                "--ladder-second-grid needs invariant-nas panel or pieces with --ladder-index, or shared with the ladder and the downmix front end",
+                "--ladder-second-grid needs invariant-nas panel or pieces with --ladder-index, or shared or grid with the ladder and the downmix front end",
             ));
         }
         if harness.search.ladder_lines == harness.search.ladder_second_grid {
@@ -1299,6 +1299,46 @@ mod tests {
                 ]
                 .concat()
             )
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn grid_takes_the_ladders_shifted_grid_and_shared_its_silence_offsets() {
+        let shifted = [
+            "--ladder-second-grid",
+            "grid.jsonl",
+            "--ladder-grid-shifted",
+        ];
+        assert_eq!(checked(&[&shifted[..], &["grid"]].concat()), Ok(()));
+        assert!(
+            checked(&[&["--engine", "invariant"], &shifted[..], &["grid"]].concat())
+                .is_err_and(|message| message.contains("--ladder-second-grid needs"))
+        );
+        assert!(
+            checked(&[&shifted[..], &["sweep"]].concat())
+                .is_err_and(|message| message.contains("--ladder-second-grid needs"))
+        );
+        let one = ["--only-index", "everything"];
+        assert_eq!(
+            checked(
+                &[
+                    &shifted[..],
+                    &["shared", "plan.json", "--silence-offsets"],
+                    &one
+                ]
+                .concat()
+            ),
+            Ok(())
+        );
+        assert!(
+            Cli::try_parse_from([
+                "gunfinger-eval",
+                "shared",
+                "plan.json",
+                "--silence-offsets",
+                "--harmonic"
+            ])
             .is_err()
         );
     }

@@ -51,7 +51,11 @@ anything else:
    variant worktree `s29-span`, never merged); session 137's window
    rules replayed on fixed evidence (`docs/brief-137.md`,
    `docs/session-137-checklist.md`, experiments 0790 and up;
-   `--ladder-evidence`, `scripts/analysis/window_rules.py`)
+   `--ladder-evidence`, `scripts/analysis/window_rules.py`); session 142's
+   (`docs/brief-142.md`, `docs/session-142-checklist.md`, experiments
+   0830 and up: 0148's offsets rebuilt as `shared --silence-offsets`,
+   with `identify --shifted-windows`, and 0285's grid under library
+   changes; `scripts/analysis/shifted_safety.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)
@@ -235,10 +239,14 @@ anything else:
    downloaded the five (`docs/brief-140.md`, `docs/session-140-checklist.md`,
    experiments 0820-0822; the manifest
    `docs/experiments/data/0820-public-mixes-manifest.tsv`; the files in
-   `work/datasets/public-mixes/`, its README first). Session 141 read
+   `work/datasets/public-mixes/`, its README first).
+   For the evidence bundle and the offline check of published tables:
+   `docs/publication/` (README, `evidence-schema.md`), session 143's
+   `docs/brief-143.md` and experiments 0840 and up
+   (`scripts/analysis/evidence_bundle.py`). Session 141 read
    the window effect on plays generated from UnmixDB's open half, which
    anyone can regenerate (`docs/brief-141.md`,
    `docs/session-141-checklist.md`, experiments 0850 and up;
    `scripts/analysis/unmixdb_window_plays.py`, `unmixdb_window_score.py`
    and `unmixdb_transfer.py`; the recipe
-   `docs/publication/unmixdb-window-test.md`)
+   `docs/publication/unmixdb-window-test.md`).

@@ -1719,3 +1719,38 @@ times, decisions and links are in 0821. The roles decided on
 2026-12-20 are recorded in 0822 with an estimate of the annotation
 work. Nothing was decoded, fingerprinted or searched. Experiments
 0820-0822; brief `docs/brief-140.md`; notes "Session 140".
+
+## 2026-12-20: session 143, one evidence format and an offline check
+
+Brief `docs/brief-143.md`, checklist `docs/session-143-checklist.md`,
+notes "Session 143"; experiments 0840-0843; `docs/publication/`.
+Saved reports only, nothing searched; `scripts/analysis/evidence_bundle.py`.
+
+- Inventory of the saved evidence behind the two publishable findings,
+  and what was never saved (0840).
+- Schema `gunfinger-evidence/1`: material, opportunity (every saved
+  candidate at or above the run's floor, per query and search) and timed evidence, with keyed opaque
+  identifiers and a validator that refuses paths and titles.
+- `evidence_bundle.py check` passes 241 of 241 comparisons with the
+  published values of 0712, 0742, 0760-0762 and 0802-0803, from the bundle
+  alone (0841); a three-grid rule scored on session 137's timed hits finds
+  820 of 900 seen brief plays against 778 for two grids, at the same cost
+  of 106 related versions named of 419 (0842; seen, not registered).
+- The bundle (56.1 MB) is not released: experiment texts name recordings
+  beside exact hit counts, which labels identifiers (0843; decisions
+  queue item 21).
+
+## 2026-12-20: session 142, the shifted windows on shared material and under library changes
+
+Product session on the branch `s142-shifted-windows-safety` (from
+`base-2026-12-19`). Session 29's shared-passage test at every grid
+offset, lost with the Mac, is rebuilt as `shared --silence-offsets` and
+reproduces 0148 at 262 tracks (169 wrong answers against 168; 0830).
+Registered in 0831, then run with `identify --shifted-windows`: on the
+first shared panel 179 wrong answers, all 10 added related versions
+already named at other offsets of the same passages, no new passage,
+pair or unrelated file, and 47 more true plays (0832); on 0285's grid
+no confident answer flips when unrelated files are added or removed,
+with or without the option (0833). By the rule fixed beforehand the
+recommendation for decisions queue item 1 is to merge the option,
+off by default (0834; ADR 0027 updated). Seen material only.

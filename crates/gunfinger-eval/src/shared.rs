@@ -26,6 +26,11 @@
 //!   bass kill, and `damaged`, robust's combined damage from the
 //!   passage's start at 3% fast (only when the plan names a partner).
 //!
+//! With `--silence-offsets` (brief 142, rebuilding experiment 0146's
+//! queries) a scenario's only queries are its `alone` cuts, each after 0,
+//! 1, ..., 9 s of digital silence (`silence-led`), so that the passage
+//! starts at every offset of the 10 s window grid.
+//!
 //! Each runs against three indexes: everything; the played recording left
 //! out (its duplicate cluster and the plan's other files of it), the
 //! related file kept; and, as a positive control, the played file alone
@@ -86,6 +91,8 @@ const BASS_KILL_FILTER: &str = "highpass=f=250,highpass=f=250";
 /// The speed of the `damaged` query, so that the harmonic view's render
 /// at a detection's speed is exercised.
 const DAMAGED_SPEED: f64 = 1.03;
+/// With `--silence-offsets`: the leads of silence, 0 to 9 s.
+const SILENCE_OFFSETS: u32 = 10;
 
 /// Whether detections are also measured in the harmonic view, with the
 /// queries that only it needs.
@@ -216,6 +223,10 @@ pub enum Kind {
     Break,
     Killed,
     Damaged,
+    /// An `alone` cut after digital silence: `seconds` less
+    /// `source_seconds` of zeros, then the passage.
+    #[serde(rename = "silence-led")]
+    SilenceLed,
 }
 
 impl Kind {
@@ -271,6 +282,8 @@ pub struct Options<'a> {
     pub rarity: bool,
     /// Search under this index only (`--only-index`).
     pub only_index: Option<&'a str>,
+    /// Make only the silence-led `alone` cuts (`--silence-offsets`).
+    pub silence_offsets: bool,
 }
 
 /// The names `indexes` gives.
@@ -306,7 +319,11 @@ pub fn run(
     };
     let mut results = Vec::new();
     for scenario in &plan.scenarios {
-        let queries = queries(scenario, plan.blend_partner.is_some(), options.views);
+        let queries = if options.silence_offsets {
+            silence_led(scenario)
+        } else {
+            queries(scenario, plan.blend_partner.is_some(), options.views)
+        };
         let rendered = render_each(roots, scenario, &queries, plan.blend_partner.as_ref(), dir);
         let roles = Roles {
             played: recording(clusters, &scenario.played, &scenario.played_recording),
@@ -530,6 +547,30 @@ pub(crate) fn recording(clusters: &Clusters, file: &str, also: &[String]) -> BTr
     files
 }
 
+/// The `alone` cuts, each after every lead of silence in
+/// `SILENCE_OFFSETS`, named `<scenario>-silence-<lead>s-alone-<cut>s`.
+fn silence_led(scenario: &Scenario) -> Vec<Query> {
+    let mut out = Vec::new();
+    for cut in queries(scenario, false, Views::Off)
+        .into_iter()
+        .filter(|query| query.kind == Kind::Alone)
+    {
+        for lead in 0..SILENCE_OFFSETS {
+            out.push(Query {
+                kind: Kind::SilenceLed,
+                name: format!(
+                    "{}-silence-{lead}s-alone-{:.0}s",
+                    scenario.name, cut.seconds
+                ),
+                start_seconds: cut.start_seconds,
+                source_seconds: cut.seconds,
+                seconds: f64::from(lead) + cut.seconds,
+            });
+        }
+    }
+    out
+}
+
 fn queries(scenario: &Scenario, with_partner: bool, views: Views) -> Vec<Query> {
     let start = scenario.passage_start_seconds;
     let passage = scenario.passage_end_seconds - start;
@@ -722,6 +763,21 @@ fn render_query(
             )?;
             encode(&samples, None, Encoding::Mp3(128), path)
         }
+        Kind::SilenceLed => {
+            let samples = render_samples(
+                source,
+                query.start_seconds,
+                query.source_seconds,
+                native,
+                None,
+            )?;
+            encode(
+                &silence_before(&samples, query.seconds - query.source_seconds),
+                None,
+                Encoding::Mp3(128),
+                path,
+            )
+        }
         Kind::Damaged => {
             let partner = partner.ok_or("a damaged query needs the plan's blend_partner")?;
             render_combined(
@@ -753,6 +809,12 @@ fn render_query(
             )
         }
     }
+}
+
+/// `samples` at `RENDER_RATE` after `seconds` of digital silence.
+fn silence_before(samples: &[f32], seconds: f64) -> Vec<f32> {
+    let lead = (seconds * f64::from(RENDER_RATE)).round() as usize;
+    crate::ladder_grid::led(samples, lead)
 }
 
 /// `piece` repeated end to end for `times` its length.
@@ -978,6 +1040,33 @@ mod tests {
 
         assert_eq!(names.len(), queries.len());
         assert_eq!(queries.len(), 3 + 3 + 3 + 3 + 2 + 1 + 2);
+    }
+
+    #[test]
+    fn silence_leads_each_alone_cut_at_every_offset_of_the_window_grid() {
+        let queries = silence_led(&scenario(18.0));
+
+        assert_eq!(queries.len(), 2 * 10);
+        assert!(queries.iter().all(|query| query.kind == Kind::SilenceLed));
+        let names: BTreeSet<&str> = queries.iter().map(|query| query.name.as_str()).collect();
+        assert_eq!(names.len(), queries.len());
+        let cut = |name: &str| {
+            let query = queries.iter().find(|query| query.name == name).unwrap();
+            (query.start_seconds, query.source_seconds, query.seconds)
+        };
+        assert_eq!(cut("x-silence-0s-alone-10s"), (100.0, 10.0, 10.0));
+        assert_eq!(cut("x-silence-9s-alone-10s"), (100.0, 10.0, 19.0));
+        assert_eq!(cut("x-silence-3s-alone-18s"), (100.0, 18.0, 21.0));
+    }
+
+    #[test]
+    fn the_silence_comes_before_the_passage() {
+        let samples = [0.5_f32, -0.5];
+
+        let out = silence_before(&samples, 2.0 / f64::from(RENDER_RATE));
+
+        assert_eq!(out, [0.0, 0.0, 0.5, -0.5]);
+        assert_eq!(silence_before(&samples, 0.0), samples);
     }
 
     #[test]

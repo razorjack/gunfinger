@@ -113,6 +113,26 @@ external review (`docs/research/2026-11-05-external-review.md`).
   twice as long (28-32 s more per hour of mix, indicative). To decide:
   whether the option is merged, still off by default. The registered
   panel before a default could change is drafted there (0783).
+- **Wrong versions at every grid offset, and stability (session 142,
+  0830-0834, registered in 0831; seen material at 262 tracks).** Session
+  29's shared-passage test rebuilt (today's rule: 169 wrong answers of
+  1,120 results, 0148 had 168). With the option: 179 result-file pairs
+  (results with a wrong file 149 to 159), all 10 added are
+  related versions in passages today's rule already gets wrong at other
+  offsets, mostly where a 20 s passage starts on a window border; no new
+  passage, file or recording pair, nothing unrelated; the second panel
+  stays at 0; on the same queries the played recording is found in 47
+  more results, none lost. On
+  0285's grid, adding 399 unrelated records and removing 100 flips no
+  confident answer with or without the option (0 of 640 short-play
+  queries each); the plays it adds hold 357 hits or more, so the test
+  says nothing about plays decided near 240.
+  **Recommendation (session 142, by the rule fixed in 0831): merge
+  opt-in**, off by default, optionally with a line in the help text
+  that it names a related version at a few more starting positions of
+  a shared passage. Missing before a default could change: ADR 0027's
+  list (validation halves, 0783's NAS panel, real mixes, NAS-scale
+  repeats, both regressions with the option on).
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 
@@ -909,6 +929,37 @@ external review (`docs/research/2026-11-05-external-review.md`).
   excerpts only, and short plays are served by item 1's second grid,
   not by a lower level. Run the registered test only if answers for
   plays of about 30 s become a goal.
+
+### 21. Releasing the evidence bundle (since 2026-12-20)
+
+- **Question.** Whether to release the evidence bundle of session 143
+  (`work/release/2026-12-20/`, 56.1 MB, schema `gunfinger-evidence/1`,
+  `docs/publication/`) with the website or a paper, and in which form.
+  From it, `evidence_bundle.py check` regenerates every published value
+  of 0712, 0742, 0760-0762 and 0802-0803 that it covers (0841); no audio,
+  peak, hash, title or path is in it.
+- **What it discloses** (0843). That files are versions of one track
+  (clusters, families, the classes), by design; a lower bound on the
+  collection (33,922 distinct candidate files of the NAS panels) and the
+  share of duplicates among the files observed; nothing that names a recording without the key.
+  **But** the committed experiment files name recordings beside their
+  exact hit counts (for example 0742's Technical Itch - Relic at 639
+  hits); a reader holding both can label those identifiers and follow
+  them through every other query of the bundle.
+- **Options.** (a) Release the bundle only with a public text that names
+  no private recording with a strength (the website's pages, not the
+  repository's history). (b) Release beside the repository and accept
+  the disclosure for the named recordings, which the texts already
+  disclose as being in the collection. (c) Drop the named recordings'
+  queries and candidates, which breaks the counts that include them.
+  Separately: release every candidate of the NAS runs (569,643) or only those at
+  or above the floors the published curves need.
+- **Conditions in any case.** The key in `work/s143/bundle-key.txt` stays
+  private (a leaked key lets anyone test identifiers against guessed
+  paths). A later bundle whose queries are public audio searched against
+  the private collection carries timed hits only for public candidates.
+- **Recommendation.** Option (a) for the website; decide (b) or (c)
+  before a paper's supplementary material.
 
 ## Decided
 

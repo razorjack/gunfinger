@@ -162,6 +162,8 @@ that holds it.
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
 - "Session 138" (2026-12-19): risk curves for both engines, rules chosen on development recordings and read on others; at the most lenient budget the ladder leads at 30 s and the engines tie at 60 s; by condition R leads under rides (and heavy noise at strict budgets); a blind 58-question pack of strongest wrong names. `this file`
 - "Session 140" (2026-12-20): five public mixes and their source tracks downloaded with a manifest (4 of 5 mixes, 78 of 79 located tracks); nothing decoded or searched; licences, rights questions and the decided roles. `this file`
+- "Session 143" (2026-12-20): one evidence format for publication and an offline check; 241 of 241 comparisons with the published values of 0712, 0742, 0760-0762 and 0802-0803 pass on a bundle without audio, names or paths; release left to the user. `this file`
+- "Session 142" (2026-12-20): the shifted windows on the shared passages at every grid offset (169 to 179 wrong answers of 1,120 results, all related versions already named at other offsets, no new passage or pair) and under 0285's library changes (no flip); recommended: merge opt-in. `this file`
 
 ## Session 70
 
@@ -8037,3 +8039,121 @@ experiments 0820-0822.
    count of frame headers); a later session that may decode the
    development files can compare those durations with decoded lengths.
 
+## Session 143
+
+2026-12-20, branch `s143-evidence-bundle` (from `night-2026-12-19`).
+Brief `docs/brief-143.md`, checklist `docs/session-143-checklist.md`;
+experiments 0840-0843; `docs/publication/` (README and the schema).
+Nothing searched, rendered or read from the NAS; no crate changed.
+
+**Handoff.**
+- Code: `scripts/analysis/evidence_bundle.py` (`export`, `check`, `rule`)
+  and `test_evidence_bundle.py` (34 tests). `export` needs the main
+  checkout's `work/`; `check` and `rule` need the bundle and the standard
+  library only.
+- The bundle: `work/release/2026-12-20/` (untracked, not released),
+  manifest SHA-256 `9878b04499b408da7030ec6ccad1abb374a349eec3fc2292d0d24f0a99b51f12`;
+  22,749 queries, 55,574 searches, 580,026 candidates, 6,650 timed
+  candidates (session 137's seen panel and shared queries); 56.1 MB. The
+  check's output `work/s143/check.txt`, `check.json` (`184b4b7b...`); the
+  second rule `work/s143/rule.json` (`b7514404...`); the mutation run
+  `work/s143/mutation.txt`.
+- **The key**: `work/s143/bundle-key.txt` (mode 0600). Never commit,
+  copy into a bundle or release it; a later export must use the same key
+  for its identifiers to join this bundle's. `export` refuses a key inside
+  its output directory or readable by others.
+- Reviews: code and schema by Codex `gpt-6.2-sol` (high), 12 findings,
+  all taken (brief, D8); the experiment files' numbers by the same model
+  (below).
+
+**Findings that no experiment holds.**
+- The scorers' loaders agree with each other where they overlap: on
+  0712's panel R's first grid from the chains equals the report's
+  detections on all 2,100 queries, and `grid_cost.py`'s group (d) equals
+  `risk_curves.py`'s f, d1 and d2 on every detection.
+- Session 137's seen re-render of 0712's panel gives the ladder 636 brief
+  plays on the first grid, as 0712's original renders; the product's
+  shifted windows give 776, as 0781 on session 136's re-renders of the same panel (0712's harness grid on the original renders: 777).
+
+**Requests to the harness** (no crate was changed tonight): write each
+render's play onset (`play_onset_seconds`) and each ladder detection's
+span into the NAS panel reports; save timed hits (`--ladder-evidence`) on
+every panel that a publication cites, so a window rule can be scored on
+it; for R, save hits per window on every run (the T3 clause can be
+replayed only from them).
+
+**Open.** Queue item 21 (releasing the bundle). The bundle does not yet
+cover 0741's answer tables, 0802's intervals and readings by condition,
+0703-0705, 0710, 0713, or session 137's fresh panel.
+
+## Session 142
+
+2026-12-20, branch `s142-shifted-windows-safety` (from `base-2026-12-19`,
+which holds session 136's unmerged `identify --shifted-windows`). Brief
+`docs/brief-142.md`, checklist `docs/session-142-checklist.md`,
+experiments 0830-0834 (registration 0831, commit `255f4f54`). The core
+and the product crate are unchanged; defaults unchanged.
+
+### What changed
+
+- Harness, opt-in: `shared --silence-offsets` (each `alone` cut after
+  0-9 s of digital silence, `<scenario>-silence-<o>s-alone-<L>s`,
+  rebuilt from 0146's description; session 29's code was on the Mac and
+  is lost); `grid` takes `--ladder-second-grid PATH --ladder-grid-shifted`
+  through `mixes::search_rendered` (no work while the option is off;
+  `ladder_grid::recording`).
+- `scripts/analysis/shifted_safety.py` (`shared`, `first`, `grid`,
+  `adviser`) with `test_shifted_safety.py`.
+
+### Results
+
+- 0830: the rebuilt queries reproduce 0148 at 262 tracks plus the 109
+  files the panels name: 169 wrong answers (0148: 168) and 388 + 286
+  true plays (388 + 287); each difference is one detection within 35
+  hits of the rule.
+- 0832: with the option 179 wrong result-file pairs; the 10 added are related
+  versions in passages already wrong at other offsets; 47 more true
+  plays; 0831's bars hold. The adviser's arithmetic gave 182 (+13).
+- 0833: 0 flips of 640 short-play queries for both systems in each
+  comparison (added 399 records; removed 100); the option's added plays
+  hold 357 hits or more.
+- 0834: merge opt-in, by the rule fixed in 0831.
+
+### Decided this session, open to change
+
+- 262 tracks with `work/s85/stores/other` in place of 0148's NAS-scale
+  index (the session's file allowed no NAS-scale run); the passages and
+  results match 0148 in number.
+- Every run used this branch's builds (`s142-a` for the reproduction,
+  `s142-b` for every registered run), whose core and product crates are
+  the base's; first grids checked against 0830 and session 81's report
+  (equal).
+- Review 1 (Codex `gpt-6.2-sol`, high) on the code and the
+  registration; its findings taken but one (rounded cut names that
+  could collide for passages just over 20 or 30 s: none in the panels).
+  The numbers review (Codex `gpt-6.2-sol`, high) confirmed the counts
+  and the reading; its corrections (record count, Ignorance's hits,
+  wall times, units, 399 records) are taken.
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s142-b/` (the code of `255f4f54`, `gunfinger-eval`
+   `ece18ce5b78ea5ff...`) for every scored run; `s142-a` (pre-review,
+   the reproduction only).
+2. Data in `work/s142/`: the shared renders (about 275 MiB, kept) and the
+   reproduction `ws/`, shifted runs `wr-*/`, grid reports `wg/` (its
+   renders and every saved index deleted), lines `lines/`, scores
+   `scoring/`, queues `repro.sh`, `shifted.sh`, `grid.sh`, `score.sh`,
+   `score-grid.sh`, `regress.sh`, logs `logs/`. `s142-a`'s binary is
+   deleted (its diff and commit are kept beside).
+3. Regression: `regress listening-2026-12-15-linux --strict` with
+   `s142-b` under the lock: every report equal to its baseline's apart
+   from timing (720 of 720 sweep queries identical; 9:39 wall clock,
+   `work/s142/logs/regress-262.log`).
+4. For the user (decisions queue item 1): recommendation merge opt-in;
+   not yet run: the shared panels' validation halves, 0783's NAS panel,
+   NAS-scale repeats of 0832 and 0833, real mixes, both regressions with
+   the option on.
+5. No new confident group (d) pair: every wrong answer added is a
+   documented relation of the panels (roles `version` and `related`);
+   nothing needs listening.
