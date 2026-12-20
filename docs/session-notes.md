@@ -168,7 +168,7 @@ that holds it.
 - "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
 - "Session 141" (2026-12-20): the window effect on 702 plays generated from UnmixDB's open half, regenerated bit for bit; the second grid +13.7 points, placement 69% of today's misses in the replay, V3 at 200 ahead by 12.5, nothing named with the target held out; 0705 at 0741's points. `this file`
 - "Session 145" (2026-12-20): both engines on the two development public mixes: 31 of 33 positions found in order by every system at a public index, none lost and no collection file named with the NAS collection around; what the mixes contain; proposed times, unchecked. `this file`
-- "Session 148" (2026-12-20): rules of one search for short plays (`identify --window-rule`): `shifted`, the second grid's decision without its second search, passes the shared-material bars (175 wrong pairs against 179) with the same plays and no added search time; `two-windows` and `overlapping` find a quarter more short plays but fail them; V3 at 200 names strangers on 6 of 3,000 absent recordings; recommended: `shifted` in place of `--shifted-windows`. `this file`
+- "Session 148" (2026-12-20): rules of one search for short plays (`identify --window-rule`): `shifted`, the second grid's decision without its second search, passes the shared-material bars (175 wrong pairs against 179) with as many plays and no added search time; `two-windows` and `overlapping` find a quarter more of the fresh short plays but fail them; V3 at 200 names strangers on 6 of 3,000 absent recordings; recommended: `shifted` in place of `--shifted-windows`. `this file`
 
 ## Session 70
 
@@ -8508,7 +8508,8 @@ indicative (shared machine).
   fails), `2d7cd283` (`--window-rule`, amendment 0904, review 3; 0902),
   then the results and this handoff.
 - **Builds** (`work/bin/`): `s148-base` (`e64e1ced`), `s148-a`
-  (`e92bb4de`), `s148-b` (`2d7cd283`); each with `commit.txt`.
+  (`e92bb4de`), `s148-b` (`2d7cd283`); `commit.txt` holds the commit
+  (and for a and b the binaries' SHA-256).
 - **Reviews.** Codex `gpt-6.2-sol` (high): review 1 (the option), review
   2 (scorer and registration), review 3 (the three rules: the harness's
   value names, V3 above 240 dropping today's detections, the product

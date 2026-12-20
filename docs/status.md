@@ -1829,7 +1829,8 @@ names files beyond today's rule on 6 of 3,000 absent recordings (0903).
 `shifted`, the second grid's decision on one search's hits, passes the
 shared-material bars (175 wrong pairs against the second grid's 179),
 finds the second grid's plays and adds no measurable search time;
-`two-windows` and `overlapping` (242) find a quarter more short plays
+`two-windows` and `overlapping` (242) find a quarter more of the fresh
+short plays
 but fail the shared-material bars (0905-0908). Recommended: `shifted`
 in place of `--shifted-windows` (0909; decisions queue item 1). Brief
 `docs/brief-148.md`; notes "Session 148".

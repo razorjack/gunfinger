@@ -216,6 +216,17 @@ any run):
   `docs/panels/sweep-seed-1441.json` out of the main checkout (it had
   made the 03:51 regression fail on provenance alone).
 
+- D13 (05:25). The numbers review (Codex `gpt-6.2-sol`, high) of
+  0901-0909: corrections taken (the product check's pass stated over the
+  range its committed scorer compares, 40 hits or more; 0902's agreement
+  stated as decisions; timings labelled as including decoding, with the
+  decoding-free ratios; totals rather than plays; the related-version
+  measure as queries naming one; 299-360 hits; 15 selected and 227 drawn
+  control queries; the strongest strangers' margins). For the record of
+  0900: the scorer is in `cd4a6e95`; the run scripts are untracked in
+  `work/s148/`, their digests in `registered.txt`; the first shared run
+  started at 03:50:16 and was stopped at 03:51:20.
+
 ## Runs
 
 Logs in `work/s148/logs/`, queue in `queue.log`; done: identity

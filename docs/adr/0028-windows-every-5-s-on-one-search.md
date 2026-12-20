@@ -74,7 +74,8 @@ with the default rule.
 - **The product's count is the replay's** (0902, 0906): on 0712's 2,100
   queries the product's V3 count gives session 137's replay play for
   play (897 of 900); on 242 control queries of the strangers every file's
-  strength under every rule equals the replay's at 40 hits or more.
+  strength under every rule equals the replay's at 40 hits or more
+  (below that the saved evidence keeps no hits).
 - **Strangers** (0903, 0906): V3 at 200, session 137's matched rule,
   names a file beyond today's rule on 6 of 3,000 absent recordings (two
   apparently unrelated); none of the three rules here does (V3 at 242 by
@@ -89,8 +90,9 @@ with the default rule.
   `shifted` 778, the second grid 776, the other two 891; on session
   137's 4,000 fresh plays of 11-25 s, 2,897, 2,894 and 3,643/3,642.
 - **Cost** (0907): the count adds no measurable search time at NAS
-  scale (1.00-1.01 times today's on Stakka); the second grid's search
-  takes 1.66-1.76 times. With `shifted` the three development mixes keep
+  scale (1.00-1.01 times today's on Stakka, decoding included); the
+  second grid's search takes 1.66-1.76 times (1.76-1.79 without
+  decoding). With `shifted` the three development mixes keep
   every confident play at 262 tracks and at NAS scale and gain none.
 
 ## What is missing before a default could change
@@ -101,7 +103,7 @@ perturbations near the threshold, a fresh NAS panel registered for
 `shifted` itself (session 137's fresh panel registered V3 at 200 only),
 real mixes with short plays, both regressions with the option on, and
 the user's decision. `two-windows` and `overlapping` find a quarter more
-short plays but would need a rule that keeps related versions out of
+of the fresh short plays but would need a rule that keeps related versions out of
 10 s passages; nothing here tests one.
 
 ## Trying it

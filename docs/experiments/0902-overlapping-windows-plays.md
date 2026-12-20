@@ -19,6 +19,6 @@ Paired by play: P finds 121 plays (102 recordings) that L+S misses and L+S none 
 
 **The registered pair of 0903.** At 242, the threshold at which none of 0903's strangers is named, the product's count finds 891 of the 900 plays (the 6 lost are faded 15 s plays); 137's replay of V3 at 242 finds the same 891. So the pair is **(242, 891 of 900)**, against 776 for the second grid and 636 for today's rule.
 
-**Reading.** The product's count is the replayed one on the whole panel. On these seen plays, V3 at 242 keeps 891 of V3 at 200's 897. Whether it is offered is the subject of 0904's amendment and 0909.
+**Reading.** The product's decisions are the replay's on every play of the panel (strengths under 40 hits, where 137's evidence keeps no hits, are not compared: 6,118 query-file pairs differ there). On these seen plays, V3 at 242 keeps 891 of V3 at 200's 897. Whether it is offered is the subject of 0904's amendment and 0909.
 
 **Limits.** Seen plays, generated cuts and fades; one NAS-scale panel of 150 recordings.

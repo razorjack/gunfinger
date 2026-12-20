@@ -796,10 +796,10 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   `s148-window-vote`, ADR 0028 proposed): `identify --window-rule
   shifted` takes the second grid's decision on one search's hits (240
   hits in 3 windows of either grid): 175 wrong pairs on the shared
-  panels against the second grid's 179, the same plays (778 and 2,897
+  panels against the second grid's 179, as many plays (778 and 2,897
   against 776 and 2,894), nothing named on 3,000 absent recordings, no
   measurable added search time; `two-windows` and `overlapping` find a
-  quarter more short plays but fail the shared-material bars; V3 at 200
+  quarter more of the fresh short plays but fail the shared-material bars; V3 at 200
   names files on 6 of 3,000 absent recordings. Recommended: `shifted`
   in place of `--shifted-windows`, opt-in. Next: the user's decision
   (decisions queue item 1), then ADR 0027's missing steps for the rule
