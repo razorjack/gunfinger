@@ -126,7 +126,7 @@ Each session takes the first item it can do without a pending decision.
    development mixes at NAS scale (all confident plays kept, 0.57-0.59
    times both's CPU). Next: a real CDJ set with master tempo, and a
    revised covered time (confident segments only, or a wider padding)
-   registered on new mixes; the key-lock default is the user's
+   registered on new mixes; the `--playback` default is the user's
    decision.
 9. **Hash-rarity weighting** as a diagnostic score beside the hit count
    (hits weighted by the inverse log of their posting-list length), on

@@ -6,16 +6,19 @@ Proposed, not decided (2026-12-20, session 144). Built behind
 `identify --playback gaps`, off by default: `--playback` keeps its
 default, `both`, which the user chose on 2026-10-06 so that a key-locked
 play is never missed, and that decision stands until the user changes
-it (decisions queue item 9). Without the option every output is
-byte-identical to the build before it (experiment 0861).
+it (decisions queue item 9). Without the option the outputs of
+`identify` on the development mixes are byte-identical to the build
+before it, and both regressions equal their baselines apart from timing
+(experiment 0861).
 
 ## Context
 
 `identify` searches 82 speed settings by default: the turntable ladder's
 41 rungs (pitch and tempo together, ±8% in steps of 0.4%) and the same
-41 tempos with key lock (CDJ master tempo: tempo only). The key-locked
-half costs 1.57 to 1.80 times the turntable ladder's CPU (experiment
-0016, session 84), and no play of the three development mixes uses it.
+41 tempos with key lock (CDJ master tempo: tempo only). Both ladders
+cost 1.57 times the turntable ladder's user CPU (experiment 0018) and
+1.78-1.80 times its process CPU on the development scans at NAS scale
+(0293), and no play of the three development mixes uses key lock.
 Session 84 searched the key-locked rungs only over the stretches where
 the turntable ladder found nothing confident, in the harness
 (`--ladder turntable --gap-key-lock`, experiment 0293): 0.56-0.58 times
@@ -82,30 +85,38 @@ stretches' number and length.
 
 ## What was measured (session 144, experiments 0861-0864)
 
-- **Off is inert** (0861): see that experiment for the regressions and
-  the byte comparisons of `identify` against the base build.
+- **Off is inert** (0861): `identify` on the three development mixes
+  gives byte-identical outputs to the base build (19 files at 262
+  tracks, 3 at NAS scale), and both regressions give reports equal to
+  their baselines' apart from timing.
 - **Generated key-locked mixes** (0862, 24 mixes per seed, every second
   play key-locked within ±6%): on the fresh seed 1441 the option finds
   110 and 109 of 117 key-locked plays at 262 tracks and NAS scale,
   both ladders 113; on 0293's seed 98 and 95 of 109 against 99 (session
   84's join: 97 and 94). Every turntable play both ladders find is
-  found, plus 2 more per condition; no wrong confident answer is new.
-- **Robust and the protocol** (0863): see that experiment.
+  found, plus 2 more per condition (1 on seed 2026 at 262 tracks); no
+  wrong confident answer is new.
+- **Robust and the protocol** (0863): both ladders' confident answers
+  query for query on robust's 2,600 indexed queries (200 of 200 in the
+  key-lock conditions) and on the sweep's 720; every confident scan
+  play kept; no wrong confident answer added.
 - **The development mixes at NAS scale** (0864): every confident play
   kept, gaps unchanged; 0.57-0.59 times both ladders' CPU and 0.60-0.63
-  times their wall time, 0.2 GiB less memory, on a shared machine.
+  times their wall time, 0.14-0.19 GiB less peak memory, on a shared
+  machine.
 
 ## What it misses
 
 A key-locked play under the time of a confident play is not searched
-with key lock. In generated mixes this happens in two ways (0293,
-0862): a returning play, whose weak turntable detection joins the same
+with key lock, except within the 10 s of padding at the edge of a
+neighbouring stretch. In generated mixes this happens in two ways
+(0293, 0862; inferred from the final detections): a returning play, whose weak turntable detection joins the same
 file's confident play earlier in the mix (within 90 s, `plays::group`),
 so its time counts as covered; and a play that a neighbouring confident
 play partly covers, where the stretch ends 10 s into the neighbour and
 the key-locked detection keeps 2 windows instead of 3. In a real mix the
-same holds for a key-locked track played under a louder turntable one.
-No real key-locked mix has been searched.
+same is expected for a key-locked track played under a louder turntable
+one; no real key-locked mix has been searched.
 
 ## What would have to hold for it to become the default
 

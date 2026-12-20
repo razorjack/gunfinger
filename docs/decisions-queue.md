@@ -357,15 +357,17 @@ external review (`docs/research/2026-11-05-external-review.md`).
   0860-0864).* `identify --playback gaps`, off by default: the turntable
   ladder over the whole mix, key lock over its stretches without a
   confident play, joined with confident detections first (session 84's
-  join by hits once lost a play this way). Off, every output is
-  byte-identical (0861). With the product's command on the development
+  join by hits once lost a play this way). Off, `identify`'s outputs on
+  the development mixes are byte-identical and both regressions equal
+  their baselines apart from timing (0861). With the product's command on the development
   mixes at NAS scale: every confident play of both kept, the gaps
   unchanged, 0.57-0.59 times both's CPU and 0.60-0.63 times its wall
   time on a shared machine (0864). Robust and the protocol: both's
-  confident answers query for query, no wrong answer added (0863).
+  confident answers query for query, no wrong confident answer added
+  (0863).
   Generated key-locked mixes: 110 and 109 of 117 key-locked plays on a
   fresh seed (both 113), 98 and 95 of 109 on 0293's (both 99), every
-  turntable play kept, no wrong answer new (0862); every bar of 0293
+  turntable play kept, no wrong confident answer new (0862); every bar of 0293
   holds on both seeds and scales. What it misses: a key-locked play
   under a confident play's time (a returning play joined to its own
   earlier play, or one cut to 2 windows where its stretch meets a

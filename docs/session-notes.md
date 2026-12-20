@@ -8501,8 +8501,7 @@ option of `identify`.
   ladders for it), `identify.rs`, `under.rs`, the report's
   `search.key_lock_over_gaps` (`report.rs`), help text, README.
 - Harness: `gap_search.rs` calls the core; `--gap-join hits|confident-first`
-  (default `hits`, so session 84's reports reproduce: 0862's Gh equals
-  0293 exactly).
+  (default `hits`; 0862's Gh reproduces 0293's counts).
 - Tests: the core's stretches and joins (ties, 0293's case, the shifted
   composition), saved-report invalidation, an end-to-end key-locked play
   in a gap with and without `--shifted-windows`.
@@ -8515,14 +8514,16 @@ option of `identify`.
 ### Results (0861-0864)
 
 - Off (0861): `identify` byte-identical to the base build (19 files at
-  262 tracks, 3 at NAS scale); both regressions equal.
+  262 tracks, 3 at NAS scale); both regressions equal their baselines
+  apart from timing.
 - Generated key-locked mixes (0862): fresh seed 1441, 110 and 109 of 117
   key-locked plays (both 113); seed 2026, 98 and 95 of 109 (both 99;
-  session 84's join 97 and 94); every turntable play kept, 2 gained per
-  condition; no wrong answer new. Losses: returning plays joined to
+  session 84's join 97 and 94); every turntable play kept, 1-2 gained
+  per condition; no wrong confident answer new. Losses: returning plays joined to
   their own earlier play, and plays cut to 2 windows at a stretch's edge.
 - Robust and the protocol (0863): both's confident answers query for
-  query; only detections below the confident tier removed.
+  query; all confident plays kept, with some evidence and detections
+  below the confident tier changed.
 - Development mixes at NAS scale (0864): every confident play kept, the
   gaps unchanged; CPU 0.57-0.59 and wall 0.60-0.63 of both's (load
   29-40); with `--shifted-windows` the same plays as without it in both
@@ -8545,8 +8546,9 @@ option of `identify`.
    writes an ADR.
 5. `--verbose` printed "-0.0 s" for a mix without stretches (an empty
    sum of floats) in `s144-a`; fixed after the scored runs in `s144-b`
-   (a fold from 0.0), which changes no report; the 262-track regression
-   ran again with `s144-b`.
+   (a fold from 0.0), which changes no report; `s144-b`'s
+   `gunfinger-eval` is byte-identical to `s144-a`'s. The 262-track
+   regression with `s144-b`: see the last decision of the brief.
 
 ### Questions this leaves for us
 

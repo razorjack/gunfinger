@@ -172,5 +172,25 @@ copied here); they bind this session beside `docs/session-rules.md`.
   to `work/s144/panels/` (it holds K1's seed-1441 held-out draw), and
   `queue4.sh` runs the NAS regression again once C5 ends, before D with
   shifted windows. The 262-track regression ran at 03:33, before the
-  file existed. Other sessions' `--strict` regressions between 03:36
-  and 04:45 would have failed the same way.
+  file existed. Other sessions' `--strict` regressions that read the
+  main checkout between 03:36 and 04:45, against a baseline without the
+  file, would have failed the same way.
+- **D13 (05:16) A cosmetic fix after the scored runs.** `--verbose`
+  printed "-0.0 s" for a mix without stretches (Rust sums an empty
+  iterator of floats to -0.0). Fixed in `e765aa9` (a fold from 0.0),
+  build `s144-b`; it changes a diagnostic line only, so no scored run
+  is repeated. `s144-b`'s `gunfinger-eval` is byte-identical to
+  `s144-a`'s (`5b883356...`), which passed both regressions; the
+  262-track regression ran again with it before WORK-DONE.
+- **D14 (05:20) The numbers review** of 0861-0864, the ADR and the
+  documents: Codex `gpt-6.2-sol` (high), read-only. It reproduced the
+  K1, C3, C5 and D scores and found no bar read more kindly than
+  registered. Its corrections, all taken: the jobs actually used and K
+  run at 262 tracks only (deviations from 0860, stated in 0861 and
+  0862), figures given per scale, the causes of 0862's losses marked as
+  inferred, robust's 3,250 queries, no claim about how much of an
+  excerpt G searched, the confident detections whose evidence changed
+  in C3, 0864's row named decoding and search, the load and memory
+  figures, identity scoped (byte-identical outputs, regressions equal
+  apart from timing), "wrong confident answer" throughout, and 0018 as
+  the source of 1.57.
