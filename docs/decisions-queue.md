@@ -113,6 +113,36 @@ external review (`docs/research/2026-11-05-external-review.md`).
   twice as long (28-32 s more per hour of mix, indicative). To decide:
   whether the option is merged, still off by default. The registered
   panel before a default could change is drafted there (0783).
+- **Rules replayed on fixed evidence (session 137, 0790-0795, branch
+  `s137-window-rules`).** Each query's aligned hits of both grids were
+  saved and every rule replayed on them (0 of 27,560 saved candidates
+  differ from their search). Short plays are lost to window placement:
+  of the plays today's rule misses on the fresh panel, 1,225 of 1,582
+  hold 240 hits in fewer than 3 windows, and 469 of the second grid's
+  476 rescues come from its second decision on the first search's
+  evidence (0.985 [0.974, 0.996]). L2r, that decision alone on one
+  search, finds nearly what the second grid finds (2,897 against 2,894
+  of 4,000 fresh plays of 11.0-25 s at 240; 106 related versions
+  against 108; stranger margins +43 and +20 against +43 and +12). Registered: at 108 related versions, V3 at 200 (both grids'
+  windows pooled on one search) finds 3,772 against the second grid's
+  2,894 (-21.95 points [-22.68, -21.18], favours the alternative,
+  mostly 11 and 15 s plays), but on absent recordings it names an
+  file sharing no artist or title with the query that the second grid
+  does not (margins -4 on 200 fresh and
+  -41 on session 135's 3,000 recordings, against +43 and +12). Beside,
+  not registered: W2 at 240 (2 windows) names 106 related versions,
+  finds 3,643 and keeps the second grid's margins (+43, +24); on
+  session 147's one shared passage it never named the other file
+  (0882), but the placement-aware test has not been run on it.
+- **Recommendation (2026-12-20, from session 137).** For the product's
+  form of the second grid, L2r at 240 instead of the second search: nearly
+  the same recall from one search (the second search's own evidence adds
+  7 plays in 5,600).
+  W2 at 240 as the next candidate, registered on the placement-aware
+  shared-passage test (0146-0148's F, where B(15) failed on window
+  borders) and on a larger absent panel with the evidence saved. Not
+  V3 or W2 at their matched thresholds: the cost in related versions
+  misses the unrelated files they name.
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 

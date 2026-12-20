@@ -161,7 +161,7 @@ at 22:50; D2-D5 say what this session does with each.
   (`work/s137/STOP135`) to leave the fresh search the threads.
   Documents are written during the search so that only its numbers
   remain at the end.
-- **D11** (01:05, after the registration, before any fresh result).
+- **D11** (00:59, after the registration, before any fresh result).
   Changes that do not touch the primary: `window_rules_continuous.py`
   computes the continuous start on several processes with the frozen
   functions (checked equal to the single-process result on 0712's

@@ -772,7 +772,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   absent arm and one unresolved pair on seen recordings (0712); B(15)
   read as 240 hits over a 15 s query span accepts 599 against its 777. Next
   for it: the fair shared-material test on the shared panels'
-  development halves (decisions queue item 1).
+  development halves (decisions queue item 1). Session 137 (0790-0795):
+  on fixed evidence the second grid's gain is almost all its second
+  decision (L2r, one search, nearly the same recall at 106 related
+  versions); V3 at 200 finds 22 points more fresh plays of 11.0-25 s at
+  an equal cost (registered) but names files sharing no artist or title
+  with absent recordings; W2 at 240 is the next candidate for the
+  shared-passage test.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed
