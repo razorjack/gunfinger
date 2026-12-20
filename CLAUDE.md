@@ -52,7 +52,10 @@ anything else:
    (`docs/brief-142.md`, `docs/session-142-checklist.md`, experiments
    0830 and up: 0148's offsets rebuilt as `shared --silence-offsets`,
    with `identify --shifted-windows`, and 0285's grid under library
-   changes; `scripts/analysis/shifted_safety.py`)
+   changes; `scripts/analysis/shifted_safety.py`); for the cost of
+   `identify --shifted-windows`, session 139's (`docs/brief-139.md`,
+   `docs/session-139-checklist.md`, experiments 0810-0812: one first
+   pass for both grids)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)

@@ -1754,3 +1754,20 @@ no confident answer flips when unrelated files are added or removed,
 with or without the option (0833). By the rule fixed beforehand the
 recommendation for decisions queue item 1 is to merge the option,
 off by default (0834; ADR 0027 updated). Seen material only.
+
+## 2026-12-20: session 139, the shifted windows at less than a second search
+
+Branch `s139-shifted-windows-cost` (from `base-2026-12-19`). The two
+grids of `identify --shifted-windows` now share one first pass: each
+block and rung is analysed once and each pair hash looked up once, and
+each grid keeps its own windows' hits, chains and second pass. Every
+report checked is byte-identical to the two separate searches' and,
+without the option, to the base's (0811: the three development mixes
+at both scales and 625 brief-play queries of 0712's panel, on and off;
+both regressions `--strict` equal to their baselines). The option now costs 1.11 times the search with 262 tracks
+and 1.80 at NAS scale, from 2.0 (0812, one mix at 4 jobs, indicative;
+a second series under heavier load repeated the first figure and did
+not resolve the second).
+At NAS scale most of a search is making each window's lines, which each
+grid still does; 0810 measures where the time goes and ADR 0027's
+"Cost" says what a further saving would need.

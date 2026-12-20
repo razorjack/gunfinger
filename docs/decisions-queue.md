@@ -109,8 +109,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   hits (ADR 0027 there, proposed). Its experiments 0780-0783 are on
   that branch: off, every output is byte-identical; on 0712's panel it
   finds 776 of 900 brief plays (the harness's grid 777, the ladder 636);
-  on the three development mixes it changes no entry; the search takes
-  twice as long (28-32 s more per hour of mix, indicative). To decide:
+  on the three development mixes it changes no entry. Since session 139
+  the two grids share the first pass, with every report checked unchanged:
+  the search takes 1.11 times as long with 262 tracks and 1.80 times at
+  NAS scale (2.0 before; 0812, one mix at 4 jobs, indicative; a series
+  under heavier load did not resolve the NAS-scale change). To decide:
   whether the option is merged, still off by default. The registered
   panel before a default could change is drafted there (0783).
 - **Wrong versions at every grid offset, and stability (session 142,

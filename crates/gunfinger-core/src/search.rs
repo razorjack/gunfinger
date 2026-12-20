@@ -504,6 +504,7 @@ pub fn trace_with(
 }
 
 /// One search of `index` on each rung of `ladder`, on `jobs` threads.
+#[derive(Clone, Copy)]
 struct Search<'a> {
     index: &'a Index,
     profile: &'a Profile,
@@ -540,6 +541,23 @@ impl Search<'_> {
     /// measured again at its fitted speed, keeping its first-pass chain.
     fn samples(&self, samples: Signal, progress: impl Fn(usize, usize) + Sync) -> Searched {
         let first = self.first_pass(Query::Samples(samples), progress);
+        self.second_pass(samples, first)
+    }
+
+    /// The same search with its windows on `grid`, for its second pass.
+    fn on_grid(&self, grid: Grid) -> Search<'_> {
+        Search {
+            options: Options {
+                grid,
+                ..self.options
+            },
+            ..*self
+        }
+    }
+
+    /// With the second pass, `first` measured again at each detection's
+    /// fitted speed; without it, `first`.
+    fn second_pass(&self, samples: Signal, first: Searched) -> Searched {
         if !self.options.second_pass {
             return first;
         }
@@ -553,26 +571,41 @@ impl Search<'_> {
     }
 
     fn first_pass(&self, query: Query, progress: impl Fn(usize, usize) + Sync) -> Searched {
+        let [searched] = self.first_passes(query, [self.options.grid], progress);
+        searched
+    }
+
+    /// The first pass on each of `grids`, each grid's as if searched alone,
+    /// sharing the analysis, pair hashes and posting lists
+    /// (`lines::on_ladder`).
+    fn first_passes<const GRIDS: usize>(
+        &self,
+        query: Query,
+        grids: [Grid; GRIDS],
+        progress: impl Fn(usize, usize) + Sync,
+    ) -> [Searched; GRIDS] {
         let lines = lines::on_ladder(
             self.index,
             query,
             self.profile,
             self.ladder,
             self.jobs,
-            self.options.grid.shift_frames(self.profile),
+            grids.map(|grid| grid.shift_frames(self.profile)),
             progress,
         );
-        let mut chained = chains::detections(
-            &lines,
-            self.profile,
-            self.options.links,
-            self.options.trim_weak_ends,
-        );
-        chained.sort_by_key(|chained| Reverse(chained.detection.evidence.hits));
-        Searched {
-            lines,
-            chained: strongest_per_moment(chained, None),
-        }
+        lines.map(|lines| {
+            let mut chained = chains::detections(
+                &lines,
+                self.profile,
+                self.options.links,
+                self.options.trim_weak_ends,
+            );
+            chained.sort_by_key(|chained| Reverse(chained.detection.evidence.hits));
+            Searched {
+                lines,
+                chained: strongest_per_moment(chained, None),
+            }
+        })
     }
 }
 
@@ -686,10 +719,11 @@ pub fn joined(mut detections: Vec<Detection>, options: Options) -> Vec<Detection
 }
 
 /// Searches on both grids of windows (`Grid`, ADR 0027, proposed): the
-/// first grid's search, then the same search with the second grid, merged
-/// by `merged_grids`. Each search applies its options' rule unchanged.
-/// `progress` gets the parts of both searches' first passes, the first
-/// grid's first.
+/// first grid's search and the same search with the second grid, merged
+/// by `merged_grids`. Each search applies its options' rule unchanged, and
+/// each grid's detections are those of searching it alone; the two share
+/// the first pass's analysis, pair hashes and posting lists. `progress`
+/// gets the parts of that first pass.
 pub fn search_both_grids_with_progress(
     index: &Index,
     samples: &[f32],
@@ -699,19 +733,22 @@ pub fn search_both_grids_with_progress(
     options: Options,
     progress: impl Fn(usize, usize) + Sync,
 ) -> Vec<Detection> {
-    let on = |grid, before| {
-        let options = Options { grid, ..options };
-        search_with_progress(
-            index,
-            samples,
-            profile,
-            ladder,
-            jobs,
-            options,
-            |done, parts| progress(before * parts + done, 2 * parts),
-        )
+    let search = Search {
+        index,
+        profile,
+        ladder,
+        jobs,
+        options,
     };
-    merged_grids(on(Grid::First, 0), on(Grid::Second, 1))
+    let samples = Signal::Mono(samples);
+    let [first, second] = search.first_passes(
+        Query::Samples(samples),
+        [Grid::First, Grid::Second],
+        progress,
+    );
+    let first = search.on_grid(Grid::First).second_pass(samples, first);
+    let second = search.on_grid(Grid::Second).second_pass(samples, second);
+    merged_grids(first.detections(), second.detections())
 }
 
 /// What `search_both_grids_with_progress` adds to a search, as reports
@@ -1260,6 +1297,59 @@ mod tests {
         // One detection, the first grid's: one start and end, the span not
         // shrunk, no hits of the second grid added.
         assert_eq!(both, first);
+    }
+
+    #[test]
+    fn both_grids_searched_together_are_the_two_searches_merged() {
+        let profile = Profile::CURRENT;
+        let rate = profile.sample_rate;
+        let track = test_audio::track(120.0, profile.sample_rate);
+        let half = 60 * rate as usize;
+        let (a, b) = (&track[..half], &track[half..]);
+        let index = Index::build(&[
+            test_audio::record("a.wav", a),
+            test_audio::record("b.wav", b),
+        ])
+        .unwrap();
+        let ladder = turntable(&[0.996, 1.0, 1.004]);
+        // A brief play of a that only the second grid completes, then a long
+        // play of b at another speed.
+        let mut query = brief_play(a, 1.0, 30.0, 18.0, 6.0);
+        query.extend(test_audio::played(b, 1.003, 5.0, 50.0, rate));
+        let options = Matcher::Fitted.options();
+        let alone = |grid| {
+            search_with(
+                &index,
+                &query,
+                &profile,
+                &ladder,
+                3,
+                Options { grid, ..options },
+            )
+        };
+
+        let both = search_both_grids_with_progress(
+            &index,
+            &query,
+            &profile,
+            &ladder,
+            3,
+            options,
+            |_, _| {},
+        );
+
+        let confident = |asset: u32| {
+            both.iter()
+                .filter(|found| found.asset == AssetId(asset) && found.evidence.is_confident())
+                .count()
+        };
+        assert_eq!((confident(0), confident(1)), (1, 1), "{both:?}");
+        assert!(
+            !alone(Grid::First)
+                .iter()
+                .any(|found| found.asset == AssetId(0) && found.evidence.is_confident())
+        );
+        assert_eq!(both, merged_grids(alone(Grid::First), alone(Grid::Second)));
     }
 
     #[test]

@@ -786,7 +786,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   over 1,120 results, all related versions already named at other
   offsets, no new passage or pair, the played recording in 47 more
   results; no confident answer flips under
-  0285's library changes; recommended: merge opt-in. Next: the user's
+  0285's library changes; recommended: merge opt-in. Session 139: the
+  product's two grids (`identify --shifted-windows`) share one first
+  pass with every report checked unchanged; the option costs 1.11 times
+  the search at 262 tracks and 1.80 at NAS scale (2.0 before; one mix
+  at 4 jobs, the NAS figure under the lighter of two loads; 0810-0812);
+  a further saving would group each window's hits once for both grids
+  (ADR 0027, "Cost"). Next: the user's
   decision (decisions queue item 1), then ADR 0027's missing steps.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*

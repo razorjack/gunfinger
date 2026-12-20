@@ -81,12 +81,41 @@ grid: a run without the option shows what it added.
 
 ## Cost
 
-A second search of the whole recording: about double the search time
-(experiments 0780 and 0782). Peak memory is one search's, as the two run one after
-the other. Sharing the first pass's analysis between the grids (one STFT
-per rung and block, two window loops) would save the second
-spectrogram; it needs the blocks of 12 windows to cover both grids'
-windows and was left out of the smallest version.
+**One first pass for both grids** (session 139, experiments 0810-0812).
+The grids differ only in where the windows that group the hits begin, so
+the search's first pass is shared: each block of 12 windows is analysed
+once on each rung (STFT and peaks) over the frames both grids' windows
+need (half a window more at the block's start), each pair hash is
+looked up once, and its postings are kept for each grid's window in that
+grid's own buffers (`lines::on_ladder` with two shifts,
+`Search::first_passes`). Each grid's lines are made, chained, measured
+again in the second pass and suppressed as if it were searched alone,
+and `merged_grids` is unchanged, so every report is byte-identical to
+the two separate searches' on everything checked (0811). The default search is the same code
+with one grid.
+
+**What it costs now** (0812; one seen mix, Stakka, 56:09, `--jobs 4`,
+saved indexes, runs alternated on a machine shared with other
+sessions, so indicative): with 262 tracks the search takes 1.11 times as long with the option as without
+it (2.01 before the sharing); with the NAS collection (40,666 records)
+1.80 times (2.00 before), about 50 s more per hour of mix at 4 jobs
+(60 s before). A second series under about three times the load
+repeated the 262-track result (1.14 against 2.15) and drifted at NAS
+scale by more than the change (1.87 against 1.91). Peak memory rises by about 0.1 GiB at NAS scale (each worker
+keeps a second set of window buffers); the two grids' second passes
+still run one after the other.
+
+**Where the rest goes, and what a later attempt would need** (0810).
+With 262 tracks the STFT is 89% of a search and is now shared. At NAS
+scale 77% of a search is making the lines of each window, and about
+half of the whole search is taking the window's hits (about 1.8
+million per window and rung on average) off the posting lists and
+grouping them by file. Each grid still does that for every hit. A further saving would group the hits once by the intersections of
+the two grids' windows (5 s each) and let each grid's window read the
+two intersections it spans, which keeps the hits' order and so the
+lines; the pre-filter and the clusters would stay per grid. That is a
+new structure of the search's inner loop (grouped hits kept across
+windows for every part of the files), and was left out.
 
 ## What was measured (session 136)
 
@@ -107,7 +136,8 @@ windows and was left out of the smallest version.
   hits on the harness's moved analysis frames. Group (d) recording-file
   pairs are the harness grid's 14 (the ladder alone 13); nothing is
   named on the absent arm.
-- **Cost** (0780-0782, a shared machine): the search takes 1.7-2.1
+- **Cost** (0780-0782, a shared machine, before session 139 shared
+  the first pass): the search takes 1.7-2.1
   times as long (the means of each mix's runs; at NAS scale 28-32 s more
   per hour of mix); peak memory rises by at most 0.04 GiB at NAS scale.
 
