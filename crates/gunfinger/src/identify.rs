@@ -13,6 +13,7 @@ use std::time::{Duration, Instant};
 
 use gunfinger_core::confidence::WindowRule;
 use gunfinger_core::decode::{Audio, Excerpt, decode};
+use gunfinger_core::gap_search::search_key_lock_over_gaps_with_progress;
 use gunfinger_core::profile::Profile;
 use gunfinger_core::search::{
     Matcher, Options, search_both_grids_with_progress, search_with_progress,
@@ -159,8 +160,13 @@ fn plan(
             Some(rule) => settings.with_window_rule(rule),
             None => settings,
         };
-        Some(if request.shifted_windows {
+        let settings = if request.shifted_windows {
             settings.with_second_grid()
+        } else {
+            settings
+        };
+        Some(if request.playback == PlaybackChoice::Gaps {
+            settings.with_key_lock_over_gaps()
         } else {
             settings
         })
@@ -365,7 +371,20 @@ fn identify(
         window_rule: request.window_rule,
         ..catalog.matcher.options()
     };
-    let detections = if request.shifted_windows {
+    let mut key_lock_over = None;
+    let detections = if request.playback == PlaybackChoice::Gaps {
+        let over = search_key_lock_over_gaps_with_progress(
+            &catalog.index,
+            &audio.samples,
+            &profile,
+            request.jobs,
+            options,
+            request.shifted_windows,
+            progress,
+        );
+        key_lock_over = Some(over.stretches);
+        over.detections
+    } else if request.shifted_windows {
         search_both_grids_with_progress(
             &catalog.index,
             &audio.samples,
@@ -387,6 +406,17 @@ fn identify(
         )
     };
     request.console.progress_done();
+    if let Some(stretches) = &key_lock_over {
+        let seconds = stretches
+            .iter()
+            .fold(0.0, |total, (start, end)| total + (end - start));
+        request.console.detail(format_args!(
+            "searched key lock over {} stretches, {:.1} s of {:.1} s",
+            stretches.len(),
+            seconds,
+            audio.duration().as_secs_f64()
+        ));
+    }
     request.console.detail(format_args!(
         "searched {} of audio in {:.1} s (decoding {:.1} s)",
         format_timecode(audio.duration()),
@@ -405,6 +435,12 @@ fn identify(
     if request.shifted_windows {
         report.search = report.search.take().map(SearchSettings::with_second_grid);
     }
+    if request.playback == PlaybackChoice::Gaps {
+        report.search = report
+            .search
+            .take()
+            .map(SearchSettings::with_key_lock_over_gaps);
+    }
     if let Some(rule) = request.window_rule {
         report.search = report
             .search
@@ -416,7 +452,7 @@ fn identify(
             &report,
             catalog,
             &audio.samples,
-            &ladder,
+            request.playback,
             request.jobs,
             request.console,
         ));
@@ -512,6 +548,85 @@ mod tests {
         report.query.source = None;
         fs::write(&saved, serde_json::to_string(&report).unwrap()).unwrap();
         assert!(outdated(&request, &audio, &saved, &settings).is_some());
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_report_of_another_playback_or_gap_search_is_searched_again() {
+        let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../work/tests/gaps-playback");
+        fs::create_dir_all(&dir).unwrap();
+        let audio = dir.join("mix.wav");
+        let saved = dir.join("mix.json");
+        fs::write(&audio, b"audio").unwrap();
+        let console = Console::new(ColorChoice::Never, Verbosity::Quiet);
+        let source = || Source {
+            library: None,
+            peaks_dir: &dir,
+            store_only: true,
+            exclude_from: None,
+            track_length: TrackLength {
+                min: Duration::ZERO,
+                max: Duration::from_secs(1000),
+            },
+            saved_index: SavedIndex::Off,
+            jobs: 2,
+        };
+        let request = |playback| Request {
+            audio: &[],
+            source: source(),
+            excerpt: Excerpt::default(),
+            playback,
+            matcher: Matcher::default(),
+            format: ReportFormat::Json,
+            save_dir: None,
+            again: false,
+            under: false,
+            shifted_windows: false,
+            window_rule: None,
+            style: Style::for_stdout(ColorChoice::Never),
+            jobs: 1,
+            console: &console,
+        };
+        let both = SearchSettings::current(Matcher::default(), "library");
+        let gaps = both.clone().with_key_lock_over_gaps();
+        let save = |playback, settings: &SearchSettings| {
+            let mut report = crate::table::tests::report();
+            report.query.path = absolute(&audio);
+            report.query.source = Some(QuerySource::read(&audio).unwrap());
+            report.query.playback = Some(playback);
+            report.search = Some(settings.clone());
+            fs::write(&saved, serde_json::to_string(&report).unwrap()).unwrap();
+        };
+
+        save(PlaybackChoice::Both, &both);
+        assert!(outdated(&request(PlaybackChoice::Both), &audio, &saved, &both).is_none());
+        assert!(
+            outdated(&request(PlaybackChoice::Gaps), &audio, &saved, &gaps)
+                .unwrap()
+                .contains("--playback both")
+        );
+        save(PlaybackChoice::Gaps, &gaps);
+        assert!(outdated(&request(PlaybackChoice::Gaps), &audio, &saved, &gaps).is_none());
+        assert!(
+            outdated(&request(PlaybackChoice::Both), &audio, &saved, &both)
+                .unwrap()
+                .contains("--playback gaps")
+        );
+        // Another version of the search over the gaps.
+        let other = SearchSettings {
+            key_lock_over_gaps: Some(String::from("key-lock-over-gaps-v0")),
+            ..gaps.clone()
+        };
+        assert!(
+            outdated(&request(PlaybackChoice::Gaps), &audio, &saved, &other)
+                .unwrap()
+                .contains("--playback gaps")
+        );
+        assert!(
+            !serde_json::to_string(&both)
+                .unwrap()
+                .contains("key_lock_over_gaps")
+        );
         fs::remove_dir_all(dir).unwrap();
     }
 }

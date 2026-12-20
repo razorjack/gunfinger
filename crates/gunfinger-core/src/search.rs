@@ -703,11 +703,19 @@ fn strongest_per_moment_of_each_asset(detections: Vec<Chained>) -> Vec<Chained> 
 /// The detections of several searches of one query with `options`, as one
 /// search's: strongest first, with the suppression the search applies last
 /// (the second suppression with the second pass, the first without) over
-/// all of them. The harness's search over the gaps (brief 84) joins its
-/// detections to the first search's with it; for the detections of one
+/// all of them. The search over the gaps (`gap_search`, brief 84) joins
+/// its detections to the first search's with it; for the detections of one
 /// search it changes nothing.
 pub fn joined(mut detections: Vec<Detection>, options: Options) -> Vec<Detection> {
     detections.sort_by_key(|detection| Reverse(detection.evidence.hits));
+    suppressed_in_order(detections, options)
+}
+
+/// `joined` without its sort: each of `detections`, in the order given, is
+/// dropped when it overlaps one kept before it as the search's last
+/// suppression decides (`gap_search::GapJoin::ConfidentFirst` orders
+/// confident detections first).
+pub fn suppressed_in_order(detections: Vec<Detection>, options: Options) -> Vec<Detection> {
     let chained = detections
         .into_iter()
         .map(|detection| Chained {
@@ -748,15 +756,49 @@ pub fn search_both_grids_with_progress(
         jobs,
         options,
     };
-    let samples = Signal::Mono(samples);
-    let [first, second] = search.first_passes(
-        Query::Samples(samples),
-        [Grid::First, Grid::Second],
-        progress,
-    );
-    let first = search.on_grid(Grid::First).second_pass(samples, first);
-    let second = search.on_grid(Grid::Second).second_pass(samples, second);
-    merged_grids(first.detections(), second.detections())
+    let [first, second] = search.each_grid(Signal::Mono(samples), progress);
+    merged_grids(first, second)
+}
+
+/// The two searches `search_both_grids_with_progress` merges, the first
+/// grid's and the second's, each as if searched alone, before the merge:
+/// for a caller that joins each grid's detections with others first
+/// (`gap_search`).
+pub fn search_each_grid_with_progress(
+    index: &Index,
+    samples: &[f32],
+    profile: &Profile,
+    ladder: &[Rung],
+    jobs: usize,
+    options: Options,
+    progress: impl Fn(usize, usize) + Sync,
+) -> [Vec<Detection>; 2] {
+    let search = Search {
+        index,
+        profile,
+        ladder,
+        jobs,
+        options,
+    };
+    search.each_grid(Signal::Mono(samples), progress)
+}
+
+impl Search<'_> {
+    /// Each grid's detections, sharing the first pass.
+    fn each_grid(
+        &self,
+        samples: Signal,
+        progress: impl Fn(usize, usize) + Sync,
+    ) -> [Vec<Detection>; 2] {
+        let [first, second] = self.first_passes(
+            Query::Samples(samples),
+            [Grid::First, Grid::Second],
+            progress,
+        );
+        let first = self.on_grid(Grid::First).second_pass(samples, first);
+        let second = self.on_grid(Grid::Second).second_pass(samples, second);
+        [first.detections(), second.detections()]
+    }
 }
 
 /// What `search_both_grids_with_progress` adds to a search, as reports

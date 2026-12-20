@@ -274,7 +274,7 @@ max_track = "15:00"
 | `peaks_dir` | `--peaks-dir` | `GUNFINGER_PEAKS_DIR` | `work/peaks` in the current directory | The peak store |
 | `jobs` | `--jobs` | `GUNFINGER_JOBS` | one per core | Worker threads |
 | `color` | `--color` | `NO_COLOR` turns `auto` off | `auto` | `auto`, `always` or `never`; the tracklist is always plain |
-| `playback` | `--playback` | | `both` | `both`, `turntable` or `key-lock` |
+| `playback` | `--playback` | | `both` | `both`, `turntable`, `key-lock` or `gaps` |
 | `min_track` | `--min-track` | | none | Shorter files are samples and loops |
 | `max_track` | `--max-track` | | `17:00` | Longer files are mixes and album rips; the index addresses up to 17:28 |
 
@@ -287,7 +287,10 @@ Turntable playback and key lock need different searches, and by default
 Gunfinger runs both, so it finds a track however it was played. If you only
 identify vinyl mixes, `playback = "turntable"` skips the key-lock search and
 makes searches about a third faster. `--playback both` still handles the
-occasional digital set.
+occasional digital set. `playback = "gaps"` (proposed, ADR 0029) searches
+the turntable ladder over the whole mix and key lock only where it finds no
+confident track; it misses a key-locked track that plays under a confident
+one.
 
 ### Leaving files out
 

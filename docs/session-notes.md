@@ -172,6 +172,7 @@ that holds it.
 - "Session 148" (2026-12-20): rules of one search for short plays (`identify --window-rule`): `shifted`, the second grid's decision without its second search, passes the shared-material bars (175 wrong pairs against 179) with as many plays and no added search time; `two-windows` and `overlapping` find a quarter more of the fresh short plays but fail them; V3 at 200 names strangers on 6 of 3,000 absent recordings; recommended: `shifted` in place of `--shifted-windows`. `this file`
 - "Session 146" (2026-12-20): the ladder's ablation on 120 new recordings: speed search and key lock each lose whole conditions, the second pass 2.7 points (pitch ride, blend) at no measurable CPU, the 3-window condition costs 69 of 120 plays of 15 s and shows no protection on this panel at an equal count of related versions. `this file`
 - "Session 150" (2026-12-20): the paper's first draft (`docs/publication/paper/`): a claims table with each claim's kind of support, the draft for ISMIR, open questions ranked, every number checked against its source and the bundle. `this file`
+- "Session 144" (2026-12-20): key lock searched only over the turntable ladder's gaps as `identify --playback gaps` (ADR 0029, proposed): off byte-identical; every bar of 0293 holds on a fresh seed; 0.57-0.59 times both ladders' CPU on the development mixes; recommended: keep `both` as the default. `this file`
 
 ## Session 70
 
@@ -8766,3 +8767,91 @@ new experiment (0910-0919 unused). Brief `docs/brief-150.md`.
   other thresholds than the matched plays is the reason for
   open-questions item 1 (c).
 
+## Session 144
+
+2026-12-20, branch `s144-gap-key-lock` (from `night-2026-12-19` at
+`e64e1ce`, which holds session 139's shared first pass). Brief
+`docs/brief-144.md`, checklist `docs/session-144-checklist.md`,
+experiments 0860-0864, ADR 0029 (proposed). A product session: key lock
+searched only where the turntable ladder finds nothing confident, as an
+option of `identify`.
+
+### What was built
+
+- Core: `gap_search.rs` (new): session 84's stretches moved from the
+  harness unchanged (`stretches`, 10 s, padded 10 s); `GapJoin::{Hits,
+  ConfidentFirst}`; `over_gaps`; `search_key_lock_over_gaps_with_progress`
+  (the product's search, both grids with `--shifted-windows`, each
+  grid joined then merged by `merged_grids`) and
+  `search_key_lock_over_gaps` (for `--under`, dropped detections
+  covering no time). `search.rs`: `suppressed_in_order` split out of
+  `joined`, `search_each_grid_with_progress` split out of
+  `search_both_grids_with_progress` (the same code paths).
+- CLI: `--playback gaps` (`playback.rs`; `explain` searches both
+  ladders for it), `identify.rs`, `under.rs`, the report's
+  `search.key_lock_over_gaps` (`report.rs`), help text, README.
+- Harness: `gap_search.rs` calls the core; `--gap-join hits|confident-first`
+  (default `hits`; 0862's Gh reproduces 0293's counts).
+- Tests: the core's stretches and joins (ties, 0293's case, the shifted
+  composition), saved-report invalidation, an end-to-end key-locked play
+  in a gap with and without `--shifted-windows`.
+- Review: Codex `gpt-6.2-sol` (high), once before the code commit
+  `13ceabb`: nine findings, all taken (brief D8), among them the grids
+  joined apart under `--shifted-windows` and dropped residual
+  detections in `--under`. The numbers review of the experiment files
+  is in "Decisions" of the brief. No fallback model was needed.
+
+### Results (0861-0864)
+
+- Off (0861): `identify` byte-identical to the base build (19 files at
+  262 tracks, 3 at NAS scale); both regressions equal their baselines
+  apart from timing.
+- Generated key-locked mixes (0862): fresh seed 1441, 110 and 109 of 117
+  key-locked plays (both 113); seed 2026, 98 and 95 of 109 (both 99;
+  session 84's join 97 and 94); every turntable play kept, 1-2 gained
+  per condition; no wrong confident answer new. Losses: returning plays joined to
+  their own earlier play, and plays cut to 2 windows at a stretch's edge.
+- Robust and the protocol (0863): both's confident answers query for
+  query; all confident plays kept, with some evidence and detections
+  below the confident tier changed.
+- Development mixes at NAS scale (0864): every confident play kept, the
+  gaps unchanged; CPU 0.57-0.59 and wall 0.60-0.63 of both's (load
+  29-40); with `--shifted-windows` the same plays as without it in both
+  arms, CPU 0.53-0.59 of both's (one run each).
+
+### Handoff
+
+1. Builds: `work/bin/s144-start` (`e64e1ce`, `gunfinger` `f3412cea...`),
+   `work/bin/s144-a` (`13ceabb`, `gunfinger` `79a36167...`,
+   `gunfinger-eval` `5b883356...`); every scored run used `s144-a`.
+   `work/bin/s144-b` (`e765aa9`, `gunfinger` `70520ce6...`, the
+   verbose fix of item 5) and `work/bin/s144-c` (the merge `611f3e5`
+   with session 148, `gunfinger` `0921c795...`, `gunfinger-eval`
+   `2f494dac...`) are kept; `s144-c` is the branch's final build.
+   `s144-start`, `s144-a` and `s144-night` (`4803a49`, used only for
+   the identity check after the merge) were deleted.
+2. Stores, indexes, clusters and the NAS were only read. The scratch
+   work directory `work/s144/w` (reports of every harness arm) and the
+   identify outputs `work/s144/out/` are kept; the saved indexes that
+   `identify` built in `work/s144/cache` and the renders were deleted.
+3. `mixes --seed <new seed>` writes the seed's held-out panel to the
+   checkout's `docs/panels/` (here `sweep-seed-1441.json`, moved to
+   `work/s144/panels/`); while such a file is there, every
+   `regress --strict` fails on the panels digest (brief D12).
+4. ADR 0029: drafted as 0028, renumbered when session 148's ADR 0028
+   (windows every 5 s on one search) was merged first.
+5. `--verbose` printed "-0.0 s" for a mix without stretches (an empty
+   sum of floats) in `s144-a`; fixed after the scored runs in `s144-b`
+   (a fold from 0.0), which changes no report; `s144-b`'s
+   `gunfinger-eval` is byte-identical to `s144-a`'s. The 262-track
+   regression with `s144-b` passed (brief D13).
+6. After the merge (brief D15, 0861): with the option off, `s144-c`
+   gives files byte-identical to `s144-night`'s (18 of 18), and both
+   regressions `--strict` with `s144-c` give reports equal to their
+   baselines' apart from timing.
+
+### Questions this leaves for us
+
+- Decisions queue item 9: `gaps` as the default (recommendation: not
+  yet; keep `both`, offer `gaps`).
+- A real CDJ set with master tempo to search; none is in the corpus.

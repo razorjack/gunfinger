@@ -122,8 +122,12 @@ enum Command {
         duration: Option<Duration>,
         /// How the records were played: `turntable` (vinyl: pitch and tempo
         /// together), `key-lock` (CDJ master tempo: tempo only) or `both`;
-        /// one alone searches about a third faster [default: `playback` in
-        /// the configuration file, else both].
+        /// one alone searches about a third faster. `gaps` searches like
+        /// `both`, but key lock only where the turntable search finds no
+        /// confident track, at little more than the turntable search's
+        /// cost when it finds most of a mix; it misses a key-locked track
+        /// that plays under a confident one (ADR 0029, proposed)
+        /// [default: `playback` in the configuration file, else both].
         #[arg(long, value_enum)]
         playback: Option<PlaybackChoice>,
         /// Search with the single-pass matcher, the default before
@@ -205,8 +209,8 @@ enum Command {
         /// How much to search on either side of the moment.
         #[arg(long, value_parser = parse_timecode, default_value = "60")]
         around: Duration,
-        /// How the records were played [default: `playback` in the
-        /// configuration file, else both].
+        /// How the records were played; `gaps` searches both ladders here
+        /// [default: `playback` in the configuration file, else both].
         #[arg(long, value_enum)]
         playback: Option<PlaybackChoice>,
         /// Search with the single-pass matcher, the default before

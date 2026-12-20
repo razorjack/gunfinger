@@ -1193,6 +1193,92 @@ fn a_key_locked_play_needs_the_key_lock_rungs() {
 }
 
 #[test]
+fn key_lock_over_the_gaps_finds_a_key_locked_play_where_no_turntable_play_is() {
+    if !ffmpeg_available() {
+        return;
+    }
+    let dir = scratch_dir("key-lock-over-gaps");
+    let vinyl = Track::random(1, 60.0);
+    let digital = Track::random(2, 60.0);
+    for (name, track) in [("1.wav", &vinyl), ("2.wav", &digital)] {
+        write_wav(
+            &dir.join("library").join(name),
+            &track.play(0.0, track.seconds, 1.0),
+        );
+    }
+    // A turntable play, then 40 s of a key-locked one: the turntable
+    // search finds the second nowhere, so key lock is searched there.
+    let mut mix = Mix::new(90.0);
+    mix.add(0.0, &vinyl.play(5.0, 40.0, 1.03), 0.5);
+    mix.add(45.0, &digital.play_key_locked(5.0, 40.0, 1.05), 0.5);
+    let mix_path = dir.join("mix.wav");
+    write_wav(&mix_path, mix.samples());
+    let library = dir.join("library");
+    let library = library.to_str().unwrap();
+    gunfinger(&dir, &["index", library]);
+    let identify = |playback: &str, shifted: bool| {
+        let mut args = vec![
+            "identify",
+            mix_path.to_str().unwrap(),
+            "--library",
+            library,
+            "--playback",
+            playback,
+            "--format",
+            "json",
+        ];
+        if shifted {
+            args.push("--shifted-windows");
+        }
+        let output = gunfinger(&dir, &args);
+        serde_json::from_slice::<Value>(&output.stdout).unwrap()
+    };
+    let confident = |report: &Value| {
+        let mut plays: Vec<(String, String)> = report["plays"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|play| play["confidence"] == "confident")
+            .map(|play| {
+                (
+                    play["asset"]
+                        .as_str()
+                        .unwrap()
+                        .rsplit('/')
+                        .next()
+                        .unwrap()
+                        .to_owned(),
+                    play["playback"].as_str().unwrap().to_owned(),
+                )
+            })
+            .collect();
+        plays.sort();
+        plays
+    };
+
+    let both = identify("both", false);
+    let gaps = identify("gaps", false);
+    let gaps_shifted = identify("gaps", true);
+
+    let expected = vec![
+        (String::from("1.wav"), String::from("turntable")),
+        (String::from("2.wav"), String::from("key-locked")),
+    ];
+    assert_eq!(confident(&both), expected, "{both}");
+    assert_eq!(confident(&gaps), expected, "{gaps}");
+    assert_eq!(confident(&gaps_shifted), expected, "{gaps_shifted}");
+    assert_eq!(gaps["query"]["playback"], "gaps");
+    assert!(
+        gaps["search"]["key_lock_over_gaps"]
+            .as_str()
+            .unwrap()
+            .starts_with("key-lock-over-gaps-v1")
+    );
+    assert!(both["search"].get("key_lock_over_gaps").is_none());
+    assert!(gaps_shifted["search"]["second_grid"].is_string());
+}
+
+#[test]
 fn the_saved_index_is_used_while_current_and_rebuilt_when_not() {
     if !ffmpeg_available() {
         return;

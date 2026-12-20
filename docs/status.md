@@ -1880,3 +1880,22 @@ second point rests on seen panels; no real mix with short plays; the
 fresh panel is not in the bundle. Brief `docs/brief-150.md`; notes
 "Session 150".
 
+## 2026-12-20: session 144, key lock over the gaps in `identify`
+
+`identify --playback gaps` (ADR 0029, proposed; off by default): the
+turntable ladder over the whole mix, key lock only over the stretches
+without a confident play, joined with confident detections first. Off,
+`identify`'s outputs are byte-identical and both regressions equal
+their baselines apart from timing (0861). Every bar of 0293 holds with the
+product's code: on generated key-locked mixes 110 and 109 of 117
+key-locked plays on a fresh seed against both ladders' 113, and 98 and
+95 of 109 on 0293's seed against 99, every turntable play kept, no wrong
+confident answer added (0862); robust and the protocol unchanged at the confident
+tier (0863); the development mixes at NAS scale keep every confident
+play at 0.57-0.59 times both ladders' CPU (0864). It misses key-locked
+plays under a confident play's time. Decisions queue item 9 updated;
+recommendation: keep `both` as the default. Merged with session 148:
+the option off is still byte-identical on the merged build, both
+regressions hold, and `--window-rule` decides "confident" for the
+stretches too (0861, ADR 0029). Brief `docs/brief-144.md`; notes
+"Session 144".

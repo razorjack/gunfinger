@@ -1693,6 +1693,7 @@ mod tests {
         second_pass_fit: Fit::ChainSpeed,
         gap_rungs: 0,
         gap_key_lock: false,
+        gap_join: crate::matching::Join::Hits,
         window_rule: None,
         first_pass_only: false,
     };

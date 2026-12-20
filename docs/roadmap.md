@@ -117,9 +117,17 @@ Each session takes the first item it can do without a pending decision.
    bootleg back. Key lock over the gaps of the turntable ladder passes
    its registration: 0.56-0.58 times both ladders' CPU on the
    development scans, the same answers, 97 and 94 of 109 key-locked
-   plays in generated mixes against 99 (decisions queue item 9). Next:
-   a revised covered time (confident segments only), registered on new
-   mixes; the key-lock default is the user's decision.
+   plays in generated mixes against 99 (decisions queue item 9).
+   *Session 144 (0860-0864, ADR 0029 proposed):* in the product as
+   `identify --playback gaps`, off by default, the join ordering
+   confident detections first; every bar of 0293 holds with the
+   product's code on a fresh seed (110 and 109 of 117 key-locked plays
+   against both's 113) and 0293's (98 and 95 against 99), and on the
+   development mixes at NAS scale (all confident plays kept, 0.57-0.59
+   times both's CPU). Next: a real CDJ set with master tempo, and a
+   revised covered time (confident segments only, or a wider padding)
+   registered on new mixes; the `--playback` default is the user's
+   decision.
 9. **Hash-rarity weighting** as a diagnostic score beside the hit count
    (hits weighted by the inverse log of their posting-list length), on
    the shared panels' development halves and 0276's break lists.
