@@ -92,13 +92,19 @@ pub struct Matching {
     /// ladder's tempos (`gap_search`, brief 84).
     #[arg(long, global = true)]
     pub gap_key_lock: bool,
+    /// The default matcher without its second pass: the first pass's
+    /// detections, set-aside lists and links as the default's, judged on
+    /// the first pass's scale (`Pass::Ladder`, 200 hits in 3 windows), an
+    /// arm of session 146's ablation.
+    #[arg(long, global = true, conflicts_with_all = ["single_pass", "speed_per_stretch", "trim_ends", "overlap_by_spans", "overlap_by_chains", "apart_in_speed", "second_pass_fit"])]
+    pub first_pass_only: bool,
     /// The second pass also counts each candidate's hits in the windows
     /// starting 5 s later, and a detection is levelled by a rule of one
     /// search (`identify --window-rule`, ADR 0028, brief 148): V3 at 200 or
     /// 242 distinct hits in 3 windows of both grids, the shifted decision
     /// at 240 (L2r) or 240 hits in 2 windows (W2). Only with the default
     /// matcher's measurement.
-    #[arg(long, global = true, value_enum, conflicts_with_all = ["single_pass", "speed_per_stretch"])]
+    #[arg(long, global = true, value_enum, conflicts_with_all = ["single_pass", "speed_per_stretch", "first_pass_only"])]
     pub window_rule: Option<WindowRuleChoice>,
 }
 
@@ -191,6 +197,7 @@ impl fmt::Debug for Matching {
             gap_rungs,
             gap_key_lock,
             window_rule,
+            first_pass_only,
         } = self;
         let mut fields = formatter.debug_struct("Matching");
         fields
@@ -218,6 +225,9 @@ impl fmt::Debug for Matching {
         }
         if let Some(rule) = window_rule {
             fields.field("window_rule", rule);
+        }
+        if *first_pass_only {
+            fields.field("first_pass_only", first_pass_only);
         }
         fields.finish()
     }
@@ -315,6 +325,9 @@ impl Matching {
         if let Some(rule) = self.window_rule {
             parts.push(rule.name().to_owned());
         }
+        if self.first_pass_only {
+            parts.push(String::from("first-pass-only"));
+        }
         (!parts.is_empty()).then(|| parts.join("-"))
     }
 
@@ -327,6 +340,7 @@ impl Matching {
     pub fn options(&self) -> Options {
         let matcher = self.matcher().options();
         Options {
+            second_pass: matcher.second_pass && !self.first_pass_only,
             speed_per_stretch: self.speed_per_stretch,
             trim_weak_ends: self.trim_ends,
             second_overlap: self.second_overlap().unwrap_or(matcher.second_overlap),
@@ -475,18 +489,22 @@ impl Matching {
         self.pass().rule()
     }
 
-    /// The rule the NAS panel's and pieces' reports record: the fitted
-    /// rule, as they always have (also under `--single-pass`), or the
-    /// window rule's.
+    /// The rule the NAS panel's and pieces' reports record: the window
+    /// rule's, or the rule of the pass that judges the detections (the
+    /// first pass's under `--first-pass-only`, session 146).
     pub fn report_rule(&self) -> String {
         match self.window_rule {
             Some(rule) => rule.rule().text(),
-            None => Pass::Fitted.rule().to_string(),
+            None => self.rule().to_string(),
         }
     }
 
     pub fn pass(&self) -> Pass {
-        self.matcher().pass()
+        if self.first_pass_only {
+            Pass::Ladder
+        } else {
+            self.matcher().pass()
+        }
     }
 }
 
@@ -525,7 +543,31 @@ mod tests {
         gap_rungs: 0,
         gap_key_lock: false,
         window_rule: None,
+        first_pass_only: false,
     };
+
+    #[test]
+    fn first_pass_only_keeps_the_default_index_and_links_without_the_second_pass() {
+        let first = Matching {
+            first_pass_only: true,
+            ..DEFAULT
+        };
+
+        assert_eq!(
+            first.options(),
+            Options {
+                second_pass: false,
+                ..DEFAULT.options()
+            }
+        );
+        assert!(first.options().links.nearby_rungs);
+        assert_eq!(first.matcher(), Matcher::Fitted);
+        assert_eq!(first.pass(), Pass::Ladder);
+        assert_eq!(first.rule(), Pass::Ladder.rule());
+        assert_eq!(first.name().as_deref(), Some("first-pass-only"));
+        assert!(format!("{first:?}").contains("first_pass_only: true"));
+        assert!(!format!("{DEFAULT:?}").contains("first_pass"));
+    }
 
     #[test]
     fn the_search_over_the_gaps_writes_its_own_reports_and_records_its_settings() {
