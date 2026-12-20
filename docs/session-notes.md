@@ -176,6 +176,7 @@ that holds it.
 - "Session 152" (2026-12-20): the night's registered results in the evidence bundle: 0794, 0793's column, 0906 and 0851 recomputed offline from `work/release/2026-12-20-b/` (388 comparisons pass), a public kit checked from an empty directory, and timed hits found to be a recording-specific pattern (a release question). `this file`
 - "Session 151" (2026-12-20): the one-search window rules on 3,000 new absent recordings, registered: `shifted` names nothing beyond today's rule (0 of 3,000, bound 0.10%; the second search 2), overlapping windows at 200 name 3, at 242 one; the product's count equals the replay; the shared-material arm was dropped before registration. `this file`
 - "Session 154" (2026-12-20): the paper's second draft cut to 4,067 words of prose with 0921 and the bundle's 388 comparisons folded in, Figures 1 and 2 drawn, session 153's result marked as pending, and the findings for the website (`docs/publication/findings.md`). `this file`
+- "Session 153" (2026-12-20): wrong versions by window placement on random passages of 1,400 new recordings with an indexed relative by name, registered: no rule makes a play newly wrong with the recording indexed, `shifted` finds as many plays as the second search (2,623 and 2,624 of 4,200), and the shared-passage readings were not tested (a relative named on 6 recordings). `this file`
 
 ## Session 70
 
@@ -9010,4 +9011,65 @@ used, nothing searched, no Rust or crate changed.
 **Open.** 0940's result into the draft; the listening pack and real
 mixes (the user); the related work read at the source; the bundle's
 release form (queue item 21).
+
+## Session 153
+
+2026-12-20, 07:01-08:55, branch `s153-relatives-by-placement` (from
+`night-2026-12-19` at `40ca6ef3`). Brief `docs/brief-153.md`, checklist
+`docs/session-153-checklist.md`, experiments 0940-0942, scorer
+`scripts/analysis/relatives_by_placement.py` with tests. No change to
+any crate; build `work/bin/s153-a/` is the base's code.
+
+- **Result** (0941, registered in 0940 at `87253182` before any query
+  was searched). 1,400 recordings new to the ledger, each with an indexed
+  file of another cluster with the same artist and title keys (the
+  frozen snapshot relates no new recording: D1); 4,200 plays per arm.
+  Present arm, plays found: today 1,927, second search 2,624, `shifted`
+  2,623, two windows 3,918, overlapping 200 4,023, overlapping 242
+  3,919; plays newly wrong over today: 0 for every rule. Absent arm,
+  plays with a relative named newly over today: second search 0,
+  `shifted` 1, two windows 1, overlapping 200 3, overlapping 242 1. All
+  four readings not tested (floor of 5 recordings not reached); 0905
+  neither repeated nor refuted. Product check on 600 plays holds.
+  Outcome for item 1 and the paper's rows B2, B3, N2 (text to fold in)
+  in 0942.
+- **Ledger.** `work/s153/ledger/` (`query_ledger.py ledger` at 07:05,
+  12,388 clusters). Exposed by this session: the 1,400 played clusters
+  of `work/s153/panels/s153-panel-seed-1532-c{1..7}-*.json` (all
+  searched), their 1,400 surroundings and 1,898 relative clusters,
+  written for the next ledger into
+  `work/s153/panels/s153-ledger-extension.json` (the ledger reads
+  excerpts' assets and relations, not partners). The ledger does not
+  record detected files: four played files (Trust - P.H.I.L.L.Y,
+  Stranjah - Redemption VIP, SUV - Parklands, Audio & Illusive - Vader)
+  appear by name among files sessions 137 and 151 saw detected. A
+  question for the ledger's owner: whether detected files should count
+  as exposed. The pilot used 30 clusters exposed only by NAS panels
+  (seed 1530, `work/s153/pilot/`).
+- **Data** (main checkout, `work/s153/`): reports and evidence in `w/`
+  (renders deleted), `score.json` (`c5c42bb0...`), `panel-check.json`
+  (`c151683a...`), `K`, `replay-check.txt`, `logs/`, `table.py`
+  (formatting only), `panels-v1/` (the first draw, replaced before
+  registration, D9). Run scripts committed in
+  `docs/experiments/data/0940-run-scripts/`.
+- **For listening** (an agent's reading of names; none heard): Royce &
+  Freesteppa - Galactica as the Zeal & Litta VIP (named by the one-search
+  rules, not by today's rule or the second search); Death In Vegas -
+  Rocco (DRVRSLZ Edit) as the Sing For A Drink Mix (newly by overlapping
+  at 200 on a 10 s play); Trust - P.H.I.L.L.Y as the VIP (today's rule
+  names the VIP and not the played recording on one 20 s play); Noisia -
+  Deception VIP as Deception; Stranjah - Redemption VIP as Redemption;
+  War - Heat as its VIP. `same-name` pairs (possibly the same audio in
+  two clusters): SUV - Parklands, Audio & Illusive - Vader, Kosheen -
+  Yes Men (Decoder Remix), Krust - Bad Intentions, Krust - Freak Show,
+  Twisted Anger - Judder as Judder Dub.
+- **Reviews.** Codex `gpt-6.2-sol` (high): review 1 of the registration
+  and scorer (two high, four medium findings, all taken before
+  registration, D9) and the numbers review of 0941-0942 before the
+  final commit (D12).
+- **Handoff.** Not done: a shared-passage panel of passages known to be
+  shared (random passages reach a relative on 6 of 1,400 recordings);
+  the validation halves stay the user's release. The paper's rows B2,
+  B3, N2 and one draft sentence are in 0942 for the orchestrating
+  thread; `docs/publication/paper/` is untouched (session 154 owns it).
 

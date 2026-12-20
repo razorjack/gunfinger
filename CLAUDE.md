@@ -70,7 +70,11 @@ anything else:
    0292-0293; session 151's
    (`docs/brief-151.md`, `docs/session-151-checklist.md`, experiments
    0920 and up: the one-search rules on 3,000 new absent recordings,
-   registered; `scripts/analysis/fresh_strangers.py`)
+   registered; `scripts/analysis/fresh_strangers.py`); session 153's
+   (`docs/brief-153.md`, `docs/session-153-checklist.md`, experiments
+   0940 and up: wrong versions by window placement on passages drawn at
+   random from new recordings with an indexed relative by name, both
+   arms, registered; `scripts/analysis/relatives_by_placement.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)

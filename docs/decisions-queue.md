@@ -212,6 +212,19 @@ external review (`docs/research/2026-11-05-external-review.md`).
   shared-passage leg is still the development halves (0905), and no
   new shared-passage panel was run (brief 151, D1). The recommendation
   above does not change.
+- **Plays of new recordings with a relative, registered (session 153,
+  0940-0942).** On 1,400 recordings no session had played, each with a
+  related version in the index by name, random 10-20 s passages at a
+  continuous phase: `shifted` finds 2,623 of 4,200 plays, the second
+  search 2,624, two windows 3,918, today's rule 1,927. No rule makes a
+  play newly wrong with the recording indexed; with it left out
+  `shifted` and two windows add one play naming a VIP over today's rule,
+  overlapping windows at 200 three, the second search none. A relative
+  is named on only 6 recordings and the readings' additions fall below
+  their floor, so the registered shared-passage readings were not tested: 0905 is
+  neither repeated nor refuted. The product's count equals the replay on
+  600 plays. The recommendation does not change; the shared-passage leg
+  still needs passages known to be shared.
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 
