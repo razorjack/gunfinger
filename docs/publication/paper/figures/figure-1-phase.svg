@@ -745,7 +745,7 @@ z
      </g>
     </g>
     <g id="text_20">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle" x="146.284609" y="307.534125" transform="rotate(-0 146.284609 307.534125)">play start within the 10 s window (s)</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle" x="146.284609" y="307.534125" transform="rotate(-0 146.284609 307.534125)">play start within the first grid's 10 s window (1 s bins)</text>
     </g>
    </g>
    <g id="matplotlib.axis_6">
@@ -1069,7 +1069,7 @@ z
      </g>
     </g>
     <g id="text_39">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle" x="373.448203" y="307.534125" transform="rotate(-0 373.448203 307.534125)">play start within the 10 s window (s)</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle" x="373.448203" y="307.534125" transform="rotate(-0 373.448203 307.534125)">play start within the first grid's 10 s window (1 s bins)</text>
     </g>
    </g>
    <g id="matplotlib.axis_8">

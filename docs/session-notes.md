@@ -175,6 +175,7 @@ that holds it.
 - "Session 144" (2026-12-20): key lock searched only over the turntable ladder's gaps as `identify --playback gaps` (ADR 0029, proposed): off byte-identical; every bar of 0293 holds on a fresh seed; 0.57-0.59 times both ladders' CPU on the development mixes; recommended: keep `both` as the default. `this file`
 - "Session 152" (2026-12-20): the night's registered results in the evidence bundle: 0794, 0793's column, 0906 and 0851 recomputed offline from `work/release/2026-12-20-b/` (388 comparisons pass), a public kit checked from an empty directory, and timed hits found to be a recording-specific pattern (a release question). `this file`
 - "Session 151" (2026-12-20): the one-search window rules on 3,000 new absent recordings, registered: `shifted` names nothing beyond today's rule (0 of 3,000, bound 0.10%; the second search 2), overlapping windows at 200 name 3, at 242 one; the product's count equals the replay; the shared-material arm was dropped before registration. `this file`
+- "Session 154" (2026-12-20): the paper's second draft cut to 4,067 words of prose with 0921 and the bundle's 388 comparisons folded in, Figures 1 and 2 drawn, session 153's result marked as pending, and the findings for the website (`docs/publication/findings.md`). `this file`
 
 ## Session 70
 
@@ -8966,3 +8967,47 @@ crate; build `work/bin/s151-a/` is the base's code.
   (the user's release). Claims B2, B3 and N2 and open questions 1 and 8
   are updated; `draft.md` gained one sentence on what is registered and
   what stays exploratory.
+
+## Session 154
+
+2026-12-20, branch `s154-paper-second-draft` (from `night-2026-12-19`
+at `40ca6ef3`). Brief `docs/brief-154.md`, checklist
+`docs/session-154-checklist.md`. Files: `docs/publication/paper/`
+(`draft.md`, `claims.md`, `open-questions.md`, `check.md`, the new
+`figures/`) and `docs/publication/findings.md`. No experiment numbers
+used, nothing searched, no Rust or crate changed.
+
+**Handoff.**
+- The draft: 5,451 words of prose to 4,067 (three tables, two figures;
+  `check.md`, section 5, by section). The counting script is
+  `work/s154/wc.py` in the main checkout.
+- **Session 153's result goes into two marked places** of `draft.md`:
+  the sentence before Table 3 and Table 3's last row, both with a
+  `PENDING 0940 and up` comment. The abstract's shared-passage clause
+  and the conclusion's second sentence depend on it too; if 0940 shows
+  no excess wrong versions by placement on new material, those narrow
+  to the absent recordings.
+- Figures: `docs/publication/paper/figures/draw.py` (matplotlib 3.11.2,
+  Python 3.15.3, in `work/s154/venv`, not installed system-wide), run
+  with `--bundle-check work/s152/check.json`; it writes
+  `figure-1-phase.svg`, `figure-2-risk.svg` and
+  `figure-2-points.json`, and `--view DIR` writes PNG copies.
+- The number check: `work/s154/number-check.txt` (430 numbers, 0
+  missing, 157 equal to a recomputed value).
+- Review: Codex `gpt-6.2-sol` (high), read-only, nine findings, all
+  taken (brief, D4); no fallback model was needed.
+
+**Findings that no experiment holds.**
+- Figure 1's fresh curves show the second search and the shifted
+  decision overlapping at every phase of 15 and 20 s plays, and the
+  three-window rule at 0 for 15 s plays starting in the first 5 s of a
+  window; the public curves follow the same shape with 14-34 plays a
+  point.
+- The related-version counts of session 137's rules (0792's
+  `work/s137/cost.json`) are in no committed data file; a figure or a
+  supplement that plots them needs that file committed as data.
+
+**Open.** 0940's result into the draft; the listening pack and real
+mixes (the user); the related work read at the source; the bundle's
+release form (queue item 21).
+

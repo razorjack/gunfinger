@@ -103,7 +103,7 @@ def figure_1(out, view=None):
             if col == 0:
                 ax.set_ylabel("share of plays found")
             if row == 1:
-                ax.set_xlabel("play start within the 10 s window (s)")
+                ax.set_xlabel("play start within the first grid's 10 s window (1 s bins)")
     handles, names = axes[0][0].get_legend_handles_labels()
     fig.legend(handles, names, loc="lower center", ncol=4, frameon=False)
     fig.tight_layout(rect=(0, 0.06, 1, 1))
@@ -158,7 +158,7 @@ def figure_2(out, bundle_check, points_out, view=None):
     fig, ax = plt.subplots(figsize=(6.8, 3.9))
     ax.axhline(0, color="#555555", linewidth=0.8)
     ax.axhspan(-70, 0, color="#eeeeee", zorder=0)
-    ax.text(2350, -64, "below 0: a file without a name link to the query is named",
+    ax.text(2350, -64, "0 or below: that candidate is named",
             fontsize=7, color="#333333", va="bottom")
     # Points that nearly coincide share one label.
     labels = {
@@ -187,12 +187,12 @@ def figure_2(out, bundle_check, points_out, view=None):
     ax.plot([], [], marker="o", markerfacecolor="white", markeredgecolor="#000000",
             linestyle="none", label="default threshold, 240 hits")
     ax.plot([], [], marker="s", color="#0072B2", linestyle="none",
-            label="threshold matched to the second search's related-version count")
+            label="threshold chosen under the ceiling of 108 related queries")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False)
     ax.set_xlim(2300, 4000)
     ax.set_ylim(-70, 60)
     ax.set_xlabel("plays of 11-25 s found, of 4,000 (400 new recordings)")
-    ax.set_ylabel("margin over the strongest\nunresolved file without a\nname link (hits)")
+    ax.set_ylabel("margin over the strongest\nunresolved candidate without\na file-name link (hits)")
     ax.grid(color="#dddddd", linewidth=0.5)
     fig.tight_layout()
     fig.savefig(out, metadata={"Date": None})

@@ -1,7 +1,23 @@
 # What stands between the draft and a submission
 
-Session 150, 2026-12-20. Ranked by how much each item changes what the
-paper may claim. Rows of `claims.md` are named in brackets.
+Session 150, 2026-12-20; updated by session 154 for the second draft.
+Ranked by how much each item changes what the paper may claim. Rows of
+`claims.md` are named in brackets.
+
+## The ranked list after the second draft (session 154)
+
+1. **Session 153's registered shared-passage test** (0940 and up) [B2 (b), B3]. The one piece of the second point still on seen panels. It runs beside session 154; the draft marks the sentence and the row of Table 3 it fills (`PENDING` comments). If it shows no excess wrong versions by placement for the relaxed rules on new material, the second point narrows to the absent recordings (3 against 2, a direction) and the abstract's shared-passage clause goes; if it shows them, B2 becomes ready. Agents can read it; nothing from the user.
+2. **Real mixes with short plays, marked by ear before any search** [N1]. Only the user can provide them (item 2 below); without them the paper speaks of generated plays only, which is a referee's first objection.
+3. **The listening of the 58-question pack and the approval of the verdict lines of 2026-12-17** [B2, C2, X2] (item 4). Only the user. It turns "without a name link" from a name rule into heard labels for the strongest wrong names.
+4. **The related work read at the source** (UnmixDB's paper, the two quad papers) and the six checked sources' sentences checked once more against the draft's wording. Agents can do it with the papers in hand; the user may need to fetch the PDFs.
+5. **The release form of the bundle** [D3, D6] (decisions queue item 21): with 0933, private timed hits are a recording-specific pattern. The user decides between public-only timed hits, coarsened times or accepting the disclosure; the paper's reproducibility statement follows the choice.
+6. **The venue and anonymity.** ISMIR's double-blind review needs an anonymised supplement (claims table, check program, public recipe) and no link to the project. The user decides venue, authorship and whether the repository may be linked after review.
+7. **The engine comparison read prospectively** [C2] or moved to the benchmark paper. Session 154 cut it to one paragraph, as item 5 below recommended; a prospective panel costs about 4 h of NAS search.
+8. **The Mixotic download and the final test** [N3] (item 6). Only the user.
+
+Length (session 154): 4,067 words of prose with three tables and two figures, from 5,451 (check.md, section 5). That is about the size of a 6-page ISMIR paper by the first draft's estimate (about 4,000 words with two tables and two figures); a third table costs about a fifth of a column, so a typeset check may ask for 100 to 200 words more to go. Done in session 154: the figures (`figures/`), the reproducibility statement with 0931-0934, 0921 in Section 5.3.
+
+## The first draft's list (session 150), with later notes
 
 ## Experiments
 
@@ -17,8 +33,8 @@ paper may claim. Rows of `claims.md` are named in brackets.
 ## Text
 
 - **Related work.** Read before citing: UnmixDB's paper (Schwarz and Fourer 2018), Sonnleitner and Widmer's quad papers (2014, 2016), and any further work the review lists. Check each of the six checked sources' exact claims against the sentence that cites them.
-- **Length.** The draft runs to about 4,500 words of text with two tables; an ISMIR paper of 6 pages holds about 4,000 words with two tables and two figures. Cut Section 5.4 to one paragraph (item 5) and the related work by a third.
-- **Figures.** Three are named with their data; none is drawn. Figure 1 (recall against phase) carries the first point; Figure 2 (plays found against the related-version count and the margin) the second.
+- **Length.** The draft runs to about 4,500 words of text with two tables; an ISMIR paper of 6 pages holds about 4,000 words with two tables and two figures. Cut Section 5.4 to one paragraph (item 5) and the related work by a third. **Done in session 154** (4,067 words of prose; Section 5.4 is one paragraph; the related work shortened by nearly a third).
+- **Figures.** Three are named with their data; none is drawn. Figure 1 (recall against phase) carries the first point; Figure 2 (plays found against the related-version count and the margin) the second. **Done in session 154** for Figures 1 and 2 (`figures/draw.py`, SVG); Figure 2 shows the margin on the fresh absent arm only, because the related-version counts of the new rules and 0921's counts are in no committed data file; the engines' risk-curve figure left with Section 5.4's cut.
 - **Anonymity.** ISMIR reviews double-blind. The repository, the website and the evidence bundle identify the author; the submission needs an anonymised supplement (the claims table, the check program, the public recipe) and no link to the project.
 - **Names of private recordings in the experiment files** (decisions queue item 21). The paper names none, but a supplement that links to the repository exposes them beside their strengths; the bundle's release condition applies.
 - **A project-neutral account of the error classes and the ledger.** The draft states them in a paragraph each; a referee may ask for the cluster and family construction in detail (0801 and the duplicate-cluster method).

@@ -106,3 +106,46 @@ A1's 165 and 166, B2's comparators (35 and 25), the related-work
 sentences limited to what the notes checked, "speed settings" for
 "ladder", the title.
 
+
+## 5. Session 154: the second draft
+
+**Length.** Counted by `work/s154/wc.py` (main checkout): the words of
+`draft.md` from the title to the references, HTML comments left out,
+table rows counted apart. First draft: **5,451 words of prose** and 484
+in two tables. Second draft, after the review's corrections: **4,067 words of
+prose** and 637 in three tables, with two figures. By section, first
+to second: abstract 305 to 235, introduction 525 to 314, related work
+343 to 257, method 398 to 257 (the triplet engine's subsection folded
+into Section 5.4), protocol 608 to 440, results 2,282 to 1,748 (the
+engine comparison 435 to 205; the public mixes' subsection, 195 words,
+folded into the limitations), limitations 388 to 234, reproducibility
+332 to 343, conclusion 138 to 124. Before the review the cut draft
+counted 4,078; the review's qualifications added about 280 words,
+which a further pass removed.
+
+**Numbers.** With the bundle `work/release/2026-12-20-b/` and session
+152's check output:
+
+    python3 docs/publication/paper/check_numbers.py --bundle-check /home/razorjack/Projects/opensource/gunfinger/work/s152/check.txt --list
+
+Result on the final draft (`work/s154/number-check.txt`, exit 0):
+**430 numbers checked, 0 not found in their sources; 157 equal a value
+the bundle recomputed; 154 more cite a covered experiment but match no
+recomputed value; 119 cite no covered experiment.** The first run of the cut draft found one
+number without a source (the figure caption's 64 to 98 plays per second
+of phase, which only the drawing script prints); the caption now gives
+"about 80" with its derivation (800 plays per length over ten seconds).
+
+**Figures.** `figures/draw.py` asserts, for each rule that the bundle
+check's 0794 table lists, that the plays it sums from
+`0794-window-rules-figure.json` equal the bundle's recomputed count and
+that its margin equals the bundle's; all pass. The three rules at 240
+that the table does not list (shifted, two-window, overlapping-window)
+take the strongest file under the same count at their matched
+thresholds, and their margins (+43, +43, +36) equal Table 2's.
+
+**Review.** Codex `gpt-6.2-sol`, reasoning effort high, read the second
+draft, its figures and `docs/publication/findings.md` at `553b09a5` as
+a sceptical referee, with the experiment files. Nine findings, all
+taken (brief 154, D4); the number check above is the run after the
+fixes.
