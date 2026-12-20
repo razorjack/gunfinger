@@ -1,0 +1,157 @@
+---
+// Found or not by where a short play starts within a 10 s window: today's rule on the seen
+// panel of generated plays (docs/publication/figures/README.md, "Figure 2", `population`).
+import { readDocsJson } from "../../lib/docs.ts";
+
+interface Index {
+  population: {
+    series: {
+      rule: string;
+      seconds: number;
+      edge: string;
+      points: { onset_second: number; plays: number; found: number }[];
+    }[];
+  };
+}
+
+const index = readDocsJson<Index>("publication/figures/data/fig2-grid/index.json");
+const panels = [15, 20].map((seconds) => {
+  const series = index.population.series.find(
+    (candidate) =>
+      candidate.rule === "L@240" && candidate.seconds === seconds && candidate.edge === "cut",
+  );
+  if (!series) throw new Error(`no series of ${seconds} s plays with hard cuts`);
+  return { seconds, points: series.points };
+});
+const plays = Math.max(...panels.flatMap(({ points }) => points.map((point) => point.plays)));
+const share = (point: { plays: number; found: number }): number => point.found / point.plays;
+const label = (point: { plays: number; found: number }): string =>
+  `${Math.round(share(point) * 100)}%`;
+---
+
+<figure class="frame wide">
+  <header>
+    <h3>Found or missed, by where the play starts in a window</h3>
+    <span class="source" title="Data written by gunfinger's own code">
+      Measured
+    </span>
+  </header>
+  <div class="panels">
+    {panels.map((panel) => (
+      <div class="panel">
+        <p class="small">
+          <strong>Plays of {panel.seconds} s</strong>
+          <span class="muted"> · share found, {plays} plays a bar</span>
+        </p>
+        <svg
+          viewBox="0 0 400 150"
+          role="img"
+          aria-label={`Plays of ${panel.seconds} seconds found, by the second of the window in which the play starts: ${panel.points
+            .map((point) => `${point.onset_second} s: ${label(point)}`)
+            .join(", ")}.`}
+        >
+          {panel.points.map((point) => {
+            const height = Math.max(1.5, share(point) * 100);
+            const x = 6 + point.onset_second * 39;
+            return (
+              <g>
+                <rect class="track" x={x} y="18" width="31" height="100" />
+                <rect class="bar" x={x} y={118 - height} width="31" height={height} rx="2" />
+                <text class="value" x={x + 15.5} y={Math.min(112, 118 - height - 5)}>
+                  {label(point)}
+                </text>
+                <text class="tick" x={x + 15.5} y="134">
+                  {point.onset_second}
+                </text>
+              </g>
+            );
+          })}
+          <text class="tick" x="200" y="148">
+            seconds from the window's start to the play's start
+          </text>
+        </svg>
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    Generated plays with hard cuts on 150 recordings of the private collection, under the rule of
+    240 hits in 3 windows, replayed with the windows starting at each of ten whole seconds. A play
+    of 15 s that starts in the first half of a window is almost never found; one that starts in the
+    second half almost always is. The music and the evidence are the same in both halves.
+  </figcaption>
+</figure>
+
+<style>
+  .frame {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px 6px;
+  }
+  h3 {
+    font-size: 0.98em;
+  }
+  .source {
+    flex: none;
+    padding: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted-foreground);
+    font-family: var(--mono);
+    font-size: 0.7em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 32px;
+    padding: 0 16px 12px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .track {
+    fill: var(--sunken);
+  }
+  .bar {
+    fill: var(--agree);
+  }
+  .value,
+  .tick {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-anchor: middle;
+  }
+  .value {
+    fill: var(--foreground);
+  }
+  .tick {
+    fill: var(--muted-foreground);
+  }
+  figcaption {
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.88em;
+    line-height: 1.5;
+  }
+  @media (max-width: 700px) {
+    .panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .value,
+    .tick {
+      font-size: 12.5px;
+    }
+  }
+</style>

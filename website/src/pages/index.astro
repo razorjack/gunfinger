@@ -1,0 +1,240 @@
+---
+import { Image } from "astro:assets";
+import handDark from "../../../docs/assets/gunfinger-hand-dark.png";
+import handLight from "../../../docs/assets/gunfinger-hand-light.png";
+import MixResult from "../components/mix/MixResult.astro";
+import { articles, formatDate, kindLabels } from "../data/articles.ts";
+import { site } from "../data/site.ts";
+import Base from "../layouts/Base.astro";
+import { mixData } from "../lib/mix-data.ts";
+
+const mix = mixData();
+const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl record";
+---
+
+<Base title="Gunfinger" description={site.tagline}>
+  <div class="shell page-top home">
+    <section class="hero">
+      <div class="words">
+        <h1>Gunfinger</h1>
+        <p class="lede">
+          Gunfinger tells you which tracks of your own music collection play in a DJ mix. Point it
+          at a recording, wait a few seconds, and read a tracklist.
+        </p>
+        <p>
+          It is built for jungle and drum and bass: vinyl sets, where the turntable changes a
+          record's speed and pitch together by up to about 8%, and digital sets played with key
+          lock, where the tempo changes and the pitch does not. It runs on your computer, on your
+          files, with nothing beside it but FFmpeg.
+        </p>
+        <p class="actions">
+          <a class="button primary" href="/how-it-works/">
+            See how it works
+          </a>
+          <a class="button" href="/use/">
+            Use it
+          </a>
+          <a class="button" href={site.repository}>
+            Source on GitHub
+          </a>
+        </p>
+      </div>
+      <Image
+        class="hand light"
+        src={handLight}
+        alt={hand}
+        width={300}
+        height={300}
+        loading="eager"
+      />
+      <Image class="hand dark" src={handDark} alt={hand} width={300} height={300} loading="eager" />
+    </section>
+
+    <section class="prose" aria-labelledby="example">
+      <h2 id="example">One mix, as an example</h2>
+      <p>
+        Stakka &amp; Skynet's mix for Knowledge Magazine from 2000 is 56 minutes of vinyl. Searched
+        against a library of {String(mix.made.libraryFiles)} files, gunfinger prints this:
+      </p>
+      <pre
+        class="wide"
+        aria-label="Output of gunfinger identify"
+      ><code>$ gunfinger identify "Stakka &amp; Skynet - Knowledge Magazine Mix (2000).m4a"
+{mix.tracklist.trimEnd()}</code></pre>
+      <p>
+        All eleven tracks of the mix, in order, and nothing that is not in it. The same result as a
+        picture, with the evidence behind each line:
+      </p>
+      <MixResult />
+    </section>
+
+    <section aria-labelledby="sections">
+      <h2 id="sections" class="visually-hidden">
+        The site
+      </h2>
+      <ul class="ways">
+        <li>
+          <h3>
+            <a href="/how-it-works/">How it works</a>
+          </h3>
+          <p>
+            Audio fingerprinting explained from the sound wave up, for a reader with no background
+            in it: figures to play with, drawn from real data, and what a DJ does that makes a mix
+            harder than a song in a café.
+          </p>
+        </li>
+        <li>
+          <h3>
+            <a href="/research/">Research</a>
+          </h3>
+          <p>
+            What the project has measured about short plays, window placement and wrong names. The
+            articles are drafts and are marked as drafts.
+          </p>
+        </li>
+        <li>
+          <h3>
+            <a href="/material/">Material</a>
+          </h3>
+          <p>
+            The data behind the figures, the public test that anyone can run again, and the files
+            published with the articles.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="articles">
+      <h2 id="articles">Articles</h2>
+      <ul class="articles">
+        {articles.map((entry) => (
+          <li>
+            <a href={entry.href}>{entry.title}</a>{" "}
+            {entry.isDraft && <span class="draft-mark">Draft</span>}
+            <span class="small muted">
+              {kindLabels[entry.kind]}, {formatDate(entry.date)}
+              {entry.draft && `, ${entry.draft.version.toLowerCase()}`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="principles">
+      <h2 id="principles">What it is and is not</h2>
+      <ul>
+        <li>
+          <strong>It knows only your collection.</strong> Gunfinger looks a mix up in an index of
+          your own files. It is not a service and has no catalogue: a track you do not have stays
+          unnamed.
+        </li>
+        <li>
+          <strong>Unknown audio stays unknown.</strong> A confident wrong answer is worse than a
+          miss. A track is named only on evidence that lasts; weaker evidence is shown as possible
+          and never as an identification.
+        </li>
+        <li>
+          <strong>Your tags, as they are.</strong> Titles come from your files' tags. Gunfinger
+          never edits a tag or a file.
+        </li>
+        <li>
+          <strong>A proof of concept.</strong> It works on the collections it has been measured on.
+          It is not packaged: you build it from source, on macOS or Linux.
+        </li>
+      </ul>
+      <p>
+        <a href="/why/">Why it exists</a> is a short story of 25 years of looking for the names of a
+        few tracks.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .home {
+    display: grid;
+    gap: clamp(36px, 5vw, 60px);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) auto;
+    align-items: center;
+    gap: 24px clamp(24px, 5vw, 64px);
+  }
+  .words {
+    display: grid;
+    gap: 1.05em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 0.3em;
+  }
+  .hero :global(.hand) {
+    width: clamp(160px, 24vw, 300px);
+    height: auto;
+  }
+  .hero :global(.hand.dark),
+  :global(html.dark) .hero :global(.hand.light) {
+    display: none;
+  }
+  :global(html.dark) .hero :global(.hand.dark) {
+    display: block;
+  }
+  pre.wide {
+    max-width: var(--measure);
+  }
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+  }
+  .ways li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 16px 18px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .ways h3 {
+    font-size: 1.08em;
+  }
+  .ways p {
+    color: var(--muted-foreground);
+    font-size: 0.94em;
+  }
+  .articles {
+    padding-left: 0;
+    list-style: none;
+  }
+  .articles li {
+    padding-block: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .articles li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  .articles li + li {
+    margin-top: 0;
+  }
+  .articles .small {
+    display: block;
+    margin-top: 2px;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero :global(.hand) {
+      order: -1;
+      width: 140px;
+    }
+    .ways {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

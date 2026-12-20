@@ -1,0 +1,377 @@
+---
+import Blend from "../../components/mix/Blend.astro";
+import MixResult from "../../components/mix/MixResult.astro";
+import Rule from "../../components/mix/Rule.astro";
+import Starts from "../../components/mix/Starts.astro";
+import { articles } from "../../data/articles.ts";
+import { site } from "../../data/site.ts";
+import Grid from "../../figures/Grid.svelte";
+import Hashes from "../../figures/Hashes.svelte";
+import Ladder from "../../figures/Ladder.svelte";
+import Offsets from "../../figures/Offsets.svelte";
+import OneColumn from "../../figures/OneColumn.svelte";
+import Peaks from "../../figures/Peaks.svelte";
+import SoundPicture from "../../figures/SoundPicture.svelte";
+import Survive from "../../figures/Survive.svelte";
+import Base from "../../layouts/Base.astro";
+import { clock, count } from "../../lib/figure.ts";
+import { mixData } from "../../lib/mix-data.ts";
+
+const mix = mixData();
+const files = Number(mix.made.libraryFiles);
+const postings = Number(mix.made.libraryPostings);
+const HASH_VALUES = 2 ** 21;
+// The ten seconds of the mix that the matching figure shows.
+const shown = mix.windows[0]!;
+const rung = shown.rungs.find((candidate) => candidate.speed === shown.best.speed)!;
+const playing = shown.best.files[0]!;
+const fitted = shown.fitted.find((candidate) => candidate.entry === playing.entry)!;
+const strongestOther = Math.max(...mix.otherLines);
+// Where in the playing track the line puts the window's first second.
+const mixAt = clock(shown.startSeconds);
+const trackSeconds = shown.best.speed * shown.startSeconds + playing.offset;
+const trackAt = clock(trackSeconds);
+const trackNext = clock(trackSeconds + 1);
+
+const sections = [
+  ["result", "A mix and its tracklist"],
+  ["picture", "Sound as a picture"],
+  ["peaks", "Keep only the peaks"],
+  ["hashes", "Pairs of peaks become numbers"],
+  ["match", "A match is many hits that agree"],
+  ["speed", "What a DJ does to a record"],
+  ["blend", "Two records at once"],
+  ["rule", "From hits to a tracklist"],
+  ["windows", "Where the windows fall"],
+  ["simplified", "What this page simplifies"],
+] as const;
+const paper = articles.find((article) => article.kind === "paper")!;
+const findings = articles.find((article) => article.kind === "notes")!;
+---
+
+<Base
+  title="How it works"
+  description="How gunfinger finds the tracks of a collection inside a DJ mix: spectrogram peaks, pair hashes, a ladder of speeds, windows and a confidence rule, shown on real data."
+>
+  <article class="shell prose page-top">
+    <p class="eyebrow">How it works</p>
+    <h1>How gunfinger finds a track in a mix</h1>
+    <p class="lede">
+      Gunfinger takes a recording of a DJ mix and a folder of music, and says which tracks of the
+      folder play in the mix and when. This page explains how, from the sound wave to the tracklist,
+      and needs no background in signal processing. Most of the figures can be played with, and most
+      of them show real data.
+    </p>
+    <nav class="contents" aria-label="On this page">
+      <ol>
+        {sections.map(([id, title]) => (
+          <li>
+            <a href={`#${id}`}>{title}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <p class="note">
+      Each figure says where its content comes from. <strong>Measured</strong> means the numbers
+      were written by gunfinger's own code and are drawn here unchanged.{" "}
+      <strong>Computed here</strong> means your browser runs a copy of gunfinger's first steps on 20
+      seconds of freely licensed music; the copy is tested to give the same peaks and the same
+      hashes as the original.
+    </p>
+
+    <h2 id="result">A mix and its tracklist</h2>
+    <p>
+      In 2000, Stakka &amp; Skynet recorded a mix for Knowledge Magazine: 56 minutes of drum and
+      bass, played from vinyl. Below is what gunfinger makes of it when it is given a library of{" "}
+      {files} files that holds the mix's tracks among others. The search takes well under a minute.
+    </p>
+    <MixResult />
+    <p>
+      The mix is not a copy of its tracks. Each record turns a little faster than it was cut, the
+      DJ's equaliser removes the bass of one record while the next comes in, two records play at
+      once for a minute at a time, and the vinyl adds its own noise. Comparing the sound of the mix
+      with the sound of each track, sample by sample, finds nothing.
+    </p>
+    <p>
+      So the task has two parts. First, describe a piece of music by something that stays the same
+      through all of that. Second, make the description something a computer can look up in a large
+      collection at once, without comparing the mix with every track in turn.
+    </p>
+
+    <h2 id="picture">Sound as a picture</h2>
+    <p>
+      Sound is air pressure that changes over time, and a recording is a list of numbers that
+      follows it. Gunfinger first converts everything to one channel of 8,000 numbers a second. That
+      keeps the frequencies below 4 kHz: less than you would want to listen to, and enough to
+      recognise a track by.
+    </p>
+    <p>
+      The list of numbers itself is a poor description. Add a second record, or a little noise, and
+      every number changes. The ear does something more useful: it separates a sound into low and
+      high frequencies and follows each over time. A spectrogram is a picture of exactly that. Time
+      runs from left to right, frequency from bottom to top, and the brightness of a point says how
+      much sound there is at that frequency at that moment. A bass drum is a blot at the bottom, a
+      hi-hat is a thin vertical stripe, a held note is a horizontal line.
+    </p>
+    <SoundPicture client:visible />
+    <p>
+      The picture is made one column at a time. Gunfinger takes 1,024 samples, about an eighth of a
+      second, and measures how loud each frequency is within them. Then it moves on by 128 samples
+      and measures again.
+    </p>
+    <OneColumn client:visible />
+    <p>
+      The length of that piece is a compromise. A longer piece tells neighbouring frequencies apart
+      better (here the rows are 7.8 Hz apart) but blurs when things happen; a shorter one does the
+      opposite. Loudness is kept in decibels, a scale of ratios, as hearing is: ten decibels more is
+      ten times the power and sounds about twice as loud.
+    </p>
+
+    <h2 id="peaks">Keep only the peaks</h2>
+    <p>
+      A spectrogram still changes when the sound is damaged. An equaliser makes whole regions of it
+      darker or brighter, noise lifts the dark parts, and a second record adds its own picture on
+      top. What changes far less is <em>where the brightest points are</em>. So gunfinger keeps only
+      those: the points that are louder than everything around them.
+    </p>
+    <Peaks client:visible />
+    <p>
+      The 20 seconds above have 775 peaks, about 39 a second. Everything else is thrown away, and so
+      is most of what is known about each peak: what counts from here on is its place in time and
+      frequency. This set of points is the fingerprint of a track, in the same sense that a
+      constellation is a description of a patch of sky.
+    </p>
+    <p>
+      Peaks hold up because of how they are defined. A point is a peak when it is louder than its
+      neighbours, and most damage treats a point and its neighbours alike. An equaliser that cuts
+      the bass by 26 dB cuts a bass peak and the points around it by nearly the same amount, so the
+      peak is still the loudest of them. Noise has to be louder than the music at that exact place
+      to hide a peak. Try it:
+    </p>
+    <Survive client:visible />
+    <p>
+      Not every peak survives, and none has to. The rest of the method is built so that a part of
+      the peaks is enough.
+    </p>
+
+    <h2 id="hashes">Pairs of peaks become numbers</h2>
+    <p>
+      One peak says very little. "Something at 1.2 kHz" happens in every track many times a minute.
+      Two peaks together say much more: the frequency of the first, how far up or down the second
+      is, and how much later it comes. Gunfinger pairs each peak with the next two peaks that follow
+      within a second, and packs those three values of a pair into one number of 21 bits. Such a
+      number is called a hash.
+    </p>
+    <Hashes client:visible />
+    <p>
+      Two properties of this number matter. It does not contain the time at which the pair occurs,
+      only the time between its two peaks, so the same music gives the same hashes wherever it is
+      found: at {trackAt} of a track and at {mixAt} of a mix. And a pair needs only its own two
+      peaks: it survives when other peaks around it are lost.
+    </p>
+    <p>
+      A number can be looked up. When gunfinger reads a library, it writes down every hash of every
+      track together with where it occurs: which track, and how far into it. This is the index, and
+      it works like the index of a book: for each of the {count(HASH_VALUES)} possible numbers, a
+      list of places. The {files} files here make {count(postings)} entries of 4 bytes each. Asking
+      where a hash occurs is one step, however large the library is.
+    </p>
+
+    <h2 id="match">A match is many hits that agree</h2>
+    <p>
+      To search, gunfinger takes ten seconds of the mix, makes their hashes and looks each one up.
+      Every entry it finds is a hit: "this hash also occurs in track 13, at {trackAt}". The surprise
+      is how many there are. The ten seconds below make {count(rung.pairs)} hashes, and those meet{" "}
+      {count(shown.best.totalHits)} entries, in every one of the {files} tracks. With{" "}
+      {count(HASH_VALUES)} possible numbers and {count(postings)} entries, each number has about{" "}
+      {(postings / HASH_VALUES).toFixed(0)} places on average, and music repeats itself. One hit
+      means nothing.
+    </p>
+    <p>
+      What separates the playing track from the others is that its hits agree with each other. If
+      the mix at {mixAt} is playing the track's {trackAt}, then one second later it is playing the
+      track's {trackNext}. Every true hit has the same difference between its time in the mix and
+      its time in the track. Chance hits have no reason to share one. Plot each hit by its two times
+      and the playing track draws a straight line.
+    </p>
+    <Offsets client:visible />
+    <p>
+      Gunfinger counts exactly this. Within ten seconds of the mix, hits of one track whose
+      differences agree to within two columns of the picture (32 ms) form a line, and the number of
+      hits on the line is the evidence. Here the playing track has {playing.line} hits on its line;
+      of the other {files - 1} files, none has more than{" "}
+      {Math.max(...shown.best.files.slice(1).map((file) => file.line))}.
+    </p>
+
+    <h2 id="speed">What a DJ does to a record</h2>
+    <p>
+      So far this is how a fingerprint recognises a song playing in a café. A mix adds a problem of
+      its own. To match the beats of two records, a DJ changes their speed: a turntable's pitch
+      control reaches about 8% either way. A record played 3% faster is also 3% higher, about half a
+      semitone. In the picture, every peak moves up by 3% and the whole picture is squeezed by 3% in
+      time.
+    </p>
+    <p>
+      A hash holds two frequencies and a time, so it does not survive this. Noise costs some of the
+      hashes; a change of speed costs nearly all of them. Even 0.2% of speed leaves fewer than half.
+    </p>
+    <p>
+      Gunfinger's answer is plain: it does not know the speed, so it tries them all. It analyses the
+      mix 41 times, once for each assumed speed from −8% to +8% in steps of 0.4%. For each assumed
+      speed it cuts the pieces of sound shorter by that factor, and moves on in steps shorter by the
+      same factor. If the assumption is right, the picture that comes out is the record's own, as if
+      it had been played at its normal speed, and its hashes meet the index again. This is the speed
+      ladder, and each assumed speed is a rung.
+    </p>
+    <p>
+      Digital players can also change the tempo of a track and leave its pitch alone, which DJs call
+      key lock. Then time is squeezed and frequency is not, and the correction has to be a different
+      one: only the steps get shorter. That takes 41 more rungs, 82 in all.
+    </p>
+    <Ladder client:visible />
+    <p>
+      The ladder is the expensive part of gunfinger: 82 analyses of the mix where an ordinary
+      fingerprinter does one. It is affordable because every step after the picture is a lookup.
+      There are fingerprints that do not change with speed at all, at other costs; the research
+      pages compare one with the ladder.
+    </p>
+
+    <h2 id="blend">Two records at once</h2>
+    <p>
+      A DJ's blend can keep two records playing together for a minute or more. Many ways of scoring
+      a match ask what share of the sound a track explains, and in a blend no track explains most of
+      it. Gunfinger never asks that. It counts the hits on a line, and a second record takes few of
+      them away: its peaks hide some of the first record's peaks and leave the others where they
+      were.
+    </p>
+    <Blend />
+
+    <h2 id="rule">From hits to a tracklist</h2>
+    <p>
+      A line in one stretch of ten seconds is not yet a track. The index is full of near
+      coincidences, and tracks share material: the same drum break, the same vocal sample, a remix
+      that carries a passage of the original. Gunfinger asks for evidence that lasts.
+    </p>
+    <ol>
+      <li>
+        <strong>Windows.</strong> The mix is cut into windows of 10 seconds, and lines are found in
+        each window on each rung, as above. This first pass leaves out the 1% most common hashes,
+        which cost the most lookups and tell tracks apart the least.
+      </li>
+      <li>
+        <strong>Chains.</strong> Lines of one track in successive windows are joined when they point
+        at the same place in the track. A record that is playing keeps its line for minutes; a
+        coincidence does not come back ten seconds later. How the line moves from window to window
+        also gives the record's speed, more finely than the rungs do.
+      </li>
+      <li>
+        <strong>A second look.</strong> Each chain's stretch of the mix is analysed once more, at
+        exactly the speed found, and its hits are counted again against that one track, this time
+        with every hash. In the ten seconds shown above, that raises the playing track's line from{" "}
+        {playing.line} hits to {fitted.lineHits}.
+      </li>
+      <li>
+        <strong>The rule.</strong> A track is named when it has at least 240 hits on its line, in at
+        least 3 windows. From 60 hits it is shown as possible and kept out of the tracklist.
+      </li>
+    </ol>
+    <Rule />
+    <p>
+      The thresholds are far from where chance reaches. In the whole mix, the strongest line of any
+      track that is not in the mix has {strongestOther} hits in a window of the first pass. The rule
+      would rather miss a track than name a wrong one: a tracklist with a confident mistake in it is
+      worse than one with a gap, because nobody can tell which line is the mistake.
+    </p>
+    <p>
+      Last, the detections become a tracklist. Detections of one file less than 90 seconds apart are
+      one play, so a needle skip does not split a record in two, and files that hold the same
+      recording (two rips of one record) become one entry.
+    </p>
+
+    <h2 id="windows">Where the windows fall</h2>
+    <p>
+      "In at least 3 windows" is what keeps a burst of shared material from passing for a played
+      record. It has a price, and the price falls on short plays. Some DJs play a record for 20
+      seconds and move on. Twenty seconds can hold several hundred matching hits, far more than the
+      240 asked for, and still lie in only two windows, because the windows start every ten seconds
+      of the mix and know nothing about where a record starts.
+    </p>
+    <Grid client:visible />
+    <p>
+      This is the main finding of the project's research so far. When gunfinger misses a short play,
+      the evidence is usually there and is lost to the placing of the windows. Of 1,582 generated
+      short plays that it missed on recordings it had never searched before, 1,225 had 240 hits or
+      more, in fewer than 3 windows.
+    </p>
+    <Starts />
+    <p>
+      The repair that the research supports is small. Count the same hits a second time with the
+      windows moved by 5 seconds, and name the track if either count passes. On 400 new recordings
+      this recovered 469 of the 476 plays that a complete second search with moved windows
+      recovered, and it needs no second search. In gunfinger it is the option{" "}
+      <code>--window-rule shifted</code>, off by default.
+    </p>
+    <p>
+      These plays are generated: a stretch of one track cut in between passages of others. Whether
+      the effect is as large in real mixes is not known yet. The{" "}
+      <a href={findings.href}>findings</a>
+      <span class="draft-mark">Draft</span> give the numbers in plain language, and the{" "}
+      <a href={paper.href}>paper</a>
+      <span class="draft-mark">Draft</span> has the method and the tests.
+    </p>
+
+    <h2 id="simplified">What this page simplifies</h2>
+    <ul>
+      <li>
+        A peak's place is refined to a 64th of a row and of a column by fitting a curve through its
+        neighbours, and rows 5 to 500 (39 Hz to 3.9 kHz) are searched. The figures draw peaks at
+        their refined places.
+      </li>
+      <li>
+        The first of a hash's three values is the anchor's row below 390 Hz and steps of 2% in
+        frequency above it: an error of speed moves a high frequency by more rows than a low one,
+        and steps of 2% tolerate the same error at every frequency.
+      </li>
+      <li>
+        The matching figures show the first pass on one rung. The search runs every rung, and a
+        chain may bridge up to two windows without hits, such as a breakdown.
+      </li>
+      <li>
+        The browser runs the picture, the peaks and the hashes. It does not run the search: the
+        figures of the search draw what gunfinger wrote when it searched the same audio.
+      </li>
+      <li>
+        Left out entirely: how duplicate files are grouped, the estimate of how many unidentified
+        tracks a gap holds, and the search for a quieter record under a loud one.
+      </li>
+    </ul>
+    <p>
+      The method stands on A. Wang's description of Shazam's fingerprint (
+      <a href="https://www.ee.columbia.edu/~dpwe/papers/Wang03-shazam.pdf">
+        "An Industrial-Strength Audio Search Algorithm", 2003
+      </a>
+      ): peaks, pairs, and a match as a line. The speed ladder, the windows and the rule are
+      gunfinger's. The code is in <a href={site.repository}>the repository</a>, and{" "}
+      <a href="/use/">Use it</a> says how to run it on your own collection.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .contents ol {
+    columns: 2;
+    column-gap: 24px;
+    padding: 12px 16px 12px 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92em;
+  }
+  .contents li + li {
+    margin-top: 0;
+  }
+  @media (max-width: 520px) {
+    .contents ol {
+      columns: 1;
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+// A document's table of contents: a list above the text on a narrow screen, a column that
+// stays in view beside it on a wide one.
+import type { Heading } from "../../lib/markdown.ts";
+
+interface Props {
+  headings: Heading[];
+}
+const { headings } = Astro.props;
+const entries = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+<nav class="contents" aria-label="Contents">
+  <p class="eyebrow">Contents</p>
+  <ol>
+    {entries.map((heading) => (
+      <li class={`depth-${heading.depth}`}>
+        <a href={`#${heading.slug}`}>{heading.text}</a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .contents {
+    font-size: 0.88em;
+  }
+  ol {
+    display: grid;
+    gap: 2px;
+    margin-top: 8px;
+    list-style: none;
+  }
+  a {
+    display: block;
+    padding: 3px 0;
+    color: var(--muted-foreground);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .depth-3 a {
+    padding-left: 14px;
+  }
+  @media (max-width: 1099px) {
+    .contents {
+      max-width: var(--measure);
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    ol {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+      column-gap: 24px;
+    }
+    .depth-3 {
+      display: none;
+    }
+  }
+</style>

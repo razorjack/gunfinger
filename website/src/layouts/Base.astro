@@ -1,0 +1,74 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { site } from "../data/site.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  /** A draft's pages say so in their metadata and are kept out of search results. */
+  draft?: boolean;
+}
+const { title, description, draft = false } = Astro.props;
+const address = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <!-- Sets the theme before the first paint; src/lib/theme.ts takes over once the page has loaded. -->
+    <script is:inline>
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem("gunfinger-theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        const theme = stored === "dark" || stored === "light" ? stored : system;
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={address} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {draft && <meta name="robots" content="noindex" />}
+    {draft && <meta name="publication-status" content="draft" />}
+    <meta property="og:type" content={draft ? "article" : "website"} />
+    <meta property="og:url" content={address} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.name} />
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      Skip to the content
+    </a>
+    <Header />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 8px;
+    top: -48px;
+    z-index: 20;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .skip:focus {
+    top: 8px;
+  }
+</style>

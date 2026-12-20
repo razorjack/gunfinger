@@ -1,0 +1,128 @@
+---
+// A rendered Markdown document: its HTML, with each figure slot drawn from the figure's data.
+// The styles are global because the HTML comes from the document, not from this template.
+import type { Part } from "../../lib/markdown.ts";
+import FigurePhase from "./FigurePhase.astro";
+import FigureRisk from "./FigureRisk.astro";
+
+interface Props {
+  parts: Part[];
+}
+const { parts } = Astro.props;
+
+// The documents' image paths and the components that draw those figures from data.
+const figures = {
+  "figures/figure-1-phase.svg": FigurePhase,
+  "figures/figure-2-risk.svg": FigureRisk,
+} as const;
+
+const drawn = parts.map((part) => {
+  if (part.kind === "html") return part;
+  if (!(part.source in figures)) {
+    throw new Error(`no component draws the figure ${part.source}; add it to Rendered.astro`);
+  }
+  return { ...part, Figure: figures[part.source as keyof typeof figures] };
+});
+---
+
+<div class="prose md">
+  {drawn.map((part) =>
+    part.kind === "html" ? (
+      <Fragment set:html={part.html} />
+    ) : (
+      <part.Figure caption={part.caption} />
+    ),
+  )}
+</div>
+
+<style is:global>
+  .md h2,
+  .md h3,
+  .md h4 {
+    scroll-margin-top: 80px;
+  }
+  .md .heading-anchor {
+    margin-left: 0.15em;
+    color: var(--faint-foreground);
+    font-weight: 400;
+    text-decoration: none;
+    opacity: 0;
+  }
+  .md :is(h2, h3, h4):hover .heading-anchor,
+  .md .heading-anchor:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .md .heading-anchor {
+      opacity: 0.6;
+    }
+  }
+  .md li > * + * {
+    margin-top: 0.7em;
+  }
+  .md li > pre {
+    max-width: 100%;
+  }
+  /* A table inside a list may run past the text column, up to the width figures take. */
+  .md li > .table {
+    width: max-content;
+    max-width: calc(min(var(--wide), 100vw - 2 * var(--gutter)) - 3em);
+  }
+  /* A right-aligned column keeps a gap before the column that follows it. */
+  .md td[align="right"]:not(:last-child),
+  .md th[align="right"]:not(:last-child),
+  .rfig td[align="right"]:not(:last-child),
+  .rfig th[align="right"]:not(:last-child) {
+    padding-right: 18px;
+  }
+  .md .table {
+    padding-bottom: 2px;
+  }
+  /* A table of many columns keeps a readable width and scrolls inside its box on a phone. */
+  .md .table > table:has(th:nth-child(4)) {
+    min-width: 640px;
+  }
+  .md .table > table:has(th:nth-child(6)) {
+    min-width: 760px;
+  }
+  .md td code,
+  .md th code {
+    white-space: nowrap;
+  }
+  .md > p > a,
+  .md li a {
+    overflow-wrap: anywhere;
+  }
+  .md code {
+    overflow-wrap: anywhere;
+  }
+  .md pre code {
+    overflow-wrap: normal;
+  }
+  .md .assessment {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--border-strong);
+    background: var(--sunken);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.94em;
+  }
+  .md .assessment div {
+    display: grid;
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    gap: 2px 12px;
+  }
+  .md .assessment dt {
+    color: var(--muted-foreground);
+    font-weight: 600;
+  }
+  .md .assessment code {
+    background: var(--surface);
+  }
+  @media (max-width: 520px) {
+    .md .assessment div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

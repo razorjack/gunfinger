@@ -1,0 +1,152 @@
+---
+// Two records at once: one 10 s window of the Stakka & Skynet mix where one record is going out
+// and the next is coming in, on each of the 41 turntable rungs.
+import { clock, percent } from "../../lib/figure.ts";
+import { mixData } from "../../lib/mix-data.ts";
+
+const mix = mixData();
+const window = mix.windows[1]!;
+const entries = [...new Set(window.rungs.flatMap((rung) => rung.named.map(([entry]) => entry)))]
+  .map((entry) => {
+    const hits = window.rungs.map(
+      (rung) => rung.named.find(([named]) => named === entry)?.[1] ?? 0,
+    );
+    const top = Math.max(...hits);
+    return { entry, hits, top, at: hits.indexOf(top) };
+  })
+  .filter(({ top }) => top >= 10)
+  .sort((a, b) => a.at - b.at);
+const other = window.rungs.map((rung) => rung.strongestOther);
+const tallest = Math.max(...entries.map(({ top }) => top));
+const rows = [
+  ...entries.map(({ entry, hits, top, at }) => ({
+    label: mix.entries[entry]!.name,
+    note: `most hits on the ${percent(window.rungs[at]!.speed)} rung: ${top}`,
+    hits,
+    best: at,
+  })),
+  {
+    label: "The strongest of the other tracks, on each rung",
+    note: `never more than ${Math.max(...other)}`,
+    hits: other,
+    best: -1,
+  },
+];
+---
+
+<figure class="frame wide">
+  <header>
+    <h3>
+      Two records at once: {clock(window.startSeconds)} to {clock(window.startSeconds + 10)} of the
+      mix
+    </h3>
+    <span class="source" title="Data written by gunfinger's own code">
+      Measured
+    </span>
+  </header>
+  <div class="rows">
+    {rows.map((row) => (
+      <div class="row">
+        <p class="small">
+          <strong>{row.label}</strong>
+          <span class="muted"> · {row.note}</span>
+        </p>
+        <svg
+          viewBox="0 0 410 40"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`${row.label}: hits on a line at each assumed speed from minus 8 to plus 8 percent; ${row.note}.`}
+        >
+          {row.hits.map((hits, rung) => (
+            <rect
+              x={rung * 10 + 1}
+              width="8"
+              y={40 - Math.max(0.8, (hits / tallest) * 38)}
+              height={Math.max(0.8, (hits / tallest) * 38)}
+              class={rung === row.best ? "best" : undefined}
+            >
+              <title>
+                  {percent(window.rungs[rung]!.speed)}: {hits} hits
+                </title>
+            </rect>
+          ))}
+        </svg>
+      </div>
+    ))}
+    <div class="scale small muted" aria-hidden="true">
+      <span>−8%</span>
+      <span>−4%</span>
+      <span>0</span>
+      <span>+4%</span>
+      <span>+8%</span>
+    </div>
+  </div>
+  <figcaption>
+    In these ten seconds the DJ is mixing out of one record and into the next. Their beats are
+    matched, so they sound like one piece of music, but the two records turn at different speeds:
+    each has its own rung of the ladder, and each has its own line of agreeing hits there. Neither
+    is diluted by the other, because gunfinger counts the hits that agree and never asks what share
+    of the sound a track explains. First pass, turntable rungs.
+  </figcaption>
+</figure>
+
+<style>
+  .frame {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px 4px;
+  }
+  h3 {
+    font-size: 0.98em;
+  }
+  .source {
+    flex: none;
+    padding: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted-foreground);
+    font-family: var(--mono);
+    font-size: 0.7em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .rows {
+    padding: 4px 16px 12px;
+  }
+  .row {
+    margin-top: 10px;
+  }
+  svg {
+    width: 100%;
+    height: 54px;
+    margin-top: 2px;
+    border-bottom: 1px solid var(--axis);
+  }
+  rect {
+    fill: var(--faint-foreground);
+  }
+  rect.best {
+    fill: var(--agree);
+  }
+  .scale {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.72em;
+  }
+  figcaption {
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.88em;
+    line-height: 1.5;
+  }
+</style>

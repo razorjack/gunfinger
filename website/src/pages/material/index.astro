@@ -1,0 +1,636 @@
+---
+// The public material: what is published along with the articles. Everything on this page is
+// read from docs/ at build time (the manifest, the README sections, the files' sizes).
+import Names from "../../components/material/Names.astro";
+import Rendered from "../../components/research/Rendered.astro";
+import {
+  PUBLISH_UNMIXDB_EVIDENCE,
+  audioFiles,
+  bundle,
+  figureDataFiles,
+  figures,
+  formatBytes,
+  readBundle,
+} from "../../data/material.ts";
+import Base from "../../layouts/Base.astro";
+import {
+  extractSection,
+  readRepositoryFile,
+  renderMarkdown,
+  repositoryLink,
+  repositoryPath,
+  stripComments,
+} from "../../lib/markdown.ts";
+import { sitePages } from "../../lib/research-pages.ts";
+import { statSync } from "node:fs";
+
+const evidence = readBundle();
+const bundleFiles = [evidence.manifestFile, ...evidence.tables];
+
+const publicationReadme = "docs/publication/README.md";
+const kit = await renderMarkdown(
+  extractSection(stripComments(readRepositoryFile(publicationReadme)), "The public half as a kit"),
+  { source: publicationReadme, sitePages },
+);
+const licences = await renderMarkdown(
+  extractSection(stripComments(readRepositoryFile(figures.readme)), "Material and licences"),
+  { source: figures.readme, sitePages },
+);
+
+const recipe = "docs/publication/unmixdb-window-test.md";
+const digestList = "docs/experiments/data/0854-unmixdb-window-digests.txt";
+const checkProgramBytes = statSync(repositoryPath(bundle.checkProgram)).size;
+const recipeBytes = statSync(repositoryPath(recipe)).size;
+
+const data = figureDataFiles();
+const conditions = data.filter((file) => file.path.startsWith("fig1-speed/conditions/"));
+const conditionsBytes = conditions.reduce((sum, file) => sum + file.bytes, 0);
+const listed = data.filter((file) => !file.path.startsWith("fig1-speed/conditions/"));
+const figureNotes: Record<string, string> = {
+  "fig1-speed": "Figure 1: how each engine survives a speed change",
+  "fig2-grid": "Figure 2: the window grid over a short play",
+  "fig3-risk.json": "Figure 3: thresholds and risk",
+  "fig4-mix": "Figure 4: one mix searched in full",
+};
+const figureGroups = Object.entries(figureNotes).map(([prefix, note]) => ({
+  note,
+  files: listed.filter((file) => file.path === prefix || file.path.startsWith(`${prefix}/`)),
+  conditions: prefix === "fig1-speed",
+}));
+const ungrouped = listed.filter(
+  (file) => !figureGroups.some((group) => group.files.includes(file)),
+);
+if (ungrouped.length > 0) {
+  throw new Error(`figure data without a description: ${ungrouped.map((f) => f.path).join(", ")}`);
+}
+
+const mix = JSON.parse(readRepositoryFile(`${figures.dataDirectory}/fig4-mix/mix.json`)) as {
+  made: { library_files: number; library_postings: number };
+};
+
+const audioOrder = ["fig1-excerpt.opus", "fig1-excerpt.m4a", "fig1-excerpt-8k.s16le"];
+const rank = (name: string) => audioOrder.indexOf(name) + 1 || audioOrder.length + 1;
+const audio = audioFiles().sort((a, b) => rank(a.path) - rank(b.path));
+const audioNotes: Record<string, string> = {
+  "fig1-excerpt.opus": "the excerpt, Opus at 64 kbit/s",
+  "fig1-excerpt.m4a": "the same 20 s cut as AAC, for browsers without Ogg Opus",
+  "fig1-excerpt-8k.s16le":
+    "the excerpt's samples as the engine decodes them: 8 kHz mono, 16-bit little-endian at half scale",
+  "ATTRIBUTION.txt": "the credit, to keep beside the file",
+};
+const audioHref = (name: string) => {
+  const file = audio.find((entry) => entry.path === name);
+  if (!file) throw new Error(`the audio file ${name} is missing`);
+  return file.href;
+};
+
+const items = [
+  ["#bundle", "The evidence bundle's public part"],
+  ["#kit", "The recipe of the public test"],
+  ["#check", "The check program"],
+  ["#figure-data", "The data of the site's figures"],
+  ["#audio", "An audio excerpt"],
+  ["#not-published", "What is not published, and why"],
+] as const;
+---
+
+<Base
+  title="Material"
+  description="What is published along with the articles: the evidence bundle's public part, the recipe that rebuilds the public test, the check program, the figure data and an audio excerpt."
+>
+  <div class="shell page">
+    <header class="prose">
+      <p class="eyebrow">Material</p>
+      <h1>Public material</h1>
+      <p>
+        Most numbers in the <a href="/research/">articles</a> come from a private collection of
+        recordings that cannot be released. This page holds what is published instead, so that a
+        reader can check the numbers or rerun the public test. Each item says what it is, how large
+        it is, which rights apply and how to verify it.
+      </p>
+      <nav aria-label="On this page">
+        <ol class="items">
+          {items.map(([href, label]) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </header>
+
+    <section class="prose" aria-labelledby="bundle">
+      <h2 id="bundle">1. The evidence bundle's public part</h2>
+      <p>
+        An evidence bundle records, for every query of a test, what was played, which candidate
+        files each search found, with how many hits in how many windows, and the timed hits behind
+        each candidate. A reader can recompute the published tables from it without any audio. The
+        public part, <code>{bundle.name}</code>, is built from UnmixDB's open half alone: the 702
+        generated plays of the public window test in both arms (the targets indexed, and the play's
+        fold left out of the index), with their candidates and timed hits. It holds no audio, no
+        fingerprint and nothing from the private collection.
+      </p>
+      <p>
+        Schema <code>{evidence.schema}</code>, described in{" "}
+        <a href={repositoryLink(bundle.schemaDocument)}>
+          <code>{bundle.schemaDocument}</code>
+        </a>
+        . The manifest is in the repository:{" "}
+        <a href={repositoryLink(bundle.manifest)}>
+          <code>{bundle.manifest}</code>
+        </a>
+        .
+      </p>
+
+      {!PUBLISH_UNMIXDB_EVIDENCE && (
+        <aside class="notice" aria-label="Not published yet">
+          <p>
+            <strong>The three data files are not published yet.</strong> They are computed from
+            UnmixDB, and a licence question on that dataset is open. Until it is settled, this page
+            gives their sizes and digests, and <a href="#kit">the recipe below</a> rebuilds the same
+            evidence from your own download of UnmixDB (with identifiers made from your own key, so
+            your files' digests differ from ours).
+          </p>
+        </aside>
+      )}
+
+      <div class="table" tabindex="0" role="group" aria-label="Table">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th align="right">Rows</th>
+              <th align="right">Bytes</th>
+              <th>SHA-256</th>
+              <th>State</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bundleFiles.map((file) => (
+              <tr>
+                <td>
+                  <code>{file.file}</code>
+                </td>
+                <td align="right">{file.rows === null ? "-" : formatBytes(file.rows)}</td>
+                <td align="right">{formatBytes(file.bytes)}</td>
+                <td>
+                  <code class="digest">{file.sha256}</code>
+                </td>
+                <td>
+                  {file.rows === null ? (
+                    <a href={repositoryLink(bundle.manifest)}>in the repository</a>
+                  ) : file.href === null ? (
+                    "not published yet"
+                  ) : (
+                    <a href={file.href}>download</a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p>The searches the manifest lists:</p>
+      <div class="table" tabindex="0" role="group" aria-label="Table">
+        <table>
+          <thead>
+            <tr>
+              <th>Run</th>
+              <th>Configuration</th>
+              <th align="right">Queries</th>
+              <th align="right">Floor (raw hits)</th>
+              <th>The configuration, in the manifest's words</th>
+            </tr>
+          </thead>
+          <tbody>
+            {evidence.runs.map((run) => (
+              <tr>
+                <td>
+                  <code>{run.run}</code>
+                </td>
+                <td>
+                  <code>{run.config}</code>
+                </td>
+                <td align="right">{formatBytes(run.queries)}</td>
+                <td align="right">{run.floor}</td>
+                <td>{run.meaning}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>Size</dt>
+          <dd>9.7 MB in four files; the bytes of each are in the table.</dd>
+        </div>
+        <div>
+          <dt>Rights</dt>
+          <dd>
+            Computed from UnmixDB's open half, which is listed under CC BY-NC-ND.
+            {!PUBLISH_UNMIXDB_EVIDENCE &&
+              " Whether the three data files may be shared is the open question above; the manifest holds only counts, sizes and digests."}
+          </dd>
+        </div>
+        <div>
+          <dt>Verify</dt>
+          <dd>
+            Compare each file's SHA-256 with the table, then run{" "}
+            <a href="#check">the check program</a> on the folder: it expects 40 of 40 comparisons to
+            pass.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="prose" aria-labelledby="kit">
+      <h2 id="kit">2. The recipe of the public test</h2>
+      <p>
+        The public test of the window effect uses only public audio: 702 short plays generated from
+        UnmixDB's open half. <a href="/material/unmixdb-window-test/">The recipe</a> rebuilds it
+        from the public download and this repository: the archives with their digests, a seeded
+        generator, the searches and the scorer. Nothing in it reads our private collection.
+      </p>
+      <p>
+        We ran the generator three times into empty folders, at 6, 3 and 4 jobs. Each time 843 of
+        843 digests (the 702 queries and the 141 excerpts as decoded at -3%) equalled the{" "}
+        <a href={repositoryLink(digestList)}>committed list</a>, so the queries regenerate bit for
+        bit. That holds for one machine and one FFmpeg build (FFmpeg 9.0.3 on x86-64 Linux): another
+        build or platform may differ in the last bits, which changes the digests and could change a
+        count near a threshold. The six searches and the score were run once.
+      </p>
+      <h3 id="kit-steps">From the download to the check, in five steps</h3>
+      <Names />
+      <Rendered parts={kit.parts} />
+      <dl class="facts">
+        <div>
+          <dt>Size</dt>
+          <dd>
+            The recipe is a text of {formatBytes(recipeBytes)} bytes; the three archives it
+            downloads are listed with their bytes in step 1.
+          </dd>
+        </div>
+        <div>
+          <dt>Rights</dt>
+          <dd>
+            UnmixDB's audio stays with its source, Zenodo record 1422385, and is not redistributed
+            here: the recipe regenerates the 702 queries locally from the reader's own download, and
+            only digests are committed. The recipe and its scripts are part of{" "}
+            <a href={repositoryLink("scripts/analysis")}>the repository</a>.
+          </dd>
+        </div>
+        <div>
+          <dt>Verify</dt>
+          <dd>
+            The archives against the digests of step 1, the generated queries against the committed
+            list (the recipe's <code>compare</code> command), and the counts by step 4.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="prose" aria-labelledby="check">
+      <h2 id="check">3. The check program</h2>
+      <p>
+        <a href={repositoryLink(bundle.checkProgram)}>
+          <code>{bundle.checkProgram}</code>
+        </a>{" "}
+        needs Python 3's standard library and a bundle, nothing else; the file alone can be copied
+        into an empty folder beside the bundle. It verifies each table's SHA-256 against the
+        manifest, recomputes the published values from the candidates, compares each with the value
+        printed in the experiment's record, replays every timed candidate on its own grid, and exits
+        with an error when anything differs.
+      </p>
+      <pre><code>python3 -I scripts/analysis/evidence_bundle.py check --public B</code></pre>
+      <p>
+        <code>B</code> is the folder of a public bundle: ours, or the one that step 3 of the recipe
+        exports from your own runs. Expected: 40 of 40 comparisons pass. We tested this from an
+        empty directory that held only the program and the bundle.
+      </p>
+      <dl class="facts">
+        <div>
+          <dt>Size</dt>
+          <dd>One file of {formatBytes(checkProgramBytes)} bytes.</dd>
+        </div>
+        <div>
+          <dt>Rights</dt>
+          <dd>Part of the repository.</dd>
+        </div>
+        <div>
+          <dt>Verify</dt>
+          <dd>
+            The program is plain Python to read; its own tests are{" "}
+            <a href={repositoryLink("scripts/analysis/test_evidence_bundle.py")}>
+              <code>test_evidence_bundle.py</code>
+            </a>{" "}
+            beside it.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="prose" aria-labelledby="figure-data">
+      <h2 id="figure-data">4. The data of the site's figures</h2>
+      <p>
+        The interactive figures of <a href="/how-it-works/">How it works</a> draw what the code
+        computed: the data was exported once from real runs, and a page loads it without running an
+        engine. Every file is JSON, except the tracklist. What each field holds is in{" "}
+        <a href={repositoryLink(figures.readme)}>
+          <code>{figures.readme}</code>
+        </a>
+        , with the commands and the builds that wrote the files.
+      </p>
+      <div class="table" tabindex="0" role="group" aria-label="Table">
+        <table>
+          <thead>
+            <tr>
+              <th class="figure-name">Figure</th>
+              <th>File</th>
+              <th align="right">Bytes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {figureGroups.flatMap((group) => [
+              ...group.files.map((file, index) => (
+                <tr>
+                  <td>{index === 0 ? group.note : ""}</td>
+                  <td>
+                    <a href={file.href} download>
+                      <code>{file.path}</code>
+                    </a>
+                  </td>
+                  <td align="right">{formatBytes(file.bytes)}</td>
+                </tr>
+              )),
+              ...(group.conditions
+                ? [
+                    <tr>
+                      <td />
+                      <td>
+                        <code>fig1-speed/conditions/</code>, {conditions.length} files (listed
+                        below)
+                      </td>
+                      <td align="right">{formatBytes(conditionsBytes)}</td>
+                    </tr>,
+                  ]
+                : []),
+            ])}
+          </tbody>
+        </table>
+      </div>
+      <details class="conditions">
+        <summary>
+          The {conditions.length} files of <code>fig1-speed/conditions/</code>
+        </summary>
+        <ul>
+          {conditions.map((file) => (
+            <li>
+              <a href={file.href} download>
+                <code>{file.path.split("/").pop()}</code>
+              </a>
+              <span class="muted">{formatBytes(file.bytes)}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <p>
+        Figure 4's data was written by <code>gunfinger-eval figure-data mix</code> from the Stakka &
+        Skynet Knowledge Magazine mix (2000), searched against a library of{" "}
+        {formatBytes(mix.made.library_files)} files ({formatBytes(mix.made.library_postings)}{" "}
+        postings). It names the mix's own found tracks; every other file is a number.{" "}
+        <code>tracklist.txt</code> is the mix's tracklist. No audio of the mix or of its tracks is
+        published.
+      </p>
+      <h3 id="figure-licences">Material and licences</h3>
+      <p class="small muted">As the README of the figure data states them:</p>
+      <Rendered parts={licences.parts} />
+      <dl class="facts">
+        <div>
+          <dt>Verify</dt>
+          <dd>
+            The README lists each file's size and the command that wrote it. Figure 2's data is
+            written from saved evidence in which every candidate, replayed on its own grid, must
+            give its search's hits, windows and span.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="prose" aria-labelledby="audio">
+      <h2 id="audio">5. An audio excerpt</h2>
+      <p>The 20 s of music behind Figure 1's data: 140.0-160.0 s of the track credited below.</p>
+      <audio controls preload="none">
+        <source src={audioHref("fig1-excerpt.opus")} type="audio/ogg; codecs=opus" />
+        <source src={audioHref("fig1-excerpt.m4a")} type="audio/mp4" />
+        Your browser does not play audio here; the files are listed below.
+      </audio>
+      <blockquote class="credit">
+        <p>
+          "World of Fantasy (Beat Doctor remix)" by Psychadelik Pedestrian, from "2010 Remixes :
+          Part 3" on Toucan Music (
+          <a href="https://www.toucanmusic.com/releases/tou272">
+            https://www.toucanmusic.com/releases/tou272
+          </a>
+          ), position 4 of "Toucan Music presents 2010".
+        </p>
+        <p>
+          Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/">
+            https://creativecommons.org/licenses/by/4.0/
+          </a>
+        </p>
+        <p>
+          The release page's attribution: "2010 Remixes : Part 3 by Psychadelik Pedestrian is
+          licensed under a Creative Commons Attribution 4.0 International License."
+        </p>
+        <p>
+          Changes: cut to 20 s. The Opus and AAC files: 50 ms fades at both ends, encoded at 64 and
+          96 kbit/s, metadata replaced. The samples: mixed to one channel, resampled to 8 kHz, 0.38
+          s kept before and after the 20 s, stored as 16-bit samples at half level, no fades.
+        </p>
+      </blockquote>
+      <div class="table" tabindex="0" role="group" aria-label="Table">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th align="right">Bytes</th>
+              <th>What it is</th>
+            </tr>
+          </thead>
+          <tbody>
+            {audio.map((file) => (
+              <tr>
+                <td>
+                  <a href={file.href} download>
+                    <code>{file.path}</code>
+                  </a>
+                </td>
+                <td align="right">{formatBytes(file.bytes)}</td>
+                <td>{audioNotes[file.path] ?? ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>Rights</dt>
+          <dd>
+            CC BY 4.0. The credit above covers each of the files and is required wherever the
+            excerpt is used.
+          </dd>
+        </div>
+        <div>
+          <dt>Verify</dt>
+          <dd>
+            The README of the figure data gives the FFmpeg command that cut the excerpt from the
+            released file.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="prose" aria-labelledby="not-published">
+      <h2 id="not-published">6. What is not published, and why</h2>
+      <ul>
+        <li>
+          <strong>The private collection's audio, peaks and hashes: never.</strong> They would let a
+          third party test whether a recording is in the collection, and with enough of them rebuild
+          a fingerprint index.
+        </li>
+        <li>
+          <strong>
+            Recording names and paths, and the key that maps identifiers to paths: never.
+          </strong>{" "}
+          The bundle names private recordings by opaque identifiers only.
+        </li>
+        <li>
+          <strong>The private part of the evidence bundle: not yet.</strong> The timed hits of
+          private queries form a pattern specific to a recording, so a reader holding a recording
+          and the open-source engine could probably test whether it is in the collection (an
+          inference; no such test was run). Whether those timed hits are released, coarsened or
+          withheld is decided later, and until then nothing of the private part is published.
+          Without them, the rules replayed on the private panel's evidence cannot be recomputed by a
+          reader.
+        </li>
+        {!PUBLISH_UNMIXDB_EVIDENCE && (
+          <li>
+            <strong>The three data files of the public part: not yet</strong>, for the licence
+            question <a href="#bundle">stated above</a>.
+          </li>
+        )}
+        <li>
+          <strong>The audio of the 702 generated queries: not distributed.</strong> The recipe
+          regenerates it from the reader's own download of UnmixDB.
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: clamp(36px, 5vw, 60px);
+    padding-top: clamp(28px, 5vw, 56px);
+  }
+  .prose .items li,
+  .prose .conditions li {
+    margin: 0;
+  }
+  .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr));
+    gap: 4px 24px;
+    padding-left: 1.4em;
+  }
+  section > h2 {
+    margin-top: 0;
+    padding-top: 0.9em;
+    border-top: 1px solid var(--border);
+  }
+  .notice {
+    padding: 14px 18px;
+    border: 1px solid var(--draft-border);
+    border-left-width: 4px;
+    border-radius: var(--radius);
+    background: var(--draft-wash);
+    font-size: 0.95em;
+  }
+  td[align="right"]:not(:last-child),
+  th[align="right"]:not(:last-child) {
+    padding-right: 18px;
+  }
+  .figure-name {
+    min-width: 12em;
+  }
+  .digest {
+    font-size: 0.82em;
+    white-space: nowrap;
+  }
+  td code {
+    white-space: nowrap;
+  }
+  .facts {
+    display: grid;
+    gap: 6px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--border-strong);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--sunken);
+    font-size: 0.94em;
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 4.4em minmax(0, 1fr);
+    gap: 2px 12px;
+  }
+  .facts dt {
+    color: var(--muted-foreground);
+    font-weight: 600;
+  }
+  @media (max-width: 520px) {
+    .facts div {
+      grid-template-columns: 1fr;
+    }
+  }
+  .conditions summary {
+    width: fit-content;
+    color: var(--muted-foreground);
+    font-size: 0.92em;
+    cursor: pointer;
+  }
+  .prose .conditions ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr));
+    gap: 2px 20px;
+    margin-top: 10px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.88em;
+  }
+  .conditions li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+  }
+  audio {
+    width: min(100%, 28rem);
+  }
+  .credit {
+    display: grid;
+    gap: 6px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 0.94em;
+  }
+  .credit a {
+    overflow-wrap: anywhere;
+  }
+</style>

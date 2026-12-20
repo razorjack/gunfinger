@@ -1,0 +1,299 @@
+// The built site, checked: `npm run build`, then `node tests/site.ts`.
+//
+// The files of dist/ are read first (what is published and what must not be), then every page
+// is opened in Chromium with the network cut off (tests/browser.ts).
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import type { Browser } from "playwright";
+import { launch, open } from "./browser.ts";
+import { PAGE, figures, take } from "./states.ts";
+
+const dist = resolve(import.meta.dirname, "..", "dist");
+const SITE = "gunfinger.razorjack.net";
+
+const walk = (directory: string): string[] =>
+  readdirSync(directory).flatMap((name) => {
+    const file = join(directory, name);
+    return statSync(file).isDirectory() ? walk(file) : [file];
+  });
+const files = walk(dist);
+const pages = files
+  .filter((file) => file.endsWith("index.html"))
+  .map((file) => "/" + relative(dist, file).replace(/index\.html$/, ""))
+  .sort();
+const html = (path: string): string => readFileSync(join(dist, path, "index.html"), "utf8");
+const text = files.filter((file) => /\.(html|json|js|css|txt|svg)$/.test(file));
+
+// The three files derived from UnmixDB stay out of the site until the licence question is
+// settled (src/data/material.ts, PUBLISH_UNMIXDB_EVIDENCE).
+const WITHHELD = ["material.jsonl", "opportunity.jsonl.gz", "evidence.jsonl.gz"];
+
+// Nothing of the private collection is named. The mix that the site demonstrates is named by its
+// title only; the other recordings the project works with are not named at all.
+const PRIVATE: [name: string, pattern: RegExp][] = [
+  ["a path of the collection or of a home directory", /\/mnt\/|\/home\/|\/Users\/|corpus\//],
+  ["an address of a video or of a channel", /youtube\.com|youtu\.be/i],
+  ["an upload's name", /dnbclassics|\[[a-z0-9]+_[a-z0-9-]+\]/],
+  ["another recording of the project's sets", /nocny|dj vertical|essential mix|ed rush/i],
+  ["a folder of the collection", /dangerous drums|the creeps/i],
+];
+// Audio files that may be named: the excerpt, the demonstrated mix by its title, the README's
+// example, and the files of the public mixes, which the figure data credits.
+const AUDIO_NAMES =
+  /fig1-excerpt[\w-]*\.(opus|m4a|s16le)|Knowledge Magazine Mix \(2000\)\.m4a|\bmix\.m4a|\*\.m4a|(T10|B1)\/tracks\/\d+\/[^"\s]+\.mp3|World_Of_Fantasy_\(Beat_Doctor_remix\)\.mp3|queries\/[^"\s]*\.wav|\*\.wav/g;
+
+// The files of the public mixes, by the names the manifest of experiment 0820 gives them.
+const publicFiles = [
+  ...readFileSync(
+    resolve(dist, "../../docs/experiments/data/0820-public-mixes-manifest.tsv"),
+    "utf8",
+  ).matchAll(/[^\t\/]+\.mp3/g),
+].map(([name]) => name);
+
+const results: string[] = [];
+const check = async (name: string, body: () => void | Promise<void>): Promise<void> => {
+  try {
+    await body();
+    results.push(`ok    ${name}`);
+  } catch (error) {
+    results.push(`FAIL  ${name}\n      ${(error as Error).message.split("\n").join("\n      ")}`);
+    process.exitCode = 1;
+  }
+};
+
+await check("the site is served from the root of its own domain", () => {
+  assert.equal(readFileSync(join(dist, "CNAME"), "utf8").trim(), SITE);
+  for (const path of pages)
+    assert.match(html(path), new RegExp(`rel="canonical" href="https://${SITE}/`));
+});
+
+await check("the three files derived from UnmixDB are not in the site", () => {
+  const found = files.filter((file) => WITHHELD.some((name) => file.endsWith(name)));
+  assert.deepEqual(found, []);
+  for (const path of pages)
+    for (const name of WITHHELD)
+      assert.doesNotMatch(html(path), new RegExp(`href="[^"]*${name.replaceAll(".", "\\.")}"`));
+});
+
+await check("nothing of the private collection is named", () => {
+  const found: string[] = [];
+  for (const file of text) {
+    const content = readFileSync(file, "utf8");
+    for (const [name, pattern] of PRIVATE) {
+      const match = pattern.exec(content);
+      if (match) found.push(`${relative(dist, file)}: ${name}: "${match[0]}"`);
+    }
+    let rest = content.replace(AUDIO_NAMES, "");
+    for (const name of publicFiles) rest = rest.replaceAll(name, "");
+    const audio = rest.match(/[\w()&' -]{0,40}\.(mp3|flac|m4a|wav|aiff?|ogg)\b/gi);
+    if (audio) found.push(`${relative(dist, file)}: an audio file's name: "${audio[0]}"`);
+  }
+  assert.deepEqual(found, []);
+});
+
+await check("no page asks another host for anything", () => {
+  const found: string[] = [];
+  for (const file of text.filter((name) => /\.(html|css)$/.test(name))) {
+    const content = readFileSync(file, "utf8");
+    for (const match of content.matchAll(
+      /(?:src|srcset)="(https?:)?\/\/[^"]+"|url\((["']?)https?:[^)]+\)|<link[^>]+href="https?:\/\/(?!gunfinger\.razorjack\.net)[^"]+"/g,
+    ))
+      found.push(`${relative(dist, file)}: ${match[0].slice(0, 90)}`);
+  }
+  assert.deepEqual(found, []);
+});
+
+await check("every link within the site leads to a file", () => {
+  const missing: string[] = [];
+  for (const path of pages)
+    for (const [, href] of html(path).matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+      const target = join(dist, decodeURIComponent(href!));
+      const found =
+        existsSync(target) && (statSync(target).isFile() || existsSync(join(target, "index.html")));
+      if (!found) missing.push(`${path} -> ${href}`);
+    }
+  assert.deepEqual(missing, []);
+});
+
+await check("a draft says so on its page, in its metadata and in every list", () => {
+  const drafts = pages.filter((path) => /^\/research\/.+/.test(path));
+  assert.ok(drafts.length >= 2, "the paper and the findings are pages");
+  for (const path of drafts) {
+    const page = html(path);
+    assert.match(page, /<title>Draft: /, `${path}: the title`);
+    assert.match(page, /<meta name="robots" content="noindex">/, `${path}: robots`);
+    assert.match(page, /<meta name="publication-status" content="draft">/, `${path}: status`);
+    assert.match(page, /class="draft-mark"/, `${path}: the mark`);
+  }
+  // Wherever another page links to a draft, the mark follows the link.
+  const articles = drafts.filter((path) => path.split("/").length === 4);
+  for (const path of pages.filter((candidate) => !drafts.includes(candidate)))
+    for (const article of articles)
+      for (const match of html(path).matchAll(
+        new RegExp(`<a href="${article}"[^>]*>.*?</a>(.{0,160})`, "gs"),
+      ))
+        assert.match(match[1]!, /class="draft-mark"/, `${path}: the link to ${article}`);
+});
+
+const eachPage = async (browser: Browser): Promise<void> => {
+  for (const path of pages)
+    for (const dark of [false, true])
+      for (const width of [320, 390, 768, 1280]) {
+        const { page, errors, foreign } = await open(browser, path, { width, dark });
+        await page.waitForTimeout(250);
+        const where = `${path} at ${width} px, ${dark ? "dark" : "light"}`;
+        assert.deepEqual(errors, [], where);
+        assert.deepEqual(foreign, [], where);
+        assert.equal(await page.locator("h1").count(), 1, `${where}: one h1`);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        assert.ok(overflow <= 0, `${where}: the page is ${overflow} px wider than the screen`);
+        assert.equal(
+          await page.evaluate(() => document.documentElement.classList.contains("dark")),
+          dark,
+          `${where}: the mode follows the system`,
+        );
+        await page.context().close();
+      }
+};
+
+const theme = async (browser: Browser): Promise<void> => {
+  const { page, errors } = await open(browser, PAGE, { width: 1280, height: 1400 });
+  const canvas = page.locator("figure.frame canvas").first();
+  await canvas.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const corner = (): Promise<string> =>
+    canvas.evaluate((element: HTMLCanvasElement) => {
+      const context = element.getContext("2d")!;
+      const at = Math.floor(element.width / 2);
+      return context.getImageData(at, Math.floor(element.height / 2), 1, 1).data.join(",");
+    });
+  const light = await corner();
+  // The switch is worked with the keyboard.
+  const dark = page.getByRole("button", { name: "Dark theme" });
+  await dark.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(600);
+  assert.ok(await page.evaluate(() => document.documentElement.classList.contains("dark")));
+  assert.equal(await dark.getAttribute("aria-pressed"), "true");
+  assert.notEqual(await corner(), light, "the spectrogram is drawn again in the dark colours");
+  await page.reload();
+  assert.ok(
+    await page.evaluate(() => document.documentElement.classList.contains("dark")),
+    "the choice is kept",
+  );
+  assert.deepEqual(errors, []);
+  await page.context().close();
+};
+
+const figureStates = async (browser: Browser, reducedMotion: boolean): Promise<void> => {
+  for (const figure of figures)
+    for (const state of figure.states) {
+      const { page, errors } = await open(browser, PAGE, {
+        width: 1280,
+        height: 1400,
+        reducedMotion,
+      });
+      const frame = page.locator("figure.frame", { hasText: figure.title }).first();
+      await frame.scrollIntoViewIfNeeded();
+      await frame.locator("canvas, svg").first().waitFor();
+      await page.waitForTimeout(700);
+      const before = await frame.innerText();
+      for (const step of state.steps) await take(frame, step);
+      await page.waitForTimeout(500);
+      assert.deepEqual(errors, [], `${figure.title}: ${state.name}`);
+      // A state that changes a number or a label shows it; the others only redraw.
+      if (!state.redrawsOnly)
+        assert.notEqual(
+          await frame.innerText(),
+          before,
+          `${figure.title}: ${state.name} changes what is read`,
+        );
+      await page.context().close();
+    }
+};
+
+const windows = async (browser: Browser): Promise<void> => {
+  // The page's last point, as a reader meets it: 20 s over 600 hits in two windows, then three.
+  const { page } = await open(browser, PAGE, { width: 1280, height: 1400 });
+  const frame = page.locator("figure.frame", { hasText: "The same 20 seconds" });
+  await frame.scrollIntoViewIfNeeded();
+  await frame.locator("svg").first().waitFor();
+  const verdict = async (): Promise<string> =>
+    ((await frame.locator(".verdict").textContent()) ?? "").replace(/\s+/g, " ");
+  assert.match(await verdict(), /633 hits in 2 windows: not confident/);
+  const slider = frame.locator('input[type="range"]');
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.match(await frame.innerText(), /10\.5 s/, "the arrow keys move the play");
+  await frame.getByRole("button", { name: "Moved by 5 s" }).press("Space");
+  assert.match(await verdict(), /in 3 windows: confident/);
+  await page.context().close();
+};
+
+const keyboard = async (browser: Browser): Promise<void> => {
+  const { page } = await open(browser, PAGE, { width: 1280 });
+  await page.keyboard.press("Tab");
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.textContent),
+    "Skip to the content",
+    "the first stop is the skip link",
+  );
+  // Every control of every figure can be reached and has a name.
+  const unnamed = await page
+    .locator("figure.frame")
+    .locator("button, input, select")
+    .evaluateAll((controls) =>
+      controls
+        .filter((control) => {
+          const element = control as HTMLInputElement;
+          const named =
+            element.getAttribute("aria-label") ??
+            element.labels?.[0]?.textContent ??
+            element.textContent;
+          return element.tabIndex < 0 || !named?.trim();
+        })
+        .map((control) => control.outerHTML.slice(0, 80)),
+    );
+  assert.deepEqual(unnamed, []);
+  await page.context().close();
+};
+
+const stillness = async (browser: Browser): Promise<void> => {
+  const { page, errors } = await open(browser, PAGE, { width: 1280, reducedMotion: true });
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 800) {
+    await page.mouse.wheel(0, 800);
+    await page.waitForTimeout(100);
+  }
+  await page.waitForTimeout(800);
+  const moving = await page.evaluate(
+    () => document.getAnimations().filter((animation) => animation.playState === "running").length,
+  );
+  assert.equal(moving, 0, "nothing moves until the reader asks");
+  assert.deepEqual(errors, []);
+  await page.context().close();
+};
+
+const browser = await launch();
+try {
+  await check(
+    `${pages.length} pages at four widths in both modes: no error, no other host, no sideways scroll`,
+    () => eachPage(browser),
+  );
+  await check("the theme switch works from the keyboard and the figures follow it", () =>
+    theme(browser),
+  );
+  await check("every state of every figure is reached from the keyboard", () =>
+    figureStates(browser, false),
+  );
+  await check("the same with reduced motion", () => figureStates(browser, true));
+  await check("moving the windows turns two windows into three", () => windows(browser));
+  await check("the skip link comes first and every control has a name", () => keyboard(browser));
+  await check("with reduced motion nothing moves on its own", () => stillness(browser));
+} finally {
+  await browser.close();
+}
+console.log(results.join("\n"));

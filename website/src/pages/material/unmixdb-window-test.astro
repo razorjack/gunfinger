@@ -1,0 +1,71 @@
+---
+// The recipe of the public window test, built from docs/publication/unmixdb-window-test.md.
+import Names from "../../components/material/Names.astro";
+import Rendered from "../../components/research/Rendered.astro";
+import Base from "../../layouts/Base.astro";
+import {
+  readRepositoryFile,
+  renderMarkdown,
+  repositoryLink,
+  splitTitle,
+  stripComments,
+} from "../../lib/markdown.ts";
+import { sitePages } from "../../lib/research-pages.ts";
+
+const source = "docs/publication/unmixdb-window-test.md";
+const { title, body } = splitTitle(stripComments(readRepositoryFile(source)));
+const { parts } = await renderMarkdown(body, { source, sitePages });
+---
+
+<Base
+  title={title}
+  description="The recipe that rebuilds the public test of the window effect from UnmixDB's open half and this repository."
+>
+  <article class="shell">
+    <header class="head">
+      <p class="eyebrow">
+        <a href="/material/">Material</a> · Recipe
+      </p>
+      <h1>{title}</h1>
+      <Names />
+      <p class="muted small note">
+        The <a href="/material/#kit">material page</a> has the five steps that go from the download
+        to the check.
+      </p>
+    </header>
+    <Rendered parts={parts} />
+    <footer class="end">
+      <p class="small muted">
+        Built from{" "}
+        <a href={repositoryLink(source)}>
+          <code>{source}</code>
+        </a>
+        .
+      </p>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    padding-block: clamp(28px, 5vw, 56px) clamp(16px, 3vw, 28px);
+  }
+  .eyebrow a {
+    text-decoration: none;
+  }
+  h1 {
+    max-width: 22em;
+    font-size: clamp(26px, 3vw, 38px);
+  }
+  .note {
+    max-width: var(--measure);
+  }
+  .end {
+    max-width: var(--measure);
+    margin-top: 2.4em;
+    padding-top: 1.2em;
+    border-top: 1px solid var(--border);
+  }
+</style>

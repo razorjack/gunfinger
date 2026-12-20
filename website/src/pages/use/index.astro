@@ -1,0 +1,165 @@
+---
+// Install and use, condensed from the repository's README.md, which stays the full reference.
+import { site } from "../../data/site.ts";
+import Base from "../../layouts/Base.astro";
+
+const readme = `${site.repository}#readme`;
+---
+
+<Base
+  title="Use it"
+  description="Build gunfinger from source, index a music collection once and identify DJ mixes against it."
+>
+  <article class="shell prose page-top">
+    <p class="eyebrow">Use it</p>
+    <h1>Install and use</h1>
+    <p class="lede">
+      Gunfinger is a command-line program for macOS and Linux. It is a proof of concept and is not
+      packaged: you build it from source. This page is the short version; the{" "}
+      <a href={readme}>README</a> is the full reference.
+    </p>
+
+    <h2 id="install">Install</h2>
+    <p>You need two things:</p>
+    <ul>
+      <li>Rust 1.89 or later.</li>
+      <li>
+        <code>ffmpeg</code> and <code>ffprobe</code> on your <code>PATH</code>, and{" "}
+        <code>ffplay</code> if you want to listen to results. FFmpeg brings all three:{" "}
+        <code>brew install ffmpeg</code> on macOS, <code>sudo apt install ffmpeg</code> on Debian or
+        Ubuntu, <code>sudo dnf install ffmpeg</code> on Fedora (from RPM Fusion).
+      </li>
+    </ul>
+    <p>
+      Get the source, build it, and put <code>target/release/gunfinger</code> somewhere on your{" "}
+      <code>PATH</code>:
+    </p>
+    <pre><code>git clone {site.repository}
+cd gunfinger
+cargo build --release</code></pre>
+
+    <h2 id="index">Index your collection, once</h2>
+    <pre><code>gunfinger index ~/Music/library</code></pre>
+    <p>
+      <code>index</code> decodes each audio file and keeps a small record of its spectrogram peaks,
+      about 180 bytes for each second of audio. The next run reads only the files that are new or
+      changed. Nothing in your collection is edited, and nothing leaves your computer.
+    </p>
+
+    <h2 id="identify">Identify a mix</h2>
+    <pre><code>gunfinger identify mix.m4a --library ~/Music/library</code></pre>
+    <p>
+      The answer is a tracklist: a start time and a name for each track found. The names in this
+      example are placeholders.
+    </p>
+    <pre><code> 1.    0:00  Artist A - First Track
+ 2.    4:45  Artist B - Second Track  (also: ARTIST B - second track)
+       9:45  ID - ID (4:37 without a confident match; about 1-2 tracks)
+ 3.   14:22  Artist C - Third Track</code></pre>
+    <ul>
+      <li>
+        A name comes from the tags of your file. When several files hold the same track, the entry
+        is named after the strongest and lists the others as <code>also:</code>.
+      </li>
+      <li>
+        A start time is where the track's audio is first found, so in a long blend it can come
+        before the point where you would call the changeover.
+      </li>
+      <li>
+        A stretch of 45 seconds or more without a confident match gets an unnumbered line,{" "}
+        <code>ID - ID</code>, the usual name in DJ tracklists for a track nobody has identified,
+        with its length and an estimate of how many tracks it holds. The estimate is a range, not a
+        count.
+      </li>
+      <li>
+        A recording in which nothing is found prints <code>no tracks found</code>.
+      </li>
+    </ul>
+    <p>More ways to run it:</p>
+    <pre><code># Part of a recording, as JSON for scripts.
+gunfinger identify mix.m4a --start 45:00 --duration 10:00 --format json > mix.json
+
+# Many recordings at once, each report saved.
+gunfinger identify ~/Mixes/*.m4a --save-dir ~/Mixes/reports</code></pre>
+    <p>
+      <code>--format</code> also takes <code>human</code> (a table of every play with its speed,
+      confidence and hits), <code>timeline</code>, <code>csv</code> and <code>cue</code> (a cue
+      sheet of the confident tracks).
+    </p>
+
+    <h2 id="options">Options worth knowing</h2>
+    <ul>
+      <li>
+        <strong>Vinyl only.</strong> By default gunfinger searches for records played on a turntable
+        and for tracks played with key lock. If your mixes are all vinyl,{" "}
+        <code>--playback turntable</code> skips the key-lock search and is about a third faster.{" "}
+        <code>--playback gaps</code> searches for key lock only where the turntable search finds no
+        confident track.
+      </li>
+      <li>
+        <strong>Short plays.</strong>
+        <code>--window-rule shifted</code> also counts each track's hits in windows that start 5
+        seconds later, and accepts 240 hits in 3 of those. It finds many plays of 15 to 25 seconds
+        that the standard windows miss, and adds no measurable search time. Plays of 10 seconds are
+        still missed. It is off by default; <a href="/how-it-works/#windows">How it works</a> shows
+        what it does.
+      </li>
+      <li>
+        <strong>What counts as a track.</strong>
+        <code>--min-track</code> and <code>--max-track</code> leave shorter and longer files out of
+        the search: samples and loops at one end, mixes and album rips at the other. Files up to 17
+        minutes are searched by default.
+      </li>
+      <li>
+        <strong>Files to leave out.</strong> A track of a DJ-mixed CD already blends into the next
+        one, so it matches two recordings. List such files and folders in{" "}
+        <code>.gunfingerignore</code> at the root of the library, in the syntax of{" "}
+        <code>.gitignore</code>.
+      </li>
+    </ul>
+
+    <h2 id="commands">Other commands</h2>
+    <pre><code>gunfinger show mix.json               # print a saved report again
+gunfinger listen mix.json --at 20:30  # hear the mix, then each track found there
+gunfinger review mix.json             # step through a report's plays by ear
+gunfinger explain mix.m4a --at 20:30  # every candidate there, and what each lacks
+gunfinger stats                       # sizes of the peak store and the index
+gunfinger doctor                      # check FFmpeg, the settings and the library</code></pre>
+
+    <h2 id="configuration">Configuration</h2>
+    <p>
+      Settings come from command-line flags, then environment variables, then a file,{" "}
+      <code>~/.config/gunfinger/config.toml</code>. With <code>library</code> and{" "}
+      <code>peaks_dir</code> set there, every command works without flags from any directory.
+    </p>
+    <pre><code>library = "~/Music/library"
+peaks_dir = "~/.local/share/gunfinger/peaks"
+playback = "both"
+min_track = "1:30"
+max_track = "15:00"</code></pre>
+    <p>
+      The peak store is enough to identify mixes. To search on another computer, copy the store
+      there and point <code>--peaks-dir</code> at it; the audio files can stay where they are.
+    </p>
+
+    <h2 id="limits">What to expect</h2>
+    <ul>
+      <li>
+        Gunfinger names tracks you have. A track that is not in your collection is a gap in the
+        tracklist, by design.
+      </li>
+      <li>
+        A remix or an edit that shares a long passage with the track played can be named beside it,
+        or in its place. Telling such versions apart is the main open question of accuracy.
+      </li>
+      <li>
+        The thresholds were set against a library of 262 tracks. In a much larger collection, lines
+        marked possible are less reliable; chance has not been seen to reach a confident one.
+      </li>
+      <li>
+        A play of 15 to 25 seconds can be missed with the standard windows. See the{" "}
+        <a href="/research/">research</a>.
+      </li>
+    </ul>
+  </article>
+</Base>

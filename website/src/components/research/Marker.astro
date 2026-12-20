@@ -1,0 +1,34 @@
+---
+// One marker of a figure. It takes the series colour from `currentColor`; the ring in the
+// surface colour keeps it apart from the lines and markers it crosses.
+interface Props {
+  shape: "circle" | "square" | "triangle" | "diamond";
+  x: number;
+  y: number;
+  r?: number;
+  hollow?: boolean;
+}
+const { shape, x, y, r = 3.6, hollow = false } = Astro.props;
+const n = (value: number) => value.toFixed(2);
+const paint = hollow
+  ? "fill: var(--surface); stroke: currentColor; stroke-width: 1.6"
+  : "fill: currentColor; stroke: var(--surface); stroke-width: 1.2";
+const polygons = {
+  triangle: `${n(x)},${n(y - r * 1.2)} ${n(x + r * 1.15)},${n(y + r * 0.85)} ${n(x - r * 1.15)},${n(y + r * 0.85)}`,
+  diamond: `${n(x)},${n(y - r * 1.3)} ${n(x + r * 1.3)},${n(y)} ${n(x)},${n(y + r * 1.3)} ${n(x - r * 1.3)},${n(y)}`,
+};
+---
+
+{shape === "circle" && <circle cx={n(x)} cy={n(y)} r={n(r)} style={paint} />}
+{shape === "square" && (
+  <rect
+    x={n(x - r * 0.95)}
+    y={n(y - r * 0.95)}
+    width={n(r * 1.9)}
+    height={n(r * 1.9)}
+    style={paint}
+  />
+)}
+{(shape === "triangle" || shape === "diamond") && (
+  <polygon points={polygons[shape]} style={paint} />
+)}

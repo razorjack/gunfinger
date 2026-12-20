@@ -1,0 +1,52 @@
+---
+// The project's own names in the recipe and the kit, beside the names the articles use.
+const names = [
+  ["L", "the three-window rule"],
+  ["L+S", "the second search"],
+  ["L2r", "the shifted decision"],
+  ["V3", "the overlapping-window rule"],
+  ["W2", "the two-window rule"],
+  ["A15", "the span rule"],
+  ["S15", "the supported-seconds rule"],
+  ["Z20", "the gridless rule"],
+] as const;
+---
+
+<div class="names small muted">
+  <p>
+    These texts are printed as the repository holds them, so they use the project's own names. The
+    ladder is the pair-hash identifier of the <a href="/research/">articles</a>, and R is the second
+    identifier. A number after a rule is its threshold in hits. The rules:
+  </p>
+  <dl>
+    {names.map(([name, meaning]) => (
+      <div>
+        <dt>
+          <code>{name}</code>
+        </dt>
+        <dd>{meaning}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .names {
+    display: grid;
+    gap: 6px;
+    max-width: var(--measure);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr));
+    gap: 2px 20px;
+  }
+  dl div {
+    display: flex;
+    gap: 8px;
+  }
+  dt {
+    flex: none;
+    min-width: 2.6em;
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+// The research section's index: every article of src/data/articles.ts, drafts marked as drafts.
+import { articles, formatDate, kindLabels, openQuestions } from "../../data/articles.ts";
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Research"
+  description="What we measured while building Gunfinger: the articles, each with its state, and the material published with them."
+>
+  <div class="shell page">
+    <header class="prose">
+      <p class="eyebrow">Research</p>
+      <h1>Research</h1>
+      <p>
+        Every experiment behind Gunfinger was written down before the next one started. The articles
+        here report what holds up. Each one says how far along it is, and a draft is marked as a
+        draft wherever it is listed.
+      </p>
+    </header>
+
+    <ol class="articles" aria-label="Articles">
+      {articles.map((entry) => (
+        <li>
+          <article>
+            <p class="eyebrow meta">
+              <span>{kindLabels[entry.kind]}</span>
+              <span>
+                <time datetime={entry.date}>{formatDate(entry.date)}</time>
+              </span>
+              {entry.draft && <span>{entry.draft.version}</span>}
+            </p>
+            <h2>
+              <a href={entry.href}>{entry.title}</a>{" "}
+              {entry.isDraft && <span class="draft-mark">Draft</span>}
+            </h2>
+            <p class="summary">{entry.summary}</p>
+            {entry.isDraft && (
+              <p class="small muted">
+                Numbers and wording may change. <a href={openQuestions.href}>What is still weak</a>
+              </p>
+            )}
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    <section class="prose" aria-labelledby="with-the-articles">
+      <h2 id="with-the-articles">Published with the articles</h2>
+      <p>
+        The <a href="/material/">material page</a> holds what a reader needs to check the numbers
+        without our private collection: the recipe that rebuilds the public test from UnmixDB, the
+        check program, the evidence bundle's manifest, the data of the site's figures and an audio
+        excerpt.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: clamp(28px, 4vw, 44px);
+    padding-top: clamp(28px, 5vw, 56px);
+  }
+  .articles {
+    display: grid;
+    max-width: 52rem;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+  .articles li {
+    padding-block: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  article {
+    display: grid;
+    gap: 8px;
+  }
+  .meta span + span::before {
+    content: "·";
+    margin-inline: 0.6em;
+  }
+  .articles h2 {
+    font-size: clamp(19px, 1.7vw, 23px);
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  .articles h2 a {
+    text-decoration-color: transparent;
+  }
+  .articles h2 a:hover {
+    text-decoration-color: var(--accent-strong);
+  }
+  .articles h2 .draft-mark {
+    margin-left: 6px;
+    font-size: 0.55em;
+    vertical-align: 0.3em;
+  }
+  .summary {
+    max-width: var(--measure);
+    color: var(--muted-foreground);
+  }
+</style>

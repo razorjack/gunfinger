@@ -1,0 +1,146 @@
+---
+// One page per article of src/data/articles.ts, built from the article's Markdown document.
+import Contents from "../../../components/research/Contents.astro";
+import DraftBanner from "../../../components/research/DraftBanner.astro";
+import Rendered from "../../../components/research/Rendered.astro";
+import { articles, formatDate, kindLabels, openQuestions } from "../../../data/articles.ts";
+import type { Article } from "../../../data/articles.ts";
+import Base from "../../../layouts/Base.astro";
+import {
+  readRepositoryFile,
+  renderMarkdown,
+  repositoryLink,
+  splitTitle,
+  stripComments,
+} from "../../../lib/markdown.ts";
+import { sitePages } from "../../../lib/research-pages.ts";
+
+export function getStaticPaths() {
+  return articles.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+interface Props {
+  entry: Article;
+}
+const { entry } = Astro.props;
+const { title, body } = splitTitle(stripComments(readRepositoryFile(entry.source)));
+const { parts, headings } = await renderMarkdown(body, { source: entry.source, sitePages });
+const noun = entry.kind === "paper" ? "paper" : "page";
+---
+
+<Base
+  title={entry.isDraft ? `Draft: ${title}` : title}
+  description={entry.summary}
+  draft={entry.isDraft}
+>
+  <article class="shell">
+    <header class="head">
+      <p class="eyebrow meta">
+        <span>
+          <a href="/research/">Research</a>
+        </span>
+        <span>{kindLabels[entry.kind]}</span>
+        <span>
+          <time datetime={entry.date}>{formatDate(entry.date)}</time>
+        </span>
+      </p>
+      <h1>
+        {title} {entry.isDraft && <span class="draft-mark">Draft</span>}
+      </h1>
+      {entry.draft && (
+        <DraftBanner
+          noun={noun}
+          version={entry.draft.version}
+          date={entry.date}
+          weak={entry.draft.weak}
+        />
+      )}
+    </header>
+
+    <div class:list={["layout", { "with-contents": entry.contents }]}>
+      {entry.contents && <Contents headings={headings} />}
+      <div class="body">
+        <Rendered parts={parts} />
+        <footer class="end">
+          {entry.draft && (
+            <p>
+              <span class="draft-mark">Draft</span> {entry.draft.version}, {formatDate(entry.date)}.
+              Numbers and wording may change; <a href={openQuestions.href}>the open questions</a>{" "}
+              say what is still weak.
+            </p>
+          )}
+          <p class="small muted">
+            Built from{" "}
+            <a href={repositoryLink(entry.source)}>
+              <code>{entry.source}</code>
+            </a>
+            . What is published with it is on the <a href="/material/">material page</a>.
+          </p>
+        </footer>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 18px;
+    padding-block: clamp(28px, 5vw, 56px) clamp(20px, 3vw, 32px);
+  }
+  .meta span + span::before {
+    content: "·";
+    margin-inline: 0.6em;
+  }
+  .eyebrow a {
+    text-decoration: none;
+  }
+  h1 {
+    max-width: 26em;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.15;
+  }
+  h1 .draft-mark {
+    margin-left: 0.5em;
+    font-size: 0.36em;
+    vertical-align: 0.5em;
+    letter-spacing: 0.08em;
+  }
+  .layout {
+    display: grid;
+    gap: 28px;
+  }
+  .body {
+    min-width: 0;
+  }
+  .end {
+    display: grid;
+    gap: 10px;
+    max-width: var(--measure);
+    margin-top: 2.4em;
+    padding-top: 1.2em;
+    border-top: 1px solid var(--border);
+    font-size: 0.94em;
+  }
+  .end .draft-mark {
+    margin-right: 6px;
+  }
+  @media (min-width: 1100px) {
+    .with-contents {
+      grid-template-columns: minmax(0, 1fr) 200px;
+      column-gap: 48px;
+    }
+    .with-contents :global(.contents) {
+      position: sticky;
+      top: 80px;
+      order: 2;
+      align-self: start;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+    }
+    /* Beside the contents, figures and tables take the text column's full width, no more. */
+    .with-contents .body {
+      --wide: calc(min(1080px, 100vw - 2 * var(--gutter)) - 248px);
+    }
+  }
+</style>

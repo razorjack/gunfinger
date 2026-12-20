@@ -1,0 +1,45 @@
+---
+import { navigation, site } from "../data/site.ts";
+---
+
+<footer>
+  <div class="shell columns">
+    <p class="small muted">
+      Gunfinger is a local command-line tool, written in Rust. It needs FFmpeg and nothing else, and
+      it sends nothing anywhere. This site loads no fonts, scripts or data from other hosts.
+    </p>
+    <ul class="small">
+      {navigation.map(({ href, label }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))}
+      <li>
+        <a href={site.repository}>Source on GitHub</a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding-block: 28px 40px;
+    border-top: 1px solid var(--border);
+  }
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px 40px;
+  }
+  p {
+    max-width: 52ch;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    list-style: none;
+  }
+</style>

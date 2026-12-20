@@ -1,0 +1,102 @@
+---
+// The paper's open questions, built from the project's working list beside the draft.
+import Rendered from "../../../components/research/Rendered.astro";
+import { article, formatDate, openQuestions } from "../../../data/articles.ts";
+import Base from "../../../layouts/Base.astro";
+import {
+  readRepositoryFile,
+  renderMarkdown,
+  repositoryLink,
+  splitTitle,
+  stripComments,
+} from "../../../lib/markdown.ts";
+import { sitePages } from "../../../lib/research-pages.ts";
+
+const paper = article("short-plays-and-window-placement");
+const { title, body } = splitTitle(stripComments(readRepositoryFile(openQuestions.source)));
+const { parts } = await renderMarkdown(body, { source: openQuestions.source, sitePages });
+---
+
+<Base
+  title={`Draft: open questions of "${paper.title}"`}
+  description="What is still weak in the paper's second draft: the project's working list of open questions, as it stands."
+  draft
+>
+  <article class="shell">
+    <header class="head">
+      <p class="eyebrow">
+        <a href="/research/">Research</a> · <a href={paper.href}>Paper</a> · Open questions
+      </p>
+      <h1>
+        {title} <span class="draft-mark">Draft</span>
+      </h1>
+      <aside class="note" aria-label="About this page">
+        <p>
+          This is the working list kept beside the draft of <a href={paper.href}>{paper.title}</a> (
+          {paper.draft?.version.toLowerCase()},{" "}
+          <time datetime={paper.date}>{formatDate(paper.date)}</time>), printed as it stands. It was
+          written while a conference submission was planned, so it speaks of a venue, of page limits
+          and of anonymity. On 20 December 2026 we decided to publish the paper on this website
+          only. The questions about the evidence stand either way.
+        </p>
+      </aside>
+    </header>
+
+    <Rendered parts={parts} />
+
+    <footer class="end">
+      <p>
+        <span class="draft-mark">Draft</span> A working list, not a finished text. Back to{" "}
+        <a href={paper.href}>the paper's draft</a>.
+      </p>
+      <p class="small muted">
+        Built from{" "}
+        <a href={repositoryLink(openQuestions.source)}>
+          <code>{openQuestions.source}</code>
+        </a>
+        .
+      </p>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 18px;
+    padding-block: clamp(28px, 5vw, 56px) clamp(20px, 3vw, 32px);
+  }
+  .eyebrow a {
+    text-decoration: none;
+  }
+  h1 {
+    max-width: 24em;
+    font-size: clamp(26px, 3vw, 38px);
+  }
+  h1 .draft-mark {
+    margin-left: 0.5em;
+    font-size: 0.36em;
+    vertical-align: 0.5em;
+  }
+  .note {
+    max-width: var(--measure);
+    padding: 14px 18px;
+    border: 1px solid var(--draft-border);
+    border-left-width: 4px;
+    border-radius: var(--radius);
+    background: var(--draft-wash);
+    font-size: 0.95em;
+  }
+  .end {
+    display: grid;
+    gap: 10px;
+    max-width: var(--measure);
+    margin-top: 2.4em;
+    padding-top: 1.2em;
+    border-top: 1px solid var(--border);
+    font-size: 0.94em;
+  }
+  .end .draft-mark {
+    margin-right: 6px;
+  }
+</style>

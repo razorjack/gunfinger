@@ -1,0 +1,67 @@
+---
+// The mark at the top of a draft's page. Nobody should take a draft for a finished article.
+import { formatDate, openQuestions } from "../../data/articles.ts";
+
+interface Props {
+  /** What the page is, in the banner's first sentence: "paper", "page". */
+  noun: string;
+  /** Which draft, for example "Second draft". */
+  version: string;
+  date: string;
+  weak: string[];
+}
+const { noun, version, date, weak } = Astro.props;
+---
+
+<aside class="banner" aria-label="Draft notice">
+  <p class="lead">
+    <span class="draft-mark">Draft</span>
+    <strong>This is a draft, not a finished {noun}.</strong>
+  </p>
+  <p>
+    {version}, <time datetime={date}>{formatDate(date)}</time>. Its numbers and its wording may
+    still change, and it has not been peer reviewed.
+  </p>
+  <p>What is still weak:</p>
+  <ul>
+    {weak.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+  <p>
+    <a href={openQuestions.href}>The open questions of the draft, in full</a>
+  </p>
+</aside>
+
+<style>
+  .banner {
+    display: grid;
+    gap: 8px;
+    max-width: var(--measure);
+    padding: 16px 20px;
+    border: 1px solid var(--draft-border);
+    border-left-width: 4px;
+    border-radius: var(--radius);
+    background: var(--draft-wash);
+    font-size: 0.95em;
+  }
+  .lead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    font-size: 1.08em;
+  }
+  .lead strong {
+    color: var(--draft);
+  }
+  ul {
+    padding-left: 1.3em;
+  }
+  li + li {
+    margin-top: 0.25em;
+  }
+  li::marker {
+    color: var(--draft);
+  }
+</style>

@@ -1,0 +1,75 @@
+{
+ "configs": {
+  "invariant/g0": {
+   "engine": "invariant",
+   "grid_offset_seconds": 0.0,
+   "meaning": "quota 40 with the dense query; windows of 10 s"
+  },
+  "invariant/shift5": {
+   "engine": "invariant",
+   "grid_offset_seconds": 5.0,
+   "meaning": "quota 40, the second grid (--second-grid, windows 5 s earlier)"
+  },
+  "ladder/g0": {
+   "engine": "ladder",
+   "grid_offset_seconds": 0.0,
+   "meaning": "the default matcher, windows of 10 s from the query's start"
+  },
+  "ladder/lead5": {
+   "engine": "ladder",
+   "grid_offset_seconds": 5.0,
+   "meaning": "the same search after 5 s of silence put in front (session 129, --ladder-second-grid): windows 5 s earlier relative to the audio"
+  },
+  "ladder/shift5": {
+   "engine": "ladder",
+   "grid_offset_seconds": 5.0,
+   "meaning": "the same search with the windows 5 s earlier (Grid::Second, the product's shifted windows; session 137, --ladder-evidence)"
+  }
+ },
+ "floors": {
+  "s141-held-out": {
+   "ladder/g0": 3,
+   "ladder/shift5": 3
+  },
+  "s141-present": {
+   "ladder/g0": 3,
+   "ladder/shift5": 3
+  }
+ },
+ "runs": {
+  "s141-held-out": {
+   "ladder/g0": 702,
+   "ladder/shift5": 702
+  },
+  "s141-present": {
+   "ladder/g0": 702,
+   "ladder/shift5": 702
+  }
+ },
+ "schema": "gunfinger-evidence/1",
+ "snapshot": {
+  "duplicate-clusters.json": "4c2c8d4f",
+  "pair-verdicts.txt": "100bc83d",
+  "same-titles.txt": "b5e49fe1"
+ },
+ "tables": {
+  "evidence": {
+   "bytes": 8765264,
+   "file": "evidence.jsonl.gz",
+   "rows": 1390,
+   "sha256": "07a3125a874d84e0a9f2b741e84779cf5a2046910e1fed6ad992de526792e1db"
+  },
+  "material": {
+   "bytes": 882786,
+   "file": "material.jsonl",
+   "rows": 1404,
+   "sha256": "c2845f8cc253fcb5de84241f325fadf98bed24d583f7c3b6373ff715886b414e"
+  },
+  "opportunity": {
+   "bytes": 98039,
+   "file": "opportunity.jsonl.gz",
+   "rows": 2808,
+   "sha256": "52ae9d5fe53261851ee4eb7a2993c9912c3f57a88f2f5776de6afceb069aecec"
+  }
+ }
+}
