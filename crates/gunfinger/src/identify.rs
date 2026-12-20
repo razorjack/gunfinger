@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use gunfinger_core::confidence::WindowRule;
 use gunfinger_core::decode::{Audio, Excerpt, decode};
 use gunfinger_core::profile::Profile;
 use gunfinger_core::search::{
@@ -46,9 +47,9 @@ pub struct Request<'a> {
     /// plays only that search makes confident (`--shifted-windows`, ADR
     /// 0027).
     pub shifted_windows: bool,
-    /// Count the hits in windows starting every 5 s and level the evidence
-    /// by `OVERLAPPING_RULE` (`--overlapping-windows`, ADR 0028).
-    pub overlapping_windows: bool,
+    /// Level the evidence by a rule of one search that relaxes its 3
+    /// windows (`--window-rule`, ADR 0028).
+    pub window_rule: Option<WindowRule>,
     pub style: Style,
     pub jobs: usize,
     pub console: &'a Console,
@@ -154,10 +155,9 @@ fn plan(
         } else {
             settings
         };
-        let settings = if request.overlapping_windows {
-            settings.with_overlapping_windows()
-        } else {
-            settings
+        let settings = match request.window_rule {
+            Some(rule) => settings.with_window_rule(rule),
+            None => settings,
         };
         Some(if request.shifted_windows {
             settings.with_second_grid()
@@ -362,7 +362,7 @@ fn identify(
             .progress(format_args!("searching: {}%", 100 * done / parts));
     };
     let options = Options {
-        overlapping_windows: request.overlapping_windows,
+        window_rule: request.window_rule,
         ..catalog.matcher.options()
     };
     let detections = if request.shifted_windows {
@@ -405,11 +405,11 @@ fn identify(
     if request.shifted_windows {
         report.search = report.search.take().map(SearchSettings::with_second_grid);
     }
-    if request.overlapping_windows {
+    if let Some(rule) = request.window_rule {
         report.search = report
             .search
             .take()
-            .map(SearchSettings::with_overlapping_windows);
+            .map(|settings| settings.with_window_rule(rule));
     }
     if under {
         report.under = Some(under::find(
@@ -491,7 +491,7 @@ mod tests {
             again: false,
             under: false,
             shifted_windows: false,
-            overlapping_windows: false,
+            window_rule: None,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,
             console: &console,

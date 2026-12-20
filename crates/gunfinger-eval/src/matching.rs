@@ -6,7 +6,7 @@
 use std::fmt;
 use std::path::Path;
 
-use gunfinger_core::confidence::{Overlapping, Pass, Rule};
+use gunfinger_core::confidence::{Pass, Rule, WindowRule};
 use gunfinger_core::index::Index;
 use gunfinger_core::profile::Profile;
 use gunfinger_core::search::{
@@ -93,12 +93,47 @@ pub struct Matching {
     #[arg(long, global = true)]
     pub gap_key_lock: bool,
     /// The second pass also counts each candidate's hits in the windows
-    /// starting 5 s later, and a detection is confident at 200 distinct
-    /// hits in 3 windows of both grids together (`identify
-    /// --overlapping-windows`, ADR 0028, brief 148). Only with the default
+    /// starting 5 s later, and a detection is levelled by a rule of one
+    /// search (`identify --window-rule`, ADR 0028, brief 148): V3 at 200 or
+    /// 242 distinct hits in 3 windows of both grids, the shifted decision
+    /// at 240 (L2r) or 240 hits in 2 windows (W2). Only with the default
     /// matcher's measurement.
-    #[arg(long, global = true, conflicts_with_all = ["single_pass", "speed_per_stretch"])]
-    pub overlapping_windows: bool,
+    #[arg(long, global = true, value_enum, conflicts_with_all = ["single_pass", "speed_per_stretch"])]
+    pub window_rule: Option<WindowRuleChoice>,
+}
+
+/// `--window-rule`'s values.
+#[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WindowRuleChoice {
+    #[value(name = "overlapping-200")]
+    Overlapping200,
+    #[value(name = "overlapping-242")]
+    Overlapping242,
+    #[value(name = "shifted-240")]
+    Shifted240,
+    #[value(name = "two-windows-240")]
+    TwoWindows240,
+}
+
+impl WindowRuleChoice {
+    pub fn rule(self) -> WindowRule {
+        match self {
+            WindowRuleChoice::Overlapping200 => WindowRule::OVERLAPPING_MATCHED,
+            WindowRuleChoice::Overlapping242 => WindowRule::OVERLAPPING_ABOVE_STRANGERS,
+            WindowRuleChoice::Shifted240 => WindowRule::Shifted,
+            WindowRuleChoice::TwoWindows240 => WindowRule::TwoWindows,
+        }
+    }
+
+    /// The reports' name.
+    pub fn name(self) -> &'static str {
+        match self {
+            WindowRuleChoice::Overlapping200 => "overlapping-200",
+            WindowRuleChoice::Overlapping242 => "overlapping-242",
+            WindowRuleChoice::Shifted240 => "shifted-240",
+            WindowRuleChoice::TwoWindows240 => "two-windows-240",
+        }
+    }
 }
 
 /// `--second-pass-fit`'s values, one per `SecondPassFit`.
@@ -155,7 +190,7 @@ impl fmt::Debug for Matching {
             second_pass_fit,
             gap_rungs,
             gap_key_lock,
-            overlapping_windows,
+            window_rule,
         } = self;
         let mut fields = formatter.debug_struct("Matching");
         fields
@@ -181,8 +216,8 @@ impl fmt::Debug for Matching {
         if *gap_key_lock {
             fields.field("gap_key_lock", gap_key_lock);
         }
-        if *overlapping_windows {
-            fields.field("overlapping_windows", overlapping_windows);
+        if let Some(rule) = window_rule {
+            fields.field("window_rule", rule);
         }
         fields.finish()
     }
@@ -210,13 +245,13 @@ impl Matching {
                 "--set-aside-share {SKIPPED_SHARE} is the default; leave the option out"
             ));
         }
-        if self.overlapping_windows
+        if self.window_rule.is_some()
             && (self.single_pass
                 || self.speed_per_stretch
                 || self.second_pass_fit != Fit::ChainSpeed)
         {
             return Err(String::from(
-                "--overlapping-windows counts the default matcher's measurement only: no --single-pass, --speed-per-stretch or --second-pass-fit",
+                "--window-rule counts the default matcher's measurement only: no --single-pass, --speed-per-stretch or --second-pass-fit",
             ));
         }
         if self.apart_in_speed == Some(SAME_SPEED_SHARE) {
@@ -277,8 +312,8 @@ impl Matching {
         if self.gap_key_lock {
             parts.push(String::from("gap-key-lock"));
         }
-        if self.overlapping_windows {
-            parts.push(String::from("overlapping-windows"));
+        if let Some(rule) = self.window_rule {
+            parts.push(rule.name().to_owned());
         }
         (!parts.is_empty()).then(|| parts.join("-"))
     }
@@ -296,7 +331,7 @@ impl Matching {
             trim_weak_ends: self.trim_ends,
             second_overlap: self.second_overlap().unwrap_or(matcher.second_overlap),
             second_pass_fit: self.second_pass_fit.second_pass_fit(),
-            overlapping_windows: self.overlapping_windows,
+            window_rule: self.window_rule.map(WindowRuleChoice::rule),
             ..matcher
         }
     }
@@ -433,8 +468,8 @@ impl Matching {
     }
 
     /// The thresholds its confident detections meet on the first grid's
-    /// windows. With `--overlapping-windows` the evidence carries its own
-    /// count and is levelled by it (`report_rule`); this is then the rule
+    /// windows. With `--window-rule` the evidence carries its own counts
+    /// and is levelled by that rule (`report_rule`); this is then the rule
     /// without the option.
     pub fn rule(&self) -> Rule {
         self.pass().rule()
@@ -442,12 +477,11 @@ impl Matching {
 
     /// The rule the NAS panel's and pieces' reports record: the fitted
     /// rule, as they always have (also under `--single-pass`), or the
-    /// overlapping windows' with `--overlapping-windows`.
+    /// window rule's.
     pub fn report_rule(&self) -> String {
-        if self.overlapping_windows {
-            Overlapping::rule_text()
-        } else {
-            Pass::Fitted.rule().to_string()
+        match self.window_rule {
+            Some(rule) => rule.rule().text(),
+            None => Pass::Fitted.rule().to_string(),
         }
     }
 
@@ -463,6 +497,17 @@ mod tests {
     use gunfinger_core::store::{PeakRecord, RecordHeader};
 
     use super::*;
+
+    #[test]
+    fn each_window_rule_parses_by_its_report_name() {
+        use clap::ValueEnum;
+        for choice in WindowRuleChoice::value_variants() {
+            assert_eq!(
+                WindowRuleChoice::from_str(choice.name(), false),
+                Ok(*choice)
+            );
+        }
+    }
     use crate::fullest::set_aside_hashes;
 
     const DEFAULT: Matching = Matching {
@@ -479,7 +524,7 @@ mod tests {
         second_pass_fit: Fit::ChainSpeed,
         gap_rungs: 0,
         gap_key_lock: false,
-        overlapping_windows: false,
+        window_rule: None,
     };
 
     #[test]
@@ -700,18 +745,18 @@ mod tests {
     }
 
     #[test]
-    fn overlapping_windows_write_their_own_reports_with_the_default_measurement_only() {
+    fn a_window_rule_writes_its_own_reports_with_the_default_measurement_only() {
         let overlapping = Matching {
-            overlapping_windows: true,
+            window_rule: Some(WindowRuleChoice::Shifted240),
             ..DEFAULT
         };
         assert!(overlapping.check().is_ok());
-        assert_eq!(overlapping.name().as_deref(), Some("overlapping-windows"));
-        assert!(overlapping.options().overlapping_windows);
-        assert!(!DEFAULT.options().overlapping_windows);
+        assert_eq!(overlapping.name().as_deref(), Some("shifted-240"));
+        assert_eq!(overlapping.options().window_rule, Some(WindowRule::Shifted));
+        assert_eq!(DEFAULT.options().window_rule, None);
         assert_eq!(
             Options {
-                overlapping_windows: false,
+                window_rule: None,
                 ..overlapping.options()
             },
             DEFAULT.options()
@@ -721,12 +766,12 @@ mod tests {
             "confident: 240 hits in 3 windows; possible: 60 hits"
         );
         assert!(
-            overlapping.report_rule().starts_with(
-                "confident: 200 distinct hits in 3 windows of 10 s starting every 5 s"
-            )
+            overlapping
+                .report_rule()
+                .starts_with("confident: 240 hits in 3 windows starting at 0 s or at 5 s")
         );
-        assert!(!format!("{DEFAULT:?}").contains("overlapping"));
-        assert!(format!("{overlapping:?}").contains("overlapping_windows: true"));
+        assert!(!format!("{DEFAULT:?}").contains("window_rule"));
+        assert!(format!("{overlapping:?}").contains("window_rule: Shifted240"));
         for other in [
             Matching {
                 speed_per_stretch: true,

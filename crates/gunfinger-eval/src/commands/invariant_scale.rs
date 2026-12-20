@@ -213,6 +213,22 @@ pub fn invariant_nas(
             "--extra-rungs extends the ladder's rungs: invariant-nas takes it only with panel --ladder-index",
         ));
     }
+    if harness.search.matching.window_rule.is_some()
+        && !matches!(
+            args.run,
+            Run::Panel {
+                ladder_index: Some(_),
+                ..
+            } | Run::Pieces {
+                ladder_index: Some(_),
+                ..
+            }
+        )
+    {
+        return Err(String::from(
+            "--window-rule levels the ladder's detections: invariant-nas takes it only with panel or pieces --ladder-index",
+        ));
+    }
     if harness.search.ladder_count && !matches!(args.run, Run::Sweep { .. } | Run::Scan { .. }) {
         return Err(String::from(
             "--ladder-count counts the pairs of invariant-nas sweep and scan only",
@@ -493,10 +509,9 @@ pub fn invariant_nas(
                         0 => dir,
                         extra => dir.join(format!("extra-rungs-{extra}")),
                     };
-                    let dir = if harness.search.matching.overlapping_windows {
-                        dir.join("variant-overlapping-windows")
-                    } else {
-                        dir
+                    let dir = match harness.search.matching.window_rule {
+                        Some(rule) => dir.join(format!("variant-{}", rule.name())),
+                        None => dir,
                     };
                     dir.join(file)
                 }
@@ -572,10 +587,9 @@ pub fn invariant_nas(
                         pieces: run.pieces,
                     };
                     let dir = scale::reports_of(work, &collection.name);
-                    let dir = if harness.search.matching.overlapping_windows {
-                        dir.join("variant-overlapping-windows")
-                    } else {
-                        dir
+                    let dir = match harness.search.matching.window_rule {
+                        Some(rule) => dir.join(format!("variant-{}", rule.name())),
+                        None => dir,
                     };
                     (report, dir.join(file))
                 }

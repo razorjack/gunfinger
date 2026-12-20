@@ -635,20 +635,9 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
-    // Their reports keep the first grid's counts without the overlapping
-    // windows, so a later reading (calibrate, recall's misses) would level
-    // them by the fitted rule.
-    const WITHOUT_OVERLAPPING: [&str; 6] = [
-        "recall",
-        "sweep",
-        "calibrate",
-        "robust",
-        "baseline",
-        "regress",
-    ];
-    if harness.search.matching.overlapping_windows && WITHOUT_OVERLAPPING.contains(&name) {
+    if harness.search.matching.window_rule.is_some() && WITHOUT_OVERLAPPING.contains(&name) {
         return Err(format!(
-            "--overlapping-windows is not recorded by {}",
+            "--window-rule is not recorded by {}",
             listed(&WITHOUT_OVERLAPPING)
         ));
     }
@@ -865,6 +854,18 @@ fn choose_refined_records(harness: &Harness, command: &Command) -> Result<(), St
     crate::invariant::front_end::choose_refined_records(&crate::invariant::variant::profile())
 }
 
+/// Commands whose reports keep the first grid's counts without the window
+/// rule's, so that a later reading (calibrate, recall's misses) would level
+/// them by the fitted rule: they refuse `--window-rule`.
+const WITHOUT_OVERLAPPING: [&str; 6] = [
+    "recall",
+    "sweep",
+    "calibrate",
+    "robust",
+    "baseline",
+    "regress",
+];
+
 /// `a, b and c`.
 fn listed(names: &[&str]) -> String {
     match names.split_last() {
@@ -928,11 +929,11 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     if let Some(seconds) = harness.search.scan_lead {
         crate::ladder_grid::lead_scans(seconds)?;
     }
-    if harness.search.matching.overlapping_windows
+    if harness.search.matching.window_rule.is_some()
         && (harness.search.ladder_second_grid.is_some() || harness.search.ladder_evidence.is_some())
     {
         return Err(String::from(
-            "--overlapping-windows is one search under its own rule: no --ladder-second-grid or --ladder-evidence",
+            "--window-rule is one search under its own rule: no --ladder-second-grid or --ladder-evidence",
         ));
     }
     if let Some(path) = &harness.search.ladder_second_grid {

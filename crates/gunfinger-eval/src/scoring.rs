@@ -17,7 +17,7 @@ use std::collections::BTreeSet;
 use std::fmt;
 
 use gunfinger_core::confidence::{
-    Confidence, Counted, Evidence, InvariantRule, Overlapping, Pass, invariant_rule,
+    Confidence, Counted, Evidence, InvariantRule, Overlapping, Pass, WindowRule, invariant_rule,
 };
 use serde::{Deserialize, Serialize};
 
@@ -98,16 +98,31 @@ impl Found {
     pub fn evidence(&self) -> Evidence {
         with_overlapping(
             evidence(self.windows, self.hits, self.fitted),
-            self.overlapping,
+            self.overlapping.as_ref(),
         )
     }
 }
 
 /// `confidence::Overlapping` as reports store it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OverlappingWindows {
+    /// Both grids together, a hit counted once.
     pub windows: u32,
     pub hits: u32,
+    /// The grid starting 5 s later alone (absent from reports of
+    /// `--overlapping-windows`, which preceded `--window-rule`).
+    #[serde(default)]
+    pub shifted_windows: u32,
+    #[serde(default)]
+    pub shifted_hits: u32,
+    /// The rule that levels them (`WindowRule::name`); reports of
+    /// `--overlapping-windows` have none, and their rule was V3 at 200.
+    #[serde(default = "first_window_rule")]
+    pub rule: String,
+}
+
+fn first_window_rule() -> String {
+    WindowRule::OVERLAPPING_MATCHED.name()
 }
 
 impl From<Overlapping> for OverlappingWindows {
@@ -115,21 +130,31 @@ impl From<Overlapping> for OverlappingWindows {
         OverlappingWindows {
             windows: overlapping.windows,
             hits: overlapping.hits,
+            shifted_windows: overlapping.shifted_windows,
+            shifted_hits: overlapping.shifted_hits,
+            rule: overlapping.rule.name(),
         }
     }
 }
 
-impl From<OverlappingWindows> for Overlapping {
-    fn from(record: OverlappingWindows) -> Overlapping {
+impl From<&OverlappingWindows> for Overlapping {
+    /// Panics on a rule this build does not know: its reports name only
+    /// rules it has.
+    fn from(record: &OverlappingWindows) -> Overlapping {
         Overlapping {
+            rule: WindowRule::from_name(&record.rule).unwrap_or_else(|| {
+                panic!("a report names the unknown window rule {}", record.rule)
+            }),
             windows: record.windows,
             hits: record.hits,
+            shifted_windows: record.shifted_windows,
+            shifted_hits: record.shifted_hits,
         }
     }
 }
 
 /// `evidence` with the overlapping windows a report stored for it.
-pub fn with_overlapping(evidence: Evidence, overlapping: Option<OverlappingWindows>) -> Evidence {
+pub fn with_overlapping(evidence: Evidence, overlapping: Option<&OverlappingWindows>) -> Evidence {
     Evidence {
         overlapping: overlapping.map(Overlapping::from),
         ..evidence

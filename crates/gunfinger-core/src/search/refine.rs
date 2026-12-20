@@ -23,7 +23,7 @@ pub use fit::MIN_HITS_TO_FIT;
 use super::chains::{chain_speed, speed_estimate, without_weak_ends};
 use super::lines::{LINE_SPAN_FRAMES, Line, MIN_LINE_HITS, WINDOW_SECONDS};
 use super::{Chained, Detection, Options, Search, SecondPassFit};
-use crate::confidence::{Evidence, Overlapping, Pass};
+use crate::confidence::{Evidence, Overlapping, Pass, WindowRule};
 use crate::hash::for_each_pair;
 use crate::index::Index;
 use crate::parallel::map_in_order;
@@ -190,10 +190,12 @@ fn at_fitted_speed(
         shift: options.grid.shift_frames(profile),
     };
     let mut hits = candidate.hits_near(fitted, candidate.span.clone(), .., SEARCH_FRAMES);
-    let overlapping = (options.overlapping_windows
-        && options.second_pass_fit == SecondPassFit::ChainSpeed
-        && !options.speed_per_stretch)
-        .then(|| overlapping(&hits, candidate.shift, profile.frames(WINDOW_SECONDS)));
+    let overlapping = options
+        .window_rule
+        .filter(|_| {
+            options.second_pass_fit == SecondPassFit::ChainSpeed && !options.speed_per_stretch
+        })
+        .map(|rule| overlapping(rule, &hits, candidate.shift, profile.frames(WINDOW_SECONDS)));
     let measured = measure(&mut hits, fitted);
     let (fitted, mut measured) = fit::refit(
         options.second_pass_fit,
@@ -337,12 +339,14 @@ fn measure(hits: &mut [Hit], alignment: Alignment) -> Vec<Measured> {
 
 /// The windows of `hits` that `measure` counts on the grid whose shift is
 /// `shift` and on the grid half a window later, and the hits of their
-/// densest runs, each hit counted once (`Overlapping`). The windows are
-/// assigned as `hits_near` assigns them, so the first grid's are `measure`'s.
-fn overlapping(hits: &[Hit], shift: f64, window_frames: f64) -> Overlapping {
+/// densest runs: both grids together, each hit counted once, and the second
+/// grid alone (`Overlapping`, read by `rule`). The windows are assigned as
+/// `hits_near` assigns them, so the first grid's are `measure`'s.
+fn overlapping(rule: WindowRule, hits: &[Hit], shift: f64, window_frames: f64) -> Overlapping {
     let mut counted = vec![false; hits.len()];
     let mut windows = 0;
-    for grid_shift in [shift, shift + window_frames / 2.0] {
+    let (mut shifted_windows, mut shifted_hits) = (0, 0);
+    for (grid, grid_shift) in [shift, shift + window_frames / 2.0].into_iter().enumerate() {
         let mut order: Vec<(u32, usize)> = hits
             .iter()
             .enumerate()
@@ -356,6 +360,10 @@ fn overlapping(hits: &[Hit], shift: f64, window_frames: f64) -> Overlapping {
             let run = densest_by(window.len(), |k| hits[window[k].1].deviation);
             if run.len() >= MIN_LINE_HITS {
                 windows += 1;
+                if grid == 1 {
+                    shifted_windows += 1;
+                    shifted_hits += run.len() as u32;
+                }
                 for &(_, i) in &window[run] {
                     counted[i] = true;
                 }
@@ -363,8 +371,11 @@ fn overlapping(hits: &[Hit], shift: f64, window_frames: f64) -> Overlapping {
         }
     }
     Overlapping {
+        rule,
         windows,
         hits: counted.iter().filter(|&&counted| counted).count() as u32,
+        shifted_windows,
+        shifted_hits,
     }
 }
 
@@ -469,7 +480,9 @@ fn densest_by(len: usize, deviation: impl Fn(usize) -> f64) -> Range<usize> {
 
 #[cfg(test)]
 mod overlapping_tests {
-    use super::{Hit, overlapping};
+    use super::{Hit, WindowRule, overlapping};
+
+    const V3: WindowRule = WindowRule::OVERLAPPING_MATCHED;
 
     /// `count` hits at query frames `from`, `from + step`, ... on one
     /// deviation.
@@ -490,8 +503,10 @@ mod overlapping_tests {
     fn a_hit_both_grids_count_is_counted_once() {
         // Windows of 100 frames: 100 hits over frames 50-149 lie in windows
         // 0 and 1 of the first grid and in window 1 of the second.
-        let found = overlapping(&hits(50.0, 1.0, 100, 0.0), 0.0, 100.0);
+        let found = overlapping(V3, &hits(50.0, 1.0, 100, 0.0), 0.0, 100.0);
         assert_eq!((found.windows, found.hits), (3, 100));
+        // The second grid alone: window 1 (frames 50-149).
+        assert_eq!((found.shifted_windows, found.shifted_hits), (1, 100));
     }
 
     #[test]
@@ -501,10 +516,10 @@ mod overlapping_tests {
         all.extend(hits(12.0, 30.0, 2, 10.0));
         // First grid: window 0 (frames 10-90, 8 hits); second grid: window 0
         // (frames 10-40, 4 hits) and window 1 (frames 50-90, 4 hits).
-        let found = overlapping(&all, 0.0, 100.0);
+        let found = overlapping(V3, &all, 0.0, 100.0);
         assert_eq!((found.windows, found.hits), (3, 8));
         // Two hits in a window do not count it.
-        let found = overlapping(&hits(10.0, 10.0, 2, 0.0), 0.0, 100.0);
+        let found = overlapping(V3, &hits(10.0, 10.0, 2, 0.0), 0.0, 100.0);
         assert_eq!((found.windows, found.hits), (0, 0));
     }
 
@@ -512,11 +527,11 @@ mod overlapping_tests {
     fn the_second_grid_starts_half_a_window_after_the_searched_one() {
         // Hits at frames 60-90 only: window 0 of the first grid, window 1
         // of the shifted one (60 + 50 = 110).
-        let found = overlapping(&hits(60.0, 10.0, 4, 0.0), 0.0, 100.0);
+        let found = overlapping(V3, &hits(60.0, 10.0, 4, 0.0), 0.0, 100.0);
         assert_eq!((found.windows, found.hits), (2, 4));
         // Searched on the second grid, the other grid is a whole window on:
         // the same windows again.
-        let found = overlapping(&hits(60.0, 10.0, 4, 0.0), 50.0, 100.0);
+        let found = overlapping(V3, &hits(60.0, 10.0, 4, 0.0), 50.0, 100.0);
         assert_eq!((found.windows, found.hits), (2, 4));
     }
 }

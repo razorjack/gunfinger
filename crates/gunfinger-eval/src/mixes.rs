@@ -570,7 +570,7 @@ impl MixFound {
                 self.invariant,
                 self.counted,
             ),
-            self.overlapping,
+            self.overlapping.as_ref(),
         )
         .confidence()
     }

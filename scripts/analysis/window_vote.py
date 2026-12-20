@@ -28,7 +28,7 @@ Commands:
     window_vote.py strangers-replay OUT CHUNK...
         CHUNK is PANEL,REPORT,EVIDENCE of session 137's search of session
         135's control chunks (secondary, no bar)
-    window_vote.py shared CLUSTERS RUN_CLUSTERS PANEL OUT RUN...
+    window_vote.py shared --rule R --run-rule R CLUSTERS RUN_CLUSTERS PANEL OUT RUN...
         RUN is INDEX=REPORT:BASE_REPORT (this session's report searched
         with `--only-index INDEX`, and session 142's report of the same
         queries without the option)
@@ -94,6 +94,8 @@ def dump(path, out):
 # Detections with fewer first-pass hits are not measured again
 # (`refine::MIN_HITS_TO_REFINE`), so they carry no overlapping windows.
 MIN_HITS_TO_REFINE = 10
+# Session 137's evidence keeps the hits of candidates with this many collected hits or more.
+EVIDENCE_FLOOR = 40
 
 
 def overlapping_of(d):
@@ -105,6 +107,30 @@ def overlapping_of(d):
             sys.exit(f'{d["asset"]}: a measured detection without its overlapping windows')
         return {'windows': 0, 'hits': 0}
     return o
+
+
+RULES = ('today', 'overlapping-200', 'overlapping-242', 'shifted-240', 'two-windows-240')
+
+
+def confident_under(d, rule):
+    """Whether detection `d` passes `rule` (`WindowRule::name`, or `today`
+    for 240 hits in 3 first-grid windows), from the counts the report
+    records (`confidence.rs`'s `Overlapping::level`)."""
+    w, h = d['windows'], d['hits']
+    o = overlapping_of(d)
+    if (o['windows'] or o['hits']) and not {'shifted_windows', 'shifted_hits'} <= set(o):
+        sys.exit(f'{d["asset"]}: no second-grid counts in this report')
+    if rule == 'today':
+        return h >= LADDER_HITS and w >= RULE_WINDOWS
+    today = h >= LADDER_HITS and w >= RULE_WINDOWS
+    if rule.startswith('overlapping-'):
+        return today or (o['windows'] >= RULE_WINDOWS and o['hits'] >= int(rule.split('-')[1]))
+    if rule == 'shifted-240':
+        return (h >= LADDER_HITS and w >= RULE_WINDOWS) or \
+            (o.get('shifted_windows', 0) >= RULE_WINDOWS and o.get('shifted_hits', 0) >= LADDER_HITS)
+    if rule == 'two-windows-240':
+        return h >= LADDER_HITS and w >= 2
+    sys.exit(f'unknown rule {rule}')
 
 
 def p_strength(d):
@@ -131,7 +157,15 @@ def check_detection(d, what):
         sys.exit(f'{what}: {d["asset"]} counts fewer overlapping windows or hits than the first grid')
 
 
-def check_panel_report(report, panel, digest):
+RUN_RULE_TEXTS = {
+    'overlapping-200': OVERLAPPING_RULE_TEXT,
+    'overlapping-242': OVERLAPPING_RULE_TEXT.replace('200 distinct', '242 distinct').replace(
+        'every 5 s;', 'every 5 s, or 240 hits in 3 windows;'),
+    'shifted-240': 'confident: 240 hits in 3 windows starting at 0 s or at 5 s; possible: 60 hits',
+    'two-windows-240': 'confident: 240 hits in 2 windows; possible: 60 hits'}
+
+
+def check_panel_report(report, panel, digest, run_rule=None):
     if report.get('panel_sha256') != digest or report['panel'] != panel['name']:
         sys.exit('the report is not of this panel file')
     expected = [(e['number'], e['arm'], e['asset'], c, v) for e in panel['excerpts']
@@ -140,9 +174,11 @@ def check_panel_report(report, panel, digest):
              for q in report['queries']]
     if found != expected:
         sys.exit(f'the report does not hold the panel\'s {len(expected)} queries in order')
-    if (report['engine'] != 'ladder' or report['configuration'] != CONFIGURATION
-            or report.get('rungs') or report['rule'] != OVERLAPPING_RULE_TEXT):
-        sys.exit('the report is not the ladder\'s default matcher with --overlapping-windows')
+    configuration, text = (CONFIGURATION, OVERLAPPING_RULE_TEXT) if run_rule is None else \
+        (run_rule, RUN_RULE_TEXTS[run_rule])
+    if (report['engine'] != 'ladder' or report['configuration'] != configuration
+            or report.get('rungs') or report['rule'] != text):
+        sys.exit(f'the report is not the ladder\'s default matcher with {configuration}')
 
 
 def query_key(q):
@@ -492,27 +528,197 @@ def cmd_strangers_replay(args):
                 if ql.cluster_of(ctx.of, a) in forbidden:
                     sys.exit(f'{q["render"]}: {a} is left out of the index')
                 group, link = st.classify({'asset': a}, e, False, ctx)
-                files[a] = {'group': group, 'link': link, 'V3': v['V3'], 'L': v['L']}
+                files[a] = dict({k: v[k] for k in ('L', 'L+S', 'L2r', 'W2', 'V3')}, group=group, link=link)
             rows.append(dict(label=f'{panel["name"]}#{q["number"]}', cluster=e['cluster'],
                              files=files, clamped=clamped))
-    newly = [dict(query=r['label'], cluster=r['cluster'], file=a, **v) for r in rows
-             for a, v in r['files'].items()
-             if v['group'] in GROUPS and v['V3'] >= RULE_HITS and v['L'] < LADDER_HITS]
+    systems = [('L+S', LADDER_HITS), ('L2r', LADDER_HITS), ('W2', LADDER_HITS), ('V3', RULE_HITS), ('V3', 242)]
+    newly = {f'{x}@{h}': [dict(query=r['label'], cluster=r['cluster'], file=a, **v) for r in rows
+                          for a, v in r['files'].items()
+                          if v['group'] in GROUPS and v[x] >= h and v['L'] < LADDER_HITS]
+             for x, h in systems}
+    newly_d2 = {k: [n for n in v if n['group'] == 'd2'] for k, v in newly.items()}
     strongest = {}
-    for g in GROUPS:
-        best = max(((v['V3'], r['label'], a, v['L']) for r in rows for a, v in r['files'].items()
-                    if v['group'] == g), default=None)
-        strongest[g] = None if best is None else {'V3': best[0], 'query': best[1], 'file': best[2],
-                                                  'L': best[3], 'margin_under_200': RULE_HITS - best[0]}
-    counts = {g: {h: len({r['cluster'] for r in rows for v in r['files'].values()
-                          if v['group'] == g and v['V3'] >= h}) for h in (150, 175, 200, 240)}
-              for g in GROUPS}
+    for x, h in [('L', LADDER_HITS)] + systems:
+        for g in GROUPS:
+            best = max(((v[x], r['label'], a) for r in rows for a, v in r['files'].items()
+                        if v['group'] == g), default=None)
+            strongest[f'{x}@{h} {g}'] = None if best is None else {
+                'strength': best[0], 'query': best[1], 'file': best[2], 'margin': h - best[0]}
     out = {'queries': len(rows), 'recordings': len({r['cluster'] for r in rows}),
-           'detections_clamped': sum(r['clamped'] for r in rows), 'newly_named': newly,
-           'strongest': strongest, 'recordings_at_or_above': counts,
-           'chunks': list(args.chunk)}
+           'detections_clamped': sum(r['clamped'] for r in rows),
+           'newly_named': newly['V3@200'], 'newly_named_by_rule': newly,
+           'newly_named_recordings_by_rule': {k: len({n['cluster'] for n in v}) for k, v in newly.items()},
+           'newly_named_d2_recordings_by_rule': {k: len({n['cluster'] for n in v}) for k, v in newly_d2.items()},
+           'strongest': strongest, 'chunks': list(args.chunk)}
     dump(args.out, out)
-    print(json.dumps(out, default=str)[:3000])
+    print(json.dumps({k: out[k] for k in ('queries', 'detections_clamped', 'newly_named_recordings_by_rule',
+                                          'newly_named_d2_recordings_by_rule')}))
+    for k, v in strongest.items():
+        print(k, v and (v['strength'], v['margin'], v['file'].split('/')[-1]))
+
+
+def cmd_replay_at(args):
+    """V3 replayed by `window_rules.py` at other thresholds, beside L, L+S,
+    L2r and W2 at 240, on a NAS panel searched with session 137's evidence
+    (no bar): plays found (present arm, 25 s or shorter, and by length),
+    the absent arm's (c) and (d) files, and with `--cost` the shared
+    panels' related versions named (0790's cost)."""
+    import window_rules as wr
+    check_snapshot()
+    replay_args = argparse.Namespace(panel=args.panel, report=args.report, evidence=args.evidence,
+                                     verdicts=VERDICTS, same_titles=SAME_TITLES)
+    panel, digest, rows = wr.panel_rows(replay_args)
+    systems = [('L', LADDER_HITS), ('L+S', LADDER_HITS), ('L2r', LADDER_HITS), ('W2', LADDER_HITS)] + \
+        [('V3', h) for h in args.thresholds]
+    plays = wr.plays(rows, wr.BRIEF_LONGEST)
+    out = {'panel': panel['name'], 'panel_sha256': digest, 'plays_25s_or_shorter': len(plays),
+           'recordings': len({r['cluster'] for r in plays}),
+           'found_25s_or_shorter': {f'{r}@{h}': sum(wr.right(x, r, h) for x in plays) for r, h in systems},
+           'found': wr.found_table(rows, systems),
+           'errors': {f'{r}@{h}': wr.errors(rows, r, h) for r, h in systems}}
+    out['paired_with_L+S'] = {f'{r}@{h}': wr.paired(rows, (r, h), ('L+S', LADDER_HITS), wr.BRIEF_LONGEST)
+                              for r, h in systems[2:]}
+    if args.cost:
+        qs = wr.shared_queries()
+        out['cost_related_queries'] = {f'{r}@{h}': wr.cost_of(qs, r, h) for r, h in systems}
+        out['cost_other_queries'] = {f'{r}@{h}': wr.cost_of(qs, r, h, role='other') for r, h in systems}
+    dump(args.out, out)
+    print(json.dumps({k: out[k] for k in ('plays_25s_or_shorter', 'found_25s_or_shorter')}))
+    for k, e in out['errors'].items():
+        print(k, {a: e[a]['recording_file'] for a in e})
+    if args.cost:
+        print('cost', out['cost_related_queries'], out['cost_other_queries'])
+
+
+def cmd_passage(args):
+    """0882's two plays (session 147's evidence, `figure-data grid`): at
+    each phase, whether each rule names the played file and the related
+    file, replayed by `window_rules.py` (no bar)."""
+    import window_rules as wr
+    systems = [('L', LADDER_HITS), ('L+S', LADDER_HITS), ('L2r', LADDER_HITS), ('W2', LADDER_HITS),
+               ('V3', RULE_HITS), ('V3', 242)]
+    out = {}
+    for line in open(args.evidence):
+        r = json.loads(line)
+        name = r['label'].split(' ')[0]
+        strengths, _ = wr.file_strengths(r)
+        cell = out.setdefault(name, {'phases': 0, 'files': {}})
+        cell['phases'] += 1
+        for a, v in strengths.items():
+            f = cell['files'].setdefault(a, {f'{x}@{h}': 0 for x, h in systems})
+            for x, h in systems:
+                f[f'{x}@{h}'] += v[x] >= h
+    dump(args.out, out)
+    for name, cell in out.items():
+        print(name, cell['phases'], 'phases')
+        for a, f in cell['files'].items():
+            if any(f.values()):
+                print('  ', a, f)
+
+
+def product_strengths(d):
+    """One detection's strength under each one-search rule, from the counts
+    the product's report records (any `--window-rule` run records all)."""
+    o = overlapping_of(d)
+    if (o['windows'] or o['hits']) and not {'shifted_windows', 'shifted_hits'} <= set(o):
+        sys.exit(f'{d["asset"]}: no second-grid counts in this report')
+    shifted = o.get('shifted_hits', 0) if o.get('shifted_windows', 0) >= RULE_WINDOWS else 0
+    return {'L': l_strength(d), 'L2r': max(l_strength(d), shifted),
+            'W2': d['hits'] if d['windows'] >= 2 else 0, 'V3': p_strength(d)}
+
+
+def cmd_product_check(args):
+    """Amendment 0904, part B: the product's counts on the strangers'
+    control queries (searched again with `--window-rule`) against the replay
+    of session 137's evidence of the same excerpts, file by file, for L,
+    L2r, W2 and V3; and each rule's confident files at its threshold. Session
+    137's evidence keeps no hits of a candidate under `EVIDENCE_FLOOR`
+    collected hits, so strengths are compared from that floor up; a
+    difference on a file whose detection 137 clamped is listed and exempt."""
+    import stranger_tail as st
+    import window_rules as wr
+    check_snapshot()
+    selection = ql.read_json(args.selection)
+    replay = {}
+    for spec in args.evidence:
+        panel_path, report_path, evidence_path = spec.split(',')
+        panel = ql.read_json(panel_path)
+        if st.REGISTERED.get(panel['name']) != sha256(panel_path) or panel['conditions'] != [st.CONTROL]:
+            sys.exit(f'{panel["name"]}: not a registered control chunk of session 135')
+        evidence = wr.read_evidence(evidence_path)
+        for q in ql.read_json(report_path)['queries']:
+            r = evidence.get(q['render'])
+            if r is None or [(d['asset'], d['hits'], d['windows']) for d in r['first']] != \
+                    [(d['asset'], d['hits'], d['windows']) for d in q['detections']]:
+                sys.exit(f'{q["render"]}: the evidence is not the report\'s search')
+            label = f'{panel["name"]}#{q["number"]}'
+            if label in replay:
+                sys.exit(f'{label}: twice in the evidence')
+            replay[label] = r
+    rules = ('L', 'L2r', 'W2', 'V3')
+    levels = {'L@240': lambda v: v['L'] >= 240, 'L2r@240': lambda v: v['L2r'] >= 240,
+              'W2@240': lambda v: v['W2'] >= 240, 'V3@200': lambda v: v['V3'] >= 200,
+              'V3@242': lambda v: v['V3'] >= 242 or v['L'] >= 240}
+    seen, compared, differing_queries, below_floor = [], 0, 0, 0
+    differences = []
+    named = {k: [0, 0, 0] for k in levels}
+    zero = {k: 0 for k in rules}
+    for spec in args.chunk:
+        panel_path, report_path = spec.split(',')
+        panel = ql.read_json(panel_path)
+        if selection['panels'].get(panel['name']) != sha256(panel_path):
+            sys.exit(f'{panel["name"]}: not a panel of the selection')
+        report = ql.read_json(report_path)
+        check_panel_report(report, panel, sha256(panel_path), args.run_rule)
+        control = panel['conditions'] == [st.CONTROL]
+        for q, label in zip(report['queries'], panel['from_queries']):
+            seen.append(label)
+            for d in q['detections']:
+                if confident_under(d, args.run_rule) != d['confident']:
+                    sys.exit(f'{q["render"]}: {d["asset"]}: the level is not the run rule\'s')
+            if not control:
+                continue
+            r = replay.get(label)
+            if r is None:
+                sys.exit(f'{label}: a control query without its replay')
+            compared += 1
+            if [(d['asset'], d['hits'], d['windows']) for d in r['first']] != \
+                    [(d['asset'], d['hits'], d['windows']) for d in q['detections']]:
+                differing_queries += 1
+            mine = {}
+            for d in q['detections']:
+                v = product_strengths(d)
+                m = mine.setdefault(d['asset'], dict(zero))
+                for k in rules:
+                    m[k] = max(m[k], v[k])
+            theirs, _ = wr.file_strengths(r)
+            for a in sorted(set(mine) | set(theirs)):
+                x, y = mine.get(a, zero), theirs.get(a, zero)
+                clamp = any(d.get('clamped') for d in r['first'] if d['asset'] == a)
+                diff = {k: (x[k], y[k]) for k in rules
+                        if x[k] != y[k] and max(x[k], y[k]) >= EVIDENCE_FLOOR}
+                below_floor += any(x[k] != y[k] and max(x[k], y[k]) < EVIDENCE_FLOOR for k in rules)
+                if diff:
+                    differences.append(dict(query=label, file=a, clamped=clamp, product_replay=diff))
+                for k, passes in levels.items():
+                    p, e = passes(x), passes(y)
+                    named[k][0] += p
+                    named[k][1] += e
+                    named[k][2] += p != e and not clamp
+    if sorted(seen) != sorted(selection['over'] + selection['drawn']):
+        sys.exit('the reports do not hold the selection\'s queries once each')
+    unexempt = [d for d in differences if not d['clamped']]
+    out = {'queries_compared': compared, 'first_grid_differs': differing_queries,
+           'files_differing': len(differences), 'files_differing_unexempt': len(unexempt),
+           'files_differing_below_floor': below_floor, 'differences': differences,
+           'confident_files': {k: dict(product=v[0], replay=v[1], disagreeing_unexempt=v[2])
+                               for k, v in named.items()}}
+    out['bar_met'] = not unexempt and not differing_queries and \
+        not any(v[2] for v in named.values())
+    dump(args.out, out)
+    print(json.dumps({k: out[k] for k in out if k != 'differences'}))
+    for d in differences[:20]:
+        print(d)
 
 
 def confident_plays(report):
@@ -572,7 +778,7 @@ def cmd_shared(args):
             bases.add(base_path)
             expected |= {(r['query'], r['index']) for r in base['results']}
         base_results = {r['query']: r for r in base['results'] if r['index'] == index}
-        rows_here, same = shared_rows(report, base_results, roles, index)
+        rows_here, same = shared_rows(report, base_results, roles, index, args.run_rule, args.rule)
         rows += rows_here
         reproduced += same
     keys = [(r['query'], r['index']) for r in rows]
@@ -588,20 +794,23 @@ def cmd_shared(args):
     out = ss.count_shared(rows)
     out['first_grid_same_as_142'] = reproduced
     out['runs'] = list(args.run)
+    out['rule'] = args.rule
+    out['run_rule'] = args.run_rule
     dump(args.out, out)
     lo, v = out['l'], out['ls']
     print(f"{out['results']} results; first grid as 142's on {reproduced}")
     print(f"  wrong result-file pairs: L {lo['wrong_result_file']} {list(lo['wrong_by_offset'].values())}")
-    print(f"                           P {v['wrong_result_file']} {list(v['wrong_by_offset'].values())}")
+    print(f"                           {args.rule} {v['wrong_result_file']} {list(v['wrong_by_offset'].values())}")
     print(f"  added {len(out['added_result_file'])}, dropped {len(out['dropped_result_file'])}; "
           f"passages wrong L {len(lo['passages_wrong'])}, P {len(v['passages_wrong'])}; new {out['new_passages']}")
     print(f"  right of {lo['right_of']}: L {lo['right']}, P {v['right']}")
     print(f"  reading: {out['reading']}")
 
 
-def shared_rows(report, base_results, roles, index):
+def shared_rows(report, base_results, roles, index, run_rule, rule):
     """Rows as `shifted_safety.shared_results` makes them, `l` today's rule
-    and `ls` the product's count, both from this report's detections."""
+    and `ls` `rule`, both from this report's detections; each detection's
+    level must be `run_rule`'s, the rule the run searched with."""
     import shifted_safety as ss
     scenarios = {s['name']: s for s in report['scenarios']}
     rows, same = [], 0
@@ -623,14 +832,15 @@ def shared_rows(report, base_results, roles, index):
         judged = []
         for d in r['detections']:
             o = overlapping_of(d)
-            p = p_strength(d)
-            if (d['level'] == 'confident') != (p >= RULE_HITS):
-                sys.exit(f'{r["query"]}: {d["asset"]} level {d["level"]} at {p} overlapping hits')
+            if (d['level'] == 'confident') != confident_under(d, run_rule):
+                sys.exit(f'{r["query"]}: {d["asset"]} level {d["level"]} is not {run_rule}\'s')
+            if confident_under(d, 'today') and not confident_under(d, rule):
+                sys.exit(f'{r["query"]}: {d["asset"]} passes today\'s rule and not {rule}')
             role = roles.harness(scenario, d['asset'])
             if role != d['role']:
                 sys.exit(f'{r["query"]}: the derived role of {d["asset"]} is not the report\'s')
             judged.append(dict(asset=d['asset'], hits=d['hits'], windows=d['windows'], overlapping=o,
-                               l=l_strength(d) >= LADDER_HITS, p=p >= RULE_HITS,
+                               l=confident_under(d, 'today'), p=confident_under(d, rule),
                                role=roles.of(r['scenario'], dict(d, role=role))))
         kept = [d for d in judged if d['role'] != 'partner']
         partner = [d for d in judged if d['role'] == 'partner']
@@ -673,10 +883,28 @@ def main(argv=None):
     s = sub.add_parser('strangers-replay')
     s.add_argument('out')
     s.add_argument('chunk', nargs='+')
+    s = sub.add_parser('replay-at')
+    s.add_argument('--panel', required=True)
+    s.add_argument('--report', required=True)
+    s.add_argument('--evidence', required=True)
+    s.add_argument('--thresholds', type=int, nargs='+', required=True)
+    s.add_argument('--cost', action='store_true')
+    s.add_argument('out')
+    s = sub.add_parser('passage')
+    s.add_argument('evidence')
+    s.add_argument('out')
+    s = sub.add_parser('product-check')
+    s.add_argument('--selection', required=True)
+    s.add_argument('--evidence', nargs='+', required=True, help='PANEL,REPORT,EVIDENCE of 137')
+    s.add_argument('--run-rule', choices=RULES[1:], required=True)
+    s.add_argument('out')
+    s.add_argument('chunk', nargs='+', help='PANEL,REPORT of the product run')
     s = sub.add_parser('devmix')
     s.add_argument('out')
     s.add_argument('mix', nargs='+', help='NAME,OFF_REPORT,ON_REPORT')
     s = sub.add_parser('shared')
+    s.add_argument('--rule', choices=RULES[1:], required=True)
+    s.add_argument('--run-rule', choices=RULES[1:], required=True)
     s.add_argument('clusters')
     s.add_argument('run_clusters')
     s.add_argument('panel')
@@ -684,7 +912,8 @@ def main(argv=None):
     s.add_argument('run', nargs='+')
     args = ap.parse_args(argv)
     {'select': cmd_select, 'plays': cmd_plays, 'strangers': cmd_strangers,
-     'strangers-replay': cmd_strangers_replay, 'devmix': cmd_devmix,
+     'strangers-replay': cmd_strangers_replay, 'devmix': cmd_devmix, 'replay-at': cmd_replay_at,
+     'passage': cmd_passage, 'product-check': cmd_product_check,
      'shared': cmd_shared}[args.cmd](args)
 
 

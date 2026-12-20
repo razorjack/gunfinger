@@ -91,7 +91,7 @@ impl Segment {
                 self.invariant,
                 self.counted,
             ),
-            self.overlapping,
+            self.overlapping.as_ref(),
         )
     }
 }
@@ -239,7 +239,7 @@ impl From<&MixFound> for Segment {
             fitted: found.fitted,
             invariant: found.invariant,
             counted: found.counted,
-            overlapping: found.overlapping,
+            overlapping: found.overlapping.clone(),
         }
     }
 }
@@ -257,7 +257,7 @@ impl From<&Found> for Segment {
             fitted: found.fitted,
             invariant: false,
             counted: None,
-            overlapping: found.overlapping,
+            overlapping: found.overlapping.clone(),
         }
     }
 }

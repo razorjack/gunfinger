@@ -18,7 +18,7 @@ use std::cmp::Reverse;
 use std::collections::HashMap;
 use std::ops::Range;
 
-use crate::confidence::{Confidence, Evidence, Pass};
+use crate::confidence::{Confidence, Evidence, Pass, WindowRule};
 use crate::hash::Point;
 use crate::index::{AssetId, Index};
 use crate::peaks::Peak;
@@ -183,14 +183,14 @@ pub struct Options {
     /// Where the windows of query time fall: the product's search uses the
     /// first grid; `search_both_grids_with_progress` adds the second.
     pub grid: Grid,
-    /// The second pass also counts each candidate's hits in the windows of
-    /// the grid half a window later, and its evidence is levelled by
-    /// `confidence::OVERLAPPING_RULE` (`identify --overlapping-windows`,
-    /// ADR 0028, proposed). Counted only at the chain's speed
+    /// With a rule, the second pass also counts each candidate's hits in
+    /// the windows of the grid half a window later, and its evidence is
+    /// levelled by that rule (`identify --window-rule`, ADR 0028,
+    /// proposed). Counted only at the chain's speed
     /// (`SecondPassFit::ChainSpeed`) without `speed_per_stretch`, the
     /// default matcher's measurement; with another, the evidence is left
-    /// without the count.
-    pub overlapping_windows: bool,
+    /// without the counts.
+    pub window_rule: Option<WindowRule>,
 }
 
 /// Where the 10 s windows of query time fall (ADR 0027, proposed). Both
@@ -1273,7 +1273,7 @@ mod tests {
         let query = brief_play(&track, 1.0, 40.0, 18.0, 6.0);
         let options = Matcher::Fitted.options();
         let overlapping = Options {
-            overlapping_windows: true,
+            window_rule: Some(WindowRule::OVERLAPPING_MATCHED),
             ..options
         };
 
@@ -1319,7 +1319,7 @@ mod tests {
         let ladder = turntable(&[0.996, 1.0, 1.004]);
         let query = brief_play(&track, 3.0, 20.0, 60.0, 4.0);
         let options = Options {
-            overlapping_windows: true,
+            window_rule: Some(WindowRule::OVERLAPPING_MATCHED),
             ..Matcher::Fitted.options()
         };
 

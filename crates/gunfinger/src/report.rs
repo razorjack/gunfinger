@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, UNIX_EPOCH};
 
-use gunfinger_core::confidence::{Confidence, Overlapping};
+use gunfinger_core::confidence::{Confidence, Overlapping, WindowRule};
 use gunfinger_core::decode::Excerpt;
 use gunfinger_core::hash;
 use gunfinger_core::plays::{self, SameAudio};
@@ -146,12 +146,12 @@ impl SearchSettings {
         }
     }
 
-    /// The settings with the rule of `identify --overlapping-windows` (ADR
-    /// 0028): its own confidence, so that a report saved with the other
-    /// setting is searched again.
-    pub fn with_overlapping_windows(self) -> SearchSettings {
+    /// The settings with the rule of `identify --window-rule` (ADR 0028):
+    /// its own confidence, so that a report saved with another setting is
+    /// searched again.
+    pub fn with_window_rule(self, rule: WindowRule) -> SearchSettings {
         SearchSettings {
-            confidence: format!("{}; play=max-segment", Overlapping::rule_text()),
+            confidence: format!("{}; play=max-segment", rule.text()),
             ..self
         }
     }
@@ -307,8 +307,15 @@ pub struct Segment {
 /// `confidence::Overlapping` as reports store it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OverlappingWindows {
+    /// Both grids together, a hit counted once.
     pub windows: u32,
     pub hits: u32,
+    /// The grid starting 5 s later alone (absent from reports of
+    /// `--overlapping-windows`, which preceded `--window-rule`).
+    #[serde(default)]
+    pub shifted_windows: u32,
+    #[serde(default)]
+    pub shifted_hits: u32,
 }
 
 impl From<Overlapping> for OverlappingWindows {
@@ -316,6 +323,8 @@ impl From<Overlapping> for OverlappingWindows {
         OverlappingWindows {
             windows: overlapping.windows,
             hits: overlapping.hits,
+            shifted_windows: overlapping.shifted_windows,
+            shifted_hits: overlapping.shifted_hits,
         }
     }
 }
@@ -868,11 +877,17 @@ mod tests {
     #[test]
     fn the_overlapping_windows_are_their_own_confidence_rule() {
         let plain = SearchSettings::current(Matcher::default(), "library");
-        let overlapping = plain.clone().with_overlapping_windows();
+        let overlapping = plain
+            .clone()
+            .with_window_rule(WindowRule::OVERLAPPING_ABOVE_STRANGERS);
 
         assert_eq!(
             overlapping.confidence,
-            "confident: 200 distinct hits in 3 windows of 10 s starting every 5 s; possible: 60 hits; play=max-segment"
+            "confident: 242 distinct hits in 3 windows of 10 s starting every 5 s, or 240 hits in 3 windows; possible: 60 hits; play=max-segment"
+        );
+        assert_ne!(
+            overlapping,
+            plain.clone().with_window_rule(WindowRule::TwoWindows)
         );
         assert_eq!(
             plain.difference(&overlapping),
@@ -891,10 +906,14 @@ mod tests {
         report.plays[0].segments[0].overlapping = Some(OverlappingWindows {
             windows: 4,
             hits: 312,
+            shifted_windows: 2,
+            shifted_hits: 150,
         });
         let json = serde_json::to_string(&report).unwrap();
         assert!(
-            json.contains(r#""overlapping":{"windows":4,"hits":312}"#),
+            json.contains(
+                r#""overlapping":{"windows":4,"hits":312,"shifted_windows":2,"shifted_hits":150}"#
+            ),
             "{json}"
         );
         let restored: Report = serde_json::from_str(&json).unwrap();

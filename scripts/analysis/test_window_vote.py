@@ -43,6 +43,32 @@ class Strengths(unittest.TestCase):
             wv.check_detection(det(300, 3, (3, 299), True), 'q')
 
 
+class Rules(unittest.TestCase):
+    def counts(self, hits, windows, both, shifted):
+        d = det(hits, windows, both)
+        d['overlapping'].update(shifted_windows=shifted[0], shifted_hits=shifted[1])
+        return d
+
+    def test_each_rule_reads_its_own_counts(self):
+        d = self.counts(250, 2, (5, 280), (3, 241))
+        self.assertFalse(wv.confident_under(d, 'today'))
+        self.assertTrue(wv.confident_under(d, 'overlapping-200'))
+        self.assertTrue(wv.confident_under(d, 'overlapping-242'))
+        self.assertTrue(wv.confident_under(d, 'shifted-240'))
+        self.assertTrue(wv.confident_under(d, 'two-windows-240'))
+        d = self.counts(239, 2, (5, 241), (3, 239))
+        self.assertFalse(wv.confident_under(d, 'overlapping-242'))
+        self.assertFalse(wv.confident_under(d, 'shifted-240'))
+        self.assertFalse(wv.confident_under(d, 'two-windows-240'))
+        # A report of the first build records no second-grid counts.
+        with self.assertRaises(SystemExit):
+            wv.confident_under(det(240, 3, (3, 240)), 'shifted-240')
+
+    def test_an_unmeasured_detection_passes_no_rule(self):
+        for rule in wv.RULES:
+            self.assertFalse(wv.confident_under(det(9, 2, None), rule))
+
+
 class Selection(unittest.TestCase):
     def rows(self):
         return [{'label': f'p#{i}', 'best': {'c': 0, 'd1': 0, 'd2': h}}
