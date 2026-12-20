@@ -162,6 +162,7 @@ that holds it.
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
 - "Session 138" (2026-12-19): risk curves for both engines, rules chosen on development recordings and read on others; at the most lenient budget the ladder leads at 30 s and the engines tie at 60 s; by condition R leads under rides (and heavy noise at strict budgets); a blind 58-question pack of strongest wrong names. `this file`
 - "Session 140" (2026-12-20): five public mixes and their source tracks downloaded with a manifest (4 of 5 mixes, 78 of 79 located tracks); nothing decoded or searched; licences, rights questions and the decided roles. `this file`
+- "Session 145" (2026-12-20): both engines on the two development public mixes: 31 of 33 positions found in order by every system at a public index, none lost and no collection file named with the NAS collection around; what the mixes contain; proposed times, unchecked. `this file`
 
 ## Session 70
 
@@ -8037,3 +8038,82 @@ experiments 0820-0822.
    count of frame headers); a later session that may decode the
    development files can compare those durations with decoded lengths.
 
+## Session 145
+
+On the night of 2026-12-19 to 20, branch `s145-public-mixes-search`
+from `night-2026-12-19` at `e5301561`, 6 CPU threads and one NAS slot.
+Brief `docs/brief-145.md` (the session file verbatim, decisions
+D1-D9), checklist `docs/session-145-checklist.md`, experiments
+0870-0874. Registration 0870 committed in `795327cb`, revised after
+review 1 and frozen with the scorer in `67c589f3`, before any search.
+Times are indicative (shared machine).
+
+- **Code.** `scripts/analysis/public_mixes.py` (`lists`, `score`,
+  `times`, `compare`) and `test_public_mixes.py` (20 tests; the refusal
+  of kept rows, paths, links, digests and stale corpus files is tested).
+  No crate changed; no regression needed.
+- **Build and stores.** `work/bin/s145-a` (`e5301561`; `gunfinger`
+  `367c4e46...`, `gunfinger-eval` `68ef2159...`). Scratch stores in
+  `work/s145/stores/` (ladder, R, P2; digests in D5 and
+  `work/s145/store-digests.txt`), 37 files each. The user's stores,
+  saved indexes, clusters and the NAS were only read; `identify` ran
+  with `--saved-index off` and `XDG_CACHE_HOME` in `work/s145/cache`.
+- **Kept material.** No file of B2, B3 or T17 was read beyond the
+  manifest's rows: the file lists (`work/s145/lists/`) name B1 and T10
+  files only, and every log under `work/s145/logs/` names only paths of
+  the scratch corpus. The collection was searched by name for the kept
+  tracks (D6): none by artist and title.
+- **Reviews.** Codex `gpt-6.2-sol` (high): review 1 of the scorer and
+  the registration before any search (findings taken, D7); the numbers
+  review of 0871-0874 before the final commit (below). No fallback
+  model was needed.
+- **Data** (main checkout, `work/s145/`): `corpus/` (copies of the 37
+  files and the two mixes, placeholder starts, D2), `positions.json`,
+  `runs/public/` (identify JSON), `w/public-*/reports/` (harness
+  scans), `nas/reports/` (the collection runs), `score/` (`public.json`,
+  `nas.json`, `compare.json`, text versions), `private/` (collection
+  paths and the name checks; not for tracked files), `scripts/`
+  (`stores.sh`, `map.sh`, `public.sh`, `nas.sh`, `score-public.sh`,
+  `score-nas.sh`, `show.py`, `namecheck.py`, `contents_one_file.py`),
+  `smoke/` (the format check of D4). To rescore:
+  `sh work/s145/scripts/score-public.sh` and `score-nas.sh`.
+- **Result.** At the public index (0871) every system names 14 of 15
+  positions of B1 and 17 of 18 of T10, in order, with no wrong name;
+  `--shifted-windows` and `--under` change nothing. B1 #7 and T10 #16
+  have no candidate. With the collection around (0873) nothing changes,
+  and no collection file comes near confidence. Contents (0872): plays
+  of 3 to 6.5 minutes as detected, one 46 s passage; T10 sped up
+  throughout (+0.9% to +6.5%), B1 mostly unchanged; successive detected
+  plays overlap a median 15 s by the ladder.
+- **Harness note.** The harness's own summary lines for these scans
+  (for example "2/15 identified, 13 wrong" at NAS scale) are not
+  meaningful for a scratch corpus with placeholder starts and an empty
+  map (D9); the detections are correct.
+
+### Questions for the user
+
+1. Check the proposed times by ear (0874: about 2.5-4 h for one
+   listener), or annotate without them; a listener independent of the
+   proposals is needed if the engines' times are to be tested.
+2. B1 #7 (Lasswell, "Get It On Mix") and T10 #16 (Yakoozai, "Caribbean
+   Dream (Hyperterminal remix)"): is the page's file the version
+   played? Both places in the mixes are the only long stretches without
+   a confident play (B1 23:39-26:13, T10 63:45-69:02).
+3. Which file is played at B1 #15 and T10 #2, #13 and #15 (0820's
+   question): by hits the first upload at B1 #15 and the release
+   pages' files in T10 (0871), to be confirmed by ear.
+4. T10 #8's start (23:42 by the ladder, 24:35 by R and P2), T10 #10's
+   weak evidence (33 hits per window), and T10 #6's first passage
+   (19:03-19:49, under #5).
+
+### Handoff
+
+1. The kept mixes' registered test can reuse `public_mixes.py` with
+   the kept mixes added to a new registration; `lists` refuses them
+   today by design (constants `DEVELOPMENT` and `KEPT`).
+2. These two mixes do not test related versions or short plays (0872,
+   0873); the drum and bass mixes B2 and B3 are the kept test's.
+3. The harness's ladder at NAS scale took about 7.5 min per mix with
+   `--saved-index off`; a saved index of corpus plus collection in a
+   scratch work directory would take seconds but writes a private
+   derived file, which this session avoided.

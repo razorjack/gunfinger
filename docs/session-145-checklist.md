@@ -5,9 +5,9 @@
 - [x] File lists and scratch corpus from the manifest, kept paths refused (tested)
 - [x] Public stores: ladder, R, P2; commands, build and digests recorded
 - [x] Registration 0870 committed
-- [ ] Scorer reviewed (Codex `gpt-6.2-sol`, high); fixes; committed before any search
-- [ ] Public index: L, L+shift, L+under (`identify`); R, P2, L-scan (harness `scan`)
-- [ ] Collection around: ladder `scan --other-peaks-dir`, R and P2 `invariant-nas scan` (NAS slot)
-- [ ] Scores; experiments 0871 and up; proposed times (0870 data)
-- [ ] Numbers review; roadmap, notes "Session 145", status, CLAUDE.md item 18
+- [x] Scorer reviewed (Codex `gpt-6.2-sol`, high); fixes; committed before any search
+- [x] Public index: L, L+shift, L+under (`identify`); R, P2, L-scan (harness `scan`)
+- [x] Collection around: ladder `scan --other-peaks-dir`, R and P2 `invariant-nas scan` (NAS slot)
+- [x] Scores; experiments 0871 and up; proposed times (0870 data)
+- [ ] Numbers review (Codex `gpt-6.2-sol`, high); [x] roadmap, notes "Session 145", status, CLAUDE.md item 18
 - [ ] Commit; WORK-DONE

@@ -1719,3 +1719,22 @@ times, decisions and links are in 0821. The roles decided on
 2026-12-20 are recorded in 0822 with an estimate of the annotation
 work. Nothing was decoded, fingerprinted or searched. Experiments
 0820-0822; brief `docs/brief-140.md`; notes "Session 140".
+
+## 2026-12-20: session 145, both engines on two real public mixes
+
+The two development public mixes, "Break the Mixter" Vol. 1 and
+"Toucan Music presents 2010", searched with the ladder (`identify`
+default, `--shifted-windows`, `--under`) and the invariant engine (R,
+P2), first at a public index of their 37 source files, then with the
+NAS collection around them. Scoring by identity and order, registered
+before any search (0870). Every system names the same 31 of 33
+positions in the tracklists' order with no wrong name; two positions
+have no candidate at all, likely other versions than the pages' files
+(0871). The collection changes nothing and none of its files comes near
+confidence (0873). What the mixes contain (0872): plays of 3 to 6.5
+minutes as detected, speeds changed up to 6.6%, detected overlaps of
+about 15 s. Proposed times, unchecked, in
+`docs/experiments/data/0870-*-proposed-times.tsv` (0874).
+`scripts/analysis/public_mixes.py`; brief `docs/brief-145.md`; notes
+"Session 145".
+

@@ -1298,6 +1298,17 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   kept. Next: start and end times by ear (estimate 11-22 h per listener
   for all five), a copy of Toucan 2017, and the rights questions of
   0821 before more than times, decisions and links is published.
+  *Session 145 (0870-0874):* both engines on the two development mixes
+  (B1, T10). At a public index of their 37 source files, L, L+shift,
+  L+under, R and P2 all name the same 31 of 33 positions in the
+  tracklists' order with no wrong name; B1 #7 and T10 #16 are missed by
+  all, with no candidate (likely another version than the page's file).
+  With the NAS collection around: nothing lost, gained or named from
+  the collection. Plays as detected last 3 to 6.5 minutes, T10 runs
+  0.9-6.5% fast, B1 mostly at the file's speed (0872). Proposed times
+  (unchecked) in `docs/experiments/data/0870-*-proposed-times.tsv`.
+  Next: the user's check by ear of the proposals (about 2.5-4 h, 0874),
+  then the kept mixes' registered test.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds

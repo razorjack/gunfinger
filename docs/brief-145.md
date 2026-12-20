@@ -116,6 +116,11 @@ Your final message: tracks found per mix and engine, what was not found and why,
   ahead. The limit: a rip of a kept track under another name cannot be
   excluded, and any confident collection name in those runs that reads
   as a kept track would be reported.
+  The same reading for the development tracks (for step 5): no
+  collection path holds a development track's artist and title, and no
+  development artist name of five letters or more occurs in a path;
+  development titles occur in paths of other artists' tracks only
+  (`work/s145/private/namecheck.json`).
 - **D7 (review 1, Codex `gpt-6.2-sol`, high, before any search).**
   Findings taken: `lists` now refuses a corpus holding files it did not
   put there and a development mix with a kept file's digest (tests
@@ -137,3 +142,21 @@ Your final message: tracks found per mix and engine, what was not found and why,
   0822 attributes them to the drum and bass mixes B2 and B3, which are
   kept. B1 (electro breaks) and T10 hold no such claim, so no speed is
   expected in advance; the speeds are measured.
+- **D9 (the harness's own score lines).** With the collection around,
+  the harness's ladder scan of B1 printed "2/15 referenced tracks
+  identified, 13 wrong identifications" while every one of its 17
+  confident detections names a public file of the right position. The
+  cause was not traced; the likeliest is that its scoring credits corpus
+  files through the collection's map and clusters, which for the
+  scratch corpus are an empty map and singleton clusters. Its summary
+  lines are not read. As D2 says, the scorer
+  reads only the detections.
+
+## State at the end of the runs (01:25)
+
+- Public-index runs and their score: 0871, 0872, the proposed times
+  (0874), commit `347ebe76`.
+- Collection runs (`work/s145/scripts/nas.sh`, tmux `s145-nas`, ended
+  01:21, every exit line 0): 0873.
+- Then the numbers review of 0871-0874 and the summaries (Codex
+  `gpt-6.2-sol`, high), the documents, WORK-DONE.
