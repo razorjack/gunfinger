@@ -770,9 +770,15 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   third answer: on new recordings it adds 141 of 900 brief plays of
   15-25 s to the ladder with no confident group (d) detection on the
   absent arm and one unresolved pair on seen recordings (0712); B(15)
-  read as 240 hits over a 15 s query span accepts 599 against its 777. Next
-  for it: the fair shared-material test on the shared panels'
-  development halves (decisions queue item 1).
+  read as 240 hits over a 15 s query span accepts 599 against its 777.
+  Session 142 (0830-0834): the fair shared-material test on the
+  development halves with the product's option (`identify
+  --shifted-windows`) at 262 tracks: 169 to 179 wrong result-file pairs
+  over 1,120 results, all related versions already named at other
+  offsets, no new passage or pair, the played recording in 47 more
+  results; no confident answer flips under
+  0285's library changes; recommended: merge opt-in. Next: the user's
+  decision (decisions queue item 1), then ADR 0027's missing steps.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed

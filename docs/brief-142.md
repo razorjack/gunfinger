@@ -112,6 +112,14 @@ Your final message: the reproduction, the table of wrong answers and true plays 
   collide for a passage just over 20 or 30 s (none of the panels' cuts
   does, 46 + 29 distinct names).
 
+- **(00:05) Threads.** The orchestrating thread lifted the limit: up to 8
+  threads from 00:05, end time unchanged. The grid's runs start at once
+  with 6 jobs beside the shared queue's 2.
+
+- **(00:55) Results and outcome.** 0832 (179 against 169; bars hold),
+  0833 (no flip), 0834 (merge opt-in, by 0831's rule). Experiment
+  numbers became 0830-0834 (the outcome is 0834, not 0835).
+
 ## Plan (times indicative)
 
 | Step | What | Until |
@@ -129,11 +137,6 @@ alone.
 
 ## Running now
 
-- (23:45) Reproduction: tmux `s142-repro`, `work/s142/repro.sh 2`
-  (build `work/bin/s142-a/`, pre-review), logs `work/s142/logs/repro-*.log`,
-  queue `work/s142/logs/queue.log`; reports in
-  `work/s142/ws/reports/library-other/`.
-- (23:45) Review 1 (Codex `gpt-6.2-sol`, high) of the harness change, the
-  scorer and the draft registration 0831.
-- Next: the registered runs, `work/s142/shifted.sh 4` and
-  `work/s142/grid.sh 4` with build `s142-b`, after the commit of 0831.
+Nothing. The registered runs, the scoring, the regression (identical
+apart from timing) and both reviews are done; see the session notes,
+"Session 142".

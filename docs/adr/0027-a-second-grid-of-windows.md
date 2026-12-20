@@ -111,16 +111,49 @@ windows and was left out of the smallest version.
   times as long (the means of each mix's runs; at NAS scale 28-32 s more
   per hour of mix); peak memory rises by at most 0.04 GiB at NAS scale.
 
+## What was measured (session 142)
+
+Registered in experiment 0831 before any shifted search; seen material,
+262 tracks.
+
+- **Shared material at every grid offset** (0830, 0832): session 29's
+  test rebuilt (`shared --silence-offsets`; today's rule reproduces
+  0148, 169 wrong answers against 168). On the first shared panel the
+  option adds 10 wrong result-file pairs over 1,120 results (169 to
+  179; results with a wrong file 149 to 159), all related versions in
+  passages today's rule already gets wrong at other offsets (Fire's two
+  remixes and Time Is Broken where a 20 s passage starts on a window
+  border, Time Is Broken at one more offset with the played recording
+  left out, Ignorance at one more offset); no new
+  passage, file or recording pair, no unrelated file; the second panel
+  stays at 0. By 0831's bars, no worse than today's rule over a uniform
+  start. An outside adviser's arithmetic predicted 182. On the same
+  queries the option finds the played recording in 47 more results and
+  loses none, and its
+  answers hardly depend on where the passage starts.
+- **Stability** (0833): on 0285's grid (16 plays of 8 recordings, 640
+  queries of 10-25 s), adding 399 unrelated records to the index (212 to 611) changes
+  no confident answer with or without the option, and removing 100 of
+  them again changes none either (0 flips of 640 in each comparison).
+  The 81 plays only the option decides hold 357 hits or more on the
+  second grid, far from the rule, so the test is weak at the threshold.
+- **The outcome** (0834): by 0831's rule, merge opt-in, off by default;
+  no default or threshold changes.
+
 ## What is missing before a default could change
 
-The draft registration of a fresh NAS panel is experiment 0783
-(written, not run). 0763's protocol, steps 2 and 3: register and search
-once (a) the shared
-panels' validation halves, (b) a fresh NAS panel of 12-25 s plays at
-four speeds with cuts and crossfades of 3 and 8 s, (c) 0285's
-perturbation panel near the threshold, (d) real mixes with short plays
-the engines now miss, if the user has roles for any; then both
-regressions with the option on and off, and the user's decision.
+The shared panels' validation halves were not searched (0763 step
+2(a)): session 142's test used the development halves, so a confirming
+run on the validation halves is still possible. The draft registration
+of a fresh NAS panel is experiment 0783 (written, not run). Still to do
+from 0763's protocol: (c) 0285's perturbation panel near the threshold
+(session 142's grid had no play decided within 115 hits of 240, so it
+did not test that), (b) a fresh NAS panel of 12-25 s plays at four
+speeds with cuts and crossfades of 3 and 8 s, (d) real mixes with short
+plays the engines now miss, if the user has roles for any; the shared
+test and the perturbations at NAS scale (session 142 ran them at 262
+tracks); then both regressions with the option on and off, and the
+user's decision.
 
 ## Trying it
 

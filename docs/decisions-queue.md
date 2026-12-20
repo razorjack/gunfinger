@@ -113,6 +113,26 @@ external review (`docs/research/2026-11-05-external-review.md`).
   twice as long (28-32 s more per hour of mix, indicative). To decide:
   whether the option is merged, still off by default. The registered
   panel before a default could change is drafted there (0783).
+- **Wrong versions at every grid offset, and stability (session 142,
+  0830-0834, registered in 0831; seen material at 262 tracks).** Session
+  29's shared-passage test rebuilt (today's rule: 169 wrong answers of
+  1,120 results, 0148 had 168). With the option: 179 result-file pairs
+  (results with a wrong file 149 to 159), all 10 added are
+  related versions in passages today's rule already gets wrong at other
+  offsets, mostly where a 20 s passage starts on a window border; no new
+  passage, file or recording pair, nothing unrelated; the second panel
+  stays at 0; on the same queries the played recording is found in 47
+  more results, none lost. On
+  0285's grid, adding 399 unrelated records and removing 100 flips no
+  confident answer with or without the option (0 of 640 short-play
+  queries each); the plays it adds hold 357 hits or more, so the test
+  says nothing about plays decided near 240.
+  **Recommendation (session 142, by the rule fixed in 0831): merge
+  opt-in**, off by default, optionally with a line in the help text
+  that it names a related version at a few more starting positions of
+  a shared passage. Missing before a default could change: ADR 0027's
+  list (validation halves, 0783's NAS panel, real mixes, NAS-scale
+  repeats, both regressions with the option on).
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 

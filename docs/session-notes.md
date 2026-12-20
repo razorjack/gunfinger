@@ -160,6 +160,7 @@ that holds it.
 - "Session 134" (2026-12-17): the second grid's cost in related versions named is small (ladder 105 to 109 of 419), and matched under that cost a lower threshold (187 hits) finds 1 more of 900 brief plays where the grid finds 141 (registered, favours the grid); no lower level buys more. `this file`
 - "Session 135" (2026-12-17): the strongest stranger on 3,000 new absent recordings for both engines and their second grids: no room for a second ladder level near 131-160; the ladder's strongest apparently unrelated file at 216-230 hits, R's rule crossed once. `this file`
 - "Session 136" (2026-12-17): `identify --shifted-windows`, the ladder's second grid in the product, opt-in and inert while off; on 0712's brief plays it finds 776 of 900 (the harness's grid 777, the ladder alone 636) at about twice the search time; on an unmerged branch. `this file`
+- "Session 142" (2026-12-20): the shifted windows on the shared passages at every grid offset (169 to 179 wrong answers of 1,120 results, all related versions already named at other offsets, no new passage or pair) and under 0285's library changes (no flip); recommended: merge opt-in. `this file`
 
 ## Session 70
 
@@ -7916,3 +7917,75 @@ experiments 0780-0783, ADR 0027 (proposed, not decided).
    default could change is 0763's steps 2 and 3 (0783 drafts 2(b)).
 5. Possible optimisation, not built: share the first pass's analysis
    between the grids (one STFT per rung and block, two window loops).
+
+## Session 142
+
+2026-12-20, branch `s142-shifted-windows-safety` (from `base-2026-12-19`,
+which holds session 136's unmerged `identify --shifted-windows`). Brief
+`docs/brief-142.md`, checklist `docs/session-142-checklist.md`,
+experiments 0830-0834 (registration 0831, commit `255f4f54`). The core
+and the product crate are unchanged; defaults unchanged.
+
+### What changed
+
+- Harness, opt-in: `shared --silence-offsets` (each `alone` cut after
+  0-9 s of digital silence, `<scenario>-silence-<o>s-alone-<L>s`,
+  rebuilt from 0146's description; session 29's code was on the Mac and
+  is lost); `grid` takes `--ladder-second-grid PATH --ladder-grid-shifted`
+  through `mixes::search_rendered` (no work while the option is off;
+  `ladder_grid::recording`).
+- `scripts/analysis/shifted_safety.py` (`shared`, `first`, `grid`,
+  `adviser`) with `test_shifted_safety.py`.
+
+### Results
+
+- 0830: the rebuilt queries reproduce 0148 at 262 tracks plus the 109
+  files the panels name: 169 wrong answers (0148: 168) and 388 + 286
+  true plays (388 + 287); each difference is one detection within 35
+  hits of the rule.
+- 0832: with the option 179 wrong result-file pairs; the 10 added are related
+  versions in passages already wrong at other offsets; 47 more true
+  plays; 0831's bars hold. The adviser's arithmetic gave 182 (+13).
+- 0833: 0 flips of 640 short-play queries for both systems in each
+  comparison (added 399 records; removed 100); the option's added plays
+  hold 357 hits or more.
+- 0834: merge opt-in, by the rule fixed in 0831.
+
+### Decided this session, open to change
+
+- 262 tracks with `work/s85/stores/other` in place of 0148's NAS-scale
+  index (the session's file allowed no NAS-scale run); the passages and
+  results match 0148 in number.
+- Every run used this branch's builds (`s142-a` for the reproduction,
+  `s142-b` for every registered run), whose core and product crates are
+  the base's; first grids checked against 0830 and session 81's report
+  (equal).
+- Review 1 (Codex `gpt-6.2-sol`, high) on the code and the
+  registration; its findings taken but one (rounded cut names that
+  could collide for passages just over 20 or 30 s: none in the panels).
+  The numbers review (Codex `gpt-6.2-sol`, high) confirmed the counts
+  and the reading; its corrections (record count, Ignorance's hits,
+  wall times, units, 399 records) are taken.
+
+### Handoff for the next session
+
+1. Builds: `work/bin/s142-b/` (the code of `255f4f54`, `gunfinger-eval`
+   `ece18ce5b78ea5ff...`) for every scored run; `s142-a` (pre-review,
+   the reproduction only).
+2. Data in `work/s142/`: the shared renders (about 275 MiB, kept) and the
+   reproduction `ws/`, shifted runs `wr-*/`, grid reports `wg/` (its
+   renders and every saved index deleted), lines `lines/`, scores
+   `scoring/`, queues `repro.sh`, `shifted.sh`, `grid.sh`, `score.sh`,
+   `score-grid.sh`, `regress.sh`, logs `logs/`. `s142-a`'s binary is
+   deleted (its diff and commit are kept beside).
+3. Regression: `regress listening-2026-12-15-linux --strict` with
+   `s142-b` under the lock: every report equal to its baseline's apart
+   from timing (720 of 720 sweep queries identical; 9:39 wall clock,
+   `work/s142/logs/regress-262.log`).
+4. For the user (decisions queue item 1): recommendation merge opt-in;
+   not yet run: the shared panels' validation halves, 0783's NAS panel,
+   NAS-scale repeats of 0832 and 0833, real mixes, both regressions with
+   the option on.
+5. No new confident group (d) pair: every wrong answer added is a
+   documented relation of the panels (roles `version` and `related`);
+   nothing needs listening.
