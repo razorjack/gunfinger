@@ -158,6 +158,24 @@ any run):
   changed detection prints `Found`'s Debug with `overlapping: None`
   (only in a failing regression's diagnostic).
 
+- D4 (03:50). The session was paused by the usage limit from about
+  02:05 to 03:30; the registration came at 03:50 instead of 03:05. The
+  orchestrating thread gave 10 threads and moved the end to 07:00.
+- D5 (03:50). Review 2 (Codex `gpt-6.2-sol`, high) of the registration,
+  scorer and run scripts: the selection reproduced exactly. Taken: the
+  shared scorer requires every result of 142's report once and an equal
+  first grid; the shared runs hard-link 142's renders instead of a
+  symlink (a re-render would have written 142's directory); the plays'
+  first grid is compared with speeds; the frozen snapshot is enforced by
+  every command; the strongest stranger keeps its own detection's
+  counts; the pair key of the plays' errors; N2's scope and the smoke
+  runs stated in 0900; the run scripts' digests in
+  `work/s148/registered.txt`.
+- D6 (03:50). Session 137's evidence of session 135's control chunks
+  (c1-c6, all 3,000 recordings) is read as a secondary replay of V3 on
+  every query (the orchestrating thread's suggestion); the primary is the
+  product's own search of the selected 316 queries.
+
 ## Running now
 
 Nothing yet.

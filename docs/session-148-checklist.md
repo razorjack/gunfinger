@@ -4,8 +4,8 @@
 - [x] Brief and checklist
 - [x] Step 1: the rule decided (brief)
 - [x] Step 2: core, product option, harness path, tests; review 1 (Codex `gpt-6.2-sol`, high); commit
-- [ ] Byte identity with the option off (identify on the three development mixes, both regressions)
-- [ ] Scoring scripts with tests; registration 0900; review 2; commit
+- [ ] Byte identity with the option off (identify at 262 tracks: identical, 9 of 9; both regressions to run)
+- [x] Scoring scripts with tests; registration 0900; review 2; commit
 - [ ] 0712's 900 plays and absent arm (0901)
 - [ ] The strangers (0902)
 - [ ] The shared panels over 10 offsets (0903)
