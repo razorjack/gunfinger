@@ -2021,3 +2021,18 @@ and the wrong versions' hits on 10 s shared passages (299-360) overlap
 true 10 s plays' (median 306). Not worth a registered test of its own;
 register it beside `shifted` if the validation halves are released.
 
+## 2026-12-20: the user's decisions after the night
+
+Recorded in `docs/decisions-queue.md`, "Decided": `identify --playback
+gaps` is accepted as an option (ADR 0029; the default stays `both`);
+the validation halves of the shared panels wait until the rule to test
+is final; the paper is published on the project's website only, with no
+submission planned; session 158 builds the website (not published until
+the user says so); the bundle's public part and the figure data may be
+published, with one open question on the licence of evidence computed
+from UnmixDB; the verdict lines of the listening of 2026-12-17 are
+approved and are written into the verdict files together with the
+answers of today's listening (packs 13 and 14, 87 questions, served
+from `work/listening-2026-12-20/`). Session 156 carries out the
+decision on the window rule; session 157 built pack 14 and changed no
+tracked file.

@@ -475,6 +475,8 @@ external review (`docs/research/2026-11-05-external-review.md`).
   (the README can point to it); before a default, search a real
   CDJ set with master tempo and register a covered time that does not
   hide returning plays (ADR 0029, "What would have to hold").
+  **Decided 2026-12-20:** `gaps` is accepted as an option; the default
+  stays `both` ("Decided").
 - **Public datasets.** UnmixDB is downloaded (session 90) and its open
   half measured (session 97, 0400-0403: no confident wrong entry; the
   ladder finds 66% of whole plays, the invariant engine 78%). Its kept
@@ -1070,6 +1072,10 @@ external review (`docs/research/2026-11-05-external-review.md`).
 
 ### 21. Releasing the evidence bundle (since 2026-12-20)
 
+- **State on 2026-12-20.** The public part is released ("Decided"), with
+  one question open on its licence; the private timed hits still wait
+  for a decision.
+
 - **Question.** Whether to release the evidence bundle of session 143
   (`work/release/2026-12-20/`, 56.1 MB, schema `gunfinger-evidence/1`,
   `docs/publication/`) with the website or a paper, and in which form.
@@ -1119,6 +1125,9 @@ external review (`docs/research/2026-11-05-external-review.md`).
 
 ### 22. Publishing the figure data and an audio excerpt (since 2026-12-20)
 
+- **Decided 2026-12-20:** both may be published with the website
+  ("Decided").
+
 - **What.** Session 147 exported the data of three website figures
   (`docs/publication/figures/`, 0880-0883) and a 20 s Opus excerpt of
   "World of Fantasy (Beat Doctor remix)" by Psychadelik Pedestrian
@@ -1132,6 +1141,58 @@ external review (`docs/research/2026-11-05-external-review.md`).
   questions of 0821 that bear on the release are answered.
 
 ## Decided
+
+- **2026-12-20: `identify --playback gaps` is an option (item 9, ADR
+  0029, accepted).** The turntable ladder over the whole mix and the
+  key-locked rungs only where it finds nothing confident, off by
+  default. The default stays `both`, the user's choice of 2026-10-06;
+  what a default would need is in the ADR.
+- **2026-12-20: the shared panels' validation halves wait.** They stay
+  unsearched until the rule to test is final: after session 156, and
+  after the user decides whether a two-window clause is worth pursuing
+  (0960-0962). They are then spent on one registered test.
+- **2026-12-20: the paper is published on the project's website only.**
+  No conference or journal submission is planned, so no anonymity rule
+  or page limit binds the text or the site. The tool has done what the
+  user needed it for; the remaining aims are to share the findings made
+  along the way for researchers who can use them, and to show the work
+  as product engineering and as development directed through agents,
+  research record included.
+- **2026-12-20: a website.** Session 158 builds it for
+  `gunfinger.razorjack.net` (GitHub Pages, Astro as in the user's other
+  project): an interactive explanation of the algorithm as its main
+  content, the paper's draft marked as a draft, the findings, the public
+  material, and a personal account of why the tool exists. Whether and
+  when it is published is not decided; nothing is pushed or deployed
+  before the user says so. The site may demonstrate the tool on the
+  Stakka & Skynet Knowledge Magazine mix, as the README does (the
+  tracklist, the output and numbers computed from it; the orchestrating
+  thread reads this as not covering the mix's audio).
+- **2026-12-20: where the bundle's public part goes, and a question on
+  its licence (item 21).** The user gave the go to publish it and left
+  the place to the website's session. The user also holds that evidence
+  computed from UnmixDB counts as a derivative work. UnmixDB is listed
+  as CC BY-NC-ND, and a no-derivatives licence does not allow sharing a
+  derivative, so the two do not fit together as they stand. Until the
+  user settles it, the site carries the recipe that regenerates the
+  files from UnmixDB (0854), the manifest and the table digests, and the
+  three data files stay out of the built site.
+- **2026-12-20: the figure data and the audio excerpt may be published
+  (item 22)** with the website, the excerpt with its attribution.
+- **2026-12-20: the verdict lines of the listening of 2026-12-17 are
+  approved.** The 13 verdict lines and 7 same-title lines proposed in
+  `work/listening-2026-12-17/` (`proposed-pair-verdicts.txt`,
+  `proposed-same-titles.txt`): Raiden - Pinball and its 2024 remaster
+  are the same recording; twelve pairs are different recordings, seven
+  of them with a same-title line (Terminal 2, Archive, Energy, Rising
+  and Rise, Kloakin Devices, Made In Two Minutes, The Lycan) and five
+  without (Morning Light and its bootleg, The Heather, Funktion, Dead
+  Limit, Mind Control). The user decided that Morning Light and its
+  bootleg get no same-title line. The lines go into
+  `docs/pair-verdicts.txt` and `docs/same-titles.txt` in one step with
+  the answers of the listening of 2026-12-20 (packs 13 and 14), because
+  a change of either file needs the clusters run again and new
+  regression baselines; until then scoring uses the frozen files.
 
 - **2026-12-20: the night branch is merged.** `night-2026-12-19`
   (sessions 137-155, with session 136's code under them) is in master

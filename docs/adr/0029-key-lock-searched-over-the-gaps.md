@@ -2,7 +2,9 @@
 
 ## Status
 
-Proposed, not decided (2026-12-20, session 144). Built behind
+Accepted as an option, off by default (the user, 2026-12-20; proposed
+by session 144 the same day). Whether it becomes the default is not
+decided. Built behind
 `identify --playback gaps`, off by default: `--playback` keeps its
 default, `both`, which the user chose on 2026-10-06 so that a key-locked
 play is never missed, and that decision stands until the user changes
@@ -28,7 +30,7 @@ key-locked plays in generated mixes against 99. It passed its
 registration but was not in the product, and its join once dropped a
 confident detection for a stronger possible one.
 
-## Decision (proposed)
+## Decision
 
 **What is searched.** The turntable ladder over the whole recording;
 then the key-locked rungs at the same 41 tempos over each stretch of at
