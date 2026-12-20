@@ -7979,7 +7979,9 @@ checklist `docs/session-139-checklist.md`, experiments 0810-0812, ADR
 
 1. Builds: `work/bin/s139-start` (`ce14e84`, `gunfinger`
    `a66799e0...`), `work/bin/s139-a` (`38a7a7f`, `gunfinger`
-   `11a719df...`, `gunfinger-eval` `dba07d16...`). The scratch probe
+   `11a719df...`, `gunfinger-eval` `dba07d16...`; every check and
+   timing ran on it) and `work/bin/s139-b` (`86fda58`, the same code with
+   the option's new help text). The scratch probe
    builds (`work/s139/gunfinger-probe*`, `probe*.patch`) are not
    products; the patches are kept for a later measurement.
 2. Stores, indexes, clusters and the NAS were only read. Saved indexes
