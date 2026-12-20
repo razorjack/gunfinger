@@ -1028,6 +1028,24 @@ external review (`docs/research/2026-11-05-external-review.md`).
   the private collection carries timed hits only for public candidates.
 - **Recommendation.** Option (a) for the website; decide (b) or (c)
   before a paper's supplementary material.
+- **Session 152 (0930-0934).** The bundle to decide on is now
+  `work/release/2026-12-20-b/` (237.2 MB): session 143's content plus
+  session 137's fresh panel (9,000 queries), its search of session 135's
+  3,000 absent controls, and session 141's 702 public plays; its check
+  recomputes 0794, 0793's column, 0906 and 0851. Its public part
+  (`2026-12-20-b-public`, 9.7 MB, UnmixDB only) discloses nothing
+  private and could be released on its own. **A new disclosure** (0933):
+  the timed hits of private queries are a recording-specific pattern
+  (98-99% of hit times repeat within 16 ms between two renders of one
+  passage, against 36-40% for another recording), so a reader holding a
+  recording and the open-source engine could probably test whether it is
+  in the collection (an inference; no such test was run). This applies
+  to session 143's 4,525 timed candidates too. Further options: (d)
+  release private timed hits only after rounding their times (the
+  replayed rules would then no longer be checkable exactly), or (e)
+  release timed hits only for public material, and the private searches'
+  candidates without them (0794's replayed rules, 0906 and the D4 split
+  then cannot be recomputed).
 
 ### 22. Publishing the figure data and an audio excerpt (since 2026-12-20)
 

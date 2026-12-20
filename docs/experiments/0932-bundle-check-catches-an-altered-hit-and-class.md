@@ -1,0 +1,14 @@
+# 0932: the check fails when one timed hit or one class of the bundle is altered
+
+**Question** (brief 152, step 3). Does `check` recompute the night's numbers from the rows, so that a changed row changes them, rather than pass on constants?
+
+**Method.** `work/s152/mutate.py` copies the bundle of 0930 with two changes and rewrites the manifest's digests, so that the check reaches its comparisons (an unrewritten digest stops it at the first table): (1) **one timed hit**: on a fresh play of 11.0-25 s, a counted hit of the right file's first-grid candidate whose V3 strength is exactly 200 gets a deviation of 100 frames, beyond the reach of 24; (2) **one class**: the strongest d2 file under V3 on the fresh absent arm (204 hits, the Boom Bye Bye detection of 0794) becomes d1, on both grids. Run 1 took the first such candidate; run 2 (`decisive`) took one that is the play's only right candidate at 200, so that the change moves a decision. Outputs `work/s152/mutation-1.txt`, `mutation-2.txt`.
+
+**Result.**
+- **Run 1** (on the first export, before the review added 4 comparisons; the tables' content is the final bundle's): **381 of 384 pass, exit 1.** The class change fails the strongest d2 under V3 and V4 (204, margin -4, recomputed 197, margin +3: the next d2 file is the one L+S names at 197). The altered hit fails the replay of timed candidates (28,949 of 28,950 reproduce their search). No count moved: another right candidate of that play holds V3 at 200 or more, so the play stays found; only the replay sees the change.
+- **Run 2** (on the final bundle): **378 of 388 pass, exit 1.** The first comparison to fail is the primary's plays found by V3 (3,772 recomputed as 3,771), then V3 alone (879 as 878), the primary's difference (-21.95 as -21.93), V3's and V4's cells at 15 s faded (203 as 202, 134 as 133) and their differences with L+S, the strongest d2 under V3 and V4, and the replay (28,949). The primary's interval in the opaque order moves by 0.00-0.02 points and still lies within 0.10 of the published ends: one play is 0.025 points, so the tolerance of D4 can hide a one-play change in an interval, but not in the point or the counts beside it.
+- In both runs the (d) pair counts pass: d2 and d1 are both group (d), as the published groups are. 0851, 0906 and session 143's comparisons all pass, as they read other rows.
+
+**Reading.** The night's numbers are recomputed from the rows: one hit beyond the reach changes a play, and one class changes a published margin. The comparisons of points and counts are exact; the intervals of 0794, compared with a tolerance, would not catch a one-play change alone.
+
+**Limits.** Two mutations, chosen by rule, not at random; the digests were rewritten by hand, as an altered bundle would be by anyone who altered it, so the digests prove only that a bundle is the one the manifest names.

@@ -1404,6 +1404,15 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   plays at the two grids' cost (0842); not released (decisions queue item 21: experiment texts
   name recordings beside exact hit counts). Next: export session 137's
   fresh panel, 0741's tables and UnmixDB's open half in the same format.
+  *Session 152 (0930-0934):* the fresh panel (0794), session 135's
+  controls searched again (0793, 0906) and UnmixDB's 702 plays (0851) are
+  in `work/release/2026-12-20-b/` (237.2 MB); its check recomputes them
+  from the rows (388 comparisons pass; 0794's intervals within 0.10
+  points, since their resampling order uses private keys) and fails on
+  one altered hit or class (0932); the public part checks from an empty
+  directory (40 of 40) and the README holds the kit; timed hits of
+  private queries are a recording-specific pattern (0933, queue item
+  21). Next: 0741's tables and 0802's intervals; the release decision.
 - **GitHub Actions.** *Open.* Run `scripts/check.sh` on push. FFmpeg must
   be installed in the runner for the codec tests.
 

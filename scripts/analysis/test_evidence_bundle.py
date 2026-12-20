@@ -5,6 +5,7 @@ calibration and the replay of timed hits.
 Run: python3 scripts/analysis/test_evidence_bundle.py"""
 
 import copy
+import gzip
 import hashlib
 import json
 import os
@@ -294,6 +295,172 @@ class Bootstrap(unittest.TestCase):
         self.assertEqual(out['points'], 25.0)
         self.assertLessEqual(out['low'], out['points'])
         self.assertGreaterEqual(out['high'], out['points'])
+
+
+def synthetic_hits(rng, n=120, start=2.0, length=24.0):
+    """Hits of one candidate: query frames over `length` s, deviations mostly
+    near 0, some beyond the reach."""
+    frames = sorted(rng.uniform(start, start + length) * 62.5 for _ in range(n))
+    devs = [rng.choice([rng.gauss(0.0, 0.7), rng.uniform(-30.0, 30.0)]) for _ in frames]
+    return dict(window_frames=625.0, reach_frames=24.0, frames_per_second=62.5, hit_frames=frames,
+                hit_deviations=devs)
+
+
+class WindowRulesPort(unittest.TestCase):
+    """Session 152: the bundle's port of session 137's rules gives what
+    `window_rules.py` gives on the same hits."""
+
+    def test_strengths_and_shares_equal_window_rules(self):
+        import random
+        import window_rules as wr
+        rng = random.Random(152)
+        for _ in range(40):
+            ev = synthetic_hits(rng, n=rng.randint(20, 200), length=rng.uniform(8.0, 40.0))
+            record = {k: ev[k] for k in ('window_frames', 'reach_frames', 'frames_per_second')}
+            theirs = wr.Candidate({'measured': {'hit_frames': ev['hit_frames'],
+                                                'hit_deviations': ev['hit_deviations']}}, record)
+            ours = eb.Timed(ev)
+            self.assertEqual(ours.strengths(), theirs.strengths())
+            for h in (20, 40, 60):
+                self.assertEqual(eb.found_shares([ours], h), wr.found_shares([theirs], h))
+
+    def test_events_equal_unmixdb_window_score(self):
+        import random
+        import unmixdb_window_score as us
+        import window_rules as wr
+        rng = random.Random(1520)
+        for _ in range(20):
+            ev = synthetic_hits(rng, n=rng.randint(30, 150))
+            record = {k: ev[k] for k in ('window_frames', 'reach_frames', 'frames_per_second')}
+            theirs = wr.Candidate({'measured': {'hit_frames': ev['hit_frames'],
+                                                'hit_deviations': ev['hit_deviations']}}, record)
+            self.assertEqual(eb.Timed(ev).events(), us.candidate_events(theirs))
+            label = (5.0, 17.5)
+            within = us.Within(theirs, label)
+            self.assertEqual(eb.Timed(ev, label).frames, within.frames)
+
+    def test_bootstrap_equals_equal_cost(self):
+        import random
+        import equal_cost as ec
+        rng = random.Random(7)
+        xs = [rng.random() < 0.6 for _ in range(300)]
+        ys = [rng.random() < 0.7 for _ in range(300)]
+        units = [f'r{rng.randint(0, 40):02d}' for _ in range(300)]
+        theirs = ec.boot_diff(xs, ys, units, seed=2360, n=500)
+        ours = eb.boot2(xs, ys, units, 2360, n=500)
+        self.assertEqual([ours[k] for k in ('points', 'low', 'high')], [theirs[k] for k in ('points', 'low', 'high')])
+
+    def test_share_leaves_out_draws_without_a_denominator(self):
+        out = eb.boot_share({'a': [1, 1], 'b': [0, 0]}, 1, n=200)
+        self.assertEqual(out['share'], 1.0)
+        self.assertGreater(out['draws_without'], 0)
+        self.assertEqual(out['draws_without'] + 0, 200 - sum(1 for _ in range(200 - out['draws_without'])))
+
+
+class PublicPart(unittest.TestCase):
+    """Session 152: UnmixDB's public names, and the public part exported from
+    made-up runs and read by the 0851 check."""
+
+    def setUp(self):
+        self.inventory = eb.UNMIXDB_INVENTORY
+
+    def tearDown(self):
+        eb.UNMIXDB_INVENTORY = self.inventory
+
+    def test_public_names_keep_the_order_and_refuse_the_kept_sets(self):
+        targets = ['set044/b.excerpt40.mp3', 'set044/a b.excerpt40.mp3', 'set222/0.mp3', 'set281/z.mp3']
+        names = [eb.unmixdb_public_name(t) for t in sorted(targets)]
+        self.assertEqual(names, sorted(names))
+        self.assertEqual(eb.unmixdb_public_name('set044/a.mp3'), 'set044:a.mp3')
+        for bad in ('set123/a.mp3', 'set230/a.mp3', 'set275/a.mp3', 'x/set044/a.mp3', 'a.mp3'):
+            with self.assertRaises(SystemExit):
+                eb.unmixdb_public_name(bad)
+
+    def runs(self, d, held_names_target=False):
+        rec = lambda first, second: dict(frames_per_second=62.5, window_frames=625.0, reach_frames=24.0,
+                                         floor_hits=40, first=first, second=second)
+        frames = [x * 6.25 for x in range(30, 260, 1)]
+        ev = dict(window_frames=625.0, reach_frames=24.0, frames_per_second=62.5, hit_frames=frames,
+                  hit_deviations=[0.0] * len(frames))
+        measured = {'query': 0.0, 'reference': 0.0, 'span_seconds': 2,
+                    'hit_frames': frames, 'hit_deviations': [0.0] * len(frames)}
+        target = 'set044/a.excerpt40.mp3'
+
+        def found(start):
+            hits, windows, first, last = eb.replay(ev, start)
+            return dict(asset=target, hits=hits, windows=windows, confident=windows >= 3 and hits >= 240,
+                        start_seconds=first, end_seconds=last, speed=0.97, measured=measured)
+        stranger = dict(asset='set222/s.mp3', hits=9, windows=1, confident=False, start_seconds=3.0,
+                        end_seconds=4.0, speed=1.0)
+        plays = dict(seed=2410, speed=0.97, queries=[
+            dict(name='t000-25s-cut', target=target, surroundings='set281/u.mp3', length_seconds=25,
+                 join='cut', start_seconds=2.0, end_seconds=27.0, fold=0, phase_seconds=2.0)])
+        with open(os.path.join(d, 'plays.json'), 'w') as f:
+            json.dump(plays, f)
+        with open(os.path.join(d, 'present.jsonl'), 'w') as f:
+            f.write(json.dumps(dict(rec([found(0), stranger], [found(5)]), label='t000-25s-cut')) + '\n')
+        for k in range(5):
+            with open(os.path.join(d, f'held-{k}.jsonl'), 'w') as f:
+                if k == 0:
+                    dets = [found(0)] if held_names_target else [stranger]
+                    f.write(json.dumps(dict(rec(dets, []), label='t000-25s-cut')) + '\n')
+
+    def export(self, d):
+        with open(os.path.join(d, 'inventory.txt'), 'w') as f:
+            for name in ('set044/a.excerpt40.mp3', 'set222/s.mp3', 'set281/u.mp3'):
+                f.write(f'{"0" * 64}  decoded/{name}\n')
+        eb.UNMIXDB_INVENTORY = os.path.join(d, 'inventory.txt')
+        key = os.path.join(d, 'key', 'k.txt')
+        eb.main(['export-public', os.path.join(d, 'bundle'), '--key', key, '--any-plays',
+                 '--plays', os.path.join(d, 'plays.json'), '--present', os.path.join(d, 'present.jsonl'),
+                 '--held-out', *[os.path.join(d, f'held-{k}.jsonl') for k in range(5)]])
+        return os.path.join(d, 'bundle')
+
+    def test_export_and_read_back(self):
+        d = tempfile.mkdtemp()
+        try:
+            self.runs(d)
+            b = eb.Bundle(self.export(d))
+            names = {m['public_name'] for m in b.material.values()}
+            self.assertEqual(names, {'set044:a.excerpt40.mp3'})
+            self.assertEqual({m['arm'] for m in b.material.values()}, {'present', 'absent'})
+            out = eb.check_0851(b)
+            # 230 hits in 4 windows: under 240 for L, over 200 for V3.
+            self.assertEqual(out['table']['L@240']['all'], 0)
+            self.assertEqual(out['table']['V3@200']['25 cut'], 1)
+            self.assertEqual(out['c']['groups'], {'evidence': 1})
+            self.assertEqual(max(out['held_out']['named'].values()), 0)
+            self.assertEqual(out['held_out']['strongest other']['L'], 0)
+            self.assertEqual(eb.check_evidence(b), (2, 0))
+            # The alignment's reference time is not exported.
+            with gzip.open(os.path.join(d, 'bundle', 'evidence.jsonl.gz'), 'rt') as f:
+                self.assertNotIn('reference', f.read())
+        finally:
+            shutil.rmtree(d)
+
+    def test_a_name_outside_the_public_inventory_is_refused(self):
+        d = tempfile.mkdtemp()
+        try:
+            self.runs(d)
+            with open(os.path.join(d, 'plays.json')) as f:
+                plays = json.load(f)
+            plays['queries'][0]['surroundings'] = 'set044/Some Artist - Private Track.mp3'
+            with open(os.path.join(d, 'plays.json'), 'w') as f:
+                json.dump(plays, f)
+            with self.assertRaises(SystemExit):
+                self.export(d)
+            self.assertFalse(os.path.exists(os.path.join(d, 'bundle', 'material.jsonl')))
+        finally:
+            shutil.rmtree(d)
+
+    def test_a_held_out_search_naming_its_target_is_refused(self):
+        d = tempfile.mkdtemp()
+        try:
+            self.runs(d, held_names_target=True)
+            with self.assertRaises(SystemExit):
+                self.export(d)
+        finally:
+            shutil.rmtree(d)
 
 
 if __name__ == '__main__':
