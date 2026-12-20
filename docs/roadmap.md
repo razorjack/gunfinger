@@ -821,8 +821,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   chosen. Session 151 (0920-0923): registered on 3,000 new absent
   recordings, `shifted` names nothing beyond today's rule (bound
   0.10%), the second search 2, overlapping at 200 3, at 242 1; the
-  product's count equals the replay. Next for `shifted`: a shared-passage
-  panel on new related pairs and a registered present arm.
+  product's count equals the replay. Session 153 (0940-0942):
+  registered plays of 1,400 new recordings with a relative by name, at
+  random passages: `shifted` 2,623 of 4,200 plays, the second search
+  2,624; no play newly wrong with the recording indexed; a relative
+  named on only 6 recordings, so the shared-passage readings were not
+  tested. Next for `shifted`: a shared-passage panel of passages known
+  to be shared.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed

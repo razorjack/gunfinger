@@ -1925,3 +1925,15 @@ count equals the replay on 217 queries. This registers `shifted`'s
 absent-recording leg on new material; the paper's shared-passage claim
 stays exploratory (the arm was dropped before registration). Brief
 `docs/brief-151.md`; notes "Session 151".
+
+## 2026-12-20: session 153, wrong versions by window placement on new recordings with a relative, registered
+
+On 1,400 recordings no session had played, each with a related version
+in the index by name, random 10-20 s passages at a continuous phase
+(0940-0942): `--window-rule shifted` finds 2,623 of 4,200 plays, the
+second search 2,624, two windows 3,918, today's rule 1,927. No rule
+makes a play newly wrong with the recording indexed; with it left out
+`shifted` adds one play naming a VIP, the second search none. A relative
+is named on only 6 recordings, so the registered shared-passage
+readings were not tested: this draw did not reach 0905's question.
+Brief `docs/brief-153.md`; notes "Session 153".

@@ -110,6 +110,20 @@ the played track. What follows is unchanged by it except that the
 fresh panel's absent arm now exists; its present arm (plays) and every
 shared-passage test on new material do not.
 
+Session 153 (0940-0942) registered a present arm of plays: 1,400
+recordings new to the ledger, each with a related version in the index
+by name, one random passage each played for 10, 15 and 20 s at a
+continuous phase, searched with the recording indexed and left out.
+`shifted` finds 2,623 of 4,200 plays, the second search 2,624; no rule
+makes a play newly wrong with the recording indexed; `shifted` names a
+VIP on one 20 s play where the second search does not (on both arms).
+This draw did not reach the shared-passage comparison: a relative is
+named on only 6 of the 1,400 recordings and the readings' additions
+fall below the registered floor, so they were not tested. The
+shared-passage leg still needs passages known to be shared
+(the validation halves, or a panel built from measured shared passages
+that handles the engine judging itself).
+
 The same as ADR 0027's list, for `shifted` in place of the second
 search: the shared panels' validation halves (unsearched), 0285's
 perturbations near the threshold, a fresh NAS panel registered for

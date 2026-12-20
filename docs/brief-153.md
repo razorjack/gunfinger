@@ -109,3 +109,25 @@ Build `s153-a` at `40ca6ef3` (`work/bin/s153-a/`).
   replay check first and checks K against the log again; the queue
   starts no chunk at or after 08:50. Wording: 1,905 links to 1,898
   distinct clusters; the name rule needs both keys, (d1) one.
+- **D10. Registered and running (07:20).** Registration `87253182`
+  (`work/s153/REGISTERED`). tmux `s153-queue` (`work/s153/queue.sh 10`,
+  log `work/s153/logs/queue.log` and one log per step) and `s153-check`
+  (`check.sh panel 1532 2`). The render queue (18 jobs, renders only)
+  overlapped the search's first four minutes (07:20-07:24): above the
+  session's 22 threads for that time. Next: at the end of the queue or
+  08:50, `work/s153/score.sh`.
+- **D11. Run and score (07:20-08:38).** All 7 chunks searched by 08:23
+  (K = 7); the product check on c1's present arm ended 07:44 and holds.
+  Scored once at 08:38. Every reading is not tested (relatives named on
+  6 recordings). Renders deleted at 08:41. The numbers review of
+  0941-0942 by Codex `gpt-6.2-sol` (high) before the final commit.
+- **D12. Numbers review taken (08:50).** Codex `gpt-6.2-sol` (high):
+  every table, interval, replay total, product-check count and K match
+  the reports. Corrected: `shifted` names the Galactica VIP on both arms
+  (beside the played recording when indexed); the 6 recordings are
+  detections, not a measure of shared audio, and the conclusion is that
+  this draw did not test the comparison; B3 and N2 name the measured
+  counts, the 0.10% bound belongs to 0921, a [0, 0] interval is an
+  observed zero without an upper bound; the product check covers five
+  rules; the gain is 696-2,096 plays; the load figures are marked as read
+  in the session.

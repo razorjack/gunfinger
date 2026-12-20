@@ -6,11 +6,11 @@
 - [x] Pilot (seen, seed 1530, 30 recordings, 2 chunks); product check on it
 - [x] Draw: seed 1532, 1,400 recordings, 7 chunks of 200, both arms
 - [x] Review 1 (Codex `gpt-6.2-sol`, high) taken
-- [ ] Registration 0940 committed; `work/s153/REGISTERED`
-- [ ] Search (stop at 08:50); product check on c1 present
-- [ ] Score once; replay check
-- [ ] Experiments 0941 and up; claims text for B2, B3, N2 in the outcome
-- [ ] ADR 0028 "What is missing", decisions queue item 1
-- [ ] CLAUDE.md item 10, notes, status, roadmap, ledger exposure named
-- [ ] Numbers review; Python tests
-- [ ] Renders deleted; WORK-DONE
+- [x] Registration 0940 committed; `work/s153/REGISTERED`
+- [x] Search (stop at 08:50); product check on c1 present
+- [x] Score once; replay check
+- [x] Experiments 0941 and up; claims text for B2, B3, N2 in the outcome
+- [x] ADR 0028 "What is missing", decisions queue item 1
+- [x] CLAUDE.md item 10, notes, status, roadmap, ledger exposure named
+- [x] Numbers review; Python tests
+- [x] Renders deleted; WORK-DONE
