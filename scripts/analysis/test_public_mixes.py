@@ -198,6 +198,16 @@ class Times(unittest.TestCase):
             self.assertEqual(lines[1][8], "")
             self.assertEqual(lines[2][3:9], ["50.0", "90.0", "+3.00", "b.mp3", "R", "R,P2"])
             self.assertIn("not checked by ear", lines[2][9])
+            runs["P2"]["found_positions"]["2"] = [dict(play, file="B1/2-mixpage/b.mp3")]
+            positions["mixes"]["B1"]["positions"][1]["files"].append({"path": "B1/2-mixpage/b.mp3"})
+            with open(os.path.join(d, "positions.json"), "w") as h:
+                json.dump(positions, h)
+            with open(os.path.join(d, "score.json"), "w") as h:
+                json.dump({"mixes": {"B1": {"runs": runs}}}, h)
+            [path] = pm.times(os.path.join(d, "score.json"), d, d)
+            with open(path) as h:
+                row = [line.rstrip("\n").split("\t") for line in h][2]
+            self.assertIn("other file of this position named: 2-mixpage/b.mp3", row[9])
             runs["P2"]["found_positions"]["2"] = [dict(play, file="second-library/x.mp3")]
             with open(os.path.join(d, "score.json"), "w") as h:
                 json.dump({"mixes": {"B1": {"runs": runs}}}, h)

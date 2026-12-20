@@ -109,10 +109,12 @@ Your final message: tracks found per mix and engine, what was not found and why,
   so the check is by name: the 40,666 collection paths
   (`invariant-nas files`, `work/s145/private/nas-files.json`) were
   searched for each kept position's title and artist (letters and
-  digits only, parentheses dropped). No path holds a kept track's artist
-  and title. Six kept titles occur in paths of other artists' tracks
-  (common words such as "Descent" or "Upside Down"), and one kept artist
-  name ("Notch") occurs only as other artists' titles. The runs go
+  digits only, parentheses dropped; 41 positions with a title of five
+  characters or more). No path holds a kept track's artist and title.
+  Six kept titles occur in paths of other artists' tracks, and one kept
+  artist name occurs only in other artists' titles. The five shorter
+  titles, checked afterwards by the numbers review, match no path by
+  artist and title either. The runs go
   ahead. The limit: a rip of a kept track under another name cannot be
   excluded, and any confident collection name in those runs that reads
   as a kept track would be reported.
@@ -151,6 +153,19 @@ Your final message: tracks found per mix and engine, what was not found and why,
   scratch corpus are an empty map and singleton clusters. Its summary
   lines are not read. As D2 says, the scorer
   reads only the detections.
+- **D10 (numbers review, Codex `gpt-6.2-sol`, high).** It reproduced
+  the scores from the 18 raw reports and confirmed the headline. Taken:
+  the missed positions are described as not located (the tracklists'
+  order says where to listen, not where they play); 0872 gives the
+  registered figures first and the one-file reading (32 spans) apart,
+  with the spans' true range (46 to 387 s) and T10 #11's -0.04%; the
+  UnmixDB figure cites 0723; the weak collection detections in the two
+  stretches are counted in 0873; the exporter names a position's other
+  file by its directory, since T10 #15's two files share a basename
+  (code fix with a test, TSVs regenerated); the listening estimate
+  states each allocation (3 to 5 h); memory in GiB; the NAS ladder's
+  scan time separated from its index setup; the notes' claim about the
+  logs narrowed; the collection name strings removed from D6.
 
 ## State at the end of the runs (01:25)
 
@@ -158,5 +173,7 @@ Your final message: tracks found per mix and engine, what was not found and why,
   (0874), commit `347ebe76`.
 - Collection runs (`work/s145/scripts/nas.sh`, tmux `s145-nas`, ended
   01:21, every exit line 0): 0873.
-- Then the numbers review of 0871-0874 and the summaries (Codex
-  `gpt-6.2-sol`, high), the documents, WORK-DONE.
+- The numbers review of 0871-0874 and the summaries (Codex
+  `gpt-6.2-sol`, high) and its corrections (D10), then the final
+  commit and `work/s145/WORK-DONE`. No crate changed, so no regression
+  was run; the analysis scripts' tests pass.

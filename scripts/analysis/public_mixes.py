@@ -655,8 +655,10 @@ def times(score_path, corpus_dir, out_dir):
             note = "proposal, not checked by ear"
             if len(plays) > 1:
                 note += f"; {len(plays)} plays named by {source}, the strongest given"
-            other = sorted({os.path.basename(p["file"]) for s in agreeing
-                            for p in runs[s]["found_positions"][key]} - {os.path.basename(main["file"])})
+            # Named by position directory and file: two files of one
+            # position can share a basename (T10 #15).
+            other = sorted({p["file"].split("/", 1)[1] for s in agreeing
+                            for p in runs[s]["found_positions"][key]} - {main["file"].split("/", 1)[1]})
             if other:
                 note += "; other file of this position named: " + ", ".join(other)
             rows.append([

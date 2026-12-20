@@ -9,5 +9,5 @@
 - [x] Public index: L, L+shift, L+under (`identify`); R, P2, L-scan (harness `scan`)
 - [x] Collection around: ladder `scan --other-peaks-dir`, R and P2 `invariant-nas scan` (NAS slot)
 - [x] Scores; experiments 0871 and up; proposed times (0870 data)
-- [ ] Numbers review (Codex `gpt-6.2-sol`, high); [x] roadmap, notes "Session 145", status, CLAUDE.md item 18
-- [ ] Commit; WORK-DONE
+- [x] Numbers review (Codex `gpt-6.2-sol`, high; D10); roadmap, notes "Session 145", status, CLAUDE.md item 18
+- [x] Commit; WORK-DONE

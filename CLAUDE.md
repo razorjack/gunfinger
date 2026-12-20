@@ -234,4 +234,4 @@ anything else:
    the collection around it (`docs/brief-145.md`,
    `docs/session-145-checklist.md`, experiments 0870-0874, the proposed
    times `docs/experiments/data/0870-*-proposed-times.tsv`,
-   `scripts/analysis/public_mixes.py`; scratch data in `work/s145/`)
+   `scripts/analysis/public_mixes.py`; scratch data in `work/s145/`).

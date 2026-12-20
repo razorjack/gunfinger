@@ -1726,14 +1726,15 @@ The two development public mixes, "Break the Mixter" Vol. 1 and
 "Toucan Music presents 2010", searched with the ladder (`identify`
 default, `--shifted-windows`, `--under`) and the invariant engine (R,
 P2), first at a public index of their 37 source files, then with the
-NAS collection around them. Scoring by identity and order, registered
-before any search (0870). Every system names the same 31 of 33
+NAS collection around them (the ladder then by the harness, compared
+with the harness's ladder at the public index). Scoring by identity and
+order, registered before any search (0870). Every system names the same 31 of 33
 positions in the tracklists' order with no wrong name; two positions
-have no candidate at all, likely other versions than the pages' files
-(0871). The collection changes nothing and none of its files comes near
-confidence (0873). What the mixes contain (0872): plays of 3 to 6.5
-minutes as detected, speeds changed up to 6.6%, detected overlaps of
-about 15 s. Proposed times, unchecked, in
+are not detected, and whether the pages' files are the versions played
+there is for listening (0871). The collection changes nothing and none of its files comes near
+confidence (0873). What the mixes contain (0872): detected spans of 46 to 387 s,
+none shorter than 30 s by the ladder; speeds changed by up to 6.6%;
+a median overlap of successive detected spans of about 15 s. Proposed times, unchecked, in
 `docs/experiments/data/0870-*-proposed-times.tsv` (0874).
 `scripts/analysis/public_mixes.py`; brief `docs/brief-145.md`; notes
 "Session 145".

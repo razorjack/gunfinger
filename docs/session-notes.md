@@ -8060,12 +8060,13 @@ Times are indicative (shared machine).
   with `--saved-index off` and `XDG_CACHE_HOME` in `work/s145/cache`.
 - **Kept material.** No file of B2, B3 or T17 was read beyond the
   manifest's rows: the file lists (`work/s145/lists/`) name B1 and T10
-  files only, and every log under `work/s145/logs/` names only paths of
-  the scratch corpus. The collection was searched by name for the kept
+  files only, and the logs under `work/s145/logs/` name paths of the
+  scratch corpus and, in the NAS runs, of the collection, never of a
+  kept mix. The collection was searched by name for the kept
   tracks (D6): none by artist and title.
 - **Reviews.** Codex `gpt-6.2-sol` (high): review 1 of the scorer and
   the registration before any search (findings taken, D7); the numbers
-  review of 0871-0874 before the final commit (below). No fallback
+  review of 0871-0874 before the final commit (findings taken: D10). No fallback
   model was needed.
 - **Data** (main checkout, `work/s145/`): `corpus/` (copies of the 37
   files and the two mixes, placeholder starts, D2), `positions.json`,
@@ -8079,12 +8080,13 @@ Times are indicative (shared machine).
   `sh work/s145/scripts/score-public.sh` and `score-nas.sh`.
 - **Result.** At the public index (0871) every system names 14 of 15
   positions of B1 and 17 of 18 of T10, in order, with no wrong name;
-  `--shifted-windows` and `--under` change nothing. B1 #7 and T10 #16
-  have no candidate. With the collection around (0873) nothing changes,
-  and no collection file comes near confidence. Contents (0872): plays
-  of 3 to 6.5 minutes as detected, one 46 s passage; T10 sped up
-  throughout (+0.9% to +6.5%), B1 mostly unchanged; successive detected
-  plays overlap a median 15 s by the ladder.
+  `--shifted-windows` and `--under` change nothing. B1 #7 has no
+  candidate in any report; T10 #16 only a 6-hit trace during #18. With the collection around (0873) nothing changes,
+  and no collection file comes near confidence. Contents (0872): detected
+  spans of 46 to 387 s, none under 30 s by the ladder (one each by R
+  and P2); T10 faster than its files at every play but #11 (+0.9% to
+  +6.5%), B1 mostly unchanged; successive detected spans overlap a
+  median 15 s by the ladder (gaps counted as negative overlaps).
 - **Harness note.** The harness's own summary lines for these scans
   (for example "2/15 identified, 13 wrong" at NAS scale) are not
   meaningful for a scratch corpus with placeholder starts and an empty
@@ -8092,13 +8094,14 @@ Times are indicative (shared machine).
 
 ### Questions for the user
 
-1. Check the proposed times by ear (0874: about 2.5-4 h for one
+1. Check the proposed times by ear (0874: about 3-5 h for one
    listener), or annotate without them; a listener independent of the
    proposals is needed if the engines' times are to be tested.
 2. B1 #7 (Lasswell, "Get It On Mix") and T10 #16 (Yakoozai, "Caribbean
-   Dream (Hyperterminal remix)"): is the page's file the version
-   played? Both places in the mixes are the only long stretches without
-   a confident play (B1 23:39-26:13, T10 63:45-69:02).
+   Dream (Hyperterminal remix)"): where do they play, and is the page's
+   file the version played? By the tracklists' order they fall in the
+   only long stretches without a confident play (B1 23:39-26:13, T10
+   63:45-69:02).
 3. Which file is played at B1 #15 and T10 #2, #13 and #15 (0820's
    question): by hits the first upload at B1 #15 and the release
    pages' files in T10 (0871), to be confirmed by ear.
@@ -8114,6 +8117,7 @@ Times are indicative (shared machine).
 2. These two mixes do not test related versions or short plays (0872,
    0873); the drum and bass mixes B2 and B3 are the kept test's.
 3. The harness's ladder at NAS scale took about 7.5 min per mix with
-   `--saved-index off`; a saved index of corpus plus collection in a
-   scratch work directory would take seconds but writes a private
+   `--saved-index off`, of which 2.5 to 3.6 min were the scan. A saved
+   index of corpus plus collection in a scratch work directory would
+   most likely load faster (not measured), but it writes a private
    derived file, which this session avoided.
