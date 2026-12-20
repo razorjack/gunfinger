@@ -97,6 +97,19 @@ with the default rule.
 
 ## What is missing before a default could change
 
+Session 151 (0920-0923) registered `shifted` on a fresh NAS panel of
+absent recordings: on 3,000 recordings new to the ledger it names no
+file of another recording beyond today's rule (95% bound 0.10% of
+recordings; the second search names 2), and `--window-rule
+shifted-240` decides as the replay on 217 queries drawn from them
+(156 control excerpts, 61 blends; 0922). An observed count on one
+panel: it bounds `shifted`'s rate, not its difference from the second
+search. Overlapping
+windows at 242 name one file beyond today's rule there, a remaster of
+the played track. What follows is unchanged by it except that the
+fresh panel's absent arm now exists; its present arm (plays) and every
+shared-passage test on new material do not.
+
 The same as ADR 0027's list, for `shifted` in place of the second
 search: the shared panels' validation halves (unsearched), 0285's
 perturbations near the threshold, a fresh NAS panel registered for

@@ -174,6 +174,7 @@ that holds it.
 - "Session 150" (2026-12-20): the paper's first draft (`docs/publication/paper/`): a claims table with each claim's kind of support, the draft for ISMIR, open questions ranked, every number checked against its source and the bundle. `this file`
 - "Session 144" (2026-12-20): key lock searched only over the turntable ladder's gaps as `identify --playback gaps` (ADR 0029, proposed): off byte-identical; every bar of 0293 holds on a fresh seed; 0.57-0.59 times both ladders' CPU on the development mixes; recommended: keep `both` as the default. `this file`
 - "Session 152" (2026-12-20): the night's registered results in the evidence bundle: 0794, 0793's column, 0906 and 0851 recomputed offline from `work/release/2026-12-20-b/` (388 comparisons pass), a public kit checked from an empty directory, and timed hits found to be a recording-specific pattern (a release question). `this file`
+- "Session 151" (2026-12-20): the one-search window rules on 3,000 new absent recordings, registered: `shifted` names nothing beyond today's rule (0 of 3,000, bound 0.10%; the second search 2), overlapping windows at 200 name 3, at 242 one; the product's count equals the replay; the shared-material arm was dropped before registration. `this file`
 
 ## Session 70
 
@@ -8907,3 +8908,61 @@ disclosure, 0933). Not covered: 0741's tables, 0802's intervals, 0794's
 continuous start (its evidence is in the bundle; not run for time),
 0793's values after session 135's two explained pairs.
 
+## Session 151
+
+2026-12-20, 05:58-07:30, branch `s151-window-rules-fresh` (from
+`night-2026-12-19` at `dcc95fff`). Brief `docs/brief-151.md`, checklist
+`docs/session-151-checklist.md`, experiments 0920-0923, scorer
+`scripts/analysis/fresh_strangers.py` with tests. No change to any
+crate; build `work/bin/s151-a/` is the base's code.
+
+- **Result** (0921, registered in 0920 at `aed46f13` before any query
+  was searched). On 3,000 absent recordings new to the ledger (3,000
+  control excerpts, 996 blends), recordings on which a file of group
+  (c), (d1) or (d2) is named beyond today's rule: second search 2 (95%
+  bound 0.21%), `shifted` 0 (0.10%), two windows 0 (0.10%), overlapping at 200
+  3 (0.26%; one (d2), 9 hits over), overlapping at 242 1 (a remaster,
+  243 distinct hits). Reading S (shifted no more than the second
+  search) holds; reading O (overlapping at 200 more than the second
+  search) holds by 3 against 2. Blends: only overlapping at 200 names a
+  group file (2 blends containing SUV - Parklands name a second copy of it). Product
+  check (0922): 217 queries, identical first grids, no file differs,
+  every rule's confident files agree. Outcome for item 1 and the paper
+  in 0923.
+- **Dropped.** The shared-material arm (D1): no sound panel of new
+  related pairs could be designed, piloted and reviewed before the
+  registration. Review 1 found 79 candidate pairs new to the ledger in
+  session 86's saved alignments (`work/s86/`), a start for the session
+  that builds it; their passages are the engine's own answer.
+- **Ledger.** `work/s151/ledger/` (`query_ledger.py ledger` at 06:00,
+  9,388 clusters, SHA-256 `bed5e3be...`; it adds sessions 137, 146 and
+  148's panels to 0510's copy). Exposed by this session: the 3,000
+  clusters of `work/s151/panels/s151-panel-seed-2511-c{1..6}-*.json`
+  (blend partners are panel recordings), all searched; the product
+  check's panels in `work/s151/check/panels/` reuse them. The pilot used
+  session 135's seen pilot (seed 2350).
+- **Data** (main checkout, `work/s151/`): reports and evidence in `w/`
+  (renders deleted), `score.json` (`d627c7c5...`), `check.json`
+  (`ef53bd55...`), `dev-s135-score.json` (the scorer on session 135's
+  panel, seen), `K`, `replay-check.txt`, `logs/`, `table.py` (formatting
+  only). The run scripts are committed in
+  `docs/experiments/data/0920-run-scripts/`.
+- **For listening** (an agent's reading of names; none heard): Liftin
+  Spirits - Cup A Cha as UFO (Ray Keith) - Untitled (Volume 4 - B side)
+  (overlapping at 200 only); Kryptic Minds - The Truth as another channel's
+  upload of The Truth (its name carries the label's catalogue name) and
+  as its 2021 remaster; Andy Skopes - Jah Jah Man VIP as
+  Jah Jah Man; Bug Kann - Made In Two Minutes (New Class A Remix) as the
+  New Class A Edit (second search only); SUV - Parklands as a second
+  copy (on control, and on the blends of Ricky Force - Make Ya Move with
+  SUV and of SUV with Isotop & Kaiza - The Kernel); Loxy & Resound - The Story as Storyboard; Trust feat. Mental
+  Sharp - P.H.I.L.L.Y (VIP) as the original; Audio & Illusive - Vader as
+  another copy; Dom & Roland - The Storm as its remix.
+- **Reviews.** Codex `gpt-6.2-sol` (high): review 1 of the registration
+  and scorer (all findings taken, brief D6) and the numbers review of
+  0920-0923 before the final commit (all findings taken, brief D7).
+- **Handoff.** Not done: a shared-passage panel on new related pairs; a
+  present arm (plays) registered for `shifted`; the validation halves
+  (the user's release). Claims B2, B3 and N2 and open questions 1 and 8
+  are updated; `draft.md` gained one sentence on what is registered and
+  what stays exploratory.

@@ -67,7 +67,10 @@ anything else:
    `docs/session-144-checklist.md`, experiments 0860-0864:
    `identify --playback gaps`, ADR 0029 proposed, the harness's
    `--gap-join`; `scripts/analysis/gap_key_lock.py`), with experiments
-   0292-0293
+   0292-0293; session 151's
+   (`docs/brief-151.md`, `docs/session-151-checklist.md`, experiments
+   0920 and up: the one-search rules on 3,000 new absent recordings,
+   registered; `scripts/analysis/fresh_strangers.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)
