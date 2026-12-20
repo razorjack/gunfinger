@@ -9081,13 +9081,13 @@ The orchestrating thread's handoff (2026-12-20, 09:00).
 
 - **Where the work is.** Branch `night-2026-12-19` (worktree
   `~/.t3/worktrees/gunfinger/night-2026-12-19`): `base-2026-12-19`
-  (master with `s136-product-second-grid`) plus sessions 137-154,
+  (master with `s136-product-second-grid`) plus sessions 137-155,
   merged as they finished; 149 was planned as a merging session and not
   needed. Master is unchanged since `bc7853d4`. Nothing is pushed.
 - **Checks.** `work/night-2026-12-19/final-check.sh b` on `18ab7cb3`
   (sessions 137-150): `scripts/check.sh` exit 0, both strict regressions
-  equal to their baselines apart from timing. Sessions 151-154 changed
-  no Rust; on the head the 494 Python tests and `cargo fmt --check`
+  equal to their baselines apart from timing. Sessions 151-155 changed
+  no Rust; on the head the Python tests (499) and `cargo fmt --check`
   pass, and the paper's number check finds its 439 numbers. Audit of
   `master..night-2026-12-19`: every commit by the user's identity, no
   attribution lines, no em dash added, nothing under `corpus/`, `work/`,

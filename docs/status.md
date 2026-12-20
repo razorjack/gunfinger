@@ -1952,7 +1952,7 @@ Brief `docs/brief-153.md`; notes "Session 153".
 
 ## 2026-12-20: the night's state on branch `night-2026-12-19`
 
-Sessions 137-154 (there is no 149) are merged into the branch
+Sessions 137-155 (there is no 149) are merged into the branch
 `night-2026-12-19`, which is the base of 2026-12-19 (master with session
 136's `identify --shifted-windows`) plus their work. Master has none of
 it: every new option is off by default, but the branch holds product
@@ -1960,7 +1960,7 @@ code the user has not accepted (decisions queue items 1 and 9), so the
 merge waits for that. On `18ab7cb3` (sessions 137-150) `scripts/check.sh`
 passed and both strict regressions gave every report equal to its
 baseline apart from timing (`work/night-2026-12-19/final-b/`); sessions
-151-154 changed no Rust, and the 494 Python tests pass on the head.
+151-155 changed no Rust, and the Python tests pass on the head.
 
 What the night found, in the order to read it:
 
@@ -1982,9 +1982,16 @@ What the night found, in the order to read it:
   0903, 0921), and both add 35 wrong pairs on the shared panels' 10 s
   passages (0905, seen material). On random passages of new recordings
   that cost did not show (0941: the readings stayed under their floor).
+- **Two windows at a higher threshold** (0960-0962, exploratory, from
+  saved evidence): "`shifted`, or 380 hits in 2 windows" meets the
+  shared panels' bars and finds 3,004 of session 153's 4,200 plays where
+  `shifted` finds 2,623 (252 of the 1,400 plays of 10 s against none);
+  the threshold is fitted on seen passages and needs a registered test.
 - **Key lock over the gaps** as `identify --playback gaps` (ADR 0029,
   proposed; 0860-0864): every confident play of both ladders kept on the
-  development mixes at NAS scale for 0.57-0.59 times the CPU.
+  development mixes at NAS scale for 0.57-0.59 times the CPU; with
+  `--window-rule shifted` beside it, the same confident plays as both
+  ladders at the turntable search's cost (0950).
 - **For the publication:** the ablation (0890-0893), risk curves
   (0800-0805), UnmixDB's open half (0850-0854), two public mixes
   (0870-0874), the evidence bundle with its offline check of 388
