@@ -58,7 +58,13 @@ anything else:
    pass for both grids); session 137's window
    rules replayed on fixed evidence (`docs/brief-137.md`,
    `docs/session-137-checklist.md`, experiments 0790 and up;
-   `--ladder-evidence`, `scripts/analysis/window_rules.py`)
+   `--ladder-evidence`, `scripts/analysis/window_rules.py`); for key
+   lock searched only where the turntable ladder finds nothing
+   confident, session 144's (`docs/brief-144.md`,
+   `docs/session-144-checklist.md`, experiments 0860-0864:
+   `identify --playback gaps`, ADR 0028 proposed, the harness's
+   `--gap-join`; `scripts/analysis/gap_key_lock.py`), with experiments
+   0292-0293
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)

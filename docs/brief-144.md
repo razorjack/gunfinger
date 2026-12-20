@@ -156,3 +156,21 @@ copied here); they bind this session beside `docs/session-rules.md`.
   registered condition is kept if the queue ends by about 06:00; D with
   shifted windows at NAS scale is the one dropped otherwise. The NAS
   timing series runs alternating, with the load written down per run.
+- **D11 (04:17) The rest of the queue reordered.** Load average rose to
+  160-190 at 04:12 (other sessions' NAS-scale runs), so the remaining
+  runs would end after 06:00. Once `c5-robust-G` ends, `swap.sh` stops
+  `queue2.sh` (tmux `s144-queue`) and starts `queue3.sh` (tmux
+  `s144-queue3`): I1 at NAS scale, C3 at both scales, C5's B and Gh,
+  then D with shifted windows, which is dropped if it would end after
+  about 06:00. Nothing registered changes; only the order.
+- **D12 (04:45) A panel file written by K1, moved.** `mixes --seed 1441`
+  drew its held-out panel and wrote it to the main checkout as
+  `docs/panels/sweep-seed-1441.json` (untracked, 03:36). It changed the
+  harness's panels digest, so the NAS-scale regression (04:25-04:36)
+  reported every report unchanged but failed `--strict` on provenance
+  alone (`work/s144/logs/failed/i1-regress-nas.log`). The file is moved
+  to `work/s144/panels/` (it holds K1's seed-1441 held-out draw), and
+  `queue4.sh` runs the NAS regression again once C5 ends, before D with
+  shifted windows. The 262-track regression ran at 03:33, before the
+  file existed. Other sessions' `--strict` regressions between 03:36
+  and 04:45 would have failed the same way.

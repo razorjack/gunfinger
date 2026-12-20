@@ -18,6 +18,11 @@ gap_key_lock.py identify REF=report.json ARM=report.json
     reference's confident plays kept, lost and added (matched one to one: a confident play of a
     shared file overlapping in time, the largest overlap first), and the plays below the
     confident tier that differ (whole plays, segments and copies compared).
+gap_key_lock.py sweep BASELINE=sweep.json ARM=sweep.json
+    Two `sweep` reports of the same queries (C3; added after the registration, which named the
+    comparison but `regress` prints only counts): per query the set of confident (file,
+    correct) answers, the queries where it differs, the wrong confident answers new against the
+    baseline, and the queries whose correct confident answer is lost or gained.
 gap_key_lock.py timing LOG ...
     `/usr/bin/time -v` logs named `t-<mix>-<n>-<arm>.log`, each holding one complete block and
     ending with the line `exit 0`: per run user + system CPU, wall time and peak memory; per mix
@@ -241,6 +246,27 @@ def identify(args):
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
 
+def sweep(args):
+    (ref_label, ref), (label, other) = arms(args)
+    if len(ref["queries"]) != len(other["queries"]):
+        raise SystemExit("the reports hold different numbers of queries")
+    out = {"queries": len(ref["queries"]), "confident answers differ": [], "new wrong confident": [],
+           "correct lost": 0, "correct gained": 0}
+    for a, b in zip(ref["queries"], other["queries"]):
+        key = (a["asset"], a["start_seconds"], a["speed_percent"])
+        if key != (b["asset"], b["start_seconds"], b["speed_percent"]):
+            raise SystemExit(f"the queries differ at {key}")
+        ca = {(d["asset"], d["correct"]) for d in a["detections"] if d["confident"]}
+        cb = {(d["asset"], d["correct"]) for d in b["detections"] if d["confident"]}
+        name = f"{a['asset']} {a['speed_percent']:+.1f}% @{a['start_seconds']:.1f}"
+        if ca != cb:
+            out["confident answers differ"].append(name)
+        out["new wrong confident"] += [f"{name}: {f}" for f, correct in cb - ca if not correct]
+        out["correct lost"] += any(c for _, c in ca) and not any(c for _, c in cb)
+        out["correct gained"] += any(c for _, c in cb) and not any(c for _, c in ca)
+    print(json.dumps(out, indent=1, ensure_ascii=False))
+
+
 def timing(paths):
     patterns = {
         "user": r"User time \(seconds\): ([0-9.]+)",
@@ -285,7 +311,7 @@ def timing(paths):
 
 def main():
     command, *args = sys.argv[1:]
-    {"mixes": mixes, "robust": robust, "identify": identify, "timing": timing}[command](args)
+    {"mixes": mixes, "robust": robust, "identify": identify, "sweep": sweep, "timing": timing}[command](args)
 
 
 if __name__ == "__main__":
