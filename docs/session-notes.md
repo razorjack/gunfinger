@@ -168,6 +168,7 @@ that holds it.
 - "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
 - "Session 141" (2026-12-20): the window effect on 702 plays generated from UnmixDB's open half, regenerated bit for bit; the second grid +13.7 points, placement 69% of today's misses in the replay, V3 at 200 ahead by 12.5, nothing named with the target held out; 0705 at 0741's points. `this file`
 - "Session 145" (2026-12-20): both engines on the two development public mixes: 31 of 33 positions found in order by every system at a public index, none lost and no collection file named with the NAS collection around; what the mixes contain; proposed times, unchecked. `this file`
+- "Session 144" (2026-12-20): key lock searched only over the turntable ladder's gaps as `identify --playback gaps` (ADR 0028, proposed): off byte-identical; every bar of 0293 holds on a fresh seed; 0.57-0.59 times both ladders' CPU on the development mixes; recommended: keep `both` as the default. `this file`
 
 ## Session 70
 
@@ -8475,3 +8476,77 @@ Times are indicative (shared machine).
    index of corpus plus collection in a scratch work directory would
    most likely load faster (not measured), but it writes a private
    derived file, which this session avoided.
+
+## Session 144
+
+2026-12-20, branch `s144-gap-key-lock` (from `night-2026-12-19` at
+`e64e1ce`, which holds session 139's shared first pass). Brief
+`docs/brief-144.md`, checklist `docs/session-144-checklist.md`,
+experiments 0860-0864, ADR 0028 (proposed). A product session: key lock
+searched only where the turntable ladder finds nothing confident, as an
+option of `identify`.
+
+### What was built
+
+- Core: `gap_search.rs` (new): session 84's stretches moved from the
+  harness unchanged (`stretches`, 10 s, padded 10 s); `GapJoin::{Hits,
+  ConfidentFirst}`; `over_gaps`; `search_key_lock_over_gaps_with_progress`
+  (the product's search, both grids with `--shifted-windows`, each
+  grid joined then merged by `merged_grids`) and
+  `search_key_lock_over_gaps` (for `--under`, dropped detections
+  covering no time). `search.rs`: `suppressed_in_order` split out of
+  `joined`, `search_each_grid_with_progress` split out of
+  `search_both_grids_with_progress` (the same code paths).
+- CLI: `--playback gaps` (`playback.rs`; `explain` searches both
+  ladders for it), `identify.rs`, `under.rs`, the report's
+  `search.key_lock_over_gaps` (`report.rs`), help text, README.
+- Harness: `gap_search.rs` calls the core; `--gap-join hits|confident-first`
+  (default `hits`, so session 84's reports reproduce: 0862's Gh equals
+  0293 exactly).
+- Tests: the core's stretches and joins (ties, 0293's case, the shifted
+  composition), saved-report invalidation, an end-to-end key-locked play
+  in a gap with and without `--shifted-windows`.
+- Review: Codex `gpt-6.2-sol` (high), once before the code commit
+  `13ceabb`: nine findings, all taken (brief D8), among them the grids
+  joined apart under `--shifted-windows` and dropped residual
+  detections in `--under`. The numbers review of the experiment files
+  is in "Decisions" of the brief. No fallback model was needed.
+
+### Results (0861-0864)
+
+- Off (0861): `identify` byte-identical to the base build (19 files at
+  262 tracks, 3 at NAS scale); both regressions equal.
+- Generated key-locked mixes (0862): fresh seed 1441, 110 and 109 of 117
+  key-locked plays (both 113); seed 2026, 98 and 95 of 109 (both 99;
+  session 84's join 97 and 94); every turntable play kept, 2 gained per
+  condition; no wrong answer new. Losses: returning plays joined to
+  their own earlier play, and plays cut to 2 windows at a stretch's edge.
+- Robust and the protocol (0863): both's confident answers query for
+  query; only detections below the confident tier removed.
+- Development mixes at NAS scale (0864): every confident play kept, the
+  gaps unchanged; CPU 0.57-0.59 and wall 0.60-0.63 of both's (load
+  29-40); D with `--shifted-windows` in 0864's last bullet.
+
+### Handoff
+
+1. Builds: `work/bin/s144-start` (`e64e1ce`, `gunfinger` `f3412cea...`),
+   `work/bin/s144-a` (`13ceabb`, `gunfinger` `79a36167...`,
+   `gunfinger-eval` `5b883356...`); every scored run used `s144-a`.
+2. Stores, indexes, clusters and the NAS were only read. The scratch
+   work directory `work/s144/w` (reports of every harness arm) and the
+   identify outputs `work/s144/out/` are kept; the NAS saved index that
+   `identify` built in `work/s144/cache` and the renders were deleted.
+3. `mixes --seed <new seed>` writes the seed's held-out panel to the
+   checkout's `docs/panels/` (here `sweep-seed-1441.json`, moved to
+   `work/s144/panels/`); while such a file is there, every
+   `regress --strict` fails on the panels digest (brief D12).
+4. ADR number 0028 is taken here; session 148 takes the next one if it
+   writes an ADR.
+5. Known cosmetic defect: `--verbose` prints "-0.0 s" for a mix without
+   stretches (an empty sum of floats); reports are not affected.
+
+### Questions this leaves for us
+
+- Decisions queue item 9: `gaps` as the default (recommendation: not
+  yet; keep `both`, offer `gaps`).
+- A real CDJ set with master tempo to search; none is in the corpus.

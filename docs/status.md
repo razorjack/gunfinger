@@ -1819,3 +1819,19 @@ a median overlap of successive detected spans of about 15 s. Proposed times, unc
 `scripts/analysis/public_mixes.py`; brief `docs/brief-145.md`; notes
 "Session 145".
 
+
+## 2026-12-20: session 144, key lock over the gaps in `identify`
+
+`identify --playback gaps` (ADR 0028, proposed; off by default): the
+turntable ladder over the whole mix, key lock only over the stretches
+without a confident play, joined with confident detections first. Off,
+every output is byte-identical (0861). Every bar of 0293 holds with the
+product's code: on generated key-locked mixes 110 and 109 of 117
+key-locked plays on a fresh seed against both ladders' 113, and 98 and
+95 of 109 on 0293's seed against 99, every turntable play kept, no wrong
+answer added (0862); robust and the protocol unchanged at the confident
+tier (0863); the development mixes at NAS scale keep every confident
+play at 0.57-0.59 times both ladders' CPU (0864). It misses key-locked
+plays under a confident play's time. Decisions queue item 9 updated;
+recommendation: keep `both` as the default. Brief `docs/brief-144.md`;
+notes "Session 144".
