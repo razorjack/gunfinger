@@ -166,6 +166,7 @@ that holds it.
 - "Session 142" (2026-12-20): the shifted windows on the shared passages at every grid offset (169 to 179 wrong answers of 1,120 results, all related versions already named at other offsets, no new passage or pair) and under 0285's library changes (no flip); recommended: merge opt-in. `this file`
 - "Session 139" (2026-12-19): `--shifted-windows` with one first pass for both grids, every report checked unchanged; the option costs 1.11 times the search at 262 tracks and 1.80 at NAS scale (2.0 before). `this file`
 - "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
+- "Session 141" (2026-12-20): the window effect on 702 plays generated from UnmixDB's open half, regenerated bit for bit; the second grid +13.7 points, placement 69% of today's misses in the replay, V3 at 200 ahead by 12.5, nothing named with the target held out; 0705 at 0741's points. `this file`
 
 ## Session 70
 
@@ -8306,3 +8307,86 @@ checklist `docs/session-147-checklist.md`, experiments 0880-0883.
    panel is scored, `figure_grid.py` can read its score file instead (the
    same `figure` rows) after its report is reviewed.
 
+## Session 141
+
+2026-12-20, 00:19-01:31, branch `s141-public-window-test`
+from `night-2026-12-19`, with session 137's registration commit
+`fa91108f` merged first and the night branch at `3dea1336` merged after
+the scored run. Brief `docs/brief-141.md`, checklist
+`docs/session-141-checklist.md`, experiments 0850-0854, recipe
+`docs/publication/unmixdb-window-test.md`. Publication work.
+
+### What was done
+
+- 0850 (registration, commit `7eea7db`, before any generated query was
+  searched): 702 queries from UnmixDB's open half (117 played excerpts
+  as targets, 24 unplayed as surroundings, never indexed), plays of 15,
+  20 and 25 s at -3%, cut or 3 s crossfades, one continuous phase per
+  recording; searched with `--ladder-evidence` with the targets present
+  and with each fold of 23-24 held out; 0790's rules and thresholds.
+- 0851: (a) the second grid holds, 559 against 463 (+13.68 points
+  [+11.11, +16.24], 117 recordings); (b) 0790's primary favours V3 at
+  200 (647; -12.54 [-14.39, -10.54]), almost all at 15 s; (c) placement
+  165 of 239 misses (0.690 [0.589, 0.796]): the mechanism holds on
+  these data. Held out: nothing named under any rule.
+- 0852: recall by phase (15 s cut plays inside two windows: today's
+  rule 2 of 54, the second grid 39, V3 47; touching a third window: 51,
+  51, 59), the causes by cell, events at IoU 0.30 equal to the
+  any-overlap counts, labelled seconds.
+- 0853: 0705 rescored at 0741's points by effect, as threshold transfer.
+- 0854: three regenerations into empty folders at 6, 3 and 4 jobs, 843
+  of 843 digests equal (queries and decoded excerpts).
+
+### Decided this session, open to change
+
+- D1: `external-mixes` serves `--ladder-evidence` (two lines in
+  `mixes.rs` and `commands.rs`; with no sink open the search is the old
+  call). At the night-branch merge, session 142's `--ladder-second-grid`
+  recording in the same closure was kept after it.
+- D2-D5: the query geometry of `nas_panel::amid`; seeds 2410 (draws)
+  and 2411 (folds); the held-out truth holds no play; 0790's thresholds
+  written into the scorer and checked against `work/s137/cost.json`.
+- D10: step 5 skipped (the NAS store cannot be added to
+  `external-mixes` without harness work; `scan` would build the index
+  702 times).
+- The evidence bundle (the orchestrating thread's request at 01:00):
+  not exported; it needs more than 30 minutes. What it needs, in session
+  143's `evidence_bundle.py`: vocabulary values (panel
+  `s141-unmixdb-seed-2410`, runs `s141-present` and `s141-held-out`);
+  an exporter writing one `excerpt` material row per query
+  (`collection` `unmixdb-open`, `public_name` the target, `arm`
+  `present` or `absent`, `play_onset_seconds`, `play_seconds`, `join`,
+  `speed_percent` -3, `partner_recording` the surroundings, classes `a`
+  for the target and `d2` otherwise), opportunity rows for `ladder/g0`
+  and `ladder/shift5` of both runs from `work/s141/runs/*/evidence.jsonl`
+  (floor 0: the runs keep every detection; timed hits from 40), the
+  evidence rows, and a `check` that recomputes 0851's table and (a)-(c)
+  with the replay it already has (V3, W2 and Z20 need their definitions
+  from `window_rules.py`).
+- Reviews: review 1 (Codex `gpt-6.2-sol`, high) of the code and the
+  registration, all findings taken (D7); the numbers review (Codex
+  `gpt-6.2-sol`, high) of 0851-0854.
+
+### Handoff for the next session
+
+1. Build `work/bin/s141-a/` (session 137's engine code with D1;
+   `gunfinger-eval` `985823d7...`) for every scored run. The merged
+   branch is `s141-b` (`6587e641...`): `cargo fmt --check` and clippy
+   clean, 617 tests of `gunfinger-eval` pass, and `regress
+   listening-2026-12-15-linux --strict` under the lock gives every
+   report equal to its baseline's apart from timing (720 of 720 sweep
+   queries identical; 9:31, `work/s141/logs/regress.log`).
+2. Data in `work/s141/` (main checkout): the queries `plays/` (4.1 GB,
+   kept for session 143's bundle and a figure; deletable, as the
+   generator rebuilds them), the libraries and stores `lib/`, the runs
+   `runs/present` and `runs/fold-0`-`fold-4` (reports, evidence, logs),
+   `score.json`, `score.txt`, `transfer.json`, `registered.txt`, the
+   scripts `generate.sh`, `libraries.sh`, `search.sh`, `score.sh`.
+3. Seen now: the 702 generated plays and every rule's result on them.
+   UnmixDB's kept half (sets 123, 230, 275) was not touched.
+4. For the publication: the figure is recall against phase, one curve
+   per rule (`docs/experiments/data/0851-unmixdb-window-plays.json`).
+   0790's reading of the fresh private panel (session 137) was not read
+   before 0850 was registered.
+5. No confident group (d) pair: nothing was named on either arm apart
+   from the played targets; nothing needs listening.

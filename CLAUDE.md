@@ -251,4 +251,10 @@ anything else:
    (`docs/brief-147.md`, `docs/session-147-checklist.md`, experiments
    0880-0883; `docs/publication/figures/`, its README first;
    `figure-data speed|grid`, `scripts/analysis/figure_grid.py`,
-   `figure_risk.py`, `figure_preview.py`)
+   `figure_risk.py`, `figure_preview.py`). Session 141 read
+   the window effect on plays generated from UnmixDB's open half, which
+   anyone can regenerate (`docs/brief-141.md`,
+   `docs/session-141-checklist.md`, experiments 0850 and up;
+   `scripts/analysis/unmixdb_window_plays.py`, `unmixdb_window_score.py`
+   and `unmixdb_transfer.py`; the recipe
+   `docs/publication/unmixdb-window-test.md`)
