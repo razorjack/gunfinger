@@ -1367,7 +1367,7 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   arm for the window condition's protection; the set-aside and
   `--under` need their own material.
   *Session 150:* the paper's first draft (`docs/publication/paper/`):
-  claims table (15 ready, 5 need an experiment, 4 dropped), the draft
+  claims table (16 ready, 5 need an experiment, 4 dropped), the draft
   for an ISMIR full paper, open questions, every number checked against
   its source and the bundle. Next: a fresh registered test of the
   one-search rules on short shared passages and a large absent panel;

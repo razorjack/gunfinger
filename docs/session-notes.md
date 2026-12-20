@@ -8717,7 +8717,7 @@ new experiment (0910-0919 unused). Brief `docs/brief-150.md`.
 
 - **Deliverables** (`docs/publication/paper/`): `claims.md` (every claim
   of the paper with its kind of support, files, material, interval,
-  falsifier, the referee's likely objection and a status: 15 ready, 5
+  falsifier, the referee's likely objection and a status: 16 ready, 5
   need one more experiment, 4 dropped), `draft.md` (the paper for an
   ISMIR full paper, about 4,500 words of text, two tables, three figures
   named by their data files), `open-questions.md` (ranked experiments,
@@ -8748,4 +8748,21 @@ new experiment (0910-0919 unused). Brief `docs/brief-150.md`.
 - **Venue.** One ISMIR full paper on the mechanism and the comparison
   lesson, then a TISMIR benchmark paper; a short ISMIR paper on the
   mechanism alone if the fresh shared-passage test cannot run first.
+- **Review.** Codex `gpt-6.2-sol` (high) as an ISMIR referee, read-only,
+  on `19d76684` and `3d5bbc48`. Six major findings, all taken
+  (`docs/publication/paper/check.md`, section 3): the headline had joined
+  different rule settings (the matched overlapping-window rule at 200
+  for plays and absent files; the rules at 240 and 242 for the shared
+  passages, where 200 was never run); registration before the search
+  and before rescoring are now told apart, with 0712's 5 s silence lead;
+  "unrelated" became "unresolved without a name link"; the engine
+  comparison gives its achieved rates and the second matched point; the
+  bundle is "prepared, release pending" with its gaps; detected spans no
+  longer stand for the absence of short plays. No fallback model was
+  needed.
+- **For the next session on the paper.** The draft is longer than an
+  ISMIR paper (open-questions.md, "Text"); the figures are named, not
+  drawn; the reviewer's point that the errors in Section 5.3 (b) are at
+  other thresholds than the matched plays is the reason for
+  open-questions item 1 (c).
 

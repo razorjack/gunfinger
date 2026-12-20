@@ -1868,7 +1868,7 @@ second grid; the window condition is a cost here and shows no protection on this
 
 ## 2026-12-20: session 150, the paper's first draft
 
-`docs/publication/paper/`: a claims table (15 ready, 5 needing one more
+`docs/publication/paper/`: a claims table (16 ready, 5 needing one more
 experiment, 4 dropped), the draft for an ISMIR full paper with every
 number's source in a comment, open questions ranked, and a check of
 every footnoted number against its experiment file and the evidence

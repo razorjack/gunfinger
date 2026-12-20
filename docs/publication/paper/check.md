@@ -25,8 +25,9 @@ the group, which it recomputes. Small integers (0-12) and years are not
 checked. A number of a group that cites a bundle-covered experiment is
 also looked up among the published values the bundle check compared.
 
-Result on the final draft (the line is in `work/s150/number-check.txt`):
-see the last line of this file, written after the review's fixes.
+Result on the final draft (`work/s150/number-check.txt`): **452 numbers
+checked, 0 not found; 58 of them also among the published values that the
+bundle check compared.**
 
 **What the script does not check.** That a number found in the cited
 file is quoted in the same context (panel, rule, threshold, denominator).
@@ -37,7 +38,33 @@ read each paragraph against its files once by hand.
 
 Codex `gpt-6.2-sol`, reasoning effort high, read the draft at commit
 `19d76684` as a sceptical ISMIR referee, with the experiment files and
-the literature notes (findings and what became of them: the notes
-"Session 150"). The paragraph on session 146's ablation was added after
-that commit, on the orchestrating thread's request, and was not in the
-reviewed text.
+the literature notes. The paragraph on session 146's ablation, added on
+the orchestrating thread's request while the review ran (`3d5bbc48`),
+was read too. No fallback model was needed. The fixes are in the commit
+after `04e59bf5`; the draft was not reviewed a second time.
+
+Its findings, all taken: (1) the headline joined different rule settings
+(the matched overlapping-window rule at 200 for the plays and absent
+files, the rules at 240 and 242 for the shared passages, where the rule
+at 200 was never run), and "every offset" meant ten whole-second
+offsets, the four cases two cuts in two indexes: the abstract, Section
+5.3, the conclusion and B2 now split them; (2) two kinds of registration
+(before the search, before rescoring saved reports) are now named, and
+the earlier second search's 5 s silence lead is stated (777 against the
+replay's 776); (3) the classes are named for what was measured
+("unresolved without a name link"; the related role from the panel's
+design; the six absent recordings by their names); (4) the engine
+comparison reports the achieved rates (3.51 and 2.17, 0.255 and 0.490
+per hour) and the tolerances, and the second matched point (+5.1 [+1.9,
++8.2]); (5) the bundle is described as prepared, its release pending,
+with what it does not cover; the public regeneration as one build, with
+the searches run once; (6) detected spans no longer stand for the
+absence of short plays, the collection run counts three configurations,
+and a claims row covers the 40 of 40 lines. Smaller: "most" rescues,
+the bootstrap's 400 recordings, timing within the spread, the tested
+lengths, the ablation's ceiling (104 against 105), its two extra pairs,
+61 against 59 other queries, no causal account of 0893 against 0905,
+A1's 165 and 166, B2's comparators (35 and 25), the related-work
+sentences limited to what the notes checked, "speed settings" for
+"ladder", the title.
+
