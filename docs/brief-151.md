@@ -132,11 +132,14 @@ Your final message: the panel as registered and as run, the table per rule (unre
   margins removed two by name, so its +20 for L2r on session 135's
   panel is +2 here: Eternal Bass - Way Of The Future at 238).
 
+- **D7. After the run (06:50-07:10).** Both queues ended at 06:49 with
+  every search at exit 0; K = 6. Scored once at 06:50, product check
+  06:50-06:52 (holds). The pooled reading of both absent panels (0922)
+  is secondary and labelled as mixing seen and registered material.
+  The time saved (the panel finished 85 minutes before the cutoff) was
+  not spent on an unregistered arm. Numbers review by Codex
+  `gpt-6.2-sol` (high) before the final commit.
+
 ## Running now
 
-From about 06:25: tmux sessions `s151-qa` (`work/s151/queue-a.sh`: chunks
-1, 3, 5) and `s151-qb` (`queue-b.sh`: 2, 4, 6), 9 jobs each, one NAS slot
-each; progress in `work/s151/logs/queue.log`, each search's log in
-`work/s151/logs/ladder-cN-{control,blend}.log` (exit line last). After
-08:15 or when both queues end: `sh work/s151/score.sh`, then
-`sh work/s151/check.sh 18` in tmux.
+Nothing: the searches and the product check ended at 06:52; renders deleted.

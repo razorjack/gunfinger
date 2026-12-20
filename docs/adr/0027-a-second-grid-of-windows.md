@@ -189,7 +189,10 @@ speeds with cuts and crossfades of 3 and 8 s, (d) real mixes with short
 plays the engines now miss, if the user has roles for any; the shared
 test and the perturbations at NAS scale (session 142 ran them at 262
 tracks); then both regressions with the option on and off, and the
-user's decision.
+user's decision. Session 151 (0921) measured the second grid's risk on
+3,000 new absent recordings: it names a file of another recording
+beyond today's rule on 2 (a remaster and an edit of the played
+tracks, by name), where ADR 0028's `shifted` names none.
 
 ## Trying it
 

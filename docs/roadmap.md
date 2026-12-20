@@ -810,7 +810,11 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   names files on 6 of 3,000 absent recordings. Recommended: `shifted`
   in place of `--shifted-windows`, opt-in. Next: the user's decision
   (decisions queue item 1), then ADR 0027's missing steps for the rule
-  chosen.
+  chosen. Session 151 (0920-0923): registered on 3,000 new absent
+  recordings, `shifted` names nothing beyond today's rule (bound
+  0.10%), the second search 2, overlapping at 200 3, at 242 1; the
+  product's count equals the replay. Next for `shifted`: a shared-passage
+  panel on new related pairs and a registered present arm.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed

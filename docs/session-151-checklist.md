@@ -6,12 +6,12 @@
 - [x] Scorer `fresh_strangers.py` and tests
 - [x] Registration 0920; D1 drops the shared-material arm
 - [x] Review 1 (Codex `gpt-6.2-sol`, high) taken
-- [ ] Commit; `work/s151/REGISTERED`
-- [ ] The six chunks searched (stop at 08:15)
-- [ ] Score once; replay check; product check
-- [ ] Experiments 0921 and up
-- [ ] ADR 0028 and 0027 "What is missing", decisions queue item 1
-- [ ] claims B2, B3, N2; draft numbers and the exploratory sentence; open questions 1 and 8
-- [ ] CLAUDE.md item 10, notes, status, roadmap, ledger exposure named
+- [x] Commit; `work/s151/REGISTERED`
+- [x] The six chunks searched (stop at 08:15)
+- [x] Score once; replay check; product check
+- [x] Experiments 0921 and up
+- [x] ADR 0028 and 0027 "What is missing", decisions queue item 1
+- [x] claims B2, B3, N2; draft numbers and the exploratory sentence; open questions 1 and 8
+- [x] CLAUDE.md item 10, notes, status, roadmap, ledger exposure named
 - [ ] Numbers review; fmt/clippy/tests of changed crates (none changed); Python tests
 - [ ] Renders deleted; WORK-DONE

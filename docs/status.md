@@ -1880,3 +1880,13 @@ second point rests on seen panels; no real mix with short plays; the
 fresh panel is not in the bundle. Brief `docs/brief-150.md`; notes
 "Session 150".
 
+## 2026-12-20: session 151, the one-search window rules on new absent recordings, registered
+
+On 3,000 absent recordings no session had searched (0920-0923),
+`--window-rule shifted` names a file of another recording beyond
+today's rule on none (95% bound 0.10% of recordings), the second search
+on 2; overlapping windows at 200 on 3 and at 242 on 1. The product's
+count equals the replay on 217 queries. This registers `shifted`'s
+absent-recording leg on new material; the paper's shared-passage claim
+stays exploratory (the arm was dropped before registration). Brief
+`docs/brief-151.md`; notes "Session 151".

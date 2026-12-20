@@ -221,9 +221,9 @@ On two real public mixes with public source tracks ("Break the Mixter" Vol. 1, e
 
 <!-- src: 0790, 0872, 0713 -->
 
-**Seen data.** The related-version count rests on 419 queries of 9 families, seen many times. The 3,000 absent recordings and the shared-passage panels are seen. The engine comparison of Section 5.4 is retrospective. Registered before the search, on fresh recordings: the comparison in Section 5.3, the misses and rescues of Sections 5.1 and 5.2, the earlier second-search test's present arm in Section 5.2 and the ablation. Registered before rescoring saved reports: the matched-threshold comparison of Section 5.2 and Section 5.4.
+**Seen data.** The related-version count rests on 419 queries of 9 families, seen many times. The 3,000 absent recordings and the shared-passage panels are seen. On 3,000 further absent recordings new to the ledger, registered before the search, the overlapping-window rule at 200 names a file beyond the three-window rule on 3 recordings against the second search's 2 (one-sided 95% bounds 0.26% and 0.21%), and the shifted decision on none (bound 0.10%); the absent-recording risk is therefore registered in direction and small in size, and the shared-passage risk remains exploratory. The engine comparison of Section 5.4 is retrospective. Registered before the search, on fresh recordings: the comparison in Section 5.3, the misses and rescues of Sections 5.1 and 5.2, the earlier second-search test's present arm in Section 5.2 and the ablation. Registered before rescoring saved reports: the matched-threshold comparison of Section 5.2 and Section 5.4.
 
-<!-- src: 0792, 0793, 0905, 0802, 0794, 0712, 0761, 0890, 0741 -->
+<!-- src: 0792, 0793, 0905, 0802, 0794, 0712, 0761, 0890, 0741; 0921 (3 against 2 of 3,000; bounds 0.26%, 0.21%, 0.10%) -->
 
 **Labels.** Related versions are classed by listening verdicts, measured shared passages and name keys; the class without a name link is a name rule, and the related role on the matching panel comes from the panel's design. A blind listening sample of the strongest wrong names of both engines (58 questions) is prepared but not yet answered. No detection reported here was judged by ear for this paper.
 

@@ -201,6 +201,17 @@ external review (`docs/research/2026-11-05-external-review.md`).
   opt-in, off by default; the other two values are not offered. To
   decide: whether ADR 0028's `shifted` replaces ADR 0027's second
   search, and whether the other two values stay in the code.
+- **New absent recordings, registered (session 151, 0920-0923).** On
+  3,000 recordings no session had searched, left out of the index,
+  `shifted` names a file of another recording beyond today's rule on 0
+  (95% bound 0.10% of recordings), the second search on 2 (a remaster
+  and an edit of the played tracks, by name); the product's count
+  equals the replay on 217 queries. Overlapping windows at 200 name 3
+  (one with no shared artist or title, 9 hits over), at 242 one. This
+  is the first registered leg for `shifted` on new material; its
+  shared-passage leg is still the development halves (0905), and no
+  new shared-passage panel was run (brief 151, D1). The recommendation
+  above does not change.
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 
