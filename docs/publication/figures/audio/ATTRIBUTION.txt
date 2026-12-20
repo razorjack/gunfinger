@@ -1,0 +1,16 @@
+fig1-excerpt.opus
+
+140.0-160.0 s of "World of Fantasy (Beat Doctor remix)" by Psychadelik
+Pedestrian, from "2010 Remixes : Part 3" on Toucan Music
+(https://www.toucanmusic.com/releases/tou272), position 4 of
+"Toucan Music presents 2010".
+
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+
+The release page's attribution: "2010 Remixes : Part 3 by Psychadelik
+Pedestrian is licensed under a Creative Commons Attribution 4.0
+International License."
+
+Changes: cut to 20 s, 50 ms fades at both ends, encoded as Opus at
+64 kbit/s, metadata replaced.

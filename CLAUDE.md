@@ -235,4 +235,8 @@ anything else:
    downloaded the five (`docs/brief-140.md`, `docs/session-140-checklist.md`,
    experiments 0820-0822; the manifest
    `docs/experiments/data/0820-public-mixes-manifest.tsv`; the files in
-   `work/datasets/public-mixes/`, its README first)
+   `work/datasets/public-mixes/`, its README first). Session 147 exported the website's figure data
+   (`docs/brief-147.md`, `docs/session-147-checklist.md`, experiments
+   0880-0883; `docs/publication/figures/`, its README first;
+   `figure-data speed|grid`, `scripts/analysis/figure_grid.py`,
+   `figure_risk.py`, `figure_preview.py`)

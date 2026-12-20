@@ -204,10 +204,9 @@ ps.onchange = draw; ph.oninput = draw; draw();
 
 
 def fig2(data_dir, out_dir):
-    path = os.path.join(data_dir, 'fig2-grid.json')
-    if not os.path.exists(path):
-        return
-    data = json.load(open(path))
+    base = os.path.join(data_dir, 'fig2-grid')
+    data = json.load(open(os.path.join(base, 'index.json')))
+    data['plays'] = [json.load(open(os.path.join(base, x['file']))) for x in data['plays']]
     page = PAGE.format(title='Figure 2 preview: the window grid', note=data.get('note', ''), body=FIG2_BODY,
                        data=json.dumps(data), script=COMMON + FIG2_SCRIPT)
     write(out_dir, 'fig2-grid.html', page)

@@ -1298,6 +1298,11 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   kept. Next: start and end times by ear (estimate 11-22 h per listener
   for all five), a copy of Toucan 2017, and the rights questions of
   0821 before more than times, decisions and links is published.
+  *Session 147 (0880-0883):* figure data for the website from the
+  engines' own code on T10 and B1 (a CC BY excerpt under speed and
+  damage, two generated plays at 20 phases, 138's risk curves),
+  `docs/publication/figures/`. Next: the user decides on publishing the
+  audio and data (decisions queue item 21); the website is written.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds

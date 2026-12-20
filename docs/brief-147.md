@@ -71,7 +71,8 @@ Your final message: the excerpts and their licences, the files with their sizes,
   T10 position 5 and B1 position 2. A screen with FFmpeg's
   `aspectralstats` and `astats` over 20 s windows (script
   `work/s147/scripts/choose.py`) put 140-160 s of this track lowest in
-  spectral flatness of its loud passages (median 0.014: tonal) while its
+  spectral flatness among its loud passages (median 0.014 over the
+  window's frames: tonal) while its
   level jumps (more than 4 dB from one 50 ms frame to the next) come about
   4 a second (drum onsets). T10/5's loud passages are noisier (flatness
   0.10-0.18), B1/2's flatter (0.045-0.075).
@@ -101,3 +102,31 @@ Your final message: the excerpts and their licences, the files with their sizes,
   the onset in the population's origin; the preview's aggregation and
   axes; the export validates its excerpt and lead-in and carries the
   credit in every condition file.
+
+## Runs
+
+- 01:03: the final exports from build `ac24c1d3`
+  (`work/bin/s147-final/`, SHA-256 `01ea1a10...`), tmux `s147-final`,
+  `work/s147/run-final.sh`, log `work/s147/run-final.log` (each step's
+  own log beside it).
+- 01:22: the exports again from build `df594fca` (the command line
+  written with file names only; SHA-256 `9540bab6...`), tmux
+  `s147-final2`, the same script; the previous run's figure 1 files and
+  evidence kept in `work/s147/prev-fig1/` and `prev-grid.jsonl` for the
+  comparison.
+
+## The numbers review
+
+- **D5.** Codex `gpt-6.2-sol` (high) checked 0880-0883 and the README
+  against the data. Its ten findings were corrected: slowed renders last
+  longer than 20 s and reach a third window, so 11 ladder and 9
+  invariant detections meet their 3-window rules (0881 had said none);
+  the ladder's neighbouring rungs and the invariant engine's weak lines
+  at the range's edge described as the data show them; figure 2's file
+  format in the README; the licence of T10/2's second file (CC BY-NC 3.0
+  by the mix page's notice) and credits added to figure 2's play files;
+  0883's comparison at 60 s, the budgets (four, each read two ways) and
+  the source of its intervals; 0882's wording at phase 5.5 and on the
+  alternate file; render sizes, commands and field descriptions; 0880's
+  account of the tests and the excerpt screen. Figure 2's and figure 3's
+  numbers were found correct.
