@@ -2004,3 +2004,13 @@ the rules as they stand. The newest query ledger is session 153's
 recordings, their surroundings and relatives:
 `work/s153/panels/s153-ledger-extension.json`).
 
+## 2026-12-20: session 155, two windows at a higher threshold, exploratory
+
+Replayed from saved evidence (0960-0962): "`shifted` or H hits in 2
+windows" meets the shared-panel bars from H = 380 and finds 252 of
+1,400 plays of 10 s there (two windows at 240: 1,134; `shifted`: 0),
+3,004 of 4,200 plays against 2,623. 380 is fitted on the seen passages,
+and the wrong versions' hits on 10 s shared passages (299-360) overlap
+true 10 s plays' (median 306). Not worth a registered test of its own;
+register it beside `shifted` if the validation halves are released.
+

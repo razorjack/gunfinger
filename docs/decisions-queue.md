@@ -225,6 +225,27 @@ external review (`docs/research/2026-11-05-external-review.md`).
   neither repeated nor refuted. The product's count equals the replay on
   600 plays. The recommendation does not change; the shared-passage leg
   still needs passages known to be shared.
+- **Two windows at a higher threshold, exploratory (session 155,
+  0960-0962).** Replayed from the night's saved evidence, no search:
+  "`shifted`, or H first-grid hits in 2 windows" meets 0831's bars on
+  the shared panels' development halves from H = 380 (175 wrong pairs,
+  as `shifted`), and there finds 3,004 of session 153's 4,200 plays
+  against `shifted`'s 2,623 (252 of the 1,400 plays of 10 s against 0)
+  and 3,124 of session 137's 4,000 against 2,897, with nothing named
+  beyond today's rule on sessions 137's and 151's absent recordings
+  (on 153's absent arm, the one VIP play `shifted` already names). But 380 is fitted: it is
+  the first step of the grid above the strongest wrong version on the
+  seen 10 s passages (360 hits, one cut of one family in two indexes;
+  the bars hold from 361), and the hits of those
+  wrong versions (299-360) lie inside the hits of true 10 s plays
+  (median 306 on 153's panel), so the clause keeps only about a fifth
+  of the 10 s plays that two windows at 240 found. The fresh panels are
+  spent for this H; only the validation halves (or a new panel of
+  measured shared passages) could test it. A registered test of its own
+  is not worth that material; if the user releases the validation
+  halves for `shifted`, "`shifted` or 380" can be registered beside it
+  as a secondary rule at no extra search. The recommendation does not
+  change.
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 

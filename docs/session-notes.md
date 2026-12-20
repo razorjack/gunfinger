@@ -178,6 +178,7 @@ that holds it.
 - "Session 154" (2026-12-20): the paper's second draft cut to 4,067 words of prose with 0921 and the bundle's 388 comparisons folded in, Figures 1 and 2 drawn, session 153's result marked as pending, and the findings for the website (`docs/publication/findings.md`). `this file`
 - "Session 153" (2026-12-20): wrong versions by window placement on random passages of 1,400 new recordings with an indexed relative by name, registered: no rule makes a play newly wrong with the recording indexed, `shifted` finds as many plays as the second search (2,623 and 2,624 of 4,200), and the shared-passage readings were not tested (a relative named on 6 recordings). `this file`
 - "The night of 2026-12-19" (2026-12-20): the orchestrating thread's handoff: what is merged where, what was checked, what waits for the user.
+- "Session 155" (2026-12-20): two windows at a higher threshold, replayed from the night's saved evidence (exploratory): "`shifted` or H in 2 windows" meets the shared-panel bars from H = 380, a value fitted on seen passages, and keeps 252 of the 1,134 plays of 10 s that two windows at 240 found; the wrong versions' hits overlap true 10 s plays'. `this file`
 
 ## Session 70
 
@@ -9121,3 +9122,40 @@ The orchestrating thread's handoff (2026-12-20, 09:00).
   supplement if the paper goes to a double-blind venue; the related
   work's unread sources.
 
+## Session 155
+
+2026-12-20, 08:51-09:55, branch `s155-two-windows-threshold` (from
+`night-2026-12-19` at `05db48ec`). Brief `docs/brief-155.md`, checklist
+`docs/session-155-checklist.md`, experiments 0960-0962, scorer
+`scripts/analysis/two_window_threshold.py` with tests. No search, no
+render, no build, no Rust change; no NAS read.
+
+- **Result** (exploratory; H read on seen panels). The rule "today's
+  rule (or `shifted`), or H first-grid hits in 2 windows" replayed for
+  H = 240-600 in steps of 20, through each session's own scorer. At 240
+  the replay reproduces 0905 (204 wrong pairs, 4 passages newly wrong),
+  0908 (3,643), 0921 (0) and 0941 (3,918; 1,134 / 1,388 / 1,396; 0
+  newly wrong). Both forms meet 0831's bars on both development halves
+  from H = 380 on the sampled grid (from 361, by the numbers review's check); below, the fire-6 10 s cut stays newly wrong (N1).
+  "`shifted` or 380": 175 wrong pairs (as `shifted`); 153's plays 3,004
+  against `shifted`'s 2,623 (10 s 252 against 0); 137's 3,124 against
+  2,897; nothing beyond today's rule on either absent panel.
+- **The distributions overlap.** Wrong files on the shared 10 s cuts:
+  845 result-file pairs, median 62 hits, 95% below 166, but the 26 at
+  240 or more hold 299-360. True 10 s plays (153): median 306, 75% at
+  356 or fewer; 252 of 1,400 hold 380 or more.
+- **For item 1 and ADR 0028.** A two-window clause at a higher threshold
+  is not worth a registered test of its own: the fresh panels are spent
+  for 380, and only the validation halves (or a new panel of measured
+  shared passages) remain; if the user releases
+  them for `shifted`, register "`shifted` or 380" beside it. Paragraphs
+  added to decisions queue item 1, ADR 0028's "What is missing" and the
+  roadmap. No default or option changes.
+- **Reviews.** Review 1 (Codex `gpt-6.2-sol`, high: the script passed
+  150 lines): two small points taken (distribution unit, the shared
+  replay's completeness checks), replay run again (D5). Numbers review (the same model, high): no
+  count wrong; its wording points taken (D6).
+- **Data.** `work/s155/replay.json` (log `replay.log`, `exit 0`); the
+  curve `docs/experiments/data/0961-two-window-threshold-curve.json`.
+- **Handoff.** Nothing running; nothing to delete. Times are indicative
+  (shared machine).

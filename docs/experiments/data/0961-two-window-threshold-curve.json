@@ -1,0 +1,1304 @@
+{
+ "bars_0831": "N1 no passage (cut and index) wrong at some offset where today is wrong at none; N2 no file of role other newly named in a passage where today never names it, and the blend partner newly confident in no result; N3 wrong result-file pairs added over today at most 2% of results (22.4 and 15.2); each on both panels. On the sampled grid the bars first hold at 380; they hold from 361 (numbers review).",
+ "experiment": "0961",
+ "exploratory": true,
+ "hits": {
+  "fresh_137_11s_played": {
+   "at_least_240": 484,
+   "at_least_380": 123,
+   "max": 675,
+   "min": 0,
+   "n": 800,
+   "positive": 686,
+   "q10": 0,
+   "q25": 195,
+   "q5": 0,
+   "q50": 273,
+   "q75": 339,
+   "q90": 407,
+   "q95": 441
+  },
+  "plays_153_10s_played": {
+   "at_least_240": 1134,
+   "at_least_380": 252,
+   "max": 567,
+   "min": 0,
+   "n": 1400,
+   "positive": 1280,
+   "q10": 162,
+   "q25": 259,
+   "q5": 0,
+   "q50": 306,
+   "q75": 356,
+   "q90": 408,
+   "q95": 450
+  },
+  "shared_10s_played": {
+   "at_least_240": 234,
+   "at_least_380": 175,
+   "max": 641,
+   "min": 0,
+   "n": 390,
+   "positive": 327,
+   "q10": 0,
+   "q25": 147,
+   "q5": 0,
+   "q50": 340,
+   "q75": 461,
+   "q90": 516,
+   "q95": 569
+  },
+  "shared_10s_wrong": {
+   "at_least_240": 26,
+   "at_least_380": 0,
+   "max": 360,
+   "min": 6,
+   "n": 845,
+   "positive": 845,
+   "q10": 29,
+   "q25": 45,
+   "q5": 19,
+   "q50": 62,
+   "q75": 80,
+   "q90": 104,
+   "q95": 166
+  }
+ },
+ "note": "Plays found against wrong result-file pairs on the shared panels (first panel; the second has none under any rule), one point per H; exploratory, H read on seen panels. Units as 0905, 0794, 0921 and 0941.",
+ "points": [
+  {
+   "bars_hold": false,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 484,
+    "15": 764,
+    "20": 797,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3643,
+   "h": 240,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    1134,
+    1388,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3918,
+   "rule": "today-or-2w-240",
+   "shared_added_pairs": 35,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    573,
+    389
+   ],
+   "shared_wrong_pairs": 204,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 439,
+    "15": 753,
+    "20": 797,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3587,
+   "h": 260,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    1048,
+    1382,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3826,
+   "rule": "today-or-2w-260",
+   "shared_added_pairs": 32,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    564,
+    386
+   ],
+   "shared_wrong_pairs": 201,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 387,
+    "15": 730,
+    "20": 796,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3511,
+   "h": 280,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    910,
+    1376,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3682,
+   "rule": "today-or-2w-280",
+   "shared_added_pairs": 32,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    550,
+    382
+   ],
+   "shared_wrong_pairs": 201,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 331,
+    "15": 699,
+    "20": 796,
+    "22.1": 797,
+    "25": 800
+   },
+   "fresh_137_plays": 3423,
+   "h": 300,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    753,
+    1372,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3521,
+   "rule": "today-or-2w-300",
+   "shared_added_pairs": 28,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    547,
+    379
+   ],
+   "shared_wrong_pairs": 197,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 269,
+    "15": 660,
+    "20": 794,
+    "22.1": 797,
+    "25": 800
+   },
+   "fresh_137_plays": 3320,
+   "h": 320,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    585,
+    1361,
+    1394
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3340,
+   "rule": "today-or-2w-320",
+   "shared_added_pairs": 18,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    545,
+    378
+   ],
+   "shared_wrong_pairs": 187,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 206,
+    "15": 625,
+    "20": 792,
+    "22.1": 796,
+    "25": 800
+   },
+   "fresh_137_plays": 3219,
+   "h": 340,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    422,
+    1345,
+    1394
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3161,
+   "rule": "today-or-2w-340",
+   "shared_added_pairs": 8,
+   "shared_passages_newly_wrong": 2,
+   "shared_true_plays": [
+    545,
+    371
+   ],
+   "shared_wrong_pairs": 177,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 161,
+    "15": 591,
+    "20": 786,
+    "22.1": 795,
+    "25": 800
+   },
+   "fresh_137_plays": 3133,
+   "h": 360,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    333,
+    1326,
+    1394
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3053,
+   "rule": "today-or-2w-360",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 2,
+   "shared_true_plays": [
+    544,
+    361
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 133,
+    "15": 553,
+    "20": 783,
+    "22.1": 795,
+    "25": 800
+   },
+   "fresh_137_plays": 3064,
+   "h": 380,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    252,
+    1300,
+    1393
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2945,
+   "rule": "today-or-2w-380",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    536,
+    360
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 97,
+    "15": 513,
+    "20": 777,
+    "22.1": 793,
+    "25": 800
+   },
+   "fresh_137_plays": 2980,
+   "h": 400,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    169,
+    1264,
+    1393
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2826,
+   "rule": "today-or-2w-400",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    526,
+    356
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 74,
+    "15": 476,
+    "20": 772,
+    "22.1": 792,
+    "25": 800
+   },
+   "fresh_137_plays": 2914,
+   "h": 420,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    115,
+    1211,
+    1393
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2719,
+   "rule": "today-or-2w-420",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    507,
+    349
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 54,
+    "15": 441,
+    "20": 764,
+    "22.1": 789,
+    "25": 800
+   },
+   "fresh_137_plays": 2848,
+   "h": 440,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    84,
+    1163,
+    1391
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2638,
+   "rule": "today-or-2w-440",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    488,
+    344
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 41,
+    "15": 406,
+    "20": 757,
+    "22.1": 787,
+    "25": 800
+   },
+   "fresh_137_plays": 2791,
+   "h": 460,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    53,
+    1119,
+    1391
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2563,
+   "rule": "today-or-2w-460",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    483,
+    337
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 39,
+    "15": 386,
+    "20": 751,
+    "22.1": 787,
+    "25": 800
+   },
+   "fresh_137_plays": 2763,
+   "h": 480,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    35,
+    1054,
+    1391
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2480,
+   "rule": "today-or-2w-480",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    462,
+    321
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 31,
+    "15": 362,
+    "20": 740,
+    "22.1": 786,
+    "25": 800
+   },
+   "fresh_137_plays": 2719,
+   "h": 500,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    18,
+    994,
+    1389
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2401,
+   "rule": "today-or-2w-500",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    451,
+    318
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 26,
+    "15": 346,
+    "20": 725,
+    "22.1": 783,
+    "25": 800
+   },
+   "fresh_137_plays": 2680,
+   "h": 520,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    8,
+    942,
+    1387
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2337,
+   "rule": "today-or-2w-520",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    434,
+    315
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 19,
+    "15": 330,
+    "20": 715,
+    "22.1": 781,
+    "25": 800
+   },
+   "fresh_137_plays": 2645,
+   "h": 540,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    3,
+    906,
+    1381
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2290,
+   "rule": "today-or-2w-540",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    430,
+    309
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 17,
+    "15": 316,
+    "20": 706,
+    "22.1": 779,
+    "25": 800
+   },
+   "fresh_137_plays": 2618,
+   "h": 560,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    2,
+    874,
+    1378
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2254,
+   "rule": "today-or-2w-560",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    428,
+    307
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 14,
+    "15": 299,
+    "20": 699,
+    "22.1": 774,
+    "25": 800
+   },
+   "fresh_137_plays": 2586,
+   "h": 580,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    0,
+    845,
+    1373
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2218,
+   "rule": "today-or-2w-580",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    422,
+    305
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "today",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 14,
+    "15": 285,
+    "20": 692,
+    "22.1": 770,
+    "25": 799
+   },
+   "fresh_137_plays": 2560,
+   "h": 600,
+   "plays_153_absent_relative_newly": 0,
+   "plays_153_by_length": [
+    0,
+    820,
+    1368
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2188,
+   "rule": "today-or-2w-600",
+   "shared_added_pairs": 4,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    415,
+    302
+   ],
+   "shared_wrong_pairs": 173,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 484,
+    "15": 764,
+    "20": 797,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3643,
+   "h": 240,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    1134,
+    1388,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3918,
+   "rule": "shifted-or-2w-240",
+   "shared_added_pairs": 35,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    573,
+    389
+   ],
+   "shared_wrong_pairs": 204,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 439,
+    "15": 755,
+    "20": 797,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3589,
+   "h": 260,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    1048,
+    1386,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3830,
+   "rule": "shifted-or-2w-260",
+   "shared_added_pairs": 32,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    564,
+    389
+   ],
+   "shared_wrong_pairs": 201,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 388,
+    "15": 733,
+    "20": 796,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3515,
+   "h": 280,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    910,
+    1384,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3690,
+   "rule": "shifted-or-2w-280",
+   "shared_added_pairs": 32,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    550,
+    387
+   ],
+   "shared_wrong_pairs": 201,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 333,
+    "15": 709,
+    "20": 796,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3436,
+   "h": 300,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    753,
+    1382,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3531,
+   "rule": "shifted-or-2w-300",
+   "shared_added_pairs": 30,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    547,
+    385
+   ],
+   "shared_wrong_pairs": 199,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 274,
+    "15": 673,
+    "20": 796,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3341,
+   "h": 320,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    585,
+    1376,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3357,
+   "rule": "shifted-or-2w-320",
+   "shared_added_pairs": 20,
+   "shared_passages_newly_wrong": 4,
+   "shared_true_plays": [
+    545,
+    384
+   ],
+   "shared_wrong_pairs": 189,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 215,
+    "15": 645,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3253,
+   "h": 340,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    422,
+    1370,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3188,
+   "rule": "shifted-or-2w-340",
+   "shared_added_pairs": 10,
+   "shared_passages_newly_wrong": 2,
+   "shared_true_plays": [
+    545,
+    378
+   ],
+   "shared_wrong_pairs": 179,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": false,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 172,
+    "15": 617,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3182,
+   "h": 360,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    333,
+    1364,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3093,
+   "rule": "shifted-or-2w-360",
+   "shared_added_pairs": 8,
+   "shared_passages_newly_wrong": 2,
+   "shared_true_plays": [
+    544,
+    368
+   ],
+   "shared_wrong_pairs": 177,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 144,
+    "15": 587,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3124,
+   "h": 380,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    252,
+    1356,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 3004,
+   "rule": "shifted-or-2w-380",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    536,
+    367
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 112,
+    "15": 562,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3067,
+   "h": 400,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    169,
+    1349,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2914,
+   "rule": "shifted-or-2w-400",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    527,
+    363
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 90,
+    "15": 536,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 3019,
+   "h": 420,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    115,
+    1339,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2850,
+   "rule": "shifted-or-2w-420",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    509,
+    356
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 70,
+    "15": 519,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2982,
+   "h": 440,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    84,
+    1331,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2811,
+   "rule": "shifted-or-2w-440",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    490,
+    351
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 60,
+    "15": 505,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2958,
+   "h": 460,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    53,
+    1319,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2768,
+   "rule": "shifted-or-2w-460",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    485,
+    344
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 58,
+    "15": 502,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2953,
+   "h": 480,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    35,
+    1310,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2741,
+   "rule": "shifted-or-2w-480",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    467,
+    328
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 51,
+    "15": 495,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2939,
+   "h": 500,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    18,
+    1292,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2706,
+   "rule": "shifted-or-2w-500",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    457,
+    325
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 47,
+    "15": 489,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2929,
+   "h": 520,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    8,
+    1282,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2686,
+   "rule": "shifted-or-2w-520",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    440,
+    323
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 40,
+    "15": 485,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2918,
+   "h": 540,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    3,
+    1275,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2674,
+   "rule": "shifted-or-2w-540",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    437,
+    317
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 38,
+    "15": 481,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2912,
+   "h": 560,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    2,
+    1263,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2661,
+   "rule": "shifted-or-2w-560",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    435,
+    315
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 36,
+    "15": 477,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2906,
+   "h": 580,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    0,
+    1257,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2653,
+   "rule": "shifted-or-2w-580",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    430,
+    313
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  },
+  {
+   "bars_hold": true,
+   "base": "shifted",
+   "fresh_137_absent_beyond_today": 0,
+   "fresh_137_by_length": {
+    "11": 36,
+    "15": 475,
+    "20": 795,
+    "22.1": 798,
+    "25": 800
+   },
+   "fresh_137_plays": 2904,
+   "h": 600,
+   "plays_153_absent_relative_newly": 1,
+   "plays_153_by_length": [
+    0,
+    1251,
+    1396
+   ],
+   "plays_153_newly_wrong": 0,
+   "plays_153_present": 2647,
+   "rule": "shifted-or-2w-600",
+   "shared_added_pairs": 6,
+   "shared_passages_newly_wrong": 0,
+   "shared_true_plays": [
+    423,
+    310
+   ],
+   "shared_wrong_pairs": 175,
+   "strangers_151_beyond_today": 0
+  }
+ ],
+ "reference": [
+  {
+   "fresh_137_plays": 2418,
+   "plays_153_by_length": [
+    0,
+    617,
+    1310
+   ],
+   "plays_153_present": 1927,
+   "rule": "today",
+   "shared_true_plays": [
+    388,
+    286
+   ],
+   "shared_wrong_pairs": 169,
+   "source": "shared panels 0905; 137 fresh panel 0794/0908; 153 plays 0941"
+  },
+  {
+   "fresh_137_plays": 2897,
+   "plays_153_by_length": [
+    0,
+    1227,
+    1396
+   ],
+   "plays_153_present": 2623,
+   "rule": "shifted-240",
+   "shared_true_plays": [
+    414,
+    306
+   ],
+   "shared_wrong_pairs": 175,
+   "source": "shared panels 0905; 137 fresh panel 0794/0908; 153 plays 0941"
+  },
+  {
+   "fresh_137_plays": 2894,
+   "plays_153_by_length": [
+    0,
+    1228,
+    1396
+   ],
+   "plays_153_present": 2624,
+   "rule": "second grid",
+   "shared_true_plays": [
+    415,
+    306
+   ],
+   "shared_wrong_pairs": 179,
+   "source": "shared panels 0905; 137 fresh panel 0794/0908; 153 plays 0941"
+  }
+ ],
+ "replay_sha256": "79d587eed89ec236",
+ "session": 155,
+ "shared_results": [
+  1120,
+  760
+ ]
+}

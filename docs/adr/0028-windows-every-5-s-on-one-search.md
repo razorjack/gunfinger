@@ -133,6 +133,18 @@ the user's decision. `two-windows` and `overlapping` find a quarter more
 of the fresh short plays but would need a rule that keeps related versions out of
 10 s passages; nothing here tests one.
 
+A higher threshold for two windows (session 155, 0960-0962,
+exploratory, replayed from saved evidence): "`shifted`, or H
+first-grid hits in 2 windows" meets 0831's bars on the development
+halves from H = 380 and there finds 252 of session 153's 1,400 plays of
+10 s (two windows at 240: 1,134; `shifted`: 0). The value is fitted on
+the seen passages (20 hits over their strongest wrong version), and the
+wrong versions' hits on 10 s shared passages (299-360) overlap those of
+true 10 s plays (median 306), so on these observed first-grid counts no single cutoff separates them; the bars hold from 361, just above the strongest wrong version (360).
+Missing for it: a registered reading on the validation halves, best
+taken beside `shifted`'s in the same run, since the fresh panels have
+been read at this H.
+
 ## Trying it
 
 ```sh
