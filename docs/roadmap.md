@@ -831,7 +831,7 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   or 380 hits in 2 windows" meets the shared-panel bars on the seen
   halves and finds 252 of 1,400 plays of 10 s (two windows at 240:
   1,134), but 380 is fitted and the wrong versions' hits overlap true
-  10 s plays'; testable only on the validation halves, beside `shifted`.
+  10 s plays'; testable only on the validation halves (beside `shifted`) or a new panel of measured shared passages.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed

@@ -1,5 +1,5 @@
 {
- "bars_0831": "N1 no passage newly wrong, N2 no unrelated file newly named, N3 added wrong result-file pairs at most 2% of results (22.4 and 15.2), each on both panels",
+ "bars_0831": "N1 no passage (cut and index) wrong at some offset where today is wrong at none; N2 no file of role other newly named in a passage where today never names it, and the blend partner newly confident in no result; N3 wrong result-file pairs added over today at most 2% of results (22.4 and 15.2); each on both panels. On the sampled grid the bars first hold at 380; they hold from 361 (numbers review).",
  "experiment": "0961",
  "exploratory": true,
  "hits": {
@@ -1260,7 +1260,7 @@
     286
    ],
    "shared_wrong_pairs": 169,
-   "source": "0905"
+   "source": "shared panels 0905; 137 fresh panel 0794/0908; 153 plays 0941"
   },
   {
    "fresh_137_plays": 2897,
@@ -1276,7 +1276,7 @@
     306
    ],
    "shared_wrong_pairs": 175,
-   "source": "0905"
+   "source": "shared panels 0905; 137 fresh panel 0794/0908; 153 plays 0941"
   },
   {
    "fresh_137_plays": 2894,
@@ -1292,7 +1292,7 @@
     306
    ],
    "shared_wrong_pairs": 179,
-   "source": "0905"
+   "source": "shared panels 0905; 137 fresh panel 0794/0908; 153 plays 0941"
   }
  ],
  "replay_sha256": "79d587eed89ec236",

@@ -10,7 +10,7 @@
 
 **Method.** `scripts/analysis/two_window_threshold.py` (tests `test_two_window_threshold.py`) adds the rule to each session's own scorer at run time and calls that scorer's row builder and counts: `window_vote.shared_rows` and `shifted_safety.count_shared` (units and bars of 0831), `window_rules.panel_rows`, `fresh_strangers.rule_counts`, `relatives_by_placement.arm_table`. Each scorer's own checks run (report against panel, evidence against report, the frozen snapshot, the registered panel files, the first grid against session 142's on all 1,880 shared results). "Today or H in 2 windows": `hits >= 240 and windows >= 3`, or `hits >= H and windows >= 2` (first grid). "`shifted` or H in 2 windows": `shifted`'s 240 in 3 windows of either grid, or the same clause. H runs from 240 to 600 in steps of 20. Output `work/s155/replay.json`; log `work/s155/replay.log` (`exit 0`, about 2 min of one thread on a shared machine, indicative).
 
-**The check at H = 240** (at 240 the clause contains today's rule, so both forms equal `two-windows`). Every count reproduces its source:
+**The check at H = 240** (at 240 the clause contains today's rule, so the first form equals `two-windows` by definition; the `shifted` form can also name a file by 3 windows of the later grid below 240 first-grid hits, and here gives the same counts). Every count reproduces its source:
 
 | Source | Published (two windows at 240) | Replay |
 |---|---|---|

@@ -232,9 +232,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   as `shifted`), and there finds 3,004 of session 153's 4,200 plays
   against `shifted`'s 2,623 (252 of the 1,400 plays of 10 s against 0)
   and 3,124 of session 137's 4,000 against 2,897, with nothing named
-  beyond today's rule on the absent recordings. But 380 is fitted: it is
-  the first step above the strongest wrong version on the seen 10 s
-  passages (360 hits, two passages of one family), and the hits of those
+  beyond today's rule on sessions 137's and 151's absent recordings
+  (on 153's absent arm, the one VIP play `shifted` already names). But 380 is fitted: it is
+  the first step of the grid above the strongest wrong version on the
+  seen 10 s passages (360 hits, one cut of one family in two indexes;
+  the bars hold from 361), and the hits of those
   wrong versions (299-360) lie inside the hits of true 10 s plays
   (median 306 on 153's panel), so the clause keeps only about a fifth
   of the 10 s plays that two windows at 240 found. The fresh panels are

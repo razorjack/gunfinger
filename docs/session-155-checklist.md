@@ -6,5 +6,5 @@
 - [x] Review 1 (Codex `gpt-6.2-sol`, high) taken; replay run again
 - [x] Experiments 0960-0962; curve data 0961
 - [x] Decisions queue item 1, ADR 0028, roadmap, CLAUDE.md item 10, notes, status
-- [ ] Numbers review (Codex `gpt-6.2-sol`, high)
-- [ ] Python tests; commit; WORK-DONE
+- [x] Numbers review (Codex `gpt-6.2-sol`, high) taken
+- [x] Python tests; commit; WORK-DONE
