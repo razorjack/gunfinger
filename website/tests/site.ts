@@ -160,6 +160,24 @@ const eachPage = async (browser: Browser): Promise<void> => {
       }
 };
 
+const tracklist = async (browser: Browser): Promise<void> => {
+  const output = readFileSync(
+    resolve(dist, "../../docs/publication/figures/data/fig4-mix/tracklist.txt"),
+    "utf8",
+  ).trimEnd();
+  const command = '$ gunfinger identify "Stakka & Skynet - Knowledge Magazine Mix (2000).m4a"';
+  for (const width of [320, 390, 1280]) {
+    const { page } = await open(browser, "/", { width });
+    await page.evaluate(() => document.fonts.ready);
+    const example = page.locator("pre.terminal");
+    assert.ok(await example.isVisible());
+    assert.equal(await example.innerText(), command + "\n" + output);
+    assert.ok(await example.evaluate((element) => element.scrollWidth <= element.clientWidth));
+    assert.equal(await page.locator("pre.terminal ~ figure.mix-result").count(), 1);
+    await page.context().close();
+  }
+};
+
 const theme = async (browser: Browser): Promise<void> => {
   const { page, errors } = await open(browser, PAGE, { width: 1280, height: 1400 });
   const canvas = page.locator("figure.frame canvas").first();
@@ -246,6 +264,30 @@ const keyboard = async (browser: Browser): Promise<void> => {
     "Skip to the content",
     "the first stop is the skip link",
   );
+  const sound = page.locator("figure.frame", { hasText: "Twenty seconds of music, twice" });
+  await sound.scrollIntoViewIfNeeded();
+  await sound.locator(".credit a").first().waitFor();
+  const position = sound.getByRole("slider", { name: "Position in the excerpt" });
+  const frequency = sound.getByRole("slider", { name: "Frequency" });
+  const canvas = sound.locator("canvas");
+  const readout = sound.locator(".readout");
+  await canvas.hover();
+  assert.match((await position.getAttribute("aria-valuetext"))!, /^0\.000 seconds, .* at 1,000 Hz/);
+  await position.focus();
+  assert.match(await readout.innerText(), /^0\.000 s.*1,000 Hz/);
+  await canvas.hover({ position: { x: 120, y: 150 } });
+  assert.doesNotMatch(await readout.innerText(), /^0\.000 s/);
+  await position.press("Home");
+  assert.match(await readout.innerText(), /^0\.000 s.*1,000 Hz/);
+  await position.press("ArrowRight");
+  assert.match(await readout.innerText(), /0\.016 s.*1,000 Hz/);
+  await canvas.hover({ position: { x: 200, y: 150 } });
+  assert.match(
+    (await frequency.getAttribute("aria-valuetext"))!,
+    /^1,000 Hz, .* at 0\.016 seconds/,
+  );
+  await frequency.press("ArrowRight");
+  assert.match(await readout.innerText(), /0\.016 s.*1,008 Hz/);
   // Every control of every figure can be reached and has a name.
   const unnamed = await page
     .locator("figure.frame")
@@ -287,6 +329,9 @@ try {
   await check(
     `${pages.length} pages at four widths in both modes: no error, no other host, no sideways scroll`,
     () => eachPage(browser),
+  );
+  await check("the CLI example precedes the timeline and wraps without changing the output", () =>
+    tracklist(browser),
   );
   await check("the theme switch works from the keyboard and the figures follow it", () =>
     theme(browser),

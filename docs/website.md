@@ -2,8 +2,8 @@
 
 `website/` holds the project's website, `gunfinger.razorjack.net`: a
 static site built with Astro, with Svelte for the interactive figures.
-It was written in session 158 (`docs/brief-158.md`). Nothing publishes
-it automatically.
+Session 158 built it and session 159 revised the design and the guide
+(`docs/brief-158.md`, `docs/brief-159.md`). Nothing publishes it automatically.
 
 ## What is on it
 
@@ -30,7 +30,7 @@ Node 24 (`website/.node-version`). In `website/`:
     npm ci
     npm run dev          # the site at http://localhost:4321, rebuilt as files change
     npm run build        # the site in website/dist/
-    npm run check        # types (astro check), formatting (prettier), the unit test
+    npm run check        # Astro and Svelte checks, formatting and unit tests
     npm run test         # the built site in a browser: needs `npm run build` first
     npm run screenshots  # every page and every state of every figure, for a person to look at
 
@@ -56,16 +56,19 @@ What the checks cover:
   of the private collection is named in any built file; no page asks
   another host for anything; every link within the site resolves; every
   draft carries its marks; every page at four widths in both colour
-  modes has no error and no sideways scroll; the theme switch and every
-  state listed in `tests/states.ts` work from the keyboard, also with
-  reduced motion: the sliders, lists, buttons, the checkbox, the play
-  buttons and the buttons that start an animation. One thing has no
-  keyboard equivalent: the sound picture's readout of time, frequency
-  and level under the pointer ("One column of the picture" gives a
-  column's levels from its slider).
-- **The screenshots** are not compared with anything. A person looks at
-  them: both colour modes of every page and of every state listed in
-  `tests/states.ts`, at desktop and phone width.
+  modes has no error and no sideways scroll. The home page must show
+  the command and the full text of `fig4-mix/tracklist.txt` before
+  the timeline, with long lines wrapping at phone widths. The test
+  exercises the theme switch and the states in `tests/states.ts`,
+  including playback and animations, with and without reduced motion.
+  On the sound picture, the arrow keys move the time and frequency
+  sliders even with the pointer resting on the plot.
+- **The screenshots** are for visual inspection. After a build, run
+  `npm run screenshots -- /path/to/directory` to choose where to write
+  them (default `test-results/screens/`). Under `pages/` are the full
+  pages, under `figures/` the twelve frames in reading order and each
+  state in `tests/states.ts`. Both sets include light and dark at
+  1280 and 390 CSS pixels. Set `PAGES=0` or `FIGURES=0` to skip a set.
 
 ## Rules the site keeps
 
@@ -97,6 +100,12 @@ What the checks cover:
   event (`src/lib/theme.ts`, `src/lib/figure.ts`).
 
 ## Figures of "How it works"
+
+The opening plot (`src/components/mix/MatchPreview.astro`) shows a
+close-up of the same ten seconds as the offsets figure. Both use the
+first pass's rung and highlight the hits marked as agreeing in the
+export. The opening paragraph and timeline use the speed fitted to
+the play.
 
 Each figure's frame says where its content comes from. "Measured": data
 written by gunfinger's code, in `docs/publication/figures/data/`

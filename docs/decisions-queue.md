@@ -943,6 +943,11 @@ evidence of sessions 27-155 and every earlier recommendation, is in
 
 ## Decided
 
+- **2026-12-20: website design approved with two changes.** The home
+  page shows the command and its complete output before the timeline,
+  without a disclosure. Headings are smaller throughout the site,
+  including the home page and the opening of "How it works". The guide
+  keeps its mix timeline. Publication still needs a separate decision.
 - **2026-12-20: `identify --playback gaps` is an option (item 9, ADR
   0029, accepted).** The turntable ladder over the whole mix and the
   key-locked rungs only where it finds nothing confident, off by

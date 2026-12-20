@@ -308,7 +308,8 @@ anything else:
 19. for work on the website (from session 158): `docs/website.md` first
    (how the site is built, checked and published, and the rules it
    keeps), then `docs/brief-158.md` (the brief and the decisions D1-D13)
-   and the notes "Session 158"; `website/` (Astro with Svelte figures;
+   and `docs/brief-159.md` (the approved design and changes), and the
+   notes "Session 158" and "Session 159"; `website/` (Astro with Svelte figures;
    `src/data/articles.ts` for the articles and their draft marks,
    `src/data/material.ts` for the switch that keeps three data files out
    of the site, `tests/states.ts` for the figures' states); the figure

@@ -69,46 +69,15 @@ const x = (hits: number): number => ((Math.log10(hits) - 1) / 3) * 100;
     </div>
   </div>
   <figcaption>
-    Hits counted in the second pass, on a logarithmic scale; each row also gives the number of
-    windows. From 240 hits in at least 3 windows a detection is confident and names a track; from 60
-    it is possible and is shown apart. The mix's tracks pass by a wide margin. The one possible
-    detection is not a track of the mix: it is a remix that shares a passage with the record
-    playing. Below 60 the search holds {count(mix.weaker.detections)} more candidates, of{" "}
-    {mix.weaker.files} files; the strongest has {mix.weaker.strongestHits} hits in{" "}
-    {mix.weaker.strongestWindows} windows. One row is one stretch found: a record found at two
-    speeds has two, and where the library holds two files of one recording the file with more hits
-    is drawn (the search made {mix.detections} detections of {mix.detectedFiles} files).
+    Each row shows second-pass hits on a logarithmic scale and the number of windows. The dashed
+    lines mark 60 and 240 hits. The search made {mix.detections} detections across{" "}
+    {mix.detectedFiles} files. We show the stronger file for each duplicate and a separate row for
+    each stretch found at a different speed. Another {count(mix.weaker.detections)} candidates
+    across {mix.weaker.files} files fell below 60 hits.
   </figcaption>
 </figure>
 
 <style>
-  .frame {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 16px 6px;
-  }
-  h3 {
-    font-size: 0.98em;
-  }
-  .source {
-    flex: none;
-    padding: 0 6px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--muted-foreground);
-    font-family: var(--mono);
-    font-size: 0.7em;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
   .rows {
     padding: 0 16px 10px;
   }
@@ -120,9 +89,7 @@ const x = (hits: number): number => ((Math.log10(hits) - 1) / 3) * 100;
     padding: 3px 0;
   }
   .name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.35;
   }
   .bar {
     position: relative;
@@ -183,22 +150,17 @@ const x = (hits: number): number => ((Math.log10(hits) - 1) / 3) * 100;
     color: var(--foreground);
     font-weight: 500;
   }
-  figcaption {
-    padding: 10px 16px 12px;
-    border-top: 1px solid var(--border);
-    color: var(--muted-foreground);
-    font-size: 0.88em;
-    line-height: 1.5;
-  }
-  @media (max-width: 700px) {
+  @media (max-width: 930px) {
     .row {
       grid-template-columns: minmax(0, 1fr) auto;
+      padding-block: 7px;
+      gap: 6px 12px;
     }
     .bar {
       grid-column: 1 / -1;
       grid-row: 2;
     }
-    .scale span:first-child {
+    .scale > span:first-child {
       display: none;
     }
   }

@@ -105,7 +105,7 @@
     context.fillStyle = colours.muted;
     context.textAlign = "left";
     context.textBaseline = "bottom";
-    context.fillText("0.4 s of the waveform; the window is 128 ms", wave.x, wave.y - 5);
+    context.fillText("Waveform, 0.4 s (window 128 ms)", wave.x, wave.y - 5);
 
     // Its spectrum, frequency upwards as in the picture, and the column it becomes.
     const powers = excerpt.frames[frame + EXCERPT_MARGIN_FRAMES]!;
@@ -145,7 +145,7 @@
     }
     context.textAlign = "left";
     context.textBaseline = "bottom";
-    context.fillText("its spectrum, and the column", spectrum.x, spectrum.y - 5);
+    context.fillText("Spectrum and column", spectrum.x, spectrum.y - 5);
     context.textBaseline = "top";
     context.fillText("quiet", spectrum.x, spectrum.y + spectrum.h + 6);
     context.textAlign = "right";
@@ -159,7 +159,7 @@
     bind:this={canvas}
     class="figure-canvas"
     role="img"
-    aria-label="Left: a short stretch of the waveform with a window of 128 milliseconds marked, and the same samples faded in and out by the window. Right: how loud each frequency is inside that window, which is one column of the spectrogram."
+    aria-label="A short stretch of the waveform with a window of 128 milliseconds marked, and the same samples faded in and out by the window. The second plot shows how loud each frequency is inside that window, which is one column of the spectrogram."
   ></canvas>
   <div class="controls">
     <button type="button" class="button" onclick={slide} aria-pressed={sliding}>
@@ -183,10 +183,9 @@
     </span>
   </div>
   {#snippet caption()}
-    Gunfinger cuts 1,024 samples (128 ms at 8 kHz), fades them in and out with a Hann window (the
-    dashed curve) so that the cut edges add no false frequencies, and measures how loud each of 513
-    frequencies is in that piece. That is one column. Then it moves 128 samples (16 ms) to the right
-    and does it again: 62.5 columns for each second of sound.
+    The dashed curve is a Hann window. It fades the edges of the 1,024 samples (128 ms) to reduce
+    the effect of cutting the sound. Gunfinger measures 513 frequencies, then advances 128 samples
+    (16 ms). That gives 62.5 columns per second.
   {/snippet}
 </Frame>
 

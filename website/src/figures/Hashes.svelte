@@ -239,13 +239,11 @@
     </div>
   {/if}
   {#snippet caption()}
-    Each peak is an anchor. Gunfinger looks ahead of it, 1 to 63 columns (up to a second) and up to
-    63 rows above or below (±492 Hz), and pairs it with the next two peaks in that zone. A pair
-    becomes a number of 21 bits: 8 for the anchor's frequency, 7 for the difference in frequency, 6
-    for the difference in time. The excerpt's {count(excerpt?.peaks.length ?? 775)} peaks make
-    {count(excerpt?.pairs.length ?? 1534)} such numbers. Your browser computes them; a test of the site
-    compares its copy with gunfinger's own output for this excerpt, and every hash is the same. Click
-    a peak to make it the anchor.
+    Choose a peak as the anchor. Its partners are the next two peaks in the box, 1 to 63 columns
+    ahead and up to 63 rows (492 Hz) above or below. Each hash uses 8 bits for the anchor's
+    frequency, 7 for the change in frequency and 6 for the time between peaks. Here {count(
+      excerpt?.peaks.length ?? 775,
+    )} peaks make {count(excerpt?.pairs.length ?? 1534)} hashes.
   {/snippet}
 </Frame>
 
@@ -262,9 +260,8 @@
   }
   .card {
     padding: 8px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--background);
+    border-top: 1px solid var(--border-strong);
+    background: var(--sunken);
     font-size: 0.88em;
   }
   table {

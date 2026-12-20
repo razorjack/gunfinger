@@ -18,53 +18,41 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
       <div class="words">
         <h1>Gunfinger</h1>
         <p class="lede">
-          Gunfinger tells you which tracks of your own music collection play in a DJ mix. Point it
-          at a recording, wait a few seconds, and read a tracklist.
-        </p>
-        <p>
-          It is built for jungle and drum and bass: vinyl sets, where the turntable changes a
-          record's speed and pitch together by up to about 8%, and digital sets played with key
-          lock, where the tempo changes and the pitch does not. It runs on your computer, on your
-          files, with nothing beside it but FFmpeg.
+          Gunfinger is a command-line tool that finds tracks from your own collection in a DJ mix.
+          It prints a tracklist with the time each record comes in.
         </p>
         <p class="actions">
-          <a class="button primary" href="/how-it-works/">
-            See how it works
+          <a class="listen" href="/how-it-works/">
+            How it works <span aria-hidden="true">→</span>
           </a>
-          <a class="button" href="/use/">
-            Use it
-          </a>
-          <a class="button" href={site.repository}>
-            Source on GitHub
-          </a>
+          <a href="/use/">Install and use</a>
+          <a href={site.repository}>GitHub</a>
         </p>
       </div>
       <Image
         class="hand light"
         src={handLight}
         alt={hand}
-        width={300}
-        height={300}
+        width={440}
+        height={440}
         loading="eager"
       />
-      <Image class="hand dark" src={handDark} alt={hand} width={300} height={300} loading="eager" />
+      <Image class="hand dark" src={handDark} alt={hand} width={440} height={440} loading="eager" />
     </section>
 
-    <section class="prose" aria-labelledby="example">
-      <h2 id="example">One mix, as an example</h2>
+    <section class="example" aria-labelledby="example">
+      <h2 id="example">
+        Stakka &amp; Skynet <span>Knowledge Magazine mix, 2000</span>
+      </h2>
       <p>
-        Stakka &amp; Skynet's mix for Knowledge Magazine from 2000 is 56 minutes of vinyl. Searched
-        against a library of {String(mix.made.libraryFiles)} files, gunfinger prints this:
+        56 minutes of drum and bass on vinyl. Gunfinger found all eleven tracks in a library of{" "}
+        {String(mix.made.libraryFiles)} files, with no wrong names.
       </p>
       <pre
-        class="wide"
-        aria-label="Output of gunfinger identify"
-      ><code>$ gunfinger identify "Stakka &amp; Skynet - Knowledge Magazine Mix (2000).m4a"
-{mix.tracklist.trimEnd()}</code></pre>
-      <p>
-        All eleven tracks of the mix, in order, and nothing that is not in it. The same result as a
-        picture, with the evidence behind each line:
-      </p>
+        class="terminal"
+        aria-label="Command and output of gunfinger identify"
+      ><code><span class="command"><span class="prompt">$</span> gunfinger identify "Stakka &amp; Skynet - Knowledge Magazine Mix (2000).m4a"</span>
+{mix.tracklist.trimEnd().split("\n").map((line, index) => <>{index > 0 && "\n"}<span class="track">{line}</span></>)}</code></pre>
       <MixResult />
     </section>
 
@@ -78,28 +66,20 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
             <a href="/how-it-works/">How it works</a>
           </h3>
           <p>
-            Audio fingerprinting explained from the sound wave up, for a reader with no background
-            in it: figures to play with, drawn from real data, and what a DJ does that makes a mix
-            harder than a song in a café.
+            Hear what happens to a fingerprint when you cut the bass or change a record's speed.
           </p>
         </li>
         <li>
           <h3>
             <a href="/research/">Research</a>
           </h3>
-          <p>
-            What the project has measured about short plays, window placement and wrong names. The
-            articles are drafts and are marked as drafts.
-          </p>
+          <p>Why a track can go missing when a DJ plays just twenty seconds of it.</p>
         </li>
         <li>
           <h3>
             <a href="/material/">Material</a>
           </h3>
-          <p>
-            The data behind the figures, the public test that anyone can run again, and the files
-            published with the articles.
-          </p>
+          <p>Download the figure data or run the public test yourself.</p>
         </li>
       </ul>
     </section>
@@ -121,30 +101,23 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
     </section>
 
     <section class="prose" aria-labelledby="principles">
-      <h2 id="principles">What it is and is not</h2>
-      <ul>
-        <li>
-          <strong>It knows only your collection.</strong> Gunfinger looks a mix up in an index of
-          your own files. It is not a service and has no catalogue: a track you do not have stays
-          unnamed.
-        </li>
-        <li>
-          <strong>Unknown audio stays unknown.</strong> A confident wrong answer is worse than a
-          miss. A track is named only on evidence that lasts; weaker evidence is shown as possible
-          and never as an identification.
-        </li>
-        <li>
-          <strong>Your tags, as they are.</strong> Titles come from your files' tags. Gunfinger
-          never edits a tag or a file.
-        </li>
-        <li>
-          <strong>A proof of concept.</strong> It works on the collections it has been measured on.
-          It is not packaged: you build it from source, on macOS or Linux.
-        </li>
-      </ul>
+      <h2 id="principles">Using your own collection</h2>
       <p>
-        <a href="/why/">Why it exists</a> is a short story of 25 years of looking for the names of a
-        few tracks.
+        Gunfinger was built for jungle and drum and bass. On vinyl, a DJ can change the speed and
+        pitch together by about 8% either way. On a digital player with key lock, only the tempo
+        changes. Gunfinger checks for both.
+      </p>
+      <p>
+        The catalogue is your folder of music. Gunfinger takes titles from your tags and leaves the
+        files alone. It names a track only when the evidence lasts. Weaker matches can appear as{" "}
+        <em>possible</em>. Tracks outside your collection should stay unnamed.
+      </p>
+      <p>
+        This is a proof of concept tested on a few collections. You can{" "}
+        <a href="/use/">build it from source</a> on macOS or Linux. It runs locally with FFmpeg.
+      </p>
+      <p>
+        A 25-year search for a few track IDs is <a href="/why/">why Gunfinger exists</a>.
       </p>
     </section>
   </div>
@@ -153,26 +126,66 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
 <style>
   .home {
     display: grid;
-    gap: clamp(36px, 5vw, 60px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 3.5vw, 48px);
+    padding-top: clamp(16px, 2.8vw, 36px);
   }
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, var(--measure)) auto;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
     align-items: center;
-    gap: 24px clamp(24px, 5vw, 64px);
+    gap: 16px;
   }
   .words {
     display: grid;
-    gap: 1.05em;
+    gap: 18px;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 720;
+    font-style: italic;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+  }
+  .lede {
+    max-width: 53ch;
+    color: var(--foreground);
+    font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+    line-height: 1.42;
+    letter-spacing: -0.016em;
   }
   .actions {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 0.3em;
+    gap: 10px clamp(14px, 2vw, 28px);
+    font-weight: 550;
+  }
+  .listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--foreground);
+    color: var(--background);
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: var(--radius);
+  }
+  .listen span {
+    font-size: 1.35em;
+    line-height: 1;
+    color: var(--mix);
+  }
+  .listen:hover {
+    color: var(--accent-foreground);
+    background: var(--accent);
+  }
+  .listen:hover span {
+    color: inherit;
   }
   .hero :global(.hand) {
-    width: clamp(160px, 24vw, 300px);
+    justify-self: center;
+    width: min(100%, 256px);
     height: auto;
   }
   .hero :global(.hand.dark),
@@ -182,23 +195,74 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
   :global(html.dark) .hero :global(.hand.dark) {
     display: block;
   }
-  pre.wide {
-    max-width: var(--measure);
+  .example h2 {
+    font-weight: 680;
+    letter-spacing: -0.035em;
+    text-wrap: initial;
+  }
+  .example h2 span {
+    margin-left: 0.3em;
+    font-weight: 420;
+    color: var(--muted-foreground);
+  }
+  .example > p {
+    margin-block: 0.6em 1.2em;
+  }
+  .terminal {
+    margin-bottom: 2em;
+    padding: 0 clamp(12px, 2vw, 24px) 1em;
+    background: var(--surface);
+    border: 0;
+    border-top: 2px solid var(--foreground);
+    border-bottom: 1px solid var(--border-strong);
+    border-radius: 0;
+    font-size: clamp(14px, 1.25vw, 16px);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .terminal code {
+    font-size: inherit;
+  }
+  .command,
+  .track {
+    display: inline-block;
+    vertical-align: top;
+    width: 100%;
+  }
+  .command {
+    padding: 0.8em 0 0.8em 2ch;
+    text-indent: -2ch;
+    margin-bottom: 0.35em;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .prompt {
+    color: var(--accent);
+  }
+  .track {
+    padding-left: 13ch;
+    text-indent: -13ch;
+  }
+  @media (max-width: 600px) {
+    .track {
+      padding-left: 6ch;
+      text-indent: -6ch;
+      padding-block: 0.2em;
+    }
   }
   .ways {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 26px;
     list-style: none;
   }
   .ways li {
     display: grid;
     align-content: start;
     gap: 8px;
-    padding: 16px 18px 18px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
+    padding-top: 14px;
+    border-top: 2px solid var(--foreground);
   }
   .ways h3 {
     font-size: 1.08em;
@@ -207,7 +271,10 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
     color: var(--muted-foreground);
     font-size: 0.94em;
   }
-  .articles {
+  .home .prose > h2 {
+    margin-top: 0;
+  }
+  .home .articles {
     padding-left: 0;
     list-style: none;
   }
@@ -227,14 +294,48 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
   }
   @media (max-width: 760px) {
     .hero {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: 1fr auto;
+      gap: 16px 0;
+    }
+    .words {
+      display: contents;
     }
     .hero :global(.hand) {
-      order: -1;
-      width: 140px;
+      grid-column: 2;
+      grid-row: 1;
+      width: min(26vw, 116px);
+    }
+    .lede,
+    .actions {
+      grid-column: 1 / -1;
+    }
+    .actions {
+      font-size: clamp(0.86rem, 4vw, 1.05rem);
+    }
+    .listen {
+      padding: 10px 12px;
+      gap: 7px;
+    }
+    .example h2 span {
+      display: block;
+      margin: 4px 0 0;
+      font-size: 0.83em;
     }
     .ways {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 360px) {
+    .actions {
+      column-gap: 10px;
+    }
+    .listen {
+      padding-inline: 8px;
+      gap: 4px;
+    }
+    .track {
+      padding-left: 4ch;
+      text-indent: -4ch;
     }
   }
 </style>

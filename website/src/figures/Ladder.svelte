@@ -113,7 +113,7 @@
       label="the excerpt at this speed"
     />
     <label class="grow">
-      Played at
+      Speed
       <input
         type="range"
         min="0"
@@ -145,10 +145,10 @@
     <div>
       <p class="small muted">
         <span class="key" style="--swatch: var(--track)">
-          <i class="ring"></i>peaks of the track
+          <i class="ring"></i>Original peaks
         </span>
-        <span class="key" style="--swatch: var(--mix)"><i></i>where they land as played</span>
-        (a drawing: positions computed by the rule)
+        <span class="key" style="--swatch: var(--mix)"><i></i>Played at {percent(speed, 0)}</span>
+        (illustration)
       </p>
       <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (a drawn picture: the role gives it its description) -->
       <canvas
@@ -162,7 +162,7 @@
       {#if measured && condition}
         {#each ["turntable", "key-locked"] as kind (kind)}
           <p class="small muted">
-            Assumed: {kind === "turntable" ? "a turntable" : "key lock"}, at each of 41 speeds
+            <strong>{kind === "turntable" ? "Turntable" : "Key lock"}</strong> · 41 speeds
           </p>
           <svg
             viewBox="0 0 410 70"
@@ -194,7 +194,7 @@
   {#if condition}
     <dl class="stats" aria-live="polite">
       <div>
-        <dt>Hashes that still match with no ladder</dt>
+        <dt>Matching hashes at normal speed</dt>
         <dd>{count(condition.pairsKeptNative)} of 1,534</dd>
       </div>
       <div>
@@ -206,7 +206,7 @@
         <dd>{count(condition.pairsKeptBest)} of 1,534</dd>
       </div>
       <div>
-        <dt>The search's answer</dt>
+        <dt>Search result</dt>
         <dd>
           {#if found}
             {count(found.hits)} hits at {percent(found.speed, 2)}{found.playback === "key-locked"
@@ -220,14 +220,11 @@
     </dl>
   {/if}
   {#snippet caption()}
-    The bars and counts are the engine's: the excerpt was rendered at 23 speeds each way and
-    searched against its own track. A rung's bar is the number of hits that line up when only that
-    speed is assumed. At the right rung the hashes come back; a rung or two away they are gone, and
-    past ±8% (the reach of a turntable's pitch control) the ladder ends and nothing is found. With
-    key lock the turntable rungs find only a remnant near the normal speed; the rungs that stretch
-    time and leave frequency alone find the rest. The play button plays the excerpt at the chosen
-    speed, with the pitch following or held. The measured speed in the answer is fitted from where
-    the hits fall, finer than the ladder's steps of 0.4%.
+    Try the same speed with and without key lock. The dots show how peaks move in each case. Each
+    bar counts hits that line up at one assumed speed. Gunfinger fits the final speed to the hits,
+    so it can fall between rungs. We measured the bars and counts by searching the excerpt against
+    its own track at 23 speeds in each mode. Beyond ±8% the ladder ends and the search finds nothing
+    here.
   {/snippet}
 </Frame>
 
@@ -242,7 +239,7 @@
     align-items: start;
   }
   canvas {
-    height: 250px;
+    height: 240px;
   }
   .ladder svg {
     width: 100%;
@@ -250,8 +247,8 @@
     margin-top: 4px;
     border-bottom: 1px solid var(--axis);
   }
-  .ladder p + svg {
-    margin-top: 4px;
+  .ladder strong {
+    color: var(--foreground);
   }
   .ladder p:not(:first-child) {
     margin-top: 14px;

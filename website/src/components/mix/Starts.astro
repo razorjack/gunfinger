@@ -67,50 +67,21 @@ const label = (point: { plays: number; found: number }): string =>
             );
           })}
           <text class="tick" x="200" y="148">
-            seconds from the window's start to the play's start
+            Start within the window (s)
           </text>
         </svg>
       </div>
     ))}
   </div>
   <figcaption>
-    Generated plays with hard cuts on 150 recordings of the private collection, under the rule of
-    240 hits in 3 windows, replayed with the windows starting at each of ten whole seconds. A play
-    of 15 s that starts in the first five seconds of a window is almost never found; one that starts
-    6 to 8 seconds in almost always is, and at 5 and 9 seconds the result is mixed. A play of 20 s
-    is missed mostly when it starts exactly with a window. The music and the evidence are the same
-    wherever the play starts.
+    We replayed the same evidence from hard cuts on 150 recordings at ten window positions, applying
+    the rule of 240 hits in 3 windows. For 15-second plays the search misses nearly all starts in
+    the first five seconds and finds nearly all at seconds 6 to 8. For 20-second plays most misses
+    come when the play starts exactly on a window boundary.
   </figcaption>
 </figure>
 
 <style>
-  .frame {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 16px 6px;
-  }
-  h3 {
-    font-size: 0.98em;
-  }
-  .source {
-    flex: none;
-    padding: 0 6px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--muted-foreground);
-    font-family: var(--mono);
-    font-size: 0.7em;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
   .panels {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -140,20 +111,13 @@ const label = (point: { plays: number; found: number }): string =>
   .tick {
     fill: var(--muted-foreground);
   }
-  figcaption {
-    padding: 10px 16px 12px;
-    border-top: 1px solid var(--border);
-    color: var(--muted-foreground);
-    font-size: 0.88em;
-    line-height: 1.5;
-  }
-  @media (max-width: 700px) {
+  @media (max-width: 860px) {
     .panels {
       grid-template-columns: minmax(0, 1fr);
     }
     .value,
     .tick {
-      font-size: 12.5px;
+      font-size: 14px;
     }
   }
 </style>

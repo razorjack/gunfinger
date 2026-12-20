@@ -169,7 +169,7 @@
       onclick={() => player.toggle()}
       label="the damaged excerpt"
     />
-    <label>
+    <label class="noise">
       Noise
       <input
         type="range"
@@ -179,7 +179,7 @@
         bind:value={level}
         aria-valuetext={snr === null
           ? "no noise"
-          : `music ${snr} decibels ${snr < 0 ? "below" : "above"} the noise`}
+          : `music ${Math.abs(snr)} decibels ${snr < 0 ? "below" : "above"} the noise`}
       />
       <span class="readout">
         <strong>
@@ -227,15 +227,15 @@
     <div class="table">
       <table>
         <caption>
-          The engine's own counts for this excerpt (not your browser's): each damage applied by the
-          test harness to the excerpt played 3% fast, as a turntable would, then searched.
+          Separate measurements from Gunfinger, with the excerpt played 3% fast on the turntable
+          setting. Each row starts with 775 peaks and 1,534 pairs in the original.
         </caption>
         <thead>
           <tr>
             <th>Damage</th>
-            <th align="right">Peaks still there, of 775</th>
-            <th align="right">Pairs intact, of 1,534</th>
-            <th align="right">Matching hits found</th>
+            <th align="right">Peaks kept</th>
+            <th align="right">Pairs intact</th>
+            <th align="right">Hits</th>
           </tr>
         </thead>
         <tbody>
@@ -252,17 +252,39 @@
     </div>
   {/if}
   {#snippet caption()}
-    The picture and the counts above are computed in your browser: the excerpt's samples, with pink
-    noise or an equaliser applied here, go through the same peak picker. A peak counts as still
-    there when the damaged sound has a peak within one column and one row of it. Peaks hold up
-    because a peak is the loudest point of its surroundings: noise has to be louder than the music
-    at that exact spot to move it. The play button plays exactly the samples that were analysed.
+    Press play to hear the samples your browser analysed. A peak survives if the altered sound still
+    has a peak within one row and one column of its original position.
   {/snippet}
 </Frame>
 
 <style>
   canvas {
     height: clamp(260px, 36vw, 380px);
+  }
+  .noise {
+    flex: 1 1 380px;
+  }
+  .noise input[type="range"] {
+    flex: 1;
+    width: auto;
+  }
+  @media (max-width: 620px) {
+    th,
+    td {
+      padding-inline: 3px;
+    }
+    .noise {
+      flex-basis: calc(100% - 62px);
+      flex-wrap: wrap;
+    }
+    .noise .readout {
+      width: 100%;
+    }
+    .segmented {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .table {
     margin-top: 14px;

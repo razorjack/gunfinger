@@ -1,6 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { BIN_HZ, FRAMES_PER_SECOND, PROFILE } from "../lib/engine.ts";
+  import {
+    BIN_HZ,
+    EXCERPT_FRAMES,
+    EXCERPT_MARGIN_FRAMES,
+    FRAMES_PER_SECOND,
+    PROFILE,
+  } from "../lib/engine.ts";
   import {
     EXCERPT_SECONDS,
     MARGIN_SAMPLES,
@@ -12,6 +18,7 @@
   import { FilePlayer, SamplePlayer } from "../lib/player.svelte.ts";
   import {
     FONT,
+    binY,
     WHOLE,
     drawSpectrogram,
     drawSpectrogramAxes,
@@ -30,11 +37,20 @@
   let excerpt = $state<Excerpt>();
   let colours = $state<Palette>();
   let width = $state(0);
-  let hover = $state<{ seconds: number; hz: number; db: number } | null>(null);
+  let hover = $state<{ column: number; row: number } | null>(null);
+  let row = $state(128);
   let heard = $state<"released" | "engine">("released");
   const released = new FilePlayer();
   const engine = new SamplePlayer();
   const player = $derived(heard === "released" ? released : engine);
+  const column = $derived(
+    Math.min(EXCERPT_FRAMES - 1, Math.floor(player.time * FRAMES_PER_SECOND + 1e-9)),
+  );
+  const cursor = $derived(hover ?? { column, row });
+  const frequency = (bin: number) => Math.round(bin * BIN_HZ).toLocaleString("en-GB");
+  const decibels = (frame: number, bin: number) =>
+    excerpt && (10 * Math.log10(excerpt.frames[frame + EXCERPT_MARGIN_FRAMES]![bin]!)).toFixed(0);
+  const reading = $derived(excerpt ? `, ${decibels(column, row)} dB` : "");
   const image = $derived(
     excerpt && colours ? spectrogramImage(excerpt.frames, heatLut(colours.heat)) : undefined,
   );
@@ -75,7 +91,7 @@
     const per = (EXCERPT_SECONDS * PROFILE.sampleRate) / wave.w;
     context.fillStyle = colours.sunken;
     context.fillRect(wave.x, wave.y, wave.w, wave.h);
-    context.fillStyle = colours.muted;
+    const played = (player.time * wave.w) / EXCERPT_SECONDS;
     for (let x = 0; x < wave.w; x++) {
       let low = 0;
       let high = 0;
@@ -87,6 +103,7 @@
       }
       const middle = wave.y + wave.h / 2;
       const scale = wave.h / 2 / 1.5;
+      context.fillStyle = x < played ? colours.accent : colours.foreground;
       context.fillRect(wave.x + x, middle - high * scale, 1, Math.max(1, (high - low) * scale));
     }
     drawSpectrogram(context, image, picture, WHOLE);
@@ -96,6 +113,20 @@
     context.textAlign = "right";
     context.textBaseline = "middle";
     context.fillText("wave", wave.x - 7, wave.y + wave.h / 2);
+    const px = frameX(picture, WHOLE, cursor.column);
+    const py = binY(picture, WHOLE, cursor.row);
+    context.save();
+    context.setLineDash([3, 3]);
+    context.strokeStyle = colours.foreground;
+    context.beginPath();
+    context.moveTo(picture.x, py);
+    context.lineTo(picture.x + picture.w, py);
+    if (hover) {
+      context.moveTo(px, wave.y);
+      context.lineTo(px, picture.y + picture.h);
+    }
+    context.stroke();
+    context.restore();
     // The playhead, through both pictures.
     const x = Math.round(frameX(picture, WHOLE, player.time * FRAMES_PER_SECOND)) + 0.5;
     context.strokeStyle = colours.accent;
@@ -106,26 +137,21 @@
     context.stroke();
   });
 
-  const point = (event: PointerEvent): { seconds: number; bin: number; inside: boolean } => {
+  const clearHover = (): void => {
+    hover = null;
+  };
+
+  const inspect = (event: PointerEvent): void => {
     const box = canvas!.getBoundingClientRect();
     const { picture } = plots(box.width, box.height);
-    const frame = xFrame(picture, WHOLE, event.clientX - box.left);
-    const bin = yBin(picture, WHOLE, event.clientY - box.top);
-    return {
-      seconds: Math.max(0, Math.min(EXCERPT_SECONDS - 0.05, frame / FRAMES_PER_SECOND)),
-      bin,
-      inside: frame >= 0 && frame < 1250 && bin >= 0 && bin < 512,
-    };
-  };
-  const onmove = (event: PointerEvent): void => {
-    const { seconds, bin, inside } = point(event);
-    if (!excerpt || !inside) {
-      hover = null;
-      return;
+    const column = Math.floor(xFrame(picture, WHOLE, event.clientX - box.left));
+    const bin = Math.floor(yBin(picture, WHOLE, event.clientY - box.top));
+    const inside = column >= 0 && column < EXCERPT_FRAMES;
+    hover = inside && bin >= 0 && bin < WHOLE.bin1 ? { column, row: bin } : null;
+    if (inside && event.buttons === 1) {
+      if (hover) row = hover.row;
+      player.seek(column / FRAMES_PER_SECOND);
     }
-    const frame = excerpt.frames[Math.floor(seconds * FRAMES_PER_SECOND) + 24]!;
-    hover = { seconds, hz: bin * BIN_HZ, db: 10 * Math.log10(frame[Math.floor(bin)]!) };
-    if (event.buttons === 1) player.seek(seconds);
   };
 
   const hear = (which: "released" | "engine"): void => {
@@ -147,23 +173,29 @@
     bind:this={canvas}
     class="figure-canvas"
     role="img"
-    aria-label="The excerpt's waveform above its spectrogram: time runs left to right over 20 seconds, frequency bottom to top from 0 to 4 kHz, darker where louder. Bass notes are bright bands at the bottom, drum hits are vertical streaks."
-    onpointermove={onmove}
-    onpointerdown={(event) => player.seek(point(event).seconds)}
-    onpointerleave={() => (hover = null)}
+    aria-label="The excerpt's waveform above its spectrogram: time runs left to right over 20 seconds, frequency bottom to top from 0 to 4 kHz, with stronger colour for louder sounds. Bass notes are bands at the bottom, drum hits are vertical streaks."
+    onpointermove={inspect}
+    onpointerdown={inspect}
+    onpointerleave={clearHover}
   ></canvas>
   <div class="controls">
     <PlayButton playing={player.playing} onclick={() => player.toggle()} />
     <label class="grow">
       <span class="visually-hidden">Position in the excerpt</span>
+      <span class="elapsed" aria-hidden="true">{player.time.toFixed(1)} s</span>
       <input
         type="range"
+        onfocus={clearHover}
+        onkeydown={clearHover}
         min="0"
         max={EXCERPT_SECONDS}
-        step="0.1"
+        step={1 / FRAMES_PER_SECOND}
         value={player.time}
-        oninput={(event) => player.seek(Number(event.currentTarget.value))}
-        aria-valuetext={`${player.time.toFixed(1)} seconds`}
+        oninput={(event) => {
+          clearHover();
+          player.seek(Number(event.currentTarget.value));
+        }}
+        aria-valuetext={`${player.time.toFixed(3)} seconds${reading} at ${frequency(row)} Hz`}
       />
     </label>
     <div class="segmented" role="group" aria-label="What you hear">
@@ -175,39 +207,118 @@
       </button>
     </div>
   </div>
-  <p class="readout" aria-live="off">
-    {#if hover}
-      <strong>{hover.seconds.toFixed(2)} s</strong> ·
-      <strong>{Math.round(hover.hz).toLocaleString("en-GB")} Hz</strong> ·
-      <strong>{hover.db.toFixed(0)} dB</strong>
-    {:else}
-      Point at the picture to read a time, a frequency and a level. Click to play from there.
-    {/if}
-  </p>
+  <div class="legend controls">
+    <span class="scale">Quiet <i></i> Loud</span>
+    <label>
+      Frequency
+      <input
+        type="range"
+        onfocus={clearHover}
+        onkeydown={clearHover}
+        min="0"
+        max={WHOLE.bin1 - 1}
+        step="1"
+        bind:value={row}
+        oninput={clearHover}
+        aria-valuetext={`${frequency(row)} Hz${reading} at ${player.time.toFixed(3)} seconds`}
+      />
+    </label>
+    <p class="readout">
+      <strong>{(cursor.column / FRAMES_PER_SECOND).toFixed(3)} s</strong> ·
+      <strong>{frequency(cursor.row)} Hz</strong> ·
+      <strong>{decibels(cursor.column, cursor.row) ?? "…"} dB</strong>
+    </p>
+  </div>
   {#if released.failed}
     <p class="readout">The released file did not load; "As gunfinger hears it" still plays.</p>
   {/if}
   {#snippet caption()}
-    Top: the waveform, the air pressure at each moment. Below: the same 20 s as a spectrogram, drawn
-    by your browser from the 8 kHz samples with gunfinger's own settings (a Hann window of 1,024
-    samples every 128 samples: {BIN_HZ.toFixed(1)} Hz per row, 16 ms per column). "As gunfinger hears
-    it" plays those samples: mono, nothing above 4 kHz.
-    {#if excerpt}
-      Audio: {excerpt.reference.credit.excerpt.replace(" of the file", "")} of "{excerpt.reference
-        .credit.title}" by {excerpt.reference.credit.artist},
-      <a href={excerpt.reference.credit.licence_url}>{excerpt.reference.credit.licence}</a>
-      (<a href={excerpt.reference.credit.release_page}>release page</a>).
-    {/if}
+    Follow the waveform above and the spectrogram below. Select a point or move the two sliders to
+    read the level at a particular time and frequency. Both plots use the 8 kHz mono samples.
+    <span class="credit">
+      {#if excerpt}
+        “{excerpt.reference.credit.title}” by {excerpt.reference.credit.artist},
+        {excerpt.reference.credit.excerpt.replace(" of the file", "")},
+        <a href={excerpt.reference.credit.licence_url}>{excerpt.reference.credit.licence}</a>
+        (<a href={excerpt.reference.credit.release_page}>release page</a>).
+      {/if}
+    </span>
   {/snippet}
 </Frame>
 
 <style>
   canvas {
-    height: clamp(300px, 44vw, 440px);
+    height: clamp(280px, 36vw, 390px);
     cursor: crosshair;
   }
-  .readout {
-    margin-top: 8px;
-    min-height: 1.5em;
+  .elapsed {
+    min-width: 6ch;
+    margin-right: 6px;
+    color: var(--foreground);
+    font: 500 15px var(--mono);
+  }
+  .legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 8px 0 0;
+    border: 0;
+    color: var(--muted-foreground);
+  }
+  .legend label {
+    flex: 1 1 230px;
+    max-width: 380px;
+  }
+  .legend input[type="range"] {
+    flex: 1;
+    width: auto;
+  }
+  .legend .readout {
+    font-size: 14px;
+    text-align: right;
+    min-width: 30ch;
+  }
+  .legend .scale {
+    font-size: 0.85em;
+  }
+  .scale {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scale i {
+    width: 88px;
+    height: 10px;
+    background: linear-gradient(
+      to right,
+      var(--heat-0),
+      var(--heat-1),
+      var(--heat-2),
+      var(--heat-3),
+      var(--heat-4)
+    );
+  }
+  .credit {
+    display: block;
+    margin-top: 0.5em;
+    font-size: 0.92em;
+  }
+  @media (max-width: 540px) {
+    .scale {
+      order: 2;
+    }
+    .legend .readout {
+      text-align: left;
+      min-width: 0;
+    }
+    .segmented {
+      width: 100%;
+    }
+    .segmented button {
+      flex-grow: 1;
+    }
   }
 </style>

@@ -15,7 +15,7 @@ const dist = resolve(import.meta.dirname, "..", "dist");
 const MODES = ["light", "dark"] as const;
 const WIDTHS = { desktop: 1280, phone: 390 } as const;
 // Taller than any figure, so that the page's fixed header never lies over one.
-const TALL = 1600;
+const TALL = 2000;
 
 const pages = (directory = dist, path = "/"): string[] =>
   readdirSync(directory).flatMap((name) => {
@@ -26,13 +26,27 @@ const pages = (directory = dist, path = "/"): string[] =>
 
 // Scrolls through the page so that every figure loads and draws.
 const settle = async (page: Page): Promise<void> => {
+  await page.evaluate(() => document.fonts.ready);
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < height; y += 700) {
-    await page.mouse.wheel(0, 700);
-    await page.waitForTimeout(120);
+    await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), y);
+    await page.waitForTimeout(65);
   }
-  await page.waitForTimeout(1200);
-  await page.evaluate(() => scrollTo(0, 0));
+  // A busy browser can skip a frame while scrolling past a lazy figure.
+  for (const island of await page.locator("astro-island").all()) {
+    if ((await island.getAttribute("ssr")) === null) continue;
+    await island
+      .locator("figure")
+      .evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await island.locator("figure").waitFor();
+    await page.waitForFunction(
+      (element) => !element.hasAttribute("ssr"),
+      await island.elementHandle(),
+    );
+  }
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(350);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
 };
 
 const shootPages = async (browser: Browser): Promise<void> => {
@@ -64,7 +78,7 @@ const shootFigures = async (browser: Browser): Promise<void> => {
       const all = page.locator("figure.frame");
       for (let at = 0; at < (await all.count()); at++) {
         await all.nth(at).scrollIntoViewIfNeeded();
-        await page.waitForTimeout(250);
+        await page.waitForTimeout(120);
         const number = String(at + 1).padStart(2, "0");
         await all
           .nth(at)
@@ -72,17 +86,25 @@ const shootFigures = async (browser: Browser): Promise<void> => {
       }
       if (errors.length) console.log(PAGE, mode, device, "errors:", errors);
       await page.context().close();
-      if (device !== "desktop") continue;
 
       // Each state from a page newly loaded, so that no state depends on the one before it.
       for (const figure of figures)
         for (const state of figure.states) {
           const opened = await open(browser, PAGE, { width, height: TALL, dark: mode === "dark" });
-          await settle(opened.page);
+
           const frame = opened.page.locator("figure.frame", { hasText: figure.title }).first();
-          await frame.scrollIntoViewIfNeeded();
+          await frame.evaluate((element) =>
+            element.scrollIntoView({ block: "center", behavior: "instant" }),
+          );
+          await opened.page
+            .locator("astro-island:not([ssr]) figure.frame", { hasText: figure.title })
+            .first()
+            .waitFor();
+          await frame.locator("canvas,svg").first().waitFor();
+          await opened.page.evaluate(() => document.fonts.ready);
+          await opened.page.waitForTimeout(350);
           for (const step of state.steps) await take(frame, step);
-          await opened.page.waitForTimeout(900);
+          await opened.page.waitForTimeout(state.shows === "Stop" ? 900 : 350);
           const at = String(
             (await opened.page
               .locator("figure.frame")
@@ -92,7 +114,9 @@ const shootFigures = async (browser: Browser): Promise<void> => {
                 figure.title,
               )) + 1,
           ).padStart(2, "0");
-          await frame.screenshot({ path: join(out, "figures", `${at}.${state.name}.${mode}.png`) });
+          await frame.screenshot({
+            path: join(out, "figures", `${at}.${state.name}.${device}.${mode}.png`),
+          });
           if (opened.errors.length) console.log(figure.title, state.name, mode, opened.errors);
           await opened.page.context().close();
         }

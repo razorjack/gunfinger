@@ -89,44 +89,13 @@ const rows = [
     </div>
   </div>
   <figcaption>
-    In these ten seconds the DJ is mixing out of one record and into the next. Their beats are
-    matched, so they sound like one piece of music, but the two records turn at different speeds:
-    each has its own rung of the ladder, and each has its own line of agreeing hits there. The lines
-    are short, because each record hides some of the other's peaks, and both are still far above
-    every other track: gunfinger counts the hits that agree and never asks what share of the sound a
-    track explains. First pass, turntable rungs; where the library holds two files of one recording,
-    the file with the most hits is drawn.
+    The DJ has matched the beats. The records turn at different speeds, so their tallest bars fall
+    on different rungs. Both stand well above the other files. These are first-pass counts on the
+    turntable ladder. For duplicate recordings we show the file with the most hits.
   </figcaption>
 </figure>
 
 <style>
-  .frame {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 16px 4px;
-  }
-  h3 {
-    font-size: 0.98em;
-  }
-  .source {
-    flex: none;
-    padding: 0 6px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--muted-foreground);
-    font-family: var(--mono);
-    font-size: 0.7em;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
   .rows {
     padding: 4px 16px 12px;
   }
@@ -150,12 +119,5 @@ const rows = [
     justify-content: space-between;
     font-family: var(--mono);
     font-size: 0.72em;
-  }
-  figcaption {
-    padding: 10px 16px 12px;
-    border-top: 1px solid var(--border);
-    color: var(--muted-foreground);
-    font-size: 0.88em;
-    line-height: 1.5;
   }
 </style>

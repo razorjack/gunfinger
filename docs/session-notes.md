@@ -181,6 +181,7 @@ that holds it.
 - "Session 155" (2026-12-20): two windows at a higher threshold, replayed from the night's saved evidence (exploratory): "`shifted` or H in 2 windows" meets the shared-panel bars from H = 380, a value fitted on seen passages, and keeps 252 of the 1,134 plays of 10 s that two windows at 240 found; the wrong versions' hits overlap true 10 s plays'. `this file`
 - "Session 156" (2026-12-20): the decision on the window rule carried out: `--shifted-windows` and the product's values `two-windows` and `overlapping` removed, `--window-rule shifted` kept, the two-grid search and the shared first pass out of the tree (held in `bba93940`); `identify`'s standard output (JSON, tracklist, table) and both harness product checks unchanged. `this file`
 - "Session 158" (2026-12-20): the website's first complete version (`website/`, Astro with Svelte figures, for `gunfinger.razorjack.net`): "How it works" on real data with twelve figures, the research articles marked as drafts, the public material; `figure-data mix` (0981); figure 1's speed-only renders had been clipped and were exported again limited (0980); nothing published. `this file`
+- "Session 159" (2026-12-20): website design approved, CLI output first, smaller headings, "How it works" opens on Kontempt, keyboard inspection of the spectrogram, visual checks on desktop and phone. `this file`
 
 ## Session 70
 
@@ -9331,3 +9332,57 @@ the NAS was not used.
   closed early to spare the user's usage limit.
 - **Scratch.** `work/s158/` in the main checkout (exports, logs, the
   link to the mix); nothing running at the end.
+
+## Session 159
+
+2026-12-20, branch `s159-website-design` from master at `8477cd43`.
+Brief `docs/brief-159.md`, checklist `docs/session-159-checklist.md`,
+build and checks in `docs/website.md`. Website and session record only.
+No experiments, changes to the detectors or new exports. Session 158's
+figure data, publication sources and audio credits still apply.
+
+- **Design.** The first pass on the built site gave the plots more
+  width and shortened the introduction. The home page led with
+  the mix timeline. The guide opened with the line of hits for Kontempt
+  in ten seconds of the set. We stopped with the work uncommitted and
+  compared pictures with the previous version, in both modes and at
+  both widths. The user approved the direction with two changes, now
+  recorded under Decided in `docs/decisions-queue.md`.
+- **After approval.** The command and its eleven lines of output come
+  first, always visible. The test compares the rendered text with the
+  exported tracklist and checks that it wraps at phone widths. The
+  timeline follows and stays in the guide. Headings are smaller
+  throughout. On a phone the two rows of navigation scroll out of view.
+  The guide puts the music before the technical notes. Figures share
+  spacing, labels for the source of the numbers and controls. The
+  spectrogram has time and frequency sliders, a level readout and a
+  playhead across both plots.
+- **Review** (Codex `gpt-6.2-sol`, high, read-only). We addressed all
+  five findings. The opening rounds the fitted speed of +2.93% to
+  about 2.9% and labels the close-up as a first pass at +2.8%. The
+  text beside the hit count explains which hashes are skipped. The
+  guide points to the whole-track view for every hit of one file.
+  The ranking counts files, including separate rips. Sliders have
+  darker rails in light mode and lighter ones in dark mode.
+  Focusing a slider or using its keys clears the pointer
+  preview even at the end of the range. The accessible values always
+  follow the sliders.
+- **Pictures.** In the main checkout, `work/s159/before/`, `after/`
+  and `final/` hold matching sets of 32 PNGs. The middle set records
+  the approval checkpoint. The final set includes both openings,
+  the full pages, mix overview, sound picture, peaks and speed ladder.
+  The wider review is in `work/s159/visual/`. The pictures come from
+  Chromium reading the local build through `website/tests/browser.ts`.
+  No server or external requests were needed.
+- **Checks after review.** In `website/`, `npm run check` (including
+  both comparisons against the core's export), `npm run build` and
+  `npm run test` (14 checks) passed. The browser test covers 320,
+  390, 768 and 1280 px in both modes. We also worked every slider and
+  the file list with arrow keys at 390 and 1280 px. We inspected the
+  ten pages, twelve figures and 29 additional states in both modes
+  at those two widths, including the mix, blend, ladder, starts and
+  phone text left over from session 158. The phone checks use narrow
+  Chromium viewports. No physical phone or other browser was tested.
+- **Handoff.** The main session runs `scripts/check.sh` and merges.
+  No push or deployment. The publication decisions and the author's
+  revision of the personal account remain open as in session 158.

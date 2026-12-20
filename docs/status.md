@@ -2072,3 +2072,13 @@ taken: figure 4's export now counts as the search counts and checks
 itself against the trace, and the page's comparison with the rule uses
 second-pass numbers (315 for the weakest play, 94 for a remix that is
 not in the mix, 35 for the strongest other candidate).
+
+## 2026-12-20: session 159, the approved website design
+
+The home page shows the command and its full tracklist before the mix
+timeline. Headings are smaller throughout. "How it works" opens on a
+measured match in the set. The spectrogram can be read with the
+keyboard. We checked every page and figure state at desktop and phone
+widths in both colour modes. The site build and checks pass after
+review. No change to the measurements, article sources or publication
+status. See `docs/brief-159.md` and `docs/website.md`.

@@ -181,12 +181,9 @@
     <p class="readout">Loading the play's data.</p>
   {/if}
   {#snippet caption()}
-    The engine's own search of a generated play: 20 s of the excerpt's track at −3%, cut in between
-    passages of two other tracks, searched against the 21 files of a public label mix. The hits are
-    the same whichever windows are chosen: "Moved by 5 s" counts the same hits in windows that start
-    5 s earlier. Slide the play to a start of 10.0 or 10.5 s: over 600 hits, but in two windows, so
-    the rule says no. Move the windows and the same hits fill three. A generated play is not a play
-    in a real mix.
+    Start at 10.0 or 10.5 s. More than 600 hits fall in just two windows. Choose “Moved by 5 s” and
+    the same hits fill three. For this test we cut 20 s of the excerpt's track at −3% between two
+    other tracks and searched the 21 files of a public label mix.
     {#if data}
       Tracks:
       {#each data.credits as credit, index (credit.page)}

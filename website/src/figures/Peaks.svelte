@@ -144,7 +144,7 @@
   ></canvas>
   <div class="controls">
     <label>
-      Picture
+      Opacity
       <input
         type="range"
         min="0"
@@ -152,9 +152,10 @@
         bind:value={picture}
         aria-valuetext={`${picture}% visible`}
       />
+      <span class="value">{picture}%</span>
     </label>
     <label>
-      Box of ±{size}
+      Box size
       <input
         type="range"
         min="4"
@@ -164,6 +165,7 @@
         aria-valuetext={`plus or minus ${size} columns and rows`}
         oninput={() => (selected = null)}
       />
+      <span class="value">±{size}</span>
     </label>
     <div class="segmented" role="group" aria-label="How much is shown">
       <button
@@ -182,40 +184,79 @@
       </button>
     </div>
     <div class="segmented" role="group" aria-label="Choose a peak">
-      <button type="button" onclick={() => step(-1)} aria-label="Previous peak">◀</button>
-      <button type="button" onclick={() => step(1)} aria-label="Next peak">▶</button>
+      <button type="button" onclick={() => step(-1)} aria-label="Previous peak">←</button>
+      <button type="button" onclick={() => step(1)} aria-label="Next peak">→</button>
     </div>
   </div>
   <p class="readout" aria-live="polite">
-    <strong>{count(peaks.length)} peaks</strong> in 20 s,
-    <strong>{(peaks.length / EXCERPT_SECONDS).toFixed(1)} a second</strong>{size ===
-    PROFILE.neighbourhoodFrames
-      ? " (gunfinger's setting)"
-      : ` (gunfinger uses ±${PROFILE.neighbourhoodFrames})`}.
-    {#if chosen}
-      This one: <strong>{(chosen.frame / FRAMES_PER_SECOND).toFixed(2)} s</strong>,
-      <strong>{Math.round(chosen.bin * BIN_HZ).toLocaleString("en-GB")} Hz</strong>,
-      <strong>{chosen.magnitude.toFixed(1)} dB</strong>: the loudest point within ±{(
-        size / FRAMES_PER_SECOND
-      ).toFixed(2)} s and ±{Math.round(size * BIN_HZ)} Hz.
-    {/if}
+    <strong>{count(peaks.length)} peaks</strong> in 20 s ·
+    <strong>{(peaks.length / EXCERPT_SECONDS).toFixed(1)} per second</strong>
+    <span>
+      {#if chosen}
+        Selected peak &nbsp; <strong>{(chosen.frame / FRAMES_PER_SECOND).toFixed(2)} s</strong> ·
+        <strong>{Math.round(chosen.bin * BIN_HZ).toLocaleString("en-GB")} Hz</strong> ·
+        <strong>{chosen.magnitude.toFixed(1)} dB</strong>
+      {:else}
+        Choose a dot or use the arrows to inspect a peak.
+      {/if}
+    </span>
   </p>
   {#snippet caption()}
-    A point is a peak when it is louder than every other point in a box around it: ±12 columns (0.19
-    s) and ±12 rows (94 Hz) in gunfinger, and at least −10 dB on its scale. Point at a dot to see
-    its box. Fade the picture out and what is left is all that gunfinger stores of a track: about
-    180 bytes for each second of audio. Make the box smaller and there are more peaks to store and
-    match; make it larger and too few are left to recognise a short play.
+    Gunfinger keeps a point if it reaches −10 dB on its scale and is the loudest in a box extending
+    12 rows and 12 columns each way (94 Hz and 0.19 s). The current box extends ±{(
+      size / FRAMES_PER_SECOND
+    ).toFixed(2)} s and ±{Math.round(size * BIN_HZ)} Hz. A smaller box leaves more peaks to store and
+    match. Too large a box can leave too few to recognise a short play. With the usual settings, the peaks
+    take about 180 bytes per second.
   {/snippet}
 </Frame>
 
 <style>
   canvas {
-    height: clamp(280px, 40vw, 420px);
+    height: clamp(266px, 36vw, 390px);
     cursor: crosshair;
   }
+  .controls label {
+    flex: 1 1 260px;
+    display: grid;
+    grid-template-columns: 4.6em minmax(0, 1fr) 4ch;
+  }
+  .controls input[type="range"] {
+    width: 100%;
+  }
+  .value {
+    color: var(--foreground);
+    font: 500 0.9em var(--mono);
+    text-align: right;
+  }
+  button[aria-label] {
+    min-width: 36px;
+    font-size: 1.04em;
+  }
   .readout {
-    margin-top: 8px;
-    min-height: 3em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 0.55em;
+    margin-top: 10px;
+  }
+  .readout span {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 1.1em;
+  }
+  .readout span strong {
+    font-family: var(--mono);
+    font-size: 0.91em;
+  }
+  @media (max-width: 800px) {
+    .readout span {
+      width: 100%;
+    }
+    .controls label {
+      flex-basis: 100%;
+    }
+    .controls {
+      gap: 6px 10px;
+    }
   }
 </style>

@@ -33,7 +33,8 @@ export const figures: FigureStates[] = [
         steps: [{ press: "As gunfinger hears it" }],
         redrawsOnly: true,
       },
-      { name: "moved", steps: [{ slide: 0, to: 0.6 }], redrawsOnly: true },
+      { name: "moved", steps: [{ slide: 0, to: 0.6 }] },
+      { name: "frequency", steps: [{ slide: 1, to: 0.6 }] },
       {
         name: "playing",
         steps: [{ press: "Play the excerpt" }],

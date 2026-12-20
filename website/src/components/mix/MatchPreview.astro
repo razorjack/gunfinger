@@ -1,0 +1,89 @@
+---
+import { clock, percent } from "../../lib/figure.ts";
+import type { MixWindow } from "../../lib/mix-data.ts";
+
+interface Props {
+  sample: MixWindow;
+}
+const { sample } = Astro.props;
+const { best, startSeconds } = sample;
+const file = best.files[0]!;
+const hits = best.hits[file.file]!;
+const centre = Math.round(best.speed * (startSeconds + 5) + file.offset);
+const y = (time: number) => 105 - (time - centre) * 10;
+const x = (time: number) => 50 + (time - startSeconds) * 36;
+---
+
+<figure>
+  <svg
+    viewBox="0 0 436 246"
+    role="img"
+    aria-label={`Ten seconds of the mix, starting at ${clock(startSeconds)}, zoomed in on the first pass at ${percent(best.speed)}. ${file.line} matching pairs of sounds form a diagonal line.`}
+  >
+    <rect x="50" y="5" width="360" height="200" />
+    {[-10, -5, 0, 5, 10].map((delta) => (
+      <g>
+        <line x1="50" x2="410" y1={y(centre + delta)} y2={y(centre + delta)} />
+        <text x="42" y={y(centre + delta) + 4} text-anchor="end">
+          {clock(centre + delta)}
+        </text>
+      </g>
+    ))}
+    {[0, 5, 10].map((delta) => (
+      <g>
+        <line x1={x(startSeconds + delta)} x2={x(startSeconds + delta)} y1="5" y2="205" />
+        <text x={x(startSeconds + delta)} y="225" text-anchor="middle">
+          {clock(startSeconds + delta)}
+        </text>
+      </g>
+    ))}
+    {[0, 1].map((agrees) => (
+      <g class:list={["points", { match: agrees }]}>
+        {hits
+          .filter(([, time, onLine]) => Math.abs(time - centre) <= 10 && onLine === agrees)
+          .map(([mix, track]) => (
+            <circle cx={x(mix).toFixed(2)} cy={y(track).toFixed(2)} r={agrees ? 3.3 : 1.8} />
+          ))}
+      </g>
+    ))}
+  </svg>
+  <figcaption>
+    <a href="#match">{file.line} hits on one line</a>. A close-up of the first pass at{" "}
+    {percent(best.speed)}. Mix time runs across, track time runs up.
+  </figcaption>
+</figure>
+
+<style>
+  svg {
+    width: 100%;
+    overflow: visible;
+  }
+  rect {
+    fill: var(--sunken);
+  }
+  line {
+    stroke: var(--border);
+  }
+  text {
+    font: 13px var(--mono);
+    fill: var(--muted-foreground);
+  }
+  .points {
+    fill: var(--faint-foreground);
+  }
+  .match {
+    fill: var(--agree);
+  }
+  figcaption {
+    font-size: 0.9em;
+    line-height: 1.45;
+    color: var(--muted-foreground);
+    margin-left: 11.5%;
+    max-width: 35ch;
+  }
+  a {
+    color: var(--foreground);
+    font-weight: 580;
+    text-decoration-color: var(--agree);
+  }
+</style>

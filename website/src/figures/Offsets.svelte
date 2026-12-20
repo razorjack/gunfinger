@@ -33,7 +33,7 @@
             label:
               file.entry >= 0
                 ? mix!.entries[file.entry]!.name
-                : `Another track of the library (${String.fromCharCode(64 + at)})`,
+                : `Another library file (${String.fromCharCode(64 + at)})`,
           }))
           .filter((file) => !(removed && file.file === played?.file))
       : [],
@@ -92,7 +92,7 @@
       context.fillStyle = colours.muted;
       context.textAlign = "center";
       context.textBaseline = "top";
-      for (let t = 0; t <= 10; t += 2) {
+      for (let t = 0; t <= 10; t += plot.w < 250 ? 5 : 2) {
         context.fillText(clock(start + t), x(start + t), plot.y + plot.h + 6);
       }
       context.fillText("time in the mix", plot.x + plot.w / 2, plot.y + plot.h + 22);
@@ -156,7 +156,7 @@
       context.textAlign = "center";
       context.textBaseline = "top";
       context.fillText(
-        `offset: track time − ${speed.toFixed(3)} × mix time`,
+        w < 320 ? "offset" : `offset: track time − ${speed.toFixed(3)} × mix time`,
         plot.x + plot.w / 2,
         plot.y + plot.h + 22,
       );
@@ -177,10 +177,10 @@
   });
 </script>
 
-<Frame title="Ten seconds of a real mix against 265 tracks" source="engine">
+<Frame title="Ten seconds of a real mix against 265 files" source="engine">
   <div class="controls top">
     <label>
-      Track
+      File
       <select bind:value={chosen}>
         {#each options as option (option.file)}
           <option value={option.file}>{option.label}</option>
@@ -202,7 +202,7 @@
         class="figure-canvas"
         role="img"
         aria-label={current
-          ? `Every hash hit of the chosen track in these ten seconds, as dots: time in the mix across, time in the track upwards. ${current.line >= 3 ? `${current.line} of its ${current.hits} hits lie on one straight line.` : `Its ${current.hits} hits are scattered; at most ${current.line} agree.`}`
+          ? `Hash hits in the selected view as dots: time in the mix across, time in the track upwards. ${current.line >= 3 ? `${current.line} of its ${current.hits} hits lie on one straight line.` : `Its ${current.hits} hits are scattered; at most ${current.line} agree.`}`
           : "Loading"}
       ></canvas>
     </div>
@@ -220,7 +220,7 @@
   </div>
   {#if window && current}
     <p class="readout" aria-live="polite">
-      <strong>{count(current.hits)} hits</strong> on this track,
+      <strong>{count(current.hits)} hits</strong> for this file,
       {#if current.line >= 3}
         <strong>{current.line}</strong> of them on one line.
       {:else}
@@ -231,19 +231,19 @@
     </p>
     <div class="ranking">
       <p class="small">
-        <strong>The most hits that agree, for each of the {ranked.length} tracks</strong>, tallest
+        <strong>The most hits that agree, for each of the {ranked.length} files</strong>, tallest
         first.
         {#if removed}
-          Among the other {ranked.length} tracks the most is {strongest}: nothing to report.
+          Without the playing file, at most {strongest} hits agree.
         {:else}
-          One track has {strongest}; the next has {files[1]?.line}.
+          The first file has {strongest} and the next has {files[1]?.line}.
         {/if}
       </p>
       <svg
         viewBox="0 0 {files.length * 3} 60"
         preserveAspectRatio="none"
         role="img"
-        aria-label={`Bars for ${ranked.length} tracks; the tallest is ${strongest} agreeing hits.`}
+        aria-label={`Bars for ${ranked.length} files; the tallest is ${strongest} agreeing hits.`}
       >
         {#each ranked as line, at (at)}
           <rect
@@ -262,33 +262,30 @@
     </div>
   {/if}
   {#snippet caption()}
-    The mix is Stakka &amp; Skynet's Knowledge Magazine mix (2000), from 33:20 to 33:30; the library
-    is the 265 files it was developed on. {#if window}These ten seconds made
-      {count(window.rungs.find((rung) => rung.speed === window.best.speed)?.pairs ?? 0)} hashes, which
-      met {count(window.best.totalHits)} entries of the index, spread over all {files.length} tracks:
-      a hash of 21 bits is shared by many places in many tracks.{/if} A single hit means nothing. What
-    tells the playing track apart is that its hits agree: the same offset between mix and track, again
-    and again. The record turns 2.8% fast here, so the offset is the track's time minus 1.028 times the
-    mix's time (next section). The green hits are the ones gunfinger's own search counted as the line:
-    hits whose offsets lie within 32 ms of each other. This is the first, quick pass, which leaves out
-    the 1% most common hashes. Only the tracks gunfinger found in the mix are named.
+    Stakka &amp; Skynet, 33:20 to 33:30, first pass at +2.8%. Green dots mark the hits Gunfinger
+    counted on the line. The bars group hits by offset, so a line in the first plot appears as a
+    spike in the second. Only files found in the mix are named.
   {/snippet}
 </Frame>
 
 <style>
+  .top label {
+    min-width: 0;
+  }
   .top {
     margin: 0 0 10px;
   }
   select {
+    min-width: 0;
     max-width: min(100%, 420px);
     padding: 5px 8px;
     border: 1px solid var(--border-strong);
-    border-radius: 6px;
+    border-radius: var(--radius);
     background: var(--surface);
   }
   .panels {
     display: grid;
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: 12px;
   }
   canvas {
@@ -296,7 +293,7 @@
   }
   @media (max-width: 700px) {
     .panels {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     canvas {
       height: 240px;

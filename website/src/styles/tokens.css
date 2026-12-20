@@ -1,70 +1,68 @@
 /* The palette. Every page and every figure reads these; `.dark` on <html> swaps them. */
 :root {
   color-scheme: light;
-  --background: #f7f5f0;
-  --surface: #ffffff;
-  --sunken: #efece5;
-  --foreground: #1d1b17;
-  --muted-foreground: #5f5b52;
-  --faint-foreground: #8b867b;
-  --border: #dedad0;
-  --border-strong: #bfbaae;
-  --accent: #b8400e;
-  --accent-strong: #d4511a;
+  --background: #faf8f1;
+  --surface: #fffef9;
+  --sunken: #efece1;
+  --foreground: #1a1b19;
+  --muted-foreground: #535650;
+  --faint-foreground: #84867e;
+  --border: #d7d6ca;
+  --border-strong: #aaa99d;
+  --accent: #b53609;
+  --accent-strong: #e6490c;
   --accent-foreground: #ffffff;
   --accent-wash: #fbe9df;
-  --ring: #d4511a;
+  --ring: #c54310;
   --draft: #8a5a00;
   --draft-wash: #fdf1cf;
   --draft-border: #e3c56b;
-  --shadow: 0 1px 2px #1d1b1712, 0 4px 14px #1d1b170a;
 
   /* Figures. The mix (the query) is orange, a track (the reference) blue, what agrees aqua. */
-  --mix: #f47230;
-  --track: #257de0;
-  --agree: #00b894;
+  --mix: #ef5716;
+  --track: #3166cd;
+  --agree: #008971;
   --good: #0aac23;
-  --critical: #dc3c3d;
+  --critical: #ba2c28;
   --grid: #e6e2d8;
-  --axis: #8b867b;
+  --axis: #777a72;
   /* The spectrogram's ramp, quiet to loud. */
-  --heat-0: #ffffff;
-  --heat-1: #dfe4ee;
-  --heat-2: #9aa8c7;
-  --heat-3: #4a5a8c;
-  --heat-4: #141a33;
+  --heat-0: #f6f7f4;
+  --heat-1: #cadae5;
+  --heat-2: #7394c3;
+  --heat-3: #264986;
+  --heat-4: #0a162b;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #121110;
-  --surface: #1a1917;
-  --sunken: #0c0b0a;
-  --foreground: #ebe8e0;
-  --muted-foreground: #a8a397;
-  --faint-foreground: #7b776d;
-  --border: #302e2a;
-  --border-strong: #4a4740;
-  --accent: #ff8a55;
-  --accent-strong: #f0703a;
+  --background: #151617;
+  --surface: #1e2022;
+  --sunken: #101113;
+  --foreground: #f7f3e8;
+  --muted-foreground: #bbbbb4;
+  --faint-foreground: #898c88;
+  --border: #393c3d;
+  --border-strong: #646969;
+  --accent: #ff9162;
+  --accent-strong: #ff753d;
   --accent-foreground: #1d0d04;
-  --accent-wash: #33190c;
-  --ring: #f0703a;
+  --accent-wash: #3b251b;
+  --ring: #ff9162;
   --draft: #f0c95a;
   --draft-wash: #2e2508;
   --draft-border: #6b5613;
-  --shadow: 0 1px 2px #00000040, 0 4px 14px #00000030;
 
-  --mix: #e76624;
-  --track: #338ced;
-  --agree: #00a888;
+  --mix: #ff783d;
+  --track: #63a6ff;
+  --agree: #40d8ae;
   --good: #0aac23;
-  --critical: #eb6263;
-  --grid: #2a2825;
-  --axis: #7b776d;
-  --heat-0: #1a1917;
-  --heat-1: #262b3d;
-  --heat-2: #44548a;
-  --heat-3: #8fa3d9;
-  --heat-4: #f2f5ff;
+  --critical: #ff8175;
+  --grid: #303438;
+  --axis: #939690;
+  --heat-0: #0c101b;
+  --heat-1: #172443;
+  --heat-2: #345cab;
+  --heat-3: #83b3f4;
+  --heat-4: #fffdeb;
 }

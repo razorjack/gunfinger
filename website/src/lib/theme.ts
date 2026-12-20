@@ -4,7 +4,7 @@ export type ThemeSetting = Theme | "system";
 
 const KEY = "gunfinger-theme";
 // --background in tokens.css, so the browser's own chrome matches the page.
-const THEME_COLOR: Record<Theme, string> = { dark: "#121110", light: "#f7f5f0" };
+const THEME_COLOR: Record<Theme, string> = { dark: "#151617", light: "#faf8f1" };
 
 const darkQuery = (): MediaQueryList => window.matchMedia("(prefers-color-scheme: dark)");
 
