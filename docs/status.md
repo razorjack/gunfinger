@@ -1819,3 +1819,16 @@ a median overlap of successive detected spans of about 15 s. Proposed times, unc
 `scripts/analysis/public_mixes.py`; brief `docs/brief-145.md`; notes
 "Session 145".
 
+## 2026-12-20: session 137, window rules on fixed evidence
+
+Each query's aligned hits of both window grids were saved
+(`--ladder-evidence`) and the rules replayed on them; the replay agrees
+with the search on all 27,560 saved candidates. Short plays are lost to
+window placement, and the second grid's gain is its second decision on
+the first search's evidence (0.985 of its rescues). Registered on 9,000
+fresh queries: at an equal count of related versions, both grids'
+windows pooled on one search (V3 at 200) find 22 points more plays of
+11.0-25 s than the second grid, but name files sharing no artist or title with absent
+recordings that the second grid does not. Experiments 0790-0795, decisions queue item 1, the figure's
+data `docs/experiments/data/0794-window-rules-figure.json`; on the
+branch `s137-window-rules`.

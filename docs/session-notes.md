@@ -168,6 +168,7 @@ that holds it.
 - "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
 - "Session 141" (2026-12-20): the window effect on 702 plays generated from UnmixDB's open half, regenerated bit for bit; the second grid +13.7 points, placement 69% of today's misses in the replay, V3 at 200 ahead by 12.5, nothing named with the target held out; 0705 at 0741's points. `this file`
 - "Session 145" (2026-12-20): both engines on the two development public mixes: 31 of 33 positions found in order by every system at a public index, none lost and no collection file named with the NAS collection around; what the mixes contain; proposed times, unchecked. `this file`
+- "Session 137" (2026-12-20): window rules replayed on fixed evidence (both grids' timed hits): the second grid's gain is its second decision, which one search gives (L2r); at an equal cost V3 at 200 finds 22 points more fresh short plays (registered) but names unrelated files on absent recordings. `this file`
 
 ## Session 70
 
@@ -8475,3 +8476,84 @@ Times are indicative (shared machine).
    index of corpus plus collection in a scratch work directory would
    most likely load faster (not measured), but it writes a private
    derived file, which this session avoided.
+
+## Session 137
+
+Brief `docs/brief-137.md` (decisions D1-D11), checklist
+`docs/session-137-checklist.md`, experiments 0790-0795, branch
+`s137-window-rules` from `base-2026-12-19`. Run unattended on the Linux
+machine; the registration commit `fa91108f` is in `work/s137/REGISTERED`.
+
+### What was done
+
+- `--ladder-evidence PATH` (harness only): for each query, both grids'
+  searches before any merge; for every second-pass candidate with 40
+  hits or more collected near its fitted alignment, the hits with their
+  query times and deviations, unrounded. The ladder's path is unchanged
+  (`regress listening-2026-12-15-linux --strict` equal apart from
+  timing). `Condition::Amid` takes plays in tenths of a second
+  (`amid22.1s-cut`).
+- `scripts/analysis/window_rules.py` replays the rules (L@g, L+S, L2r,
+  W2, V3, V4, A15, S15, Z20), the cost on the shared panels'
+  development halves, the panel readings and the registered score;
+  `window_rules_continuous.py` computes the continuous start on several
+  processes (D11). Tests in `test_window_rules.py`.
+- Two reviews (Codex `gpt-6.2-sol`, high) before the registration; all
+  findings taken (D6, D7); runs made before review 1's fixes were
+  discarded (`work/s137/v1/`). A numbers review (Codex `gpt-6.2-sol`,
+  high) of 0793-0795 and these notes: its findings (the integer sweep's
+  gain, the ranges of margins and pairs, the fresh search's times, the
+  absent arm's controls, L2r's recall stated as close rather than
+  equal, d2 described as name-unlinked) were taken before the final
+  commit.
+
+### Results
+
+- Replay: 0 of 27,560 saved candidates differ from their search (shared
+  panels 2,125, 0712's panel 4,525, fresh panel and session 135's chunks
+  20,910).
+- Seen (0791-0793): see 0795's table. On 0712's panel, 255 of today's
+  264 misses hold 240 hits in fewer than 3 windows; 139 of L+S's 140
+  rescues come from the second decision on unchanged evidence. Continuous start: one grid 625.9, two grids 774.0 of 900,
+  the integer sweep 625.1 and 774.2.
+- Fresh, registered (0794): L+S at 240 2,894 of 4,000 plays of
+  11.0-25 s, V3 at 200 3,772; -21.95 points [-22.68, -21.18], favours
+  the alternative. D4: 469 of 476 rescues on unchanged evidence (0.985
+  [0.974, 0.996]).
+- Strangers: on 200 fresh absent recordings the strongest unrelated
+  (d2) file is named by every one-search rule at its matched threshold
+  but L2r (margins -4 to -10, Z20 -57; L2r +1; L+S +43); on session
+  135's 3,000 absent recordings, searched again with the evidence, -22
+  to -41 and Z20 -91 (L+S +12).
+
+### Handoff
+
+1. Builds: `work/bin/s137-c/gunfinger-eval` (`8b025300...`; ran every
+   scored search; the code of `bce17c83` apart from formatting) and
+   `work/bin/s137-d/gunfinger-eval` (`1b9e9ec8...`; the final code; ran
+   the regression). `s137-a` and `s137-b` were superseded and deleted.
+2. Data under `work/s137/` (main checkout): evidence
+   (`shared/`, `seen/`, `fresh/`, `s135/lines/`, `evidence*.jsonl`),
+   reports, `cost.json`, `seen-score.json`, `fresh-score.json` (and
+   `-trial`), `seen-continuous.json`, `fresh-continuous.json`,
+   `s135-c1..c6-score.json`, `registered.txt` (SHA-256s), the scripts
+   (`run.sh`, `fresh.sh`, `score-fresh.sh` and its registered copy,
+   `figure.py`) and `logs/`. Renders were deleted at the end; the panel
+   files remain in `panels/` (never committed).
+3. Exposed: the 600 clusters of `work/s137/panels/s137-panel-seed-2360.json`
+   (400 present, 200 absent; the present arm's surroundings come from
+   the absent arm), for the next ledger merge. `unused-200-120-seed-2360.json`
+   was drawn and never rendered. 0712's panel and session 135's chunks
+   were exposed before.
+4. Unresolved pairs named by some rule, for listening (none heard):
+   fresh absent arm, Unknown Artist - Boom Bye Bye as Fellowship -
+   Desperate Measures (2000 scene rip; 171-204 hits) and Stranjah -
+   Redemption as its VIP; fresh present arm, Chubrub (Buunshin Remix) as
+   an upload titled Chubrub, The Dominion - In The Mood (Mix 1) as Mix 3,
+   and under Z20 at 114 Undercover Business - Opera for I Bless The Day;
+   0712's relatives arm under V3 at 200, the five pairs (four played recordings) listed in 0793.
+5. Not done: the placement-aware shared-passage test for any rule; the
+   W2 at 240 reading is beside, not registered (0795).
+6. Other sessions' results cited as theirs: session 141 (UnmixDB,
+   0850-0852), session 147 (0882), session 148 (V3 as an `identify`
+   option).

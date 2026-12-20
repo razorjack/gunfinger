@@ -792,7 +792,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   the search at 262 tracks and 1.80 at NAS scale (2.0 before; one mix
   at 4 jobs, the NAS figure under the lighter of two loads; 0810-0812);
   a further saving would group each window's hits once for both grids
-  (ADR 0027, "Cost"). Next: the user's
+  (ADR 0027, "Cost"). Session 137 (0790-0795):
+  on fixed evidence the second grid's gain is almost all its second
+  decision (L2r, one search, nearly the same recall at 106 related
+  versions); V3 at 200 finds 22 points more fresh plays of 11.0-25 s at
+  an equal cost (registered) but names files sharing no artist or title
+  with absent recordings; W2 at 240 is the next candidate for the
+  shared-passage test (session 148). Next: the user's
   decision (decisions queue item 1), then ADR 0027's missing steps.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
