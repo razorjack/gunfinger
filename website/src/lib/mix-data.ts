@@ -15,6 +15,7 @@ interface Detection {
   playback: string;
   hits: number;
   windows: number;
+  second_pass: [number, number][];
 }
 interface Source {
   made: Record<string, string | number>;
@@ -23,19 +24,17 @@ interface Source {
   line_span_frames: number;
   tracks: { artist: string | null; title: string | null }[];
   detections: Detection[];
+  weaker: {
+    detections: number;
+    files: number;
+    strongest_hits: number;
+    strongest_windows: number;
+  };
   lines: [number, number, number, number, number][];
   other_lines: number[];
   windows: {
     window: number;
     start_seconds: number;
-    fitted: {
-      track: number;
-      speed: number;
-      pairs: number;
-      hits: [number, number][];
-      line_hits: number;
-      line_offset_seconds: number;
-    }[];
     rungs: {
       speed: number;
       pairs: number;
@@ -45,7 +44,7 @@ interface Source {
     }[];
     shown: {
       speed: number;
-      hits: [number, number, number][];
+      hits: [number, number, number, number][];
       files: [number, number, number, number][];
     }[];
   }[];
@@ -116,10 +115,21 @@ export const mixData = () => {
     seconds: round(mix.seconds, 2),
     windowSeconds: mix.window_seconds,
     tracklist,
+    // The search's detections below "possible", which no figure shows.
+    weaker: {
+      detections: mix.weaker.detections,
+      files: mix.weaker.files,
+      strongestHits: mix.weaker.strongest_hits,
+      strongestWindows: mix.weaker.strongest_windows,
+    },
+    // Detections that are at least possible, and their files: an entry shows one file's.
+    detections: mix.detections.length,
+    detectedFiles: mix.tracks.length,
     entries: entries.map((entry, at) => {
+      // An entry is drawn from one file throughout: the one with the most hits.
       const lines = new Map<number, number>();
       for (const [file, window, hits] of mix.lines)
-        if (entryOf[file] === at) lines.set(window, Math.max(lines.get(window) ?? 0, hits));
+        if (file === strongestFile[at]) lines.set(window, hits);
       return {
         position: entry.position,
         start: entry.start,
@@ -138,8 +148,10 @@ export const mixData = () => {
             hits: d.hits,
             windows: d.windows,
             level: d.level,
+            // [window, hits] of each window the second pass counted.
+            secondPass: d.second_pass,
           })),
-        // [window, hits] of the strongest first-pass line of any of its files.
+        // [window, hits] of the file's strongest first-pass line in each window.
         lines: [...lines].sort((a, b) => a[0] - b[0]),
       };
     }),
@@ -147,6 +159,7 @@ export const mixData = () => {
     windows: mix.windows.map((window) => {
       const best = window.shown[0]!;
       const named = mix.tracks.length;
+      // `line`: the most hits of the file whose offsets agree; a line of the search from 3.
       const files = best.files
         .map(([file, hits, line, offset]) => ({
           file,
@@ -165,9 +178,10 @@ export const mixData = () => {
         ...files.filter((file) => file.entry >= 0 && file.line >= 3).map(({ file }) => file),
         ...others,
       ]);
-      const hits: Record<number, [number, number][]> = {};
-      for (const [seconds, file, fileSeconds] of best.hits)
-        if (withHits.has(file)) (hits[file] ??= []).push([seconds, fileSeconds]);
+      // [mix seconds, file seconds, 1 when the hit is one of the file's agreeing hits].
+      const hits: Record<number, [number, number, number][]> = {};
+      for (const [seconds, file, fileSeconds, agrees] of best.hits)
+        if (withHits.has(file)) (hits[file] ??= []).push([seconds, fileSeconds, agrees]);
       return {
         window: window.window,
         startSeconds: window.start_seconds,
@@ -179,21 +193,25 @@ export const mixData = () => {
             speed: round(rung.speed, 3),
             pairs: rung.pairs,
             hits: rung.hits,
-            named: [...byEntry],
+            // [entry, line hits]: the line of the entry's file (the one with the most hits),
+            // and the strongest line of any of its files.
+            named: rung.named
+              .filter(([file]) => file === strongestFile[entryOf[file]!])
+              .map(([file, line]) => [entryOf[file]!, line] as [number, number]),
+            namedAnyFile: [...byEntry],
+            // The strongest line of a file without a detection that is at least possible.
             strongestOther: rung.strongest_other,
           };
         }),
         best: { speed: round(best.speed, 3), totalHits: best.hits.length, files, hits },
-        fitted: window.fitted
-          .filter((fitted) => fitted.track === strongestFile[entryOf[fitted.track]!])
-          .map((fitted) => ({
-            entry: entryOf[fitted.track]!,
-            speed: round(fitted.speed, 4),
-            pairs: fitted.pairs,
-            hits: fitted.hits,
-            lineHits: fitted.line_hits,
-            lineOffset: fitted.line_offset_seconds,
-          })),
+        // The second pass's count in this window for each entry it counted one for.
+        secondPass: entries.flatMap((_, entry) =>
+          mix.detections
+            .filter((detection) => detection.track === strongestFile[entry])
+            .flatMap((detection) => detection.second_pass)
+            .filter(([counted]) => counted === window.window)
+            .map(([, hits]) => ({ entry, hits })),
+        ),
       };
     }),
   };

@@ -180,6 +180,7 @@ that holds it.
 - "The night of 2026-12-19" (2026-12-20): the orchestrating thread's handoff: what is merged where, what was checked, what waits for the user.
 - "Session 155" (2026-12-20): two windows at a higher threshold, replayed from the night's saved evidence (exploratory): "`shifted` or H in 2 windows" meets the shared-panel bars from H = 380, a value fitted on seen passages, and keeps 252 of the 1,134 plays of 10 s that two windows at 240 found; the wrong versions' hits overlap true 10 s plays'. `this file`
 - "Session 156" (2026-12-20): the decision on the window rule carried out: `--shifted-windows` and the product's values `two-windows` and `overlapping` removed, `--window-rule shifted` kept, the two-grid search and the shared first pass out of the tree (held in `bba93940`); `identify`'s standard output (JSON, tracklist, table) and both harness product checks unchanged. `this file`
+- "Session 158" (2026-12-20): the website's first complete version (`website/`, Astro with Svelte figures, for `gunfinger.razorjack.net`): "How it works" on real data with twelve figures, the research articles marked as drafts, the public material; `figure-data mix` (0981); figure 1's speed-only renders had been clipped and were exported again limited (0980); nothing published. `this file`
 
 ## Session 70
 
@@ -9227,3 +9228,106 @@ render, no build, no Rust change; no NAS read.
   review 1; deleted), `s156-b` (`7f69ed23`, the final build).
   Scratch in `work/s156/`; nothing running at the end.
 
+## Session 158
+
+2026-12-20, daytime, branch `s158-website` (from master at `bba93940`,
+fast-forwarded to `ec59a9b6` after session 156 was merged, before its
+first commit). Brief `docs/brief-158.md` (with the decisions D1-D13);
+how the site is built, checked and published: `docs/website.md`.
+Experiments 0980-0981. Code commits `9f507e1d` and `fc38bb18` (after
+the review); at most 8 CPU threads;
+the NAS was not used.
+
+- **What was made.** `website/`: an Astro site with Svelte figures for
+  `gunfinger.razorjack.net`, ten pages: start, "How it works", the
+  research index with the paper's second draft, the findings and the
+  draft's open questions, the public material with the recipe of the
+  public test, install and use, and why. `npm run build` builds it;
+  `.github/workflows/website.yml` deploys it to GitHub Pages only when
+  started by hand. Nothing was pushed or deployed.
+- **"How it works"** has twelve figures. Eight are interactive (the
+  sound as a picture, one column of it, the peaks, the peaks under
+  damage, pairs and hashes, ten seconds of a real mix against 265
+  files, the speed ladder, a 20 s play moved across the windows);
+  four are drawn at build time from the same data (the mix's timeline,
+  two records at once, every detection against the rule, found or
+  missed by the play's start). The browser computes the spectrogram,
+  the peaks and the pair hashes of the excerpt with a TypeScript copy
+  of the front end (`website/src/lib/engine.ts`); the unit test
+  compares it with `fig1-speed/reference.json`: all 775 peaks (767
+  equal in every digit, the rest within 1/64 and 0.5 dB, from the 16-bit
+  samples) and all 1,534 hashes. The search is not run in the browser.
+- **`gunfinger-eval figure-data mix`** (new, harness only): one mix
+  against a library's peak store, the detections with the second pass's
+  count in each window, every window's strongest lines and two windows'
+  hits. The export fails unless its counts are the search's own (0981;
+  `docs/publication/figures/data/fig4-mix/`, the README's "Figure 4").
+  The Stakka & Skynet mix is named by the user's decision of
+  2026-12-20; the export was run through a link named as the README
+  names the mix, because the recorded command keeps the file's name.
+- **Figure 1's data exported again** (0980). `figure-data speed` wrote
+  its 46 speed-only renders without the limiter, and this excerpt passes
+  full scale, so they were clipped: 931 of 1,534 hashes at native speed
+  where the limited render gives 1,489. Every render is now limited; the
+  six damaged renders are byte-identical. 0881's counts for speed-only
+  renders are replaced by 0980's table. No table of the paper or of the
+  evidence bundle reads this data.
+- **Kept out of the site.** The three data files of the bundle's public
+  part (`PUBLISH_UNMIXDB_EVIDENCE = false` in
+  `website/src/data/material.ts`; only the manifest is committed, in
+  `docs/publication/release/2026-12-20-b-public/`). Every name of the
+  private collection: the site test searches the built files for paths,
+  upload names, addresses of videos, the other sets' names and any audio
+  file's name outside a short list.
+- **Checks.** `npm run check` (astro check, svelte-check, Prettier, the
+  unit test) and `npm run test` (13 checks on the built site in
+  Chromium with the network cut off: 10 pages at 4 widths in both
+  modes, the draft marks, the theme switch, every state of every figure
+  from the keyboard, reduced motion) pass. Screenshots of every page and
+  of every state of every figure, both modes, desktop and phone width,
+  were looked at. `scripts/check.sh` passes. No `regress` run: the
+  change adds a harness subcommand and limits the renders of one
+  export; no search path is touched.
+- **What the site says differently from other documents.** 265 library
+  files where the README says 262 tracks (the export read the peak
+  store as it is today). 9.7 MB for the bundle's public part where the
+  decisions entry says 9.4 MB.
+- **Open, for the user.** The wording of the why page (a draft from the
+  user's facts). The licence question on the three data files, and where
+  they are published. Whether audio of the Stakka & Skynet mix may be
+  used: the matching figure would gain a play button on the ten seconds
+  it shows. What the source texts still say from the conference plan
+  ("not for circulation", "before submission", the open questions
+  written as an internal list). When to publish.
+- **Review** (Codex `gpt-6.2-sol`, high; 11 findings, all taken or
+  answered). The largest: figure 4's two windows were analysed from a
+  piece of the mix, so their counts were a hit or a rung off the
+  search's, and the second look's count was not the second pass's; the
+  export now uses the search's analysis and checks itself against the
+  trace (36 to 35 hits and 1.012 to 1.016 in the blend, 183 to 182).
+  The page compared a first-pass line of 14 hits with the rule's 240
+  and left the remix out of "tracks not in the mix"; it now gives the
+  second pass's numbers (315 for the weakest play, 94 for the remix, 35
+  for the strongest other candidate). The offsets figure highlights the
+  hits the search counted (159, where it drew 161); the rule figure
+  says it draws one file per recording; the offset is explained with
+  the record's speed; the use page says what the tracklist does with
+  possible matches and `titles disagree:`; the ladder, blend, pairing
+  and noise sentences say no more than the data; the unit test now
+  requires every hash equal; draft marks on the open-questions page and
+  the test that looks for them; states for the checkbox, the play
+  buttons and the animations. Not changed: `corpus/library` in the
+  figures README and 0981 is the repository's own directory name, used
+  in 29 other documents, and is not on the site. Left as it is: the
+  sound picture's readout under the pointer has no keyboard equivalent
+  (`docs/website.md` says so).
+- **After the review**: `scripts/check.sh`, `npm run check` and the 13
+  site checks pass on the final tree. The changed figures' screenshots
+  were taken again (87 files), and three were looked at: the offsets
+  figure in the light mode and, with the playing track left out, in the
+  dark mode, and the rule figure in the light mode. Not looked at again
+  after the review: the mix overview, the blend, the ladder, the
+  windows by start and the pages' text on a phone. The session was
+  closed early to spare the user's usage limit.
+- **Scratch.** `work/s158/` in the main checkout (exports, logs, the
+  link to the mix); nothing running at the end.

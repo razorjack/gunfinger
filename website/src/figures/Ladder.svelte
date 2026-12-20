@@ -224,10 +224,10 @@
     searched against its own track. A rung's bar is the number of hits that line up when only that
     speed is assumed. At the right rung the hashes come back; a rung or two away they are gone, and
     past ±8% (the reach of a turntable's pitch control) the ladder ends and nothing is found. With
-    key lock the turntable rungs find nothing: only the rungs that stretch time and leave frequency
-    alone do. The play button plays the excerpt at the chosen speed, with the pitch following or
-    held. The measured speed in the answer is fitted from where the hits fall, finer than the
-    ladder's steps of 0.4%.
+    key lock the turntable rungs find only a remnant near the normal speed; the rungs that stretch
+    time and leave frequency alone find the rest. The play button plays the excerpt at the chosen
+    speed, with the pitch following or held. The measured speed in the answer is fitted from where
+    the hits fall, finer than the ladder's steps of 0.4%.
   {/snippet}
 </Frame>
 

@@ -45,9 +45,11 @@ What the checks cover:
   TypeScript copy of the STFT, the peak picker and the pair hashes
   (`src/lib/engine.ts`) on the excerpt's samples and compares the result
   with what the Rust core wrote for the same audio
-  (`fig1-speed/reference.json`). "How it works" says the browser computes
-  the same peaks and hashes as gunfinger; this test is what the sentence
-  rests on. A change to `Profile::CURRENT` or to the hash design needs
+  (`fig1-speed/reference.json`). "How it works" says the copy finds the
+  same 775 peaks, each within a 64th of a row and a column, and makes the
+  same 1,534 hashes; this test is what the sentence rests on (it fails
+  on one hash that differs). The copy reads 16-bit samples and computes
+  in double precision, so 8 peaks differ in their last digits. A change to `Profile::CURRENT` or to the hash design needs
   the figure data exported again and the copy changed with it.
 - **The site test** (`tests/site.ts`): the domain and canonical
   addresses; the three files withheld from the site are absent; nothing
@@ -55,7 +57,12 @@ What the checks cover:
   another host for anything; every link within the site resolves; every
   draft carries its marks; every page at four widths in both colour
   modes has no error and no sideways scroll; the theme switch and every
-  state of every figure work from the keyboard, also with reduced motion.
+  state listed in `tests/states.ts` work from the keyboard, also with
+  reduced motion: the sliders, lists, buttons, the checkbox, the play
+  buttons and the buttons that start an animation. One thing has no
+  keyboard equivalent: the sound picture's readout of time, frequency
+  and level under the pointer ("One column of the picture" gives a
+  column's levels from its slider).
 - **The screenshots** are not compared with anything. A person looks at
   them: both colour modes of every page and of every state listed in
   `tests/states.ts`, at desktop and phone width.

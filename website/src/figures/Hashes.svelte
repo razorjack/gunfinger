@@ -243,8 +243,9 @@
     63 rows above or below (±492 Hz), and pairs it with the next two peaks in that zone. A pair
     becomes a number of 21 bits: 8 for the anchor's frequency, 7 for the difference in frequency, 6
     for the difference in time. The excerpt's {count(excerpt?.peaks.length ?? 775)} peaks make
-    {count(excerpt?.pairs.length ?? 1534)} such numbers; your browser computes the same ones as the Rust
-    code, which the site's tests check. Click a peak to make it the anchor.
+    {count(excerpt?.pairs.length ?? 1534)} such numbers. Your browser computes them; a test of the site
+    compares its copy with gunfinger's own output for this excerpt, and every hash is the same. Click
+    a peak to make it the anchor.
   {/snippet}
 </Frame>
 

@@ -1,6 +1,7 @@
 ---
 // The Stakka & Skynet Knowledge Magazine mix as gunfinger found it: one row a tracklist entry,
-// with the hits its strongest file has on a line in each 10 s window of the mix (first pass).
+// with the hits its file (the one with the most hits, where the library holds two) has on a line
+// in each 10 s window of the mix (first pass).
 import { clock, count, percent } from "../../lib/figure.ts";
 import { mixData } from "../../lib/mix-data.ts";
 
@@ -28,6 +29,8 @@ const minutes = Array.from({ length: Math.floor(mix.seconds / 600) + 1 }, (_, at
     {listed.map((entry) => {
       const [first] = entry.detections;
       const hits = entry.detections.reduce((sum, d) => sum + d.hits, 0);
+      // A record found at two speeds has two stretches, each with its own speed.
+      const speeds = entry.detections.map((d) => percent(d.speed)).join(", then ");
       return (
         <li>
           <div class="what">
@@ -37,14 +40,14 @@ const minutes = Array.from({ length: Math.floor(mix.seconds / 600) + 1 }, (_, at
               {entry.also && <span class="muted"> (also: {entry.also})</span>}
             </span>
             <span class="meta">
-              {percent(first!.speed)} · {count(hits)} hits
+              {speeds} · {count(hits)} hits
             </span>
           </div>
           <svg
             viewBox={`0 0 ${windows} 24`}
             preserveAspectRatio="none"
             role="img"
-            aria-label={`Found from ${clock(first!.start)} to ${clock(entry.detections.at(-1)!.end)}, played at ${percent(first!.speed)}, ${count(hits)} matching hits.`}
+            aria-label={`Found from ${clock(first!.start)} to ${clock(entry.detections.at(-1)!.end)}, played at ${speeds}, ${count(hits)} matching hits.`}
           >
             {entry.detections.map((d) => (
               <rect
@@ -82,17 +85,19 @@ const minutes = Array.from({ length: Math.floor(mix.seconds / 600) + 1 }, (_, at
     <p class="possible small">
       <span class="draftless">possible</span> {entry.name}, {count(entry.detections[0]!.hits)} hits
       from {clock(entry.detections[0]!.start)} to {clock(entry.detections[0]!.end)}: a remix that
-      carries a passage of the original while the original plays. It is shown as possible and stays
-      out of the tracklist.
+      carries a passage of the original while the original plays. The table of plays shows it as
+      possible; the tracklist leaves it out, because it lies inside the original's play.
     </p>
   ))}
   {!bare && (
     <figcaption>
       Each bar is ten seconds of the mix: its height is the number of matching hashes of that track
       that line up in those ten seconds, in the first pass of the search. The line under the bars is
-      where the track was found playing. Where two rows have bars at once, two records were playing.
-      All eleven tracks are found, in 56 minutes of vinyl, and nothing else is named. The
-      percentages are the turntable's speed for each record.
+      where the track was found playing. Where two rows have bars in the same ten seconds, hashes of
+      both tracks lined up in them: usually a blend, with two records playing at once. All eleven
+      tracks are found, in 56 minutes of vinyl, and nothing else is named. The percentages are the
+      turntable's speed for each record; a record with two was found in two stretches, at different
+      speeds.
     </figcaption>
   )}
 </figure>

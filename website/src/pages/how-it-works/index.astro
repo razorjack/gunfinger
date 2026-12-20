@@ -25,13 +25,20 @@ const HASH_VALUES = 2 ** 21;
 const shown = mix.windows[0]!;
 const rung = shown.rungs.find((candidate) => candidate.speed === shown.best.speed)!;
 const playing = shown.best.files[0]!;
-const fitted = shown.fitted.find((candidate) => candidate.entry === playing.entry)!;
+// The second pass's own count for the playing track in the same ten seconds.
+const secondPass = shown.secondPass.find((counted) => counted.entry === playing.entry)!;
+// The one detection between the thresholds: a remix inside its original's play.
+const possible = mix.entries.find((entry) => entry.level === "possible")!;
+const possibleLine = Math.max(...possible.lines.map(([, hits]) => hits));
+// The strongest first-pass line, in any window, of a file the search made no detection of
+// that is at least possible.
 const strongestOther = Math.max(...mix.otherLines);
-// Where in the playing track the line puts the window's first second.
+// Where in the playing track the line puts the window's first second, and the second after.
 const mixAt = clock(shown.startSeconds);
 const trackSeconds = shown.best.speed * shown.startSeconds + playing.offset;
 const trackAt = clock(trackSeconds);
-const trackNext = clock(trackSeconds + 1);
+const speedPercent = ((shown.best.speed - 1) * 100).toFixed(1);
+const speedFactor = shown.best.speed.toFixed(3);
 
 const sections = [
   ["result", "A mix and its tracklist"],
@@ -75,8 +82,9 @@ const findings = articles.find((article) => article.kind === "notes")!;
       Each figure says where its content comes from. <strong>Measured</strong> means the numbers
       were written by gunfinger's own code and are drawn here unchanged.{" "}
       <strong>Computed here</strong> means your browser runs a copy of gunfinger's first steps on 20
-      seconds of freely licensed music; the copy is tested to give the same peaks and the same
-      hashes as the original.
+      seconds of freely licensed music. A test compares the copy with what gunfinger's own code
+      wrote for this excerpt: the same 775 peaks, each within a 64th of a row and of a column, and
+      the same 1,534 hashes.
     </p>
 
     <h2 id="result">A mix and its tracklist</h2>
@@ -145,8 +153,10 @@ const findings = articles.find((article) => article.kind === "notes")!;
       Peaks hold up because of how they are defined. A point is a peak when it is louder than its
       neighbours, and most damage treats a point and its neighbours alike. An equaliser that cuts
       the bass by 26 dB cuts a bass peak and the points around it by nearly the same amount, so the
-      peak is still the loudest of them. Noise has to be louder than the music at that exact place
-      to hide a peak. Try it:
+      peak is still the loudest of them. Noise is less even: it adds a different amount at every
+      point. A peak that stands well above its neighbours keeps its place, and where two
+      neighbouring points were nearly equal, a little noise can decide which of them is the peak.
+      Try it:
     </p>
     <Survive client:visible />
     <p>
@@ -159,15 +169,16 @@ const findings = articles.find((article) => article.kind === "notes")!;
       One peak says very little. "Something at 1.2 kHz" happens in every track many times a minute.
       Two peaks together say much more: the frequency of the first, how far up or down the second
       is, and how much later it comes. Gunfinger pairs each peak with the next two peaks that follow
-      within a second, and packs those three values of a pair into one number of 21 bits. Such a
-      number is called a hash.
+      within a second and lie within about 490 Hz of it, and packs those three values of a pair into
+      one number of 21 bits. Such a number is called a hash.
     </p>
     <Hashes client:visible />
     <p>
       Two properties of this number matter. It does not contain the time at which the pair occurs,
       only the time between its two peaks, so the same music gives the same hashes wherever it is
       found: at {trackAt} of a track and at {mixAt} of a mix. And a pair needs only its own two
-      peaks: it survives when other peaks around it are lost.
+      peaks: it stays when other peaks around it are lost. What can break it is a change to one of
+      the two, or a new peak that noise puts between them and that takes the second one's place.
     </p>
     <p>
       A number can be looked up. When gunfinger reads a library, it writes down every hash of every
@@ -189,18 +200,22 @@ const findings = articles.find((article) => article.kind === "notes")!;
     </p>
     <p>
       What separates the playing track from the others is that its hits agree with each other. If
-      the mix at {mixAt} is playing the track's {trackAt}, then one second later it is playing the
-      track's {trackNext}. Every true hit has the same difference between its time in the mix and
-      its time in the track. Chance hits have no reason to share one. Plot each hit by its two times
-      and the playing track draws a straight line.
+      the mix at {mixAt} is playing the track's {trackAt}, then every later moment of the mix is
+      playing a later moment of the track, at a steady rate. Plot each hit by its two times, and the
+      hits of the playing track fall on one straight line. Chance hits have no reason to. At the
+      record's normal speed the line would climb one second of track for each second of mix, and
+      every true hit would have the same difference between its two times. This record turns{" "}
+      {speedPercent}% fast, so the line climbs {speedFactor} seconds for each second, and the value
+      the true hits share is the track's time minus {speedFactor} times the mix's time: the offset.
+      How gunfinger knows the speed is the subject of the next section.
     </p>
     <Offsets client:visible />
     <p>
-      Gunfinger counts exactly this. Within ten seconds of the mix, hits of one track whose
-      differences agree to within two columns of the picture (32 ms) form a line, and the number of
-      hits on the line is the evidence. Here the playing track has {playing.line} hits on its line;
-      of the other {files - 1} files, none has more than{" "}
-      {Math.max(...shown.best.files.slice(1).map((file) => file.line))}.
+      Gunfinger counts exactly this. Within ten seconds of the mix, hits of one track whose offsets
+      lie within two columns of the picture (32 ms) of each other form a line, from 3 hits up, and
+      the number of hits on the line is the evidence. Here the playing track has {playing.line} hits
+      on its line; of the other {files - 1} files, none has more than{" "}
+      {Math.max(...shown.best.files.slice(1).map((file) => file.line))} that agree.
     </p>
 
     <h2 id="speed">What a DJ does to a record</h2>
@@ -230,19 +245,19 @@ const findings = articles.find((article) => article.kind === "notes")!;
     </p>
     <Ladder client:visible />
     <p>
-      The ladder is the expensive part of gunfinger: 82 analyses of the mix where an ordinary
-      fingerprinter does one. It is affordable because every step after the picture is a lookup.
-      There are fingerprints that do not change with speed at all, at other costs; the research
-      pages compare one with the ladder.
+      The ladder is the expensive part of gunfinger: the mix is searched 82 times where an ordinary
+      fingerprinter searches once. It is affordable because every step after the picture is a
+      lookup. There are fingerprints that do not change with speed at all, at other costs; the
+      research pages compare one with the ladder.
     </p>
 
     <h2 id="blend">Two records at once</h2>
     <p>
       A DJ's blend can keep two records playing together for a minute or more. Many ways of scoring
       a match ask what share of the sound a track explains, and in a blend no track explains most of
-      it. Gunfinger never asks that. It counts the hits on a line, and a second record takes few of
-      them away: its peaks hide some of the first record's peaks and leave the others where they
-      were.
+      it. Gunfinger never asks that. It counts the hits on a line, and a second record takes some of
+      them away and leaves the rest: its peaks hide some of the first record's peaks and leave the
+      others where they were.
     </p>
     <Blend />
 
@@ -267,25 +282,37 @@ const findings = articles.find((article) => article.kind === "notes")!;
       <li>
         <strong>A second look.</strong> Each chain's stretch of the mix is analysed once more, at
         exactly the speed found, and its hits are counted again against that one track, this time
-        with every hash. In the ten seconds shown above, that raises the playing track's line from{" "}
-        {playing.line} hits to {fitted.lineHits}.
+        with every hash, close to the line the chain predicts. In the ten seconds shown above, the
+        playing track had {playing.line} hits on its line in the first pass and has{" "}
+        {secondPass.hits} in this one.
       </li>
       <li>
-        <strong>The rule.</strong> A track is named when it has at least 240 hits on its line, in at
-        least 3 windows. From 60 hits it is shown as possible and kept out of the tracklist.
+        <strong>The rule.</strong> A track is named when the second look counts at least 240 hits
+        for it, in at least 3 windows. From 60 hits it is possible: the tracklist marks it{" "}
+        <code>(possible)</code> and never gives it as an identification.
       </li>
     </ol>
     <Rule />
     <p>
-      The thresholds are far from where chance reaches. In the whole mix, the strongest line of any
-      track that is not in the mix has {strongestOther} hits in a window of the first pass. The rule
-      would rather miss a track than name a wrong one: a tracklist with a confident mistake in it is
-      worse than one with a gap, because nobody can tell which line is the mistake.
+      In this mix and a library of this size, the thresholds are far from where chance reaches.
+      Every other candidate the search holds stays below 60 hits: the strongest has{" "}
+      {mix.weaker.strongestHits}, in {mix.weaker.strongestWindows} windows. The detection between
+      the thresholds is not chance. It is {possible.name}, which is not in the mix: a remix that
+      carries a passage of the record playing, with {possible.detections[0]!.hits} hits in{" "}
+      {possible.detections[0]!.windows} windows (its strongest line of the first pass has{" "}
+      {possibleLine} hits in ten seconds, where no unrelated file has more than {strongestOther}).
+      Shared material is the hard case, and it is why the rule asks for evidence that lasts. In a
+      collection a hundred times larger, chance itself reaches the possible tier, and the research
+      pages count how often a related version is named. The rule would rather miss a track than name
+      a wrong one: a tracklist with a confident mistake in it is worse than one with a gap, because
+      nobody can tell which line is the mistake.
     </p>
     <p>
       Last, the detections become a tracklist. Detections of one file less than 90 seconds apart are
       one play, so a needle skip does not split a record in two, and files that hold the same
-      recording (two rips of one record) become one entry.
+      recording (two rips of one record) become one entry. A possible match that lies inside a
+      confident track's play, as the remix here does, is material the two share and is left out of
+      the tracklist; the table of plays keeps it.
     </p>
 
     <h2 id="windows">Where the windows fall</h2>
@@ -334,10 +361,14 @@ const findings = articles.find((article) => article.kind === "notes")!;
       </li>
       <li>
         The matching figures show the first pass on one rung. The search runs every rung, and a
-        chain may bridge up to two windows without hits, such as a breakdown.
+        chain may bridge up to two windows without hits, such as a breakdown. Key-lock rungs whose
+        steps round to the same number of samples share one analysis of the mix.
       </li>
       <li>
-        The browser runs the picture, the peaks and the hashes. It does not run the search: the
+        The browser runs the picture, the peaks and the hashes. Its copy reads samples rounded to 16
+        bits and computes in double precision where gunfinger uses single precision, so a refined
+        place can differ in its last digits: on this excerpt 8 of the 775 peaks do, each by less
+        than a 64th of a row or a column, and no hash does. The browser does not run the search: the
         figures of the search draw what gunfinger wrote when it searched the same audio.
       </li>
       <li>

@@ -7,9 +7,9 @@
   import { onTheme } from "../lib/theme.ts";
   import Frame from "./Frame.svelte";
 
-  // The search's own tolerance: hits whose offsets lie within 2 frames are one line.
-  const LINE_SECONDS = 2 / FRAMES_PER_SECOND;
-  const BUCKET_SECONDS = 4 / FRAMES_PER_SECOND;
+  // The search's own tolerance: hits whose offsets lie within 2 frames (32 ms) of each other
+  // are one line. The histogram's bars are as wide, with one of them centred on the line.
+  const BUCKET_SECONDS = 2 / FRAMES_PER_SECOND;
 
   let scatter = $state<HTMLCanvasElement>();
   let histogram = $state<HTMLCanvasElement>();
@@ -22,7 +22,8 @@
 
   const window = $derived(mix?.windows[0]);
   const files = $derived(window ? window.best.files : []);
-  const played = $derived(files.find((file) => file.entry >= 0));
+  // The file with the most agreeing hits: the record playing in these ten seconds.
+  const played = $derived(files[0]);
   const options = $derived(
     window
       ? files
@@ -34,13 +35,20 @@
                 ? mix!.entries[file.entry]!.name
                 : `Another track of the library (${String.fromCharCode(64 + at)})`,
           }))
+          .filter((file) => !(removed && file.file === played?.file))
       : [],
   );
   const current = $derived(options.find((file) => file.file === chosen) ?? options[0]);
   const ranked = $derived(
-    files.filter((file) => !(removed && file.entry >= 0)).map((file) => file.line),
+    files.filter((file) => !(removed && file.file === played?.file)).map((file) => file.line),
   );
   const strongest = $derived(ranked.length ? Math.max(...ranked) : 0);
+  const speedLabel = $derived(window ? window.best.speed.toFixed(3) : "");
+
+  // The list no longer offers a track that was left out.
+  $effect(() => {
+    if (current && chosen !== current.file) chosen = current.file;
+  });
 
   onMount(() => {
     const stopTheme = onTheme(() => (colours = palette()));
@@ -61,9 +69,8 @@
     const speed = window.best.speed;
     const hits = window.best.hits[current.file] ?? [];
     const start = window.startSeconds;
-    const onLine = (mixSeconds: number, fileSeconds: number): boolean =>
-      current.line >= 3 &&
-      Math.abs(fileSeconds - speed * mixSeconds - current.offset) <= LINE_SECONDS / 2 + 0.008;
+    // The engine marked the hits of the file's largest agreeing group; from 3 they are a line.
+    const isLine = current.line >= 3;
 
     // Left: every hit of this file, mix time against the file's time.
     {
@@ -105,8 +112,8 @@
       context.rect(plot.x, plot.y, plot.w, plot.h);
       context.clip();
       for (const pass of [false, true]) {
-        for (const [mixSeconds, fileSeconds] of hits) {
-          if (onLine(mixSeconds, fileSeconds) !== pass) continue;
+        for (const [mixSeconds, fileSeconds, agrees] of hits) {
+          if ((isLine && agrees === 1) !== pass) continue;
           context.beginPath();
           context.arc(x(mixSeconds), y(fileSeconds), pass ? 3 : 1.8, 0, 7);
           context.fillStyle = pass ? colours.agree : colours.faint;
@@ -117,20 +124,25 @@
       context.restore();
     }
 
-    // Right: the same hits counted by offset, in the search's buckets of 4 frames.
+    // Right: the same hits counted by offset, in bars as wide as a line may be.
     {
       const { context, width: w, height: h } = fitCanvas(histogram);
       const plot = { x: 40, y: 8, w: w - 40 - 12, h: h - 8 - 40 };
       const offsets = hits.map(([mixSeconds, fileSeconds]) => fileSeconds - speed * mixSeconds);
       const low = Math.min(...offsets);
       const high = Math.max(...offsets);
-      const buckets = new Map<number, number>();
-      for (const offset of offsets) {
-        // Buckets are centred on the line, when there is one, so that it falls in one bucket.
-        const bucket = Math.round((offset - current.offset) / BUCKET_SECONDS);
-        buckets.set(bucket, (buckets.get(bucket) ?? 0) + 1);
+      // [hits, those of the line] of each bar. The line's hits are counted in the bar centred
+      // on the line's mean offset: they lie within 32 ms of each other, so within 32 ms of it.
+      const buckets = new Map<number, [number, number]>();
+      for (const [at, offset] of offsets.entries()) {
+        const onLine = isLine && hits[at]![2] === 1;
+        const bucket = onLine ? 0 : Math.round((offset - current.offset) / BUCKET_SECONDS);
+        const counted = buckets.get(bucket) ?? [0, 0];
+        counted[0]++;
+        if (onLine) counted[1]++;
+        buckets.set(bucket, counted);
       }
-      const top = Math.max(10, ...buckets.values());
+      const top = Math.max(10, ...[...buckets.values()].map(([hitCount]) => hitCount));
       const x = (offset: number): number => plot.x + ((offset - low) / (high - low || 1)) * plot.w;
       const y = (hitCount: number): number => plot.y + plot.h - (hitCount / top) * plot.h;
       context.fillStyle = colours.sunken;
@@ -144,22 +156,22 @@
       context.textAlign = "center";
       context.textBaseline = "top";
       context.fillText(
-        "offset: track time minus mix time",
+        `offset: track time − ${speed.toFixed(3)} × mix time`,
         plot.x + plot.w / 2,
         plot.y + plot.h + 22,
       );
       context.fillText("earlier", plot.x + 24, plot.y + plot.h + 6);
       context.fillText("later", plot.x + plot.w - 20, plot.y + plot.h + 6);
-      for (const [bucket, hitCount] of buckets) {
-        const isLine = bucket === 0 && current.line >= 3;
-        context.fillStyle = isLine ? colours.agree : colours.faint;
+      for (const [bucket, [hitCount, lineCount]] of buckets) {
+        const line = lineCount > 0;
         const at = x(current.offset + bucket * BUCKET_SECONDS);
-        context.fillRect(
-          at - (isLine ? 2 : 0.75),
-          y(hitCount),
-          isLine ? 4 : 1.5,
-          plot.y + plot.h - y(hitCount),
-        );
+        const wide = line ? 2 : 0.75;
+        context.fillStyle = colours.faint;
+        context.fillRect(at - wide, y(hitCount), 2 * wide, plot.y + plot.h - y(hitCount));
+        if (line) {
+          context.fillStyle = colours.agree;
+          context.fillRect(at - wide, y(lineCount), 2 * wide, plot.y + plot.h - y(lineCount));
+        }
       }
     }
   });
@@ -190,7 +202,7 @@
         class="figure-canvas"
         role="img"
         aria-label={current
-          ? `Every hash hit of the chosen track in these ten seconds, as dots: time in the mix across, time in the track upwards. ${current.line >= 3 ? `${current.line} of its ${current.hits} hits lie on one straight line.` : `Its ${current.hits} hits are scattered; at most ${current.line} lie on one line.`}`
+          ? `Every hash hit of the chosen track in these ten seconds, as dots: time in the mix across, time in the track upwards. ${current.line >= 3 ? `${current.line} of its ${current.hits} hits lie on one straight line.` : `Its ${current.hits} hits are scattered; at most ${current.line} agree.`}`
           : "Loading"}
       ></canvas>
     </div>
@@ -201,7 +213,7 @@
         class="figure-canvas"
         role="img"
         aria-label={current
-          ? `The same hits counted by their offset. ${current.line >= 3 ? `One offset holds ${current.line} hits; no other holds more than a handful.` : "No offset stands out."}`
+          ? `The same hits counted by their offset, the track's time minus ${speedLabel} times the mix's. ${current.line >= 3 ? `One offset holds the ${current.line} hits of the line.` : "No offset stands out."}`
           : "Loading"}
       ></canvas>
     </div>
@@ -209,29 +221,29 @@
   {#if window && current}
     <p class="readout" aria-live="polite">
       <strong>{count(current.hits)} hits</strong> on this track,
-      <strong>{current.line}</strong> of them on one line{current.line >= 3
-        ? ""
-        : " (too few to count: a line needs 3)"}.
+      {#if current.line >= 3}
+        <strong>{current.line}</strong> of them on one line.
+      {:else}
+        no line: at most <strong>{current.line}</strong> of them agree, and a line needs 3.
+      {/if}
       <span class="key" style="--swatch: var(--agree)"><i></i>on the line</span>
       <span class="key" style="--swatch: var(--faint-foreground)"><i></i>elsewhere</span>
     </p>
     <div class="ranking">
       <p class="small">
-        <strong>The strongest line of each of the {files.length} tracks</strong>, tallest first.
+        <strong>The most hits that agree, for each of the {ranked.length} tracks</strong>, tallest
+        first.
         {#if removed}
-          Without {played ? mix!.entries[played.entry]!.name : "the track"} in the library, the tallest
-          is {strongest} hits: nothing to report.
+          Among the other {ranked.length} tracks the most is {strongest}: nothing to report.
         {:else}
-          One track has {strongest} hits on a line; the next has {files.find(
-            (file) => file.entry < 0,
-          )?.line}.
+          One track has {strongest}; the next has {files[1]?.line}.
         {/if}
       </p>
       <svg
         viewBox="0 0 {files.length * 3} 60"
         preserveAspectRatio="none"
         role="img"
-        aria-label={`Bars for ${files.length} tracks; the tallest is ${strongest} hits.`}
+        aria-label={`Bars for ${ranked.length} tracks; the tallest is ${strongest} agreeing hits.`}
       >
         {#each ranked as line, at (at)}
           <rect
@@ -245,7 +257,7 @@
       </svg>
       <label class="small">
         <input type="checkbox" bind:checked={removed} />
-        Take the playing track out of the library
+        Leave the playing track out of the picture
       </label>
     </div>
   {/if}
@@ -256,8 +268,10 @@
       met {count(window.best.totalHits)} entries of the index, spread over all {files.length} tracks:
       a hash of 21 bits is shared by many places in many tracks.{/if} A single hit means nothing. What
     tells the playing track apart is that its hits agree: the same offset between mix and track, again
-    and again. This is the first, quick pass, on the speed setting nearest to the turntable's (+2.8%;
-    next section), and it leaves out the 1% most common hashes. Only the mix's own tracks are named.
+    and again. The record turns 2.8% fast here, so the offset is the track's time minus 1.028 times the
+    mix's time (next section). The green hits are the ones gunfinger's own search counted as the line:
+    hits whose offsets lie within 32 ms of each other. This is the first, quick pass, which leaves out
+    the 1% most common hashes. Only the tracks gunfinger found in the mix are named.
   {/snippet}
 </Frame>
 

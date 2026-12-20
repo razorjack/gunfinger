@@ -338,10 +338,18 @@ session 138's material and classes (`risk_curves.py`'s `load_all`,
 `search::trace_with` on the whole ladder (82 rungs) with the default
 matcher, against an index of the library's peak store. For each window
 named with `--windows`, the query pairs of every turntable rung are
-looked up as the first pass looks them up (every posting list but the
-fullest 1%), and lines are counted as `lines.rs` counts them: hits of
-one file whose offsets lie within 2 frames. Times are seconds, speeds
-are ratios, a window is 10 s and window `w` starts at `10 w` s.
+looked up as the first pass looks them up: the rung's analysis of the
+whole mix (`Rung::points_in`, so the STFT frames are the search's),
+every posting list but the fullest 1%, and hits of one file whose
+offsets lie within 2 frames of each other counted as `lines.rs` counts
+them. The second pass's count of each detection is made again window by
+window from the trace (the chain's span with 10 s either side analysed
+at the detection's speed, hits within 24 frames of the alignment through
+the chain's strongest line, the densest run of each window from 3 hits).
+The export fails unless every detection's windows and hits come out as
+the search's own, and unless the hits counted in a window agree with the
+search's lines of that window. Times are seconds, speeds are ratios, a
+window is 10 s and window `w` starts at `10 w` s.
 
 - `tracklist.txt`: the output of `gunfinger identify` on the mix, as the
   README prints it.
@@ -355,31 +363,41 @@ are ratios, a window is 10 s and window `w` starts at `10 w` s.
     library hold the same track for seven of the eleven tracks.
   - `detections`: `track` (a position in `tracks`), `level` (`confident`
     or `possible`), `start_seconds`, `end_seconds`, `track_start_seconds`,
-    `track_end_seconds`, `speed`, `playback`, `hits`, `windows`, and
-    `chain` (`[window, hits]` of each first-pass line of its chain).
+    `track_end_seconds`, `speed`, `playback`, `hits`, `windows`,
+    `chain` (`[window, hits]` of each first-pass line of its chain) and
+    `second_pass` (`[window, hits]` of each window the second pass
+    counted; their sum is `hits`).
+  - `weaker`: the search's detections below possible: `detections` (72),
+    `files` (45), and the `strongest_hits` and `strongest_windows` of the
+    one with the most hits (35 in 3).
   - `lines`: `[track, window, hits, speed, key lock]`: the strongest
     first-pass line of each file of `tracks` in each window that has one,
     with its rung.
   - `other_lines`: for each window, the strongest first-pass line of any
-    file that is not in `tracks` (0 when none has one).
+    file that is not in `tracks` (0 when none has one). A file whose
+    detection is only possible is in `tracks`, so it is not among them:
+    the remix of this mix has a line of 44 hits in window 123.
   - `windows`: for each window asked for (200 and 189):
     - `rungs`: the 41 turntable rungs: `speed`, `pairs` (query pairs whose
       anchor lies in the window), `hits` (their hits on the scanned
       lists), `named` (`[track, line hits]` for each file of `tracks`
-      with a line) and `strongest_other` (the strongest line of any other
-      file).
+      with a line, 3 hits or more) and `strongest_other` (the strongest
+      line of any other file, 0 when none has one).
     - `shown`: the rung with the strongest line of a file of `tracks`,
       and the rung at 1.000: `speed`; `hits` as `[mix seconds, file, file
-      seconds]`, where `file` is a position in `tracks` or, from
-      `tracks.length` up, another file numbered by its first appearance;
-      `files` as `[file, hits, line hits, line offset seconds]` for each
-      file with a hit (the offset is file seconds minus speed times mix
-      seconds).
-    - `fitted`: each detection that overlaps the window, analysed at its
-      fitted speed and counted against its file in every posting list, as
-      the second pass counts: `track`, `speed`, `pairs`, `hits` as `[mix
-      seconds, file seconds]`, `line_hits`, `line_offset_seconds`. The
-      query pairs are taken from the window with 3 s on either side.
+      seconds, agrees]`, where `file` is a position in `tracks` or, from
+      `tracks.length` up, another file numbered by its first appearance,
+      and `agrees` is 1 for the hits of the file's largest group of
+      agreeing hits; `files` as `[file, hits, agreeing hits, offset
+      seconds]` for each file with a hit (the most hits whose offsets lie
+      within 2 frames of each other, a line of the search from 3, and
+      their mean offset: file seconds minus speed times mix seconds).
+
+The first export of this file (commit `207d518d`) analysed each window
+from a piece of the mix starting 3 s before it, whose STFT frames do not
+fall where the search's do, and counted the second pass's hits anywhere
+in the file. Session 158's review found both; the counts differed by one
+or two hits and by one rung (0981).
 
 The numbers of other files carry no meaning beyond this file and name
 nothing. The recorded command holds the mix under the name the README
@@ -396,7 +414,7 @@ gives it: the export was run through a link of that name.
 | `audio/fig1-excerpt.opus` | 1 | 180,180 |
 | `audio/fig1-excerpt.m4a` | 1 | 247,458 |
 | `audio/fig1-excerpt-8k.s16le` | 1 | 334,080 |
-| `data/fig4-mix/` (`mix.json`, `tracklist.txt`) | 2 | 1,859,977 |
+| `data/fig4-mix/` (`mix.json`, `tracklist.txt`) | 2 | 1,898,319 |
 
 A page loads one render or one play at a time. Build: `gunfinger-eval` of
 commit `df594fca` (`work/bin/s147-final/`, SHA-256 `9540bab6...`), run by
@@ -423,7 +441,8 @@ the second files of 2, 13 and 15); `grid/plays.json` is:
       "related": "T10/tracks/2-mixpage/You_Make_Me_(BD_remix_-_BB2).mp3", ... the same otherwise}]
 
 Session 158's exports (figure 1 again, figure 4): `gunfinger-eval` of
-commit `9f507e1d`, 8 jobs, from `work/s158/` in the main checkout:
+commit `9f507e1d` for figure 1 and of `fc38bb18` for figure 4, 8 jobs,
+from `work/s158/` in the main checkout:
 
     gunfinger-eval --jobs 8 figure-data speed --source <T10/tracks/4/...mp3> \
       --start 140 --seconds 20 --credit credit-fig1.json --output fig1-speed

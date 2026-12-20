@@ -2051,3 +2051,24 @@ on the three development mixes is byte-identical to master's at 262 tracks and a
 checks (0971). Decisions queue item 1 now holds only what is open: the
 default, the validation halves and a two-window clause.
 
+## 2026-12-20: session 158, the website, first complete version
+
+`website/` holds the project's site for `gunfinger.razorjack.net`
+(brief 158, `docs/website.md`): start, "How it works", the research
+articles (the paper's second draft and the findings, each marked as a
+draft on its page, in its metadata and in every list), the public
+material, install and use, and why. "How it works" explains the
+algorithm on real data with twelve figures; the browser computes the
+excerpt's peaks and hashes with a copy of the front end that a unit
+test holds to the Rust core's output. `gunfinger-eval figure-data mix`
+exports one real mix for the figures (0981: in each of the mix's 337
+windows a played file holds the strongest line, median 97 hits against
+4 for any other file). Figure 1's speed-only renders had been clipped
+and were exported again limited (0980: 1,489 of 1,534 hashes at native
+speed, not 931). The three data files computed from UnmixDB stay out of
+the site behind one switch. The site builds, its checks pass, and
+nothing is published: the workflow runs only when started by hand. One review (Codex, high) was
+taken: figure 4's export now counts as the search counts and checks
+itself against the trace, and the page's comparison with the rule uses
+second-pass numbers (315 for the weakest play, 94 for a remix that is
+not in the mix, 35 for the strongest other candidate).

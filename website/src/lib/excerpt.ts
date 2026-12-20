@@ -76,7 +76,7 @@ export const loadExcerpt = (): Promise<Excerpt> =>
   (loading ??= (async () => {
     const [reference, bytes] = await Promise.all([
       loadJson<ExcerptReference>("/data/excerpt.json"),
-      fetch("/data/excerpt-8k.pcm").then((response) => response.arrayBuffer()),
+      fetch("/audio/fig1-excerpt-8k.s16le").then((response) => response.arrayBuffer()),
     ]);
     const samples = samplesFromPcm(bytes);
     const frames = powerFrames(samples);

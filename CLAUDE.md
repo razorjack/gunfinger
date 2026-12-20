@@ -305,3 +305,17 @@ anything else:
    figures drawn and the findings for the website (`docs/brief-154.md`,
    `docs/session-154-checklist.md`; `docs/publication/paper/draft.md`,
    `figures/draw.py`, `docs/publication/findings.md`)
+19. for work on the website (from session 158): `docs/website.md` first
+   (how the site is built, checked and published, and the rules it
+   keeps), then `docs/brief-158.md` (the brief and the decisions D1-D13)
+   and the notes "Session 158"; `website/` (Astro with Svelte figures;
+   `src/data/articles.ts` for the articles and their draft marks,
+   `src/data/material.ts` for the switch that keeps three data files out
+   of the site, `tests/states.ts` for the figures' states); the figure
+   data in `docs/publication/figures/` (its README; experiments 0980 and
+   0981; `figure-data mix`, `scripts/analysis/figure_excerpt_pcm.py`).
+   The site is published only by starting
+   `.github/workflows/website.yml` by hand, which is the user's step.
+   Of the private recordings the site names one, the Stakka & Skynet
+   Knowledge Magazine mix, by its title, tracklist and output; no audio
+   of it, and no other private recording by any name

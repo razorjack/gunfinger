@@ -59,7 +59,8 @@ cargo build --release</code></pre>
     <ul>
       <li>
         A name comes from the tags of your file. When several files hold the same track, the entry
-        is named after the strongest and lists the others as <code>also:</code>.
+        is named after the strongest and lists the others as <code>also:</code>, or as{" "}
+        <code>titles disagree:</code> when their titles differ.
       </li>
       <li>
         A start time is where the track's audio is first found, so in a long blend it can come
@@ -70,6 +71,13 @@ cargo build --release</code></pre>
         <code>ID - ID</code>, the usual name in DJ tracklists for a track nobody has identified,
         with its length and an estimate of how many tracks it holds. The estimate is a range, not a
         count.
+      </li>
+      <li>
+        A track with weaker evidence is listed with <code>(possible)</code> after its name: the
+        track, or one that shares material with it, probably plays there. One kind of possible match
+        is left out of the tracklist: a match that lies inside a confident track's play, such as a
+        remix that carries a passage of the original. The table (<code>--format human</code>) and
+        the JSON keep it.
       </li>
       <li>
         A recording in which nothing is found prints <code>no tracks found</code>.
@@ -93,16 +101,17 @@ gunfinger identify ~/Mixes/*.m4a --save-dir ~/Mixes/reports</code></pre>
         <strong>Vinyl only.</strong> By default gunfinger searches for records played on a turntable
         and for tracks played with key lock. If your mixes are all vinyl,{" "}
         <code>--playback turntable</code> skips the key-lock search and is about a third faster.{" "}
-        <code>--playback gaps</code> searches for key lock only where the turntable search finds no
-        confident track.
+        <code>--playback gaps</code> searches for key lock only in the stretches of 10 seconds or
+        more where the turntable search finds no confident track, with 10 seconds on either side; it
+        misses a key-locked track that plays under a confident one.
       </li>
       <li>
         <strong>Short plays.</strong>
         <code>--window-rule shifted</code> also counts each track's hits in windows that start 5
         seconds later, and accepts 240 hits in 3 of those. It finds many plays of 15 to 25 seconds
         that the standard windows miss, and adds no measurable search time. Plays of 10 seconds are
-        still missed. It is off by default; <a href="/how-it-works/#windows">How it works</a> shows
-        what it does.
+        still missed: in a test it found none of 1,400. It is off by default;{" "}
+        <a href="/how-it-works/#windows">How it works</a> shows what it does.
       </li>
       <li>
         <strong>What counts as a track.</strong>

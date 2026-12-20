@@ -8,13 +8,18 @@ export type Step =
   /** Moves the figure's nth slider to this share of its range. */
   | { slide: number; to: number }
   /** Chooses the nth option of the figure's list. */
-  | { choose: number };
+  | { choose: number }
+  /** Ticks the figure's nth checkbox. */
+  | { check: number };
 
 export interface FigureStates {
   /** The start of the figure's title. */
   title: string;
-  /** `redrawsOnly`: the state changes the drawing and no text. */
-  states: { name: string; steps: Step[]; redrawsOnly?: true }[];
+  /**
+   * `redrawsOnly`: the state changes the drawing and no text. `shows`: a button of this name
+   * is there afterwards (a play button's name is not among the figure's text).
+   */
+  states: { name: string; steps: Step[]; redrawsOnly?: true; shows?: string }[];
 }
 
 export const PAGE = "/how-it-works/";
@@ -29,11 +34,20 @@ export const figures: FigureStates[] = [
         redrawsOnly: true,
       },
       { name: "moved", steps: [{ slide: 0, to: 0.6 }], redrawsOnly: true },
+      {
+        name: "playing",
+        steps: [{ press: "Play the excerpt" }],
+        redrawsOnly: true,
+        shows: "Pause the excerpt",
+      },
     ],
   },
   {
     title: "One column of the picture",
-    states: [{ name: "later-column", steps: [{ slide: 0, to: 0.7 }] }],
+    states: [
+      { name: "later-column", steps: [{ slide: 0, to: 0.7 }] },
+      { name: "sliding", steps: [{ press: "Slide the window" }], shows: "Stop" },
+    ],
   },
   {
     title: "Keep the peaks, drop the rest",
@@ -55,17 +69,27 @@ export const figures: FigureStates[] = [
         name: "high-pass-and-noise",
         steps: [{ press: "Only above 1 kHz" }, { slide: 0, to: 0.5 }],
       },
+      {
+        name: "playing",
+        steps: [{ press: "Play the damaged excerpt" }],
+        redrawsOnly: true,
+        shows: "Pause the damaged excerpt",
+      },
     ],
   },
   {
     title: "From two peaks to one number",
-    states: [{ name: "another-anchor", steps: [{ press: "Next peak", times: 6 }] }],
+    states: [
+      { name: "another-anchor", steps: [{ press: "Next peak", times: 6 }] },
+      { name: "stepping", steps: [{ press: "Step through the peaks" }], shows: "Stop" },
+    ],
   },
   {
     title: "Ten seconds of a real mix",
     states: [
       { name: "whole-track", steps: [{ press: "Whole track" }], redrawsOnly: true },
       { name: "another-file", steps: [{ choose: 3 }] },
+      { name: "playing-track-left-out", steps: [{ check: 0 }] },
     ],
   },
   {
@@ -74,6 +98,12 @@ export const figures: FigureStates[] = [
       { name: "faster", steps: [{ slide: 0, to: 0.8 }] },
       { name: "key-lock", steps: [{ press: "Key lock" }, { slide: 0, to: 0.25 }] },
       { name: "past-the-ladder", steps: [{ slide: 0, to: 1 }] },
+      {
+        name: "playing",
+        steps: [{ press: "Play the excerpt at this speed" }],
+        redrawsOnly: true,
+        shows: "Pause the excerpt at this speed",
+      },
     ],
   },
   {
@@ -82,6 +112,7 @@ export const figures: FigureStates[] = [
       { name: "windows-moved", steps: [{ press: "Moved by 5 s" }] },
       { name: "play-at-the-start", steps: [{ slide: 0, to: 0 }] },
       { name: "play-late", steps: [{ slide: 0, to: 1 }] },
+      { name: "sliding", steps: [{ press: "Slide the play" }], shows: "Stop" },
     ],
   },
 ];
@@ -105,6 +136,10 @@ export const take = async (figure: Locator, step: Step): Promise<void> => {
       input.dispatchEvent(new Event("input", { bubbles: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));
     }, step.to);
+  } else if ("check" in step) {
+    const box = figure.locator('input[type="checkbox"]').nth(step.check);
+    await box.focus();
+    await box.press("Space");
   } else {
     const list = figure.locator("select").first();
     const value = await list.locator("option").nth(step.choose).getAttribute("value");

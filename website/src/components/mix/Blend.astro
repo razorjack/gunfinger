@@ -16,7 +16,14 @@ const entries = [...new Set(window.rungs.flatMap((rung) => rung.named.map(([entr
   })
   .filter(({ top }) => top >= 10)
   .sort((a, b) => a.at - b.at);
-const other = window.rungs.map((rung) => rung.strongestOther);
+// Every other file of the library: those without a detection, and the mix's other tracks.
+const shown = new Set(entries.map(({ entry }) => entry));
+const other = window.rungs.map((rung) =>
+  Math.max(
+    rung.strongestOther,
+    ...rung.namedAnyFile.filter(([entry]) => !shown.has(entry)).map(([, line]) => line),
+  ),
+);
 const tallest = Math.max(...entries.map(({ top }) => top));
 const rows = [
   ...entries.map(({ entry, hits, top, at }) => ({
@@ -26,8 +33,8 @@ const rows = [
     best: at,
   })),
   {
-    label: "The strongest of the other tracks, on each rung",
-    note: `never more than ${Math.max(...other)}`,
+    label: "The strongest line of any other track, on each rung",
+    note: `never more than ${Math.max(...other)} hits`,
     hits: other,
     best: -1,
   },
@@ -84,9 +91,11 @@ const rows = [
   <figcaption>
     In these ten seconds the DJ is mixing out of one record and into the next. Their beats are
     matched, so they sound like one piece of music, but the two records turn at different speeds:
-    each has its own rung of the ladder, and each has its own line of agreeing hits there. Neither
-    is diluted by the other, because gunfinger counts the hits that agree and never asks what share
-    of the sound a track explains. First pass, turntable rungs.
+    each has its own rung of the ladder, and each has its own line of agreeing hits there. The lines
+    are short, because each record hides some of the other's peaks, and both are still far above
+    every other track: gunfinger counts the hits that agree and never asks what share of the sound a
+    track explains. First pass, turntable rungs; where the library holds two files of one recording,
+    the file with the most hits is drawn.
   </figcaption>
 </figure>
 

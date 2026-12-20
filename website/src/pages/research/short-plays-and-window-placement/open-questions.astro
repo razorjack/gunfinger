@@ -25,15 +25,16 @@ const { parts } = await renderMarkdown(body, { source: openQuestions.source, sit
   <article class="shell">
     <header class="head">
       <p class="eyebrow">
-        <a href="/research/">Research</a> · <a href={paper.href}>Paper</a> · Open questions
+        <a href="/research/">Research</a> · <a href={paper.href}>Paper</a>{" "}
+        <span class="draft-mark">Draft</span> · Open questions
       </p>
       <h1>
         {title} <span class="draft-mark">Draft</span>
       </h1>
       <aside class="note" aria-label="About this page">
         <p>
-          This is the working list kept beside the draft of <a href={paper.href}>{paper.title}</a> (
-          {paper.draft?.version.toLowerCase()},{" "}
+          This is the working list kept beside the draft of <a href={paper.href}>{paper.title}</a>{" "}
+          <span class="draft-mark">Draft</span> ({paper.draft?.version.toLowerCase()},{" "}
           <time datetime={paper.date}>{formatDate(paper.date)}</time>), printed as it stands. It was
           written while a conference submission was planned, so it speaks of a venue, of page limits
           and of anonymity. On 20 December 2026 we decided to publish the paper on this website
@@ -47,7 +48,7 @@ const { parts } = await renderMarkdown(body, { source: openQuestions.source, sit
     <footer class="end">
       <p>
         <span class="draft-mark">Draft</span> A working list, not a finished text. Back to{" "}
-        <a href={paper.href}>the paper's draft</a>.
+        <a href={paper.href}>the paper</a> <span class="draft-mark">Draft</span>.
       </p>
       <p class="small muted">
         Built from{" "}

@@ -126,10 +126,11 @@ await check("a draft says so on its page, in its metadata and in every list", ()
     assert.match(page, /<meta name="publication-status" content="draft">/, `${path}: status`);
     assert.match(page, /class="draft-mark"/, `${path}: the mark`);
   }
-  // Wherever another page links to a draft, the mark follows the link.
+  // Wherever a page links to a draft that is another page, the mark follows the link: on the
+  // drafts' own pages too.
   const articles = drafts.filter((path) => path.split("/").length === 4);
-  for (const path of pages.filter((candidate) => !drafts.includes(candidate)))
-    for (const article of articles)
+  for (const path of pages)
+    for (const article of articles.filter((candidate) => candidate !== path))
       for (const match of html(path).matchAll(
         new RegExp(`<a href="${article}"[^>]*>.*?</a>(.{0,160})`, "gs"),
       ))
@@ -211,6 +212,10 @@ const figureStates = async (browser: Browser, reducedMotion: boolean): Promise<v
           before,
           `${figure.title}: ${state.name} changes what is read`,
         );
+      if (state.shows)
+        await frame.getByRole("button", { name: state.shows, exact: true }).waitFor({
+          timeout: 3000,
+        });
       await page.context().close();
     }
 };

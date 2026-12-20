@@ -50,5 +50,6 @@ test("the port makes the pairs and hashes the Rust core made", () => {
   for (const [at, pair] of reference.pairs.entries())
     if (pair.every((value, field) => value === pairs[at]![field])) equal++;
   console.log(`${equal} of ${reference.pairs.length} pairs with the same hash`);
-  assert.ok(equal >= reference.pairs.length * 0.98);
+  // "How it works" says every hash is the same.
+  assert.equal(equal, reference.pairs.length);
 });
