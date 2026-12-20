@@ -1949,3 +1949,58 @@ makes a play newly wrong with the recording indexed; with it left out
 is named on only 6 recordings, so the registered shared-passage
 readings were not tested: this draw did not reach 0905's question.
 Brief `docs/brief-153.md`; notes "Session 153".
+
+## 2026-12-20: the night's state on branch `night-2026-12-19`
+
+Sessions 137-154 (there is no 149) are merged into the branch
+`night-2026-12-19`, which is the base of 2026-12-19 (master with session
+136's `identify --shifted-windows`) plus their work. Master has none of
+it: every new option is off by default, but the branch holds product
+code the user has not accepted (decisions queue items 1 and 9), so the
+merge waits for that. On `18ab7cb3` (sessions 137-150) `scripts/check.sh`
+passed and both strict regressions gave every report equal to its
+baseline apart from timing (`work/night-2026-12-19/final-b/`); sessions
+151-154 changed no Rust, and the 494 Python tests pass on the head.
+
+What the night found, in the order to read it:
+
+- **Short plays are lost to window placement** (0794 registered on 600
+  new recordings, 0851 on public data, 0791 seen): of 1,582 plays today's
+  rule misses, 1,225 hold 240 hits in fewer than 3 windows.
+- **A second search is not needed.** The second grid's decision on the
+  first search's hits finds what the second search finds (469 of its
+  476 rescues, 0794). As `identify --window-rule shifted` (ADR 0028,
+  proposed; 0900-0909) it costs 1.01 times the search where
+  `--shifted-windows` costs 1.66-1.79 after session 139's shared first
+  pass, adds 6 wrong pairs on the shared panels where the second search
+  adds 10, and names nothing beyond today's rule on 3,000 new absent
+  recordings (0921, registered) or on 4,200 plays of 1,400 new
+  recordings with a relative (0941, registered).
+- **Rules of fewer windows find more and cost elsewhere.** Two windows
+  at 240 and overlapping windows find about a quarter more short plays;
+  overlapping at 200 names unrelated files on absent recordings (0794,
+  0903, 0921), and both add 35 wrong pairs on the shared panels' 10 s
+  passages (0905, seen material). On random passages of new recordings
+  that cost did not show (0941: the readings stayed under their floor).
+- **Key lock over the gaps** as `identify --playback gaps` (ADR 0029,
+  proposed; 0860-0864): every confident play of both ladders kept on the
+  development mixes at NAS scale for 0.57-0.59 times the CPU.
+- **For the publication:** the ablation (0890-0893), risk curves
+  (0800-0805), UnmixDB's open half (0850-0854), two public mixes
+  (0870-0874), the evidence bundle with its offline check of 388
+  comparisons and a public kit (0840-0843, 0930-0934), figure data
+  (0880-0883), and the paper's second draft with a claims table and a
+  findings page for the website (`docs/publication/`).
+
+For the user: decisions queue items 1 (which form of the window rule
+enters the product), 9 (key lock over the gaps), 21 (the bundle: its
+timed hits are specific to a recording, 0933) and 22 (figure data and
+the audio excerpt); the listening packs of 58 and 10 questions and the
+verdict lines of 2026-12-17, still unanswered; real mixes with short
+plays marked by ear, which the paper's first hole needs; whether the
+shared panels' validation halves may be spent on one registered test of
+the rules as they stand. The newest query ledger is session 153's
+(`work/s153/ledger/ledger.json`, 12,388 clusters, before its own 1,400
+recordings, their surroundings and relatives:
+`work/s153/panels/s153-ledger-extension.json`).
+

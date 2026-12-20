@@ -177,6 +177,7 @@ that holds it.
 - "Session 151" (2026-12-20): the one-search window rules on 3,000 new absent recordings, registered: `shifted` names nothing beyond today's rule (0 of 3,000, bound 0.10%; the second search 2), overlapping windows at 200 name 3, at 242 one; the product's count equals the replay; the shared-material arm was dropped before registration. `this file`
 - "Session 154" (2026-12-20): the paper's second draft cut to 4,067 words of prose with 0921 and the bundle's 388 comparisons folded in, Figures 1 and 2 drawn, session 153's result marked as pending, and the findings for the website (`docs/publication/findings.md`). `this file`
 - "Session 153" (2026-12-20): wrong versions by window placement on random passages of 1,400 new recordings with an indexed relative by name, registered: no rule makes a play newly wrong with the recording indexed, `shifted` finds as many plays as the second search (2,623 and 2,624 of 4,200), and the shared-passage readings were not tested (a relative named on 6 recordings). `this file`
+- "The night of 2026-12-19" (2026-12-20): the orchestrating thread's handoff: what is merged where, what was checked, what waits for the user.
 
 ## Session 70
 
@@ -9072,4 +9073,51 @@ any crate; build `work/bin/s153-a/` is the base's code.
   the validation halves stay the user's release. The paper's rows B2,
   B3, N2 and one draft sentence are in 0942 for the orchestrating
   thread; `docs/publication/paper/` is untouched (session 154 owns it).
+
+## The night of 2026-12-19
+
+The orchestrating thread's handoff (2026-12-20, 09:00).
+
+- **Where the work is.** Branch `night-2026-12-19` (worktree
+  `~/.t3/worktrees/gunfinger/night-2026-12-19`): `base-2026-12-19`
+  (master with `s136-product-second-grid`) plus sessions 137-154,
+  merged as they finished; 149 was planned as a merging session and not
+  needed. Master is unchanged since `bc7853d4`. Nothing is pushed.
+- **Checks.** `work/night-2026-12-19/final-check.sh b` on `18ab7cb3`
+  (sessions 137-150): `scripts/check.sh` exit 0, both strict regressions
+  equal to their baselines apart from timing. Sessions 151-154 changed
+  no Rust; on the head the 494 Python tests and `cargo fmt --check`
+  pass, and the paper's number check finds its 439 numbers. Audit of
+  `master..night-2026-12-19`: every commit by the user's identity, no
+  attribution lines, no em dash added, nothing under `corpus/`, `work/`,
+  the verdict files, manifests or panels.
+- **Merges that needed judgment.** Sessions 146 and 148 each added a
+  matching option to the harness (`--first-pass-only`, `--window-rule`):
+  both kept, exclusive of each other, and a report's rule is the window
+  rule's or the judging pass's. Sessions 143 and 147 each opened a
+  decisions queue item 21: 147's is 22. Session 144 merged 148 itself
+  and showed its option off byte-identical on the merged build.
+- **What ran when.** Seven threads from 21:40 used up the usage limit by
+  about 02:05; every session stood still until 03:30 while runs in tmux
+  went on. From then at most three sessions at once, as the user asked.
+- **Builds.** `work/bin/night-b/` is the branch at `18ab7cb3`
+  (`COMMIT` beside the binaries).
+- **Evidence and data outside the repository.** The bundle
+  `work/release/2026-12-20-b/` (237 MB, with its public part beside it;
+  not released), its key `work/s143/bundle-key.txt` (never to be
+  committed), session 137's evidence `work/s137/`, the public mixes
+  `work/datasets/public-mixes/` (the kept ones undecoded), the figures'
+  previews `work/s147/preview/`.
+- **The ledger.** Session 153's rebuild, `work/s153/ledger/ledger.json`
+  (12,388 clusters), does not yet hold 153's own 1,400 recordings; its
+  surroundings and relatives are in
+  `work/s153/panels/s153-ledger-extension.json`. Session 153 asks
+  whether files that were only detected, not played, should count as
+  used: open.
+- **Open for the next sessions.** A registered test of wrong versions on
+  passages known to be shared (the paper's open question 1; needs the
+  validation halves or a new design); the bundle's release form (item
+  21); 0794's continuous grid start in the bundle check; an anonymised
+  supplement if the paper goes to a double-blind venue; the related
+  work's unread sources.
 
