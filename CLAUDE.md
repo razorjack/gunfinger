@@ -289,4 +289,8 @@ anything else:
    public half as a kit (`docs/brief-152.md`,
    `docs/session-152-checklist.md`, experiments 0930-0934;
    `evidence_bundle.py export-public`, `public`, `check --public`,
-   `disclosure`; the README's "The public half as a kit")
+   `disclosure`; the README's "The public half as a kit").
+   Session 154 wrote the paper's second draft, cut to length, with its
+   figures drawn and the findings for the website (`docs/brief-154.md`,
+   `docs/session-154-checklist.md`; `docs/publication/paper/draft.md`,
+   `figures/draw.py`, `docs/publication/findings.md`)

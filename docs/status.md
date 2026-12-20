@@ -1925,3 +1925,16 @@ count equals the replay on 217 queries. This registers `shifted`'s
 absent-recording leg on new material; the paper's shared-passage claim
 stays exploratory (the arm was dropped before registration). Brief
 `docs/brief-151.md`; notes "Session 151".
+
+## 2026-12-20: session 154, the paper's second draft with its figures
+
+The draft is cut from 5,451 to 4,067 words of prose, with the engine
+comparison in one paragraph; it now states 0921's registered absent
+panel as a direction (3 recordings against 2), the bundle's 388
+comparisons and the timed hits' disclosure, and marks the sentence and
+row that session 153's shared-passage result (0940 and up) will fill.
+Figures 1 (recall against phase) and 2 (plays found against the margin
+on absent recordings) are drawn; `docs/publication/findings.md` gives
+the findings for the website. Claims: 17 ready, 5 need work, 4
+dropped. Brief `docs/brief-154.md`; notes "Session 154".
+

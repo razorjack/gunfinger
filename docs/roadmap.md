@@ -1385,6 +1385,16 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   one-search rules on short shared passages and a large absent panel;
   real mixes with short plays (the user); session 137's fresh panel in
   the bundle.
+  *Session 154:* the paper's second draft: 4,067 words of prose (from
+  5,451), the engine comparison one paragraph, 0921's registered
+  absent panel in Section 5.3 and Table 3 (3 recordings against 2, a
+  direction), the bundle's 388 comparisons and the timed hits'
+  disclosure in Section 7; Figures 1 and 2 drawn
+  (`docs/publication/paper/figures/`); `docs/publication/findings.md`
+  for the website. Claims 17 ready, 5 need work, 4 dropped. Next:
+  session 153's registered shared-passage result (0940 and up) into
+  the sentence and row marked `PENDING`; real mixes and the listening
+  pack (the user).
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds

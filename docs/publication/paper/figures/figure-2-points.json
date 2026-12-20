@@ -1,0 +1,101 @@
+{
+ "about": "Figure 2. Plays of 11.0-25 s found on the fresh panel (4,000 plays, 400 recordings; summed from 0794-window-rules-figure.json) and the margin of the threshold over the strongest unresolved file without a name link on its 200 absent recordings, under the rule's own count (recomputed by evidence_bundle.py check on work/release/2026-12-20-b/, 0931). Margins of rules at 240 not in the bundle's table use the strongest file under the same count at the matched threshold.",
+ "points": [
+  {
+   "rule": "three-window, 240",
+   "data_key": "L@240",
+   "plays_found_of_4000": 2418,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 240,
+   "margin": 43
+  },
+  {
+   "rule": "three-window, 187",
+   "data_key": "L@187",
+   "plays_found_of_4000": 2422,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 187,
+   "margin": -10
+  },
+  {
+   "rule": "second search, 240",
+   "data_key": "L+S@240",
+   "plays_found_of_4000": 2894,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 240,
+   "margin": 43
+  },
+  {
+   "rule": "shifted decision, 240",
+   "data_key": "L2r@240",
+   "plays_found_of_4000": 2897,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 240,
+   "margin": 43
+  },
+  {
+   "rule": "shifted decision, 198",
+   "data_key": "L2r@198",
+   "plays_found_of_4000": 2904,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 198,
+   "margin": 1
+  },
+  {
+   "rule": "two-window, 240",
+   "data_key": "W2@240",
+   "plays_found_of_4000": 3643,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 240,
+   "margin": 43
+  },
+  {
+   "rule": "two-window, 187",
+   "data_key": "W2@187",
+   "plays_found_of_4000": 3792,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 187,
+   "margin": -10
+  },
+  {
+   "rule": "overlapping-window, 240",
+   "data_key": "V3@240",
+   "plays_found_of_4000": 3647,
+   "strongest_unresolved_without_name_link": 204,
+   "threshold": 240,
+   "margin": 36
+  },
+  {
+   "rule": "overlapping-window, 200",
+   "data_key": "V3@200",
+   "plays_found_of_4000": 3772,
+   "strongest_unresolved_without_name_link": 204,
+   "threshold": 200,
+   "margin": -4
+  },
+  {
+   "rule": "span, 187",
+   "data_key": "A15@187",
+   "plays_found_of_4000": 2399,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 187,
+   "margin": -10
+  },
+  {
+   "rule": "supported-seconds, 187",
+   "data_key": "S15@187",
+   "plays_found_of_4000": 2798,
+   "strongest_unresolved_without_name_link": 197,
+   "threshold": 187,
+   "margin": -10
+  },
+  {
+   "rule": "gridless, 114",
+   "data_key": "Z20@114",
+   "plays_found_of_4000": 3877,
+   "strongest_unresolved_without_name_link": 171,
+   "threshold": 114,
+   "margin": -57
+  }
+ ]
+}
