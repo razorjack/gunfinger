@@ -1377,6 +1377,10 @@ pub struct PanelDetection {
     /// (`scoring::counted_record`, brief 112).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub counted: Option<crate::scoring::CountedWindows>,
+    /// With `--overlapping-windows`, the windows starting every 5 s that
+    /// level the evidence (ADR 0028).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overlapping: Option<crate::scoring::OverlappingWindows>,
 }
 
 impl PanelDetection {
@@ -1390,6 +1394,7 @@ impl PanelDetection {
             windows: detection.evidence.windows,
             speed_percent: (detection.speed.0 - 1.0) * 100.0,
             counted: crate::scoring::counted_record(&detection.evidence),
+            overlapping: crate::scoring::overlapping_record(&detection.evidence),
         }
     }
 }

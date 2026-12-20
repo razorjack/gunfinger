@@ -86,6 +86,7 @@ impl Play {
                 .sum(),
             pass: self.strongest().evidence.pass,
             counted: None,
+            overlapping: None,
         }
     }
 

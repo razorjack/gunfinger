@@ -537,6 +537,10 @@ pub struct MixFound {
     /// (`scoring::counted_record`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub counted: Option<CountedWindows>,
+    /// With `--overlapping-windows`, the windows starting every 5 s that
+    /// level the evidence (ADR 0028).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub overlapping: Option<crate::scoring::OverlappingWindows>,
 }
 
 impl MixFound {
@@ -553,16 +557,20 @@ impl MixFound {
             invariant: detection.evidence.pass == Pass::Invariant,
             verified,
             counted: counted_record(&detection.evidence),
+            overlapping: crate::scoring::overlapping_record(&detection.evidence),
         }
     }
 
     pub fn confidence(&self) -> Confidence {
-        stored_evidence(
-            self.windows,
-            self.hits,
-            self.fitted,
-            self.invariant,
-            self.counted,
+        crate::scoring::with_overlapping(
+            stored_evidence(
+                self.windows,
+                self.hits,
+                self.fitted,
+                self.invariant,
+                self.counted,
+            ),
+            self.overlapping,
         )
         .confidence()
     }
@@ -2253,6 +2261,7 @@ mod tests {
             invariant: false,
             verified: None,
             counted: None,
+            overlapping: None,
         }
     }
 

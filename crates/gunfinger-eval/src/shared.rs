@@ -208,6 +208,10 @@ pub struct SharedFound {
     /// (`scoring::counted_record`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub counted: Option<CountedWindows>,
+    /// With `--overlapping-windows`, the windows starting every 5 s that
+    /// level the evidence (ADR 0028).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub overlapping: Option<crate::scoring::OverlappingWindows>,
 }
 
 /// How a query is cut from the played file.
@@ -531,6 +535,7 @@ impl QuerySearcher<'_> {
                 rarity::measure(&self.index, detection, samples, &Profile::CURRENT)
             }),
             counted: counted_record(&detection.evidence),
+            overlapping: crate::scoring::overlapping_record(&detection.evidence),
         }
     }
 }

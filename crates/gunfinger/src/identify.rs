@@ -13,7 +13,9 @@ use std::time::{Duration, Instant};
 
 use gunfinger_core::decode::{Audio, Excerpt, decode};
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{Matcher, search_both_grids_with_progress, search_with_progress};
+use gunfinger_core::search::{
+    Matcher, Options, search_both_grids_with_progress, search_with_progress,
+};
 use gunfinger_core::timecode::format_timecode;
 use miette::{IntoDiagnostic, WrapErr, miette};
 
@@ -44,6 +46,9 @@ pub struct Request<'a> {
     /// plays only that search makes confident (`--shifted-windows`, ADR
     /// 0027).
     pub shifted_windows: bool,
+    /// Count the hits in windows starting every 5 s and level the evidence
+    /// by `OVERLAPPING_RULE` (`--overlapping-windows`, ADR 0028).
+    pub overlapping_windows: bool,
     pub style: Style,
     pub jobs: usize,
     pub console: &'a Console,
@@ -146,6 +151,11 @@ fn plan(
         let settings = SearchSettings::current(request.matcher, &indexable.revision());
         let settings = if under {
             settings.with_under()
+        } else {
+            settings
+        };
+        let settings = if request.overlapping_windows {
+            settings.with_overlapping_windows()
         } else {
             settings
         };
@@ -351,6 +361,10 @@ fn identify(
             .console
             .progress(format_args!("searching: {}%", 100 * done / parts));
     };
+    let options = Options {
+        overlapping_windows: request.overlapping_windows,
+        ..catalog.matcher.options()
+    };
     let detections = if request.shifted_windows {
         search_both_grids_with_progress(
             &catalog.index,
@@ -358,7 +372,7 @@ fn identify(
             &profile,
             &ladder,
             request.jobs,
-            catalog.matcher.options(),
+            options,
             progress,
         )
     } else {
@@ -368,7 +382,7 @@ fn identify(
             &profile,
             &ladder,
             request.jobs,
-            catalog.matcher.options(),
+            options,
             progress,
         )
     };
@@ -390,6 +404,12 @@ fn identify(
     report.query.source = Some(source);
     if request.shifted_windows {
         report.search = report.search.take().map(SearchSettings::with_second_grid);
+    }
+    if request.overlapping_windows {
+        report.search = report
+            .search
+            .take()
+            .map(SearchSettings::with_overlapping_windows);
     }
     if under {
         report.under = Some(under::find(
@@ -471,6 +491,7 @@ mod tests {
             again: false,
             under: false,
             shifted_windows: false,
+            overlapping_windows: false,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,
             console: &console,

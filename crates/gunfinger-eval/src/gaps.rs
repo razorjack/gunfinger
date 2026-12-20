@@ -418,6 +418,7 @@ mod tests {
             fitted: true,
             invariant: false,
             counted: None,
+            overlapping: None,
         }
     }
 

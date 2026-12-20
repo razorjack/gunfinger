@@ -519,6 +519,7 @@ mod tests {
                 hits: 40,
                 pass: Pass::Invariant,
                 counted: None,
+                overlapping: None,
             },
         }
     }

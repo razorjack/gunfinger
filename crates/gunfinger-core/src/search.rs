@@ -183,6 +183,14 @@ pub struct Options {
     /// Where the windows of query time fall: the product's search uses the
     /// first grid; `search_both_grids_with_progress` adds the second.
     pub grid: Grid,
+    /// The second pass also counts each candidate's hits in the windows of
+    /// the grid half a window later, and its evidence is levelled by
+    /// `confidence::OVERLAPPING_RULE` (`identify --overlapping-windows`,
+    /// ADR 0028, proposed). Counted only at the chain's speed
+    /// (`SecondPassFit::ChainSpeed`) without `speed_per_stretch`, the
+    /// default matcher's measurement; with another, the evidence is left
+    /// without the count.
+    pub overlapping_windows: bool,
 }
 
 /// Where the 10 s windows of query time fall (ADR 0027, proposed). Both
@@ -1253,6 +1261,90 @@ mod tests {
             },
         );
         assert_eq!(Some(found), second.first());
+    }
+
+    #[test]
+    fn a_brief_play_reaches_three_overlapping_windows_in_one_search() {
+        let profile = Profile::CURRENT;
+        let track = test_audio::track(120.0, profile.sample_rate);
+        let index = Index::build(&[test_audio::record("a.wav", &track)]).unwrap();
+        let ladder = turntable(&[0.996, 1.0, 1.004]);
+        // As above: two windows of the first grid, three of the shifted one.
+        let query = brief_play(&track, 1.0, 40.0, 18.0, 6.0);
+        let options = Matcher::Fitted.options();
+        let overlapping = Options {
+            overlapping_windows: true,
+            ..options
+        };
+
+        let first = search_with(&index, &query, &profile, &ladder, 1, options);
+        let counted = search_with(&index, &query, &profile, &ladder, 1, overlapping);
+
+        assert!(!first.iter().any(|found| found.evidence.is_confident()));
+        assert!(
+            first
+                .iter()
+                .all(|found| found.evidence.overlapping.is_none())
+        );
+        // The same detections, measured alike; only the count is added.
+        assert_eq!(first.len(), counted.len());
+        for (first, counted) in first.iter().zip(&counted) {
+            assert_eq!(
+                *first,
+                Detection {
+                    evidence: Evidence {
+                        overlapping: None,
+                        ..counted.evidence
+                    },
+                    ..counted.clone()
+                }
+            );
+        }
+        let found = &counted[0];
+        assert_eq!(found.evidence.windows, 2, "{found:?}");
+        let windows = found.evidence.overlapping.unwrap();
+        // Two windows of the first grid and three of the shifted one.
+        assert_eq!(windows.windows, 5, "{found:?}");
+        assert!(windows.hits >= found.evidence.hits);
+        assert!(found.evidence.is_confident(), "{found:?}");
+        assert!((found.start_seconds - 1.0).abs() < 0.5, "{found:?}");
+        assert!((found.end_seconds - 19.0).abs() < 0.5, "{found:?}");
+    }
+
+    #[test]
+    fn the_overlapping_count_holds_every_hit_the_first_grid_counts() {
+        let profile = Profile::CURRENT;
+        let track = test_audio::track(120.0, profile.sample_rate);
+        let index = Index::build(&[test_audio::record("a.wav", &track)]).unwrap();
+        let ladder = turntable(&[0.996, 1.0, 1.004]);
+        let query = brief_play(&track, 3.0, 20.0, 60.0, 4.0);
+        let options = Options {
+            overlapping_windows: true,
+            ..Matcher::Fitted.options()
+        };
+
+        let found = search_with(&index, &query, &profile, &ladder, 1, options);
+
+        assert!(found[0].evidence.is_confident());
+        for found in found
+            .iter()
+            .filter(|found| found.evidence.pass == Pass::Fitted)
+        {
+            let windows = found.evidence.overlapping.unwrap();
+            assert!(windows.windows >= found.evidence.windows, "{found:?}");
+            assert!(windows.hits >= found.evidence.hits, "{found:?}");
+        }
+        // Another measurement than the chain's speed is left without it.
+        let iterated = Options {
+            second_pass_fit: SecondPassFit::Iterated,
+            ..options
+        };
+        let found = search_with(&index, &query, &profile, &ladder, 1, iterated);
+        assert!(
+            found
+                .iter()
+                .all(|found| found.evidence.overlapping.is_none())
+        );
     }
 
     #[test]

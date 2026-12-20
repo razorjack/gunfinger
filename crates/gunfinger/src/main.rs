@@ -174,6 +174,16 @@ enum Command {
         /// 40,000 (ADR 0027, proposed; off by default).
         #[arg(long)]
         shifted_windows: bool,
+        /// Count each match's hits in 10 s windows starting every 5 s
+        /// instead of every 10 s, in the same search, and call it
+        /// confident at 200 distinct hits in 3 such windows. A play of
+        /// 15-25 s reaches 3 of these windows wherever it starts. A track
+        /// listed without the option is listed with it; the threshold is
+        /// lower than the default 240, so a remix or version sharing a
+        /// passage with the played track is named at a few more places.
+        /// No second search (ADR 0028, proposed; off by default).
+        #[arg(long, conflicts_with_all = ["shifted_windows", "single_pass"])]
+        overlapping_windows: bool,
     },
     /// List every candidate around a moment of a recording, weak ones
     /// included, with what each lacks for the next level.
@@ -377,6 +387,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             again,
             under,
             shifted_windows,
+            overlapping_windows,
         } => identify::run(&identify::Request {
             audio: &audio,
             source: source(
@@ -394,6 +405,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             again,
             under,
             shifted_windows,
+            overlapping_windows,
             style: stdout_style,
             jobs,
             console,

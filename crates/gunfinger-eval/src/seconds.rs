@@ -77,16 +77,21 @@ pub struct Segment {
     pub invariant: bool,
     /// Under the union, its counted windows.
     pub counted: Option<CountedWindows>,
+    /// With `--overlapping-windows`, its windows starting every 5 s.
+    pub overlapping: Option<crate::scoring::OverlappingWindows>,
 }
 
 impl Segment {
     fn evidence(&self) -> Evidence {
-        stored_evidence(
-            self.windows,
-            self.hits,
-            self.fitted,
-            self.invariant,
-            self.counted,
+        crate::scoring::with_overlapping(
+            stored_evidence(
+                self.windows,
+                self.hits,
+                self.fitted,
+                self.invariant,
+                self.counted,
+            ),
+            self.overlapping,
         )
     }
 }
@@ -234,6 +239,7 @@ impl From<&MixFound> for Segment {
             fitted: found.fitted,
             invariant: found.invariant,
             counted: found.counted,
+            overlapping: found.overlapping,
         }
     }
 }
@@ -251,6 +257,7 @@ impl From<&Found> for Segment {
             fitted: found.fitted,
             invariant: false,
             counted: None,
+            overlapping: found.overlapping,
         }
     }
 }
@@ -498,6 +505,7 @@ mod tests {
             fitted: true,
             invariant: false,
             counted: None,
+            overlapping: None,
         }
     }
 

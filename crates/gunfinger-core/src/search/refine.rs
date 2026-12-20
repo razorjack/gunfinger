@@ -22,8 +22,8 @@ pub use fit::MIN_HITS_TO_FIT;
 
 use super::chains::{chain_speed, speed_estimate, without_weak_ends};
 use super::lines::{LINE_SPAN_FRAMES, Line, MIN_LINE_HITS, WINDOW_SECONDS};
-use super::{Chained, Detection, Options, Search};
-use crate::confidence::{Evidence, Pass};
+use super::{Chained, Detection, Options, Search, SecondPassFit};
+use crate::confidence::{Evidence, Overlapping, Pass};
 use crate::hash::for_each_pair;
 use crate::index::Index;
 use crate::parallel::map_in_order;
@@ -190,6 +190,10 @@ fn at_fitted_speed(
         shift: options.grid.shift_frames(profile),
     };
     let mut hits = candidate.hits_near(fitted, candidate.span.clone(), .., SEARCH_FRAMES);
+    let overlapping = (options.overlapping_windows
+        && options.second_pass_fit == SecondPassFit::ChainSpeed
+        && !options.speed_per_stretch)
+        .then(|| overlapping(&hits, candidate.shift, profile.frames(WINDOW_SECONDS)));
     let measured = measure(&mut hits, fitted);
     let (fitted, mut measured) = fit::refit(
         options.second_pass_fit,
@@ -223,6 +227,7 @@ fn at_fitted_speed(
             hits: measured.iter().map(|line| line.hits).sum(),
             pass: Pass::Fitted,
             counted: None,
+            overlapping,
         },
     })
 }
@@ -330,6 +335,39 @@ fn measure(hits: &mut [Hit], alignment: Alignment) -> Vec<Measured> {
         .collect()
 }
 
+/// The windows of `hits` that `measure` counts on the grid whose shift is
+/// `shift` and on the grid half a window later, and the hits of their
+/// densest runs, each hit counted once (`Overlapping`). The windows are
+/// assigned as `hits_near` assigns them, so the first grid's are `measure`'s.
+fn overlapping(hits: &[Hit], shift: f64, window_frames: f64) -> Overlapping {
+    let mut counted = vec![false; hits.len()];
+    let mut windows = 0;
+    for grid_shift in [shift, shift + window_frames / 2.0] {
+        let mut order: Vec<(u32, usize)> = hits
+            .iter()
+            .enumerate()
+            .map(|(i, hit)| (((hit.query_frame + grid_shift) / window_frames) as u32, i))
+            .collect();
+        order.sort_unstable_by(|a, b| {
+            a.0.cmp(&b.0)
+                .then(hits[a.1].deviation.total_cmp(&hits[b.1].deviation))
+        });
+        for window in order.chunk_by(|a, b| a.0 == b.0) {
+            let run = densest_by(window.len(), |k| hits[window[k].1].deviation);
+            if run.len() >= MIN_LINE_HITS {
+                windows += 1;
+                for &(_, i) in &window[run] {
+                    counted[i] = true;
+                }
+            }
+        }
+    }
+    Overlapping {
+        windows,
+        hits: counted.iter().filter(|&&counted| counted).count() as u32,
+    }
+}
+
 /// Measures each stretch of `STRETCH_WINDOWS` windows again at its own
 /// speed and alignment, fitted to the drift of the deviations in it and
 /// the window either side, when that speed is `MIN_SPEED_CORRECTION` or
@@ -410,11 +448,16 @@ fn drift(lines: &[&Measured], fitted: Alignment) -> Option<Alignment> {
 /// The index range of the largest run of hits (sorted by deviation) whose
 /// deviations lie within `LINE_SPAN_FRAMES`.
 fn densest(hits: &[Hit]) -> Range<usize> {
+    densest_by(hits.len(), |i| hits[i].deviation)
+}
+
+/// `densest` over `len` hits sorted by deviation, the `i`th's `deviation(i)`.
+fn densest_by(len: usize, deviation: impl Fn(usize) -> f64) -> Range<usize> {
     let mut best = 0..0;
     let mut end = 0;
-    for start in 0..hits.len() {
+    for start in 0..len {
         end = end.max(start);
-        while end < hits.len() && hits[end].deviation - hits[start].deviation <= LINE_SPAN_FRAMES {
+        while end < len && deviation(end) - deviation(start) <= LINE_SPAN_FRAMES {
             end += 1;
         }
         if end - start > best.len() {
@@ -422,6 +465,60 @@ fn densest(hits: &[Hit]) -> Range<usize> {
         }
     }
     best
+}
+
+#[cfg(test)]
+mod overlapping_tests {
+    use super::{Hit, overlapping};
+
+    /// `count` hits at query frames `from`, `from + step`, ... on one
+    /// deviation.
+    fn hits(from: f64, step: f64, count: usize, deviation: f64) -> Vec<Hit> {
+        (0..count)
+            .map(|i| {
+                let query_frame = from + step * i as f64;
+                Hit {
+                    window: (query_frame / 100.0) as u32,
+                    deviation,
+                    query_frame,
+                }
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_hit_both_grids_count_is_counted_once() {
+        // Windows of 100 frames: 100 hits over frames 50-149 lie in windows
+        // 0 and 1 of the first grid and in window 1 of the second.
+        let found = overlapping(&hits(50.0, 1.0, 100, 0.0), 0.0, 100.0);
+        assert_eq!((found.windows, found.hits), (3, 100));
+    }
+
+    #[test]
+    fn each_grid_counts_its_windows_densest_run_of_three_or_more() {
+        let mut all = hits(10.0, 10.0, 8, 0.0);
+        // Two hits far off the run: never counted.
+        all.extend(hits(12.0, 30.0, 2, 10.0));
+        // First grid: window 0 (frames 10-90, 8 hits); second grid: window 0
+        // (frames 10-40, 4 hits) and window 1 (frames 50-90, 4 hits).
+        let found = overlapping(&all, 0.0, 100.0);
+        assert_eq!((found.windows, found.hits), (3, 8));
+        // Two hits in a window do not count it.
+        let found = overlapping(&hits(10.0, 10.0, 2, 0.0), 0.0, 100.0);
+        assert_eq!((found.windows, found.hits), (0, 0));
+    }
+
+    #[test]
+    fn the_second_grid_starts_half_a_window_after_the_searched_one() {
+        // Hits at frames 60-90 only: window 0 of the first grid, window 1
+        // of the shifted one (60 + 50 = 110).
+        let found = overlapping(&hits(60.0, 10.0, 4, 0.0), 0.0, 100.0);
+        assert_eq!((found.windows, found.hits), (2, 4));
+        // Searched on the second grid, the other grid is a whole window on:
+        // the same windows again.
+        let found = overlapping(&hits(60.0, 10.0, 4, 0.0), 50.0, 100.0);
+        assert_eq!((found.windows, found.hits), (2, 4));
+    }
 }
 
 #[cfg(test)]

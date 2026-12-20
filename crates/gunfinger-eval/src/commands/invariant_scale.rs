@@ -493,6 +493,11 @@ pub fn invariant_nas(
                         0 => dir,
                         extra => dir.join(format!("extra-rungs-{extra}")),
                     };
+                    let dir = if harness.search.matching.overlapping_windows {
+                        dir.join("variant-overlapping-windows")
+                    } else {
+                        dir
+                    };
                     dir.join(file)
                 }
             };
@@ -558,7 +563,7 @@ pub fn invariant_nas(
                         plan_sha256,
                         engine: "ladder",
                         configuration: run.configuration,
-                        rule: gunfinger_core::confidence::Pass::Fitted.rule().to_string(),
+                        rule: harness.search.matching.report_rule(),
                         indexed_assets: run.indexed_assets,
                         index_build_seconds: run.index_build_seconds,
                         missing: Vec::new(),
@@ -566,7 +571,13 @@ pub fn invariant_nas(
                         mean_search_seconds: run.mean_search_seconds,
                         pieces: run.pieces,
                     };
-                    (report, scale::reports_of(work, &collection.name).join(file))
+                    let dir = scale::reports_of(work, &collection.name);
+                    let dir = if harness.search.matching.overlapping_windows {
+                        dir.join("variant-overlapping-windows")
+                    } else {
+                        dir
+                    };
+                    (report, dir.join(file))
                 }
             };
             write_json(&path, &report)?;
@@ -875,7 +886,7 @@ fn panel_on_ladder(
         panel_sha256: String::new(),
         engine: "ladder",
         configuration: matching.name().unwrap_or_else(|| String::from("default")),
-        rule: gunfinger_core::confidence::Pass::Fitted.rule().to_string(),
+        rule: matching.report_rule(),
         rungs: (harness.search.extra_rungs > 0)
             .then(|| rungs_label(&rungs, harness.search.extra_rungs)),
         conditions_searched: None,

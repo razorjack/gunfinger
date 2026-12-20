@@ -17,7 +17,7 @@ use std::collections::BTreeSet;
 use std::fmt;
 
 use gunfinger_core::confidence::{
-    Confidence, Counted, Evidence, InvariantRule, Pass, invariant_rule,
+    Confidence, Counted, Evidence, InvariantRule, Overlapping, Pass, invariant_rule,
 };
 use serde::{Deserialize, Serialize};
 
@@ -87,12 +87,58 @@ pub struct Found {
     /// `--positions`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub placed: Option<Placed>,
+    /// With `--overlapping-windows`, the windows of 10 s starting every
+    /// 5 s that the second pass counted, which level the evidence (ADR
+    /// 0028).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub overlapping: Option<OverlappingWindows>,
 }
 
 impl Found {
     pub fn evidence(&self) -> Evidence {
-        evidence(self.windows, self.hits, self.fitted)
+        with_overlapping(
+            evidence(self.windows, self.hits, self.fitted),
+            self.overlapping,
+        )
     }
+}
+
+/// `confidence::Overlapping` as reports store it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct OverlappingWindows {
+    pub windows: u32,
+    pub hits: u32,
+}
+
+impl From<Overlapping> for OverlappingWindows {
+    fn from(overlapping: Overlapping) -> OverlappingWindows {
+        OverlappingWindows {
+            windows: overlapping.windows,
+            hits: overlapping.hits,
+        }
+    }
+}
+
+impl From<OverlappingWindows> for Overlapping {
+    fn from(record: OverlappingWindows) -> Overlapping {
+        Overlapping {
+            windows: record.windows,
+            hits: record.hits,
+        }
+    }
+}
+
+/// `evidence` with the overlapping windows a report stored for it.
+pub fn with_overlapping(evidence: Evidence, overlapping: Option<OverlappingWindows>) -> Evidence {
+    Evidence {
+        overlapping: overlapping.map(Overlapping::from),
+        ..evidence
+    }
+}
+
+/// The overlapping windows of `evidence` as reports store them.
+pub fn overlapping_record(evidence: &Evidence) -> Option<OverlappingWindows> {
+    evidence.overlapping.map(OverlappingWindows::from)
 }
 
 /// Evidence as reports store it: the counts, and whether the second pass
@@ -103,6 +149,7 @@ pub fn evidence(windows: u32, hits: u32, fitted: bool) -> Evidence {
         hits,
         pass: if fitted { Pass::Fitted } else { Pass::Ladder },
         counted: None,
+        overlapping: None,
     }
 }
 
@@ -122,6 +169,7 @@ pub fn stored_evidence(
             hits,
             pass: Pass::Invariant,
             counted: counted.map(Counted::from),
+            overlapping: None,
         }
     } else {
         evidence(windows, hits, fitted)
@@ -519,6 +567,7 @@ mod tests {
                 windows: 3,
                 hits: 44,
             }),
+            overlapping: None,
         };
         let union = InvariantRule::Union(gunfinger_core::confidence::Union::a58_or_t3_44(20));
         let hits = InvariantRule::Hits(gunfinger_core::confidence::INVARIANT_RULE);
@@ -593,6 +642,7 @@ mod tests {
             verified: None,
             counted: None,
             placed: None,
+            overlapping: None,
         }
     }
 

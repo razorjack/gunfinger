@@ -635,6 +635,23 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
+    // Their reports keep the first grid's counts without the overlapping
+    // windows, so a later reading (calibrate, recall's misses) would level
+    // them by the fitted rule.
+    const WITHOUT_OVERLAPPING: [&str; 6] = [
+        "recall",
+        "sweep",
+        "calibrate",
+        "robust",
+        "baseline",
+        "regress",
+    ];
+    if harness.search.matching.overlapping_windows && WITHOUT_OVERLAPPING.contains(&name) {
+        return Err(format!(
+            "--overlapping-windows is not recorded by {}",
+            listed(&WITHOUT_OVERLAPPING)
+        ));
+    }
     // The searches that go through `stretches::search_traced`: the panel's
     // search (`invariant-nas panel`) does not, so it takes neither flag.
     let restrictable = match command {
@@ -910,6 +927,13 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     }
     if let Some(seconds) = harness.search.scan_lead {
         crate::ladder_grid::lead_scans(seconds)?;
+    }
+    if harness.search.matching.overlapping_windows
+        && (harness.search.ladder_second_grid.is_some() || harness.search.ladder_evidence.is_some())
+    {
+        return Err(String::from(
+            "--overlapping-windows is one search under its own rule: no --ladder-second-grid or --ladder-evidence",
+        ));
     }
     if let Some(path) = &harness.search.ladder_second_grid {
         if harness.search.ladder_grid_shifted {

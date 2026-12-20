@@ -6,7 +6,7 @@
 use std::fmt;
 use std::path::Path;
 
-use gunfinger_core::confidence::{Pass, Rule};
+use gunfinger_core::confidence::{Overlapping, Pass, Rule};
 use gunfinger_core::index::Index;
 use gunfinger_core::profile::Profile;
 use gunfinger_core::search::{
@@ -92,6 +92,13 @@ pub struct Matching {
     /// ladder's tempos (`gap_search`, brief 84).
     #[arg(long, global = true)]
     pub gap_key_lock: bool,
+    /// The second pass also counts each candidate's hits in the windows
+    /// starting 5 s later, and a detection is confident at 200 distinct
+    /// hits in 3 windows of both grids together (`identify
+    /// --overlapping-windows`, ADR 0028, brief 148). Only with the default
+    /// matcher's measurement.
+    #[arg(long, global = true, conflicts_with_all = ["single_pass", "speed_per_stretch"])]
+    pub overlapping_windows: bool,
 }
 
 /// `--second-pass-fit`'s values, one per `SecondPassFit`.
@@ -148,6 +155,7 @@ impl fmt::Debug for Matching {
             second_pass_fit,
             gap_rungs,
             gap_key_lock,
+            overlapping_windows,
         } = self;
         let mut fields = formatter.debug_struct("Matching");
         fields
@@ -173,6 +181,9 @@ impl fmt::Debug for Matching {
         if *gap_key_lock {
             fields.field("gap_key_lock", gap_key_lock);
         }
+        if *overlapping_windows {
+            fields.field("overlapping_windows", overlapping_windows);
+        }
         fields.finish()
     }
 }
@@ -197,6 +208,15 @@ impl Matching {
         if self.set_aside_share == Some(SKIPPED_SHARE) {
             return Err(format!(
                 "--set-aside-share {SKIPPED_SHARE} is the default; leave the option out"
+            ));
+        }
+        if self.overlapping_windows
+            && (self.single_pass
+                || self.speed_per_stretch
+                || self.second_pass_fit != Fit::ChainSpeed)
+        {
+            return Err(String::from(
+                "--overlapping-windows counts the default matcher's measurement only: no --single-pass, --speed-per-stretch or --second-pass-fit",
             ));
         }
         if self.apart_in_speed == Some(SAME_SPEED_SHARE) {
@@ -257,6 +277,9 @@ impl Matching {
         if self.gap_key_lock {
             parts.push(String::from("gap-key-lock"));
         }
+        if self.overlapping_windows {
+            parts.push(String::from("overlapping-windows"));
+        }
         (!parts.is_empty()).then(|| parts.join("-"))
     }
 
@@ -273,6 +296,7 @@ impl Matching {
             trim_weak_ends: self.trim_ends,
             second_overlap: self.second_overlap().unwrap_or(matcher.second_overlap),
             second_pass_fit: self.second_pass_fit.second_pass_fit(),
+            overlapping_windows: self.overlapping_windows,
             ..matcher
         }
     }
@@ -408,9 +432,23 @@ impl Matching {
         trace_with(index, samples, profile, ladder, jobs, options, |_, _| {})
     }
 
-    /// The thresholds its confident detections meet.
+    /// The thresholds its confident detections meet on the first grid's
+    /// windows. With `--overlapping-windows` the evidence carries its own
+    /// count and is levelled by it (`report_rule`); this is then the rule
+    /// without the option.
     pub fn rule(&self) -> Rule {
         self.pass().rule()
+    }
+
+    /// The rule the NAS panel's and pieces' reports record: the fitted
+    /// rule, as they always have (also under `--single-pass`), or the
+    /// overlapping windows' with `--overlapping-windows`.
+    pub fn report_rule(&self) -> String {
+        if self.overlapping_windows {
+            Overlapping::rule_text()
+        } else {
+            Pass::Fitted.rule().to_string()
+        }
     }
 
     pub fn pass(&self) -> Pass {
@@ -441,6 +479,7 @@ mod tests {
         second_pass_fit: Fit::ChainSpeed,
         gap_rungs: 0,
         gap_key_lock: false,
+        overlapping_windows: false,
     };
 
     #[test]
@@ -658,6 +697,52 @@ mod tests {
             ..DEFAULT
         };
         assert!(format!("{moved:?}").contains("drop_fullest: 0.0, set_aside_share: 0.0101, "));
+    }
+
+    #[test]
+    fn overlapping_windows_write_their_own_reports_with_the_default_measurement_only() {
+        let overlapping = Matching {
+            overlapping_windows: true,
+            ..DEFAULT
+        };
+        assert!(overlapping.check().is_ok());
+        assert_eq!(overlapping.name().as_deref(), Some("overlapping-windows"));
+        assert!(overlapping.options().overlapping_windows);
+        assert!(!DEFAULT.options().overlapping_windows);
+        assert_eq!(
+            Options {
+                overlapping_windows: false,
+                ..overlapping.options()
+            },
+            DEFAULT.options()
+        );
+        assert_eq!(
+            DEFAULT.report_rule(),
+            "confident: 240 hits in 3 windows; possible: 60 hits"
+        );
+        assert!(
+            overlapping.report_rule().starts_with(
+                "confident: 200 distinct hits in 3 windows of 10 s starting every 5 s"
+            )
+        );
+        assert!(!format!("{DEFAULT:?}").contains("overlapping"));
+        assert!(format!("{overlapping:?}").contains("overlapping_windows: true"));
+        for other in [
+            Matching {
+                speed_per_stretch: true,
+                ..overlapping
+            },
+            Matching {
+                second_pass_fit: Fit::Iterated,
+                ..overlapping
+            },
+            Matching {
+                single_pass: true,
+                ..overlapping
+            },
+        ] {
+            assert!(other.check().is_err());
+        }
     }
 
     #[test]

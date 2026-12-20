@@ -1112,6 +1112,7 @@ mod tests {
             invariant: false,
             verified: None,
             counted: None,
+            overlapping: None,
         }
     }
 
