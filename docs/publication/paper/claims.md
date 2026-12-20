@@ -108,3 +108,39 @@ names so that each row can be checked against its experiment files.
 | X2 | The strongest false matches are mostly related versions (measured shares). | The blind listening pack (0804, 58 questions) has not been heard; without it the shares are name-based. |
 | X3 | Leads on 30 s excerpts that vanish at 60 s. | Supporting evidence only (review notes, claim 5); one sentence in the engine comparison. |
 | X4 | Pooling evidence across a break in a play. | Known (review notes, claim 7); not needed for the argument. |
+
+## Changes after session 153 (0940-0942), folded in by the orchestrating thread
+
+Session 153 registered a test of wrong versions by placement on 1,400
+new recordings with an indexed relative by name, with passages drawn at
+random (0940), and read it once (0941). Its four readings stayed below
+their floor of 5 recordings, so they are untested, not confirmed. Its
+text for the rows, from 0942:
+
+- **B2**, added to the claim: on 1,400 new recordings with an indexed
+  relative by name, passages drawn at random (10-20 s, continuous phase)
+  led some rule to name a version-labelled relative on 6 recordings; no
+  rule makes a play newly wrong with the played recording indexed, and
+  with it left out the rules add 0-3 plays over the three-window rule
+  (registered, 0940-0941; untested against the floor). Evidence added:
+  0941 (present arm, plays newly wrong 0 for every rule; absent arm,
+  plays with a relative named newly over the three-window rule: second
+  search 0, shifted 1, two-window at 240 1, overlapping at 200 3,
+  overlapping at 242 1). Status of (b) unchanged: it still needs
+  passages known to be shared.
+- **B3**, evidence added: 0941, on random passages the registered rules
+  add 0-3 plays with a relative named (absent arm, at most 2 recordings)
+  while the present arm finds 1,927-4,023 of 4,200 plays; counts this
+  small do not rank the rules. Status unchanged.
+- **N2**, evidence now: absent recordings registered on 3,000 new ones
+  (0921); plays of new recordings with an indexed relative by name
+  registered (0941: 0 of 4,200 plays newly wrong under the shifted
+  decision with the recording indexed, an observed zero without an upper
+  bound; with it left out, one play over the three-window rule naming a
+  VIP, the second search none; plays found, observed: shifted 2,623,
+  second search 2,624); shared passages only seen (0905). Needed:
+  unchanged.
+
+The draft's Section 5.3 and Table 3 carry this in place of session 154's
+pending marks. The counts of ready, needs work and dropped do not change.
+

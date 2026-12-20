@@ -39,9 +39,9 @@ Rules that ask for fewer windows find more short plays. We set each rule's thres
 
 The equal count did not establish equal risk elsewhere. On 30-second excerpts of 3,000 new recordings left out of the index, the overlapping-window rule named a file of another recording, beyond what the standard rule already named, on 3 recordings; the second search did so on 2. By file name, one of the three files shares no artist or title with the played track. Three against two shows a direction, not a size. Separately, on previously used passages shared between tracks, two relaxed rules near the standard threshold wrongly named related versions on two 10-second passages where the standard rule and the second search named nothing: 204 wrong result-file pairs against 169 and 179.
 
-**How sure:** the gain is registered; the 3 against 2 is registered but small; the shared-passage errors are exploratory, and a registered test of them on new recordings is not reported here yet. **Rerun it:** the public plays rerun the gain (12.5 points, with thresholds carried over from the private collection, since UnmixDB has almost no related versions). The two error counts need the private collection and are not among the tables the evidence bundle recomputes.
+**How sure:** the gain is registered; the 3 against 2 is registered but small; the shared-passage errors are exploratory. A registered test on random passages of 1,400 new recordings that have a related version in the collection did not reach them: a related version was named on only 6 recordings, too few to compare the rules, and no rule made a play newly wrong while the played track was in the index. **Rerun it:** the public plays rerun the gain (12.5 points, with thresholds carried over from the private collection, since UnmixDB has almost no related versions). The two error counts need the private collection and are not among the tables the evidence bundle recomputes.
 
-<!-- src: 0794, 0921, 0905, 0851 -->
+<!-- src: 0794, 0921, 0905, 0851, 0941 -->
 
 ## 4. Comparing two identifiers fairly needs the same ceilings on every kind of error
 

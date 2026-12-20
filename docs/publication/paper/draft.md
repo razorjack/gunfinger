@@ -185,9 +185,9 @@ At 240 the two-window rule names 106 related queries, keeps margins at least as 
 
 <!-- src: 0795 (two-window 240: 106), 0908 (3,643), 0905 (1,120; 169; 179; 175; 204; 35; fire-2 and fire-6 10 s cuts in two indexes; 0-9 s of silence; 2 windows; 573, 388, 660; 760 results), 0904 (registered), 0909 (V3 at 200 not run on shared panels) -->
 
-A registered test of wrong versions by placement on new recordings with an indexed relative has not been read; until it is, errors by placement rest on seen panels (Table 3, last row).
+A registered test on passages drawn at random did not reach this error. On 1,400 new recordings that each have a related version in the collection by name, random passages of 10 to 20 s at a continuous placement led a rule to name the related version on only 6 recordings, and no rule made a play newly wrong while the played recording was indexed (0 of 4,200 plays for every rule). With the played recording left out, the rules added 0 to 3 plays with a related version named over the three-window rule. Every registered comparison stayed below its floor of 5 recordings, so the draw neither repeats nor refutes the shared-passage result, which rests on the seen panels (Table 3, last two rows).
 
-<!-- PENDING 0940 and up (session 153): this sentence and Table 3's last row are to be replaced or confirmed by its registered result; nothing here anticipates it. -->
+<!-- src: 0940 (1,400 recordings; 10-20 s; floor of 5 recordings), 0941 (6 recordings; 0 of 4,200; 0-3 plays), 0942 (not tested) -->
 
 **Table 3.** The evidence for the second point, by material and kind of support. Each cell gives the rule's threshold in brackets, since the tests did not all use the matched thresholds; 242 is the overlapping-window rule at 242 or the three-window rule. Rows: related queries; margin (hits); recordings named beyond the three-window rule; wrong result-file pairs.
 
@@ -197,10 +197,10 @@ A registered test of wrong versions by placement on new recordings with an index
 | 200 new recordings left out of the index | registered panel, analysed after | +43 (240) | +1 (198) | -4 (200) | -10 (187) |
 | 3,000 new recordings left out of the index | registered | 2 (240) | 0 (240) | 3 (200) | 0 (240) |
 | shared passages, 1,120 results (three-window: 169) | exploratory; criteria prespecified | 179 (240) | 175 (240) | 204 (242) | 204 (240) |
-| shared passages, new recordings with an indexed relative | registered, not yet read | - | - | - | - |
+| random passages of 1,400 new recordings with an indexed relative, played recording left out: plays with a related version named beyond the three-window rule, of 4,200 | registered; below its floor, not a test of shared passages | 0 (240) | 1 (240) | 3 (200) | 1 (240) |
 
 <!-- src: 0795 (108 at 240, 198, 200 and 187), 0794 (+43, +1, -4, -10), 0921 (2, 0, 3, 0; thresholds 240, 200), 0905 (1,120; 169; 179; 175; 204; 242) -->
-<!-- PENDING 0940 and up (session 153): the last row, to be filled or replaced by its registered result. -->
+<!-- src: 0941 (absent arm, plays newly over the three-window rule: 0, 1, 3, 1; 4,200 plays; 1,400 recordings) -->
 
 A registered ablation on 120 other new recordings reads the window condition from the other side. Dropping the condition, at a threshold that names as many related versions as the three-window rule (105), finds 118 of 120 plays of 15 s against 49; neither produces a confident false name on its 80 absent recordings (a bound near 3.75% per recording), and on 28 seen recordings with an indexed relative they name 14 and 16 unresolved recording-file pairs, the two added ones relatives of the surrounding recording. That panel shows no protection from the window condition; the shared-passage test shows one on two 10 s passages. They measure different errors.
 
