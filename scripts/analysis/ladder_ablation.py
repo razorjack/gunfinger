@@ -426,6 +426,7 @@ def panel_rows(panel_path, runs, snap):
     panel = ql.read_json(panel_path)
     digest = sha256(panel_path)
     forbidden = forbidden_clusters(panel, of)
+    by_cluster = {x['cluster']: x for x in panel['excerpts']}
     reports = {}
     for run in RUNS:
         reports[run] = ql.read_json(report_path(runs, run, panel['name']))
@@ -458,9 +459,12 @@ def panel_rows(panel_path, runs, snap):
         files = sorted({a for s in arms.values() for a in s})
         groups = grouped(files, e, q['condition'], of, titles, documented, forbidden, q['render'])
         related = {a for a in files if ql.cluster_of(of, a) in e.get('relations', {})}
+        partner = by_cluster.get(e['partner']['cluster']) if is_blend(q['condition']) else None
+        around = {a for a in files if partner and ql.cluster_of(of, a) in partner.get('relations', {})}
         rows.append({'panel': panel['name'], 'render': render_key(q['render']), 'arm': e['arm'],
                      'recording': e['cluster'], 'condition': condition_key(q, panel),
-                     'groups': groups, 'related': sorted(related), 'arms': arms})
+                     'groups': groups, 'related': sorted(related), 'around': sorted(around),
+                     'arms': arms})
     seconds = {run: [q['search_seconds'] for q in reports[run]['queries']] for run in RUNS}
     return panel, digest, rows, seconds
 
@@ -567,6 +571,12 @@ def errors(rows, rules):
         measured = {(r['recording'], a) for r in rows for a in named(r, arm, h, ('c', 'd'))
                     if a in r['related']}
         cell['relatives by the draw named'] = {'recording_file': len(measured), 'pairs': sorted(measured)}
+        # Added after the registration (D13), a secondary reading: group
+        # (d) files that are relatives by the draw of the recording heard
+        # around a play (a blend's partner or a play's surroundings).
+        around = {(r['recording'], a) for r in rows for a in named(r, arm, h, ('d',))
+                  if a in r.get('around', ()) and a not in r['related']}
+        cell['relatives of the surroundings named'] = {'recording_file': len(around), 'pairs': sorted(around)}
         cell['by condition group'] = {}
         for g, conditions in GROUPS.items():
             sub = [r for r in rows if r['condition'] in conditions]

@@ -146,3 +146,17 @@ cable (local address 192.168.88.250) at 01:48.
   scorer runs on real reports (`work/s146/score-b1-check.json`), after
   D11 and while block 2 ran; nothing was changed after it, and the
   registered score reads both blocks.
+- **D13** (05:25, after the registered score). Two readings added to the
+  scorer and labelled as added: group (d) files that are relatives by
+  the draw of the recording heard around a play (the surroundings or a
+  blend's partner), because hits alone's two extra pairs looked like
+  them (they are); and a check that each play hits alone gains holds 241
+  hits or more in 2 windows (all 69). The registered numbers do not
+  change.
+- **D14** (05:22, cost). The default ran only with the evidence of both
+  grids, so its CPU time alone was not measured by the registered runs;
+  an alternating series after them (not registered; `work/s146/timing.sh`,
+  block 1's left-out file at 10 jobs, default, first-pass, turntable,
+  then back) gives the default alone. The registered runs' CPU time is
+  reported beside it; the two series ran under different loads and only
+  ratios within one compare.
