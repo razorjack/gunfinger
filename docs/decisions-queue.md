@@ -1133,6 +1133,30 @@ external review (`docs/research/2026-11-05-external-review.md`).
 
 ## Decided
 
+- **2026-12-20: the night branch is merged.** `night-2026-12-19`
+  (sessions 137-155, with session 136's code under them) is in master
+  since `ccc0eff1`: every option it adds is off by default, and both
+  strict regressions gave every report equal to its baseline
+  (`docs/status.md`, "the night's state").
+- **2026-12-20: the window rule in the product (item 1, ADR 0028).**
+  `identify --window-rule shifted` (240 hits in 3 windows of the first
+  grid or of the grid 5 s later, on one search's hits) is the product's
+  option for short plays, off by default. It takes the place of
+  `--shifted-windows` (the second search, ADR 0027), which leaves the
+  product. The value `overlapping` is removed. `two-windows` is not
+  offered: a two-window clause comes back only after a registered test
+  of a threshold above 240 (0960-0962 suggest 380, fitted on seen
+  passages). Session 156 carries this out.
+- **2026-12-20: the evidence bundle's public part is released; the
+  private timed hits wait (item 21).** The part built from UnmixDB's
+  open half alone (`work/release/2026-12-20-b-public/`, 9.4 MB: the 702
+  generated plays of 0851 in both arms, with their candidates and timed
+  hits; no audio, no fingerprint, nothing from the private collection)
+  may be published with the website. Whether the private queries' timed
+  hits are released, coarsened or withheld (0933) is decided later, and
+  until then nothing of the private part is published. Where and when
+  the public part is put online is a separate step the user takes or
+  asks for.
 - **2026-12-20: the roles of five public mixes.** Of the mixes found by
   the review of 2026-12-19
   (`docs/research/2026-12-19-public-mixes-review-notes.md`): "Break the
