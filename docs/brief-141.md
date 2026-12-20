@@ -150,3 +150,12 @@ FFmpeg is 9.0.3 on this machine (common.md says 9.0.2).
 - **D12** (01:05). The numbers review (Codex `gpt-6.2-sol`, high)
   checks 0851-0854 against the outputs; clippy and the tests of
   `gunfinger-eval` run at 4 threads beside it.
+- **D13** (01:29). The numbers review's corrections taken: the recipe's
+  scoring command (the output now comes before `--held-out`), the
+  placement replay worded as a replay of saved hits beside the 96 plays
+  the second grid's search recovers, bin sizes 14-34, the unjudged pair
+  of 0403 named, the transfer points tied to the private panels' costs,
+  the job counts of the regeneration stated. The merged branch
+  (`s141-b`): fmt and clippy clean, 617 tests pass, `regress
+  listening-2026-12-15-linux --strict` equal to the baseline apart
+  from timing.

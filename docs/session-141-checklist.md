@@ -12,5 +12,5 @@
 - [x] 0705 by effect at 0741's points (0853)
 - [x] Recipe `docs/publication/unmixdb-window-test.md`; clean regeneration compared (0854)
 - [x] Step 5 skipped (D10); the bundle export described in the notes (D11)
-- [ ] Numbers review; roadmap, notes "Session 141", status, CLAUDE.md item 18
-- [ ] fmt, clippy, tests of gunfinger-eval; commit; WORK-DONE
+- [x] Numbers review; roadmap, notes "Session 141", status, CLAUDE.md item 18
+- [x] fmt, clippy, tests of gunfinger-eval, strict regression; commit; WORK-DONE

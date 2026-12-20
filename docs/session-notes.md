@@ -8161,7 +8161,7 @@ and the product crate are unchanged; defaults unchanged.
 
 ## Session 141
 
-2026-12-20, 00:19-02:00 (indicative), branch `s141-public-window-test`
+2026-12-20, 00:19-01:31, branch `s141-public-window-test`
 from `night-2026-12-19`, with session 137's registration commit
 `fa91108f` merged first and the night branch at `3dea1336` merged after
 the scored run. Brief `docs/brief-141.md`, checklist
@@ -8222,8 +8222,12 @@ the scored run. Brief `docs/brief-141.md`, checklist
 ### Handoff for the next session
 
 1. Build `work/bin/s141-a/` (session 137's engine code with D1;
-   `gunfinger-eval` `985823d7...`). The night-branch merge was built and
-   tested, not used for a scored run.
+   `gunfinger-eval` `985823d7...`) for every scored run. The merged
+   branch is `s141-b` (`6587e641...`): `cargo fmt --check` and clippy
+   clean, 617 tests of `gunfinger-eval` pass, and `regress
+   listening-2026-12-15-linux --strict` under the lock gives every
+   report equal to its baseline's apart from timing (720 of 720 sweep
+   queries identical; 9:31, `work/s141/logs/regress.log`).
 2. Data in `work/s141/` (main checkout): the queries `plays/` (4.1 GB,
    kept for session 143's bundle and a figure; deletable, as the
    generator rebuilds them), the libraries and stores `lib/`, the runs
