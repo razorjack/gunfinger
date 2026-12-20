@@ -65,16 +65,16 @@ const noun = entry.kind === "paper" ? "paper" : "page";
           {entry.draft && (
             <p>
               <span class="draft-mark">Draft</span> {entry.draft.version}, {formatDate(entry.date)}.
-              Numbers and wording may change. See{" "}
-              <a href={openQuestions.href}>the open questions</a> for the limits of the evidence.
+              The results may change. See <a href={openQuestions.href}>open questions</a>{" "}
+              <span class="draft-mark">Draft</span> for the tests we still need.
             </p>
           )}
           <p class="small muted">
-            Built from{" "}
+            Read the source in{" "}
             <a href={repositoryLink(entry.source)}>
               <code>{entry.source}</code>
-            </a>
-            . What is published with it is on the <a href="/material/">material page</a>.
+            </a>{" "}
+            or <a href="/material/">repeat the public test</a>.
           </p>
         </footer>
       </div>

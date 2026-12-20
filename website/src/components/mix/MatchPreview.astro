@@ -18,7 +18,7 @@ const x = (time: number) => 50 + (time - startSeconds) * 36;
   <svg
     viewBox="0 0 436 246"
     role="img"
-    aria-label={`Ten seconds of the mix, starting at ${clock(startSeconds)}, zoomed in on the first pass at ${percent(best.speed)}. ${file.line} matching pairs of sounds form a diagonal line.`}
+    aria-label={`At ${clock(startSeconds)} in the mix, ${file.line} hits line up in Kontempt. The first pass assumes the record is turning ${percent(best.speed)} fast.`}
   >
     <rect x="50" y="5" width="360" height="200" />
     {[-10, -5, 0, 5, 10].map((delta) => (
@@ -48,8 +48,8 @@ const x = (time: number) => 50 + (time - startSeconds) * 36;
     ))}
   </svg>
   <figcaption>
-    <a href="#match">{file.line} hits on one line</a>. A close-up of the first pass at{" "}
-    {percent(best.speed)}. Mix time runs across, track time runs up.
+    <a href="#match">{file.line} hits on one line</a>. Follow the diagonal at {percent(best.speed)}.
+    Mix time runs across, track time runs up.
   </figcaption>
 </figure>
 

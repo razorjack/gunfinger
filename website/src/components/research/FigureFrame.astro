@@ -17,10 +17,10 @@ const { id, caption, sources } = Astro.props;
     <slot name="legend" />
     <slot />
     <details class="rfig-values">
-      <summary>The figure's values as a table</summary>
+      <summary>Show the counts and source files</summary>
       <slot name="values" />
       <p class="small muted">
-        Drawn at build time from{" "}
+        Source data from{" "}
         {sources.map((source, index) => (
           <>
             {index > 0 && (index === sources.length - 1 ? " and " : ", ")}

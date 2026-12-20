@@ -31,8 +31,8 @@ const label = (point: { plays: number; found: number }): string =>
 
 <figure class="frame wide">
   <header>
-    <h3>Found or missed, by where the play starts in a window</h3>
-    <span class="source" title="Data written by gunfinger's own code">
+    <h3>Which start times lead to a miss?</h3>
+    <span class="source" title="Results from a Gunfinger run">
       Measured
     </span>
   </header>
@@ -74,10 +74,10 @@ const label = (point: { plays: number; found: number }): string =>
     ))}
   </div>
   <figcaption>
-    We replayed the same evidence from hard cuts on 150 recordings at ten window positions, applying
-    the rule of 240 hits in 3 windows. For 15-second plays the search misses nearly all starts in
-    the first five seconds and finds nearly all at seconds 6 to 8. For 20-second plays most misses
-    come when the play starts exactly on a window boundary.
+    Each bar shows how often a hard cut passed the usual rule of 240 hits in three windows. We
+    counted the same evidence at ten positions for 150 recordings. Compare starts at 0 and 7
+    seconds. A 15-second play starting at 7 seconds reaches a third window. A 20-second play reaches
+    it almost anywhere except at the boundary.
   </figcaption>
 </figure>
 

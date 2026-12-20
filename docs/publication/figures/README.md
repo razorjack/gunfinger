@@ -10,39 +10,35 @@ is `website/` (`docs/website.md`); it reads these files where they are.
 
 ## Material and licences
 
-For figures 1 to 3 only public material of the two development mixes of
-session 140 (`docs/experiments/data/0820-public-mixes-manifest.tsv`) was
-decoded. Figure 4 is the one figure of a private recording.
+Figures 1 and 2 use public recordings listed in
+`docs/experiments/data/0820-public-mixes-manifest.tsv`. Figure 3
+summarises saved results. Figure 4 includes measurements from a DJ mix.
 
-- **Figure 1's excerpt** is 140.0-160.0 s of "World of Fantasy (Beat
+- **Figure 1’s excerpt** is 140.0-160.0 s of "World of Fantasy (Beat
   Doctor remix)" by Psychadelik Pedestrian, position 4 of "Toucan Music
   presents 2010" (release page https://www.toucanmusic.com/releases/tou272;
   file SHA-256 `ad745169...`), licensed CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). The page's attribution:
+  (https://creativecommons.org/licenses/by/4.0/). The release page credits it as follows.
   "2010 Remixes : Part 3 by Psychadelik Pedestrian is licensed under a
   Creative Commons Attribution 4.0 International License." The same
-  credit is inside `fig1-speed/reference.json` (`made.credit`). Why this
-  excerpt: `docs/brief-147.md`, D1.
-- **Figure 2** indexes the 21 files of "Toucan Music presents 2010" (its 18
-  tracks and the three second files of positions 2, 13 and 15) and plays
-  20 s of two of them between passages of two "Break the Mixter" volume 1
-  tracks that are not indexed. Only data is exported; no audio of these
-  files is shipped. Licences as the pages state them (0820): position 4
-  CC BY 4.0; position 2 CC BY-NC 4.0; position 2's second file, linked
-  from the mix page, CC BY-NC 3.0 Unported by the mix page's notice (the
-  manifest's normalised column says 4.0; the page's words are quoted in
-  the manifest); the surroundings CC BY-NC 3.0. Each play file carries
-  these credits (`credits`).
-- **Figure 3** is computed from session 138's saved reports of the private
-  collection: it holds rates and counts only, no file names.
-- **Figure 4** is the first development mix, Stakka & Skynet's Knowledge
-  Magazine mix (2000), searched against the corpus library (265 files).
-  On 2026-12-20 the user allowed this one mix's title, its tracklist and
-  gunfinger's output on it to appear on the website, as the README shows
-  them. The data names only the library files with a detection in the
-  mix, by their tags; every other file of the library is a number. No
-  audio of the mix or of its tracks is exported or published: it is
-  commercial music. No other private recording is named anywhere here.
+  credit is inside `fig1-speed/reference.json` (`made.credit`). For the selection criteria see `docs/brief-147.md`, D1.
+- **Figure 2.** The index covers 18 tracks from "Toucan Music presents
+  2010" and a second file for positions 2, 13 and 15, making 21 files.
+  Each test places 20 seconds of a target between passages from two
+  unindexed tracks on "Break the Mixter" volume 1. We export the
+  measurements and credits (`credits`), without the test audio.
+  The source pages list CC BY 4.0 for position 4, CC BY-NC 4.0 for
+  position 2 and CC BY-NC 3.0 for the surrounding tracks. For the
+  second file at position 2, the mix page linking to it states
+  CC BY-NC 3.0 Unported. The manifest quotes that notice, though
+  its normalised column says 4.0.
+- **Figure 3.** We calculated rates and counts from saved searches
+  of the private collection in session 138. The file contains no names.
+- **Figure 4.** We searched Stakka & Skynet’s *Knowledge Magazine*
+  mix (2000) against 265 files. The permission of 20 December 2026
+  covers this mix’s title, tracklist and search output on the site.
+  We use tags for files that matched and numbers for the rest. We
+  supply no audio from the set or the records in it.
 
 ## The audio excerpt
 

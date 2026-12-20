@@ -2088,3 +2088,11 @@ status. See `docs/brief-159.md` and `docs/website.md`.
 The third draft, findings and open questions use the same frozen results.
 The source audit and numerical checks are in `docs/publication/paper/check.md`,
 section 6. The website remains a local draft. No release decision changed.
+
+## 2026-12-20: session 161, documentation and website copy
+
+The [README](../README.md) leads to a first run and the [CLI guide](cli.md).
+[AGENTS.md](../AGENTS.md) now leads to a single set of instructions,
+a [reading guide](reading.md) and the [evaluation protocol](evaluation.md).
+The site follows one record through the search. No change to detection,
+scoring, release decisions or access. See [the handoff](session-notes.md#session-161).

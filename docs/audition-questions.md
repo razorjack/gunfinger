@@ -1,257 +1,254 @@
-# Question files for `gunfinger-eval audition`
+# Listening by ear
 
-The listening tool (ADR 0016) plays and draws what a question file says.
-This is the reference for the format, field by field. The Rust types are
-in `crates/gunfinger-eval/src/audition/schema.rs`; `schema::check` enforces
-every rule written here, and the server and the producers run it before
-using a file.
+A pair of files can line up perfectly through one passage and be
+different records. `gunfinger-eval audition` lets the listener switch
+between them at the same instant, then listen past the point where they
+part. Answers supply evaluation truth. Nothing in the product reads them
+([ADR 0016](adr/0016-listening-tool.md), [ADR 0017](adr/0017-fire-and-forget.md)).
+
+**Only the listener answers.** Agents must never answer, undo an answer
+or use real logs for a check. `pair-review` is the older terminal player
+for a listening pack. Its S and D keys also write verdicts.
+
+## Checking a change
+
+Read [the module map](../crates/gunfinger-eval/src/audition.rs) and
+[page sources and tests](../crates/gunfinger-eval/src/audition/web/).
+The page is embedded with `include_str!`. Rebuild after edits. It needs
+no Node, build step or new crate. Run the tests from the root in a
+session with access to the repository test fixtures.
+
+```sh
+cargo test -p gunfinger-eval audition
+node --test crates/gunfinger-eval/src/audition/web/tests/*.test.mjs
+```
+
+The Rust tests use a real loopback socket and FFmpeg tones. The JS tests
+use Node 22.7 or newer and a fake AudioContext, including playback under
+held keys. They need no npm packages.
+
+For a manual check use one explicit fixture with local test audio.
+In a session allowed to read verdicts, **copy the verdicts first**.
+Use a fresh scratch directory for both files and caches.
+
+```sh
+d=$(mktemp -d "${scratch:?}/listen.XXXXXX")
+cp docs/pair-verdicts.txt "$d/pair-verdicts.txt"
+cargo run -p gunfinger-eval -- --work "$d" --verdicts "$d/pair-verdicts.txt" \
+  audition --answers "$d/answers.jsonl" --no-open "${fixture:?}"
+```
+
+Open the printed loopback address. Focus the page by clicking its title.
+Inspect `window.audition.snapshot()` for the queue, position, lanes and
+sources, `window.audition.open(id)` for a specific question and
+`window.audition.player()` for the player. Keep credentials and absolute
+paths out of reports. Check that the real verdicts have no diff and
+the real answers are untouched.
 
 ## Where the files are
 
-| What | Default | Option |
+`--work` defaults to `work`. Without explicit files, `audition` loads
+every `*.json` in its `audition/questions/` in name order. Under the same
+work directory, `audition/envelopes/` caches waveforms and
+`audition/answers.jsonl` is the default log. `--answers` follows
+`audition`. The independent `--verdicts` option precedes it and defaults
+to `docs/pair-verdicts.txt`.
+
+Each `gunfinger-eval questions` producer accepts `--out FILE`. For
+`second-library/` names set `--second-library-root` to the actual mount.
+The default assumes the Mac's path.
+
+| After `questions` | Output in the questions directory | Evidence for the listener |
 |---|---|---|
-| Question files | every `*.json` in `work/audition/questions/`, in name order | `audition FILE...` |
-| Answer log | `work/audition/answers.jsonl` | `audition --answers FILE` |
-| Pair verdicts | `docs/pair-verdicts.txt` | `gunfinger-eval --verdicts FILE audition` |
-| Envelope cache | `work/audition/envelopes/` | follows `--work` |
+| `pack` | `01-pack.json` | Pairs in the pack README's order. `--pack` selects a pack, `--plan` adds context and repeated `--pair-report` supplies precise alignments and extra lanes. |
+| `folders PLAN.toml` | `02-folders.json` | Adjacent ends and starts in file name order. Distinguish a mixed CD from short crossfades and separate tracks. |
+| `detections REPORT.json` | `03-detections-<stem>.json` | A saved CLI JSON report naming the library. One question per play, with up to 30 s of the searched mix on either side. Track segments take priority by strength. |
+| `shared PAIRS.json` | `04-shared-<stem>.json` | Two different recordings. Follow every alignment of the strongest audio search in a `pair` report, including weak ones. Stops less than half a second apart merge. |
+| `parts REPORT...` | `06-parts-<first stem>.json` | Does the file change records? Hear each part's alignment beyond the shaded interval. Use the strongest file per cluster, up to eight, in file order. `--files LIST` selects and orders candidates. |
+| `breaks PICKS.json` | `07-breaks-<stem>.json` | Does the holder contain the queried break, loop or sample? The query has up to ten seconds of context on each side. |
 
-Producers write question files:
+Only pack pairs write verdicts. The user decides whether to exclude
+anything from a library.
 
-```sh
-gunfinger-eval questions pack       # work/audition/questions/01-pack.json
-gunfinger-eval questions folders PLAN.toml   # 02-folders.json
-gunfinger-eval questions detections REPORT.json   # 03-detections-<report stem>.json
-gunfinger-eval questions shared PAIRS.json   # 04-shared-<report stem>.json
-gunfinger-eval questions parts PARTS.json... [--files LIST]   # 06-parts-<first report stem>.json
-gunfinger-eval questions breaks PICKS.json   # 07-breaks-<picks stem>.json
+A pack plan can override the default text for one item and add a lane.
+
+```toml
+default_text = "Are these the same recording?"
+[[item]]
+number = 2
+text = "Does B leave out a passage of A?"
+extra_lanes = [{ name = "C", file = "another-rip.wav" }]
 ```
 
-`questions detections` reads a saved `gunfinger identify -f json` report
-that names its library (not a `--store-only` search): one question per
-play, the mix from 30 s before the play to 30 s after (within the part
-searched) as the reference lane, the play's file placed by its
-segments, the strongest segment first (`placement::tile`).
+A folder plan names absolute directories. `excerpt_seconds` defaults to
+20. The prefix and note are optional.
 
-`questions shared` reads a `pair` report and asks of each pair whether
-two different recordings share material where they line up (a break, a
-loop or a sample) or the match is chance: A whole as the reference lane,
-B placed by every alignment of the strongest search of the audio,
-strongest first, also those below the hits of a possible play; at each
-alignment a span, a `listen` marker where it starts and an `edge` marker
-where it ends (markers less than 0.5 s apart joined). Answers (`shared`,
-`chance`, `unsure`) go to the answer log only.
+```toml
+excerpt_seconds = 15
+[[folder]]
+title = "Disc two"
+path = "/music/release"
+name_prefix = "2"
+note = "Listen across the track boundaries."
+```
 
-`questions parts` reads `parts` reports (`gunfinger-eval parts`, files
-whose start or end lines up with a recording other than the rest) and
-asks of each candidate whether the file is one recording throughout or
-changes record: the file whole as the reference lane A, then one lane per
-recording of its edge parts and second parts (the strongest file of each
-duplicate cluster, at most eight, in file order), each placed by its
-part's single alignment over the whole timeline, so that it plays before
-and after the part too; at each part a span, a `listen` marker where it
-starts lining up and an `edge` marker where it stops. Without `--files`
-it asks every candidate worth the ear, in the reports' order; `--files`
-names the candidates to ask, in order. Answers (`one`, `several`,
-`unsure`) go to the answer log only; the user writes any ignore entry.
-
-`questions breaks` (session 86) reads a list of holders picked from
-`break-search` reports and asks of each whether it plays the same passage
-as the query's span (the same break, loop or sample) or the match is
-chance. A pick names the query (`query`, `file`, `file_seconds`,
-`start_seconds`, `end_seconds`), the holder (`holder`, `holder_seconds`)
-and the search's alignment (`query_start_seconds`, `query_end_seconds`,
-`found_start_seconds`, `found_end_seconds`, `hits`, `playback`:
-`turntable` or `key-locked`), with `why` it was picked (such as its
-rank); unknown fields are refused. A is the query file from 10 s before
-the span to 10 s after, the reference lane; B is the holder placed by
-the alignment, its speed taken from the two spans (a key-locked holder
-then plays with its pitch moved too, which a detail line says). The
-question shades the span and puts a `listen` marker at its start. Answers (`same`, `chance`,
-`unsure`) go to the answer log only. Example pick:
+A break pick comes from a `break-search` report. The file is an array.
+`playback` accepts `turntable` or `key-locked`. The two aligned spans
+determine playback speed. Even for a key-locked match the player changes
+pitch with tempo.
 
 ```json
-{"query": "special-branch-250", "file": "second-library/ufo/special_branch.mp3",
- "file_seconds": 400.0, "start_seconds": 250.0, "end_seconds": 270.0,
- "holder": "Ray Keith - Dark Soldier.mp3", "holder_seconds": 420.0,
- "query_start_seconds": 251.0, "query_end_seconds": 269.0,
- "found_start_seconds": 316.0, "found_end_seconds": 334.9,
- "hits": 74, "playback": "turntable", "why": "rank 1 of 204"}
+[{"query":"intro","file":"a.wav","file_seconds":400,
+  "start_seconds":250,"end_seconds":270,"holder":"b.wav","holder_seconds":420,
+  "query_start_seconds":251,"query_end_seconds":269,
+  "found_start_seconds":316,"found_end_seconds":334.9,
+  "hits":74,"playback":"turntable","why":"first by hits"}]
 ```
 
 ## The file
 
-```json
-{
-  "schema_version": 1,
-  "title": "Listening pack",
-  "made_by": "gunfinger-eval questions pack",
-  "questions": [ ... ]
-}
-```
-
-| Field | Type | Meaning |
-|---|---|---|
-| `schema_version` | integer | `1`. Any other value is refused. |
-| `title` | string | A heading for this file's questions in the page's queue. |
-| `made_by` | string | The command that wrote the file, for the next agent. |
-| `questions` | array | The questions, in the order the queue lists them. |
+[Schema version 1](../crates/gunfinger-eval/src/audition/schema.rs)
+uses a JSON object with integer `schema_version` equal to 1, strings
+`title` (queue heading) and `made_by` (producer command), and an ordered
+`questions` array. The typed reader rejects unknown fields. Run
+`schema::check` in producers and server. The server checks uniqueness
+across files too. [Examples](#examples) include one complete file and
+individual questions.
 
 ## A question
 
-| Field | Type | Meaning |
-|---|---|---|
-| `id` | string | `<kind>-<16 hex digits>`: `QuestionId::derive(kind, parts)`, FNV-1a 64 over the kind and the sorted parts. The parts are the question's `files`, plus a distinguishing part where one kind can ask twice about the same files (a detection's start second). Making the questions again gives the same ids, so answers stay attached. Unique across the loaded files. |
-| `kind` | string | Lowercase letters and hyphens: `pair`, `folder`, `detection`, `shared`, `parts`. Shown in the queue and written to the log; the page does nothing else with it. |
-| `title` | string | One line for the queue. |
-| `text` | string | The question, as the listener reads it. |
-| `details` | array of strings | Evidence lines shown under the text (coverage, hits, what the markers mean). May be empty. |
-| `files` | array of strings | The files the answer is about, as the harness names them: corpus library paths, `second-library/<path>` for the NAS library, absolute paths otherwise. Written to the answer log. At least one. |
-| `timeline` | object | The time axis every lane, marker and span is placed on (below). |
-| `lanes` | array | One to nine lanes; keys `1` to `9` switch between them. |
-| `markers` | array | Moments to jump to with Up and Down. May be empty. |
-| `spans` | array | Shaded stretches of some lanes, such as where two files align. May be empty. |
-| `choices` | array | The answers, each with its key. At least one. |
-| `effect` | object | Where an answer is written besides the log (below). |
+| Field | Contract |
+|---|---|
+| `id`, `kind` | Strings. The id starts with the kind and a hyphen, followed by 16 hex digits. Kinds use lowercase ASCII letters and hyphens. Current kinds are `pair`, `folder`, `detection`, `shared`, `parts` and `break`. |
+| `title`, `text`, `details` | Queue label, question and optional array of evidence lines |
+| `files` | Nonempty array of names for the answer log, relative to the corpus library, prefixed with `second-library/` or absolute for other files |
+| `timeline`, `lanes` | One clock, one to nine lanes. Indices in JSON start at zero. |
+| `markers`, `spans` | Optional arrays of stops and shaded intervals |
+| `choices`, `effect` | At least one choice and an explicit destination for the answer |
 
-### `timeline`
+Use `QuestionId::derive(kind, parts)`. It hashes the kind and sorted
+parts, each NUL-terminated, with FNV-1a 64. Validation checks shape and
+uniqueness. The producer owns identity. For pairs it uses both names,
+for parts the candidate alone, for a detection both names and a start
+second, and for a break both names and the query span to two decimals.
+Changing the inputs or their formatting can orphan existing answers.
 
-| Field | Type | Meaning |
-|---|---|---|
-| `start`, `end` | seconds | The span the page shows and plays; `start < end`. |
-| `reference` | lane index, optional | The lane whose own file time the timeline is. Its pieces must have `offset` 0 and `speed` 1, so the page labels the playhead with that lane's time. Absent when the timeline is a sequence of excerpts. |
+### Timeline and lanes
 
-### A lane
+`timeline.start` and `end` are finite seconds with `start < end`.
+An optional `reference` is the index of the lane supplying the clock.
+All its pieces have offset 0 and speed 1, with no alternate placement.
+A sequence of excerpts can omit the reference.
 
-| Field | Type | Meaning |
-|---|---|---|
-| `name` | string | A short label: `A`, `B`, `original`, `CD`. |
-| `pieces` | array | What the lane plays where. In timeline order, not overlapping, inside the timeline. Gaps are silent. For a lane placed by alignments: every alignment it follows. |
-| `main` | array of pieces, optional | The lane at its main alignment (the one with the most hits) over the whole timeline, clipped to the file: one offset and speed. Under the rules of `pieces`. |
-| `from_start` | array of pieces, optional | The lane's file from its start at the timeline's start, at the main alignment's speed, clipped to the file: no offset. Under the rules of `pieces`. |
-
-`main` and `from_start` are the lane's other placements (below); the
-reference lane has neither. Files without them load as before.
+Each lane has a `name` and a nonempty `pieces` array. Optional `main`
+and `from_start` arrays obey the same rules. Pieces run forward in
+timeline order, inside the timeline, with no overlap. Gaps are silent.
 
 ### A piece: the placement rule
 
-A piece places a span of one file on the timeline:
+For timeline time `t` in `[start, end)`, use
 
 ```text
-file time = offset + speed × t        for timeline time t in [start, end)
+file time = offset + speed × t
 ```
 
-| Field | Type | Meaning |
-|---|---|---|
-| `file` | absolute path | The audio file. The server serves only files named here. |
-| `start`, `end` | seconds | The piece's span on the timeline. |
-| `offset` | seconds | File time at timeline time 0. |
-| `speed` | number | File seconds per timeline second, 0.5 to 2. With speed matching on, the page plays the piece at `playbackRate = speed` (pitch and tempo together), so it keeps the timeline's clock. |
-| `label` | string, optional | What the piece is ("alignment 2", "track 3, last 20 s"), shown with the lane. |
-
-A pair aligned as `B time = offset + speed × A time` (the `pair` report's
-alignments) is a lane B piece with that `offset` and `speed` on A's
-timeline. A folder excerpt of track 3 from 361.1 s, at timeline 40 s, has
-`offset` 321.1 and `speed` 1. Producers compute pieces with
-`audition::placement` (tiling several alignments, clipping to the file's
-length); the page evaluates only the formula above, in `timeline.js`.
-A lane follows only alignments with at least the 60 hits of a possible
-play (`placement::followed`). A `pair` search also lists weaker ones,
-chance alignments and repeats of a section minutes away, and following
-one starts the lane in the wrong place: 8 hits once put lane B of a pack
-item 3:50 into its file for the first 33 s of A.
+A piece names an absolute `file`, numeric `start`, `end`, `offset` and
+`speed`, and an optional `label`. All numbers are finite. Speed is
+0.5 to 2 file seconds per timeline second. A file start more than
+1 ms before zero fails validation. Producers must clip to file length.
+For example, to start at file second 361.1 when the timeline reads 40
+at speed 1, use offset 321.1. Compute placements in `audition::placement`.
+Only `timeline.js` evaluates the rule on the page.
 
 ### Other placements: the `O` key
 
-Following every alignment can also mislead. Where the main alignment
-ends, the strongest other alignment covering the next stretch takes
-over, and it can be a section repeated minutes away: in session 40's
-pack, lane B of two rips of one recording (Dead Air, Alien Girl, both
-judged `same`) played its section from minutes earlier against the
-last minute or two of A. So `placement::aligned_lane` gives a lane
-placed by alignments two other placements, `main` and `from_start`, and
-the page's `O` key (or the button beside the transport line) goes from
-`pieces` to `main` to `from_start` and back, passing over a placement no
-lane of the question has:
+Start with speed matching on and `pieces` selected. Where alignments
+overlap, the strongest wins. Between matches the previous placement
+continues so the listener can hear the files diverge. In a pack,
+`placement::followed` discards alignments below 60 hits. The shared
+passage producer deliberately keeps weak alignments.
 
-| Placement | What the aligned lanes play |
-|---|---|
-| `pieces` (the default) | every alignment, as the producer tiled them |
-| `main` | the main alignment's offset and speed throughout, so two rips of one recording play the same moment end to end |
-| `from_start` | the file from its start at the main alignment's speed |
+A repeated section can move playback minutes away. Press O to keep
+the main alignment throughout (`main`), then start each file at the
+timeline's beginning at its main speed (`from_start`), then return to
+`pieces`. Unavailable modes are skipped. Lanes without that placement
+keep their pieces. Markers, shading, reference time and answer identity
+stay fixed.
 
-Lanes without the placement keep their pieces; the reference lane plays
-its own time in every placement, so the playhead's time does not move.
-Every question opens with `pieces`, as it opens with speed matching on.
-The placement in force shows on the button, in each re-placed lane's
-label and in its info line (the piece's offset, speed and label);
-markers and shading still show the alignments. An answer's record is
-the same in every placement. `questions pack` writes both for lane B and
-the plan's extra lanes, `questions shared` for lane B, `questions parts`
-for every lane after A; `questions detections` and `questions folders`
-write neither, nor `questions pack` for a lane B with no alignment to
-follow.
+Space toggles playback. Digits switch lanes and Tab returns to the
+previous one. B plays both, M toggles speed matching and L loops eight
+seconds. Left and Right seek five seconds or thirty with Shift.
+Up and Down start two seconds before the previous or next stop.
+J and K move to the next and previous questions. Press ? for help.
 
-### A marker
+### Markers, spans and choices
 
-| Field | Type | Meaning |
-|---|---|---|
-| `at` | seconds | Inside the timeline. |
-| `label` | string | Shown on hover and in the readout when the playhead reaches it. |
-| `kind` | `listen`, `edge` or `join` | `listen`: a moment worth hearing (a clip's moment, a CD's track boundary, a detection's start). `edge`: where lanes start or stop lining up. `join`: where a lane goes on in another file or another place of its file. Drawn in three colours. Up and Down stop at `listen` and `edge` markers and pass over `join` markers; a click takes any of them. |
-
-### A span
-
-| Field | Type | Meaning |
-|---|---|---|
-| `start`, `end` | seconds | Inside the timeline, `start < end`. |
-| `lanes` | array of lane indices | The lanes shaded. |
-| `label` | string | Shown on hover. |
-
-### A choice
-
-| Field | Type | Meaning |
-|---|---|---|
-| `key` | one lowercase letter | The key that answers. Not a control key of the page: `b j k l m o z` (and Space, Tab, digits and arrows, which are not letters). Unique in the question. |
-| `label` | string | Shown in the legend. |
-| `value` | string | Written to the log, and what the effect acts on. Unique in the question. |
-
-### `effect`
-
-| `type` | Data | What an answer does |
-|---|---|---|
-| `log` | none | Appends to the answer log only. |
-| `pair_verdict` | `related`: array of two-file arrays | The question's `files` are exactly two, named as the verdicts file names them. `same` and `different` append `same\|different<TAB>a<TAB>b` to the verdicts file, as `pair-review` does, and the log; any other value (`unsure`) the log only. The question shows as answered when the verdicts file judges its pair or a `related` pair, in either order (the rule of `Verdicts::judges`, which `pair-review` uses). Then the same verdict again is logged without a second line, and any other answer, `unsure` included, is refused. The choices' values must be `same`, `different` and optionally `unsure`. |
-
-A new place to write answers is a new `Effect` variant in `schema.rs`
-and its code in `effects.rs`; that module's documentation lists what
-else assumes the verdicts file today.
+- A marker has `at` inside the timeline, a `label` and a `kind`.
+  Arrows stop at `listen` and `edge`. Click a `join` to seek to it.
+- A span has `start < end` within the timeline, a `label` and `lanes`
+  listing the indices to shade.
+- A choice has a `label`, a unique nonempty string `value` and a unique
+  lowercase ASCII letter `key`. Keep `schema::CONTROL_KEYS` equal to the
+  letters in `web/keys.js`. Reserve `b j k l m o z`. Only seeking and
+  marker navigation repeat when held.
 
 ## The answer log
 
-`work/audition/answers.jsonl`, one JSON object per line, appended on the
-listener's keypress only. A server holds the log's lock while it runs, so a
-second `audition` on the same log says so and exits; verdict lines are
-written under the verdicts file's lock (ADR 0016, "One writer").
+The effect `{"type":"log"}` writes only to the append-only JSON Lines
+log. For `pair_verdict`, name exactly two files and offer `same` and
+`different`, optionally `unsure`. The first two append a tab-separated
+verdict and the two names. An existing verdict on the pair or any
+two-name pair in optional `related`, in either order, takes precedence.
+Repeating it logs the answer without duplicating the verdict. A
+conflicting answer, including `unsure`, is refused.
 
-```json
-{"seq":1,"time":"2026-10-12T08:15:02Z","action":"answer","question":"pair-3f1c...","kind":"pair","title":"1. Cut join: ...","files":["second-library/a.opus","second-library/b.mp3"],"choice":"different","verdict_line":"different\tsecond-library/a.opus\tsecond-library/b.mp3\n"}
-{"seq":2,"time":"2026-10-12T08:16:40Z","action":"undo","undoes":1,"question":"pair-3f1c...","kind":"pair","title":"1. Cut join: ...","files":["second-library/a.opus","second-library/b.mp3"],"choice":"different","verdicts":"removed"}
-```
+Each record has `seq` (from 1), UTC `time`, `action`, `question` (id),
+`kind`, `title`, `files` and `choice` (value). An `answer` includes
+`verdict_line` only if it appended one. The effect happens first.
+If the log then fails, the verdict remains and undo cannot reach it.
 
-- `seq` counts the records from 1. `verdict_line` holds the exact bytes
-  an answer appended to the verdicts file (absent when it appended
-  nothing).
-- An `undo` names the answer it takes back (`undoes`) and says what
-  happened to its verdict line: `removed`, `left` (it was no longer the
-  file's whole last line) or `none`. `Z` takes back the latest answer
-  in force only if its question is loaded; otherwise it writes nothing
-  and names the question.
-- An answer writes its verdict line before its log record. If the
-  record cannot be written, the line stays without one and the page
-  says so; `Z` cannot take that line back.
-- A question's answer is its latest `answer` record that no `undo` took
-  back; a pair question judged in the verdicts file shows that verdict
-  first.
+Z appends an `undo` record with `undoes` naming the latest active answer's
+sequence number. If that question isn't loaded, nothing is written.
+The `verdicts` field records `none`, `removed` or `left`. Remove a verdict
+only if it is still the whole final line, byte for byte. The latest
+answer still in force supplies the displayed state unless a verdict
+takes precedence.
+
+A server serialises writes and locks the answer log for its lifetime.
+A second server on that log exits immediately. Both the server and
+`pair-review` check and write verdicts under the verdict file's lock.
+
+## What the page asks the server
+
+Listen only on `127.0.0.1`. Every route begins with `/<token>/` and
+requires the expected Host. POST requires JSON and, if present, an Origin
+matching the page. Match file names exactly against the loaded pieces
+before serving, decoding, describing or revealing anything. Pass explicit
+arguments to FFmpeg without a shell under `decode::watch`.
+
+| Request relative to the token | Result |
+|---|---|
+| GET the root, `index.html`, CSS or JS | Embedded assets from `web.rs` |
+| GET `api/session` | Queue, questions, states, window length and log and verdict paths |
+| GET `api/audio?file=PATH&window=K` | Zero-based 30 s window as 16-bit stereo WAV at 44.1 kHz. A 404 signals the end. On 503 the player waits and retries. |
+| GET `api/envelope?file=PATH` | Length and minimum, maximum and RMS per 50 ms bucket |
+| POST `api/answer` with `question` and `key` | Updated state and message. Bad key 400, contradiction 409, write failure 500. |
+| POST `api/undo` with `{}` | Undo result and message |
+| POST `api/reveal` with `file` | Finder selects the file on macOS (`open -R`). Linux opens its directory (`xdg-open`). Failure returns 500. |
+
+## Adding a question
+
+Write an `audition/<kind>.rs` producer that knows nothing of HTTP.
+Use `names::Libraries`, placement helpers and `Effect::Log`. Test with
+fixed lengths or `audio::tests::tone` and call `schema::check`. Add a
+`QuestionSource` variant and dispatch in `commands/listening.rs` with
+a numbered JSON output, then document the kind and an example here.
+The page handles data without branching on kind. Keep it that way.
+
+If a new destination is necessary, add an `Effect` variant and handle
+it in `effects.rs`. Follow that module's instructions for the answer
+book, record bytes and undo. Never shorten the verdict file to reverse
+an effect on another file.
 
 ## Examples
 
@@ -342,7 +339,7 @@ A detection (is it right?), the mix as the reference lane:
   "timeline": {"start": 693.0, "end": 900.0, "reference": 0},
   "lanes": [
     {"name": "mix", "pieces": [{"file": "/Users/me/mixes/mix.mp3", "start": 693.0, "end": 900.0, "offset": 0.0, "speed": 1.0}]},
-    {"name": "track", "pieces": [{"file": "/Volumes/nas/music/label/Artist - Title.opus", "start": 693.0, "end": 900.0, "offset": -770.4, "speed": 1.066, "label": "segment 1"}]}
+    {"name": "track", "pieces": [{"file": "/Volumes/nas/music/label/Artist - Title.opus", "start": 723.0, "end": 900.0, "offset": -770.4, "speed": 1.066, "label": "segment 1"}]}
   ],
   "markers": [
     {"at": 723.0, "label": "the play starts", "kind": "listen"},
@@ -360,7 +357,7 @@ A detection (is it right?), the mix as the reference lane:
 
 Shared material (two different recordings), A as the reference lane and
 B following each alignment (`questions shared` also writes lane B's
-`main` and `from_start`, left out here; see the pair example):
+`main` and `from_start`, left out here, see the pair example):
 
 ```json
 {
@@ -420,30 +417,3 @@ alignment until the record ends:
   "effect": {"type": "log"}
 }
 ```
-
-## What the page asks the server
-
-All paths start with `/<token>/`; `api/` routes answer JSON unless noted.
-
-| Request | Answer |
-|---|---|
-| `GET /` | the page; `GET <name>.js` and `<name>.css` its embedded files |
-| `GET api/session` | the loaded files' titles, every question with its state, the window length, the paths of the answer log and the verdicts file |
-| `GET api/audio?file=PATH&window=K` | `audio/wav`: window `K` (30 s) of a listed file, 16-bit stereo, 44.1 kHz; `404` past the file's end, `503` when it cannot be decoded now (the page tries again every 3 s and waits) |
-| `GET api/envelope?file=PATH` | a listed file's waveform: per 50 ms bucket the minimum, the maximum and the RMS level (each scaled to -127..127), and its length |
-| `POST api/answer` `{"question": ID, "key": K}` | the question's new state and a message, or `409` with the reason |
-| `POST api/undo` | what was undone and a message |
-| `POST api/reveal` `{"file": PATH}` | shows a listed file in the file manager: on macOS the Finder selects it (`open -R FILE`), on Linux `xdg-open FOLDER` opens its folder (ADR 0020); `500` names the command when it fails |
-
-## What a window costs
-
-Measured in session 14 (see `docs/status.md`). The server answers a 30 s
-window (the WAV is 5.3 MB: 30 s × 44,100 × 2 channels × 2 bytes) in
-0.06-0.11 s: a NAS mp3 0.07 s, a NAS opus 0.11 s, a local m4a 0.06 s
-(FFmpeg alone took 0.09-0.23 s on a first try during the design). In the
-page a window costs 70-105 ms to fetch and 10 ms to decode; its buffer
-is 10.6 MB (32-bit floats). The page keeps at most 24 windows (about
-250 MB; a folder question reached 242 MB) and evicts the least recently
-used one that the moment being played does not need. After a far jump,
-the first sound waited about a second in the page checks while the
-windows loaded.

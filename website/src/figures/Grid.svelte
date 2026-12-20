@@ -83,13 +83,13 @@
   };
 </script>
 
-<Frame title="The same 20 seconds, moved across the windows" source="engine">
+<Frame title="One play, two ways to count" source="engine">
   {#if data && phase}
     <svg
       viewBox="0 0 {width} 222"
       class={{ narrow }}
       role="img"
-      aria-label={`A 40 second query with a play of 20 seconds from ${phase.from} to ${phase.to} seconds. ${moved ? "Windows moved by 5 seconds" : "Windows at 0, 10, 20 and 30 seconds"}: ${windows
+      aria-label={`In this 40-second mix the track plays for 20 seconds, from ${phase.from} to ${phase.to} seconds. ${moved ? "Windows moved by 5 seconds" : "Windows at 0, 10, 20 and 30 seconds"}: ${windows
         .filter((w) => w.hits >= 3)
         .map((w) => `${w.hits} hits from ${w.start} s`)
         .join(", ")}. ${confident ? "Confident." : "Not confident."}`}
@@ -107,7 +107,7 @@
         {narrow ? "the track" : "the track, 20 s"}
       </text>
       <text x={x(0) + 6} y="14" class="label">
-        {narrow ? "40 s of a mix" : "a 40 s stretch of a mix: other music before and after"}
+        {narrow ? "40 s of a mix" : "40 s of music with the middle track highlighted"}
       </text>
       <!-- matching hits by half second -->
       {#each density as hits, bin (bin)}
@@ -178,12 +178,12 @@
       </div>
     </div>
   {:else}
-    <p class="readout">Loading the play's data.</p>
+    <p class="readout">Loading the window counts…</p>
   {/if}
   {#snippet caption()}
-    Start at 10.0 or 10.5 s. More than 600 hits fall in just two windows. Choose “Moved by 5 s” and
-    the same hits fill three. For this test we cut 20 s of the excerpt's track at −3% between two
-    other tracks and searched the 21 files of a public label mix.
+    We put 20 seconds of this track between two others, slowed the middle track by 3% and searched
+    21 files from a public label mix. The slider changes when the track starts. The buttons move the
+    windows used to count the hits.
     {#if data}
       Tracks:
       {#each data.credits as credit, index (credit.page)}

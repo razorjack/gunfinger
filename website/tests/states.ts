@@ -26,11 +26,11 @@ export const PAGE = "/how-it-works/";
 
 export const figures: FigureStates[] = [
   {
-    title: "Twenty seconds of music, twice",
+    title: "The beat in two pictures",
     states: [
       {
         name: "heard-by-gunfinger",
-        steps: [{ press: "As gunfinger hears it" }],
+        steps: [{ press: "8 kHz mono" }],
         redrawsOnly: true,
       },
       { name: "moved", steps: [{ slide: 0, to: 0.6 }] },
@@ -44,14 +44,14 @@ export const figures: FigureStates[] = [
     ],
   },
   {
-    title: "One column of the picture",
+    title: "Building one column",
     states: [
       { name: "later-column", steps: [{ slide: 0, to: 0.7 }] },
       { name: "sliding", steps: [{ press: "Slide the window" }], shows: "Stop" },
     ],
   },
   {
-    title: "Keep the peaks, drop the rest",
+    title: "Finding the loudest point in a box",
     states: [
       { name: "all-20-seconds", steps: [{ press: "All 20 seconds" }], redrawsOnly: true },
       { name: "picture-faded", steps: [{ slide: 0, to: 0 }], redrawsOnly: true },
@@ -61,7 +61,7 @@ export const figures: FigureStates[] = [
     ],
   },
   {
-    title: "Damage the sound",
+    title: "Change the sound",
     states: [
       { name: "loud-noise", steps: [{ slide: 0, to: 0.85 }] },
       { name: "bass-cut", steps: [{ press: "Bass cut" }] },
@@ -79,14 +79,14 @@ export const figures: FigureStates[] = [
     ],
   },
   {
-    title: "From two peaks to one number",
+    title: "Two peaks, one hash",
     states: [
       { name: "another-anchor", steps: [{ press: "Next peak", times: 6 }] },
       { name: "stepping", steps: [{ press: "Step through the peaks" }], shows: "Stop" },
     ],
   },
   {
-    title: "Ten seconds of a real mix",
+    title: "Ten seconds of the mix",
     states: [
       { name: "whole-track", steps: [{ press: "Whole track" }], redrawsOnly: true },
       { name: "another-file", steps: [{ choose: 3 }] },
@@ -94,7 +94,7 @@ export const figures: FigureStates[] = [
     ],
   },
   {
-    title: "Change the speed and climb the ladder",
+    title: "Which speed gives the most hits?",
     states: [
       { name: "faster", steps: [{ slide: 0, to: 0.8 }] },
       { name: "key-lock", steps: [{ press: "Key lock" }, { slide: 0, to: 0.25 }] },
@@ -108,7 +108,7 @@ export const figures: FigureStates[] = [
     ],
   },
   {
-    title: "The same 20 seconds",
+    title: "One play, two ways to count",
     states: [
       { name: "windows-moved", steps: [{ press: "Moved by 5 s" }] },
       { name: "play-at-the-start", steps: [{ slide: 0, to: 0 }] },

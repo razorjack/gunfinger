@@ -10,7 +10,7 @@ const { headings } = Astro.props;
 const entries = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
-<nav class="contents" aria-label="Contents">
+<nav class="contents" aria-label="Article sections">
   <p class="eyebrow">Contents</p>
   <ol>
     {entries.map((heading) => (

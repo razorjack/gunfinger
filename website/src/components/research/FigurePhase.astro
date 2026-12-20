@@ -28,7 +28,7 @@ const y = (share: number) => plot.bottom - ((share + 0.03) / 1.06) * (plot.botto
 const n = (value: number) => value.toFixed(2);
 const shareTicks = ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"];
 const seconds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-const xLabel = "play start within the first grid's 10 s window (1 s bins)";
+const xLabel = "start in the original window (1 s bins)";
 const sources = [figureSources.fresh, figureSources.public].map((path) => ({
   path,
   href: repositoryLink(path),
@@ -36,7 +36,7 @@ const sources = [figureSources.fresh, figureSources.public].map((path) => ({
 ---
 
 <FigureFrame id="figure-1" caption={caption} sources={sources}>
-  <ul class="rfig-legend" slot="legend" aria-label="The rules">
+  <ul class="rfig-legend" slot="legend" aria-label="Decision rules and hit thresholds">
     {phaseRules.map((rule) => (
       <li>
         <svg
@@ -60,14 +60,14 @@ const sources = [figureSources.fresh, figureSources.public].map((path) => ({
         <p class="panel-title">
           {panel.title}: {panel.seconds} s plays{" "}
           <span class="muted">
-            ({panel.playsPerSecond[0]}-{panel.playsPerSecond[1]} plays per second of phase)
+            ({panel.playsPerSecond[0]}-{panel.playsPerSecond[1]} plays per bin)
           </span>
         </p>
         <p class="axis">share of plays found</p>
         <svg
           viewBox={`0 0 ${width} ${height}`}
           role="img"
-          aria-label={`${panel.title}, plays of ${panel.seconds} s: the share of plays found under each of the four rules, against the play's start within the first grid's 10 s window. The values are in the table below the figure.`}
+          aria-label={`${panel.title}, plays of ${panel.seconds} s. Each line shows the share found as the start moves through a ten-second window. Expand the table for counts by rule and start time.`}
         >
           {shareTicks.map((tick) => (
             <>
@@ -135,7 +135,12 @@ const sources = [figureSources.fresh, figureSources.public].map((path) => ({
 
   <div class="rfig-tables" slot="values">
     {panels.map((panel) => (
-      <div class="table" tabindex="0" role="group" aria-label="Table">
+      <div
+        class="table"
+        tabindex="0"
+        role="group"
+        aria-label={`${panel.title}, ${panel.seconds} s plays by start time`}
+      >
         <table>
           <caption>
             {panel.title}: {panel.seconds} s plays found

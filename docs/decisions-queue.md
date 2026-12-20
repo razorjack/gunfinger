@@ -287,18 +287,8 @@ evidence of sessions 27-155 and every earlier recommendation, is in
   still needs a download by browser (`docs/references.md`, "Datasets").
 - **The Planet Dust (DC Breaks Remix) cut** stays "unsure" from the
   2026-10-30 listening.
-- **`AGENTS.md`'s development sets** (session 76). "Evaluation rules"
-  names `stakka-skynet-knowledge` and `razorjack-2003-03-29` as the
-  development sets; `nocny-trans-vertical-2002-08-23` has been the third
-  since session 18 (experiment 0100; `CLAUDE.md`, the roadmap's "More
-  development mixes"). Should the rule name all three?
-- **What `AGENTS.md` says `docs/status.md` holds** (session 76). "Before
-  changing a decision" describes it as "current state, exact commands
-  and numbers"; since 2026-11-05 `docs/session-rules.md` keeps measured
-  results in the experiment files and one short entry per session in
-  the status file, and since session 76 its older entries are in
-  `docs/history/`. Should the reading order point at the experiments,
-  the roadmap's item lines and the newest handoff instead?
+- **Project instructions and reading order.** Resolved in session 161
+  (see Decided). The other questions in this item keep their status.
 
 ### 10. The band profile after its retest (since 2026-11-08)
 
@@ -942,6 +932,15 @@ evidence of sessions 27-155 and every earlier recommendation, is in
   questions of 0821 that bear on the release are answered.
 
 ## Decided
+
+- **2026-12-20. One project guide (session 161).** The user requested
+  new writing and organisation for the README, project and harness
+  instructions and website, and approved removing `CLAUDE.md` after
+  preserving its useful instructions. `AGENTS.md` is the entry point.
+  The evaluation guide names all three development mixes (0100). The
+  reading order now distinguishes the short status log from the handoff,
+  roadmap and experiment records. These resolve the two documentation
+  questions in item 9.
 
 - **2026-12-20: website design approved with two changes.** The home
   page shows the command and its complete output before the timeline,

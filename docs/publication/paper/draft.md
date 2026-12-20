@@ -6,34 +6,36 @@ and check.md for the claim map and the source audit. -->
 
 ## Abstract
 
-A landmark identifier can miss a track even when it has enough matching hits. Gunfinger searches 82 speed settings and requires 240 hits across at least 3 windows of 10 s. We varied the window boundaries while keeping the hits fixed. On short plays generated from UnmixDB, 69% of misses passed at some other placement. On new private recordings, shifting the decision by 5 s reproduced 98.5% of the plays recovered by a second search.
+A DJ can play enough of a track for a landmark identifier to find hundreds of matching hits and still leave the track unidentified. Gunfinger searches 82 speed settings and requires 240 hits across at least 3 windows of 10 s. We held the hits fixed and varied the boundaries of those windows. On short plays generated from UnmixDB, 69% of misses passed at some other placement. On new private recordings, a single additional placement, shifted by 5 s, recovered 98.5% of the plays gained by searching again.
 
-A rule pooling overlapping windows found about 22 percentage points more generated plays of 11 to 25 s than the second search. Both named a related version on the same number of calibration queries. That match does not establish equal risk. On 3,000 new recordings left out of the index, the pooled rule added a file beyond the default on 3 recordings and the second search on 2. Only 3 recordings distinguished them. An exploratory test at different thresholds exposed errors on short shared passages. We cannot yet rank the rules by error rate or estimate the gain in real mixes.
+Pooling overlapping windows increased recall by about 22 percentage points over a second search on generated plays of 11 to 25 s. We chose the thresholds to match one measure of error, the number of calibration queries on which each rule named a related version. The rules can still differ on other errors. On 3,000 new recordings omitted from the index, pooling added a file beyond the default on 3 recordings and searching again did so on 2. Only 3 recordings distinguished the rules. An exploratory test at different thresholds exposed errors on short shared passages. The evidence is insufficient to rank the rules by error rate or to estimate the gain in real mixes.
 
 <!-- src: 0794, 0795, 0851, 0790, 0905, 0921, 0931, design. 82 settings: design. 69%: 0851. 98.5%: 0795 (0.985 in 0794). 22 points: 0794 (-21.95). 3,000 and 3 against 2: 0921. -->
 
 ## 1. Introduction
 
-Suppose a track plays from second 2 to second 17 of a mix. Its audio falls in two windows if the boundaries are at 0, 10 and 20 s. Move the internal boundaries to 5 and 15 s and the same audio reaches three windows. A rule requiring support in three windows can therefore change its answer even if every matching hit stays in place.
+A track plays from second 2 to second 17 of a mix. With boundaries at 0, 10 and 20 s, the music falls in two windows. Put the internal boundaries at 5 and 15 s and it reaches three. An identifier that requires evidence in three windows can therefore change its decision without finding a single additional hit.
 
 <!-- src: 0790 (grid geometry) -->
 <!-- derived: 2+15 = 17 -->
 
-Gunfinger looks for recordings from a listener's own collection. A confident wrong name is costly because the listener may take the tracklist as it stands. A DJ may change speed with or without changing pitch, blend two tracks or play an edit that shares a passage with another version. In three private development mixes the default rule received credit for all 40 referenced tracklist positions. That exploratory score allows alternative files credited by the compared scans and a 60 s extension around each position. It tells us little about brief appearances. On generated plays of 15 to 25 s the same rule found 636 of 900.
+Gunfinger searches a listener’s collection for the records in a DJ mix. The listener may take the tracklist as it stands, so a confident wrong name is costly. A DJ can change speed with or without changing pitch, blend two records or play an edit that shares a passage with another version.
+
+In three private development mixes the default rule received credit at all 40 referenced positions. This exploratory score allows alternative files credited by the compared scans and extends each position by 60 s on either side. It gives little information about brief appearances. On generated plays of 15 to 25 s the same rule found 636 of 900.
 
 <!-- src: 0713, 0712 -->
 
-We ask two questions. How often can moving a boundary alone recover a miss? And if we relax the requirement for support across time, what errors might a comparison based on one count of related versions overlook? We use generated plays so that the start, duration and identity of the target are known independently of the search.
+We use generated plays to establish the target’s identity, start and duration independently of the search. First we ask how often moving a boundary alone can recover a miss. Then we ask what a single count of related versions might overlook when we compare rules that require different amounts of support over time.
 
 ## 2. Related work
 
 Wang [2003] hashes pairs of spectral peaks and looks for agreement in their time offsets. Six and Leman [2014, §2] use triplets of constant-Q event points and ratios of time differences to tolerate changes in speed. Six [2021, §2] describes changes to the transform and matching procedure. Sonnleitner and Widmer [2014] normalise the geometry of four peaks to build a hash. Their journal article [2016, §§IV-VI] describes fixed-radius neighbour search and verification of candidate matches.
 
-Windows can overlap at different stages. Fenet et al. [2011, §§3-4] vote over 12 successive overlapping analysis frames with a threshold of 6. Brenner et al. [2019] describe overlapping blocks for DJ mixes, including a 6 s example with 3 s overlap. Araz et al. [2026, Table 4] report exact-track top-1 hit rates of 92.7% with misalignment of up to half a hop and 99.9% at zero misalignment for Fish with 10 s database segments. Here we change the windows used to accept a retained alignment. This isolates a decision made after retrieval.
+Where a system places its windows matters at several stages. Fenet et al. [2011, §§3-4] vote over 12 successive overlapping analysis frames with a threshold of 6. Brenner et al. [2019] describe overlapping blocks for DJ mixes, including a 6 s example with 3 s overlap. Araz et al. [2026, Table 4] report exact-track top-1 hit rates of 92.7% with misalignment of up to half a hop and 99.9% at zero misalignment for Fish with 10 s database segments. Our fixed-hit comparison isolates the decision after retrieval. We change which windows support acceptance of a retained alignment.
 
 <!-- src: lit (Fenet, Brenner, Araz, Wang, Sonnleitner and Widmer) -->
 
-Sonnleitner, Arzt and Widmer [2016, Table 2] report Mixotic accuracies of 0.637 for Audfprint, 0.360 for Panako 1.4 and 0.876 for Qfp. Their unit is a second of audio with an available reference. Our main unit is a play. Sonnleitner [2017, p. 75] describes high-scoring false positives involving versions of the same song, including long electronic remixes. We therefore count related versions separately.
+Sonnleitner, Arzt and Widmer [2016, Table 2] report Mixotic accuracies of 0.637 for Audfprint, 0.360 for Panako 1.4 and 0.876 for Qfp. They score seconds of audio with an available reference. Our main analyses count plays. Sonnleitner [2017, p. 75] describes high-scoring false positives involving versions of the same song, including long electronic remixes. We therefore count related versions separately.
 
 Schwarz and Fourer [2018, §2] supply generated beat-synchronous mixes, source excerpts and placement labels in UnmixDB. We use the excerpts to make new queries and separately analyse their original mixes. Raveform [Kim et al. 2026, Figure 6] reports 342 fully identified mixes. A list of identified tracks alone cannot establish the audible limits of a brief play.
 
@@ -47,7 +49,9 @@ We analyse audio sampled at 8 kHz with a short-time Fourier transform (STFT), a 
 
 We search 41 speed ratios from 0.92 to 1.08 in steps of 0.4%, dividing the STFT window and hop by the assumed speed. This models pitch and tempo changing together. Another 41 settings model key-locked playback, where tempo changes and pitch stays fixed. The default searches all 82 settings.
 
-The first pass skips the most frequent hashes, whose lists of reference occurrences are longest. For a given file and speed, a hit predicts an offset equal to the reference frame minus the speed ratio times the query frame. Within a 10 s window, hits agreeing within 2 frames form a line. We link compatible lines across windows and fit the speed to the resulting chain. A second pass analyses each candidate at that speed using all posting lists. Within each window we keep the densest run of offset deviations within 2 frames. A window counts if it holds at least 3 such hits. The default **three-window rule** requires 240 counted hits in at least 3 counted windows. We call the fixed boundaries at multiples of 10 s of query time the *grid*.
+We divide query time into windows with boundaries at multiples of 10 s. We call this arrangement the *grid*. The first pass skips the most frequent hashes, which have the longest lists of reference occurrences. Each hit predicts an offset for a given file and speed. We subtract the query frame multiplied by the speed ratio from the reference frame. Within a 10 s window, hits whose offsets agree within 2 frames form a line.
+
+We link compatible lines across windows and fit the speed to the resulting chain. A second pass analyses each candidate at that speed using all posting lists. In each window we keep the densest run of offset deviations within 2 frames. A window counts if it holds at least 3 such hits. The default **three-window rule** requires 240 counted hits in at least 3 counted windows.
 
 <!-- src: adr-0029, adr-0001 (8 kHz, Hann 1024, hop 128; fan-out 2; 63 frames, 63 bins; 21 bits; 41 rungs 0.92 to 1.08, 0.4%; lines within 2 frames), adr-0008 (second pass; 240 in 3 windows), 0790 (counted hits: densest run within 2 frames, a window counting at 3), design (82 rungs) -->
 
@@ -57,7 +61,9 @@ In a registered ablation on 120 new recordings, searching only at the original s
 
 ### 3.2 Window rules compared
 
-Let H be the minimum hit count. Window counts are minima too. In both the second search and the shifted decision, the shifted grid includes the initial partial window from 0 to 5 s. The **second search** forms lines and fits candidates again with different window boundaries. It keeps a file if either search accepts it. The **shifted decision** keeps the first search's candidates, fitted speeds and timed hits. It recounts those hits on a shifted grid and accepts either decision independently. Only the **overlapping-window rule** pools windows from both grids, counting each hit once towards H.
+The three rules that move the boundaries differ in what they reuse. The **second search** forms lines and fits candidates again. Each search can accept the file on its own grid. The **shifted decision** keeps the original candidates, fitted speeds and timed hits. It counts the hits on each grid separately and accepts the file if either count passes. Both include the partial window from 0 to 5 s on the shifted grid.
+
+Only the **overlapping-window rule** combines support from both grids. A hit can support two windows but contributes only once to the total. In the table, H denotes the minimum number of hits. The window counts are also minima.
 
 | Rule | Accepts a file when | Searches |
 |---|---|--:|
@@ -82,11 +88,15 @@ The main panel has 400 new present and 200 new absent recordings. Each supplies 
 
 <!-- src: 0790, 0794 -->
 
-**Replay.** We saved timed hits for second-pass candidates with at least 40 hits within 24 frames of the fitted alignment. On each candidate's original grid we reproduced its hit count, window count and span in all 20,910 cases checked across the main panel and previously used absent queries. We cannot recover alignments suppressed before saving. To integrate over a uniform grid start, split one window period at every point where a boundary crosses a hit. Between crossings the decision is constant. Sum the lengths of the passing intervals and divide by the period.
+**Replay.** For second-pass candidates with at least 40 hits within 24 frames of the fitted alignment, we saved the hits and their times. Replaying each candidate on its original grid reproduced the hit count, window count and span in all 20,910 cases checked across the main panel and previously used absent queries. Alignments suppressed before saving are unavailable for replay.
+
+To average over a uniformly distributed grid start, consider one window period. Split it wherever a moving boundary crosses a hit. Between crossings the decision stays constant. The sum of the lengths of the passing intervals divided by the period gives the probability of acceptance.
 
 <!-- src: 0790, 0793, 0794 -->
 
-**Scoring.** We count confident matches only. Recall is the fraction of target plays found. An exact match names the recording or its cluster. Private scoring also credits files judged to carry the same title and tracks those credits separately. Each play counts once even if both grids pass. A known audible partner counts as neither the target nor a mistake. Among other files we distinguish relations verified by ear from unresolved matches. For the absent-recording margins we split unresolved matches by whether they share an artist or title key with the query. The engine comparison also uses measured shared passages. Its broader classification gives the same margins on these panels because no candidate in the additional class contributed. A missing name link cannot establish that the recordings are unrelated. We use the frozen cluster, title and listening labels throughout.
+**Scoring.** Recall is the fraction of target plays found confidently. A play counts once even if both grids pass. An exact match names the recording or its cluster. Private scoring also credits files judged to carry the same title and reports these credits separately. A known audible partner counts as neither the target nor a mistake. We keep the cluster, title and listening labels frozen throughout.
+
+Among the remaining files we distinguish relations verified by ear from unresolved matches. For margins on absent recordings, we divide unresolved matches according to whether the file and query share an artist or title key. Files without a name link may still share audio. The engine comparison also recognises measured shared passages. That broader classification gives the same margins on these panels because no candidate in the additional class contributed.
 
 <!-- src: 0711, 0794, 0920, 0931, 0801 (classes), 0790 (frozen snapshot) -->
 
@@ -98,7 +108,9 @@ On 900 previously used plays the overlapping rule at 200 and the two-window rule
 
 <!-- src: 0792 (419, 22, 9, 262; roles from the panels' design; 199 of 419 in 0761), 0790 (matching) -->
 
-**Registration and intervals.** We committed the panel, comparison, interpretation and scoring procedure before searching the new recordings and the public window queries. The earlier threshold control and engine comparisons were registered before rescoring existing results. We label later analyses separately. Differences are paired by play and expressed in percentage points. For the main window comparisons we report 95% percentile intervals from 10,000 resamples of whole recordings, keeping each recording's plays together. The registered primary comparison on the main panel favours a rule when its lead is at least 3 points and the interval excludes zero.
+**Registration and intervals.** We committed the panel, comparison, interpretation and scoring procedure before searching the new recordings and the public window queries. For the earlier threshold control and the engine comparisons, registration preceded rescoring of existing results. We identify subsequent analyses separately.
+
+We pair outcomes by play and express differences in percentage points. For the main window comparisons we report 95% percentile intervals from 10,000 resamples of whole recordings. This keeps all plays of each recording together. The registered primary comparison on the main panel favours a rule when its lead is at least 3 points and the interval excludes zero.
 
 <!-- src: 0790, 0794 (0 of 20,910; 10,000 resamplings), 0920, 0921, 0711, 0760, 0740, 0850, 0890 -->
 
@@ -112,19 +124,21 @@ We counted a play as found when a confident detection of the target overlapped t
 
 ### 5.1 Most missed short plays hold enough hits
 
-On the fresh panel the three-window rule misses 1,582 of 5,600 plays. Of these, 1,225 hold 240 hits or more in fewer than 3 windows, 246 hold fewer than 240 hits and 111 have no candidate of the right file. Having enough hits at one placement does not guarantee that any other placement will spread them over three windows.
+The three-window rule missed 1,582 of the 5,600 plays on the fresh panel. In 1,225 misses the correct candidate had at least 240 hits in fewer than 3 windows. Another 246 had fewer than 240 hits and 111 had no candidate for the right file. This breakdown alone cannot establish that moving the boundaries would spread enough hits over three windows.
 
 For each public miss we held the target's saved hits within the labelled play fixed and varied the grid start continuously. Of 239 misses, 165 passed at some start and 74 at none. The fraction attributable to placement was 0.690 [0.589, 0.796] across the 97 recordings with misses. The lower limit exceeds the registered criterion of one half.
 
 <!-- src: 0794 (1,582; 1,225; 246; 111; 5,600), 0851 (165, 74, 239, 0.690 [0.589, 0.796]), 0852 (97 recordings) -->
 
-Phase is the start time modulo 10 s. A 15 s play starting in the first half of a window fits inside two windows. With hard cuts the three-window rule found 2 of 54 public plays in that half against 51 of 63 in the other (Figure 1, Table 1). Averaging over a uniform grid start gives expected counts of 4,016.5 of the 5,600 fresh plays with one grid and 4,490.4 with either of two grids 5 s apart. Averaging over the ten integer starts gave 4,011.2 and 4,486.0. The effect shrinks with length. At 25 s the second search gained +1.28 points [0.00, +2.99] on the public plays.
+To examine the dependence on *phase*, we group plays by their start time modulo 10 s. A 15 s cut starting in the first half of a window fits inside two windows. The three-window rule found 2 of 54 such public hard cuts, compared with 51 of 63 in the second half (Figure 1, Table 1).
+
+Averaging over a uniform grid start gives expected counts of 4,016.5 of the 5,600 fresh plays with one grid and 4,490.4 with either of two grids 5 s apart. Averaging over the ten integer starts gave 4,011.2 and 4,486.0. The effect shrinks with length. At 25 s the second search gained +1.28 points [0.00, +2.99] on the public plays.
 
 <!-- src: 0852 (2 of 54; 51 of 63), 0794 (4,016.5; 4,490.4; 4,011.2; 4,486.0; 5,600), 0851 (+1.28 [0.00, +2.99]) -->
 
 ![Figure 1](figures/figure-1-phase.svg)
 
-**Figure 1.** Fraction of generated plays found by start time within a 10 s window. Each point pools cuts and fades in a one-second bin. For each duration (15 or 20 s), 400 new private recordings contribute about 80 plays per bin, and UnmixDB contributes 14 to 34. Each public recording has the same phase in both joins. The second search and shifted decision nearly coincide. Table 1 separates cuts from fades at 15 s. Figure 2 examines the errors that the overlapping rule at 200 hits can introduce.
+**Figure 1.** Read across each panel to see how the fraction found changes as a play starts later in a 10 s window. Each point pools cuts and fades in a one-second bin. For each duration (15 or 20 s), 400 new private recordings contribute about 80 plays per bin, and UnmixDB contributes 14 to 34. Each public recording has the same phase in both joins. The second search and shifted decision nearly coincide. Table 1 separates cuts from fades at 15 s. Figure 2 shows why the overlapping rule at 200 hits accepts an unresolved match.
 
 <!-- src: 0794 (400 recordings; thresholds 240 and 200), 0851, 0852 (14-34 plays per whole second). Fresh: 800 plays per length over ten whole seconds (64 to 98 in each, figures/draw.py). -->
 <!-- derived: 400*2/10 = 80 -->
@@ -144,7 +158,9 @@ Phase is the start time modulo 10 s. A 15 s play starting in the first half of a
 
 ### 5.2 A second decision on the same hits makes most of a second search's rescues
 
-**Lowering the hit threshold.** In an earlier registered test on 150 new private recordings we prefixed the query with 5 s of silence and combined the results of both searches. The total rose from 636 to 777 of 900 plays lasting 15 to 25 s, with none lost. In a registered rescoring, lowering H to 187 while keeping three windows named a related version on 107 calibration queries against 109 for the two searches. It found 637 plays. The two searches alone found 141 and the lower threshold alone found 1, a difference of +15.6 points [+13.3, +17.8].
+**Lowering the hit threshold.** Could a lower threshold recover as many plays as a second search? In an earlier registered test on 150 new private recordings we added 5 s of silence before the query and combined the results of both searches. The total rose from 636 to 777 of 900 plays lasting 15 to 25 s, with none lost.
+
+We then registered a comparison on the saved results. At H = 187 the three-window rule named a related version on 107 calibration queries, close to the 109 for the two searches. It found 637 plays. The two searches alone found 141 and the lower threshold alone found 1, a difference of +15.6 points [+13.3, +17.8].
 
 Adding silence also moves the analysis frames relative to the music. The later second search changes window boundaries without moving those frames, though it can still change which alignments survive. This is the comparison in Table 2, which gives 776 plays and 108 related queries on the same material. On UnmixDB the later second search gained 96 plays and lost none (559 against 463 of 702, +13.68 points [+11.11, +16.24], registered).
 
@@ -152,7 +168,7 @@ Adding silence also moves the analysis frames relative to the music. The later s
 
 **Holding hits fixed.** Across all 5,600 private plays the second search recovered 476 default misses on 262 recordings. Of those plays, 469 passed the shifted decision on the first search's hits and 7 required the second search's evidence. The fraction recovered on unchanged evidence was 0.985 [0.974, 0.996] over 400 recordings. The lower limit exceeds the registered criterion of one half. This result applies to retained alignments.
 
-The shifted decision also recovered 10 plays that the second search missed. In a later analysis of the 4,000 plays lasting 11 to 25 s, it found 2,897 against 2,894. On a 56-minute mix, shifting the decision added no time distinguishable from run-to-run variation. The implementation timed here shared the first-pass STFT and hash lookups between grids, then fitted candidates separately. Even with that sharing, the second search took 1.66 to 1.76 times the default time including decoding. These timings on a shared machine are indicative.
+The shifted decision also recovered 10 plays that the second search missed. In a later analysis of the 4,000 plays lasting 11 to 25 s, it found 2,897 against 2,894. On a 56-minute mix, shifting the decision added no time distinguishable from run-to-run variation. For the second search we shared the first-pass STFT and hash lookups between grids, then fitted candidates separately. Even with that sharing, the second search took 1.66 to 1.76 times the default time including decoding. These timings on a shared machine are indicative.
 
 <!-- src: adr-0027, 0794 (476; 469; 7; 0.985 [0.974, 0.996]; 400 recordings, 262 with a rescue), 0908 (2,897 against 2,894; 4,000), 0909 (1.66-1.76), 0907 (within the spread), 0812 (56-minute mix), 0790 (suppressed candidates not saved) -->
 
@@ -176,7 +192,7 @@ Of the three additions under overlapping, two look like versions by name. One la
 
 <!-- src: 0794 (200 absent; margins; 4,000 plays), 0795 (105-108 related, matched), 0931 (strongest files recomputed from the bundle). Points: figures/figure-2-points.json. -->
 
-**Table 2.** Related counts queries naming a designated version out of 419. The next columns count plays found on the development panel (seen, 900 plays from 150 recordings), the main panel (fresh, 4,000 plays of 11 to 25 s from 400 recordings) and UnmixDB (public, 702 plays from 117 recordings). Margins are in hits on 200 fresh absent recordings and on a separate set of 3,000 previously used recordings. The latter excludes two cases explained by file names. A dash means no value was reported.
+**Table 2.** The Related column counts how many of 419 queries produced a name for a designated version. The next columns count plays found on the development panel (seen, 900 plays from 150 recordings), the main panel (fresh, 4,000 plays of 11 to 25 s from 400 recordings) and UnmixDB (public, 702 plays from 117 recordings). Margins are in hits on 200 fresh absent recordings and on a separate set of 3,000 previously used recordings. The latter excludes two cases explained by file names. A dash means no value was reported.
 
 | Rule, threshold | Related | Seen | Fresh | Public | Margin, fresh | Margin, 3,000 |
 |---|--:|--:|--:|--:|--:|--:|
@@ -206,7 +222,7 @@ The first panel gave 1,120 results. The default produced 169 wrong result-file p
 
 <!-- src: 0940 (1,400 recordings; 10-20 s; floor of 5 recordings), 0941 (6 recordings; 0 of 4,200; 0-3 plays), 0942 (not tested) -->
 
-**Table 3.** Thresholds appear in parentheses. The rows measure different outcomes. The first counts calibration queries, the second gives margins in hits, the third counts recordings with added files, the fourth counts wrong result-file pairs and the last counts plays with added versions. Overlapping at 242 includes the default as fallback.
+**Table 3.** Compare rules within a row. The first row counts calibration queries, the second gives margins in hits, the third counts recordings with added files, the fourth counts wrong result-file pairs and the last counts plays with added versions. Parentheses give hit thresholds. Overlapping at 242 includes the default as fallback.
 
 | Material | Support | second search | shifted decision | overlapping-window | two-window |
 |---|---|--:|--:|--:|--:|
@@ -219,7 +235,7 @@ The first panel gave 1,120 results. The default produced 169 wrong result-file p
 <!-- src: 0795 (108 at 240, 198, 200 and 187), 0794 (+43, +1, -4, -10), 0921 (2, 0, 3, 0; thresholds 240, 200), 0905 (1,120; 169; 179; 175; 204; 242) -->
 <!-- src: 0941 (absent arm, plays newly over the three-window rule: 0, 1, 3, 1; 4,200 plays; 1,400 recordings) -->
 
-A separate registered ablation on 120 new recordings removed the window condition entirely. Both rules named a related version on 105 queries. Hits alone at 241 found 118 of 120 plays of 15 s against the default's 49. Neither named a file on 80 absent recordings (an approximate upper bound of 3.75% per recording). On 28 previously used recordings with an indexed relative, hits alone produced 16 unresolved recording-file pairs against the default's 14. The two additional files were relatives of the surrounding recording. The ablation found no protection on absent recordings. The shared-passage test showed protection on two 10 s cuts. These tests measure different errors.
+A separate registered ablation on 120 new recordings removed the window condition entirely. Both rules named a related version on 105 queries. Hits alone at 241 found 118 of 120 plays of 15 s against the default's 49. Neither named a file on 80 absent recordings (an approximate upper bound of 3.75% per recording). On 28 previously used recordings with an indexed relative, hits alone produced 16 unresolved recording-file pairs against the default's 14. The two additional files were relatives of the surrounding recording. The ablation detected no benefit from the window requirement on absent recordings. Its benefit on two 10 s cuts in the shared-passage test concerns a different error.
 
 <!-- src: 0891 (118 of 120 against 49; 120 recordings), 0892 (80 absent; 3.75%; 105; two pairs of the surroundings), 0893 (shows no protection; 14 against 16; 28 seen relatives), 0905 -->
 
@@ -233,7 +249,9 @@ A separate registered ablation on 120 new recordings removed the window conditio
 
 ### 5.4 Comparing engines at different thresholds
 
-We also rescored existing reports for a second engine based on the triplet hashes of Six and Leman [2014] and Six [2021]. Its reference quota is 40 triplets per second. It requires 80 hits across at least three windows or 72 across at least three windows with at least 10 hits each. We move both thresholds by the same amount. All differences below are triplet minus pair-hash recall. These comparisons were registered before rescoring, after the material had been used.
+Does the choice of error measure also affect a comparison between fingerprinting methods? We rescored existing reports for a second engine based on the triplet hashes of Six and Leman [2014] and Six [2021]. We registered the comparisons after using the material but before rescoring it.
+
+The reference quota is 40 triplets per second. A match needs either 80 hits across at least three windows or 72 across at least three windows with at least 10 hits each. We adjust both thresholds by the same amount. All differences in this section are triplet recall minus pair-hash recall.
 
 <!-- src: 0740, 0801, design -->
 
@@ -275,7 +293,9 @@ On 2,200 test excerpts of 30 s from 307 recordings the difference was -9.5 point
 
 ## 7. Reproducibility
 
-**Rebuild the public test.** Follow the [UnmixDB recipe](/material/unmixdb-window-test/) with the three excerpt archives. Check the archive digests, generate the queries, compare the decoded excerpts and queries, then run the present and absent searches and score the saved hits. Three runs on one FFmpeg build agreed on all 843 digests. Other builds may differ in the last bits. The [material page](/material/#kit) provides the manifest, digests and instructions for rebuilding the public evidence locally. The site withholds the three evidence files. The public kit passed 40 of 40 offline checks in an otherwise empty directory. Exporting it again from saved searches with a different identifier key gave the same result.
+**Rebuild the public test.** The [UnmixDB recipe](/material/unmixdb-window-test/) starts from three excerpt archives. Verify the archive digests, generate the queries and compare both the decoded excerpts and the queries with the digest list. Three runs on one FFmpeg build agreed on all 843 digests. Other builds may differ in the last bits.
+
+Next run the present and absent searches and score the saved hits. The [material page](/material/#kit) provides the manifest, digests and instructions for rebuilding the three evidence files withheld from the site. The public bundle passed 40 of 40 offline checks in an otherwise empty directory. Exporting it again from saved searches with a different identifier key gave the same results despite the change in identifiers.
 
 **Check selected private calculations.** The prepared bundle uses opaque identifiers and records counts, windows, speeds, spans and labels. It contains 15.5 million timed hits for 28,950 candidates and totals 237.2 MB. Its Python standard-library check passed 388 of 388 comparisons, including selected counts for the main panel, earlier second-search test, previously used absent queries, public plays and engine budgets. It cannot verify retrieval, discarded candidates or labels. It omits the continuous private grid integral, the exclusions based on file names, the 3,000 new absent recordings and the shared-passage and random-relative tests.
 
@@ -291,9 +311,9 @@ Resampling in opaque identifier order changes the private intervals slightly. Th
 
 ## 8. Conclusion
 
-For generated short plays, moving the decision boundaries recovered most of the matches gained by searching again. Gunfinger offers the shifted decision through `identify --window-rule shifted`. It is opt-in. The default still requires 240 hits in three windows on the original grid. The second search and relaxed rules are experimental comparisons.
+On generated short plays, most of the gain from a second search was available on the alignments retained by the first. Gunfinger offers this second decision through `identify --window-rule shifted`. By default it still requires 240 hits in three windows on the original grid. The full second search and relaxed rules remain experimental comparisons.
 
-Pooling windows recovered more short plays at the same calibration count. Errors on absent recordings were too sparse to rank the rules, and the shared-passage failures occurred at different thresholds on previously used material. A practical comparison needs both kinds of error measured at the thresholds used for recall, with short plays and shared passages identified independently of the search.
+Pooling windows recovered more short plays at the same calibration count. We saw too few errors on absent recordings to rank the rules. The failures on shared passages occurred at different thresholds on previously used material. To compare the rules in practice we need to measure both kinds of error at the thresholds used for recall. That requires short plays and shared passages identified independently of the search.
 
 <!-- src: 0794, 0921, 0905, 0941, adr-0027, adr-0028 -->
 

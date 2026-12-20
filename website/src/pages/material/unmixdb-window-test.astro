@@ -19,7 +19,7 @@ const { parts } = await renderMarkdown(body, { source, sitePages });
 
 <Base
   title={title}
-  description="The recipe that rebuilds the public test of the window effect from UnmixDB's open half and this repository."
+  description="Generate 702 short plays from UnmixDB, search with and without the target tracks and check the counts against Gunfinger’s results."
 >
   <article class="shell">
     <header class="head">
@@ -29,14 +29,13 @@ const { parts } = await renderMarkdown(body, { source, sitePages });
       <h1>{title}</h1>
       <Names />
       <p class="muted small note">
-        The <a href="/material/#kit">material page</a> has the five steps that go from the download
-        to the check.
+        After the six searches, <a href="/material/#kit">export a bundle and run all 40 checks</a>.
       </p>
     </header>
     <Rendered parts={parts} />
     <footer class="end">
       <p class="small muted">
-        Built from{" "}
+        Recipe source in{" "}
         <a href={repositoryLink(source)}>
           <code>{source}</code>
         </a>

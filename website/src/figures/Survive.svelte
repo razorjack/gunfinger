@@ -155,13 +155,13 @@
   });
 </script>
 
-<Frame title="Damage the sound and see which peaks are still there" source="browser">
+<Frame title="Change the sound with EQ and noise" source="browser">
   <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (a drawn picture: the role gives it its description) -->
   <canvas
     bind:this={canvas}
     class="figure-canvas"
     role="img"
-    aria-label={`The spectrogram of the damaged excerpt. Of the clean excerpt's ${excerpt?.peaks.length ?? 775} peaks, ${keptCount} are still found: those are filled dots, the lost ones are rings.`}
+    aria-label={`The spectrogram after applying EQ and noise. Of the original ${excerpt?.peaks.length ?? 775} peaks, ${keptCount} are still found: those are filled dots, the lost ones are rings.`}
   ></canvas>
   <div class="controls">
     <PlayButton
@@ -206,7 +206,7 @@
   <dl class="stats" aria-live="polite">
     <div>
       <dt>
-        <span class="key" style="--swatch: var(--mix)"><i></i>Peaks still there</span>
+        <span class="key" style="--swatch: var(--mix)"><i></i>Peaks kept</span>
       </dt>
       <dd>
         {result ? count(keptCount) : "…"} of {count(excerpt?.peaks.length ?? 0)}
@@ -219,7 +219,7 @@
       <dd>{result && excerpt ? count(excerpt.peaks.length - keptCount) : "…"}</dd>
     </div>
     <div>
-      <dt>Pairs of peaks still intact (next section)</dt>
+      <dt>Pairs that still match</dt>
       <dd>{result ? count(result.pairs) : "…"} of {count(excerpt?.pairs.length ?? 0)}</dd>
     </div>
   </dl>
@@ -227,8 +227,9 @@
     <div class="table">
       <table>
         <caption>
-          Separate measurements from Gunfinger, with the excerpt played 3% fast on the turntable
-          setting. Each row starts with 775 peaks and 1,534 pairs in the original.
+          For comparison, we ran Gunfinger with the turntable 3% fast. These results stay fixed.
+          Each row starts with the same 775 peaks and 1,534 pairs. Hits count matches at the speed
+          Gunfinger fitted.
         </caption>
         <thead>
           <tr>
@@ -252,8 +253,8 @@
     </div>
   {/if}
   {#snippet caption()}
-    Press play to hear the samples your browser analysed. A peak survives if the altered sound still
-    has a peak within one row and one column of its original position.
+    Playback and the dots follow your settings at normal speed. A solid dot means there’s still a
+    peak within one row and one column of the original. A ring marks one we lost.
   {/snippet}
 </Frame>
 

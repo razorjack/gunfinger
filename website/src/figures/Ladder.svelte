@@ -105,7 +105,7 @@
   });
 </script>
 
-<Frame title="Change the speed and climb the ladder" source="engine">
+<Frame title="Which speed gives the most hits?" source="engine">
   <div class="controls top">
     <PlayButton
       playing={player.playing}
@@ -124,7 +124,7 @@
       />
       <span class="readout"><strong>{percent(speed, 0)}</strong></span>
     </label>
-    <div class="segmented" role="group" aria-label="How the speed is changed">
+    <div class="segmented" role="group" aria-label="Playback mode">
       <button
         type="button"
         aria-pressed={playback === "turntable"}
@@ -194,12 +194,12 @@
   {#if condition}
     <dl class="stats" aria-live="polite">
       <div>
-        <dt>Matching hashes at normal speed</dt>
+        <dt>Pairs kept without correction</dt>
         <dd>{count(condition.pairsKeptNative)} of 1,534</dd>
       </div>
       <div>
         <dt>
-          On the best rung{best && found
+          Pairs kept on the best rung{best && found
             ? ` (${best.playback === "turntable" ? "turntable" : "key lock"} ${percent(best.speed)})`
             : ""}
         </dt>
@@ -213,18 +213,16 @@
               ? ", key lock"
               : ""}
           {:else}
-            nothing found
+            No match
           {/if}
         </dd>
       </div>
     </dl>
   {/if}
   {#snippet caption()}
-    Try the same speed with and without key lock. The dots show how peaks move in each case. Each
-    bar counts hits that line up at one assumed speed. Gunfinger fits the final speed to the hits,
-    so it can fall between rungs. We measured the bars and counts by searching the excerpt against
-    its own track at 23 speeds in each mode. Beyond ±8% the ladder ends and the search finds nothing
-    here.
+    The dots illustrate the movement of peaks. The bars count hits on a line in the first pass. We
+    measured them by searching this track at 23 speeds in each mode. At +3% the best turntable rung
+    is +3.2%. A second pass at the fitted speed of +3.00% gives 1,078 hits.
   {/snippet}
 </Frame>
 

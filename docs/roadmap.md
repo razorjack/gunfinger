@@ -1364,8 +1364,10 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   *Session 147 (0880-0883):* figure data for the website from the
   engines' own code on T10 and B1 (a CC BY excerpt under speed and
   damage, two generated plays at 20 phases, 138's risk curves),
-  `docs/publication/figures/`. Next: the user decides on publishing the
-  audio and data (decisions queue item 22); the website is written.
+  `docs/publication/figures/`. The user approved the audio excerpt
+  and data (queue item 22). The site and guide are in place (158–161).
+  Next steps for the user are the personal draft and publication.
+  See [website maintenance](website.md) for what remains withheld.
   *Session 141 (0850-0854):* the window effect on 702 plays of 15-25 s
   generated from the open half's excerpts (117 targets, 24 unplayed
   surroundings; `unmixdb_window_plays.py`, regenerated bit for bit;
@@ -1413,11 +1415,8 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   direction), the bundle's 388 comparisons and the timed hits'
   disclosure in Section 7; Figures 1 and 2 drawn
   (`docs/publication/paper/figures/`); `docs/publication/findings.md`
-  for the website. Claims 17 ready, 5 need work, 4 dropped. Next:
-  session 153's registered shared-passage result (0940 and up) into
-  the sentence and row marked `PENDING`; real mixes and the listening
-  pack (the user).
-  *Session 160:* third draft for the website. The random passages of
+  for the website. Claims 17 ready, 5 need work, 4 dropped.
+  *Sessions 160–161:* third draft for the website only. The random passages of
   0941 produced too few additions to test 0905. Independent shared
   passages, real mixes timed by ear and the release of private evidence
   remain open (`docs/publication/paper/open-questions.md`).

@@ -129,13 +129,13 @@
   };
 </script>
 
-<Frame title="Keep the peaks, drop the rest" source="browser">
+<Frame title="Finding the loudest point in a box" source="browser">
   <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (a drawn picture: the role gives it its description) -->
   <canvas
     bind:this={canvas}
     class="figure-canvas"
     role="img"
-    aria-label={`The spectrogram with its ${peaks.length} peaks marked as dots. A peak is a point louder than everything in a box around it.`}
+    aria-label={`Dots mark peaks in the selected interval. At this box size, ${peaks.length} points in the full excerpt are loud enough and louder than their neighbours.`}
     onpointermove={(event) => {
       const at = nearest(event);
       if (at !== null) selected = at;
@@ -202,12 +202,11 @@
     </span>
   </p>
   {#snippet caption()}
-    Gunfinger keeps a point if it reaches −10 dB on its scale and is the loudest in a box extending
-    12 rows and 12 columns each way (94 Hz and 0.19 s). The current box extends ±{(
+    Each dot must reach −10 dB on Gunfinger’s scale and be the loudest point in its box. The default
+    box reaches 12 rows and 12 columns in each direction. Yours covers ±{(
       size / FRAMES_PER_SECOND
-    ).toFixed(2)} s and ±{Math.round(size * BIN_HZ)} Hz. A smaller box leaves more peaks to store and
-    match. Too large a box can leave too few to recognise a short play. With the usual settings, the peaks
-    take about 180 bytes per second.
+    ).toFixed(2)} s and ±{Math.round(size * BIN_HZ)} Hz. Smaller boxes cost more space. Larger ones can
+    leave too few peaks to recognise a short play. At the default size we store about 180 bytes per second.
   {/snippet}
 </Frame>
 

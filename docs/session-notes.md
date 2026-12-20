@@ -183,6 +183,7 @@ that holds it.
 - "Session 158" (2026-12-20): the website's first complete version (`website/`, Astro with Svelte figures, for `gunfinger.razorjack.net`): "How it works" on real data with twelve figures, the research articles marked as drafts, the public material; `figure-data mix` (0981); figure 1's speed-only renders had been clipped and were exported again limited (0980); nothing published. `this file`
 - "Session 159" (2026-12-20): website design approved, CLI output first, smaller headings, "How it works" opens on Kontempt, keyboard inspection of the spectrogram, visual checks on desktop and phone. `this file`
 - "Session 160" (2026-12-20): website paper, third draft, original sources and numerical audit, findings and open questions. `this file`
+- "Session 161" (2026-12-20): one project guide, CLI and harness documentation, website copy. `this file`
 
 ## Session 70
 
@@ -9418,3 +9419,56 @@ See `docs/brief-160.md` and `docs/session-160-checklist.md`.
   Independent shared passages, real mixes timed before search and
   prospective engine comparisons remain open. See brief 160 for the
   internal follow-ups that used to be on the questions page.
+
+## Session 161
+
+2026-12-20, branch `s161-docs-rewrite` from master at `31c49f85`.
+See [brief 161](brief-161.md) and its [checklist](session-161-checklist.md).
+
+- Start at [AGENTS.md](../AGENTS.md). We removed the parallel instructions
+  after checking all 19 items against [session rules](session-rules.md),
+  [task reading](reading.md) and the linked guides. Historical references
+  and the immutable brief remain as written. The assignment and handoff
+  replace the obsolete current-session pointer.
+- [Using Gunfinger](cli.md) covers the report and options. For evaluation
+  start with [the protocol](evaluation.md), then the [command guide](harness.md)
+  or [question format](audition-questions.md). The protocol includes
+  the third development mix (0100). The seven errors on the NAS sweep
+  (0188, 0239, queue item 5) still conflict with the zero-wrong
+  requirement. Reproducing a baseline does not waive it. Check the
+  sweep before any scan.
+  CLI help still calls `--playback gaps` proposed. ADR 0029 accepts
+  it as an option. The default remains `both`.
+- [The site](website.md) follows the eighth track from Stakka & Skynet’s
+  set. The registered results and article sources are unchanged in meaning.
+  The public recipe now keeps its outputs together on one filesystem
+  and distinguishes query digests from key-dependent bundle digests.
+  The calibration register records a shared sample at 64 hits, so
+  we dropped the claim in 0981 that chance alone reached possible.
+  The three UnmixDB data files stay withheld pending a licence decision
+  despite “released” in queue item 21. No publication. The personal
+  account remains a draft for its author.
+- Scratch in `work/s161/` in the main checkout. Inventory, reading ledger,
+  notes, migration check, help output and website checks stay there.
+  All 602 numbered experiment notes and the evaluation ledger were read
+  as documentation. No private inputs, searches, store changes or new
+  measurements. No changes to the baselines or release switches.
+- One read-only review by Sol. We removed the guide’s shortcut
+  that ran a fresh sweep and scans together, distinguished detected spans from
+  audible time, corrected the claim about chance and explained how
+  confidence orders names and which plays cover gaps. The use page’s
+  commands and sample output now fit at 390 px.
+- Built the workspace offline. Checked both command trees, all six
+  formats of `show` on a fixture, `validate demo` on an empty-file
+  manifest, the example syntax, the saved tracklist and the README
+  rendered locally. Rust formatting and 14 listening page tests passed.
+  Master covers the unchanged Rust checks. The full suite uses panels
+  and judgments outside this session’s access.
+- The unchanged paper checker before and after found all 528 numbers
+  (173 also matched the bundle check). Original source comments intact.
+  In `website/`, `npm run check`, `npm run build` and `npm run test`
+  passed after review (2 unit tests, 10 pages, 14 browser checks).
+  Inspected offline captures of all pages and 41 figure views including
+  interactions at 1280 and 390 px, light and dark. All 90 links to
+  fragments resolve uniquely. Checked repository links locally.
+- Master audits and merges. No push or deployment.

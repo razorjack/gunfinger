@@ -153,13 +153,13 @@
   });
 </script>
 
-<Frame title="One column of the picture" source="browser">
+<Frame title="Building one column" source="browser">
   <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (a drawn picture: the role gives it its description) -->
   <canvas
     bind:this={canvas}
     class="figure-canvas"
     role="img"
-    aria-label="A short stretch of the waveform with a window of 128 milliseconds marked, and the same samples faded in and out by the window. The second plot shows how loud each frequency is inside that window, which is one column of the spectrogram."
+    aria-label="A 128 ms section of the waveform tapers to zero at both ends. Each horizontal bar on the right shows the level at one frequency. The stripe beside it shows the same levels in colour."
   ></canvas>
   <div class="controls">
     <button type="button" class="button" onclick={slide} aria-pressed={sliding}>
@@ -183,9 +183,9 @@
     </span>
   </div>
   {#snippet caption()}
-    The dashed curve is a Hann window. It fades the edges of the 1,024 samples (128 ms) to reduce
-    the effect of cutting the sound. Gunfinger measures 513 frequencies, then advances 128 samples
-    (16 ms). That gives 62.5 columns per second.
+    The dashed curve, a Hann window, fades the ends of the 1,024 samples so the cut itself has less
+    effect on the spectrum. Gunfinger measures 513 frequencies, moves on 128 samples and repeats,
+    making 62.5 columns a second.
   {/snippet}
 </Frame>
 

@@ -9,7 +9,7 @@ import Base from "../layouts/Base.astro";
 import { mixData } from "../lib/mix-data.ts";
 
 const mix = mixData();
-const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl record";
+const hand = "A hand holding a record with its index finger extended and thumb raised";
 ---
 
 <Base title="Gunfinger" description={site.tagline}>
@@ -18,8 +18,8 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
       <div class="words">
         <h1>Gunfinger</h1>
         <p class="lede">
-          Gunfinger is a command-line tool that finds tracks from your own collection in a DJ mix.
-          It prints a tracklist with the time each record comes in.
+          Give Gunfinger a DJ mix and a folder of music. It compares the audio and prints a
+          tracklist with the time it first heard each record.
         </p>
         <p class="actions">
           <a class="listen" href="/how-it-works/">
@@ -45,41 +45,43 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
         Stakka &amp; Skynet <span>Knowledge Magazine mix, 2000</span>
       </h2>
       <p>
-        56 minutes of drum and bass on vinyl. Gunfinger found all eleven tracks in a library of{" "}
-        {String(mix.made.libraryFiles)} files, with no wrong names.
+        We indexed {String(mix.made.libraryFiles)} files and ran one command on 56 minutes of drum
+        &amp; bass mixed on vinyl. Gunfinger found all eleven records in order.
       </p>
       <pre
         class="terminal"
-        aria-label="Command and output of gunfinger identify"
+        aria-label="The identify command and the eleven entries it printed"
       ><code><span class="command"><span class="prompt">$</span> gunfinger identify "Stakka &amp; Skynet - Knowledge Magazine Mix (2000).m4a"</span>
 {mix.tracklist.trimEnd().split("\n").map((line, index) => <>{index > 0 && "\n"}<span class="track">{line}</span></>)}</code></pre>
+      <p>
+        At 25:20 two files match <em>Dominion</em>. The names differ because the tags do. Even the
+        artist’s name cut short at 37:07 comes straight from a tag.
+      </p>
       <MixResult />
     </section>
 
     <section aria-labelledby="sections">
       <h2 id="sections" class="visually-hidden">
-        The site
+        Explore Gunfinger
       </h2>
       <ul class="ways">
         <li>
           <h3>
             <a href="/how-it-works/">How it works</a>
           </h3>
-          <p>
-            Hear what happens to a fingerprint when you cut the bass or change a record's speed.
-          </p>
+          <p>Why does the eighth record stand out? Try the search one step at a time.</p>
         </li>
         <li>
           <h3>
             <a href="/research/">Research</a>
           </h3>
-          <p>Why a track can go missing when a DJ plays just twenty seconds of it.</p>
+          <p>See how a track with hundreds of matching hits can still go missing.</p>
         </li>
         <li>
           <h3>
             <a href="/material/">Material</a>
           </h3>
-          <p>Download the figure data or run the public test yourself.</p>
+          <p>Download the measurements and repeat the short-play test on public recordings.</p>
         </li>
       </ul>
     </section>
@@ -103,21 +105,21 @@ const hand = "Gunfinger's hand making a gunfinger gesture and holding a vinyl re
     <section class="prose" aria-labelledby="principles">
       <h2 id="principles">Using your own collection</h2>
       <p>
-        Gunfinger was built for jungle and drum and bass. On vinyl, a DJ can change the speed and
-        pitch together by about 8% either way. On a digital player with key lock, only the tempo
-        changes. Gunfinger checks for both.
+        We built Gunfinger for jungle and drum &amp; bass sets where DJs change a record’s speed by
+        up to about 8% either way. It also checks for changes of tempo with the key held steady.
       </p>
       <p>
-        The catalogue is your folder of music. Gunfinger takes titles from your tags and leaves the
-        files alone. It names a track only when the evidence lasts. Weaker matches can appear as{" "}
-        <em>possible</em>. Tracks outside your collection should stay unnamed.
+        You need a copy of the music you hope to find. A short play can slip through, and an edit
+        that shares a long passage with the original can get a match of its own. We mark weaker
+        matches <em>possible</em> and leave gaps in the list where there’s too little to go on.
       </p>
       <p>
-        This is a proof of concept tested on a few collections. You can{" "}
-        <a href="/use/">build it from source</a> on macOS or Linux. It runs locally with FFmpeg.
+        Gunfinger is a proof of concept. <a href="/use/">Build the command-line tool</a> on macOS or
+        Linux. The audio stays on your computer and Gunfinger leaves your files alone.
       </p>
       <p>
-        A 25-year search for a few track IDs is <a href="/why/">why Gunfinger exists</a>.
+        Read about the 25-year search for a few track IDs in{" "}
+        <a href="/why/">Why Gunfinger exists</a>. <span class="draft-mark">Draft</span>
       </p>
     </section>
   </div>

@@ -33,7 +33,7 @@ const rows = [
     best: at,
   })),
   {
-    label: "The strongest line of any other track, on each rung",
+    label: "Best of the other tracks at each speed",
     note: `never more than ${Math.max(...other)} hits`,
     hits: other,
     best: -1,
@@ -47,7 +47,7 @@ const rows = [
       Two records at once: {clock(window.startSeconds)} to {clock(window.startSeconds + 10)} of the
       mix
     </h3>
-    <span class="source" title="Data written by gunfinger's own code">
+    <span class="source" title="Results from a Gunfinger run">
       Measured
     </span>
   </header>
@@ -62,7 +62,7 @@ const rows = [
           viewBox="0 0 410 40"
           preserveAspectRatio="none"
           role="img"
-          aria-label={`${row.label}: hits on a line at each assumed speed from minus 8 to plus 8 percent; ${row.note}.`}
+          aria-label={`${row.label}: hits on a line at each assumed speed from minus 8 to plus 8 percent. ${row.note}.`}
         >
           {row.hits.map((hits, rung) => (
             <rect
@@ -89,9 +89,9 @@ const rows = [
     </div>
   </div>
   <figcaption>
-    The DJ has matched the beats. The records turn at different speeds, so their tallest bars fall
-    on different rungs. Both stand well above the other files. These are first-pass counts on the
-    turntable ladder. For duplicate recordings we show the file with the most hits.
+    Look at the positions of the two tallest bars. In this ten-second window the first pass finds
+    the most hits for Dominion at +1.6% and for Kontempt at +3.2%. Where several files match the
+    same recording we show the one with the strongest detection.
   </figcaption>
 </figure>
 

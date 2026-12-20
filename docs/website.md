@@ -13,15 +13,21 @@ Session 158 built it and session 159 revised the design and the guide
 | `/how-it-works/` | `src/pages/how-it-works/index.astro`, the figures in `src/figures/` (Svelte) and `src/components/mix/` (drawn at build time) |
 | `/research/` and its articles | `src/data/articles.ts` lists the articles; each page is rendered from its Markdown file in `docs/publication/` |
 | `/material/` | `src/pages/material/`, from `docs/publication/` (README, recipe, figure data, the bundle's manifest) |
-| `/use/` | `src/pages/use/index.astro`, condensed by hand from `README.md` |
+| `/use/` | `src/pages/use/index.astro`, maintained alongside `README.md` and `docs/cli.md` |
 | `/why/` | `src/pages/why/index.astro` |
 
-The site copies nothing out of `docs/`. Pages and the endpoints under
+Edit the sources, never the generated files in `website/dist/`. Pages and the endpoints under
 `src/pages/data/`, `src/pages/audio/` and `src/pages/material/figures/`
 read `docs/` when the site is built, so a change to the paper, the
 findings or the figure data shows after the next build. Two texts are
 written by hand and have to follow their sources: the use page (the
-README) and the text of "How it works" (the code and the ADRs).
+README and CLI guide) and the text of "How it works" (the code and the ADRs).
+
+Read `docs/publication/paper/claims.md` before editing the paper. Keep
+the source comments, evidence and registered distinctions intact. Run
+the number check in `docs/publication/paper/check.md` before and after.
+Keep the kit and licence section headings stable in the publication and
+figure READMEs. The material page extracts them by name.
 
 ## Build and check
 
@@ -104,7 +110,7 @@ What the checks cover:
 The opening plot (`src/components/mix/MatchPreview.astro`) shows a
 close-up of the same ten seconds as the offsets figure. Both use the
 first pass's rung and highlight the hits marked as agreeing in the
-export. The opening paragraph and timeline use the speed fitted to
+export. The first section and timeline use the speed fitted to
 the play.
 
 Each figure's frame says where its content comes from. "Measured": data
@@ -117,6 +123,7 @@ with its states added to `tests/states.ts`.
 
 ## Publishing
 
+Only the user decides when to publish. Do not trigger deployment.
 `.github/workflows/website.yml` builds the site, runs `npm run check`
 and deploys `website/dist` to GitHub Pages. It runs only when someone
 starts it (`workflow_dispatch`): on GitHub, Actions, "Website", "Run
@@ -127,4 +134,4 @@ from the domain's root.
 ## The why page
 
 The text of `/why/` is a first-person draft written from the facts the
-author gave. It is the author's to rewrite before the site is published.
+author gave. It carries a draft mark and `noindex`. It is the author's to rewrite before the site is published.

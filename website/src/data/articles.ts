@@ -35,15 +35,15 @@ const entries: ArticleEntry[] = [
     status: "draft",
     date: "2026-12-20",
     summary:
-      "We moved the decision windows while keeping the matching hits fixed. On generated short plays this recovered most of the matches gained by searching again. We also tested what a single count of related versions misses.",
+      "Of 476 short plays recovered by searching again, 469 could be recovered by counting the original hits in different windows. We compare that decision with pooling evidence across windows and test the risk of naming a related version.",
     source: "docs/publication/paper/draft.md",
     contents: true,
     draft: {
       version: "Third draft",
       weak: [
-        "The main results concern generated plays. The gain in real mixes is unknown.",
-        "The errors on short shared passages come from an exploratory test on panels we had already used.",
-        "File names alone cannot tell us how many unresolved matches are unrelated recordings.",
+        "We measured the gain on generated plays. Its size in real mixes is unknown.",
+        "We looked for errors on shared passages in an exploratory test that reused recordings.",
+        "Two files with different names can still share audio. We haven’t classified every match by ear.",
       ],
     },
   },
@@ -53,14 +53,14 @@ const entries: ArticleEntry[] = [
     status: "draft",
     date: "2026-12-20",
     summary:
-      "Why a search can miss a track despite hundreds of matching hits, what the shifted decision recovers and which results you can check with public recordings.",
+      "A DJ plays a record for 15 seconds. Will it make the tracklist? See why the start time matters, where the search can go wrong and how to repeat the test with public audio.",
     source: "docs/publication/findings.md",
     contents: false,
     draft: {
       version: "Written from the paper's third draft",
       weak: [
-        "The short plays are generated. We still need real mixes with independently timed plays.",
-        "The errors on short shared passages are exploratory.",
+        "We generated the short plays. Testing a DJ’s own cuts needs start and end times measured independently.",
+        "We don’t know how often shared samples cause a wrong name in practice.",
       ],
     },
   },

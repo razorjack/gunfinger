@@ -241,7 +241,7 @@ const figureStates = async (browser: Browser, reducedMotion: boolean): Promise<v
 const windows = async (browser: Browser): Promise<void> => {
   // The page's last point, as a reader meets it: 20 s over 600 hits in two windows, then three.
   const { page } = await open(browser, PAGE, { width: 1280, height: 1400 });
-  const frame = page.locator("figure.frame", { hasText: "The same 20 seconds" });
+  const frame = page.locator("figure.frame", { hasText: "One play, two ways to count" });
   await frame.scrollIntoViewIfNeeded();
   await frame.locator("svg").first().waitFor();
   const verdict = async (): Promise<string> =>
@@ -261,10 +261,10 @@ const keyboard = async (browser: Browser): Promise<void> => {
   await page.keyboard.press("Tab");
   assert.equal(
     await page.evaluate(() => document.activeElement?.textContent),
-    "Skip to the content",
+    "Skip to main content",
     "the first stop is the skip link",
   );
-  const sound = page.locator("figure.frame", { hasText: "Twenty seconds of music, twice" });
+  const sound = page.locator("figure.frame", { hasText: "The beat in two pictures" });
   await sound.scrollIntoViewIfNeeded();
   await sound.locator(".credit a").first().waitFor();
   const position = sound.getByRole("slider", { name: "Position in the excerpt" });

@@ -167,13 +167,13 @@
   };
 </script>
 
-<Frame title="Twenty seconds of music, twice" source="browser">
+<Frame title="The beat in two pictures" source="browser">
   <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (a drawn picture: the role gives it its description) -->
   <canvas
     bind:this={canvas}
     class="figure-canvas"
     role="img"
-    aria-label="The excerpt's waveform above its spectrogram: time runs left to right over 20 seconds, frequency bottom to top from 0 to 4 kHz, with stronger colour for louder sounds. Bass notes are bands at the bottom, drum hits are vertical streaks."
+    aria-label="Twenty seconds of audio from left to right. The waveform shows changes in amplitude. In the spectrogram below, bass notes form bands near the bottom and drum hits make vertical streaks. The scale runs up to 4 kHz."
     onpointermove={inspect}
     onpointerdown={inspect}
     onpointerleave={clearHover}
@@ -200,10 +200,10 @@
     </label>
     <div class="segmented" role="group" aria-label="What you hear">
       <button type="button" aria-pressed={heard === "released"} onclick={() => hear("released")}>
-        As released
+        Release excerpt
       </button>
       <button type="button" aria-pressed={heard === "engine"} onclick={() => hear("engine")}>
-        As gunfinger hears it
+        8 kHz mono
       </button>
     </div>
   </div>
@@ -230,11 +230,13 @@
     </p>
   </div>
   {#if released.failed}
-    <p class="readout">The released file did not load; "As gunfinger hears it" still plays.</p>
+    <p class="readout">
+      The release excerpt didn’t load. Choose “8 kHz mono” to hear the samples used for the plots.
+    </p>
   {/if}
   {#snippet caption()}
-    Follow the waveform above and the spectrogram below. Select a point or move the two sliders to
-    read the level at a particular time and frequency. Both plots use the 8 kHz mono samples.
+    Switching versions changes what you hear. The plots always show the mono signal. Point at the
+    spectrogram or use the time and frequency sliders to read the level at one spot.
     <span class="credit">
       {#if excerpt}
         “{excerpt.reference.credit.title}” by {excerpt.reference.credit.artist},

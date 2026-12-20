@@ -171,13 +171,13 @@
   const hz = (bins: number): string => `${Math.round(bins * BIN_HZ).toLocaleString("en-GB")} Hz`;
 </script>
 
-<Frame title="From two peaks to one number" source="browser">
+<Frame title="Two peaks, one hash" source="browser">
   <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (a drawn picture: the role gives it its description) -->
   <canvas
     bind:this={canvas}
     class="figure-canvas"
     role="img"
-    aria-label="A close view of the peaks around one chosen peak, the anchor. A dashed box ahead of it marks its target zone; lines join the anchor to the next two peaks inside the box."
+    aria-label="A dashed box extends to the right of the anchor. Lines connect it to as many as two later peaks inside the box. Each table below describes one connection."
     onpointerdown={pick}
   ></canvas>
   <div class="controls">
@@ -190,7 +190,7 @@
     </button>
     <span class="readout">
       <span class="key" style="--swatch: var(--mix)"><i></i>anchor</span>
-      <span class="key" style="--swatch: var(--track)"><i></i>its two targets</span>
+      <span class="key" style="--swatch: var(--track)"><i></i>partners</span>
     </span>
   </div>
   {#if from}
@@ -232,18 +232,16 @@
           </p>
         </div>
       {:else}
-        <p class="readout">
-          This peak has no partner inside its zone in the excerpt, so it makes no hash here.
-        </p>
+        <p class="readout">No later peak falls in the box. This anchor makes no hash.</p>
       {/each}
     </div>
   {/if}
   {#snippet caption()}
-    Choose a peak as the anchor. Its partners are the next two peaks in the box, 1 to 63 columns
-    ahead and up to 63 rows (492 Hz) above or below. Each hash uses 8 bits for the anchor's
-    frequency, 7 for the change in frequency and 6 for the time between peaks. Here {count(
-      excerpt?.peaks.length ?? 775,
-    )} peaks make {count(excerpt?.pairs.length ?? 1534)} hashes.
+    Each partner lies 1 to 63 columns ahead and at most 63 rows above or below the anchor. Read the
+    bits in order, 8 for the starting frequency, 7 for the change in frequency and 6 for the time
+    between peaks. In these 20 seconds {count(excerpt?.peaks.length ?? 775)} peaks make {count(
+      excerpt?.pairs.length ?? 1534,
+    )} hashes.
   {/snippet}
 </Frame>
 

@@ -1,51 +1,57 @@
 # Publication material
 
-This directory holds what a reader of a Gunfinger publication needs to
-check its numbers without the private collection's audio. Its first part
-is the evidence bundle (session 143).
+The [public recipe](unmixdb-window-test.md) lets anyone generate and
+score the queries. [The five steps below](#the-public-half-as-a-kit)
+include an independent check on the resulting tables. Only the public
+manifest, digests and instructions are available for this bundle.
+We withhold its three data files pending a licence decision. The private
+bundle also remains withheld.
 
 ## The evidence bundle
 
-The audio of the private drum and bass collection (about 40,600 files)
-cannot be released, nor its peaks or hashes: they would let a third party
-test whether a recording is in the collection, and with enough of them
-rebuild a fingerprint index. The bundle releases instead the evidence each
-claim rests on: for every query, what was played (by opaque identifier),
-which candidate files each search found with how many hits in how many
-windows, at which speed and span, and the truth class of each candidate;
-for the queries searched with `--ladder-evidence`, the timed hits behind
-each candidate. The format is `evidence-schema.md` (schema
-`gunfinger-evidence/1`).
+We keep the private collection (about 40,600 files), its peaks and
+its hashes private. With those fingerprints someone could test whether
+a recording belongs to the collection or rebuild part of the index.
 
-A bundle is written by
+The bundle records what played in each query and which files each search
+found. It identifies recordings by opaque identifiers. For each candidate
+it gives the hit and window counts, speed, span and truth class. Searches
+with `--ladder-evidence` also contribute the timed hits behind each
+candidate. See [the schema](evidence-schema.md) (`gunfinger-evidence/1`).
 
-    python3 scripts/analysis/evidence_bundle.py export work/release/<date>/
+Only run the full export with permission to use the private data. It
+reads saved reports in the main checkout’s `work/` and the key in
+`work/s143/bundle-key.txt`. Choose a new directory under `work/release/`.
+Keep the bundle out of Git. The user decides whether to release it
+([decisions queue](../decisions-queue.md)).
 
-which reads the saved reports in the main checkout's `work/` and the key
-in `work/s143/bundle-key.txt`, so it runs only on the machine holding the
-private files. Bundles go under `work/release/` and are not committed:
-releasing one is the user's decision (`docs/decisions-queue.md`).
+    python3 scripts/analysis/evidence_bundle.py export work/release/YYYY-MM-DD/
 
 ## Checking a bundle
+
+With access to the full bundle, run the following from the repository
+root. For the public test alone, use [the kit](#the-public-half-as-a-kit).
 
     python3 scripts/analysis/evidence_bundle.py check work/release/2026-12-20-b/
     python3 scripts/analysis/evidence_bundle.py rule work/release/2026-12-20-b/
 
-`check` needs Python 3's standard library and the bundle, nothing else. It
-verifies each table's SHA-256 against the manifest, recomputes every value
-below from the candidates, compares it with the value printed in the
-experiment file (held as a constant in the program, compared at the digits
-printed), replays every timed candidate on its own grid, and exits with an
-error when anything differs. Session 152's bundle (`2026-12-20-b`) holds
-session 143's content and the night's registered results; its check makes
-388 comparisons (0930-0931). Intervals whose resampling order the bundle
-can reproduce are compared exactly at the printed digits; 0794's intervals
-resample private cluster keys in their sorted order, so the check compares
-them within 0.10 points (0.005 for a share) and prints the interval in the
-order of the opaque identifiers, which anyone holding the bundle can
-reproduce. `rule` scores a rule no saved report scored
-(three grids of windows every 10/3 s) on the queries with timed hits, as
-an example of reusing the bundle for another claim (0842).
+`check` needs only Python 3’s standard library and the bundle. It checks
+each table’s SHA-256 against the manifest and replays every timed
+candidate on its own grid. It recomputes the results listed below and
+compares them with the published numbers stored in the program. A
+mismatch fails the check. Session 152’s bundle (`2026-12-20-b`) includes
+the material from session 143 and the night’s registered results.
+The check makes 388 comparisons (0930–0931).
+
+When the bundle can reproduce the resampling order, the intervals must
+agree at the printed precision. Experiment 0794 resampled private cluster
+keys in sorted order. The check instead sorts the opaque identifiers,
+prints the interval in that reproducible order and allows a difference
+of 0.10 percentage points or 0.005 for a share.
+
+`rule` illustrates how to test another claim. It scores the queries with
+timed hits on three grids spaced 10/3 s apart, a rule absent from the
+saved reports (0842).
 
 ## Claims covered
 
@@ -78,14 +84,15 @@ What the bundle discloses about the collection is in 0843.
 
 ## The public half as a kit
 
-Session 141's test of the window effect (0850-0851) uses only public
-audio: 702 short plays generated from UnmixDB's open half. A reader with
-no access to the private collection can rebuild it and check it against
-the published counts, in five steps (session 152; tested from an empty
-directory, 0934).
+Use `unmixdb-window-test.md` for the commands that build Gunfinger and
+search the 702 generated plays. Stay in the recipe’s working directory
+for the export and check below. The variable `root` points to the
+repository. The export needs the scripts and the committed inventory.
+The check itself needs only Python 3 and the bundle (experiment 0934).
 
-1. **Download** from Zenodo record 1422385 the three archives of the open
-   half and check their digests:
+1. **Verify the input.** Compare the three archives from
+   [Zenodo record 1422385](https://zenodo.org/records/1422385)
+   with these digests.
 
    | Archive | Bytes | SHA-256 |
    |---|--:|---|
@@ -93,47 +100,60 @@ directory, 0934).
    | `mixotic-set222-excerpts.zip` | 85,106,114 | `d82183a9b5c8cc0894a662f5132f2666335086f01362bde90937b5ecff13802c` |
    | `mixotic-set281-excerpts.zip` | 1,113,151,140 | `735109f45e9eab578af569d34c0d651197507c7e5af519f32517c815e83b808b` |
 
-   Leave sets 123, 230 and 275 alone: they are kept for one registered
-   confirmation, and the scripts refuse them.
-2. **Run the recipe** of `unmixdb-window-test.md` up to its searches: the
-   702 queries in `Q` (compare their digests with
-   `docs/experiments/data/0854-unmixdb-window-digests.txt`; ours give
-   `Q/plays.json` with SHA-256 `32a59ce8...`), the libraries in `L`, and
-   the searches with `--ladder-evidence` in `R/present` and
-   `R/fold-0` to `R/fold-4`.
-3. **Export the public part of your runs** with a key of your own (made on
-   first use, 32 random bytes, mode 0600; it must lie outside the output
-   folder):
+   Leave sets 123, 230 and 275 untouched. We reserved them for a single
+   registered confirmation. The generator rejects them.
 
-       python3 -I scripts/analysis/evidence_bundle.py export-public B --key K/key.txt \
+2. **Generate, compare and search.** The recipe compares the 702 queries
+   and 141 decoded excerpts with
+   `docs/experiments/data/0854-unmixdb-window-digests.txt`. It writes the
+   design to `Q/plays.json` and builds six libraries in `L`. Look for
+   `evidence.jsonl` in `R/present` and `R/fold-0` through `R/fold-4`
+   after the searches.
+
+3. **Export the results.** Choose a new directory `B` and keep the key
+   outside it. On first use the exporter creates a key of 32 random
+   bytes with mode 0600.
+
+       python3 -I "$root/scripts/analysis/evidence_bundle.py" export-public B --key K/key.txt \
          --plays Q/plays.json --present R/present/evidence.jsonl \
          --held-out R/fold-0/evidence.jsonl R/fold-1/evidence.jsonl R/fold-2/evidence.jsonl \
            R/fold-3/evidence.jsonl R/fold-4/evidence.jsonl
 
-   It refuses a plays file other than ours unless `--any-plays` is given
-   (another FFmpeg build can change the last bits of the queries and,
-   rarely, a count). Your identifiers differ from ours, since the key
-   differs; the public names (`set044:<file name>`) are the same.
-4. **Check it**, with Python 3's standard library and nothing else
-   (`evidence_bundle.py` alone can be copied into an empty folder beside
-   the bundle):
+   The exporter checks the design file against ours. If the digest
+   differs, inspect the decoder and query comparisons first. Another
+   FFmpeg build can change individual samples. Only use `--any-plays`
+   if you intend to check a different design. The results may then
+   differ too. A new key changes identifiers and table digests, but
+   preserves public names and counts for the same searches.
 
-       python3 -I scripts/analysis/evidence_bundle.py check --public B
+4. **Check the tables.** The program checks digests against your own
+   manifest and replays the saved evidence. Expect 40 of 40 comparisons
+   to pass.
 
-   Expected: **40 of 40 comparisons pass**. Plays found of 702 (any
-   overlap, and the same with events at an intersection over union of
-   0.30, with no false event): L at 240 463 (15 s cut 53, faded 20; 20 s
-   103 and 67; 25 s 114 and 106); L+S at 240 559 (90, 36, 107, 103, 114,
-   109); L2r at 240 563; V3 at 200 647; W2 at 187 650; A15 at 187 444;
-   S15 at 187 551; Z20 at 114 672; L at 187 474; L2r at 198 575. The
-   readings: (a) L+S minus L +13.68 points [+11.11, +16.24]; (b) L+S minus
-   V3 at 200 -12.54 [-14.39, -10.54]; (c) placement's share of L's 239
-   misses 0.690 [0.589, 0.796], 165 against 74; on the held-out arm no
-   file named under any rule, and the strongest other file at 27 hits in
-   3 windows (32 with the second grid). The intervals are exact: the
-   check resamples the 117 recordings in the order of their public names,
-   which is the order session 141 used.
-5. **Or check ours**, when it is released (queue item 21): the public part
-   of session 152's bundle, `2026-12-20-b-public` (9.7 MB), checks the same
-   way. It is written from the whole bundle by
-   `evidence_bundle.py public BUNDLE OUT`.
+       python3 -I "$root/scripts/analysis/evidence_bundle.py" check --public B
+
+5. **Compare the results.** For each rule and hit threshold, we got the
+   same count out of 702 with either scoring method. One accepts any
+   overlap and the other requires an intersection over union of 0.30.
+   There were no false events.
+
+   | Rule | Found | Rule | Found |
+   |---|---:|---|---:|
+   | L at 240 | 463 | L at 187 | 474 |
+   | L+S at 240 | 559 | V3 at 200 | 647 |
+   | L2r at 240 | 563 | L2r at 198 | 575 |
+   | W2 at 187 | 650 | Z20 at 114 | 672 |
+   | A15 at 187 | 444 | S15 at 187 | 551 |
+
+   For 15, 20 and 25 seconds respectively, L at 240 found 53, 103 and
+   114 hard cuts and 20, 67 and 106 fades. L+S at 240 found 90, 107 and
+   114 cuts and 36, 103 and 109 fades.
+
+   The check resamples the 117 recordings in public name order, so it
+   can reproduce all three registered intervals exactly. L+S minus L
+   was +13.68 percentage points [+11.11, +16.24]. L+S minus V3 was
+   −12.54 [−14.39, −10.54]. Of the 239 misses under L, 165 passed at
+   some other window placement and 74 did not. The share lost to
+   placement was 0.690 [0.589, 0.796]. With targets omitted, no rule
+   named a file. The strongest other file reached 27 hits in three
+   windows, or 32 hits with the second grid.

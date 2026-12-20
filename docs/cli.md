@@ -1,0 +1,262 @@
+# Using Gunfinger
+
+[Build the CLI and try a mix](../README.md#getting-started) first.
+The commands here assume a configured library and peak store. Run
+`gunfinger COMMAND --help` for the options of a particular command.
+Results go to stdout. Progress and warnings go to stderr. Use `-v`
+for timings and skipped files, `-q` for results, warnings and errors.
+
+## Configuration
+
+Gunfinger uses the first value it finds in command-line arguments,
+environment variables, the TOML file and built-in defaults, in that
+order. Name the file with `--config FILE` or `GUNFINGER_CONFIG`.
+Otherwise it looks for `gunfinger/config.toml` under `$XDG_CONFIG_HOME`
+or, if unset or empty, `~/.config`. All keys are optional. An unknown
+key is an error.
+
+```toml
+library = "~/Music/library"
+peaks_dir = "~/.local/share/gunfinger/peaks"
+jobs = 8
+playback = "both"
+color = "auto"
+min_track = "1:30"
+max_track = "15:00"
+```
+
+These are example limits. Give lengths as quoted seconds, `M:SS` or
+`H:MM:SS`. Use absolute paths or `~/` in the TOML file so that changing
+directories won't change which files you search.
+
+| Key | Command line | Environment | Default |
+|---|---|---|---|
+| `library` | `index PATH`, otherwise `--library PATH` where supported | | unset |
+| `peaks_dir` | `--peaks-dir` | `GUNFINGER_PEAKS_DIR` | `work/peaks` relative to the working directory |
+| `jobs` | `--jobs` | `GUNFINGER_JOBS` | available parallelism |
+| `playback` | `--playback` | | `both` |
+| `color` | `--color` | `NO_COLOR` disables automatic colour | `auto`, also `always` or `never` |
+| `min_track` | `--min-track` | | no lower limit |
+| `max_track` | `--max-track` | | `17:00` |
+
+`gunfinger doctor` shows effective settings and checks the tools,
+library, ignore patterns and store. The tracklist always uses plain
+text. For shell integration try `gunfinger completions zsh` (also
+`bash`, `fish`, `elvish` and `powershell`) or `gunfinger man`.
+
+## The peak store and the saved index
+
+`gunfinger index` walks the library for MP3, M4A, Opus, Ogg, FLAC, WAV
+and AIFF files. It stores peak records by relative path, with tags and
+source metadata. Keep one store per library. Giving a different library
+root to a store that already names one normally fails. For several
+collections use separate config files with distinct `peaks_dir` values.
+
+Run `index` again after adding or replacing files. It checks size and
+modification time and remembers failures and rejected lengths.
+`index --retry-skipped` retries skipped files. Narrower length limits
+can exclude existing records at search time. After widening them, run
+`index` again to pick up newly eligible tracks. Keep the minimum below
+the maximum. The index addresses up to 65,536 files and about 17:28
+per file. Length limits apply to library tracks, so you can still
+search a two-hour mix.
+
+The first search builds a lookup table from the peaks. A posting takes
+four bytes, plus a shared table of offsets. `gunfinger stats` reports
+sizes. The saved index lives under `$XDG_CACHE_HOME/gunfinger/indexes/`
+or `~/.cache/gunfinger/indexes/`. You can remove this cache and keep
+the peak store. The default `--saved-index use` rebuilds a missing or
+incompatible index. Use `rebuild` to replace it or `off` to build in
+memory without reading or writing a saved index.
+
+### Leaving files out
+
+A track cut from a mixed CD may already contain the next record.
+To omit such files, put a `.gunfingerignore` at the library root.
+
+```gitignore
+# Omit one directory at the root and sample folders at any depth.
+/Mixed CDs/
+Samples/
+```
+
+Patterns are case-sensitive. A leading or internal slash anchors a
+path at the root. A trailing slash selects directories. Within a name,
+`*` matches any number of characters and `?` one. As a whole path
+component `**` matches any number of directories. Brackets are literal.
+Negation and backslash escapes are unsupported. Gunfinger never writes
+the file. Check pattern counts with `doctor`. To omit files for one
+search use `identify --exclude-from FILE` with one library path per line.
+
+`gunfinger prune` lists records and notes for missing or ignored files
+and leftovers of interrupted runs. Inspect the list and check the
+mount before using `prune --yes`. That deletes store data. It leaves
+music files alone.
+
+### Without the library
+
+`identify`, `explain` and `stats` can use just the store. If no root is
+given or the root is missing, check the message about which records
+are being searched. Changes on disk and current ignore rules cannot
+be checked offline. An invalid ignore file in an accessible library
+is an error.
+
+To use another computer, copy the store, point `--peaks-dir` at the
+copy and leave `library` unset. Explicit `--store-only` skips the library
+even when mounted. Listening to a matched file and searching under
+it both need the original audio.
+
+## Identifying mixes
+
+```sh
+gunfinger identify mix.m4a
+gunfinger identify mix.m4a --start 45:00 --duration 10:00 -f json > part.json
+gunfinger identify "$HOME"/Mixes/*.m4a --save-dir "$HOME/Mixes/reports"
+```
+
+The second command searches ten minutes starting 45 minutes in. Times
+in the mix keep the recording's clock. In the last command the shell
+expands the glob. Multiple inputs support `tracklist`, `human` and
+`timeline` on stdout. Use `--save-dir` for one JSON file per input.
+For `mix.m4a` the report is `mix.json`. Give recordings with the same
+stem separate destinations.
+
+Repeat a batch to resume it. Gunfinger skips a readable report when
+the recording path, size and modification time, requested interval,
+playback and search settings including library revision still match.
+Use `--again` with `--save-dir` to force a new search. It still refuses to
+overwrite another recording's report. A failed decode in a batch leaves
+other successful reports available and gives a nonzero exit status.
+
+### Choosing playback
+
+- `both` tries 41 speeds from −8% to +8% in steps of 0.4%, each with
+  pitch following tempo and with pitch unchanged.
+- `turntable` saves work for vinyl sets. `key-lock` tries tempo changes
+  alone for a player using master tempo.
+- `gaps` tries turntable speeds throughout, then key lock over intervals
+  of at least ten seconds without confident coverage, padded by ten
+  seconds each way. A key-locked track under another record can be
+  missed. This search uses a shorter minimum than the printed gap list.
+
+### Short plays
+
+The default search sets aside the fullest 1% of posting lists when
+finding candidates. It links alignments across ten-second windows,
+fits the speed and counts again at that speed using every list.
+A confident detection needs at least 240 aligned hits in at least
+three windows. A detection that falls short can be possible from
+60 hits. A hit is one matching pair of peaks at the expected timing.
+
+A 16-second play can touch two windows or three depending on where
+it starts. Try `gunfinger identify mix.m4a --window-rule shifted`.
+Gunfinger also counts the same evidence in windows offset by five
+seconds. Either arrangement can pass on its own. This helps with
+15–25 second plays, but ten seconds can still be too short. Related
+versions can benefit too. The older `--single-pass` matcher uses all
+lists once and requires 200 hits in three windows. It cannot be combined
+with `--window-rule`.
+
+### A quieter track under another
+
+`gunfinger identify mix.m4a --under` masks the strongest file of each
+confident entry at its alignment and searches the remainder. This extra
+work can reveal a double drop. The search skips the step when running
+from the store alone. It uses the default confidence rule on the
+remainder even if the first search used shifted windows.
+
+Gunfinger filters out the louder entry's files, files sharing material
+with the removed file and nearby tracks already identified. This can
+also hide a real partner. A confident result gets a line marked
+`(under 1.)` if it lay under the first entry. Weaker finds stay out of
+the tracklist.
+
+## Reading a report
+
+```sh
+gunfinger identify mix.m4a -f json > mix.json
+gunfinger show mix.json -f human
+gunfinger listen mix.json --at 20:30
+gunfinger review mix.json
+gunfinger explain mix.m4a --at 20:30
+```
+
+`show` renders the saved report. `listen` plays the mix at that moment
+and then the matching files at the corresponding places and speeds.
+`review` lets you choose plays to hear. Both need `ffplay` and the
+audio. `explain` searches around the requested time and shows even
+weak candidates and what each lacks for the next level.
+
+**Segments, plays and entries.** A jump or change of speed can split a
+match into segments. Segments of the same file up to 90 seconds apart
+form a play. One confident segment makes the play confident. The speed
+comes from the segment with the most hits. The tracklist groups plays
+over the same passage if their timing agrees or their normalised artist
+and title agree. The first name comes from the play with the most hits at the
+highest confidence level. A confident play always comes before a possible
+one. Look for additional names after `also:` or `titles disagree:`.
+Missing title tags fall back to
+file names. Use `-f human` for paths, speeds, spans, hits and segments.
+
+### When a name is missing
+
+The tracklist omits a possible match contained within a continuous
+passage of a different confident track. A remix can match its original
+that way. A genuine short overlap can too. Look for `shares material with`
+in the table. Other possible entries appear with `(possible)`.
+
+Here is my 2003 mix with only seven tracks indexed. The four gaps hold
+one, two, one and one of the other tracks.
+
+```text
+       0:00  ID - ID (2:25 without a confident match; about 1-2 tracks)
+ 1.    2:25  Future Cut - The Specialist
+       6:43  ID - ID (7:57 without a confident match; about 1-3 tracks)
+ 2.   14:40  Tee Bee - Two Faced
+      20:04  ID - ID (4:15 without a confident match; about 1-2 tracks)
+ 3.   24:20  Carlito & Addiction - Into Music
+      29:25  ID - ID (1:39 without a confident match; about 1-2 tracks)
+ 4.   31:05  Total Science - Yvon Is On
+ 5.   34:54  Marcus Intalex & S.T.Files - Balderdash
+ 6.   39:14  Spirit - Out Of Control
+ 7.   42:15  DJ Hidden - Skektics
+```
+
+A gap lasts at least 45 seconds. Only confident plays from the main
+search cover time. All their segments count, even possible segments.
+A possible play or a find from `--under` leaves the gap intact. A gap can fall inside an identified
+track, so the list doesn't say that a new record starts at every gap.
+
+Gunfinger matches the gap against itself to find stretches connected
+by repeats. With enough clean intervals between entries it also limits
+the estimate by the mix's typical spacing. Shared breaks can join
+different tracks and changing speed can hide repeats. Without a long
+enough repeat there's no estimate. [ADR 0024](adr/0024-an-estimate-of-a-gaps-tracks.md)
+gives the calculation and tests.
+
+### Exporting results
+
+`--format` and `-f` work with both `identify` and `show`.
+
+| Format | Unit | Includes gaps | Includes finds from `--under` |
+|---|---|---|---|
+| `tracklist` (default) | Entry | Yes, when there are entries | Confident only |
+| `human` | Play with segments | Yes | Yes |
+| `timeline` | Bar per play | No | No |
+| `json` | Full report | Yes | Yes |
+| `csv` | Play, with times in seconds | No | Yes, with `play` and `under_play` columns |
+| `cue` | Confident entry | No | No |
+
+JSON readers should check `schema_version` (currently 3) and tolerate
+additional fields. The [report types](../crates/gunfinger/src/report.rs)
+describe `query`, `library`, `search`, `plays` and optional `under`.
+A play sums `hits` and `windows` over segments. With shifted windows,
+read `search.confidence`. Each segment's usual counts describe the
+first grid. Its `overlapping.shifted_hits` and `shifted_windows` describe
+the other. The combined counts do not decide confidence.
+
+Each `gaps` object gives `start_seconds`, `end_seconds`, `possible_plays`
+(one-based positions in `plays`) and `tracks` (null or `low`, `high` and
+`method`). `show` derives gaps again using the plays and saved
+`gap_repeats`. Old reports without repeats have no estimates. Each
+find in `under` points back to the louder play by number and asset.

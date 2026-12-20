@@ -16,11 +16,11 @@ const { noun, version, date, weak } = Astro.props;
 <aside class="banner" aria-label="Draft notice">
   <p class="lead">
     <span class="draft-mark">Draft</span>
-    <strong>This is a draft, not a finished {noun}.</strong>
+    <strong>This {noun} is still in preparation.</strong>
   </p>
   <p>
-    {version}, <time datetime={date}>{formatDate(date)}</time>. Its numbers and its wording may
-    still change, and it has not been peer reviewed.
+    {version}, <time datetime={date}>{formatDate(date)}</time>. Results and wording may change.
+    There has been no peer review.
   </p>
   <p>Limits of the evidence</p>
   <ul>
@@ -29,7 +29,7 @@ const { noun, version, date, weak } = Astro.props;
     ))}
   </ul>
   <p>
-    <a href={openQuestions.href}>Open questions</a>
+    <a href={openQuestions.href}>Open questions</a> <span class="draft-mark">Draft</span>
   </p>
 </aside>
 

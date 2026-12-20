@@ -9,6 +9,14 @@ lists what was chosen against this library, what each choice rests on,
 how to measure it again, and what to change or undo if the measurement
 moves.
 
+Read this as a record of how we chose the numbers. The “If it moves”
+and “To adopt” columns describe proposals at the time. Current decisions
+and unresolved conflicts are in [the queue](decisions-queue.md),
+particularly item 5 on the seven accepted errors. The hardware and
+library snapshot matter (0152–0153). See [evaluation](evaluation.md)
+for the current protocol and [the harness guide](harness.md) for the
+invariant research base R, the later refined variants and window rules.
+
 ## Library-dependent choices
 
 | Choice | Value | Code | Rests on (at 262 tracks) | If it moves |
@@ -232,11 +240,16 @@ hits through (0300).
 
 ## Baseline to compare against
 
+This is the historical comparison at the original size. The standard
+regression now includes all three [development sets](evaluation.md#development-sets)
+at both scales. For a live comparison use the named baseline and its
+provenance.
+
 | Measurement | At 262 tracks |
 |-------------|---------------|
 | Sweep (seed 2026) | 100% recall at every speed, 0 wrong, speed error ≤ 0.016% |
 | Development set | 11/11, 0 wrong; leave-out 3: 8/11, 0 wrong; leave-out 11: 0/11, 0 wrong |
-| Second development set (`razorjack-2003-03-29`) | not yet scanned by the harness. `identify` against the NAS store: 12/12 confident, 0 wrong (checked by ear), weakest track 2,233 hits (experiment 0060). At 32,905 records: all 12, Phantom Force from a PHUD1 rip at 6,513 hits, and one confident title not played, a mixed-CD track whose last 1:11 already plays Phantom Force (1,364 hits; experiment 0063) |
+| Second development set (`razorjack-2003-03-29`) | before the harness scan. `identify` against the NAS store: 12/12 confident, 0 wrong (checked by ear), weakest track 2,233 hits (experiment 0060). At 32,905 records: all 12, Phantom Force from a PHUD1 rip at 6,513 hits, and one confident title not played, a mixed-CD track whose last 1:11 already plays Phantom Force (1,364 hits; experiment 0063) |
 | Test set (corrected manifest) | 14/16, 0 wrong; Sin (123 hits) and Sick Note (233 hits in 4 windows) found as possible; no possible play matches no track (ledger, evaluation 3: the default matcher of ADR 0008 with both playbacks). Evaluation 2, the single pass with turntable alone: 15/16 with Sick Note confident at 209 hits under its rule of 200 |
 | `calibrate`, confident rule | weakest identifying 501 hits, strongest false 97, margin 5.16× (both playbacks; turntable alone: 95, 5.27×) |
 | `calibrate`, possible tier | false candidates ≥ 30 hits: only the Stakka remix of Clockwork; strongest unrelated 28; audio not in the index 19 |
@@ -256,24 +269,23 @@ and the roadmap's "Behaviour at scale".
 
 ## After indexing more tracks
 
-0. Before indexing, `gunfinger-eval baseline <name>` keeps the reports at
-   the old size; `gunfinger-eval regress <name> --no-rerun` after step 4
-   shows what moved.
-1. `gunfinger index <library>`, then `gunfinger-eval clusters` (new rips
-   join clusters; `clusters --from-peaks` gives the same result at a
-   seventh of the CPU and compares).
-2. `gunfinger-eval sweep --seed N` for 2026 to 2029. Each seed's held-out
-   recordings and excerpts are kept in `docs/panels/`, so individual
-   excerpts compare across sizes; new tracks are indexed, and new rips of
-   a held-out recording stay held out once step 1 has clustered them. A
-   panel whose excerpt's file is gone is an error.
-3. `gunfinger-eval scan stakka-skynet-knowledge`, with `--leave-out 3
-   --seed 2026` and `--leave-out 11 --seed 2026`.
-4. `gunfinger-eval calibrate`: compare both blocks with the baseline and
-   apply the "If it moves" column.
-5. `gunfinger stats`, and query time as in experiment 0005.
-6. Record the run as an experiment. A test-set scan counts as an evaluation
-   in the ledger (four of five used so far).
+For an authorised library change follow [the evaluation procedure](evaluation.md#before-changing-detection)
+at both sizes. Save the original reports and provenance first. Use a
+separate peak store and regenerate the applicable clusters and copy map
+before comparing. Never update shared inputs as a side effect of a check.
+
+Repeat sweeps 2026–2029 with the saved panels. They keep the same
+sources and excerpts. New rips of an excluded recording must also stay
+out. A missing source invalidates the comparison. After sweep clearance,
+repeat all development scans and the seeded Stakka leave-outs of 3 and
+11. Compare calibration at both sizes, including the strongest wrong
+candidate and the weakest identification. Use a separate directory for
+extra seeds so the regression reads only its standard inputs.
+
+Report changes in coverage, posting cost (`gunfinger stats`) and time
+(0005) beside the scores. A changed store revision makes the inputs
+different even if the detections agree. Record the experiment and
+refer any rule change to the user. Do not run a test evaluation.
 
 ## Changes since `poc-freeze-1`
 

@@ -212,19 +212,30 @@ arXiv:2506.14684. <https://arxiv.org/abs/2506.14684>
   mix.
 - Gunfinger: roadmap, "A confidence statistic for shared material".
 
+## Generating repeatable queries
+
+**Steele et al. 2014.** G. L. Steele Jr., D. Lea and C. H. Flood,
+"Fast Splittable Pseudorandom Number Generators," Proc. OOPSLA, 2014.
+The harness uses SplitMix64 for seeded draws.
+
 ## Datasets
+
+For permitted subsets see the [session rules](session-rules.md#data-that-sessions-never-touch).
+The [later review](research/2026-12-17-literature-review.md) and its
+[source table](research/2026-12-17-literature-sources.csv) extend this
+design bibliography and record subsequent reading and licence findings.
 
 **Mixotic** (Sonnleitner et al. 2016). 10 Creative Commons DJ mixes of
 techno and house (11 h 23 min), 723 reference tracks of which 118 are
 played, with song-border annotations.
 <https://www.cp.jku.at/datasets/fingerprinting/> (about 1 GB of mixes,
 9.4 GB of references). The three archives are Google Drive files that
-return a sign-in page to scripts (session 7); download them in a
-browser into `work/datasets/mixotic/`.
+returned a sign-in page to scripts in session 7. See the JKU split
+and access decision of 2026-12-19 before planning any use.
 
 **UnmixDB.** D. Schwarz and D. Fourer, "UnmixDB: A Dataset for DJ-Mix
-Information Retrieval," 2018, doi:10.5281/zenodo.1422385 (CC BY-NC-ND
-4.0, about 4.2 GB). Beat-synchronous mixes generated from the Mixotic
+Information Retrieval," 2018, doi:10.5281/zenodo.1422385 (listed as
+CC BY-NC-ND, version unresolved, about 4.2 GB). Beat-synchronous mixes generated from the Mixotic
 tracks: each mixes three excerpts, the middle one between linear
 crossfades, and is rendered 12 times (4 variants of effects, 3 of time
 scaling, made with SoX). The ground truth gives each track's start, end

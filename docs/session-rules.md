@@ -1,158 +1,170 @@
-# Standing rules for sessions
+# Running a session
 
-These rules bind every session unless its own brief changes one by name.
-They collect what briefs 2-75 and the orchestrator's prompts repeated, so
-that the older briefs can be read as history instead of as live rules
-(external review of 2026-11-05,
-`docs/research/2026-11-05-external-review.md`). `AGENTS.md` and
-`docs/brief.md` still apply in full and take precedence. When a rule in
-an older brief matters and is missing here, copy it here in the same
-commit that relies on it.
+## Start or resume
 
-## Git and wording
+Use this sequence at the start and after every context compaction.
+The assignment can change a standing rule by name.
 
-- No push. Commit on master with the configured identity. Never rewrite
-  history. Check `git status` before every commit and never use
-  `git add -A`. No AI attribution in any commit: no `Co-Authored-By`
-  line and no mention of an assistant or model.
-- Commit after each step that changes tracked files.
-- Repository text follows `AGENTS.md`'s wording rule. No em dashes:
-  spaced en dashes in prose, ASCII in code. The Mac is "the Mac"; the
-  Linux machine is "the Linux machine" (its hardware may be named where
-  it explains a time).
-- When recording anything the user said, paraphrase it in clean English;
-  never quote the user's raw words in committed text.
+1. Read [AGENTS.md](../AGENTS.md), the [brief](brief.md) and this file.
+   The original checkout setup is complete. The startup instructions
+   now live here (session 161). Keep the brief unchanged.
+2. Read [decisions](decisions-queue.md), including Decided, and the active
+   queue and relevant item in the [roadmap](roadmap.md). Follow the
+   assignment's branch, access limits and named exceptions. In their
+   absence take the first actionable item in the queue. An old assignment
+   grants no access today.
+3. Match the assignment to `docs/brief-NN.md` and
+   `docs/session-NN-checklist.md`. Read both. If starting a new session,
+   create them with the starting revision, scope, plan, checks and
+   open questions. Record decisions and progress as you work. Concurrent
+   branches may have different session numbers. Never infer the assignment
+   from the largest one.
+4. Read the [handoff index and latest section](session-notes.md), the
+   [latest log entries](status.md) and the newest numbered experiment in
+   [experiments](experiments/). Check for a more recent integration or
+   decision than the handoff. Recover any running jobs and logs before
+   restarting a step. Follow [task reading](reading.md), subject to the
+   data restrictions below.
+
+The brief and AGENTS.md take precedence. Carry forward any still-applicable
+rule found in an old procedure here when relying on it. Old briefs and
+checklists record the circumstances of a run. Their commands can now
+select different data.
 
 ## Data that sessions never touch
 
-- The held-out test set (`ed-rush-optical-essential-mix`) is out of every
-  step: do not open its manifest or any report of it, do not pass it to
-  any command, do not scan or identify it, and never run test evaluation
-  5 (one is left; ADR 0004). Never identify, decode or index
-  `EM_1999_02_07_-_Ed_Rush_Optical.mp3` at the NAS root. Run nothing on
-  the candidate mixes of experiment 0065 (among them the mixed CDs it
-  lists and the NAS's `sety/vertical.mp3`). Name development sets
-  explicitly; never glob `corpus/sets/*`.
-- The validation halves of the recall panel and of both shared-material
-  panels stay unsearched: no run, score or look at their detections.
-  They are kept for a frozen rule's confirmation, and a session uses one
-  only when its brief says so, after the rule is frozen in a commit.
-- The NAS is read, never written, its `.gunfingerignore` included. Do not
-  run `index` or `prune` with the NAS configuration and do not rebuild or
-  replace the NAS clusters, unless the user has approved that prune or
-  rebuild for the session by name. Never write to `work/peaks`.
-- Agents never write verdicts or listening answers:
-  `docs/pair-verdicts.txt` does not change, and no answer log is written.
-  Agents never add entries to `docs/same-titles.txt`. Manifests and
-  committed panels do not change. List questions for the user instead.
-- `corpus/` is private. Nothing is published externally.
-- Leave alone every process the session did not start, and the untracked
-  `yafc20261031.log` in the repository root ("`git status` clean" means
-  clean apart from it).
+A reading list, path in a report or default argument never grants access.
+
+- **Private audio.** `corpus/` is read-only, copyrighted and never
+  committed. Its sole permitted setup file is `corpus/.gitignore`
+  containing `*`. Never edit a manifest or committed panel. Name
+  [development sets](evaluation.md#development-sets) explicitly.
+  Never glob `corpus/sets/*`. Exclude all candidate mixes in 0065
+  (including mixed CDs and `sety/vertical.mp3`) and NAS live sets.
+- **Test set.** Never open the manifest or reports of
+  `ed-rush-optical-essential-mix`, pass it to a command, or identify
+  it. Never decode, identify or index the possible NAS copy
+  `EM_1999_02_07_-_Ed_Rush_Optical.mp3`. ADR 0004 permits at most five
+  evaluations after `poc-freeze-1`, each logged in
+  `docs/experiments/test-set-ledger.md`. Four have been used. Do not
+  run evaluation five. Leave the ledger closed unless explicitly assigned.
+- **Panels.** Never search, score or inspect detections of the validation
+  halves of recall or either shared-material panel. A confirmation needs
+  a rule frozen in a commit and an explicit assignment. Both shared
+  halves wait for the user's decision on two windows and a single
+  registered test of the final rule.
+- **Public datasets.** Keep the following material for the user's
+  registered final tests with the systems frozen. No extraction,
+  decoding, fingerprinting, indexing or searching on the reserved side.
+
+  | Collection | Development only | Reserved |
+  |---|---|---|
+  | UnmixDB | 044, 222, 281 | 123, 230, 275 |
+  | JKU Mixotic | 044, 222, 281 | 123, 230, 275, 278, 282, 285, 286 and references exclusive to them |
+  | Break the Mixter | volume 1 | volumes 2 and 3 and their source tracks |
+  | Toucan Music presents | 2010 | 2017 and its source tracks |
+
+- **Stores.** Never write the NAS, including its `.gunfingerignore`, or
+  `work/peaks`. Never run `index` or `prune` with the NAS configuration
+  or replace or rebuild the NAS clusters without the user's approval
+  of the specific operation for this session. Keep shared stores, indexes
+  and clusters intact. New experiments use scratch paths.
+- **Judgments.** Agents never answer, write verdicts, add same-title
+  entries or write real answer logs. Leave trial and frozen labels
+  alone. List questions for the user. An approved answer can still be
+  pending application to the scoring snapshot.
+- **Disclosure.** Keep private material, keys and derived data local,
+  even where names are obscured. Follow the [website release rules](website.md).
+  Never send material to an external service or deploy the site.
+- **Other work.** Leave every process you did not start and the untracked
+  root file `yafc20261031.log` alone. A clean checkout may contain that file.
 
 ## Runs
 
-- Every run that may last more than about 20 minutes starts detached
-  under tmux with its own log, `/usr/bin/time -v` and an exit line; check
-  the log's exit line afterwards. Give tmux sessions names that are not
-  prefixes of each other.
-- Timing comparisons run alone on an otherwise idle machine, A B B A.
-  When several runs share the machine, give them one total worker budget
-  and do not report their times as product timings.
-- Scratch data goes under `work/sNN/`. Delete renders and per-session
-  builds that no saved report depends on before the session ends; keep
-  the last two final builds in `work/bin/`.
-- `gunfinger-eval regress` prints what changed and returns success either
-  way: read its output, and check that both reports hold the same number
-  of queries. Run variants and other seeds in a scratch work directory,
-  never in the reports directory `regress` compares.
-- Start-of-session regressions may be skipped when the start build's
-  binaries are byte-identical to the previous session's final build and
-  the store revisions are unchanged; record the digests compared. The
-  final regressions always run.
-- A prune moves fitted speeds and weak candidates of untouched files
-  through the set-aside cut (ADR 0014, experiment 0242). One check
-  attributes such moves: the pre-prune index's lists restore them. No
-  further tracing is needed, and the count of moves is reported.
+Keep scratch under `work/sNN/`, including logs, derived audio and reports.
+In a separate checkout follow the assignment's paths to shared data
+and use absolute paths. Write long output to logs and read summaries or
+tails. Keep large files out of the conversation. Keep the last two final
+builds in `work/bin/`. Remove per-session builds
+and renders that no saved report needs when finished.
+
+For jobs likely to exceed about 20 minutes, start detached under tmux.
+Give each a distinct name that is no other job's prefix, a log, resource
+figures (`/usr/bin/time -v` on Linux, `/usr/bin/time -l` on macOS) and a
+final line with the exit status. Record where to resume and verify the
+exit line. Budget workers across builds, tests and runs together. For
+timing, use an otherwise idle machine and run A B B A. Label shared
+timings as indicative and keep them out of product performance claims.
 
 ## Experiments and decisions
 
-- Pre-register before scored runs and commit the registration. Report a
-  failed bar as a failure. A revised candidate gets a new registration
-  and data the first run did not use.
-- An experiment file is at most 40 lines and is written before the next
-  experiment starts.
-- Fresh seeds of the same recordings test repeatability, not
-  generalisation: say how many distinct recordings or relation families
-  a result rests on, beside the query count. `gunfinger-eval families`
-  counts them for saved `sweep`, `recall` and `mixes` reports, and
-  `scripts/analysis/family_counts.py` for other saved data (experiment
-  0297).
-- The confident threshold is never lowered on a strongest-false figure
-  that excludes same-title credits added in the same session.
-- A change to an existing decision needs a new ADR; the next number is in
-  `docs/adr/`. Defaults and adoption are the user's to decide; sessions
-  write the evidence into `docs/decisions-queue.md`.
+Use release builds for every experiment. Follow the
+[evaluation guide](evaluation.md) for regression, including its start
+exception, the mandatory final comparisons and attribution after a prune.
+Commit the registration before scored runs. Specify material, primary
+comparison, scoring, acceptance criteria and controls. Calibrate on
+development data, freeze the code and rule, then test on independent
+recordings. A failed criterion remains a failure. A revised candidate
+needs a new registration and unused data. Never lower confidence on
+the strength of a false maximum that excludes same-title credits added
+in this session.
 
-## Where each fact is written
+Write `docs/experiments/NNNN-slug.md` before the next experiment. In at
+most 40 lines give the question, change, material, command, result, limits
+and conclusion. Name distinct recordings or relation families beside
+query counts. Fresh seeds on old recordings measure repeatability.
+Keep measured detail here. Cite the number and at most the headline
+elsewhere. Only approved evaluation extracts belong in
+`docs/experiments/data/` (file names only for evaluation JSON, no audio).
+The user decides adoption and defaults.
 
-- Measured results: the experiment file only. Other documents cite it by
-  number and repeat at most the headline figure.
-- `docs/status.md`: one short entry per session (a paragraph or a few
-  bullets) with pointers. Older entries are in `docs/history/`, named in
-  the index at the top of the file.
-- `docs/session-notes.md`: the handoff (baselines, store revision,
-  builds, data paths, open questions) and findings that no experiment
-  holds; aim for about 60 lines per session. A session adds its section
-  at the end and a line for it in the index at the top (the session,
-  its date and headline, the file). Older sections are in
-  `docs/history/`, under their own headings.
-- `docs/roadmap.md`: each item's state (open; measured and undecided;
-  blocked on the user; blocked on a larger library; demoted), its one
-  next step, its evidence (experiment, ADR and note numbers) and the few
-  current numbers a session needs to act on it, in a few lines. A
-  session changes those lines in place and keeps the item's bold name,
-  since documents quote it; it does not add a paragraph of results. A
-  finished or closed item becomes one line under "Done and closed". The
-  active queue changes only to say what moved. The text up to session 75,
-  with each item's history, is in `docs/roadmap-history.md`.
-- Open decisions: `docs/decisions-queue.md`.
+## The invariant engine
 
-## The invariant engine (ADR 0026, from session 89)
+ADR 0026 applies to work on `invariant` and to benchmarks of Panako,
+the authors' software.
 
-These rules bind every session that works on the second engine or on
-Panako as an outside benchmark.
+- Derive the engine from Six & Leman (2014), Six (2021), constant-Q
+  literature and textbooks. Record choices the papers leave open.
+  Never inspect external fingerprinting code locally, online, in search
+  results or in demos (including Panako, Olaf, Gaborator, JGaborator,
+  audfprint and Qfp). Stay out of `work/panako/`. A separately assigned
+  unmodified benchmark may use operating instructions and read results.
+  Write no engine code in that session and commit nothing from Panako.
+- Keep downloads under `work/` only (papers, authorised benchmark and
+  dependencies, public data in `work/datasets/`). Install nothing and
+  keep writes out of the home directory outside `work/`, including
+  Java preferences (`-Djava.util.prefs.userRoot`).
+- Require identical strict ladder regressions at both scales. Never
+  write ladder stores, indexes or clusters. A permitted engine session
+  may build its own invariant store from the read-only collection.
+  Name the separate directories in the handoff.
+- Before each code commit obtain one read-only review using the model
+  assigned for that step. No further agents and no corpus access. For a
+  usage limit use only the assigned fallback if any, then return to the
+  first model next time. Fix findings, commit, then score. Record the
+  reviewer per commit in the handoff. Document-only commits are exempt
+  unless the assignment requires review. Stop a failed variant at its
+  registered limit.
 
-- **From the papers only.** Engine code is written from Six & Leman
-  (2014), Six (2021), the constant-Q literature and textbooks (the two
-  papers are in `work/papers/`). Never open the source code of a
-  fingerprinting implementation (Panako, Olaf, Gaborator, JGaborator,
-  audfprint, Qfp or any other), in a clone, on the web or through a
-  search. A session that runs Panako unmodified as a benchmark may read
-  what it needs to run it and to read its output; it writes no engine
-  code, and nothing of Panako is committed.
-- **The name.** The engine is `invariant`. "Panako" names the authors'
-  software only.
-- **The ladder stays identical.** Every session ends with `regress
-  --strict` identical on both baselines for the ladder engine. No session
-  writes the ladder's peak stores, saved indexes or clusters. The
-  invariant engine's stores have their own directories, named in each
-  handoff; a session may build its store of the NAS collection without
-  asking (the NAS is read, never written).
-- **A review before code is committed.** When a step's code is written
-  and before it is committed, the session starts one reviewing agent,
-  read-only, of the model its prompt names, and tells it to start no
-  agents of its own. If that model's usage limit stops the review, the
-  session uses the fallback its prompt names for that review, and tries
-  the first model again at the next one. The order is: code, review,
-  fixes, commit, then the scored runs, so that no fix follows a scored
-  run. Commits that change documents only need no such review. The
-  session notes name the model that reviewed each commit. The reviewer
-  reads code and documents, never `corpus/`.
-- **Variants.** A failed bar ends a variant, not the work. Where the
-  papers leave a detail open, record the choice made and why.
-- **Downloads** are allowed under `work/` only: the papers, Panako's
-  clone with its build's dependencies, and public datasets
-  (`work/datasets/`). Nothing is installed, and nothing is written to
-  the home directory outside `work/` (Java's preferences are redirected
-  with `-Djava.util.prefs.userRoot`).
+## Record and commit
+
+- At milestones update the session's short entry in [status](status.md)
+  with pointers. Keep the plan and checklist current. Add a section at
+  the end of [session notes](session-notes.md) and a line in its index
+  (session, date, headline, file). Aim for 60 lines or fewer covering
+  changes, checks, baselines, store revisions, builds, data paths,
+  unresolved questions and where to resume. Older logs are indexed
+  under [history](history/).
+- In [roadmap](roadmap.md) update the relevant item's state, one next
+  step, evidence and essential numbers in place. Keep bold names stable.
+  Note only moves in the active queue. Reduce completed items to a line
+  under Done and closed. See [earlier history](roadmap-history.md).
+  Record questions and user decisions in [decisions](decisions-queue.md).
+- Commit each step that changes tracked files, including code experiments,
+  on local `master` unless assigned a branch. No remotes, push, history
+  rewrites or licence file. Use the configured identity. Keep AI
+  attribution, co-author lines and mentions of assistants or models out
+  of commit messages. Inspect `git status`, working and staged diffs and
+  both diffs of `docs/pair-verdicts.txt` before committing. Verdict diffs
+  must be empty and the real log must contain only listening answers.
+  Stage explicit paths, never `git add -A`.

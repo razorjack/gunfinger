@@ -26,8 +26,8 @@ const x = (hits: number): number => ((Math.log10(hits) - 1) / 3) * 100;
 
 <figure class="frame wide">
   <header>
-    <h3>What the search found in the mix, against the rule</h3>
-    <span class="source" title="Data written by gunfinger's own code">
+    <h3>Hits and windows for each match</h3>
+    <span class="source" title="Results from a Gunfinger run">
       Measured
     </span>
   </header>
@@ -69,11 +69,11 @@ const x = (hits: number): number => ((Math.log10(hits) - 1) / 3) * 100;
     </div>
   </div>
   <figcaption>
-    Each row shows second-pass hits on a logarithmic scale and the number of windows. The dashed
-    lines mark 60 and 240 hits. The search made {mix.detections} detections across{" "}
-    {mix.detectedFiles} files. We show the stronger file for each duplicate and a separate row for
-    each stretch found at a different speed. Another {count(mix.weaker.detections)} candidates
-    across {mix.weaker.files} files fell below 60 hits.
+    Read “4,452 in 43” as 4,452 hits in 43 windows on the second pass. Each large step on the scale
+    multiplies the count by ten. The dashed lines mark 60 and 240. Of {mix.detections} matches
+    across {mix.detectedFiles} files we show the strongest file for each recording, with a row per
+    stretch. Another {count(mix.weaker.detections)} candidates in {mix.weaker.files} files had fewer
+    than 60 hits.
   </figcaption>
 </figure>
 

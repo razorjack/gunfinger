@@ -11,9 +11,9 @@
   let { title, source, children, caption }: Props = $props();
 
   const sources = {
-    engine: ["Measured", "Data written by gunfinger's own code"],
-    browser: ["Computed here", "Computed in your browser by a port of gunfinger's front end"],
-    drawing: ["Drawing", "An illustration, not data"],
+    engine: ["Measured", "Results from a Gunfinger run"],
+    browser: ["Computed here", "Your browser analyses the excerpt"],
+    drawing: ["Drawing", "Illustration of the method"],
   } as const;
 </script>
 

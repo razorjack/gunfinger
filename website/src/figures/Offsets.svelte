@@ -177,7 +177,7 @@
   });
 </script>
 
-<Frame title="Ten seconds of a real mix against 265 files" source="engine">
+<Frame title="Ten seconds of the mix against 265 files" source="engine">
   <div class="controls top">
     <label>
       File
@@ -202,7 +202,7 @@
         class="figure-canvas"
         role="img"
         aria-label={current
-          ? `Hash hits in the selected view as dots: time in the mix across, time in the track upwards. ${current.line >= 3 ? `${current.line} of its ${current.hits} hits lie on one straight line.` : `Its ${current.hits} hits are scattered; at most ${current.line} agree.`}`
+          ? `Hash hits in the selected view as dots: time in the mix across, time in the track upwards. ${current.line >= 3 ? `${current.line} of its ${current.hits} hits lie on one straight line.` : `Of its ${current.hits} scattered hits, at most ${current.line} agree.`}`
           : "Loading"}
       ></canvas>
     </div>
@@ -213,26 +213,25 @@
         class="figure-canvas"
         role="img"
         aria-label={current
-          ? `The same hits counted by their offset, the track's time minus ${speedLabel} times the mix's. ${current.line >= 3 ? `One offset holds the ${current.line} hits of the line.` : "No offset stands out."}`
+          ? `Hits grouped by offset. Subtract ${speedLabel} times the mix time from the file time. ${current.line >= 3 ? `One offset holds the ${current.line} hits of the line.` : "No offset stands out."}`
           : "Loading"}
       ></canvas>
     </div>
   </div>
   {#if window && current}
     <p class="readout" aria-live="polite">
-      <strong>{count(current.hits)} hits</strong> for this file,
+      This file has <strong>{count(current.hits)} hits</strong>.
       {#if current.line >= 3}
-        <strong>{current.line}</strong> of them on one line.
+        <strong>{current.line}</strong> fall on one line.
       {:else}
-        no line: at most <strong>{current.line}</strong> of them agree, and a line needs 3.
+        At most <strong>{current.line}</strong> agree. A line needs 3.
       {/if}
       <span class="key" style="--swatch: var(--agree)"><i></i>on the line</span>
       <span class="key" style="--swatch: var(--faint-foreground)"><i></i>elsewhere</span>
     </p>
     <div class="ranking">
       <p class="small">
-        <strong>The most hits that agree, for each of the {ranked.length} files</strong>, tallest
-        first.
+        <strong>Largest group of agreeing hits in each of {ranked.length} files.</strong>
         {#if removed}
           Without the playing file, at most {strongest} hits agree.
         {:else}
@@ -243,7 +242,7 @@
         viewBox="0 0 {files.length * 3} 60"
         preserveAspectRatio="none"
         role="img"
-        aria-label={`Bars for ${ranked.length} files; the tallest is ${strongest} agreeing hits.`}
+        aria-label={`Files ranked by agreement. The best of ${ranked.length} files has ${strongest} agreeing hits.`}
       >
         {#each ranked as line, at (at)}
           <rect
@@ -257,14 +256,14 @@
       </svg>
       <label class="small">
         <input type="checkbox" bind:checked={removed} />
-        Leave the playing track out of the picture
+        Hide Kontempt
       </label>
     </div>
   {/if}
   {#snippet caption()}
-    Stakka &amp; Skynet, 33:20 to 33:30, first pass at +2.8%. Green dots mark the hits Gunfinger
-    counted on the line. The bars group hits by offset, so a line in the first plot appears as a
-    spike in the second. Only files found in the mix are named.
+    First pass at +2.8%, from 33:20 to 33:30. Green dots belong to the line. The menu includes eight
+    other files. The chart below the plots ranks the whole library. Hide Kontempt to rescale it
+    without rerunning the search.
   {/snippet}
 </Frame>
 

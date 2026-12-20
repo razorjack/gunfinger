@@ -7,7 +7,7 @@ const path = Astro.url.pathname;
 
 <header>
   <div class="shell bar">
-    <a class="name" href="/" aria-label={`${site.name}, start page`}>
+    <a class="name" href="/" aria-label={`${site.name}, home`}>
       <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="11" class="disc"></circle>
         <circle cx="12" cy="12" r="7.6" class="groove"></circle>
@@ -16,7 +16,7 @@ const path = Astro.url.pathname;
       </svg>
       <span>gunfinger</span>
     </a>
-    <nav aria-label="Sections">
+    <nav aria-label="Main navigation">
       {navigation.map(({ href, label }) => (
         <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
           {label}

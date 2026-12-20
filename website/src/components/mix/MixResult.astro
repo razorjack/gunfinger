@@ -15,8 +15,8 @@ const minutes = Array.from({ length: Math.floor(mix.seconds / 600) + 1 }, (_, at
 
 <figure class="frame wide mix-result">
   <header>
-    <h3>Tracklist and matching hits</h3>
-    <span class="source" title="Data written by gunfinger's own code">
+    <h3>Where each record plays</h3>
+    <span class="source" title="Results from a Gunfinger run">
       Measured
     </span>
   </header>
@@ -88,17 +88,17 @@ const minutes = Array.from({ length: Math.floor(mix.seconds / 600) + 1 }, (_, at
   </ol>
   {possible.map((entry) => (
     <p class="possible small">
-      <strong>Possible match.</strong> {entry.name} shares a passage with the original. Its{" "}
-      {count(entry.detections[0]!.hits)} hits fall between {clock(entry.detections[0]!.start)} and{" "}
-      {clock(entry.detections[0]!.end)}, while the original is playing. Gunfinger keeps the remix in
-      the table of plays and leaves it out of the tracklist.
+      <strong>One possible match stays off the list.</strong> The {count(entry.detections[0]!.hits)}{" "}
+      hits for {entry.name} all fall between {clock(entry.detections[0]!.start)} and{" "}
+      {clock(entry.detections[0]!.end)}. That passage also occurs in the original, which is playing
+      here. You can see both matches in the detailed report.
     </p>
   ))}
   <figcaption>
-    Read from left to right. Each orange bar covers ten seconds. Taller bars mean more matching
-    hashes lined up in the first pass. The line underneath marks where Gunfinger found the record.
-    Bars on two rows at the same time usually mean a blend. The percentages show how fast the
-    turntable was running. Two speeds mean the record played in two stretches at different speeds.
+    Read across for time in the mix. A bar shows how many hits lined up in ten seconds on the first
+    pass, starting at six hits. The line underneath marks the stretch we identified. Where two lines
+    overlap you can often hear a blend. The totals and speeds beside each name come from the second
+    pass. Two speeds mean we matched two stretches separately.
   </figcaption>
 </figure>
 
