@@ -16,7 +16,7 @@ use gunfinger_core::profile::Profile as LadderProfile;
 use serde::Serialize;
 
 use crate::files::write_json;
-use crate::harness::Harness;
+use crate::harness::{Harness, Ladder};
 use crate::invariant::scale::{self, Collection, SweepCensus};
 use crate::invariant::search_profile::StageProfile;
 use crate::invariant::{
@@ -875,8 +875,8 @@ fn panel_on_ladder(
         panel_sha256: String::new(),
         engine: "ladder",
         configuration: matching.name().unwrap_or_else(|| String::from("default")),
-        rule: gunfinger_core::confidence::Pass::Fitted.rule().to_string(),
-        rungs: (harness.search.extra_rungs > 0)
+        rule: matching.rule().to_string(),
+        rungs: (harness.search.extra_rungs > 0 || harness.search.ladder != Ladder::Both)
             .then(|| rungs_label(&rungs, harness.search.extra_rungs)),
         conditions_searched: None,
         lengths_searched: None,

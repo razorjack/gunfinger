@@ -92,6 +92,12 @@ pub struct Matching {
     /// ladder's tempos (`gap_search`, brief 84).
     #[arg(long, global = true)]
     pub gap_key_lock: bool,
+    /// The default matcher without its second pass: the first pass's
+    /// detections, set-aside lists and links as the default's, judged on
+    /// the first pass's scale (`Pass::Ladder`, 200 hits in 3 windows), an
+    /// arm of session 146's ablation.
+    #[arg(long, global = true, conflicts_with_all = ["single_pass", "speed_per_stretch", "trim_ends", "overlap_by_spans", "overlap_by_chains", "apart_in_speed", "second_pass_fit"])]
+    pub first_pass_only: bool,
 }
 
 /// `--second-pass-fit`'s values, one per `SecondPassFit`.
@@ -148,6 +154,7 @@ impl fmt::Debug for Matching {
             second_pass_fit,
             gap_rungs,
             gap_key_lock,
+            first_pass_only,
         } = self;
         let mut fields = formatter.debug_struct("Matching");
         fields
@@ -172,6 +179,9 @@ impl fmt::Debug for Matching {
         }
         if *gap_key_lock {
             fields.field("gap_key_lock", gap_key_lock);
+        }
+        if *first_pass_only {
+            fields.field("first_pass_only", first_pass_only);
         }
         fields.finish()
     }
@@ -257,6 +267,9 @@ impl Matching {
         if self.gap_key_lock {
             parts.push(String::from("gap-key-lock"));
         }
+        if self.first_pass_only {
+            parts.push(String::from("first-pass-only"));
+        }
         (!parts.is_empty()).then(|| parts.join("-"))
     }
 
@@ -269,6 +282,7 @@ impl Matching {
     pub fn options(&self) -> Options {
         let matcher = self.matcher().options();
         Options {
+            second_pass: matcher.second_pass && !self.first_pass_only,
             speed_per_stretch: self.speed_per_stretch,
             trim_weak_ends: self.trim_ends,
             second_overlap: self.second_overlap().unwrap_or(matcher.second_overlap),
@@ -414,7 +428,11 @@ impl Matching {
     }
 
     pub fn pass(&self) -> Pass {
-        self.matcher().pass()
+        if self.first_pass_only {
+            Pass::Ladder
+        } else {
+            self.matcher().pass()
+        }
     }
 }
 
@@ -441,7 +459,31 @@ mod tests {
         second_pass_fit: Fit::ChainSpeed,
         gap_rungs: 0,
         gap_key_lock: false,
+        first_pass_only: false,
     };
+
+    #[test]
+    fn first_pass_only_keeps_the_default_index_and_links_without_the_second_pass() {
+        let first = Matching {
+            first_pass_only: true,
+            ..DEFAULT
+        };
+
+        assert_eq!(
+            first.options(),
+            Options {
+                second_pass: false,
+                ..DEFAULT.options()
+            }
+        );
+        assert!(first.options().links.nearby_rungs);
+        assert_eq!(first.matcher(), Matcher::Fitted);
+        assert_eq!(first.pass(), Pass::Ladder);
+        assert_eq!(first.rule(), Pass::Ladder.rule());
+        assert_eq!(first.name().as_deref(), Some("first-pass-only"));
+        assert!(format!("{first:?}").contains("first_pass_only: true"));
+        assert!(!format!("{DEFAULT:?}").contains("first_pass"));
+    }
 
     #[test]
     fn the_search_over_the_gaps_writes_its_own_reports_and_records_its_settings() {
