@@ -141,3 +141,18 @@ copied here); they bind this session beside `docs/session-rules.md`.
   Registration: `key-lock` added to I2, C3's comparisons named, saved
   report reuse tested (unit test). D3's wording qualified. No fallback
   model was needed.
+- **D9 (03:31) A pause.** The session stopped between 02:03 and 03:30
+  (no tool ran; by inference the account's usage limit). The registered
+  runs started at 03:30 in tmux session `s144-queue`
+  (`work/s144/all.sh`: `queue.sh`, then `queue2.sh`; log
+  `work/s144/logs/queue.log`, one log per run in `work/s144/logs/`), at
+  8 jobs read from `work/s144/jobs` before each run. The orchestrating
+  thread was asked for 16 threads; without an answer the lowest-priority
+  condition (D with `--shifted-windows` at NAS scale) is dropped if the
+  queue would end after about 05:45.
+- **D10 (03:35) 14 threads.** The orchestrating thread confirmed the
+  usage limit and gave 14 threads from the next run (sessions 146 and
+  148 get 10 each and start NAS-scale runs within the hour). Every
+  registered condition is kept if the queue ends by about 06:00; D with
+  shifted windows at NAS scale is the one dropped otherwise. The NAS
+  timing series runs alternating, with the load written down per run.
