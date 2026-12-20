@@ -24,7 +24,7 @@ use std::sync::{Mutex, OnceLock};
 use gunfinger_core::confidence::Confidence;
 use gunfinger_core::index::Index;
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{self, Detection, WindowLine};
+use gunfinger_core::search::{self, Detection, Grid, Options, WindowLine};
 use gunfinger_core::speed::{Playback, Rung};
 use serde::Serialize;
 
@@ -79,8 +79,9 @@ pub fn search_audio(
     jobs: usize,
     label: &str,
 ) -> Vec<Detection> {
-    match (SINK.get(), audio.mono()) {
-        (Some(_), Some(samples)) => search(
+    let traced = SINK.get().is_some() || crate::ladder_evidence::is_open();
+    match (traced, audio.mono()) {
+        (true, Some(samples)) => search(
             matching,
             index,
             samples,
@@ -89,22 +90,26 @@ pub fn search_audio(
             jobs,
             label,
         ),
-        (Some(sink), None) => {
-            let mut sink = lock(sink);
-            if sink.failed.is_none() {
-                sink.failed = Some(format!(
-                    "{label}: a query of two channels has no lines of one search"
-                ));
+        (true, None) => {
+            if let Some(sink) = SINK.get() {
+                let mut sink = lock(sink);
+                if sink.failed.is_none() {
+                    sink.failed = Some(format!(
+                        "{label}: a query of two channels has no lines of one search"
+                    ));
+                }
             }
-            drop(sink);
+            crate::ladder_evidence::refuse(label);
             matching.search_audio(index, audio, ladder, jobs)
         }
-        (None, _) => matching.search_audio(index, audio, ladder, jobs),
+        (false, _) => matching.search_audio(index, audio, ladder, jobs),
     }
 }
 
 /// `matching.search`'s detections of `samples`; when a sink is open, from
-/// `search::trace_with`, with its lines written under `label`.
+/// `search::trace_with`, with its lines written under `label`, and with
+/// `--ladder-evidence` also the evidence of both grids
+/// (`ladder_evidence.rs`).
 pub fn search(
     matching: &Matching,
     index: &Index,
@@ -114,9 +119,9 @@ pub fn search(
     jobs: usize,
     label: &str,
 ) -> Vec<Detection> {
-    let Some(sink) = SINK.get() else {
+    if SINK.get().is_none() && !crate::ladder_evidence::is_open() {
         return matching.search(index, samples, profile, ladder, jobs);
-    };
+    }
     let trace = search::trace_with(
         index,
         samples,
@@ -126,6 +131,24 @@ pub fn search(
         matching.options(),
         |_, _| {},
     );
+    if crate::ladder_evidence::is_open() {
+        let second = search::trace_with(
+            index,
+            samples,
+            profile,
+            ladder,
+            jobs,
+            Options {
+                grid: Grid::Second,
+                ..matching.options()
+            },
+            |_, _| {},
+        );
+        crate::ladder_evidence::write(index, samples, profile, &trace, &second, label);
+    }
+    let Some(sink) = SINK.get() else {
+        return trace.detections;
+    };
     let assets: Vec<&str> = index
         .assets()
         .iter()

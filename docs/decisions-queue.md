@@ -964,6 +964,20 @@ external review (`docs/research/2026-11-05-external-review.md`).
 - **Recommendation.** Option (a) for the website; decide (b) or (c)
   before a paper's supplementary material.
 
+### 22. Publishing the figure data and an audio excerpt (since 2026-12-20)
+
+- **What.** Session 147 exported the data of three website figures
+  (`docs/publication/figures/`, 0880-0883) and a 20 s Opus excerpt of
+  "World of Fantasy (Beat Doctor remix)" by Psychadelik Pedestrian
+  (CC BY 4.0; attribution in `audio/ATTRIBUTION.txt`).
+- **Decision for the user.** Whether the website publishes the excerpt
+  (the licence allows it with attribution) and the figure data. Figure 2
+  holds data derived from tracks under non-commercial licences (no
+  audio of them); figure 3 holds rates on the private collection and no
+  file names.
+- **Recommendation.** Publish both with the attribution, once the rights
+  questions of 0821 that bear on the release are answered.
+
 ## Decided
 
 - **2026-12-20: the roles of five public mixes.** Of the mixes found by

@@ -165,6 +165,7 @@ that holds it.
 - "Session 143" (2026-12-20): one evidence format for publication and an offline check; 241 of 241 comparisons with the published values of 0712, 0742, 0760-0762 and 0802-0803 pass on a bundle without audio, names or paths; release left to the user. `this file`
 - "Session 142" (2026-12-20): the shifted windows on the shared passages at every grid offset (169 to 179 wrong answers of 1,120 results, all related versions already named at other offsets, no new passage or pair) and under 0285's library changes (no flip); recommended: merge opt-in. `this file`
 - "Session 139" (2026-12-19): `--shifted-windows` with one first pass for both grids, every report checked unchanged; the option costs 1.11 times the search at 262 tracks and 1.80 at NAS scale (2.0 before). `this file`
+- "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
 
 ## Session 70
 
@@ -8245,3 +8246,63 @@ checklist `docs/session-139-checklist.md`, experiments 0810-0812, ADR
 6. For the user (decisions queue item 1, updated): the option now costs
    1.11 times the search with 262 tracks and 1.80 at NAS scale (one mix,
    the lighter load), every report checked unchanged.
+
+## Session 147
+
+Figure data for the website, on the night of 2026-12-19 to 2026-12-20,
+at 4 CPU threads. Branch `s147-figure-data`, made from
+`night-2026-12-19` at `e5301561`, with session 137's registration
+commit `fa91108f` merged at the start. Brief `docs/brief-147.md`,
+checklist `docs/session-147-checklist.md`, experiments 0880-0883.
+
+- **What was made.** `gunfinger-eval figure-data speed` and
+  `figure-data grid` (`crates/gunfinger-eval/src/figure_data.rs`,
+  `commands/figures.rs`): exports from the core's public functions and
+  both engines' searches; no core or product code changed.
+  `scripts/analysis/figure_grid.py` (137's rules replayed),
+  `figure_risk.py` (138's material with intervals at each threshold),
+  `figure_preview.py` (static previews). Data, formats, sizes, commands
+  and the audio excerpt with its attribution:
+  `docs/publication/figures/` (README first).
+- **Build and runs.** `work/bin/s147-final/gunfinger-eval` (commit
+  `df594fca`, SHA-256 `9540bab6...`), `work/s147/run-final.sh` and its
+  logs; the evidence of figure 2 `work/s147/final-grid.jsonl`; previews
+  `work/s147/preview/` (open from disk). Each export took 1.5 min at 4
+  jobs on a shared machine (indicative). `work/s147/grid/explore.jsonl`
+  is the screen that found the shared passage (D3).
+- **Material.** Development public material only (T10 and B1 of 0820);
+  no kept mix or its tracks, no private audio. The figure 1 excerpt is
+  CC BY 4.0 (D1); the other plays' files are non-commercial licences,
+  so only their data is exported.
+- **Reviews.** Code: Codex `gpt-6.2-sol` (high), eight findings, all
+  fixed before the final runs (brief D4). Numbers of 0880-0883: Codex
+  `gpt-6.2-sol` (high), see the brief.
+- **Not run.** `regress`: the change adds a subcommand and touches no
+  search code path of either engine.
+- **Changes outside the session's own files.** CLAUDE.md item 18, the
+  roadmap ("Public DJ-mix datasets and per-second scoring"), status,
+  decisions queue item 22. The merge of `fa91108f` brings session 137's
+  files as of its registration.
+
+### Questions for the user
+
+1. Whether the website publishes the 20 s audio excerpt
+   (`docs/publication/figures/audio/`, CC BY 4.0, attribution beside
+   it) and the figure data (decisions queue item 22).
+2. Whether T10/2 and its compilation edit (figure 2's shared passage)
+   are different edits, as their titles and lengths suggest; nobody has
+   listened (also session 140's question 3).
+
+### Handoff
+
+1. The website's author starts at `docs/publication/figures/README.md`;
+   the previews show one plain way to draw each file.
+2. The invariant engine reports no line membership: the posting marks
+   and triplet overlay of figure 1 are approximate (README), the line
+   counts exact. A read-only accessor in the core that returns each
+   line's hits would make them exact; that is a core change, recorded
+   here as a request.
+3. Figure 2's population is 0791's seen panel; when session 137's fresh
+   panel is scored, `figure_grid.py` can read its score file instead (the
+   same `figure` rows) after its report is reviewed.
+

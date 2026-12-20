@@ -2,6 +2,7 @@
 
 mod clusters;
 mod evaluation;
+mod figures;
 mod invariant;
 mod invariant_scale;
 mod library;
@@ -268,6 +269,9 @@ pub enum Command {
     /// of the corpus and the collection, the sweep, a set's scan and the
     /// cost of a query, beside the ladder's NAS-scale runs (session 92).
     InvariantNas(invariant_scale::InvariantNasArgs),
+    /// Data for the website's figures (brief 147), written from the
+    /// engines' own analyses and searches of public audio.
+    FigureData(figures::FigureDataArgs),
 }
 
 /// The commands that take --other-peaks-dir, by `Command::name`.
@@ -438,6 +442,7 @@ impl Command {
             Command::EventSurvival(_) => "event-survival",
             Command::QueryCost(_) => "query-cost",
             Command::InvariantNas(_) => "invariant-nas",
+            Command::FigureData(_) => "figure-data",
         }
     }
 }
@@ -525,7 +530,7 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
-    if harness.search.ladder_lines.is_some() {
+    if harness.search.ladder_lines.is_some() || harness.search.ladder_evidence.is_some() {
         let lined = match command {
             Command::InvariantNas(args) => matches!(
                 args.run,
@@ -540,7 +545,26 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
         };
         if !lined || !harness.search.matching.gap_search().is_off() {
             return Err(String::from(
-                "--ladder-lines needs invariant-nas panel with --ladder-index, or the ladder's scan or shared without --harmonic, and no search over the gaps",
+                "--ladder-lines and --ladder-evidence need invariant-nas panel with --ladder-index, or the ladder's scan or shared without --harmonic, and no search over the gaps",
+            ));
+        }
+        if harness.search.ladder_evidence.is_some()
+            && (harness.search.ladder_second_grid.is_some() || harness.search.scan_lead.is_some())
+        {
+            return Err(String::from(
+                "--ladder-evidence searches both grids itself: give neither --ladder-second-grid nor --scan-lead",
+            ));
+        }
+        if harness.search.ladder_evidence.is_some() && harness.search.matching.name().is_some() {
+            return Err(String::from(
+                "--ladder-evidence rebuilds the default matcher's second pass: give no matching option",
+            ));
+        }
+        if harness.search.ladder_evidence.is_some()
+            && harness.search.ladder_evidence == harness.search.ladder_lines
+        {
+            return Err(String::from(
+                "--ladder-lines and --ladder-evidence write two files: give them different paths",
             ));
         }
     }
@@ -881,6 +905,9 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     if let Some(path) = &harness.search.ladder_lines {
         crate::ladder_lines::open(path)?;
     }
+    if let Some(path) = &harness.search.ladder_evidence {
+        crate::ladder_evidence::open(path)?;
+    }
     if let Some(seconds) = harness.search.scan_lead {
         crate::ladder_grid::lead_scans(seconds)?;
     }
@@ -957,6 +984,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
+        Command::FigureData(args) => figures::figure_data(jobs, args),
     }?;
     // The probes' total over the command's searches, in a build with them.
     search_profile::write_if_probed(
@@ -970,6 +998,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     crate::chain_windows::finish()?;
     crate::break_lines::finish()?;
     crate::ladder_lines::finish()?;
+    crate::ladder_evidence::finish()?;
     crate::ladder_grid::finish()?;
     crate::stretches::finish()
 }

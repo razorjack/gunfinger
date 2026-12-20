@@ -170,6 +170,14 @@ pub struct SearchOptions {
     /// not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub ladder_lines: Option<PathBuf>,
+    /// Where --ladder-lines applies: also search each query on the second
+    /// grid of windows (`Grid::Second`) and write, for both grids'
+    /// detections, the hits near each fitted alignment with their query
+    /// times to PATH, one JSON line per query (`ladder_evidence.rs`, brief
+    /// 137). Reports and detections do not change; search times include
+    /// both searches.
+    #[arg(long, global = true, value_name = "PATH")]
+    pub ladder_evidence: Option<PathBuf>,
     /// With invariant-nas panel or pieces --ladder-index, shared with
     /// the ladder, the downmix front end and --only-index (brief 134), or
     /// grid with the ladder and the downmix front end (brief 142):

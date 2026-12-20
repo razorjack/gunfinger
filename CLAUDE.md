@@ -55,7 +55,10 @@ anything else:
    changes; `scripts/analysis/shifted_safety.py`); for the cost of
    `identify --shifted-windows`, session 139's (`docs/brief-139.md`,
    `docs/session-139-checklist.md`, experiments 0810-0812: one first
-   pass for both grids)
+   pass for both grids); session 137's window
+   rules replayed on fixed evidence (`docs/brief-137.md`,
+   `docs/session-137-checklist.md`, experiments 0790 and up;
+   `--ladder-evidence`, `scripts/analysis/window_rules.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)
@@ -223,7 +226,10 @@ anything else:
    `docs/research/2026-12-17-literature-review-notes.md` first, then the
    review they summarise (`2026-12-17-literature-review.md`, with
    `2026-12-17-literature-sources.csv`), and the decisions of 2026-12-19
-   in `docs/decisions-queue.md` ("Decided"). Of the JKU Mixotic set,
+   in `docs/decisions-queue.md` ("Decided"); for claim 2 (short plays
+   and the window grid), session 137's experiments 0790 and up and the
+   figure's data `docs/experiments/data/0794-window-rules-figure.json`.
+   Of the JKU Mixotic set,
    mixes 044, 222 and 281 are development material; never decode,
    fingerprint or search mixes 123, 230, 275, 278, 282, 285 and 286 or
    reference tracks played only in them. Of the public mixes of
@@ -241,3 +247,8 @@ anything else:
    `docs/publication/` (README, `evidence-schema.md`), session 143's
    `docs/brief-143.md` and experiments 0840 and up
    (`scripts/analysis/evidence_bundle.py`).
+   Session 147 exported the website's figure data
+   (`docs/brief-147.md`, `docs/session-147-checklist.md`, experiments
+   0880-0883; `docs/publication/figures/`, its README first;
+   `figure-data speed|grid`, `scripts/analysis/figure_grid.py`,
+   `figure_risk.py`, `figure_preview.py`)

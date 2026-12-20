@@ -1771,3 +1771,18 @@ not resolve the second).
 At NAS scale most of a search is making each window's lines, which each
 grid still does; 0810 measures where the time goes and ADR 0027's
 "Cost" says what a further saving would need.
+
+## 2026-12-20: session 147, figure data for the website
+
+Data for three interactive figures, exported once from the engines'
+own code on public development material, with documented formats,
+sizes and static previews (`docs/publication/figures/`, README first):
+a CC BY excerpt (20 s of T10 position 4) under 46 speed and tempo
+renders and six damages, with both engines' points, hashes, hits,
+lines and detections (0881); the window grid over two generated plays
+at 20 phases, with session 137's rules replayed (0882); session 138's
+risk curves with intervals at each threshold (0883). New:
+`gunfinger-eval figure-data speed|grid`; `scripts/analysis/figure_grid.py`,
+`figure_risk.py`, `figure_preview.py`. Publishing the audio and the data
+is the user's decision (decisions queue item 22). Experiments 0880-0883;
+brief `docs/brief-147.md`; notes "Session 147".
