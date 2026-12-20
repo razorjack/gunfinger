@@ -137,18 +137,24 @@ The scorer checks each first-grid detection against the report, including
 the order, file, hits and windows. It checks the confident plays and
 requires every replayed detection to reproduce the original count.
 
-In experiments 0851 and 0852, counting any overlap and matching events
-at an intersection over union of at least 0.30 gave the same totals.
-Here each pair of counts gives hard cuts first, then fades.
+We scored each play twice. First we counted any overlap with a detection
+of the right track. Then we required the overlap to cover at least 30%
+of the union of the two intervals. Both methods gave the same totals
+(experiments 0851 and 0852).
 
-| Rule | 15 s | 20 s | 25 s | Found of 702 |
-|---|---|---|---|---:|
-| L at 240 | 53 / 20 | 103 / 67 | 114 / 106 | 463 |
-| L+S at 240 | 90 / 36 | 107 / 103 | 114 / 109 | 559 |
-| L2r at 240 | | | | 563 |
-| V3 at 200 | | | | 647 |
-| W2 at 187 | | | | 650 |
-| Z20 at 114 | | | | 672 |
+The number after each rule is its minimum hit count. The second column
+shows how many of the 702 plays it found. On a phone, scroll across for
+the breakdown by duration. Each pair gives hard cuts first, then fades,
+each out of 117.
+
+| Rule | Found | 15 s | 20 s | 25 s |
+|---|---:|---:|---:|---:|
+| Three windows (L), 240 | 463 | 53 / 20 | 103 / 67 | 114 / 106 |
+| Search twice (L+S), 240 | 559 | 90 / 36 | 107 / 103 | 114 / 109 |
+| Shifted (L2r), 240 | 563 | 91 / 37 | 108 / 104 | 114 / 109 |
+| Overlap (V3), 200 | 647 | 106 / 97 | 109 / 107 | 115 / 113 |
+| Two windows (W2), 187 | 650 | 106 / 99 | 109 / 107 | 116 / 113 |
+| Gridless (Z20), 114 | 672 | 112 / 107 | 112 / 112 | 116 / 113 |
 
 The three registered comparisons use 95% intervals from resampling
 the 117 recordings. L+S gained 13.68 percentage points over L
@@ -173,9 +179,13 @@ python3 -I "$tools/unmixdb_transfer.py" W/truth/truth.json transfer.json \
 ```
 
 The script first checks experiment 0705’s counts on 3,542 audible
-whole plays. At their own rules the ladder found 2,368 and R found
-2,795. At the first pair of transferred thresholds the ladder at 131
-found 2,809 against R’s 2,795. At the second, the ladder at 240 found
-2,368 against 2,672 for R at k +21. We matched those thresholds on
-another collection. The comparison cannot establish equal risk on
-UnmixDB.
+whole plays. With each engine’s usual settings, the pair-hash engine
+found 2,368 plays and the triplet engine (R) found 2,795.
+
+We then changed one engine at a time. Lowering the pair-hash threshold
+from 240 to 131 hits brought its count up to 2,809. Keeping it at 240
+and raising the triplet thresholds by 21 hits brought the triplet
+engine’s count down to 2,672. We matched these settings on the number
+of related versions each engine named in a different collection.
+UnmixDB has too few related versions to tell us whether the error
+rates match here.

@@ -9471,4 +9471,8 @@ See [brief 161](brief-161.md) and its [checklist](session-161-checklist.md).
   Inspected offline captures of all pages and 41 figure views including
   interactions at 1280 and 390 px, light and dark. All 90 links to
   fragments resolve uniquely. Checked repository links locally.
-- Master audits and merges. No push or deployment.
+- Merged locally at `4e298bc1`. The integration check filled in the
+  recipe’s missing counts by duration and transition from 0851 and
+  checked all six rendered rows against the 702 public play records.
+  The crates, scripts and build inputs match the passing full check
+  from session 159. No push or deployment.
