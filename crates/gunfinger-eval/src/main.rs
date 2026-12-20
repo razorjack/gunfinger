@@ -13,6 +13,7 @@ mod commands;
 mod counterexamples;
 mod digest;
 mod families;
+mod figure_data;
 mod files;
 mod fullest;
 mod gap_search;

@@ -2,6 +2,7 @@
 
 mod clusters;
 mod evaluation;
+mod figures;
 mod invariant;
 mod invariant_scale;
 mod library;
@@ -268,6 +269,9 @@ pub enum Command {
     /// of the corpus and the collection, the sweep, a set's scan and the
     /// cost of a query, beside the ladder's NAS-scale runs (session 92).
     InvariantNas(invariant_scale::InvariantNasArgs),
+    /// Data for the website's figures (brief 147), written from the
+    /// engines' own analyses and searches of public audio.
+    FigureData(figures::FigureDataArgs),
 }
 
 /// The commands that take --other-peaks-dir, by `Command::name`.
@@ -438,6 +442,7 @@ impl Command {
             Command::EventSurvival(_) => "event-survival",
             Command::QueryCost(_) => "query-cost",
             Command::InvariantNas(_) => "invariant-nas",
+            Command::FigureData(_) => "figure-data",
         }
     }
 }
@@ -979,6 +984,7 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
         Command::EventSurvival(args) => invariant::event_survival(harness, jobs, args),
         Command::QueryCost(args) => invariant::query_cost(harness, jobs, args),
         Command::InvariantNas(args) => invariant_scale::invariant_nas(harness, jobs, &args),
+        Command::FigureData(args) => figures::figure_data(jobs, args),
     }?;
     // The probes' total over the command's searches, in a build with them.
     search_profile::write_if_probed(
