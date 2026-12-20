@@ -168,7 +168,7 @@ that holds it.
 - "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
 - "Session 141" (2026-12-20): the window effect on 702 plays generated from UnmixDB's open half, regenerated bit for bit; the second grid +13.7 points, placement 69% of today's misses in the replay, V3 at 200 ahead by 12.5, nothing named with the target held out; 0705 at 0741's points. `this file`
 - "Session 145" (2026-12-20): both engines on the two development public mixes: 31 of 33 positions found in order by every system at a public index, none lost and no collection file named with the NAS collection around; what the mixes contain; proposed times, unchecked. `this file`
-- "Session 146" (2026-12-20): the ladder's ablation on 120 new recordings: speed search and key lock each lose whole conditions, the second pass 2.7 points (pitch ride, blend) at no measurable CPU, the 3-window condition costs 69 of 120 plays of 15 s and protects nothing measurable at an equal count of related versions. `this file`
+- "Session 146" (2026-12-20): the ladder's ablation on 120 new recordings: speed search and key lock each lose whole conditions, the second pass 2.7 points (pitch ride, blend) at no measurable CPU, the 3-window condition costs 69 of 120 plays of 15 s and shows no protection on this panel at an equal count of related versions. `this file`
 
 ## Session 70
 
@@ -8552,3 +8552,7 @@ Everything stopped from about 02:05 to 03:30 (the usage limit; D9).
 3. The ladder's cost by part: key lock 1.75 times the turntable ladder,
    second pass nothing measurable, the second grid 1.80 times (0812).
 
+4. `regress listening-2026-12-15-linux --strict` with build `s146-a`
+   (05:39, under the shared lock): every report equal to its baseline's
+   apart from timing; 720 of 720 sweep queries identical
+   (`work/s146/logs/regress-262.log`).

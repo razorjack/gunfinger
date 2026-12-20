@@ -1832,7 +1832,7 @@ no measurable CPU (0891, 0892). Hits alone at 241 finds 69 more plays of
 15 s and names nothing more on the absent arm; windows every 5 s and the
 second grid recover the same plays (0891). Against the adopting
 experiments (0893): agreement for the speed search, key lock and the
-second grid; the window condition is a cost here, not a protection.
+second grid; the window condition is a cost here and shows no protection on this panel (80 absent recordings, an upper bound near 3.75% per recording).
 `scripts/analysis/ladder_ablation.py`; brief `docs/brief-146.md`; notes
 "Session 146".
 

@@ -160,3 +160,16 @@ cable (local address 192.168.88.250) at 01:48.
   then back) gives the default alone. The registered runs' CPU time is
   reported beside it; the two series ran under different loads and only
   ratios within one compare.
+- **D15** (05:50, numbers review). The numbers review (Codex
+  `gpt-6.2-sol`, high) of 0891-0893 reproduced the tables, intervals and
+  timing arithmetic and asked for: the grid rows' counts in the right
+  order; key lock's all-condition difference; wrong names per condition
+  group beside the gains and with units; the bound that zero wrong names
+  on 80 absent recordings leaves; the calibration's attained counts
+  beside the publication statement; the timing's limits (one workload,
+  elapsed against CPU in 0812); the indexed count (40,502); the D13
+  check marked as added; and tighter historical comparisons. All
+  applied. On D11: blocks 1 and 2 ended at 05:09 and 05:17; block 3 was
+  dropped at 04:46 because it could not itself end by 05:45, a stricter
+  reading than 0890's wording (both blocks ending before 05:45), taken
+  before any score.

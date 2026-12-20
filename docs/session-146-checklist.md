@@ -9,5 +9,6 @@
 - [x] Registration 0890 committed before any scored search; renders
 - [x] Blocks 1 and 2 (block 3 not run, D11); alternating timing series (D14)
 - [x] Score; experiments 0891-0893
-- [ ] Numbers review; roadmap, notes "Session 146", status, CLAUDE.md item 18
-- [ ] fmt, clippy, tests of gunfinger-eval; commit; WORK-DONE
+- [x] Numbers review (D15); roadmap, notes "Session 146", status, CLAUDE.md item 18
+- [x] fmt, clippy, 622 tests of gunfinger-eval; regress --strict equal
+- [ ] Commit; WORK-DONE
