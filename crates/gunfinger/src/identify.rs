@@ -393,7 +393,9 @@ fn identify(
     };
     request.console.progress_done();
     if let Some(stretches) = &key_lock_over {
-        let seconds: f64 = stretches.iter().map(|(start, end)| end - start).sum();
+        let seconds = stretches
+            .iter()
+            .fold(0.0, |total, (start, end)| total + (end - start));
         request.console.detail(format_args!(
             "searched key lock over {} stretches, {:.1} s of {:.1} s",
             stretches.len(),

@@ -8525,7 +8525,8 @@ option of `identify`.
   query; only detections below the confident tier removed.
 - Development mixes at NAS scale (0864): every confident play kept, the
   gaps unchanged; CPU 0.57-0.59 and wall 0.60-0.63 of both's (load
-  29-40); D with `--shifted-windows` in 0864's last bullet.
+  29-40); with `--shifted-windows` the same plays as without it in both
+  arms, CPU 0.53-0.59 of both's (one run each).
 
 ### Handoff
 
@@ -8542,8 +8543,10 @@ option of `identify`.
    `regress --strict` fails on the panels digest (brief D12).
 4. ADR number 0028 is taken here; session 148 takes the next one if it
    writes an ADR.
-5. Known cosmetic defect: `--verbose` prints "-0.0 s" for a mix without
-   stretches (an empty sum of floats); reports are not affected.
+5. `--verbose` printed "-0.0 s" for a mix without stretches (an empty
+   sum of floats) in `s144-a`; fixed after the scored runs in `s144-b`
+   (a fold from 0.0), which changes no report; the 262-track regression
+   ran again with `s144-b`.
 
 ### Questions this leaves for us
 
