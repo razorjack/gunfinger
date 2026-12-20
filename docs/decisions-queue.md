@@ -1036,11 +1036,11 @@ external review (`docs/research/2026-11-05-external-review.md`).
   (`2026-12-20-b-public`, 9.7 MB, UnmixDB only) discloses nothing
   private and could be released on its own. **A new disclosure** (0933):
   the timed hits of private queries are a recording-specific pattern
-  (98-99% of hit times repeat within 16 ms between two renders of one
-  passage, against 36-40% for another recording), so a reader holding a
+  (per-length medians: 98-99% of hit times repeat within 16 ms between
+  two renders of one passage, against 36-40% for another recording), so a reader holding a
   recording and the open-source engine could probably test whether it is
   in the collection (an inference; no such test was run). This applies
-  to session 143's 4,525 timed candidates too. Further options: (d)
+  to session 143's 6,650 timed candidates too. Further options: (d)
   release private timed hits only after rounding their times (the
   replayed rules would then no longer be checkable exactly), or (e)
   release timed hits only for public material, and the private searches'

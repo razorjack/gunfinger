@@ -60,9 +60,11 @@ against text. On session 150's bundle check the same rule confirms 35.
 The 151 that cite a covered experiment without a recomputed match are
 mostly parameters and design counts that the check does not recompute
 (240 hits, 15 and 25 s, 10,000 resamplings, 20,910 saved candidates,
-the sets 044, 222 and 281), values the bundle cannot give (0794's
-continuous start 4,016.5 and 4,490.4; 0793's margins after session 135's
-two pairs explained by name, -41 and -29), values of other experiments
+the sets 044, 222 and 281), values the check does not compute
+(0794's continuous start, 4,016.5 and 4,490.4, whose evidence the bundle
+holds but whose computation was left out for time) or that the bundle
+cannot give (0793's margins after session 135's two pairs explained by
+name, -41 and -29), values of other experiments
 cited in the same paragraph (0795, 0905), and 0794's published interval
 ends (-22.68, -21.18), which the check compares only within 0.10 points
 because their resampling order uses private keys (0931). A match is a

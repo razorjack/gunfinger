@@ -8784,7 +8784,8 @@ rendered, nothing read from the NAS, no crate changed.
   `2026-12-20`. Its public part `2026-12-20-b-public` (9.7 MB). The
   `.gz` tables are now written with a zero header time, so a re-export
   gives the same digests (two exports of the public part did; the three
-  exports of the whole bundle have identical decompressed tables, D8).
+  exports of the whole bundle have identical decompressed tables, by
+  `cmp` during the session; the earlier exports were then deleted, D8).
 - The check: `work/s152/check.txt`, `check.json`; the public check from
   an empty directory `work/s152/empty-check.txt`; the mutation runs
   `work/s152/mutation-1.txt`, `mutation-2.txt` (`mutate.py`); the
@@ -8795,7 +8796,10 @@ rendered, nothing read from the NAS, no crate changed.
   `check --public`, `disclosure`.
 - Reviews: code by Codex `gpt-6.2-sol` (high), six findings, five taken
   and one recorded as a limit (brief, D7); the experiment files' numbers
-  by the same model (below).
+  by the same model: 11 corrections (fold sizes, condition names, times
+  and memory, the 11 s cell of 0932, session 143's 6,650 timed
+  candidates, the recordings timed hits cover, a citation) and three
+  qualifications, all taken; no fallback model was needed.
 
 **Findings that no experiment holds.**
 - Session 137's and session 141's scorers ported to the bundle agree

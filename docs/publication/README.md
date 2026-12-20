@@ -82,7 +82,7 @@ Session 141's test of the window effect (0850-0851) uses only public
 audio: 702 short plays generated from UnmixDB's open half. A reader with
 no access to the private collection can rebuild it and check it against
 the published counts, in five steps (session 152; tested from an empty
-directory, 0933).
+directory, 0934).
 
 1. **Download** from Zenodo record 1422385 the three archives of the open
    half and check their digests:
