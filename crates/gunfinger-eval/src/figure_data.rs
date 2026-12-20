@@ -38,7 +38,7 @@ use std::path::{Path, PathBuf};
 
 use gunfinger_core::confidence::Confidence;
 use gunfinger_core::decode::{Excerpt, decode};
-use gunfinger_core::hash::{PairHash, Point, for_each_pair, pair_hash, targets};
+use gunfinger_core::hash::{MAX_DELTA_FRAMES, PairHash, Point, for_each_pair, pair_hash, targets};
 use gunfinger_core::index::Index;
 use gunfinger_core::invariant::hash::{EventPoint, reference_triplets};
 use gunfinger_core::invariant::transform::Transform;
@@ -1337,11 +1337,6 @@ pub fn grid(
     crate::ladder_evidence::finish()
 }
 
-/// How far before and after a window its audio is analysed, so that the
-/// peaks near its ends have their neighbourhoods and its last anchors their
-/// targets.
-const MIX_WINDOW_MARGIN_SECONDS: f64 = 3.0;
-
 /// One played track of `figure-data mix`, named by its file's tags.
 #[derive(Serialize)]
 pub struct MixTrack {
@@ -1365,6 +1360,10 @@ pub struct MixDetection {
     pub windows: u32,
     /// `[window, hits]` of each first-pass line of its chain.
     pub chain: Vec<[u32; 2]>,
+    /// `[window, hits]` of each window the second pass counted: the hits
+    /// of its densest run near the chain's alignment. Their sum is `hits`
+    /// and their number `windows`; the export fails when they are not.
+    pub second_pass: Vec<[u32; 2]>,
 }
 
 /// One rung's view of one window of the mix.
@@ -1375,9 +1374,11 @@ pub struct MixRung {
     pub pairs: usize,
     /// Their hits on the postings the first pass scans.
     pub hits: usize,
-    /// `[track, line hits]` for each track of `tracks` with a line.
+    /// `[track, line hits]` for each track of `tracks` with a line (3 hits
+    /// or more, as the search keeps them).
     pub named: Vec<[u32; 2]>,
-    /// The strongest line of any other file of the library.
+    /// The strongest line of any other file of the library, 0 when none
+    /// has one.
     pub strongest_other: u32,
 }
 
@@ -1385,38 +1386,24 @@ pub struct MixRung {
 #[derive(Serialize)]
 pub struct MixHits {
     pub speed: f64,
-    /// `[query seconds, file, file seconds]`: the anchor's time in the mix
-    /// (to 1 ms), the file (a position in `tracks`, or `tracks.len() + n`
-    /// for the n-th other file, numbered by first appearance in this
-    /// file), and the posting's time in that file.
-    pub hits: Vec<(f64, usize, f64)>,
-    /// `[file, hits, line hits, line offset seconds]` of each file with a
-    /// hit: its hits, those of its strongest line and that line's mean
-    /// offset (file seconds minus speed times mix seconds).
+    /// `[query seconds, file, file seconds, agrees]`: the anchor's time in
+    /// the mix (to 1 ms), the file (a position in `tracks`, or
+    /// `tracks.len() + n` for the n-th other file, numbered by first
+    /// appearance in this file), the posting's time in that file, and 1
+    /// when the hit is one of its file's largest group of agreeing hits.
+    pub hits: Vec<(f64, usize, f64, u8)>,
+    /// `[file, hits, agreeing hits, offset seconds]` of each file with a
+    /// hit: its hits, the most of them whose offsets lie within the line
+    /// span of each other, and that group's mean offset (file seconds
+    /// minus speed times mix seconds). The group is a line of the search
+    /// from 3 hits.
     pub files: Vec<(usize, usize, u32, f64)>,
-}
-
-/// One detection's file in one window, analysed at the detection's fitted
-/// speed and looked up in every posting list, as the second pass does.
-/// The line is counted here for display; the detection's `hits` are the
-/// second pass's own count over all its windows.
-#[derive(Serialize)]
-pub struct MixFitted {
-    pub track: usize,
-    pub speed: f64,
-    pub pairs: usize,
-    /// `[query seconds, file seconds]` of each hit on the file.
-    pub hits: Vec<(f64, f64)>,
-    pub line_hits: u32,
-    pub line_offset_seconds: f64,
 }
 
 #[derive(Serialize)]
 pub struct MixWindow {
     pub window: u32,
     pub start_seconds: f64,
-    /// Each detection that overlaps the window, at its fitted speed.
-    pub fitted: Vec<MixFitted>,
     /// The 41 turntable rungs.
     pub rungs: Vec<MixRung>,
     /// The hits of the rung with the strongest line of a track of
@@ -1434,6 +1421,16 @@ pub struct MixMade {
     pub library_postings: usize,
 }
 
+/// The search's detections below "possible": candidates it does not show.
+#[derive(Serialize)]
+pub struct MixWeaker {
+    pub detections: usize,
+    pub files: usize,
+    /// The one with the most hits; 0 and 0 when there is none.
+    pub strongest_hits: u32,
+    pub strongest_windows: u32,
+}
+
 #[derive(Serialize)]
 pub struct MixView {
     pub made: MixMade,
@@ -1442,46 +1439,43 @@ pub struct MixView {
     pub line_span_frames: f64,
     pub tracks: Vec<MixTrack>,
     pub detections: Vec<MixDetection>,
+    pub weaker: MixWeaker,
     /// `[track, window, hits, speed, key lock]`: the strongest first-pass
     /// line of each track of `tracks` in each window that has one.
     pub lines: Vec<(usize, u32, u32, f64, u8)>,
     /// The strongest first-pass line of any other file in each window, 0
-    /// when none has one.
+    /// when none has one. A file of `tracks` whose detection is only
+    /// possible is not among them.
     pub other_lines: Vec<u32>,
     pub windows: Vec<MixWindow>,
 }
 
-/// The hits of the strongest line among `offsets` (frames, any order): the
-/// most that lie within `search`'s line span of each other, and their mean.
-/// Display only: the search's own lines are `search::trace_with`'s.
-fn strongest_line(offsets: &mut [f64]) -> (u32, f64) {
-    offsets.sort_by(f64::total_cmp);
-    let mut best = (0, 0.0);
-    let mut first = 0;
-    for last in 0..offsets.len() {
-        while offsets[last] - offsets[first] > MIX_LINE_SPAN_FRAMES {
-            first += 1;
+/// `search`'s line span (`lines::LINE_SPAN_FRAMES`, in the search design
+/// as `line=2fr`), its least hits for a line (`min-hits=3`) and how far
+/// from a chain's alignment the second pass counts hits
+/// (`refine::SEARCH_FRAMES`) and analyses audio (`refine::MARGIN_SECONDS`).
+/// The export fails when its counts are not the search's.
+const MIX_LINE_SPAN_FRAMES: f64 = 2.0;
+const MIX_MIN_LINE_HITS: u32 = 3;
+const MIX_SECOND_PASS_REACH_FRAMES: f64 = 24.0;
+const MIX_SECOND_PASS_MARGIN_SECONDS: f64 = WINDOW_SECONDS;
+
+/// The largest run of `values` (sorted) that lie within the line span of
+/// its first, the earliest of equals: `refine::densest_by`, and the first
+/// of `lines::densest_clusters`.
+fn densest_run(values: &[f64]) -> std::ops::Range<usize> {
+    let mut best = 0..0;
+    let mut end = 0;
+    for start in 0..values.len() {
+        end = end.max(start);
+        while end < values.len() && values[end] - values[start] <= MIX_LINE_SPAN_FRAMES {
+            end += 1;
         }
-        let count = last + 1 - first;
-        if count > best.0 {
-            let mean = offsets[first..=last].iter().sum::<f64>() / count as f64;
-            best = (count, mean);
+        if end - start > best.len() {
+            best = start..end;
         }
     }
-    (best.0 as u32, best.1)
-}
-
-/// `search`'s line span (`lines::LINE_SPAN_FRAMES`, in the search design
-/// as `line=2fr`).
-const MIX_LINE_SPAN_FRAMES: f64 = 2.0;
-
-/// The postings a window's query pairs are looked up in.
-#[derive(Clone, Copy)]
-enum Lists {
-    /// Those the first pass scans: every list but the fullest 1%.
-    Scanned,
-    /// Every list, for one file: what the second pass counts.
-    AllOf(gunfinger_core::index::AssetId),
+    best
 }
 
 /// One hit of a window's query pair on a posting.
@@ -1494,9 +1488,11 @@ struct WindowHit {
     frame: u32,
     /// The posting's frame minus the anchor's frame in reference time.
     offset: f64,
+    /// Whether it is one of its file's largest group of agreeing hits.
+    agrees: bool,
 }
 
-/// One file's hits in a window and its strongest line.
+/// One file's hits in a window and its largest group of agreeing hits.
 #[derive(Clone, Copy)]
 struct FileLine {
     asset: u32,
@@ -1507,70 +1503,149 @@ struct FileLine {
 
 /// One rung's hits in one window, with the number of its query pairs: a
 /// hit for each query pair whose anchor lies in the window and each
-/// posting of `lists`.
-fn window_hits(
-    index: &Index,
-    samples: &[f32],
-    window: u32,
-    rung: Rung,
-    lists: Lists,
-) -> (usize, Vec<WindowHit>) {
+/// posting the first pass scans. The analysis is the first pass's
+/// (`lines::in_windows`): the rung's STFT of the whole mix, of which only
+/// the frames around the window are computed, and an anchor's window from
+/// its query frame.
+fn window_hits(index: &Index, samples: &[f32], window: u32, rung: Rung) -> (usize, Vec<WindowHit>) {
     let profile = Profile::CURRENT;
-    let rate = f64::from(profile.sample_rate);
-    let start_seconds = f64::from(window) * WINDOW_SECONDS;
-    let slice_start = (start_seconds - MIX_WINDOW_MARGIN_SECONDS).max(0.0);
-    let slice_end = start_seconds + WINDOW_SECONDS + MIX_WINDOW_MARGIN_SECONDS;
-    let first = (slice_start * rate) as usize;
-    let end = ((slice_end * rate) as usize).min(samples.len());
     let speed = rung.speed().0;
-    let points = rung.points(&samples[first.min(end)..end], &profile);
+    let window_frames = profile.frames(WINDOW_SECONDS);
+    // An anchor's targets lie up to `MAX_DELTA_FRAMES` reference frames
+    // after it.
+    let reach = (MAX_DELTA_FRAMES + 1.0) / speed;
+    let step = rung.hop(&profile) as f64 / profile.hop as f64;
+    let start = f64::from(window) * window_frames;
+    let first = ((start / step).floor() - 2.0).max(0.0) as usize;
+    let end = (((start + window_frames + reach) / step).ceil() + 2.0) as usize;
+    let points = rung.points_in(Signal::Mono(samples), &profile, first..end);
     let mut pairs = 0;
     let mut hits = Vec::new();
     for_each_pair(&points, |hash, anchor| {
         // A point's frame counts reference time: query time times the speed.
         let frame = points[anchor].frame;
-        let seconds = slice_start + profile.seconds(frame) / speed;
-        if seconds < start_seconds || seconds >= start_seconds + WINDOW_SECONDS {
+        if (frame / speed / window_frames) as u32 != window {
             return;
         }
         pairs += 1;
-        let query_frame = profile.frames(slice_start) * speed + frame;
-        let postings = match lists {
-            Lists::Scanned => index.scanned_postings(hash),
-            Lists::AllOf(asset) => index.postings_for_asset(hash, asset),
-        };
-        for posting in postings {
+        for posting in index.scanned_postings(hash) {
             hits.push(WindowHit {
-                seconds,
+                seconds: profile.seconds(frame / speed),
                 asset: posting.asset().0,
                 frame: posting.frame(),
-                offset: f64::from(posting.frame()) - query_frame,
+                offset: f64::from(posting.frame()) - frame,
+                agrees: false,
             });
         }
     });
     (pairs, hits)
 }
 
-/// Each asset's hits and strongest line among `hits`.
-fn lines_by_asset(hits: &[WindowHit]) -> Vec<FileLine> {
-    let mut by_asset: HashMap<u32, Vec<f64>> = HashMap::new();
-    for hit in hits {
-        by_asset.entry(hit.asset).or_default().push(hit.offset);
+/// Each asset's hits and largest group of agreeing hits among `hits`,
+/// whose members it marks.
+fn lines_by_asset(hits: &mut [WindowHit]) -> Vec<FileLine> {
+    let mut by_asset: HashMap<u32, Vec<usize>> = HashMap::new();
+    for (at, hit) in hits.iter().enumerate() {
+        by_asset.entry(hit.asset).or_default().push(at);
     }
     let mut lines: Vec<FileLine> = by_asset
         .into_iter()
-        .map(|(asset, mut offsets)| {
-            let (line, offset) = strongest_line(&mut offsets);
+        .map(|(asset, mut members)| {
+            members.sort_by(|&a, &b| hits[a].offset.total_cmp(&hits[b].offset));
+            let offsets: Vec<f64> = members.iter().map(|&at| hits[at].offset).collect();
+            let run = densest_run(&offsets);
+            for &at in &members[run.clone()] {
+                hits[at].agrees = true;
+            }
             FileLine {
                 asset,
-                hits: offsets.len(),
-                line,
-                offset,
+                hits: members.len(),
+                line: run.len() as u32,
+                offset: offsets[run.clone()].iter().sum::<f64>() / run.len() as f64,
             }
         })
         .collect();
     lines.sort_by_key(|line| line.asset);
     lines
+}
+
+/// `[window, hits]` of each window the second pass counts for
+/// `detection`, whose chain's first-pass lines are `chain`: the count of
+/// `refine::at_fitted_speed` made again from what the trace keeps. The
+/// stretch of the mix from 10 s before the chain's first hit to 10 s after
+/// its last is analysed at the detection's speed; a hit on the file counts
+/// near the alignment through the centre of the chain's strongest line;
+/// each window gives its densest run, from 3 hits.
+fn second_pass_windows(
+    index: &Index,
+    samples: &[f32],
+    detection: &Detection,
+    chain: &[&search::WindowLine],
+) -> Result<Vec<[u32; 2]>, String> {
+    let profile = Profile::CURRENT;
+    let rate = f64::from(profile.sample_rate);
+    let speed = detection.speed.0;
+    let strongest = chain
+        .iter()
+        .filter(|line| line.playback == detection.playback)
+        .max_by_key(|line| line.hits)
+        .ok_or_else(|| String::from("a detection's chain has no line of its playback"))?;
+    if strongest.track_seconds <= 0.0 {
+        return Err(String::from(
+            "a chain's strongest line starts before its file: its alignment is not in the trace",
+        ));
+    }
+    let first = profile.frames(strongest.start_seconds);
+    let centre = (first + profile.frames(strongest.end_seconds)) / 2.0;
+    let reference = profile.frames(strongest.track_seconds) + strongest.speed.0 * (centre - first);
+    let (Some(opening), Some(closing)) = (chain.first(), chain.last()) else {
+        return Err(String::from("a detection has no chain"));
+    };
+    let first_sample =
+        ((opening.start_seconds - MIX_SECOND_PASS_MARGIN_SECONDS).max(0.0) * rate) as usize;
+    let last_sample = (((closing.end_seconds + MIX_SECOND_PASS_MARGIN_SECONDS) * rate) as usize)
+        .min(samples.len());
+    let rung = match detection.playback {
+        RungPlayback::Turntable => Rung::Turntable(detection.speed),
+        RungPlayback::KeyLocked => Rung::KeyLocked(detection.speed),
+    };
+    let points = rung.points(
+        &samples[first_sample.min(last_sample)..last_sample],
+        &profile,
+    );
+    let start_frame = profile.frames(first_sample as f64 / rate);
+    let window_frames = profile.frames(WINDOW_SECONDS);
+    // `(window, deviation)` of each hit near the alignment.
+    let mut hits: Vec<(u32, f64)> = Vec::new();
+    for_each_pair(&points, |hash, anchor| {
+        let query_frame = start_frame + points[anchor].frame / speed;
+        let expected = reference + speed * (query_frame - centre);
+        for posting in index.postings_for_asset(hash, detection.asset) {
+            let deviation = f64::from(posting.frame()) - expected;
+            if deviation.abs() <= MIX_SECOND_PASS_REACH_FRAMES {
+                hits.push(((query_frame / window_frames) as u32, deviation));
+            }
+        }
+    });
+    hits.sort_unstable_by(|a, b| a.0.cmp(&b.0).then(a.1.total_cmp(&b.1)));
+    let counted: Vec<[u32; 2]> = hits
+        .chunk_by(|a, b| a.0 == b.0)
+        .map(|window| {
+            let deviations: Vec<f64> = window.iter().map(|hit| hit.1).collect();
+            [window[0].0, densest_run(&deviations).len() as u32]
+        })
+        .filter(|&[_, hits]| hits >= MIX_MIN_LINE_HITS)
+        .collect();
+    let total: u32 = counted.iter().map(|&[_, hits]| hits).sum();
+    if total != detection.evidence.hits || counted.len() as u32 != detection.evidence.windows {
+        return Err(format!(
+            "the second pass counted again gives {total} hits in {} windows where the search gave {} in {}",
+            counted.len(),
+            detection.evidence.hits,
+            detection.evidence.windows
+        ));
+    }
+    Ok(counted)
 }
 
 /// `figure-data mix`: one mix searched against a library's peak store by
@@ -1656,9 +1731,37 @@ pub fn mix(
             );
         }
     }
+    let weaker: Vec<&Detection> = trace
+        .detections
+        .iter()
+        .filter(|detection| detection.evidence.confidence() < Confidence::Possible)
+        .collect();
+    let strongest_weaker = weaker
+        .iter()
+        .max_by_key(|detection| detection.evidence.hits);
+    let weaker = MixWeaker {
+        detections: weaker.len(),
+        files: weaker
+            .iter()
+            .map(|detection| detection.asset.0)
+            .collect::<HashSet<u32>>()
+            .len(),
+        strongest_hits: strongest_weaker.map_or(0, |detection| detection.evidence.hits),
+        strongest_windows: strongest_weaker.map_or(0, |detection| detection.evidence.windows),
+    };
+    let second_passes = map_in_order(&shown_detections, jobs, |&i| {
+        let chain: Vec<&search::WindowLine> = trace.chains[i]
+            .iter()
+            .map(|&line| &trace.lines[line])
+            .collect();
+        second_pass_windows(&index, &samples, &trace.detections[i], &chain)
+    })
+    .into_iter()
+    .collect::<Result<Vec<_>, String>>()?;
     let detections = shown_detections
         .iter()
-        .map(|&i| {
+        .zip(second_passes)
+        .map(|(&i, second_pass)| {
             let detection = &trace.detections[i];
             MixDetection {
                 track: track_of[&detection.asset.0],
@@ -1678,6 +1781,7 @@ pub fn mix(
                     .iter()
                     .map(|&line| [trace.lines[line].window, trace.lines[line].hits])
                     .collect(),
+                second_pass,
             }
         })
         .collect();
@@ -1718,13 +1822,50 @@ pub fn mix(
     let mut window_views = Vec::new();
     for &window in windows {
         eprintln!("figure-data: window {window}");
-        let measured = map_in_order(&turntable, jobs, |&rung| {
-            window_hits(&index, &samples, window, rung, Lists::Scanned)
+        let mut measured = map_in_order(&turntable, jobs, |&rung| {
+            window_hits(&index, &samples, window, rung)
         });
         let by_asset: Vec<Vec<FileLine>> = measured
-            .iter()
+            .iter_mut()
             .map(|(_, hits)| lines_by_asset(hits))
             .collect();
+        // The search's own lines of this window on the turntable rungs:
+        // each is the strongest view of its alignment, so the hits counted
+        // here on its rung for its file are at least its hits, and no file
+        // has more hits on a turntable rung here than its strongest line
+        // of the search on either ladder.
+        let mut strongest_of: HashMap<u32, u32> = HashMap::new();
+        for line in trace.lines.iter().filter(|line| line.window == window) {
+            let at = strongest_of.entry(line.asset.0).or_default();
+            *at = (*at).max(line.hits);
+            if line.playback != RungPlayback::Turntable {
+                continue;
+            }
+            let counted = turntable
+                .iter()
+                .position(|rung| (rung.speed().0 - line.speed.0).abs() < 1e-9)
+                .and_then(|rung| {
+                    by_asset[rung]
+                        .iter()
+                        .find(|counted| counted.asset == line.asset.0)
+                })
+                .map_or(0, |counted| counted.line);
+            if counted < line.hits {
+                return Err(format!(
+                    "window {window}: a line of {} hits at {} is counted here as {counted}",
+                    line.hits, line.speed.0
+                ));
+            }
+        }
+        for line in by_asset.iter().flatten() {
+            let searched = strongest_of.get(&line.asset).copied().unwrap_or(0);
+            if line.line >= MIX_MIN_LINE_HITS && line.line > searched {
+                return Err(format!(
+                    "window {window}: {} agreeing hits counted here where the search's strongest line of the file has {searched}",
+                    line.line
+                ));
+            }
+        }
         let named_line = |rung: usize| {
             by_asset[rung]
                 .iter()
@@ -1748,13 +1889,14 @@ pub fn mix(
                     .iter()
                     .filter_map(|line| {
                         let track = *track_of.get(&line.asset)?;
-                        (line.line >= 3).then_some([track as u32, line.line])
+                        (line.line >= MIX_MIN_LINE_HITS).then_some([track as u32, line.line])
                     })
                     .collect(),
                 strongest_other: lines
                     .iter()
                     .filter(|line| !track_of.contains_key(&line.asset))
                     .map(|line| line.line)
+                    .filter(|&line| line >= MIX_MIN_LINE_HITS)
                     .max()
                     .unwrap_or(0),
             })
@@ -1785,6 +1927,7 @@ pub fn mix(
                                 (hit.seconds * 1000.0).round() / 1000.0,
                                 file_of(hit.asset),
                                 f64::from(hit.frame) / per_second,
+                                u8::from(hit.agrees),
                             )
                         })
                         .collect(),
@@ -1802,46 +1945,9 @@ pub fn mix(
                 }
             })
             .collect();
-        let start_seconds = f64::from(window) * WINDOW_SECONDS;
-        let fitted = shown_detections
-            .iter()
-            .map(|&i| &trace.detections[i])
-            .filter(|detection| {
-                detection.start_seconds < start_seconds + WINDOW_SECONDS
-                    && detection.end_seconds > start_seconds
-            })
-            .map(|detection| {
-                let rung = match detection.playback {
-                    RungPlayback::Turntable => Rung::Turntable(detection.speed),
-                    RungPlayback::KeyLocked => Rung::KeyLocked(detection.speed),
-                };
-                let lists = Lists::AllOf(detection.asset);
-                let (pairs, hits) = window_hits(&index, &samples, window, rung, lists);
-                let mut offsets: Vec<f64> = hits.iter().map(|hit| hit.offset).collect();
-                let (line_hits, offset) = strongest_line(&mut offsets);
-                let per_second = profile.frames(1.0);
-                MixFitted {
-                    track: track_of[&detection.asset.0],
-                    speed: detection.speed.0,
-                    pairs,
-                    hits: hits
-                        .iter()
-                        .map(|hit| {
-                            (
-                                (hit.seconds * 1000.0).round() / 1000.0,
-                                f64::from(hit.frame) / per_second,
-                            )
-                        })
-                        .collect(),
-                    line_hits,
-                    line_offset_seconds: (offset / per_second * 1000.0).round() / 1000.0,
-                }
-            })
-            .collect();
         window_views.push(MixWindow {
             window,
-            start_seconds,
-            fitted,
+            start_seconds: f64::from(window) * WINDOW_SECONDS,
             rungs,
             shown,
         });
@@ -1863,6 +1969,7 @@ pub fn mix(
         line_span_frames: MIX_LINE_SPAN_FRAMES,
         tracks,
         detections,
+        weaker,
         lines,
         other_lines,
         windows: window_views,
@@ -1972,15 +2079,40 @@ mod tests {
     }
 
     #[test]
-    fn the_strongest_line_holds_the_offsets_within_the_span() {
-        let mut offsets = [40.0, 10.0, 11.5, 10.5, 12.0, 90.0, 12.6];
+    fn the_densest_run_holds_the_offsets_within_the_span_of_its_first() {
+        let offsets = [10.0, 10.5, 11.5, 12.0, 12.6, 40.0, 90.0];
 
-        let (hits, mean) = strongest_line(&mut offsets);
+        // 10, 10.5, 11.5 and 12 lie within 2 frames; 12.6 does not join 10,
+        // and the run from 10.5 is no larger, so the earlier one stays.
+        assert_eq!(densest_run(&offsets), 0..4);
+        assert_eq!(densest_run(&[]), 0..0);
+    }
 
-        // 10, 10.5, 11.5 and 12 lie within 2 frames; 12.6 does not join 10.
-        assert_eq!(hits, 4);
-        assert!((mean - 11.0).abs() < 1e-9);
-        assert_eq!(strongest_line(&mut []), (0, 0.0));
+    #[test]
+    fn a_files_agreeing_hits_are_marked_and_counted() {
+        let hit = |asset, offset| WindowHit {
+            seconds: 0.0,
+            asset,
+            frame: 0,
+            offset,
+            agrees: false,
+        };
+        let mut hits = [
+            hit(7, 40.0),
+            hit(7, 10.0),
+            hit(3, 5.0),
+            hit(7, 11.5),
+            hit(7, 10.5),
+        ];
+
+        let lines = lines_by_asset(&mut hits);
+
+        assert_eq!(lines.len(), 2);
+        assert_eq!((lines[0].asset, lines[0].hits, lines[0].line), (3, 1, 1));
+        assert_eq!((lines[1].asset, lines[1].hits, lines[1].line), (7, 4, 3));
+        assert!((lines[1].offset - 32.0 / 3.0).abs() < 1e-9);
+        let agreeing: Vec<bool> = hits.iter().map(|hit| hit.agrees).collect();
+        assert_eq!(agreeing, [false, true, true, true, true]);
     }
 
     #[test]
