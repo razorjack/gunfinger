@@ -1899,3 +1899,19 @@ the option off is still byte-identical on the merged build, both
 regressions hold, and `--window-rule` decides "confident" for the
 stretches too (0861, ADR 0029). Brief `docs/brief-144.md`; notes
 "Session 144".
+
+## 2026-12-20: session 152, the night's results in the evidence bundle
+
+The evidence of session 137's fresh panel, its search of session 135's
+absent recordings and session 141's 702 public plays is in a new bundle
+(`work/release/2026-12-20-b/`, 237.2 MB, not released), and its offline
+check recomputes 0794, 0793's column, 0906 and 0851 from the rows: 388
+comparisons pass, 0851's intervals exactly, 0794's within 0.10 points
+(their resampling order uses private keys). One altered hit or class
+fails the check (0932). The public half runs as a kit from an empty
+directory (40 of 40), and 160 of the draft's 452 numbers now equal a
+recomputed value. Timed hits of private queries repeat between renders
+to 16 ms, so they are a recording-specific pattern (0933): a new question
+for the release (queue item 21). Brief `docs/brief-152.md`; notes
+"Session 152".
+

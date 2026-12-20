@@ -173,6 +173,7 @@ that holds it.
 - "Session 146" (2026-12-20): the ladder's ablation on 120 new recordings: speed search and key lock each lose whole conditions, the second pass 2.7 points (pitch ride, blend) at no measurable CPU, the 3-window condition costs 69 of 120 plays of 15 s and shows no protection on this panel at an equal count of related versions. `this file`
 - "Session 150" (2026-12-20): the paper's first draft (`docs/publication/paper/`): a claims table with each claim's kind of support, the draft for ISMIR, open questions ranked, every number checked against its source and the bundle. `this file`
 - "Session 144" (2026-12-20): key lock searched only over the turntable ladder's gaps as `identify --playback gaps` (ADR 0029, proposed): off byte-identical; every bar of 0293 holds on a fresh seed; 0.57-0.59 times both ladders' CPU on the development mixes; recommended: keep `both` as the default. `this file`
+- "Session 152" (2026-12-20): the night's registered results in the evidence bundle: 0794, 0793's column, 0906 and 0851 recomputed offline from `work/release/2026-12-20-b/` (388 comparisons pass), a public kit checked from an empty directory, and timed hits found to be a recording-specific pattern (a release question). `this file`
 
 ## Session 70
 
@@ -8855,3 +8856,54 @@ option of `identify`.
 - Decisions queue item 9: `gaps` as the default (recommendation: not
   yet; keep `both`, offer `gaps`).
 - A real CDJ set with master tempo to search; none is in the corpus.
+
+## Session 152
+
+2026-12-20, branch `s152-bundle-fresh` (from `night-2026-12-19`).
+Brief `docs/brief-152.md`, checklist `docs/session-152-checklist.md`;
+experiments 0930-0934; `scripts/analysis/evidence_bundle.py` and its
+tests, `docs/publication/` (README, schema, `paper/check_numbers.py`,
+`paper/check.md`, `paper/open-questions.md`). Nothing searched or
+rendered, nothing read from the NAS, no crate changed.
+
+**Handoff.**
+- The bundle: `work/release/2026-12-20-b/` (untracked, not released),
+  237.2 MB, manifest SHA-256 in `work/s152/MANIFEST-SHA256`; session
+  143's content plus runs `s137-fresh`, `s137-s135`, `s141-present`,
+  `s141-held-out`; session 143's key, so identifiers join
+  `2026-12-20`. Its public part `2026-12-20-b-public` (9.7 MB). The
+  `.gz` tables are now written with a zero header time, so a re-export
+  gives the same digests (two exports of the public part did; the three
+  exports of the whole bundle have identical decompressed tables, by
+  `cmp` during the session; the earlier exports were then deleted, D8).
+- The check: `work/s152/check.txt`, `check.json`; the public check from
+  an empty directory `work/s152/empty-check.txt`; the mutation runs
+  `work/s152/mutation-1.txt`, `mutation-2.txt` (`mutate.py`); the
+  disclosure measure `work/s152/disclosure.json`; the draft's number
+  check `work/s152/number-check.txt`.
+- New commands: `export-public` (the public part from a plays file and
+  runs, any key, no private file), `public` (the public rows of a bundle),
+  `check --public`, `disclosure`.
+- Reviews: code by Codex `gpt-6.2-sol` (high), six findings, five taken
+  and one recorded as a limit (brief, D7); the experiment files' numbers
+  by the same model: 11 corrections (fold sizes, condition names, times
+  and memory, the 11 s cell of 0932, session 143's 6,650 timed
+  candidates, the recordings timed hits cover, a citation) and three
+  qualifications, all taken; no fallback model was needed.
+
+**Findings that no experiment holds.**
+- Session 137's and session 141's scorers ported to the bundle agree
+  with the originals on every published count; the classes of
+  `risk_curves.classify` give 0794's and 0906's (d) and d2 values on
+  these data, although class `f` hides a name link (D7, item 3).
+- 0794's published intervals cannot be reproduced from any bundle whose
+  identifiers are keyed: they resample private cluster keys in sorted
+  order. A scorer that sorts units by keyed identifiers would make later
+  intervals reproducible; the bundle's own values are printed by the
+  check (0931).
+
+**Open.** Queue item 21 (the release; now also the timed hits'
+disclosure, 0933). Not covered: 0741's tables, 0802's intervals, 0794's
+continuous start (its evidence is in the bundle; not run for time),
+0793's values after session 135's two explained pairs.
+

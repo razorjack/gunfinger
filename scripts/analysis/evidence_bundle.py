@@ -25,8 +25,11 @@ of the right kind or a value of the field's fixed vocabulary, so a path or
 a title cannot reach the bundle.
 
     evidence_bundle.py export OUTDIR [--key PATH]
-    evidence_bundle.py check BUNDLE [--out JSON]
+    evidence_bundle.py export-public OUTDIR --key PATH --plays P --present E --held-out E0 ... E4
+    evidence_bundle.py public BUNDLE OUTDIR
+    evidence_bundle.py check BUNDLE [--public] [--out JSON]
     evidence_bundle.py rule BUNDLE [--out JSON]
+    evidence_bundle.py disclosure BUNDLE [--out JSON]
 
 `export` reads the saved reports through the checked loaders of
 `grid_cost.py` and `risk_curves.py` (the main checkout's `work/`), so it
@@ -36,12 +39,24 @@ plays, 0761's matched rules and table, 0762's error pairs on 0712's arms,
 0802's calibrated readings and 0803's curve rows, and fails when any
 differs from the published value; `rule` scores a rule no saved report
 scored (three grids every 10/3 s) on the queries with timed evidence.
+
+Session 152 (docs/brief-152.md; experiments 0930-0934) added session
+137's fresh panel and its search of session 135's absent controls, and
+session 141's plays generated from UnmixDB's open half (public names);
+`check` recomputes 0794, 0793's column, 0906 and 0851 with session 137's
+rules and session 141's scores ported to the bundle. `export-public`
+writes the public part from a plays file and runs with any key, reading
+no private file; `public` copies the public rows of a bundle; `check
+--public` makes only the comparisons of public material; `disclosure`
+measures how far a recording's hit times repeat between two renders.
 """
 
 import argparse
+import bisect
 import gzip
 import hashlib
 import hmac
+import io
 import json
 import math
 import os
@@ -71,7 +86,7 @@ VOCAB = {
     'collection': {'nas', 'shared-262', 'unmixdb-open', 'public-mixes'},
     'panel': {
         's109-panel-seed-2100', 's119-panel-seed-2190', 's124-panel-seed-2240', 's127-panel-seed-2270',
-        's129-panel-seed-2291', 's137-panel-seed-2360',
+        's129-panel-seed-2291', 's137-panel-seed-2360', 's141-unmixdb-seed-2410',
         *(f's135-panel-seed-2351-c{n}-{k}' for n in range(1, 7) for k in ('control', 'blend')),
         'shared-material-seed-2026-development', 'shared-material-2-seed-2026-development',
     },
@@ -86,10 +101,12 @@ VOCAB = {
         'needle-skip-2s', 'skip+2s-at9s', 'cue+64b-at15s', 'loop8bx2-at15s', 'skip2s-drawn', 'cue-drawn',
         'pitch-ride-2pct-throughout', 'amid15s-cut', 'amid20s-cut', 'amid25s-cut', 'amid15s-fade',
         'amid20s-fade', 'amid25s-fade', 'shared',
+        *(f'amid{n}s-{j}' for n in ('11', '22.1', '30', '44.1') for j in ('cut', 'fade')),
     },
     'run': {'s109', 's119', 's124', 's127-30-60', 's127-90', 's129',
             *(f's135-c{n}-{k}' for n in range(1, 7) for k in ('control', 'blend')),
-            's91', 's105', 's134', 's137-seen', 's137-shared'},
+            's91', 's105', 's134', 's137-seen', 's137-shared', 's137-fresh', 's137-s135',
+            's141-present', 's141-held-out'},
     'config': {'ladder/g0', 'ladder/lead5', 'ladder/shift5', 'invariant/g0', 'invariant/shift5'},
     'engine': {'ladder', 'invariant'},
     'class': {'a', 'b', 'partner', 'c', 'f', 'd1', 'd2'},
@@ -289,8 +306,27 @@ def load_key(path, outdir=None):
 # --- writing and reading ----------------------------------------------------------------
 
 def _open(path, mode):
-    return gzip.open(path, mode + 't', encoding='utf-8') if path.endswith('.gz') else open(path, mode,
-                                                                                          encoding='utf-8')
+    """A table for reading or writing; a `.gz` table is written with no file
+    name and a zero time in its header, so that the same rows give the same
+    digest in every export."""
+    if not path.endswith('.gz'):
+        return open(path, mode, encoding='utf-8')
+    if mode == 'w':
+        raw = open(path, 'wb')
+        return io.TextIOWrapper(_ClosingGzip(raw), encoding='utf-8')
+    return gzip.open(path, 'rt', encoding='utf-8')
+
+
+class _ClosingGzip(gzip.GzipFile):
+    def __init__(self, raw):
+        super().__init__(filename='', mode='wb', fileobj=raw, mtime=0)
+        self._raw = raw
+
+    def close(self):
+        try:
+            super().close()
+        finally:
+            self._raw.close()
 
 
 def write_table(outdir, table, rows):
@@ -496,7 +532,7 @@ def export_nas(keyed, mods, materials, opportunities):
                 cands.append(_candidate(keyed, ql, rctx.of, dict(d, confident=None), cls=cls,
                                         engine='ladder' if engine == 'L' else 'invariant', ec=ec))
             opportunities.append(_opportunity(qid, 's129', config, cands, 'class', floor))
-    return s129_keys
+    return s129_keys, by_key
 
 
 def export_shared(keyed, mods, materials, opportunities):
@@ -636,18 +672,231 @@ def export_s137(keyed, mods, s129_keys, opportunities, evidence):
         sys.exit(f'session 137\'s evidence covers {len(seen)} of {len(s129_keys)} queries')
 
 
-def cmd_export(args):
-    mods = _private()
-    keyed = Keyed(load_key(args.key, args.outdir))
-    materials, opportunities, evidence = [], [], []
-    s129_keys = export_nas(keyed, mods, materials, opportunities)
-    shared = export_shared(keyed, mods, materials, opportunities)
-    export_s137(keyed, mods, s129_keys, opportunities, evidence)
-    export_s137_shared(keyed, mods, shared, opportunities, evidence)
-    os.makedirs(args.outdir, exist_ok=True)
-    counts = {'material': write_table(args.outdir, 'material', materials),
-              'opportunity': write_table(args.outdir, 'opportunity', opportunities),
-              'evidence': write_table(args.outdir, 'evidence', evidence)}
+# --- session 152: session 137's fresh panel and session 135's controls, session 141's public plays ----
+
+S137_FRESH = ('work/s137/panels/s137-panel-seed-2360.json',
+              'work/s137/fresh/reports/library-nas-dnb-peaks/panel-s137-panel-seed-2360.json',
+              'work/s137/fresh/evidence.jsonl')
+S137_S135 = [(f'work/s135/panels/s135-panel-seed-2351-c{n}-control.json',
+              f'work/s137/s135/reports/library-nas-dnb-peaks/panel-s135-panel-seed-2351-c{n}-control.json',
+              f'work/s137/s135/lines/evidence-c{n}.jsonl') for n in range(1, 7)]
+S137_FRESH_PANEL_SHA256 = '831fd0c66160e8421dc5248f7601f923d839466fe17cdd60223b15ceb34ec562'
+S141_PLAYS_SHA256 = '32a59ce829a076e3c7ae03c8574cf251c06ca11a9a099b86947104d0a9eae4fb'
+S141_PANEL = 's141-unmixdb-seed-2410'
+# Every detection the harness wrote: session 137's runs, like `s137-seen`, keep detections
+# from 3 hits; session 141's from 3 (held out) and 5 (present). The misses' split of 0794
+# ("no candidate") needs them all.
+TIMED_FLOOR = 3
+AMID_RE = re.compile(r'^amid(\d+(?:\.\d)?)s-(cut|fade)$')
+UNMIXDB_TARGET = re.compile(r'^(set\d{3})/([^/]+)$')
+
+
+def read_lines(path):
+    """`window_rules.read_evidence`: one evidence line per query label."""
+    out = {}
+    with open(path) as f:
+        for line in f:
+            r = json.loads(line)
+            if r['label'] in out:
+                sys.exit(f'{path}: two evidence lines for one query')
+            out[r['label']] = r
+    return out
+
+
+def timed_rows(keyed, qid, run, rec, classify, cluster, evidence, floor=TIMED_FLOOR):
+    """Both grids' searches of one query, saved by `--ladder-evidence`, as two
+    opportunity rows; the timed hits of every measured candidate go to `evidence`
+    (query frames and deviations only: the alignment's reference time is not
+    exported)."""
+    out = []
+    for key, config in (('first', 'ladder/g0'), ('second', 'ladder/shift5')):
+        cands = []
+        for d in rec[key]:
+            if d['hits'] < floor:
+                sys.exit(f'{run}: a detection under the floor of {floor} hits')
+            measured = d.get('measured')
+            if measured and len(measured['hit_frames']) != len(measured['hit_deviations']):
+                sys.exit(f'{run}: hit frames and deviations of different lengths')
+            c = dict(file=keyed('f', d['asset']), cluster=cluster(d['asset']), **{'class': classify(d['asset'])},
+                     role=None, hits=int(d['hits']), windows=int(d['windows']), counted_windows=None,
+                     counted_hits=None, window_hits=None, start_seconds=_num(d['start_seconds']),
+                     end_seconds=_num(d['end_seconds']), speed_percent=_num((d['speed'] - 1.0) * 100.0),
+                     confident=d.get('confident'), evidence=bool(measured),
+                     untimed=None if measured else ('clamped' if d.get('clamped') else 'under-floor'),
+                     play_classes=None, reference_seconds=None)
+            if measured:
+                evidence.append(dict(
+                    schema=VERSION, query=qid, run=run, config=config, candidate=len(cands),
+                    frames_per_second=rec['frames_per_second'], window_frames=rec['window_frames'],
+                    reach_frames=rec['reach_frames'], hit_frames=measured['hit_frames'],
+                    hit_deviations=measured['hit_deviations']))
+            cands.append(c)
+        out.append(_opportunity(qid, run, config, cands, 'class', floor))
+    return out
+
+
+def _same_first(rec, q):
+    return [(d['asset'], d['hits'], d['windows'], d['confident']) for d in rec['first']] == \
+        [(d['asset'], d['hits'], d['windows'], d['confident']) for d in q['detections']]
+
+
+def export_s137_fresh(keyed, mods, materials, opportunities, evidence):
+    """Session 137's registered fresh panel (0790, 0794): 9,000 queries on 400
+    present and 200 absent recordings new to the ledger, both grids' searches
+    and every measured candidate's timed hits."""
+    ec, gc, npn, ql, rcv, rc, wr = mods
+    sys.path.insert(0, HERE)
+    import window_rules as wrs  # noqa: E402
+    rctx = rcv.Context('snapshot')
+    panel_path, report_path, ev_path = (os.path.join(ql.ROOT, p) for p in S137_FRESH)
+    if sha256_file(panel_path) != S137_FRESH_PANEL_SHA256:
+        sys.exit('the fresh panel is not the registered one')
+    panel = ql.read_json(panel_path)
+    report = ql.read_json(report_path)
+    wrs.check_report(report, panel, S137_FRESH_PANEL_SHA256)
+    lines = read_lines(ev_path)
+    if len(lines) != len(report['queries']):
+        sys.exit('the fresh evidence is not one line per query')
+    for q in report['queries']:
+        rec = lines.get(q['render'])
+        if rec is None or not _same_first(rec, q):
+            sys.exit(f'{q["render"]}: the evidence\'s first grid is not the report\'s')
+        raw = panel['excerpts'][q['number']]
+        e = rcv.canonical(raw, rctx)
+        if e['cluster'] != raw['cluster'] or (raw.get('partner') and e['partner']['cluster'] != raw['partner']['cluster']):
+            sys.exit(f'{q["render"]}: the panel\'s cluster is not the frozen map\'s')
+        amid = AMID_RE.match(q['condition'])
+        if q['condition'] != 'control' and not amid:
+            sys.exit(f'{q["render"]}: a condition outside the panel\'s')
+        qid = keyed('q', query_key(panel['name'], q['number'], q['condition'], q['speed_percent'],
+                                   q.get('play_seconds')))
+        materials.append(dict(
+            schema=VERSION, query=qid, kind='excerpt', mix=None,
+            play_onset_seconds=_num(wrs.play_onset(panel, raw['number'])) if amid else None,
+            collection='nas', panel=panel['name'], seed=int(panel['seed']), arm=raw['arm'],
+            recording=keyed('f', e['asset']), cluster=keyed('c', e['cluster']), family=None, side=None,
+            scenario=None, partner_recording=keyed('f', e['partner']['asset']) if amid else None,
+            partner_cluster=keyed('c', e['partner']['cluster']) if amid else None, condition=q['condition'],
+            play_seconds=float(amid.group(1)) if amid else 30.0, join=amid.group(2) if amid else 'intact',
+            speed_percent=_num(q['speed_percent']), audio_seconds=None, length_class=None,
+            eligible_related=None, public_name=None))
+        opportunities.extend(timed_rows(
+            keyed, qid, 's137-fresh', rec, lambda a, e=e, b=bool(amid): rcv.classify(a, e, b, rctx),
+            lambda a: keyed('c', ql.cluster_of(rctx.of, a)), evidence))
+
+
+def export_s137_s135(keyed, mods, by_key, opportunities, evidence):
+    """Session 135's six registered chunks of absent controls (3,000 recordings,
+    already in the bundle as runs `s135-c<n>-control`), searched again by session
+    137 with the evidence (0793): both grids and the timed hits."""
+    ec, gc, npn, ql, rcv, rc, wr = mods
+    rctx = rcv.Context('snapshot')
+    seen = set()
+    for panel_rel, report_rel, ev_rel in S137_S135:
+        panel = ql.read_json(os.path.join(ql.ROOT, panel_rel))
+        report = ql.read_json(os.path.join(ql.ROOT, report_rel))
+        lines = read_lines(os.path.join(ql.ROOT, ev_rel))
+        if len(lines) != len(report['queries']) or report['panel'] != panel['name']:
+            sys.exit(f'{ev_rel}: not one line per query of {panel["name"]}')
+        for q in report['queries']:
+            key = query_key(panel['name'], q['number'], q['condition'], q['speed_percent'], q.get('play_seconds'))
+            qid = by_key.get(key)
+            if qid is None or q['condition'] != 'control' or qid in seen:
+                sys.exit(f'{q["render"]}: not a control query of session 135 in the bundle, or twice')
+            seen.add(qid)
+            rec = lines.get(q['render'])
+            if rec is None or not _same_first(rec, q):
+                sys.exit(f'{q["render"]}: the evidence\'s first grid is not the report\'s')
+            e = rcv.canonical(panel['excerpts'][q['number']], rctx)
+            opportunities.extend(timed_rows(
+                keyed, qid, 's137-s135', rec, lambda a, e=e: rcv.classify(a, e, False, rctx),
+                lambda a: keyed('c', ql.cluster_of(rctx.of, a)), evidence))
+    if len(seen) != 3000:
+        sys.exit(f'session 137\'s search of session 135\'s controls covers {len(seen)} of 3,000 queries')
+
+
+UNMIXDB_INVENTORY = os.path.join(HERE, '..', '..', 'docs', 'experiments', 'data', '0854-unmixdb-window-digests.txt')
+
+
+def unmixdb_inventory(path=None):
+    """The 141 excerpts of UnmixDB's open half, as session 141 decoded them
+    (the `decoded/<set>/<file>` lines of 0854's digests): the only files whose
+    names may go into `public_name`."""
+    path = path or UNMIXDB_INVENTORY
+    if not os.path.exists(path):
+        sys.exit(f'{path}: the inventory of UnmixDB\'s open half is missing')
+    with open(path) as f:
+        return {line.split(None, 1)[1].strip()[len('decoded/'):] for line in f
+                if line.split(None, 1)[1].startswith('decoded/')}
+
+
+def unmixdb_public_name(target):
+    """UnmixDB's public name of an excerpt: `<set>:<file name>`. The colon
+    replaces the directory separator, which a public name may not hold, and
+    keeps the order of the targets, which session 141's resampling follows."""
+    m = UNMIXDB_TARGET.match(target)
+    if not m:
+        sys.exit(f'{target!r} is not an excerpt of UnmixDB\'s open half')
+    if m.group(1) not in ('set044', 'set222', 'set281'):
+        sys.exit(f'{target!r} is not in UnmixDB\'s open half (sets 044, 222, 281)')
+    return f'{m.group(1)}:{m.group(2)}'
+
+
+def export_s141(keyed, plays_path, present_path, held_paths, materials, opportunities, evidence, digest=True,
+                inventory_path=None):
+    """Session 141's 702 plays generated from UnmixDB's open half (0850, 0851):
+    each play twice, present (the 117 targets indexed) and held out (its fold of
+    targets left out), with public names. Needs no private file: anyone who ran
+    the recipe of `unmixdb-window-test.md` can export their own runs with a key
+    of their own (`export-public`)."""
+    if digest and sha256_file(plays_path) != S141_PLAYS_SHA256:
+        sys.exit('the plays file is not session 141\'s registered one')
+    with open(plays_path) as f:
+        design = json.load(f)
+    present = read_lines(present_path)
+    held, fold_of = {}, {}
+    for k, path in enumerate(held_paths):
+        for label, r in read_lines(path).items():
+            if label in held:
+                sys.exit(f'{label}: in two held-out files')
+            held[label], fold_of[label] = r, k
+    names = [q['name'] for q in design['queries']]
+    if len(set(names)) != len(names) or set(present) != set(names) or set(held) != set(names):
+        sys.exit('the runs are not one line per play on each arm')
+    inventory = unmixdb_inventory(inventory_path)
+    outside = sorted({x for q in design['queries'] for x in (q['target'], q['surroundings'])} - inventory)
+    if outside:
+        sys.exit(f'{len(outside)} files of the plays are not excerpts of UnmixDB\'s open half')
+    targets = sorted({q['target'] for q in design['queries']})
+    if [unmixdb_public_name(t) for t in targets] != sorted(unmixdb_public_name(t) for t in targets):
+        sys.exit('public names do not keep the order of the targets')
+    for q in design['queries']:
+        if fold_of[q['name']] != q['fold']:
+            sys.exit(f'{q["name"]}: searched in another fold than drawn')
+        if any(d['asset'] == q['target'] for d in held[q['name']]['first'] + held[q['name']]['second']):
+            sys.exit(f'{q["name"]}: the held-out search names its own target')
+        for arm, run, rec in (('present', 's141-present', present[q['name']]),
+                              ('absent', 's141-held-out', held[q['name']])):
+            qid = keyed('q', json.dumps(['s141', q['name'], arm]))
+            materials.append(dict(
+                schema=VERSION, query=qid, kind='excerpt', mix=None, play_onset_seconds=q['start_seconds'],
+                collection='unmixdb-open', panel=S141_PANEL, seed=int(design['seed']), arm=arm,
+                recording=keyed('f', q['target']), cluster=keyed('c', q['target']), family=None, side=None,
+                scenario=None, partner_recording=keyed('f', q['surroundings']),
+                partner_cluster=keyed('c', q['surroundings']),
+                condition=f'amid{int(q["length_seconds"])}s-{q["join"]}', play_seconds=float(q['length_seconds']),
+                join=q['join'], speed_percent=_num((design['speed'] - 1.0) * 100.0), audio_seconds=None, length_class=None,
+                eligible_related=None, public_name=unmixdb_public_name(q['target'])))
+            opportunities.extend(timed_rows(
+                keyed, qid, run, rec, lambda a, t=q['target']: 'a' if a == t else 'd2',
+                lambda a: keyed('c', a), evidence))
+
+
+def write_bundle(outdir, materials, opportunities, evidence):
+    os.makedirs(outdir, exist_ok=True)
+    counts = {'material': write_table(outdir, 'material', materials),
+              'opportunity': write_table(outdir, 'opportunity', opportunities),
+              'evidence': write_table(outdir, 'evidence', evidence)}
     runs = defaultdict(lambda: defaultdict(int))
     floors = defaultdict(dict)
     for o in opportunities:
@@ -657,8 +906,8 @@ def cmd_export(args):
     manifest = {
         'schema': VERSION,
         'tables': {t: {'file': TABLES[t], 'rows': counts[t],
-                       'sha256': sha256_file(os.path.join(args.outdir, TABLES[t])),
-                       'bytes': os.path.getsize(os.path.join(args.outdir, TABLES[t]))} for t in TABLES},
+                       'sha256': sha256_file(os.path.join(outdir, TABLES[t])),
+                       'bytes': os.path.getsize(os.path.join(outdir, TABLES[t]))} for t in TABLES},
         'configs': {k: {'engine': v[0], 'grid_offset_seconds': v[1], 'meaning': v[2]} for k, v in CONFIG_DOC.items()},
         'runs': {r: dict(c) for r, c in sorted(runs.items())},
         'floors': {r: dict(sorted(c.items())) for r, c in sorted(floors.items())},
@@ -666,10 +915,52 @@ def cmd_export(args):
                      'duplicate-clusters.json': '4c2c8d4f'},
     }
     validate_manifest(manifest)
-    with open(os.path.join(args.outdir, 'manifest.json'), 'w') as f:
+    with open(os.path.join(outdir, 'manifest.json'), 'w') as f:
         json.dump(manifest, f, indent=1, sort_keys=True)
         f.write('\n')
     print(json.dumps(manifest['tables'], indent=1))
+
+
+S141_RUNS = ('work/s141/plays/plays.json', 'work/s141/runs/present/evidence.jsonl',
+             [f'work/s141/runs/fold-{k}/evidence.jsonl' for k in range(5)])
+
+
+def cmd_export(args):
+    mods = _private()
+    keyed = Keyed(load_key(args.key, args.outdir))
+    materials, opportunities, evidence = [], [], []
+    s129_keys, by_key = export_nas(keyed, mods, materials, opportunities)
+    shared = export_shared(keyed, mods, materials, opportunities)
+    export_s137(keyed, mods, s129_keys, opportunities, evidence)
+    export_s137_shared(keyed, mods, shared, opportunities, evidence)
+    export_s137_fresh(keyed, mods, materials, opportunities, evidence)
+    export_s137_s135(keyed, mods, by_key, opportunities, evidence)
+    root = mods[3].ROOT
+    plays, present, held = S141_RUNS
+    export_s141(keyed, os.path.join(root, plays), os.path.join(root, present), [os.path.join(root, p) for p in held],
+                materials, opportunities, evidence)
+    write_bundle(args.outdir, materials, opportunities, evidence)
+
+
+def cmd_export_public(args):
+    """The public part alone, from session 141's plays file and runs (or a
+    reader's own runs of the recipe), with any key: no private file is read."""
+    keyed = Keyed(load_key(args.key, args.outdir))
+    materials, opportunities, evidence = [], [], []
+    export_s141(keyed, args.plays, args.present, args.held_out, materials, opportunities, evidence,
+                digest=not args.any_plays)
+    write_bundle(args.outdir, materials, opportunities, evidence)
+
+
+def cmd_public(args):
+    """Copies the public part of a bundle (rows of public collections, with
+    their searches and timed hits) into a bundle of its own."""
+    b = Bundle(args.bundle)
+    keep = {q for q, m in b.material.items() if m['collection'] in PUBLIC_COLLECTIONS}
+    materials = [m for q, m in b.material.items() if q in keep]
+    opportunities = [o for rows in b.opp.values() for q, o in rows.items() if q in keep]
+    evidence = [e for (q, _, _, _), e in b.evidence.items() if q in keep]
+    write_bundle(args.outdir, materials, opportunities, evidence)
 
 
 # --- reading the bundle (standard library only) ---------------------------------------
@@ -1333,28 +1624,812 @@ def shown(x):
 
 def cmd_check(args):
     b = Bundle(args.bundle)
-    c2 = check_claim2(b)
-    c4 = check_claim4(b)
+    rows = []
+    c2 = c4 = c94 = c06 = None
+    if not args.public:
+        c2 = check_claim2(b)
+        c4 = check_claim4(b)
+        rows = compare(c2, c4)
+        c94 = check_0794(b)
+        c06 = check_0906(b)
+    c51 = check_0851(b)
+    rows += compare_152(c94, c06, c51)
     n, bad = check_evidence(b)
-    rows = compare(c2, c4)
     announced = sum(c['evidence'] for rs in b.opp.values() for o in rs.values() for c in o['candidates'])
     rows.append(('timed candidates (announced in the opportunities), replayed on their own grid, give their detection',
                  announced, n - bad, bad == 0 and n == announced))
-    for run, want in (('s137-seen', 2100), ('s137-shared', 419)):
+    runs = [('s141-present', 702), ('s141-held-out', 702)]
+    if not args.public:
+        runs = [('s137-seen', 2100), ('s137-shared', 419), ('s137-fresh', 9000), ('s137-s135', 3000)] + runs
+    for run, want in runs:
         for config in ('ladder/g0', 'ladder/shift5'):
             got = len(b.opp[(run, config)])
-            rows.append((f'0790 {run} {config} queries', want, got, got == want))
+            rows.append((f'{run} {config} queries', want, got, got == want))
     failed = [r for r in rows if not r[3]]
     for name, pub, got, ok in rows:
         print(f'{"ok  " if ok else "FAIL"} {name}: published {pub}, recomputed {shown(got)}')
     print(f'{len(rows) - len(failed)} of {len(rows)} comparisons with the published values pass')
-    print(f'0761 primary from the bundle: {c2["primary"]} (interval over recordings in opaque order; '
-          'published [+13.3, +17.8])')
+    if c2 is not None:
+        print(f'0761 primary from the bundle: {c2["primary"]} (interval over recordings in opaque order; '
+              'published [+13.3, +17.8])')
+    if c94 is not None:
+        print('0794 intervals in the bundle\'s order of opaque identifiers (reproducible from the bundle): '
+              f'primary {c94["primary"]["diff"]}, D4 share {c94["misses"]["share"]}')
     if args.out:
         with open(args.out, 'w') as f:
-            json.dump({'claim2': c2, 'claim4': c4, 'compared': rows, 'failed': len(failed)}, f, indent=1)
+            json.dump({'claim2': c2, 'claim4': c4, '0794': c94, '0906': c06, '0851': c51, 'compared': rows,
+                       'failed': len(failed)}, f, indent=1, default=str)
     if failed:
         sys.exit(f'{len(failed)} values differ from the published ones')
+
+
+# --- session 152: the window rules of session 137, read from the bundle (0794, 0906, 0851) -----------
+#
+# A port of `window_rules.py`'s rules (session 137, frozen in 0790) and of
+# `unmixdb_window_score.py`'s scores (session 141, frozen in 0850), on the
+# bundle's timed hits alone. Expressions follow the originals operation by
+# operation, so that floating-point results are the same.
+
+STARTS = list(range(10))
+LADDER_RULE = 240
+BRIEF_LONGEST = 25.0
+WR_ALTERNATIVES = ['L2r', 'W2', 'V3', 'V4', 'A15', 'S15', 'Z20']
+WR_RULES = ['L', 'L+S'] + [f'L@{g}' for g in STARTS] + WR_ALTERNATIVES
+# 0790's matched thresholds (`work/s137/cost.json`), used by 0794 and 0851.
+WR_MATCHED = {'L': 187, 'L2r': 198, 'W2': 187, 'V3': 200, 'V4': 200, 'A15': 187, 'S15': 187, 'Z20': 114}
+GROUP = {'a': 'a', 'b': 'b', 'partner': 'partner', 'c': 'c', 'f': 'd', 'd1': 'd', 'd2': 'd'}
+SEED_0794, SEED_0851, BOOT_N = 2360, 2410, 10000
+IOU_0851 = 0.30
+# 0794's intervals resample private cluster keys in their sorted order, which the
+# opaque identifiers change (brief 152, D4): an interval recomputed from the bundle
+# passes when each end lies within these of the published end. Fixed before the
+# first check was run.
+TOL_POINTS = 0.10
+TOL_SHARE = 0.005
+
+
+class Timed:
+    """One candidate's timed hits (`window_rules.Candidate`); with `label`, only
+    the hits within the play's labelled span (`unmixdb_window_score.Within`)."""
+
+    def __init__(self, ev, label=None):
+        frames, devs = ev['hit_frames'], ev['hit_deviations']
+        self.fps = ev['frames_per_second']
+        if label is not None:
+            lo, hi = label[0] * self.fps, label[1] * self.fps
+            keep = [i for i, q in enumerate(frames) if lo <= q <= hi]
+            frames, devs = [frames[i] for i in keep], [devs[i] for i in keep]
+        self.frames, self.devs = frames, devs
+        self.window, self.reach = ev['window_frames'], ev['reach_frames']
+        self._grids = {}
+
+    def measure(self, shift):
+        by = defaultdict(list)
+        for i, (q, d) in enumerate(zip(self.frames, self.devs)):
+            if abs(d) <= self.reach:
+                by[int((q + shift) / self.window)].append(i)
+        out = []
+        for w in sorted(by):
+            idx = sorted(by[w], key=lambda i: self.devs[i])
+            a, z = densest([self.devs[i] for i in idx])
+            if z - a >= MIN_RUN:
+                out.append((w, idx[a:z]))
+        return out
+
+    def at(self, start):
+        if start not in self._grids:
+            self._grids[start] = self.measure(self.window * ((10 - start) % 10) / 10.0)
+        return self._grids[start]
+
+    def summary(self, windows):
+        if not windows:
+            return 0, 0, None, None
+        return (sum(len(m) for _, m in windows), len(windows), min(self.frames[i] for i in windows[0][1]),
+                max(self.frames[i] for i in windows[-1][1]))
+
+    def today(self, start):
+        hits, windows, _, _ = self.summary(self.at(start))
+        return hits if windows >= 3 else 0
+
+    def strengths(self):
+        f, fps = self.frames, self.fps
+        g0, g5 = self.at(0), self.at(5)
+        hits0, windows0, first0, last0 = self.summary(g0)
+        out = {f'L@{g}': self.today(g) for g in STARTS}
+        out['L2r'] = max(out['L@0'], out['L@5'])
+        out['W2'] = hits0 if windows0 >= 2 else 0
+        pooled = g0 + g5
+        distinct = len({i for _, m in pooled for i in m})
+        out['V3'] = distinct if len(pooled) >= 3 else 0
+        out['V4'] = distinct if len(pooled) >= 4 else 0
+        out['A15'] = hits0 if windows0 and (last0 - first0) / fps >= 15.0 else 0
+        counted = [f[i] for _, m in g0 for i in m]
+        seconds = {int((q - first0) / fps) for q in counted} if counted else set()
+        out['S15'] = hits0 if len(seconds) >= 15 else 0
+        out['Z20'] = self.stretch()[0]
+        return out
+
+    def stretch(self):
+        """Z20: the most hits of the densest run of deviations within some 20 s,
+        and their span (the first densest stretch)."""
+        idx = [i for i, d in enumerate(self.devs) if abs(d) <= self.reach]
+        idx.sort(key=lambda i: self.devs[i])
+        a, z = densest([self.devs[i] for i in idx])
+        times = sorted(self.frames[i] for i in idx[a:z])
+        width = 20.0 * self.fps
+        best, where = 0, None
+        for s in range(len(times)):
+            e = bisect.bisect_left(times, times[s] + width)
+            if e - s > best:
+                best, where = e - s, (times[s] / self.fps, times[e - 1] / self.fps)
+        return best, where
+
+    def passes_at(self, shift, h):
+        hits, windows, _, _ = self.summary(self.measure(shift % self.window))
+        return windows >= 3 and hits >= h
+
+    def span(self, windows):
+        idx = [i for _, m in windows for i in m]
+        if not idx:
+            return None
+        return (min(self.frames[i] for i in idx) / self.fps, max(self.frames[i] for i in idx) / self.fps)
+
+    def events(self):
+        """{rule: [(strength, span)]} (`unmixdb_window_score.candidate_events`)."""
+        st = self.strengths()
+        out = {f'L@{g}': [(st[f'L@{g}'], self.span(self.at(g)))] for g in STARTS}
+        out['L2r'] = [(self.today(g), self.span(self.at(g))) for g in (0, 5)]
+        g0 = self.span(self.at(0))
+        for r in ('W2', 'A15', 'S15'):
+            out[r] = [(st[r], g0)]
+        pooled = self.span(self.at(0) + self.at(5))
+        for r in ('V3', 'V4'):
+            out[r] = [(st[r], pooled)]
+        out['Z20'] = [self.stretch()]
+        return out
+
+
+def found_shares(cands, h=LADDER_RULE):
+    """`window_rules.found_shares`, exact: the share of uniform grid starts at
+    which today's rule passes for some candidate (and at the start or 5 s later)."""
+    if not cands:
+        return 0.0, 0.0
+    w = cands[0].window
+    cuts = {0.0}
+    for c in cands:
+        for q, d in zip(c.frames, c.devs):
+            if abs(d) <= c.reach:
+                cut = (-q) % w
+                cuts.add(cut)
+                cuts.add((cut - w / 2) % w)
+    edges = sorted(cuts) + [w]
+    pieces = [(a, z) for a, z in zip(edges, edges[1:]) if z > a]
+    one = either = 0.0
+    for a, z in pieces:
+        shift, weight = (a + z) / 2, (z - a) / w
+        x = any(c.passes_at(shift, h) for c in cands)
+        y = x or any(c.passes_at(shift + w / 2, h) for c in cands)
+        one += weight * x
+        either += weight * y
+    return round(one, 6), round(either, 6)
+
+
+def boot2(xs, ys, units, seed, n=BOOT_N):
+    """`equal_cost.boot_diff`: ys - xs in points over paired booleans, a 95%
+    interval from resampling the units in their sorted order (the same draws,
+    summed per unit)."""
+    by = defaultdict(lambda: [0, 0])
+    for x, y, u in zip(xs, ys, units):
+        by[u][0] += y - x
+        by[u][1] += 1
+    keys = sorted(by)
+    if not keys:
+        return None
+    rng = random.Random(seed)
+
+    def diff(sample):
+        return 100.0 * sum(by[u][0] for u in sample) / sum(by[u][1] for u in sample)
+    stats = sorted(diff([rng.choice(keys) for _ in keys]) for _ in range(n))
+    cut = int(0.025 * n)
+    return {'points': round(diff(keys), 2), 'low': round(stats[cut], 2), 'high': round(stats[n - 1 - cut], 2),
+            'units': len(keys)}
+
+
+def boot_share(by, seed, n=BOOT_N, digits=4):
+    """A ratio of sums over units, resampled (`window_rules.crossing`,
+    `unmixdb_window_score.causes`): by[u] = (denominator, numerator); draws
+    without a denominator are left out and counted."""
+    keys = sorted(by)
+    rng = random.Random(seed)
+
+    def frac(sample):
+        den = sum(by[u][0] for u in sample)
+        return sum(by[u][1] for u in sample) / den if den else None
+    draws = [frac([rng.choice(keys) for _ in keys]) for _ in range(n)]
+    stats = sorted(x for x in draws if x is not None)
+    m = len(stats)
+    if frac(keys) is None:
+        return {'share': None, 'low': None, 'high': None, 'draws_without': n, 'units': len(keys)}
+    cut = int(0.025 * m)
+    return {'share': round(frac(keys), digits), 'low': round(stats[cut], digits),
+            'high': round(stats[m - 1 - cut], digits), 'draws_without': n - m, 'units': len(keys)}
+
+
+def wr_rows(b, run):
+    """`window_rules.panel_rows` from the bundle: per query, each file's class
+    and strength under every rule (the strongest of its candidates), and the
+    right file's timed candidates."""
+    rows = []
+    for q, first in b.opp[(run, 'ladder/g0')].items():
+        m = b.material[q]
+        second = b.opp[(run, 'ladder/shift5')][q]
+        files = {}
+
+        def entry(c):
+            e = files.setdefault(c['file'], dict({r: 0 for r in WR_RULES}, cls=c['class']))
+            if e['cls'] != c['class']:
+                sys.exit('one file of two classes on one query')
+            return e
+        right_first, second_timed = [], []
+        for i, c in enumerate(first['candidates']):
+            e = entry(c)
+            s = c['hits'] if c['windows'] >= 3 else 0
+            e['L'], e['L+S'] = max(e['L'], s), max(e['L+S'], s)
+            ev = b.evidence.get((q, run, 'ladder/g0', i))
+            if ev is not None:
+                t = Timed(ev)
+                for r, v in t.strengths().items():
+                    e[r] = max(e[r], v)
+                if c['class'] in ('a', 'b'):
+                    right_first.append(t)
+        for i, c in enumerate(second['candidates']):
+            e = entry(c)
+            e['L+S'] = max(e['L+S'], c['hits'] if c['windows'] >= 3 else 0)
+            ev = b.evidence.get((q, run, 'ladder/shift5', i))
+            if ev is not None and c['class'] in ('a', 'b'):
+                second_timed.append(Timed(ev))
+        rights = [c for c in first['candidates'] if c['class'] in ('a', 'b')]
+        rows.append({
+            'query': q, 'arm': m['arm'], 'cluster': m['cluster'], 'condition': m['condition'],
+            'seconds': m['play_seconds'], 'edge': m['join'], 'files': files, 'right_first': right_first,
+            'detected': bool(rights), 'first_hits': max([c['hits'] for c in rights] or [0]),
+            'second_confident': any(passes_ladder(c, LADDER_RULE) and c['class'] in ('a', 'b')
+                                    for c in second['candidates']),
+            'flags_differ': sum(bool(c['confident']) != passes_ladder(c, LADDER_RULE)
+                                for c in first['candidates'] + second['candidates']),
+            'second_timed': second_timed})
+    return rows
+
+
+def wr_right(row, rule, h):
+    return any(v['cls'] in ('a', 'b') and v[rule] >= h for v in row['files'].values())
+
+
+def wr_plays(rows, longest=None):
+    return [r for r in rows if r['arm'] == 'present' and r['condition'] != 'control'
+            and (longest is None or r['seconds'] <= longest)]
+
+
+def wr_paired(rows, a, b, seed, longest=None, test=wr_right):
+    ps = wr_plays(rows, longest)
+    xs = [test(r, *a) for r in ps]
+    ys = [test(r, *b) for r in ps]
+    units = [r['cluster'] for r in ps]
+    only_a = [u for u, x, y in zip(units, xs, ys) if x and not y]
+    only_b = [u for u, x, y in zip(units, xs, ys) if y and not x]
+    return {'found_a': sum(xs), 'found_b': sum(ys), 'only_a': len(only_a), 'only_a_recordings': len(set(only_a)),
+            'only_b': len(only_b), 'only_b_recordings': len(set(only_b)), 'diff': boot2(xs, ys, units, seed)}
+
+
+def wr_cells(rows, rule, h, test=wr_right):
+    out = Counter()
+    for r in wr_plays(rows):
+        out[f'{r["seconds"]:g} {r["edge"]}'] += test(r, rule, h)
+    out['brief'] = sum(test(r, rule, h) for r in wr_plays(rows, BRIEF_LONGEST))
+    out['all'] = sum(test(r, rule, h) for r in wr_plays(rows))
+    return dict(out)
+
+
+def wr_pairs(rows, rule, h, arm, groups, test=None):
+    """Recording-file pairs (cluster, file) and query-file pairs of files of
+    `groups` (bundle classes) passing a rule on an arm."""
+    pairs, queries = set(), set()
+    for r in rows:
+        if r['arm'] != arm:
+            continue
+        for f, v in r['files'].items():
+            if v['cls'] in groups and (test(v) if test else v[rule] >= h):
+                pairs.add((r['cluster'], f))
+                queries.add((r['query'], f))
+    return len(pairs), len(queries)
+
+
+def wr_strongest(rows, rule, arm, groups):
+    return max([v[rule] for r in rows if r['arm'] == arm for v in r['files'].values() if v['cls'] in groups] or [0])
+
+
+def wr_misses(rows):
+    """0794's D4: why today's rule misses each play, and the rescues of the
+    second grid's search split by evidence (`window_rules.miss_conditions`,
+    `crossing`)."""
+    why, saved, groups, units = Counter(), Counter(), Counter(), []
+    for r in wr_plays(rows):
+        if wr_right(r, 'L', LADDER_RULE):
+            continue
+        saved[bool(r['right_first'])] += 1
+        why['no candidate' if not r['detected'] else
+            'too few hits' if r['first_hits'] < LADDER_RULE else 'too few windows'] += 1
+        e0d5 = any(c.today(5) >= LADDER_RULE for c in r['right_first'])
+        product = r['second_confident']
+        g = ('rescued on unchanged evidence' if product and e0d5 else
+             'rescued only with the second grid\'s evidence' if product else
+             'rescued only in the replay' if e0d5 else 'not rescued')
+        groups[g] += 1
+        units.append((r['cluster'], product, g == 'rescued on unchanged evidence'))
+    by = defaultdict(lambda: [0, 0])
+    for u, p, x in units:
+        by[u][0] += p
+        by[u][1] += x
+    share = boot_share(by, SEED_0794)
+    share['rescues'] = sum(p for _, p, _ in units)
+    share['recordings_with_a_rescue'] = len({u for u, p, _ in units if p})
+    return {'missed': sum(why.values()), 'why': dict(why), 'without_saved_evidence': saved[False],
+            'groups': dict(groups), 'share': share}
+
+
+def check_0794(b):
+    """0794 (session 137's registered fresh panel) and 0793's and 0906's
+    readings of session 137's evidence, from the bundle."""
+    out = {}
+    rows = wr_rows(b, 's137-fresh')
+    out['queries'] = len(rows)
+    out['recordings'] = {arm: len({r['cluster'] for r in rows if r['arm'] == arm}) for arm in ('present', 'absent')}
+    prim = wr_paired(rows, ('V3', 200), ('L+S', LADDER_RULE), SEED_0794, BRIEF_LONGEST)
+    out['primary'] = prim
+    table = {}
+    systems = [('L+S', 240), ('L', 240)] + [(r, h) for r, h in WR_MATCHED.items()]
+    for rule, h in systems:
+        row = {'cells': wr_cells(rows, rule, h),
+               'absent d': wr_pairs(rows, rule, h, 'absent', ('f', 'd1', 'd2'))[0],
+               'present d': wr_pairs(rows, rule, h, 'present', ('f', 'd1', 'd2'))[0],
+               'absent c': wr_pairs(rows, rule, h, 'absent', ('c',))[0],
+               'strongest d2 absent': wr_strongest(rows, rule, 'absent', ('d2',)),
+               # Beside, not compared: class f is assigned before the name link is tested, so an
+               # f file without a name link would be d2 for 0794's scorer (brief 152, review).
+               'strongest f absent': wr_strongest(rows, rule, 'absent', ('f',))}
+        row['margin'] = h - row['strongest d2 absent']
+        row['share of H'] = round(row['margin'] / h, 3)
+        if (rule, h) not in (('L+S', 240), ('L', 240)):
+            d = wr_paired(rows, (rule, h), ('L+S', LADDER_RULE), SEED_0794, BRIEF_LONGEST)['diff']
+            row['alternative minus L+S'] = {'points': -d['points'], 'low': -d['high'], 'high': -d['low']}
+        table[f'{rule} {h}'] = row
+    l240 = table['L 240']['cells']['brief']
+    table['L 240']['alternative minus L+S'] = {'points': round(100.0 * (l240 - table['L+S 240']['cells']['brief'])
+                                                                / len(wr_plays(rows, BRIEF_LONGEST)), 2)}
+    out['table'] = table
+    out['grid_starts_L240'] = {g: [wr_cells(rows, f'L@{g}', 240)[k] for k in ('all', 'brief')] for g in STARTS}
+    out['misses'] = wr_misses(rows)
+    out['flags_differ'] = sum(r['flags_differ'] for r in rows)
+    return out
+
+
+def check_0906(b):
+    """0906's readings of session 137's evidence: 0712's 900 plays (`s137-seen`)
+    and session 135's 3,000 absent controls (`s137-s135`); and 0793's column of
+    the 3,000."""
+    out = {}
+    seen = wr_rows(b, 's137-seen')
+    v3_or_l = lambda r, rule, h: wr_right(r, 'V3', 242) or wr_right(r, 'L', 240)
+    systems = {'L 240': (('L', 240), wr_right), 'L+S 240': (('L+S', 240), wr_right),
+               'L2r 240': (('L2r', 240), wr_right), 'W2 240': (('W2', 240), wr_right),
+               'V3 242, or L': ((None, None), v3_or_l), 'V3 200': (('V3', 200), wr_right)}
+    plays = {}
+    for name, ((rule, h), test) in systems.items():
+        cells = wr_cells(seen, rule, h, test)
+        if name == 'V3 242, or L':
+            rel = wr_pairs(seen, None, None, 'relatives', ('f', 'd1', 'd2'),
+                           test=lambda v: v['V3'] >= 242 or v['L'] >= 240)[0]
+        else:
+            rel = wr_pairs(seen, rule, h, 'relatives', ('f', 'd1', 'd2'))[0]
+        plays[name] = {'all': cells['all'], '15 s cut': cells.get('15 cut'), '15 s fade': cells.get('15 fade'),
+                       'relatives d': rel}
+    out['seen'] = plays
+    out['paired_with_L+S'] = {}
+    for name, (rule, h), test in (('L2r 240', ('L2r', 240), wr_right), ('W2 240', ('W2', 240), wr_right),
+                                  ('V3 242, or L', (None, None), v3_or_l)):
+        p = wr_paired(seen, ('L+S', 240), (rule, h), SEED_0794,
+                      test=lambda r, x, y, t=test, n=name: wr_right(r, x, y) if x == 'L+S' else t(r, x, y))
+        out['paired_with_L+S'][name] = {k: p[k] for k in ('only_a', 'only_b', 'only_b_recordings')}
+    s135 = wr_rows(b, 's137-s135')
+    out['s135_queries'] = len(s135)
+    out['s135_recordings'] = len({r['cluster'] for r in s135})
+    beyond = {}
+    for name, rule, h in (('L+S 240', 'L+S', 240), ('L2r 240', 'L2r', 240), ('W2 240', 'W2', 240),
+                          ('V3 242', 'V3', 242), ('V3 200', 'V3', 200)):
+        named = [(r['cluster'], v['cls'], v[rule]) for r in s135 for v in r['files'].values()
+                 if v['cls'] in ('c', 'f', 'd1', 'd2') and v[rule] >= h and v['L'] < 240]
+        beyond[name] = {'recordings': len({u for u, _, _ in named}),
+                        'recordings with d2': len({u for u, k, _ in named if k == 'd2'}),
+                        'strongest d2': max([s for _, k, s in named if k == 'd2'] or [0])}
+    out['s135_beyond_L'] = beyond
+    out['s135_strongest_d2'] = {name: wr_strongest(s135, rule, 'absent', ('d2',))
+                                for name, rule in (('L', 'L'), ('L+S', 'L+S'), ('W2', 'W2'), ('V3', 'V3'),
+                                                   ('S15', 'S15'), ('A15', 'A15'), ('Z20', 'Z20'))}
+    out['s135_strongest_f'] = {name: wr_strongest(s135, rule, 'absent', ('f',))
+                               for name, rule in (('L', 'L'), ('L+S', 'L+S'), ('W2', 'W2'), ('V3', 'V3'),
+                                                  ('S15', 'S15'), ('A15', 'A15'), ('Z20', 'Z20'))}
+    out['s135_d_pairs_0793'] = {f'{rule} {h}': wr_pairs(s135, rule, h, 'absent', ('f', 'd1', 'd2'))[0]
+                                for rule, h in (('L+S', 240), ('L', 240), ('W2', 187), ('V3', 200), ('S15', 187),
+                                                ('A15', 187), ('Z20', 114))}
+    return out
+
+
+# --- 0851: session 141's public plays -------------------------------------------------------
+
+SYSTEMS_0851 = [(r, LADDER_RULE) for r in WR_RULES] + list(WR_MATCHED.items())
+
+
+def merge_spans(intervals):
+    out = []
+    for a, z in sorted(intervals):
+        if out and a <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], z)
+        else:
+            out.append([a, z])
+    return [tuple(x) for x in out]
+
+
+def covered(spans, within=None):
+    total = 0.0
+    for a, z in spans:
+        if within:
+            a, z = max(a, within[0]), min(z, within[1])
+        total += max(0.0, z - a)
+    return total
+
+
+def iou(a, z):
+    inter = max(0.0, min(a[1], z[1]) - max(a[0], z[0]))
+    union = max(a[1], z[1]) - min(a[0], z[0])
+    return inter / union if union > 0 else 0.0
+
+
+class Searched:
+    """One query's two searches and its replayed events (`unmixdb_window_score.Record`)."""
+
+    def __init__(self, b, run, q):
+        first, second = b.opp[(run, 'ladder/g0')][q], b.opp[(run, 'ladder/shift5')][q]
+        self.first = first['candidates']
+        self.searched = {'L': [], 'L+S': []}
+        for config, row in (('ladder/g0', first), ('ladder/shift5', second)):
+            for c in row['candidates']:
+                item = (c['file'], c['hits'] if c['windows'] >= 3 else 0, (c['start_seconds'], c['end_seconds']))
+                self.searched['L+S'].append(item)
+                if config == 'ladder/g0':
+                    self.searched['L'].append(item)
+        self.replayed = defaultdict(list)
+        self.timed_first = defaultdict(list)
+        for i, c in enumerate(self.first):
+            ev = b.evidence.get((q, run, 'ladder/g0', i))
+            if ev is None:
+                continue
+            self.timed_first[c['file']].append(ev)
+            for rule, items in Timed(ev).events().items():
+                self.replayed[rule].extend((c['file'], v, s) for v, s in items)
+
+    def items(self, rule):
+        return self.searched[rule] if rule in self.searched else self.replayed[rule]
+
+    def events(self, rule, h):
+        out = defaultdict(list)
+        for f, strength, span in self.items(rule):
+            if strength >= h and span:
+                out[f].append(span)
+        return {f: merge_spans(v) for f, v in out.items()}
+
+
+def score_play(ev, target, label):
+    mine = ev.get(target, [])
+    matched = max((iou(s, label) for s in mine), default=0.0) >= IOU_0851
+    right = covered(mine, label)
+    return {'any': any(a < label[1] and z > label[0] for a, z in mine), 'event': matched,
+            'false_events': sum(len(v) for v in ev.values()) - int(matched), 'right_seconds': right,
+            'wrong_seconds': covered(mine) - right + sum(covered(v) for f, v in ev.items() if f != target),
+            'others': sum(1 for f in ev if f != target)}
+
+
+def check_0851(b):
+    out = {}
+    pres = {(m['recording'], m['condition']): q for q, m in b.material.items()
+            if m['panel'] == S141_PANEL and m['arm'] == 'present'}
+    held = {(m['recording'], m['condition']): q for q, m in b.material.items()
+            if m['panel'] == S141_PANEL and m['arm'] == 'absent'}
+    if set(pres) != set(held):
+        sys.exit('0851: the present and held-out arms hold different plays')
+    rows = []
+    for key in sorted(pres):
+        m = b.material[pres[key]]
+        label = (m['play_onset_seconds'], m['play_onset_seconds'] + m['play_seconds'])
+        rp, rh = Searched(b, 's141-present', pres[key]), Searched(b, 's141-held-out', held[key])
+        target = m['recording']
+        row = {'unit': m['public_name'], 'length': int(m['play_seconds']), 'join': m['join'], 'label': label,
+               'present': {}, 'held': {}}
+        for rule, h in SYSTEMS_0851:
+            row['present'][f'{rule}@{h}'] = score_play(rp.events(rule, h), target, label)
+            row['held'][f'{rule}@{h}'] = rh.events(rule, h)
+        row['first'] = [Timed(ev, label) for ev in rp.timed_first.get(target, [])]
+        row['detected'] = any(c['file'] == target for c in rp.first)
+        row['unknown'] = any(c['file'] == target and not c['evidence'] and (c['untimed'] == 'clamped' or c['hits'] >= 40)
+                             for c in rp.first)
+        row['held_strongest'] = {r: max([v for f, v, _ in rh.items(r) if f != target] or [0]) for r in ('L', 'L+S')}
+        row['held_timed'] = sum(len(v) for v in rh.timed_first.values()) + sum(
+            1 for i, c in enumerate(b.opp[('s141-held-out', 'ladder/shift5')][held[key]]['candidates'])
+            if c['evidence'])
+        rows.append(row)
+    out['plays'] = len(rows)
+    out['recordings'] = len({r['unit'] for r in rows})
+    table = {}
+    for rule, h in SYSTEMS_0851:
+        k = f'{rule}@{h}'
+        t = Counter()
+        for r in rows:
+            s = r['present'][k]
+            t[f'{r["length"]} {r["join"]}'] += s['any']
+            t['all'] += s['any']
+            t['event differs'] += s['event'] != s['any']
+            t['false events'] += s['false_events']
+        t['right seconds'] = round(sum(r['present'][k]['right_seconds'] for r in rows), 2)
+        t['wrong seconds'] = round(sum(r['present'][k]['wrong_seconds'] for r in rows), 2)
+        table[k] = dict(t)
+    out['table'] = table
+    out['labelled_seconds'] = round(sum(r['label'][1] - r['label'][0] for r in rows), 2)
+
+    def paired(a, z, subset=None):
+        ps = [r for r in rows if subset is None or subset(r)]
+        xs = [r['present'][a]['any'] for r in ps]
+        ys = [r['present'][z]['any'] for r in ps]
+        units = [r['unit'] for r in ps]
+        only_a = [u for u, x, y in zip(units, xs, ys) if x and not y]
+        only_z = [u for u, x, y in zip(units, xs, ys) if y and not x]
+        return {'found_a': sum(xs), 'found_b': sum(ys), 'only_a': len(only_a), 'only_a_recordings': len(set(only_a)),
+                'only_b': len(only_z), 'only_b_recordings': len(set(only_z)), 'diff': boot2(xs, ys, units, SEED_0851)}
+    out['a'] = paired('L@240', 'L+S@240')
+    out['b'] = paired('V3@200', 'L+S@240')
+    out['a_by_length'] = {n: paired('L@240', 'L+S@240', lambda r, n=n: r['length'] == n) for n in (15, 20, 25)}
+    out['b_by_length'] = {n: paired('V3@200', 'L+S@240', lambda r, n=n: r['length'] == n) for n in (15, 20, 25)}
+    groups, by = Counter(), defaultdict(lambda: [0, 0])
+    for r in rows:
+        if r['present']['L@240']['any']:
+            continue
+        one, _ = found_shares(r['first']) if r['first'] else (0.0, 0.0)
+        g = 'placement' if one > 0 else ('unknown' if r['unknown'] and not r['first'] else 'evidence')
+        groups[g] += 1
+        by[r['unit']][0] += 1
+        by[r['unit']][1] += g == 'placement'
+    out['c'] = {'groups': dict(groups), 'share': boot_share(by, SEED_0851)}
+    out['held_out'] = {
+        'named': {k: sum(bool(r['held'][k]) for r in rows) for k in (f'{r}@{h}' for r, h in SYSTEMS_0851)},
+        'timed candidates': sum(r['held_timed'] for r in rows),
+        'strongest other': {k: max(r['held_strongest'][k] for r in rows) for k in ('L', 'L+S')}}
+    out['present_others'] = sum(r['present'][f'{rule}@{h}']['others'] for r in rows for rule, h in SYSTEMS_0851)
+    return out
+
+
+EXPECTED_152 = {
+    # 0794: rule at H -> plays of 11.0-25 s, all plays, 11.0 s cut / faded, 15 s cut / faded, 20 s faded,
+    # alternative minus L+S [95%] (None: not given; a bare number: no interval), absent (d) pairs,
+    # strongest d2 on the absent arm, margin, share of H, present (d) pairs.
+    '0794.table': {
+        'L+S 240': [2894, 4494, 33, 0, 358, 109, 396, None, 1, 197, 43, 0.18, 2],
+        'L 240': [2418, 4018, 12, 0, 172, 66, 251, -11.9, 1, 197, 43, 0.18, 2],
+        'L 187': [2422, 4022, 12, 0, 172, 67, 252, [-11.80, -12.78, -10.82], 2, 197, -10, -0.05, 2],
+        'L2r 198': [2904, 4504, 35, 0, 362, 111, 396, [0.25, 0.03, 0.50], 1, 197, 1, 0.01, 2],
+        'W2 187': [3792, 5392, 390, 220, 399, 385, 398, [22.45, 21.70, 23.18], 2, 197, -10, -0.05, 2],
+        'V3 200': [3772, 5372, 388, 203, 399, 384, 398, [21.95, 21.18, 22.68], 2, 204, -4, -0.02, 2],
+        'V4 200': [3701, 5301, 388, 134, 399, 382, 398, [20.18, 19.48, 20.85], 2, 204, -4, -0.02, 2],
+        'S15 187': [2798, 4398, 0, 0, 395, 5, 398, [-2.40, -3.02, -1.75], 2, 197, -10, -0.05, 2],
+        'A15 187': [2399, 3999, 2, 0, 7, 1, 389, [-12.38, -13.05, -11.70], 2, 197, -10, -0.05, 2],
+        'Z20 114': [3877, 5477, 398, 284, 400, 395, 400, [24.57, 23.90, 25.25], 2, 171, -57, -0.50, 3],
+    },
+    '0794.primary': {'found L+S': 2894, 'found V3': 3772, 'only V3': 879, 'only V3 recordings': 397, 'only L+S': 1,
+                     'points': -21.95, 'interval': [-22.68, -21.18]},
+    '0794.queries': {'queries': 9000, 'present': 400, 'absent': 200},
+    '0794.grid_starts': {'all': [3976, 4028], 'brief': [2376, 2428]},
+    '0794.misses': {'missed': 1582, 'too few windows': 1225, 'too few hits': 246, 'no candidate': 111,
+                    'without saved evidence': 113, 'rescues': 476, 'rescue recordings': 262,
+                    'rescued on unchanged evidence': 469, 'rescued only with the second grid\'s evidence': 7,
+                    'rescued only in the replay': 10, 'share': [0.985, 0.974, 0.996], 'resampled': 400,
+                    'draws without': 0},
+    # 0906's table (0712's plays on `s137-seen`; session 135's 3,000 on `s137-s135`).
+    '0906.seen': {'L 240': [636, 67, 27, 12], 'L+S 240': [776, 131, 46, 13], 'L2r 240': [778, 133, 46, 13],
+                  'W2 240': [891, 150, 141, 15], 'V3 242, or L': [891, 150, 141, 15],
+                  'V3 200': [897, 150, 147, 18]},
+    '0906.paired': {'L2r 240': [1, 3], 'W2 240': [0, 115, 98], 'V3 242, or L': [0, 115, 98]},
+    '0906.beyond_L': {'L+S 240': [1, 0], 'L2r 240': 0, 'W2 240': 0, 'V3 242': 0, 'V3 200': [6, 3, 241]},
+    '0906.strongest_d2': 311,
+    # 0793's column of session 135's 3,000 (the same evidence): (d) pairs; strongest d2.
+    '0793.s135_d': {'L+S 240': 5, 'L 240': 4, 'W2 187': 11, 'V3 200': 11, 'S15 187': 11, 'A15 187': 11,
+                    'Z20 114': 14},
+    # 0793: strongest d2 and the margin of each rule's threshold over it.
+    '0793.s135_strongest_d2': {'L 240': [311, -71], 'L+S 240': [311, -71], 'W2 187': [311, -124],
+                               'V3 200': [311, -111], 'S15 187': [311, -124], 'A15 187': [311, -124],
+                               'Z20 114': [205, -91]},
+    # 0851: plays found, any overlap (117 per cell): 15 s cut / faded, 20 s, 25 s, all.
+    '0851.table': {
+        'L@240': [53, 20, 103, 67, 114, 106, 463], 'L+S@240': [90, 36, 107, 103, 114, 109, 559],
+        'L2r@240': [91, 37, 108, 104, 114, 109, 563], 'V3@200': [106, 97, 109, 107, 115, 113, 647],
+        'W2@187': [106, 99, 109, 107, 116, 113, 650], 'A15@187': [3, 2, 108, 102, 116, 113, 444],
+        'S15@187': [103, 8, 107, 105, 116, 112, 551], 'Z20@114': [112, 107, 112, 112, 116, 113, 672],
+        'L@187': [55, 21, 104, 68, 116, 110, 474]},
+    '0851.L2r198': 575,
+    '0851.seconds': {'labelled': 14040, 'right': {'L@240': 9349, 'L+S@240': 10872, 'V3@200': 12045},
+                     'outside': {'L@240': 73, 'L+S@240': 78, 'V3@200': 81}},
+    '0851.a': {'found': [463, 559], 'points': 13.68, 'interval': [11.11, 16.24], 'only L+S': 96,
+               'only L+S recordings': 63, 'only L': 0,
+               'by length': {15: [22.65, 16.24, 29.49], 20: [17.09, 12.39, 22.22], 25: [1.28, 0.00, 2.99]}},
+    '0851.b': {'found': [647, 559], 'points': -12.54, 'interval': [-14.39, -10.54], 'only V3': 88,
+               'only V3 recordings': 75, 'only L+S': 0, 'by length': {15: [-32.91, -38.46, -27.35],
+                                                                      20: [-2.56, None, None],
+                                                                      25: [-2.14, None, None]}},
+    '0851.c': {'misses': 239, 'recordings': 97, 'placement': 165, 'evidence': 74, 'share': [0.690, 0.589, 0.796]},
+    '0851.held': {'named': 0, 'timed': 0, 'strongest L': 27, 'strongest L+S': 32},
+    '0851.queries': {'plays': 702, 'recordings': 117},
+}
+
+
+def _tol(got, pub, tol):
+    return abs(got - pub) <= tol + 1e-9
+
+
+def compare_152(c94, c06, c51):
+    """Session 152's comparisons: (name, published, recomputed, equal). Counts and
+    points are exact; 0851's intervals are exact at the printed digits (the bundle
+    reproduces its resampling order); 0794's intervals are within TOL_POINTS or
+    TOL_SHARE (D4)."""
+    out = []
+    add = lambda name, pub, got, ok: out.append((name, pub, got, bool(ok)))
+    if c94 is not None:
+        e = EXPECTED_152
+        add('0794 queries', e['0794.queries']['queries'], c94['queries'], c94['queries'] == 9000)
+        for arm in ('present', 'absent'):
+            add(f'0794 {arm} recordings', e['0794.queries'][arm], c94['recordings'][arm],
+                c94['recordings'][arm] == e['0794.queries'][arm])
+        p, pe = c94['primary'], e['0794.primary']
+        for name, got in (('found L+S', p['found_b']), ('found V3', p['found_a']), ('only V3', p['only_a']),
+                          ('only V3 recordings', p['only_a_recordings']), ('only L+S', p['only_b'])):
+            add(f'0794 primary {name}', pe[name], got, got == pe[name])
+        add('0794 primary points (L+S minus V3)', pe['points'], p['diff']['points'], p['diff']['points'] == pe['points'])
+        iv = [p['diff']['low'], p['diff']['high']]
+        add(f'0794 primary interval (opaque order, within {TOL_POINTS})', pe['interval'], iv,
+            all(_tol(g, q, TOL_POINTS) for g, q in zip(iv, pe['interval'])))
+        for label, v in e['0794.table'].items():
+            t = c94['table'][label]
+            c = t['cells']
+            cells = [c['brief'], c['all'], c.get('11 cut', 0), c.get('11 fade', 0), c.get('15 cut', 0),
+                     c.get('15 fade', 0), c.get('20 fade', 0)]
+            add(f'0794 {label} plays (11-25 s, all, 11 s cut/faded, 15 s cut/faded, 20 s faded)', v[:7], cells,
+                cells == v[:7])
+            d = t.get('alternative minus L+S')
+            if isinstance(v[7], list):
+                add(f'0794 {label} alternative minus L+S, points', v[7][0], d['points'], d['points'] == v[7][0])
+                iv = [d['low'], d['high']]
+                add(f'0794 {label} alternative minus L+S, interval (opaque order, within {TOL_POINTS})', v[7][1:],
+                    iv, all(_tol(g, q, TOL_POINTS) for g, q in zip(iv, v[7][1:])))
+            elif v[7] is not None:
+                add(f'0794 {label} alternative minus L+S, points (no interval)', v[7], d['points'],
+                    _close(d['points'], v[7], 1))
+            got = [t['absent d'], t['strongest d2 absent'], t['margin'], t['share of H'], t['present d']]
+            want = [v[8], v[9], v[10], v[11], v[12]]
+            add(f'0794 {label} absent (d) pairs; strongest d2, margin, share; present (d) pairs', want, got,
+                got[:3] + [got[4]] == want[:3] + [want[4]] and _close(got[3], want[3], 2))
+            add(f'0794 {label} absent (c) pairs', 0, t['absent c'], t['absent c'] == 0)
+        gs = c94['grid_starts_L240']
+        for k, i in (('all', 0), ('brief', 1)):
+            got = [min(v[i] for v in gs.values()), max(v[i] for v in gs.values())]
+            add(f'0794 L at 240 over grid starts 0-9, {k}', e['0794.grid_starts'][k], got,
+                got == e['0794.grid_starts'][k])
+        m, me = c94['misses'], e['0794.misses']
+        sh = m['share']
+        got = {'missed': m['missed'], 'too few windows': m['why'].get('too few windows'),
+               'too few hits': m['why'].get('too few hits'), 'no candidate': m['why'].get('no candidate'),
+               'without saved evidence': m['without_saved_evidence'], 'rescues': sh['rescues'],
+               'rescue recordings': sh['recordings_with_a_rescue'], 'resampled': sh['units'],
+               'draws without': sh['draws_without']}
+        for g in ('rescued on unchanged evidence', 'rescued only with the second grid\'s evidence',
+                  'rescued only in the replay'):
+            got[g] = m['groups'].get(g, 0)
+        for k, v in got.items():
+            add(f'0794 D4 {k}', me[k], v, v == me[k])
+        add('0794 saved confident flags equal 240 hits in 3 windows (both grids, every candidate)', 0,
+            c94['flags_differ'], c94['flags_differ'] == 0)
+        add('0794 D4 share on unchanged evidence', me['share'][0], sh['share'], _close(sh['share'], me['share'][0], 3))
+        iv = [sh['low'], sh['high']]
+        add(f'0794 D4 share interval (opaque order, within {TOL_SHARE})', me['share'][1:], iv,
+            all(_tol(g, q, TOL_SHARE) for g, q in zip(iv, me['share'][1:])))
+    if c06 is not None:
+        e = EXPECTED_152
+        for name, v in e['0906.seen'].items():
+            s = c06['seen'][name]
+            got = [s['all'], s['15 s cut'], s['15 s fade'], s['relatives d']]
+            add(f'0906 {name} on 0712\'s plays (all, 15 s cut/faded, relatives (d) pairs)', v, got, got == v)
+        for name, v in e['0906.paired'].items():
+            p = c06['paired_with_L+S'][name]
+            got = [p['only_a'], p['only_b']] + ([p['only_b_recordings']] if len(v) == 3 else [])
+            add(f'0906 {name} paired with L+S (only L+S, only {name}[, recordings])', v, got, got == v)
+        for name, v in e['0906.beyond_L'].items():
+            s = c06['s135_beyond_L'][name]
+            got = s['recordings'] if not isinstance(v, list) else \
+                [s['recordings'], s['recordings with d2'], s['strongest d2']][:len(v)]
+            add(f'0906 {name}: recordings of 135\'s 3,000 with a (c)/(d) file named beyond L', v, got, got == v)
+        add('0906 strongest d2 on 135\'s 3,000 (L)', e['0906.strongest_d2'], c06['s135_strongest_d2']['L'],
+            c06['s135_strongest_d2']['L'] == e['0906.strongest_d2'])
+        add('0793/0906 session 135\'s queries and recordings', [3000, 3000],
+            [c06['s135_queries'], c06['s135_recordings']], [c06['s135_queries'], c06['s135_recordings']] == [3000, 3000])
+        for name, v in e['0793.s135_d'].items():
+            got = c06['s135_d_pairs_0793'][name]
+            add(f'0793 {name}: (d) pairs on 135\'s 3,000', v, got, got == v)
+        for name, v in e['0793.s135_strongest_d2'].items():
+            rule, h = name.split()
+            got = [c06['s135_strongest_d2'][rule], int(h) - c06['s135_strongest_d2'][rule]]
+            add(f'0793 {name}: strongest d2 on 135\'s 3,000 and the margin', v, got, got == v)
+    if c51 is not None:
+        e = EXPECTED_152
+        add('0851 plays and recordings', [702, 117], [c51['plays'], c51['recordings']],
+            [c51['plays'], c51['recordings']] == [702, 117])
+        for k, v in e['0851.table'].items():
+            t = c51['table'][k]
+            got = [t.get(f'{n} {j}', 0) for n in (15, 20, 25) for j in ('cut', 'fade')] + [t['all']]
+            add(f'0851 {k} plays found (15/20/25 s cut and faded, all)', v, got, got == v)
+        add('0851 L2r@198 all', e['0851.L2r198'], c51['table']['L2r@198']['all'],
+            c51['table']['L2r@198']['all'] == e['0851.L2r198'])
+        bad = {k: (t['event differs'], t['false events']) for k, t in c51['table'].items()
+               if t['event differs'] or t['false events']}
+        add('0851 events at IoU 0.30 equal any overlap for every rule, no false event', {}, bad, not bad)
+        add('0851 present arm: files other than the target named', 0, c51['present_others'], c51['present_others'] == 0)
+        s = e['0851.seconds']
+        add('0851 labelled seconds', s['labelled'], c51['labelled_seconds'], round(c51['labelled_seconds']) == s['labelled'])
+        for k in ('L@240', 'L+S@240', 'V3@200'):
+            got = [round(c51['table'][k]['right seconds']), round(c51['table'][k]['wrong seconds'])]
+            add(f'0851 {k} labelled seconds covered; seconds outside the plays', [s['right'][k], s['outside'][k]], got,
+                got == [s['right'][k], s['outside'][k]])
+        for reading, names in (('a', ('only L+S', 'only L+S recordings', 'only L')),
+                               ('b', ('only V3', 'only V3 recordings', 'only L+S'))):
+            x, want = c51[reading], e[f'0851.{reading}']
+            got = [x['found_a'], x['found_b']]
+            add(f'0851 ({reading}) plays found', want['found'], got, got == want['found'])
+            got = [x['only_b'], x['only_b_recordings'], x['only_a']] if reading == 'a' else \
+                [x['only_a'], x['only_a_recordings'], x['only_b']]
+            pub = [want[n] for n in names]
+            add(f'0851 ({reading}) {", ".join(names)}', pub, got, got == pub)
+            d = x['diff']
+            got = [d['points'], d['low'], d['high']]
+            pub = [want['points']] + want['interval']
+            add(f'0851 ({reading}) difference and interval (exact at 2 digits)', pub, got, got == pub)
+            for n, v in want['by length'].items():
+                dd = c51[f'{reading}_by_length'][n]['diff']
+                got = [dd['points'], dd['low'], dd['high']]
+                ok = all(p is None or g == p for g, p in zip(got, v))
+                if v[1] is None:
+                    ok = ok and dd['high'] < 0
+                add(f'0851 ({reading}) at {n} s' + (' (interval below 0)' if v[1] is None else ''), v, got, ok)
+        n15 = c51['b_by_length'][15]['only_a']
+        add('0851 (b) V3\'s extra plays at 15 s', 77, n15, n15 == 77)
+        c, want = c51['c'], e['0851.c']
+        got = [sum(c['groups'].values()), c['share']['units'], c['groups'].get('placement', 0),
+               c['groups'].get('evidence', 0), c['groups'].get('unknown', 0)]
+        pub = [want['misses'], want['recordings'], want['placement'], want['evidence'], 0]
+        add('0851 (c) misses, recordings, placement, evidence, unknown', pub, got, got == pub)
+        got = [c['share']['share'], c['share']['low'], c['share']['high']]
+        add('0851 (c) placement share and interval (exact at 3 digits)', want['share'], got,
+            all(_close(g, p, 3) for g, p in zip(got, want['share'])))
+        h, want = c51['held_out'], e['0851.held']
+        got = max(h['named'].values())
+        add('0851 held out: queries naming a file, any rule at 240 or matched', 0, got, got == 0)
+        add('0851 held out: timed candidates (none reaches 40 hits within reach)', 0, h['timed candidates'],
+            h['timed candidates'] == 0)
+        got = [h['strongest other']['L'], h['strongest other']['L+S']]
+        add('0851 held out: strongest other file, first grid and with the second', [27, 32], got, got == [27, 32])
+    return out
 
 
 # --- step 5: a rule no saved report scored -------------------------------------------------
@@ -1477,20 +2552,103 @@ def cmd_rule(args):
             json.dump(out, f, indent=1)
 
 
+def _onset_hits(b, run, q):
+    """The played file's first-grid timed hits within the reach, in seconds
+    after the play's onset (the right class only)."""
+    m = b.material[q]
+    row = b.opp[(run, 'ladder/g0')][q]
+    out = []
+    for i, c in enumerate(row['candidates']):
+        ev = b.evidence.get((q, run, 'ladder/g0', i))
+        if ev is not None and c['class'] == 'a':
+            out += [f / ev['frames_per_second'] - m['play_onset_seconds']
+                    for f, d in zip(ev['hit_frames'], ev['hit_deviations']) if abs(d) <= ev['reach_frames']]
+    return sorted(out)
+
+
+def _coincide(xs, ys, tol):
+    """The share of `xs` with a value of `ys` within `tol`."""
+    if not xs or not ys:
+        return None
+    n = 0
+    for x in xs:
+        i = bisect.bisect_left(ys, x - tol)
+        n += i < len(ys) and ys[i] <= x + tol
+    return n / len(xs)
+
+
+def cmd_disclosure(args):
+    """What the timed hits of private queries say about a recording (brief 152,
+    step 3): on the fresh panel's present arm, the plays of one recording cut and
+    faded at one length hold the same passage at the same onset, rendered twice.
+    The share of the cut play's hit times (after the onset) that the faded play
+    repeats within 1 frame, beside the same share for the cut play of one
+    recording against the faded play of another (the next recording in the
+    order of opaque identifiers, at the same length)."""
+    b = Bundle(args.bundle)
+    run = 's137-fresh'
+    tol = 1.0 / 62.5
+    by = defaultdict(dict)
+    for q, m in b.material.items():
+        if m['panel'] == 's137-panel-seed-2360' and m['arm'] == 'present' and m['join'] in ('cut', 'fade') \
+                and m['play_seconds'] >= 20.0:
+            by[(m['play_seconds'], m['recording'])][m['join']] = q
+    out = {}
+    for length in sorted({k[0] for k in by}):
+        recs = sorted(r for (n, r), v in by.items() if n == length and len(v) == 2)
+        same, other, hits = [], [], []
+        for i, r in enumerate(recs):
+            # Only the play's own seconds: the faded play's crossfades change its first and last 3 s.
+            cut = [t for t in _onset_hits(b, run, by[(length, r)]['cut']) if 3.0 <= t <= length - 3.0]
+            fade = [t for t in _onset_hits(b, run, by[(length, r)]['fade']) if 3.0 <= t <= length - 3.0]
+            nxt = [t for t in _onset_hits(b, run, by[(length, recs[(i + 1) % len(recs)])]['fade'])
+                   if 3.0 <= t <= length - 3.0]
+            x, y = _coincide(cut, fade, tol), _coincide(cut, nxt, tol)
+            if x is not None and y is not None:
+                same.append(x)
+                other.append(y)
+                hits.append(len(cut))
+        med = lambda v: sorted(v)[len(v) // 2] if v else None
+        out[f'{length:g} s'] = {'recordings': len(same), 'median hits in the cut play': med(hits),
+                                'median share repeated, same recording': med(same),
+                                'median share repeated, another recording': med(other),
+                                'recordings with share above 0.5, same / another': [
+                                    sum(x > 0.5 for x in same), sum(y > 0.5 for y in other)]}
+    print(json.dumps(out, indent=1))
+    if args.out:
+        with open(args.out, 'w') as f:
+            json.dump(out, f, indent=1)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = p.add_subparsers(dest='cmd', required=True)
     e = sub.add_parser('export')
     e.add_argument('outdir')
     e.add_argument('--key', default='/home/razorjack/Projects/opensource/gunfinger/work/s143/bundle-key.txt')
+    e = sub.add_parser('export-public')
+    e.add_argument('outdir')
+    e.add_argument('--key', required=True)
+    e.add_argument('--plays', required=True)
+    e.add_argument('--present', required=True)
+    e.add_argument('--held-out', nargs=5, required=True)
+    e.add_argument('--any-plays', action='store_true', help='accept a plays file other than session 141\'s')
+    e = sub.add_parser('public')
+    e.add_argument('bundle')
+    e.add_argument('outdir')
     c = sub.add_parser('check')
     c.add_argument('bundle')
     c.add_argument('--out')
+    c.add_argument('--public', action='store_true', help='only the comparisons of public material (0851)')
+    d = sub.add_parser('disclosure')
+    d.add_argument('bundle')
+    d.add_argument('--out')
     r = sub.add_parser('rule')
     r.add_argument('bundle')
     r.add_argument('--out')
     args = p.parse_args(argv)
-    {'export': cmd_export, 'check': cmd_check, 'rule': cmd_rule}[args.cmd](args)
+    {'export': cmd_export, 'export-public': cmd_export_public, 'public': cmd_public, 'check': cmd_check,
+     'rule': cmd_rule, 'disclosure': cmd_disclosure}[args.cmd](args)
 
 
 if __name__ == '__main__':

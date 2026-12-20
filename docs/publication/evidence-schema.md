@@ -52,7 +52,10 @@ identifier of its field's kind or a value of the field's fixed vocabulary
 like a path, a file name or an "Artist - Title". The one exception is
 `public_name`, allowed only in the public collections (`unmixdb-open`,
 `public-mixes`), where it holds the public name of a public file; it is
-null in private material. `test_evidence_bundle.py` checks that a path or
+null in private material. UnmixDB's public name is `<set>:<file name>`
+(`set044:pntg001-02-charles_tone-she_had_an_idea.excerpt40.mp3`): the
+colon stands for the directory separator, which a public name may not
+hold, and keeps the order of the dataset's paths (session 152). `test_evidence_bundle.py` checks that a path or
 a title in any field fails the export.
 
 ## `material.jsonl`
@@ -84,7 +87,7 @@ a title in any field fails the export.
 | Field | Type | Meaning |
 |---|---|---|
 | `query` | id:q | the query |
-| `run` | vocabulary | the saved search: a session's panel run (`s109` ... `s135-c6-blend`), `s91` and `s105` (the shared panels at 262 tracks), `s134` (their second grids), `s137-seen` (session 137's search of 0712's panel with timed hits), `s137-shared` (its search of the 419 shared queries with timed hits) |
+| `run` | vocabulary | the saved search: a session's panel run (`s109` ... `s135-c6-blend`), `s91` and `s105` (the shared panels at 262 tracks), `s134` (their second grids), `s137-seen` (session 137's search of 0712's panel with timed hits), `s137-shared` (its search of the 419 shared queries with timed hits), `s137-fresh` (its registered fresh panel, 0794), `s137-s135` (its search of session 135's 3,000 absent controls, 0793), `s141-present` and `s141-held-out` (session 141's UnmixDB plays with the targets indexed and with the play's fold left out, 0851) |
 | `config` | vocabulary | `ladder/g0` (the default matcher, 10 s windows from the query's start); `ladder/lead5` (session 129's second grid: the same search after 5 s of silence put in front); `ladder/shift5` (the product's shifted windows, `Grid::Second`, windows 5 s earlier); `invariant/g0` (quota 40, dense query); `invariant/shift5` (its second grid, `--second-grid`) |
 | `engine`, `grid_offset_seconds` | vocabulary, seconds | from the configuration |
 | `floor_hits` | integer | candidates with fewer raw hits are not in the row: the run's saved floor or the export's (`manifest.floors`). The ladder's NAS runs are exported from 20 hits (the lowest rule any published table reads). `check` refuses a rule below the floor of any configuration it reads: the ladder's H, or R's level t (a candidate at level t holds t counted hits or t + 8 raw hits) |
@@ -124,6 +127,10 @@ either grid passes; the grids' hits are never added.
 | `query`, `run`, `config`, `candidate` | | the candidate (its index in the opportunity row) |
 | `frames_per_second`, `window_frames`, `reach_frames` | numbers | 62.5 frames per second; a window of 625 frames (10 s); hits within 24 frames of the alignment count |
 | `hit_frames`, `hit_deviations` | lists of numbers | each hit's query frame and its deviation from the fitted alignment in reference frames, unrounded, as the harness wrote them (`ladder_evidence.rs`) |
+
+The harness also saves each candidate's fitted alignment (a query and a
+reference frame); the bundle does not carry it, since the reference frame
+places the query inside the recording.
 
 **Replay** (`evidence_bundle.replay`, as session 137's `window_rules.py`):
 for windows that start at g s, each hit within the reach goes to window
@@ -178,4 +185,8 @@ meaning or a new field makes version 2. The fields `kind`, `mix` and
 `play_onset_seconds` exist for material not yet exported: UnmixDB's open
 half and the public mixes (one `mix` row per mix, one `play` row per play
 with its onset, the candidate spans matched to plays by overlap) and
-session 137's fresh panel (plays at a drawn onset).
+session 137's fresh panel (plays at a drawn onset). Session 152 exported the fresh panel
+(`play_onset_seconds` set for its plays) and UnmixDB's 702 plays as
+`excerpt` rows, each play twice (present and held out, so that one query
+is one arm), and added only vocabulary values (runs, a panel, conditions
+of 11.0, 22.1, 30 and 44.1 s).

@@ -1,0 +1,20 @@
+# 0930: the night's registered results exported into the evidence bundle
+
+**Question** (brief 152, step 1). Can the evidence behind 0794 (session 137's registered fresh panel), 0793 and 0906 (its search of session 135's absent recordings and of 0712's plays) and 0851 (session 141's plays generated from UnmixDB's open half) be written into the bundle of session 143 (schema `gunfinger-evidence/1`, 0840-0843) without a new schema version, keeping that bundle's content, so that one bundle carries everything?
+
+**Material** (main checkout, read only). `work/s137/fresh/` (the panel `s137-panel-seed-2360`, SHA-256 `831fd0c6...`, checked; its report; 9,000 evidence lines, 622 MB), `work/s137/s135/` (session 135's six registered control chunks searched again with `--ladder-evidence`, 3,000 lines), `work/s141/plays/plays.json` (SHA-256 `32a59ce8...`, checked) and `work/s141/runs/` (present, 702 lines; five held-out folds of 144, 144, 138, 138 and 138 lines, 702 in all). The key is session 143's (`work/s143/bundle-key.txt`), so every identifier joins the earlier bundle's.
+
+**Method.** `evidence_bundle.py export work/release/2026-12-20-b/` (untracked; releasing is the user's decision, queue item 21). New exporters `export_s137_fresh`, `export_s137_s135` and `export_s141` beside session 143's, and vocabulary values within version 1 (brief 152, D1): runs `s137-fresh`, `s137-s135`, `s141-present`, `s141-held-out`; panel `s141-unmixdb-seed-2410`; conditions `amid11s-cut`, `amid11s-fade`, and the same for 22.1, 30 and 44.1 s. No field was added and no refusal of the validator changed. Each query's two searches (first grid `ladder/g0`, the product's second grid `ladder/shift5`) become two opportunity rows with every detection the harness wrote (floor 3 hits, as `s137-seen`; the misses' split of 0794 needs the detections under 20 hits), and each measured candidate's query frames and deviations become one evidence row; the alignment's reference time that the harness also saves is not exported. Classes come from `risk_curves.classify` on the frozen snapshot, as for session 143's rows. The exporter stops unless each report's first grid equals its evidence line, the panel's clusters equal the frozen map's, session 135's controls are the bundle's own queries (3,000 found), and no held-out search names its own target.
+
+**Public material.** Each UnmixDB play is two `excerpt` rows (present and held out, D3), `collection` `unmixdb-open`, with `play_onset_seconds` and the public name `<set>:<file name>` (D2; for example `set044:pntg001-02-charles_tone-she_had_an_idea.excerpt40.mp3`). The colon stands for the directory separator, which a public name may not hold; it keeps the order of session 141's targets, so its resampling of recordings is reproduced exactly. Every candidate of a present search is class `a` (the target) or `d2` (any other file; UnmixDB documents no relatives). `export-public` writes this part alone from a plays file and runs, with any key and no private file; `public` copies the public rows of a whole bundle into a bundle of their own.
+
+| Run | Queries | Candidates | Timed candidates | Timed hits |
+|---|--:|--:|--:|--:|
+| `s137-fresh` | 9,000 | 727,206 | 18,485 | 11,920,138 |
+| `s137-s135` | 3,000 | 324,513 | 2,425 | 140,976 |
+| `s141-present` | 702 | 2,083 | 1,390 | 893,600 |
+| `s141-held-out` | 702 | 721 | 0 | 0 |
+
+**Result.** The whole bundle: 33,153 material rows (session 143's 22,749, 9,000 fresh, 1,404 public), 82,382 searches, 28,950 timed candidates; manifest SHA-256 in the notes. Written in 5 min 44 s to 7 min 17 s at up to 2.9 GB of memory on a shared machine (three exports; the final one 6 min 25 s; indicative; D8). 117 distinct public names, none in a private row (the validator refuses one). The public part (`2026-12-20-b-public`): 1,404 material rows, 2,808 searches, 1,390 timed candidates.
+
+**Limits.** The classes are the frozen snapshot's and cannot be re-derived from the bundle. Candidates under 3 hits were never written by the harness. Session 135's controls keep their earlier material rows; the new run adds searches to them, not queries.

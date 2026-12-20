@@ -280,4 +280,10 @@ anything else:
    Session 150 wrote the paper's first draft, every number traced to
    its experiment (`docs/brief-150.md`, `docs/session-150-checklist.md`;
    `docs/publication/paper/`: `claims.md` first, then `draft.md`,
-   `open-questions.md`, `check.md` and `check_numbers.py`)
+   `open-questions.md`, `check.md` and `check_numbers.py`).
+   Session 152 put the night's registered results (0794, 0793, 0906,
+   0851) into the evidence bundle and its offline check, with the
+   public half as a kit (`docs/brief-152.md`,
+   `docs/session-152-checklist.md`, experiments 0930-0934;
+   `evidence_bundle.py export-public`, `public`, `check --public`,
+   `disclosure`; the README's "The public half as a kit")

@@ -28,15 +28,22 @@ releasing one is the user's decision (`docs/decisions-queue.md`).
 
 ## Checking a bundle
 
-    python3 scripts/analysis/evidence_bundle.py check work/release/2026-12-20/
-    python3 scripts/analysis/evidence_bundle.py rule work/release/2026-12-20/
+    python3 scripts/analysis/evidence_bundle.py check work/release/2026-12-20-b/
+    python3 scripts/analysis/evidence_bundle.py rule work/release/2026-12-20-b/
 
 `check` needs Python 3's standard library and the bundle, nothing else. It
 verifies each table's SHA-256 against the manifest, recomputes every value
 below from the candidates, compares it with the value printed in the
 experiment file (held as a constant in the program, compared at the digits
 printed), replays every timed candidate on its own grid, and exits with an
-error when anything differs. `rule` scores a rule no saved report scored
+error when anything differs. Session 152's bundle (`2026-12-20-b`) holds
+session 143's content and the night's registered results; its check makes
+388 comparisons (0930-0931). Intervals whose resampling order the bundle
+can reproduce are compared exactly at the printed digits; 0794's intervals
+resample private cluster keys in their sorted order, so the check compares
+them within 0.10 points (0.005 for a share) and prints the interval in the
+order of the opaque identifiers, which anyone holding the bundle can
+reproduce. `rule` scores a rule no saved report scored
 (three grids of windows every 10/3 s) on the queries with timed hits, as
 an example of reusing the bundle for another claim (0842).
 
@@ -46,14 +53,16 @@ an example of reusing the bundle for another claim (0842).
 |---|---|
 | 2. Short plays are lost to the placement of windows, not to weak evidence | 0712 (brief plays found by both engines with and without a second grid, every cell); 0760 (the matched rules); 0761 (the table and the primary comparison, +15.6 points); 0762 (errors on 0712's arms) |
 | 4. Engines compared at an equal rate of related versions named | 0742 (strangers on the absent and relatives arms of four panels, eight arms, at 0742's four ladder and two R rules and 0762's two ladder rules); 0802 (rules chosen on development recordings and read on test recordings at four budgets and two readings, the primary and the own rules); 0803 (the curve rows) |
+| 2, on fresh recordings (session 152) | 0794 (the registered comparison of L+S at 240 and V3 at 200, every rule's plays found by length and join, the strangers on the absent arm, the misses of today's rule and the rescues of the second grid by evidence); 0793 and 0906 (session 135's 3,000 absent recordings searched again with the evidence; 0712's plays under the rules of one search) |
+| 2, on public data (session 152) | 0851 (plays found by length and join for every rule, the three registered readings with their intervals, the absent control) |
 
 Not covered yet, though their evidence is saved (0840): 0741's answer
 tables; 0802's bootstrap intervals and 0803's readings by condition; the
-window-grid sweep of 0703 and the mixes of 0704; UnmixDB (0705), whose
-public names the format allows; session 137's registered result on fresh
-recordings, whose evidence fits the same tables; the development mixes and
-their pieces (0713, 0762), whose tracklists must first be mapped to opaque
-identifiers.
+window-grid sweep of 0703 and the mixes of 0704; UnmixDB's mixes (0705);
+0794's continuous grid start (D5) and 0793's margins after session 135's
+two explained pairs, which need the recordings' names; the development
+mixes and their pieces (0713, 0762), whose tracklists must first be mapped
+to opaque identifiers.
 
 ## What a reader can and cannot verify
 
@@ -66,3 +75,65 @@ searches missed, the feature extraction, the classes (computed at export
 from the frozen verdicts, same-title lines and clusters, which need the
 private names), or the split's hash (it uses the private family keys).
 What the bundle discloses about the collection is in 0843.
+
+## The public half as a kit
+
+Session 141's test of the window effect (0850-0851) uses only public
+audio: 702 short plays generated from UnmixDB's open half. A reader with
+no access to the private collection can rebuild it and check it against
+the published counts, in five steps (session 152; tested from an empty
+directory, 0934).
+
+1. **Download** from Zenodo record 1422385 the three archives of the open
+   half and check their digests:
+
+   | Archive | Bytes | SHA-256 |
+   |---|--:|---|
+   | `mixotic-set044-excerpts.zip` | 889,938,864 | `a07a5a381ae4bc705c9d04a8583440332368ef9824b5cc9ac1dcb87cd725cf0f` |
+   | `mixotic-set222-excerpts.zip` | 85,106,114 | `d82183a9b5c8cc0894a662f5132f2666335086f01362bde90937b5ecff13802c` |
+   | `mixotic-set281-excerpts.zip` | 1,113,151,140 | `735109f45e9eab578af569d34c0d651197507c7e5af519f32517c815e83b808b` |
+
+   Leave sets 123, 230 and 275 alone: they are kept for one registered
+   confirmation, and the scripts refuse them.
+2. **Run the recipe** of `unmixdb-window-test.md` up to its searches: the
+   702 queries in `Q` (compare their digests with
+   `docs/experiments/data/0854-unmixdb-window-digests.txt`; ours give
+   `Q/plays.json` with SHA-256 `32a59ce8...`), the libraries in `L`, and
+   the searches with `--ladder-evidence` in `R/present` and
+   `R/fold-0` to `R/fold-4`.
+3. **Export the public part of your runs** with a key of your own (made on
+   first use, 32 random bytes, mode 0600; it must lie outside the output
+   folder):
+
+       python3 -I scripts/analysis/evidence_bundle.py export-public B --key K/key.txt \
+         --plays Q/plays.json --present R/present/evidence.jsonl \
+         --held-out R/fold-0/evidence.jsonl R/fold-1/evidence.jsonl R/fold-2/evidence.jsonl \
+           R/fold-3/evidence.jsonl R/fold-4/evidence.jsonl
+
+   It refuses a plays file other than ours unless `--any-plays` is given
+   (another FFmpeg build can change the last bits of the queries and,
+   rarely, a count). Your identifiers differ from ours, since the key
+   differs; the public names (`set044:<file name>`) are the same.
+4. **Check it**, with Python 3's standard library and nothing else
+   (`evidence_bundle.py` alone can be copied into an empty folder beside
+   the bundle):
+
+       python3 -I scripts/analysis/evidence_bundle.py check --public B
+
+   Expected: **40 of 40 comparisons pass**. Plays found of 702 (any
+   overlap, and the same with events at an intersection over union of
+   0.30, with no false event): L at 240 463 (15 s cut 53, faded 20; 20 s
+   103 and 67; 25 s 114 and 106); L+S at 240 559 (90, 36, 107, 103, 114,
+   109); L2r at 240 563; V3 at 200 647; W2 at 187 650; A15 at 187 444;
+   S15 at 187 551; Z20 at 114 672; L at 187 474; L2r at 198 575. The
+   readings: (a) L+S minus L +13.68 points [+11.11, +16.24]; (b) L+S minus
+   V3 at 200 -12.54 [-14.39, -10.54]; (c) placement's share of L's 239
+   misses 0.690 [0.589, 0.796], 165 against 74; on the held-out arm no
+   file named under any rule, and the strongest other file at 27 hits in
+   3 windows (32 with the second grid). The intervals are exact: the
+   check resamples the 117 recordings in the order of their public names,
+   which is the order session 141 used.
+5. **Or check ours**, when it is released (queue item 21): the public part
+   of session 152's bundle, `2026-12-20-b-public` (9.7 MB), checks the same
+   way. It is written from the whole bundle by
+   `evidence_bundle.py public BUNDLE OUT`.
