@@ -16,8 +16,9 @@ Listening judgments belong to evaluation alone.
 
 1. Read the [immutable brief](docs/brief.md) and
    [session rules](docs/session-rules.md). Never edit the brief or
-   reconsider a [FIXED] item. Follow the session rules again on resuming
-   or after a context compaction. The assignment names the session.
+   reconsider a [FIXED] item. Use [Start or resume](docs/session-rules.md#start-or-resume)
+   every time, including after compaction and when taking over as master.
+   The assignment names the session and branch.
 2. Use the [reading guide](docs/reading.md) for the task. For ordinary
    work, follow the relevant path through the code and tests.
    [Using the CLI](docs/cli.md), [running the harness](docs/evaluation.md)
@@ -40,10 +41,11 @@ external upload, publication or deployment.
 Read in order. The task determines which records bear on the decision.
 
 1. [Brief](docs/brief.md).
-2. [Status](docs/status.md) for the short log, [latest handoff](docs/session-notes.md)
+2. [Status](docs/status.md) for the short log, [applicable handoffs](docs/session-notes.md)
    for the working state, [roadmap](docs/roadmap.md) for the next step
    and [decisions](docs/decisions-queue.md) for what the user has settled
-   and what still waits.
+   and what still waits. Include the linked history for the decision,
+   earlier user choices in the dated logs and any later integration.
 3. [ADRs](docs/adr/). Check status and supersession. A decision changes
    only through a new ADR that supersedes it.
 4. [Experiments](docs/experiments/) for commands, results, failed variants

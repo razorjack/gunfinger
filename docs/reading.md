@@ -1,13 +1,27 @@
 # Which records to read
 
-Start with the [session procedure](session-rules.md). Read the row for
-your task before editing. A number such as 0242 identifies the file
-beginning `0242-` in [experiments](experiments/). For a session N,
-use `docs/brief-N.md`, `docs/session-N-checklist.md` and its
-[handoff](session-notes.md), including the archives in that index.
-The roadmap uses stable item names. The latest decision takes precedence
-over a plan in an old brief. Inspect inputs only where the assignment
-allows them.
+After [startup](session-rules.md#start-or-resume) use only the applicable
+rows, combining them when tasks overlap. Read the relevant [roadmap](roadmap.md)
+item and [decision](decisions-queue.md) if one governs the work.
+Read the linked evidence before proposing a change or reusing a result.
+Use dated decisions over earlier recommendations. A number like 0242
+means the note beginning `0242-` in [experiments](experiments/).
+For a named session N read `docs/brief-N.md`, `docs/session-N-checklist.md`
+where present and its [handoff](session-notes.md#index), unless a narrower
+section is specified. Access restrictions always apply.
+
+## Routine changes
+
+- **CLI.** Read the relevant [CLI section](cli.md), implementation and
+  tests. For reports start with the README example. For a diagnostic
+  confined to configuration use [Configuration](cli.md#configuration).
+- **Website.** Read [website maintenance](website.md) for all site work.
+  For layout and controls include [design decisions](brief-159.md#decisions).
+  For architecture, figures and articles follow [public material](#public-material-and-website).
+  Check [publication decisions](decisions-queue.md#publication) and keep draft, privacy and release checks even on small changes.
+- **Detection.** Before editing read [evaluation](evaluation.md), including
+  both scales and the start exception. Follow the relevant rows below.
+  A change intended to preserve every answer still needs regression.
 
 ## Maintaining the tools
 
@@ -23,7 +37,7 @@ allows them.
 | Evidence beyond exact pair hashes | Roadmap item, 0054–0058 and session 30 from 0149 (`verifier.rs`) |
 | Time without a confident match | Roadmap item, [gaps](research/2026-10-20-unidentified-gaps.md), [registration](research/2026-10-21-gap-measures.md), 0154, 0159–0166, ADRs 0023–0024 |
 | Speed that wanders within a play | Roadmap item, 0022, 0024, 0030, 0032, 0166, sessions 37–38 from 0175 and ADR 0021 |
-| Masking a louder track | ADR 0025, 0255–0258, 0269–0275, 0281–0284 and decisions item 2 |
+| Masking a louder track | ADR 0025, 0255–0258, 0269–0275, 0281–0284 and [decision 2](decisions-queue.md#2-identify---under-on-by-default-adr-0025-proposed) |
 
 ## Windows and scoring by second
 
@@ -51,7 +65,7 @@ Read ADR 0026, [the engine rules](session-rules.md#the-invariant-engine),
 [design note](research/2026-12-05-invariant-engine-design.md) §43 for
 the synthesis and the relevant design sections, Six & Leman (2014)
 and Six (2021) in `work/papers/`, and 0001, 0014 and 0150. Check
-the research base under Decided on 2026-12-17. Use the session and
+the research base [decided on 2026-12-17](history/decisions-queue-161.md#decided). Use the session and
 experiment starts below to trace a choice through its retests.
 
 | Question | Sessions and evidence |
@@ -65,8 +79,8 @@ experiment starts below to trace a choice through its retests.
 
 ## Public material and website
 
-For site work read [website maintenance](website.md) first, then
-sessions 158 and 159 for decisions D1–D13, design and interaction.
+For site architecture and figure work read sessions 158 and 159 for
+D1–D14, design and interaction after the routine website route.
 Read the [figure sources](publication/figures/README.md), 0980–0981,
 `figure-data mix` and `figure_excerpt_pcm` for the worked examples.
 
@@ -74,7 +88,7 @@ For publication and research pages start with the
 [literature notes](research/2026-12-17-literature-review-notes.md),
 [review](research/2026-12-17-literature-review.md) and
 [source table](research/2026-12-17-literature-sources.csv).
-Read the December 19 and 20 decisions and [claims](publication/paper/claims.md)
+Read the [December 19 and 20 decisions](history/decisions-queue-161.md#decided) and [claims](publication/paper/claims.md)
 before the paper. Follow the relevant row.
 
 | Task | Sources |

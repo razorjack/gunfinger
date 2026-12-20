@@ -174,7 +174,7 @@ error per speed and every confident error, including on excluded sources.
 Require at least 95% recall within ±5% and zero wrong answers.
 
 At NAS scale seven confident errors on one related pair in the 2026
-sweep remain in the calibration (0188, 0239). [Decision 5](decisions-queue.md) remains open.
+sweep remain in the calibration (0188, 0239). [Decision 5](decisions-queue.md#5-the-bar-of-zero-wrong-answers-and-the-seven-cool-rock-detections) remains open.
 An unchanged baseline can reproduce that failure. It does not waive
 the sweep requirement. If the bar fails, report it and stop before scans.
 

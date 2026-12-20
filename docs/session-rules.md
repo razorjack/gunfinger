@@ -2,34 +2,36 @@
 
 ## Start or resume
 
-Use this sequence at the start and after every context compaction.
-The assignment can change a standing rule by name.
+At a fresh start and after every compaction follow the same route.
+[AGENTS.md](../AGENTS.md) and the [immutable brief](brief.md) take
+precedence. The original checkout is complete. Session 161 retired
+the parallel guide. Keep §3's reading and recording obligations here.
 
-1. Read [AGENTS.md](../AGENTS.md), the [brief](brief.md) and this file.
-   The original checkout setup is complete. The startup instructions
-   now live here (session 161). Keep the brief unchanged.
-2. Read [decisions](decisions-queue.md), including Decided, and the active
-   queue and relevant item in the [roadmap](roadmap.md). Follow the
-   assignment's branch, access limits and named exceptions. In their
-   absence take the first actionable item in the queue. An old assignment
-   grants no access today.
-3. Match the assignment to `docs/brief-NN.md` and
-   `docs/session-NN-checklist.md`. Read both. If starting a new session,
-   create them with the starting revision, scope, plan, checks and
-   open questions. Record decisions and progress as you work. Concurrent
-   branches may have different session numbers. Never infer the assignment
-   from the largest one.
-4. Read the [handoff index and latest section](session-notes.md), the
-   [latest log entries](status.md) and the newest numbered experiment in
-   [experiments](experiments/). Check for a more recent integration or
-   decision than the handoff. Recover any running jobs and logs before
-   restarting a step. Follow [task reading](reading.md), subject to the
-   data restrictions below.
-
-The brief and AGENTS.md take precedence. Carry forward any still-applicable
-rule found in an old procedure here when relying on it. Old briefs and
-checklists record the circumstances of a run. Their commands can now
-select different data.
+1. Read AGENTS.md, the brief, this file and the active assignment. Apply its
+   branch, access limits and named exceptions to standing rules. Before any
+   command check the restrictions below. Read all of [status](status.md)
+   and the newest numbered [experiment](experiments/) in this checkout
+   (the note alone). Check local status, branch and recent commits for
+   changes since the handoff, including later decisions and merges.
+2. **Fresh session.** Use the assigned number N. Create `docs/brief-N.md`
+   and `docs/session-N-checklist.md` with base revision, scope, plan,
+   checks and open questions. If present read both and verify the branch
+   and assignment. Without a named task take the first actionable
+   [queue item](roadmap.md#the-active-queue-2026-11-05) within access.
+3. **Resume.** Read your brief and checklist, any dated progress outside status and
+   any [handoff](session-notes.md#index) for this branch. Recover the
+   job name, log, exit line, registration and next step before restarting
+   work. Check uncommitted changes. Never select by largest number or
+   last heading. Leave other branches and their jobs alone.
+4. **Master takeover.** Also follow [integration](integration.md).
+   Reconcile the last integrated work with outstanding assignments
+   before planning. An old assignment grants no access today.
+5. Read the [task route](reading.md) and the records it requires.
+   For ongoing work read the latest applicable handoff and log entries,
+   including any intervening decisions. Follow the [decision procedure](../AGENTS.md#before-changing-a-decision)
+   before revisiting a choice. Preserve any still-applicable instruction
+   from an older procedure here when relying on it. Old commands can
+   select different inputs.
 
 ## Data that sessions never touch
 
@@ -102,7 +104,9 @@ Use release builds for every experiment. Follow the
 [evaluation guide](evaluation.md) for regression, including its start
 exception, the mandatory final comparisons and attribution after a prune.
 Commit the registration before scored runs. Specify material, primary
-comparison, scoring, acceptance criteria and controls. Calibrate on
+comparison, scoring program, acceptance criteria and controls. Check the
+query ledger and subsequent draws before claiming fresh recordings.
+Compare engines or rules at matched counts of related versions named. Calibrate on
 development data, freeze the code and rule, then test on independent
 recordings. A failed criterion remains a failure. A revised candidate
 needs a new registration and unused data. Never lower confidence on
@@ -148,18 +152,18 @@ the authors' software.
 
 ## Record and commit
 
-- At milestones update the session's short entry in [status](status.md)
-  with pointers. Keep the plan and checklist current. Add a section at
-  the end of [session notes](session-notes.md) and a line in its index
-  (session, date, headline, file). Aim for 60 lines or fewer covering
-  changes, checks, baselines, store revisions, builds, data paths,
-  unresolved questions and where to resume. Older logs are indexed
-  under [history](history/).
-- In [roadmap](roadmap.md) update the relevant item's state, one next
-  step, evidence and essential numbers in place. Keep bold names stable.
-  Note only moves in the active queue. Reduce completed items to a line
-  under Done and closed. See [earlier history](roadmap-history.md).
-  Record questions and user decisions in [decisions](decisions-queue.md).
+- Update the brief and checklist as work proceeds. At each milestone
+  update one dated [status](status.md) paragraph with the result, pointers
+  to commands and numbers, and next step. Keep job and log paths in the
+  checklist. Append a `## Session N` [handoff](session-notes.md) and
+  an index line with date, subject and branch. Aim for at most 60 lines
+  covering changes, checks, baselines, store revisions, builds, data
+  paths, open questions and where to resume.
+- Update the relevant [roadmap](roadmap.md) item in place. Keep bold
+  names, state, one next step, essential numbers and evidence. Record
+  only moves in the active queue and one line per closed item. Follow
+  [record maintenance](integration.md#maintaining-the-record) for
+  decisions, changes of state and archiving.
 - Commit each step that changes tracked files, including code experiments,
   on local `master` unless assigned a branch. No remotes, push, history
   rewrites or licence file. Use the configured identity. Keep AI
