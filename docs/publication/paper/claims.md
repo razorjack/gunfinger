@@ -26,7 +26,7 @@ names so that each row can be checked against its experiment files.
 
 ## Status counts
 
-**Ready: 13** (A1-A5, B1, B3, B4, C1, C3, D1-D3). **Needs one more experiment: 6** (B2, C2, N1-N4). **Drop: 4** (X1-X4).
+**Ready: 15** (A1-A5, B1, B3, B4, B5, C1, C3, D1-D4). **Needs one more experiment: 5** (B2, C2, N1-N3). **Drop: 4** (X1-X4).
 
 ## The claims
 
@@ -65,6 +65,13 @@ names so that each row can be checked against its experiment files.
 | D2 | On two real public mixes, every system names the same 31 of 33 tracklist positions in order with no wrong name, at a public index and with the private collection of 40,666 records around it. | Pub (registered scoring; descriptive) | 0870-0873; data `0870-B1-proposed-times.tsv`, `0870-T10-proposed-times.tsv` | 2 mixes, 33 positions, 2 h 13 min | none | a wrong name or a lost position with the collection around | Electro breaks, not drum and bass, so the collection cannot hold related versions of them; no timed truth; no play under 30 s. | Ready (descriptive only) |
 | D3 | Every published value of the private comparisons that the evidence bundle covers is regenerated from the bundle by an offline program; the public window test regenerates bit for bit. | Pub | 0841 (241 of 241 comparisons; rerun by this session, `work/s150/bundle-check.txt`), 0843, 0854 (843 of 843 digests) | bundle: 22,749 queries, 55,574 searches, 6,650 timed candidates | - | a failing comparison | The bundle checks arithmetic, rules and pairing, not the labels, the extraction or the searches; releasing it is undecided (decisions queue item 21). | Ready |
 
+### Added after session 146 merged (06:05)
+
+| # | Claim | Kind | Experiments and data | Material | Interval | What would falsify it | What a referee will object | Status |
+|---|---|---|---|---|---|---|---|---|
+| D4 | Each part of the pair-hash engine is needed for some material: the speed search for plays off the original speed, the key-locked settings for key-locked plays of 5% or more, the second pass for pitch rides and blends (+2.7 points at an equal related-version count). | P-reg | 0890 (registration), 0891, 0892, 0893 | 120 new recordings, 14 conditions, 1,680 plays (blocks 1 and 2; block 3 not run) | over recordings | an arm without a part matching the default | Generated conditions; the set-aside of common hashes is not ablated. | Ready (Section 3.1) |
+| B5 | Dropping the window condition at an equal related-version count finds 118 of 120 plays of 15 s against 49, with no file named on 80 absent recordings; this does not show the condition is useless, because its protection appears by placement on short shared passages (B2, 0905), which a count over whole queries does not see. | P-reg (ablation); Seen (0905) | 0891, 0892, 0893 beside 0905 | 120 new recordings; 80 absent (upper bound near 3.75% per recording); 28 seen relatives | over recordings (plays) | - | 0893's own sentence ("shows no protection") read without 0905; the draft prints them together. | Ready, only beside B2 |
+
 ### Needs one more experiment (besides B2 and C2 above)
 
 | # | Claim the draft would like to make | What is missing | Experiment and cost |
@@ -72,7 +79,6 @@ names so that each row can be checked against its experiment files.
 | N1 | The window effect occurs in real DJ mixes. | No real mix with timed short plays: the two public mixes have no detected span under 30 s (0872); the private development mixes score 40 of 40 lines and cannot show a gain (0713). | Real mixes with tracklists and plays under 25 s, marked by ear before search (user material; about 4 h of listening per two mixes, 0874's estimate) |
 | N2 | The shifted decision is as safe as the three-window rule on fresh material. | Its shared-passage result (175 against 169 wrong pairs, 0905) and absent result (0906) are on seen panels. | A registered fresh panel for the shifted decision (ADR 0027's missing steps; one NAS session) |
 | N3 | The result holds on the JKU Mixotic set. | Not downloaded; the user cannot fetch it at present (decisions queue, 2026-12-19). | Mixotic 044, 222, 281 as development, the other seven and UnmixDB's kept half as one final test |
-| N4 | What each part of the pair-hash engine contributes. | Session 146's ablation was running when this draft was written. | Read 0890-0899 when merged |
 
 ### Dropped from the paper
 
