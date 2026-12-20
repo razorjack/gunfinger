@@ -170,8 +170,9 @@ pub struct SearchOptions {
     /// not change.
     #[arg(long, global = true, value_name = "PATH")]
     pub ladder_lines: Option<PathBuf>,
-    /// With invariant-nas panel or pieces --ladder-index, or shared with
-    /// the ladder, the downmix front end and --only-index (brief 134):
+    /// With invariant-nas panel or pieces --ladder-index, shared with
+    /// the ladder, the downmix front end and --only-index (brief 134), or
+    /// grid with the ladder and the downmix front end (brief 142):
     /// also search each query
     /// with 5 s of silence in front, so that the ladder's windows fall 5 s
     /// earlier on the music, and write both searches' detections to PATH,

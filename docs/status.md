@@ -1739,3 +1739,18 @@ Saved reports only, nothing searched; `scripts/analysis/evidence_bundle.py`.
 - The bundle (56.1 MB) is not released: experiment texts name recordings
   beside exact hit counts, which labels identifiers (0843; decisions
   queue item 21).
+
+## 2026-12-20: session 142, the shifted windows on shared material and under library changes
+
+Product session on the branch `s142-shifted-windows-safety` (from
+`base-2026-12-19`). Session 29's shared-passage test at every grid
+offset, lost with the Mac, is rebuilt as `shared --silence-offsets` and
+reproduces 0148 at 262 tracks (169 wrong answers against 168; 0830).
+Registered in 0831, then run with `identify --shifted-windows`: on the
+first shared panel 179 wrong answers, all 10 added related versions
+already named at other offsets of the same passages, no new passage,
+pair or unrelated file, and 47 more true plays (0832); on 0285's grid
+no confident answer flips when unrelated files are added or removed,
+with or without the option (0833). By the rule fixed beforehand the
+recommendation for decisions queue item 1 is to merge the option,
+off by default (0834; ADR 0027 updated). Seen material only.

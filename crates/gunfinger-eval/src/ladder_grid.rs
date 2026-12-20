@@ -1,7 +1,7 @@
 //! A second grid of windows for the ladder (brief 129): with
 //! `--ladder-second-grid PATH`, `invariant-nas panel --ladder-index`
 //! (and `invariant-nas pieces --ladder-index` and `shared` with the
-//! ladder, brief 134) searches each render a second time with `LEAD_SECONDS` of silence in
+//! ladder, brief 134, and `grid`, brief 142) searches each render a second time with `LEAD_SECONDS` of silence in
 //! front, so that its 10 s windows fall 5 s earlier on the music, as the
 //! invariant engine's second grid does (`break_lines::SECOND_GRID_SECONDS`).
 //! Both searches are `Matching::search` under the ladder's own rule. One
@@ -83,6 +83,11 @@ pub fn open(path: &Path, lead_seconds: f64, shifted: bool) -> Result<(), String>
         failed: None,
     }))
     .map_err(|_| String::from("--ladder-second-grid is open already"))
+}
+
+/// Whether `open` started a second grid in this run.
+pub fn recording() -> bool {
+    SINK.get().is_some()
 }
 
 /// Fails when a line could not be written, naming the file's error.

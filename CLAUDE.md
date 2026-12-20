@@ -48,7 +48,11 @@ anything else:
 10. for the confidence rule's window condition and per-second scoring:
    the roadmap's "A minimum span instead of 3 windows", session 27's
    experiments (0136-0142) and session 29's fair test (0146-0148; the
-   variant worktree `s29-span`, never merged)
+   variant worktree `s29-span`, never merged); session 142's
+   (`docs/brief-142.md`, `docs/session-142-checklist.md`, experiments
+   0830 and up: 0148's offsets rebuilt as `shared --silence-offsets`,
+   with `identify --shifted-windows`, and 0285's grid under library
+   changes; `scripts/analysis/shifted_safety.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)

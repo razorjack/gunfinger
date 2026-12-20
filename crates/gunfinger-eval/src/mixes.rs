@@ -1970,7 +1970,21 @@ pub fn search_rendered(
     let audio = matching.decode_query(path)?;
     let found = crate::chain_windows::labelled(path, || {
         search_either(in_place, &audio, 1, || {
-            matching.search_audio(index, &audio, ladder, 1)
+            let first = matching.search_audio(index, &audio, ladder, 1);
+            // With --ladder-second-grid (`grid` only, commands.rs), also
+            // searched on the second grid; the report keeps the first's.
+            match audio.mono().filter(|_| crate::ladder_grid::recording()) {
+                Some(samples) => crate::ladder_grid::record(
+                    matching,
+                    index,
+                    samples,
+                    &profile,
+                    ladder,
+                    &path.display().to_string(),
+                    first,
+                ),
+                None => first,
+            }
         })
     })?;
     let ladder_counts = in_place
