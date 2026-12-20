@@ -190,18 +190,37 @@ any run):
   for the strangers' score, after the registration; the numbers review
   checks them.
 
-## Running now
+- D9 (04:00-04:50). The orchestrating thread asked (03:58), after
+  session 137's outcome, for the option's rule to be selectable among
+  three one-search forms (L2r at 240, W2 at 240, V3 at the stranger-safe
+  threshold), measured on the shared panels, the plays and the strangers
+  from 137's evidence with a product check, the cost of the recommended
+  rule, and a recommendation among them, the second grid or none.
+  `--overlapping-windows` became `--window-rule` (product: `shifted`,
+  `two-windows`, `overlapping` = 242; harness: `shifted-240`,
+  `two-windows-240`, `overlapping-200`, `overlapping-242`). Amendment
+  0904 was committed (`2d7cd283`) before its runs, with what had already
+  been read from saved evidence listed in it. Review 3 (Codex
+  `gpt-6.2-sol`, high) found the harness's value names unparsable (clap
+  had derived `shifted240`), V3 above 240 able to drop a detection
+  today's rule names, and gaps in `product-check`; all taken before the
+  commit: V3 at 242 accepts today's rule beside its own count.
+- D10 (05:03). `cost.sh` writes `cost-b/` and logs `costb-*`: the old
+  queue had already run 0900's part 5 with build s148-a (logs `cost-*`,
+  now `work/s148/cost-a/`), which `run.sh` would otherwise have taken as
+  done. `devnas-b.sh` runs the recommended rule's development scans at
+  NAS scale (Razorjack, Nocny; Stakka from the cost runs).
+- D11. The three development scans at NAS scale for the rules not
+  recommended were dropped, as the orchestrating thread allowed.
+- D12. The final regressions ran after session 144 moved the stray
+  `docs/panels/sweep-seed-1441.json` out of the main checkout (it had
+  made the 03:51 regression fail on provenance alone).
 
-Since 03:38 (logs in `work/s148/logs/`, queue in `queue.log`; tmux
-`s148-q1`, `s148-q2`, `s148-q3`):
+## Runs
 
-- queue 1 (`work/s148/queue1.sh`): `plays.sh 6` (0712's panel, report
-  `work/s148/seen/reports/library-nas-dnb-peaks/variant-overlapping-windows/`),
-  then `devnas.sh` (skipped if queue 3 ran it) and `cost.sh`.
-- queue 2: `strangers.sh 4` (control, blend; reports under
-  `work/s148/strangers/`), then `shared.sh 4` (`work/s148/wv-*`).
-- queue 3: after queue 2, `devnas.sh` and `regress.sh` (both
-  regressions).
-- Done: identity at 262 tracks (`work/s148/identity-s148-a/summary.txt`,
-  9 of 9 identical); the secondary replay
-  (`work/s148/scoring/strangers-replay.json`).
+Logs in `work/s148/logs/`, queue in `queue.log`; done: identity
+(`identity-s148-a`, `identity-s148-b`), 0712's plays (s148-a), the
+strangers (s148-a; again with s148-b), the shared panels (s148-b), the
+cost (s148-a series in `cost-a/`, s148-b in `cost-b/`), the
+development scans for `shifted` (`devnas-b/`), both regressions
+(s148-b).

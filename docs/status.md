@@ -1819,3 +1819,18 @@ a median overlap of successive detected spans of about 15 s. Proposed times, unc
 `scripts/analysis/public_mixes.py`; brief `docs/brief-145.md`; notes
 "Session 145".
 
+## 2026-12-20: session 148, rules of one search for short plays
+
+On the branch `s148-window-vote`: `identify --window-rule
+shifted|two-windows|overlapping`, off by default and byte-identical
+when off, counts each candidate's hits on the grid 5 s later within one
+search (ADR 0028, proposed). V3 at 200, session 137's matched rule,
+names files beyond today's rule on 6 of 3,000 absent recordings (0903).
+`shifted`, the second grid's decision on one search's hits, passes the
+shared-material bars (175 wrong pairs against the second grid's 179),
+finds the second grid's plays and adds no measurable search time;
+`two-windows` and `overlapping` (242) find a quarter more short plays
+but fail the shared-material bars (0905-0908). Recommended: `shifted`
+in place of `--shifted-windows` (0909; decisions queue item 1). Brief
+`docs/brief-148.md`; notes "Session 148".
+

@@ -168,6 +168,7 @@ that holds it.
 - "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
 - "Session 141" (2026-12-20): the window effect on 702 plays generated from UnmixDB's open half, regenerated bit for bit; the second grid +13.7 points, placement 69% of today's misses in the replay, V3 at 200 ahead by 12.5, nothing named with the target held out; 0705 at 0741's points. `this file`
 - "Session 145" (2026-12-20): both engines on the two development public mixes: 31 of 33 positions found in order by every system at a public index, none lost and no collection file named with the NAS collection around; what the mixes contain; proposed times, unchecked. `this file`
+- "Session 148" (2026-12-20): rules of one search for short plays (`identify --window-rule`): `shifted`, the second grid's decision without its second search, passes the shared-material bars (175 wrong pairs against 179) with the same plays and no added search time; `two-windows` and `overlapping` find a quarter more short plays but fail them; V3 at 200 names strangers on 6 of 3,000 absent recordings; recommended: `shifted` in place of `--shifted-windows`. `this file`
 
 ## Session 70
 
@@ -8475,3 +8476,70 @@ Times are indicative (shared machine).
    index of corpus plus collection in a scratch work directory would
    most likely load faster (not measured), but it writes a private
    derived file, which this session avoided.
+
+## Session 148
+
+On the night of 2026-12-19 to 20, branch `s148-window-vote` from
+`night-2026-12-19` at `e64e1ced`, a NAS slot and 4-6 CPU threads.
+Brief `docs/brief-148.md` (the session file, decisions D1-D12),
+checklist `docs/session-148-checklist.md`, experiments 0900-0909, ADR
+0028 (proposed). Paused about 02:05-03:30 by the usage limit. Times are
+indicative (shared machine).
+
+- **Code.** `search::Options::window_rule` and `refine::overlapping`
+  (the second pass counts each candidate's hits on the grid 5 s later
+  alone and on both grids together), `confidence::WindowRule` and
+  `Overlapping` (rules `shifted`, `two-windows`, `overlapping` at 200 or
+  242), `identify --window-rule shifted|two-windows|overlapping`
+  (product; `overlapping` is 242), the harness's global `--window-rule
+  shifted-240|two-windows-240|overlapping-200|overlapping-242` (panel,
+  pieces, scan, shared and identify-like paths; refused by recall, sweep,
+  calibrate, robust, baseline, regress, with `--ladder-second-grid` or
+  `--ladder-evidence`, and by `invariant-nas` without a ladder index).
+  Reports carry `overlapping: {windows, hits, shifted_windows,
+  shifted_hits}` per detection (the harness also the rule's name; reports
+  of the first option `--overlapping-windows` still read as V3 at 200).
+  Scorer `scripts/analysis/window_vote.py` (`select`, `plays`,
+  `strangers`, `strangers-replay`, `replay-at`, `passage`,
+  `product-check`, `devmix`, `shared`), tests `test_window_vote.py`.
+  Defaults and thresholds unchanged.
+- **Commits.** `e92bb4de` (the first option, review 1), `cd4a6e95`
+  (registration 0900, review 2), `c1e1ace3` (0903: the strangers' bar
+  fails), `2d7cd283` (`--window-rule`, amendment 0904, review 3; 0902),
+  then the results and this handoff.
+- **Builds** (`work/bin/`): `s148-base` (`e64e1ced`), `s148-a`
+  (`e92bb4de`), `s148-b` (`2d7cd283`); each with `commit.txt`.
+- **Reviews.** Codex `gpt-6.2-sol` (high): review 1 (the option), review
+  2 (scorer and registration), review 3 (the three rules: the harness's
+  value names, V3 above 240 dropping today's detections, the product
+  check's coverage), and the numbers review of 0901-0909; findings taken
+  (D5, D9, D13). No fallback model was needed.
+- **Data** (main checkout, `work/s148/`): `panels/` (the strangers'
+  selection and panels), `seen/` (0712's plays with s148-a),
+  `strangers/` and `strangers-b/`, `wv-*` (the shared panels with
+  s148-b), `cost-a/`, `cost-b/`, `devnas-b/`, `identity-s148-{a,b}/`,
+  `scoring/` (every scored output), `logs/`, the run scripts and
+  `registered.txt` (their digests at each registration). To rescore the
+  shared panels: `sh work/s148/score-shared.sh`.
+- **Result.** V3 at 200 in the product (0902) gives 137's replay on all
+  900 plays, but names files beyond today's rule on 6 of 3,000 absent
+  recordings (0903: the registered bar fails; none is named from 242).
+  Of the three one-search rules (0904-0908), `shifted` (L2r at 240)
+  passes the shared panels' bars (175 wrong pairs; today 169, the second
+  grid 179), names nothing on the absent recordings, finds the second
+  grid's plays (778 and 2,897 against 776 and 2,894) and costs what
+  today's search costs at NAS scale (the second grid 1.66-1.76 times).
+  `two-windows` and `overlapping` (242) give identical shared-panel
+  counts, 204 wrong pairs with 4 passages of 10 s newly wrong (N1 and N3
+  fail), and find 891 and 3,642-3,643 plays. The product's counts equal
+  the replay on 242 control queries (0906). Off is byte-identical, and
+  both regressions pass (0901).
+
+### Questions for the user
+
+1. Take `--window-rule shifted` (ADR 0028) instead of `--shifted-windows`
+   (ADR 0027) as the opt-in answer to short plays (decisions queue item
+   1)? Both are on unmerged branches; this branch holds both.
+2. Keep `two-windows` and `overlapping` in the code as research values,
+   or remove them before a merge?
+

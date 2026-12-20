@@ -58,7 +58,11 @@ anything else:
    pass for both grids); session 137's window
    rules replayed on fixed evidence (`docs/brief-137.md`,
    `docs/session-137-checklist.md`, experiments 0790 and up;
-   `--ladder-evidence`, `scripts/analysis/window_rules.py`)
+   `--ladder-evidence`, `scripts/analysis/window_rules.py`); session
+   148's (`docs/brief-148.md`, `docs/session-148-checklist.md`,
+   experiments 0900-0909: rules of one search for short plays,
+   `identify --window-rule`, ADR 0028 proposed;
+   `scripts/analysis/window_vote.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)

@@ -734,8 +734,8 @@ def cmd_devmix(args):
     for spec in args.mix:
         name, off_path, on_path = spec.split(',')
         off, on = ql.read_json(off_path), ql.read_json(on_path)
-        if 'overlapping' in json.dumps(off) or on['search']['confidence'] != \
-                OVERLAPPING_RULE_TEXT + '; play=max-segment':
+        if 'overlapping' in json.dumps(off) or on['search']['confidence'] not in \
+                {t + '; play=max-segment' for t in RUN_RULE_TEXTS.values()}:
             sys.exit(f'{name}: not a report without and one with the option')
         key = (lambda p: (p['asset'], round(p['start_seconds'], 3), round(p['end_seconds'], 3)))
         on_keys = {key(p) for p in confident_plays(on)}
