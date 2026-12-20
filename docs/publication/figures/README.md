@@ -1,15 +1,18 @@
-# Figure data for the website (session 147)
+# Figure data for the website (sessions 147 and 158)
 
-Data behind three interactive figures, exported once from real runs so
-that a page can draw what the code computes without running an engine.
-Every file is JSON (UTF-8, no indentation). Sizes, commands and builds are
-listed at the end. What each figure shows and must not be read as is in
-experiments 0880-0883.
+Data behind the website's interactive figures, exported once from real
+runs so that a page can draw what the code computes without running an
+engine. Every file is JSON (UTF-8, no indentation). Sizes, commands and
+builds are listed at the end. What each figure shows and must not be read
+as is in experiments 0880-0883 (figures 1 to 3), 0980 (figure 1's renders
+exported again, limited) and 0981 (figure 4). The website that draws them
+is `website/` (`docs/website.md`); it reads these files where they are.
 
 ## Material and licences
 
-Only public material of the two development mixes of session 140
-(`docs/experiments/data/0820-public-mixes-manifest.tsv`) was decoded.
+For figures 1 to 3 only public material of the two development mixes of
+session 140 (`docs/experiments/data/0820-public-mixes-manifest.tsv`) was
+decoded. Figure 4 is the one figure of a private recording.
 
 - **Figure 1's excerpt** is 140.0-160.0 s of "World of Fantasy (Beat
   Doctor remix)" by Psychadelik Pedestrian, position 4 of "Toucan Music
@@ -32,6 +35,14 @@ Only public material of the two development mixes of session 140
   these credits (`credits`).
 - **Figure 3** is computed from session 138's saved reports of the private
   collection: it holds rates and counts only, no file names.
+- **Figure 4** is the first development mix, Stakka & Skynet's Knowledge
+  Magazine mix (2000), searched against the corpus library (265 files).
+  On 2026-12-20 the user allowed this one mix's title, its tracklist and
+  gunfinger's output on it to appear on the website, as the README shows
+  them. The data names only the library files with a detection in the
+  mix, by their tags; every other file of the library is a number. No
+  audio of the mix or of its tracks is exported or published: it is
+  commercial music. No other private recording is named anywhere here.
 
 ## The audio excerpt
 
@@ -45,6 +56,36 @@ Recipe:
     ffmpeg -i "World_Of_Fantasy_(Beat_Doctor_remix).mp3" \
       -af "atrim=start=140:end=160,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=19.95:d=0.05" \
       -c:a libopus -b:a 64k -map_metadata -1 fig1-excerpt.opus
+
+Session 158 added two files of the same 20 s for the website's pages:
+
+- `audio/fig1-excerpt.m4a`: the same cut and fades as AAC at 96 kbit/s,
+  for browsers that do not play Opus (247 KB):
+
+      ffmpeg -i "World_Of_Fantasy_(Beat_Doctor_remix).mp3" \
+        -af "atrim=start=140:end=160,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=19.95:d=0.05" \
+        -c:a aac -b:a 96k -map_metadata -1 -movflags +faststart fig1-excerpt.m4a
+
+- `audio/fig1-excerpt-8k.s16le`: the samples that the pages analyse, so
+  that a browser computes the spectrogram, the peaks and the pairs from
+  what the engine decoded and not from a lossy copy. Mono, 8 kHz, signed
+  16-bit little-endian, no header, no fades: samples 1,116,928 to
+  1,283,967 of the file's 8 kHz decode (167,040 samples, 334 KB). That is
+  the STFT frames 8,750 to 9,999 (140.0-160.0 s) with 24 frames before
+  and after, so that a peak near either end has the neighbours it has in
+  the whole file. The values are at half scale (sample / 16384): the
+  decode peaks at 1.498 and full scale would clip it. Recipe:
+
+      ffmpeg -nostdin -v error -threads 1 -i "World_Of_Fantasy_(Beat_Doctor_remix).mp3" \
+        -map 0:a:0 -vn -sn -dn -ac 1 -ar 8000 -f f32le decoded.f32
+      python3 -I scripts/analysis/figure_excerpt_pcm.py decoded.f32 fig1-excerpt-8k.s16le
+
+  The website's unit test (`website/tests/unit/engine.test.ts`) runs its
+  own TypeScript copy of the STFT, the peak picker and the pair hashes on
+  these samples and compares the result with `reference.json`: all 775
+  peaks found, 767 equal in every digit and the rest within 1/64 of a
+  frame or bin and 0.5 dB (the 16-bit rounding), and all 1,534 pairs with
+  the same hash.
 
 ## Figure 1: how each engine survives a speed change
 
@@ -61,6 +102,12 @@ rendered by the harness's renderer (`render_samples_as_indexed`, FFmpeg's
 the source (a render at speed `s` lasts `20 / s` s), written as 16-bit WAV
 and decoded at 8 kHz, then analysed and searched by the engines' own
 functions. What is computed only for display is marked *display* below.
+
+Exported again on 2026-12-20 (session 158, experiment 0980): every
+render is now limited before it is written. Until then the 46 speed-only
+renders were written unlimited and clipped, because this excerpt passes
+full scale; the six damaged renders were limited from the start and are
+unchanged byte for byte.
 
 ### Units
 
@@ -284,15 +331,72 @@ session 138's material and classes (`risk_curves.py`'s `load_all`,
   side's families (seed 1470), every threshold read on the same draws.
   Values are read at each listed threshold; nothing is interpolated.
 
+## Figure 4: one mix searched in full
+
+`data/fig4-mix/`, written by `gunfinger-eval figure-data mix` (session
+158; `figure_data.rs`). The mix is decoded and searched by
+`search::trace_with` on the whole ladder (82 rungs) with the default
+matcher, against an index of the library's peak store. For each window
+named with `--windows`, the query pairs of every turntable rung are
+looked up as the first pass looks them up (every posting list but the
+fullest 1%), and lines are counted as `lines.rs` counts them: hits of
+one file whose offsets lie within 2 frames. Times are seconds, speeds
+are ratios, a window is 10 s and window `w` starts at `10 w` s.
+
+- `tracklist.txt`: the output of `gunfinger identify` on the mix, as the
+  README prints it.
+- `mix.json`:
+  - `made`: `command`, the ladder's `ladder_profile`,
+    `ladder_hash_design` and `ladder_search_design`, `library_files`
+    (265), `library_postings` (7,927,686).
+  - `seconds` (3,369.68), `window_seconds` (10), `line_span_frames` (2).
+  - `tracks`: `{artist, title}` from the tags of each library file with a
+    detection that is at least possible: 19 files. Two files of the
+    library hold the same track for seven of the eleven tracks.
+  - `detections`: `track` (a position in `tracks`), `level` (`confident`
+    or `possible`), `start_seconds`, `end_seconds`, `track_start_seconds`,
+    `track_end_seconds`, `speed`, `playback`, `hits`, `windows`, and
+    `chain` (`[window, hits]` of each first-pass line of its chain).
+  - `lines`: `[track, window, hits, speed, key lock]`: the strongest
+    first-pass line of each file of `tracks` in each window that has one,
+    with its rung.
+  - `other_lines`: for each window, the strongest first-pass line of any
+    file that is not in `tracks` (0 when none has one).
+  - `windows`: for each window asked for (200 and 189):
+    - `rungs`: the 41 turntable rungs: `speed`, `pairs` (query pairs whose
+      anchor lies in the window), `hits` (their hits on the scanned
+      lists), `named` (`[track, line hits]` for each file of `tracks`
+      with a line) and `strongest_other` (the strongest line of any other
+      file).
+    - `shown`: the rung with the strongest line of a file of `tracks`,
+      and the rung at 1.000: `speed`; `hits` as `[mix seconds, file, file
+      seconds]`, where `file` is a position in `tracks` or, from
+      `tracks.length` up, another file numbered by its first appearance;
+      `files` as `[file, hits, line hits, line offset seconds]` for each
+      file with a hit (the offset is file seconds minus speed times mix
+      seconds).
+    - `fitted`: each detection that overlaps the window, analysed at its
+      fitted speed and counted against its file in every posting list, as
+      the second pass counts: `track`, `speed`, `pairs`, `hits` as `[mix
+      seconds, file seconds]`, `line_hits`, `line_offset_seconds`. The
+      query pairs are taken from the window with 3 s on either side.
+
+The numbers of other files carry no meaning beyond this file and name
+nothing. The recorded command holds the mix under the name the README
+gives it: the export was run through a link of that name.
+
 ## Sizes, commands, builds
 
 | Path | Files | Bytes |
 |---|--:|--:|
 | `data/fig1-speed/reference.json` | 1 | 293,605 |
-| `data/fig1-speed/conditions.json` and `conditions/` | 53 | 1,828,863 (renders 18-48 KB each, the list 6 KB) |
+| `data/fig1-speed/conditions.json` and `conditions/` | 53 | 1,880,228 (renders 18-49 KB each, the list 6 KB) |
 | `data/fig2-grid/` (`index.json`, `true-play.json`, `shared-passage.json`) | 3 | 791,738 (17, 269 and 506 KB) |
 | `data/fig3-risk.json` | 1 | 80,947 |
 | `audio/fig1-excerpt.opus` | 1 | 180,180 |
+| `audio/fig1-excerpt.m4a` | 1 | 247,458 |
+| `audio/fig1-excerpt-8k.s16le` | 1 | 334,080 |
+| `data/fig4-mix/` (`mix.json`, `tracklist.txt`) | 2 | 1,859,977 |
 
 A page loads one render or one play at a time. Build: `gunfinger-eval` of
 commit `df594fca` (`work/bin/s147-final/`, SHA-256 `9540bab6...`), run by
@@ -317,6 +421,22 @@ the second files of 2, 13 and 15); `grid/plays.json` is:
       "after": "B1/tracks/9/williamberry_-_Water_is_Bad_(bill_berry_mix).mp3", "after_start": 60},
      {"name": "shared-passage", "play": "T10/tracks/2/You_Make_Me_(Beat_Doctor_remix).mp3",
       "related": "T10/tracks/2-mixpage/You_Make_Me_(BD_remix_-_BB2).mp3", ... the same otherwise}]
+
+Session 158's exports (figure 1 again, figure 4): `gunfinger-eval` of
+commit `9f507e1d`, 8 jobs, from `work/s158/` in the main checkout:
+
+    gunfinger-eval --jobs 8 figure-data speed --source <T10/tracks/4/...mp3> \
+      --start 140 --seconds 20 --credit credit-fig1.json --output fig1-speed
+    gunfinger-eval --jobs 8 figure-data mix --audio <the mix> \
+      --library corpus/library --peaks-dir work/peaks --windows 200,189 \
+      --output fig4-mix
+    gunfinger identify <the mix> --library corpus/library --peaks-dir work/peaks \
+      --saved-index off > tracklist.txt
+
+Figure 4 needs the private corpus (the mix and the library's peak
+store) and cannot be exported without it. The figure 1 export of that
+build, run before the renders were limited, equals session 147's files
+in every render (0980).
 
 The previews (`work/s147/preview/`, not tracked) are one HTML file per
 figure with the data inlined and plain canvas drawing, opened from disk
