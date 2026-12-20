@@ -62,7 +62,10 @@ anything else:
    148's (`docs/brief-148.md`, `docs/session-148-checklist.md`,
    experiments 0900-0909: rules of one search for short plays,
    `identify --window-rule`, ADR 0028 proposed;
-   `scripts/analysis/window_vote.py`)
+   `scripts/analysis/window_vote.py`); session 151's
+   (`docs/brief-151.md`, `docs/session-151-checklist.md`, experiments
+   0920 and up: the one-search rules on 3,000 new absent recordings,
+   registered; `scripts/analysis/fresh_strangers.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)
