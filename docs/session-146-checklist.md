@@ -11,4 +11,4 @@
 - [x] Score; experiments 0891-0893
 - [x] Numbers review (D15); roadmap, notes "Session 146", status, CLAUDE.md item 18
 - [x] fmt, clippy, 622 tests of gunfinger-eval; regress --strict equal
-- [ ] Commit; WORK-DONE
+- [x] Commit; WORK-DONE
