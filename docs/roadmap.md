@@ -1357,6 +1357,15 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   (unchecked) in `docs/experiments/data/0870-*-proposed-times.tsv`.
   Next: the user's check by ear of the proposals (about 3-5 h, 0874),
   then the kept mixes' registered test.
+  *Session 146 (0890-0893):* the ladder's ablation on 120 new
+  recordings (14 generated conditions), rules matched at the default's
+  count of related versions: without the speed search -53.8 points,
+  without key lock -94.7 on key-locked plays, without the second pass
+  -2.7 (primary; pitch ride and blend), hits alone at 241 +4.1 (69 of
+  120 plays of 15 s that hold 241 hits in 2 windows), nothing wrong
+  named on the absent arm by any arm. Next: block 3 and a large absent
+  arm for the window condition's protection; the set-aside and
+  `--under` need their own material.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds

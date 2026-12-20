@@ -1694,6 +1694,7 @@ mod tests {
         gap_rungs: 0,
         gap_key_lock: false,
         window_rule: None,
+        first_pass_only: false,
     };
 
     /// Tone bursts at pseudo-random frequencies, a new pair every 50 ms.

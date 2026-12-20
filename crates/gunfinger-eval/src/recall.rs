@@ -1645,6 +1645,7 @@ mod tests {
             gap_rungs: 0,
             gap_key_lock: false,
             window_rule: None,
+            first_pass_only: false,
         };
 
         let QueryAudio::Mono(samples) = brief_audio(&play, &matching(FrontEnd::Downmix)).unwrap()

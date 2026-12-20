@@ -341,12 +341,14 @@ pub enum SavedIndexUse {
 }
 
 /// The turntable ladder, key-locked rungs at the same tempos, or both (the
-/// default, as for `identify`).
+/// default, as for `identify`); or the turntable ladder's rung at the
+/// original speed alone, no speed searched (session 146's ablation).
 #[derive(Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum Ladder {
     Turntable,
     KeyLock,
     Both,
+    Original,
 }
 
 impl Ladder {
@@ -355,6 +357,7 @@ impl Ladder {
             Ladder::Turntable => "turntable",
             Ladder::KeyLock => "key-lock",
             Ladder::Both => "both",
+            Ladder::Original => "original",
         }
     }
 
@@ -365,6 +368,15 @@ impl Ladder {
             Ladder::Turntable => turntable(),
             Ladder::KeyLock => key_lock(),
             Ladder::Both => turntable().into_iter().chain(key_lock()).collect(),
+            Ladder::Original => turntable()
+                .into_iter()
+                .min_by(|a, b| {
+                    (a.speed().0 - 1.0)
+                        .abs()
+                        .total_cmp(&(b.speed().0 - 1.0).abs())
+                })
+                .into_iter()
+                .collect(),
         }
     }
 }
@@ -834,3 +846,19 @@ impl Harness {
 
 /// The draw of `--other-sample`: one subset per size, the same in every run.
 pub const OTHER_SAMPLE_SEED: u64 = 2026;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_original_ladder_is_the_default_ladders_rung_at_the_original_speed() {
+        let rungs = Ladder::Original.rungs(0);
+
+        assert_eq!(rungs.len(), 1);
+        assert!(matches!(rungs[0], Rung::Turntable(_)));
+        assert!((rungs[0].speed().0 - 1.0).abs() < 1e-9);
+        assert!(Ladder::Both.rungs(0).contains(&rungs[0]));
+        assert_eq!(Ladder::Original.name(), "original");
+    }
+}
