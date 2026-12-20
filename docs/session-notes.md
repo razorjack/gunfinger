@@ -171,6 +171,7 @@ that holds it.
 - "Session 137" (2026-12-20): window rules replayed on fixed evidence (both grids' timed hits): the second grid's gain is its second decision, which one search gives (L2r); at an equal cost V3 at 200 finds 22 points more fresh short plays (registered) but names unrelated files on absent recordings. `this file`
 - "Session 148" (2026-12-20): rules of one search for short plays (`identify --window-rule`): `shifted`, the second grid's decision without its second search, passes the shared-material bars (175 wrong pairs against 179) with as many plays and no added search time; `two-windows` and `overlapping` find a quarter more of the fresh short plays but fail them; V3 at 200 names strangers on 6 of 3,000 absent recordings; recommended: `shifted` in place of `--shifted-windows`. `this file`
 - "Session 146" (2026-12-20): the ladder's ablation on 120 new recordings: speed search and key lock each lose whole conditions, the second pass 2.7 points (pitch ride, blend) at no measurable CPU, the 3-window condition costs 69 of 120 plays of 15 s and shows no protection on this panel at an equal count of related versions. `this file`
+- "Session 150" (2026-12-20): the paper's first draft (`docs/publication/paper/`): a claims table with each claim's kind of support, the draft for ISMIR, open questions ranked, every number checked against its source and the bundle. `this file`
 
 ## Session 70
 
@@ -8706,3 +8707,45 @@ Everything stopped from about 02:05 to 03:30 (the usage limit; D9).
    (05:39, under the shared lock): every report equal to its baseline's
    apart from timing; 720 of 720 sweep queries identical
    (`work/s146/logs/regress-262.log`).
+
+## Session 150
+
+2026-12-20, 05:40-08:30, branch `s150-paper-draft` (from
+`night-2026-12-19`; the night branch merged again at 06:05 for session
+146). A writing session: no code beyond the short checker, no search, no
+new experiment (0910-0919 unused). Brief `docs/brief-150.md`.
+
+- **Deliverables** (`docs/publication/paper/`): `claims.md` (every claim
+  of the paper with its kind of support, files, material, interval,
+  falsifier, the referee's likely objection and a status: 15 ready, 5
+  need one more experiment, 4 dropped), `draft.md` (the paper for an
+  ISMIR full paper, about 4,500 words of text, two tables, three figures
+  named by their data files), `open-questions.md` (ranked experiments,
+  text, rights, the venue), `check.md` and `check_numbers.py` (the number
+  check).
+- **The argument as drafted.** (1) Short plays are lost to the placement
+  of the windows with the evidence in hand: 1,225 of 1,582 fresh misses
+  hold 240 hits in under 3 windows (0794), placement 0.690 [0.589, 0.796]
+  of public misses (0851), and a second decision on the same hits makes
+  0.985 [0.974, 0.996] of the second search's rescues (0794). (2) Rules
+  matched in related versions on the shared panels are not matched in
+  risk: the one-search rules find 22 points more fresh short plays
+  (0794) but name unrelated files on absent recordings (0793, 0794,
+  0903) and related versions on 10 s shared passages (0905). Session
+  146's ablation (0893, no protection from the window condition on its
+  panel) is printed beside 0905, as the orchestrating thread asked. (3)
+  The engine comparison at equal risk (0741, 0802) is a retrospective
+  secondary result; UnmixDB at transferred thresholds (0853); the two
+  public mixes descriptive (0871-0873).
+- **Checks.** `evidence_bundle.py check` 241 of 241 (`work/s150/bundle-check.txt`);
+  `check_numbers.py` on the final draft: `work/s150/number-check.txt`
+  (main checkout).
+- **The three largest holes** (open-questions.md, items 1-3): the second
+  point rests on seen shared-passage panels and seen absent recordings
+  (a fresh registered test is needed); no real mix with short plays
+  (the user's material and listening); the registered fresh panel is
+  not in the evidence bundle (session 151's export).
+- **Venue.** One ISMIR full paper on the mechanism and the comparison
+  lesson, then a TISMIR benchmark paper; a short ISMIR paper on the
+  mechanism alone if the fresh shared-passage test cannot run first.
+

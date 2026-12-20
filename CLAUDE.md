@@ -271,4 +271,8 @@ anything else:
    related versions (`docs/brief-146.md`,
    `docs/session-146-checklist.md`, experiments 0890-0893;
    `--ladder original`, `--first-pass-only`,
-   `scripts/analysis/ladder_ablation.py`; data in `work/s146/`)
+   `scripts/analysis/ladder_ablation.py`; data in `work/s146/`).
+   Session 150 wrote the paper's first draft, every number traced to
+   its experiment (`docs/brief-150.md`, `docs/session-150-checklist.md`;
+   `docs/publication/paper/`: `claims.md` first, then `draft.md`,
+   `open-questions.md`, `check.md` and `check_numbers.py`)

@@ -1866,3 +1866,17 @@ second grid; the window condition is a cost here and shows no protection on this
 `scripts/analysis/ladder_ablation.py`; brief `docs/brief-146.md`; notes
 "Session 146".
 
+## 2026-12-20: session 150, the paper's first draft
+
+`docs/publication/paper/`: a claims table (15 ready, 5 needing one more
+experiment, 4 dropped), the draft for an ISMIR full paper with every
+number's source in a comment, open questions ranked, and a check of
+every footnoted number against its experiment file and the evidence
+bundle (241 of 241). The headline follows the night: short plays are
+lost to window placement with the hits in hand (0794, 0851), and rules
+matched in related versions on one panel were not matched in risk on
+absent recordings or short shared passages (0793, 0905). Holes: the
+second point rests on seen panels; no real mix with short plays; the
+fresh panel is not in the bundle. Brief `docs/brief-150.md`; notes
+"Session 150".
+
