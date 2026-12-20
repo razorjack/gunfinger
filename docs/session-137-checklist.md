@@ -8,6 +8,6 @@
 - [x] Step 3: the shared panels' development halves; matched thresholds; wrong files by grid start
 - [x] Review 2 of the scorer and the registration; registration 0790 committed before the fresh panel is searched
 - [x] Step 4: the fresh panel (seed 2360), searched once; 0791-0795
-- [ ] Step 5: the figure's data file; the outcome paragraph; decisions queue item 1; notes on 0761 and 0763
-- [ ] Numbers review; roadmap, session notes, status, CLAUDE.md items 10 and 18
+- [x] Step 5: the figure's data file; the outcome paragraph; decisions queue item 1; notes on 0761 and 0763
+- [x] Numbers review; roadmap, session notes, status, CLAUDE.md items 10 and 18
 - [x] fmt, clippy, tests of `gunfinger-eval`; regression under the lock (the ladder's path is untouched, but `ladder_lines.rs` changed); WORK-DONE

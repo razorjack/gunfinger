@@ -7941,7 +7941,12 @@ machine; the registration commit `fa91108f` is in `work/s137/REGISTERED`.
   processes (D11). Tests in `test_window_rules.py`.
 - Two reviews (Codex `gpt-6.2-sol`, high) before the registration; all
   findings taken (D6, D7); runs made before review 1's fixes were
-  discarded (`work/s137/v1/`).
+  discarded (`work/s137/v1/`). A numbers review (Codex `gpt-6.2-sol`,
+  high) of 0793-0795 and these notes: its findings (the integer sweep's
+  gain, the ranges of margins and pairs, the fresh search's times, the
+  absent arm's controls, L2r's recall stated as close rather than
+  equal, d2 described as name-unlinked) were taken before the final
+  commit.
 
 ### Results
 
