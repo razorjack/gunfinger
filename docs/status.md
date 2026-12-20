@@ -1863,5 +1863,8 @@ confident answer added (0862); robust and the protocol unchanged at the confiden
 tier (0863); the development mixes at NAS scale keep every confident
 play at 0.57-0.59 times both ladders' CPU (0864). It misses key-locked
 plays under a confident play's time. Decisions queue item 9 updated;
-recommendation: keep `both` as the default. Brief `docs/brief-144.md`;
-notes "Session 144".
+recommendation: keep `both` as the default. Merged with session 148:
+the option off is still byte-identical on the merged build, both
+regressions hold, and `--window-rule` decides "confident" for the
+stretches too (0861, ADR 0029). Brief `docs/brief-144.md`; notes
+"Session 144".

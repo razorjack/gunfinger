@@ -10,4 +10,7 @@
 - [x] T and D at NAS scale (0864)
 - [x] C5, C3, I1 at NAS scale (again after D12), D with shifted windows (0861, 0863, 0864)
 - [x] ADR 0029, decisions queue item 9, roadmap, notes, status, CLAUDE.md item 10
-- [ ] Numbers review; fmt, clippy, tests; scratch data deleted; WORK-DONE
+- [x] Numbers review (D14); fmt, clippy, tests
+- [x] Merge of `night-2026-12-19` (session 148, D15): conflicts resolved, ADR renumbered 0029 with the composition with `--window-rule`; fmt, clippy and tests on the merge
+- [x] After the merge: identity of `s144-c` against `s144-night` (18 of 18), both regressions `--strict` with `s144-c` (0861)
+- [x] Scratch data deleted; WORK-DONE

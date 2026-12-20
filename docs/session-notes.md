@@ -8684,9 +8684,15 @@ option of `identify`.
 1. Builds: `work/bin/s144-start` (`e64e1ce`, `gunfinger` `f3412cea...`),
    `work/bin/s144-a` (`13ceabb`, `gunfinger` `79a36167...`,
    `gunfinger-eval` `5b883356...`); every scored run used `s144-a`.
+   `work/bin/s144-b` (`e765aa9`, `gunfinger` `70520ce6...`, the
+   verbose fix of item 5) and `work/bin/s144-c` (the merge `611f3e5`
+   with session 148, `gunfinger` `0921c795...`, `gunfinger-eval`
+   `2f494dac...`) are kept; `s144-c` is the branch's final build.
+   `s144-start`, `s144-a` and `s144-night` (`4803a49`, used only for
+   the identity check after the merge) were deleted.
 2. Stores, indexes, clusters and the NAS were only read. The scratch
    work directory `work/s144/w` (reports of every harness arm) and the
-   identify outputs `work/s144/out/` are kept; the NAS saved index that
+   identify outputs `work/s144/out/` are kept; the saved indexes that
    `identify` built in `work/s144/cache` and the renders were deleted.
 3. `mixes --seed <new seed>` writes the seed's held-out panel to the
    checkout's `docs/panels/` (here `sweep-seed-1441.json`, moved to
@@ -8698,7 +8704,11 @@ option of `identify`.
    sum of floats) in `s144-a`; fixed after the scored runs in `s144-b`
    (a fold from 0.0), which changes no report; `s144-b`'s
    `gunfinger-eval` is byte-identical to `s144-a`'s. The 262-track
-   regression with `s144-b`: see the last decision of the brief.
+   regression with `s144-b` passed (brief D13).
+6. After the merge (brief D15, 0861): with the option off, `s144-c`
+   gives files byte-identical to `s144-night`'s (18 of 18), and both
+   regressions `--strict` with `s144-c` give reports equal to their
+   baselines' apart from timing.
 
 ### Questions this leaves for us
 

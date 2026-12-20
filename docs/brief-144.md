@@ -181,7 +181,8 @@ copied here); they bind this session beside `docs/session-rules.md`.
   build `s144-b`; it changes a diagnostic line only, so no scored run
   is repeated. `s144-b`'s `gunfinger-eval` is byte-identical to
   `s144-a`'s (`5b883356...`), which passed both regressions; the
-  262-track regression ran again with it before WORK-DONE.
+  262-track regression ran again with it before WORK-DONE and gave
+  every report equal to its baseline's apart from timing.
 - **D14 (05:20) The numbers review** of 0861-0864, the ADR and the
   documents: Codex `gpt-6.2-sol` (high), read-only. It reproduced the
   K1, C3, C5 and D scores and found no bar read more kindly than
@@ -205,4 +206,9 @@ copied here); they bind this session beside `docs/session-rules.md`.
   CLAUDE.md item 10, notes and status (both kept). The test helpers
   gained 148's `Evidence::overlapping` and `Request::window_rule`.
   Checks on the merged build `s144-c`: identity against a build of
-  `4803a49` (`s144-night`), both regressions `--strict`.
+  `4803a49` (`s144-night`), both regressions `--strict`. Result
+  (0861): 18 of 18 `identify` files byte-identical with the option off
+  (three mixes; `both`, `turntable`, `key-lock`, `both
+  --shifted-windows`, `both --window-rule shifted` at 262 tracks and
+  `both` at NAS scale); the 262-track regression equal to its
+  baseline apart from timing; the NAS-scale regression equal too.
