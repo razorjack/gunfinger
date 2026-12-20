@@ -1,67 +1,59 @@
-# What stands between the draft and a submission
+# When does moving the windows help?
 
-Session 150, 2026-12-20; updated by session 154 for the second draft.
-Ranked by how much each item changes what the paper may claim. Rows of
-`claims.md` are named in brackets.
+Gunfinger usually requires 240 matching hits spread over at least three 10-second windows. A short play can supply the hits yet fall almost entirely inside two windows. The optional shifted decision checks the same hits again with the boundaries moved by 5 seconds. Either grid can pass on its own.
 
-## The ranked list after the second draft (session 154)
+On generated plays, that second decision recovered 469 of the 476 default misses recovered by searching again. That explains much of the gain for this identifier. Deciding when to use it depends on what happens to other recordings, especially versions that share passages.
 
-1. **A registered test of wrong versions on passages known to be shared** [B2 (b), B3]. The one piece of the second point still on seen panels. Session 153 registered a test on passages drawn at random from 1,400 new recordings with an indexed relative by name (0940-0942) and read it: a related version was named on only 6 recordings, every reading stayed below its floor of 5, and so the draw did not test the question (Section 5.3 and Table 3 say so). Random passages rarely fall on shared material; a test needs passages known to be shared. Two sources: the validation halves of the two shared panels, which only the user can release, for one registered reading of the rules as frozen now; or a new panel built from measured shared passages, which needs a design in which the engine does not judge its own alignments (session 151 dropped one for that reason). Until then the abstract's shared-passage clause stays marked exploratory.
-2. **Real mixes with short plays, marked by ear before any search** [N1]. Only the user can provide them (item 2 below); without them the paper speaks of generated plays only, which is a referee's first objection.
-3. **The listening of the 58-question pack and the approval of the verdict lines of 2026-12-17** [B2, C2, X2] (item 4). Only the user. It turns "without a name link" from a name rule into heard labels for the strongest wrong names.
-4. **The related work read at the source** (UnmixDB's paper, the two quad papers) and the six checked sources' sentences checked once more against the draft's wording. Agents can do it with the papers in hand; the user may need to fetch the PDFs.
-5. **The release form of the bundle** [D3, D6] (decisions queue item 21): with 0933, private timed hits are a recording-specific pattern. The user decides between public-only timed hits, coarsened times or accepting the disclosure; the paper's reproducibility statement follows the choice.
-6. **The venue and anonymity.** ISMIR's double-blind review needs an anonymised supplement (claims table, check program, public recipe) and no link to the project. The user decides venue, authorship and whether the repository may be linked after review.
-7. **The engine comparison read prospectively** [C2] or moved to the benchmark paper. Session 154 cut it to one paragraph, as item 5 below recommended; a prospective panel costs about 4 h of NAS search.
-8. **The Mixotic download and the final test** [N3] (item 6). Only the user.
+<!-- src: 0790, 0794, adr-0028 -->
 
-Length (session 154): 4,067 words of prose with three tables and two figures, from 5,451 (check.md, section 5). That is about the size of a 6-page ISMIR paper by the first draft's estimate (about 4,000 words with two tables and two figures); a third table costs about a fifth of a column, so a typeset check may ask for 100 to 200 words more to go. Done in session 154: the figures (`figures/`), the reproducibility statement with 0931-0934, 0921 in Section 5.3.
+## How many opportunities are there in real mixes?
 
-## The first draft's list (session 150), with later notes
+A gain on 15-second plays matters little in a set where every record plays for minutes. Conversely, a long blend may leave only a few seconds of one track clear enough to identify. On two real public mixes the pair-hash engine found 31 of 33 tracklist positions and reported no span shorter than 30 seconds. A missed play has no reported span, and detected boundaries can differ from audible ones.
 
-## Experiments
+Mark both decks by ear before searching, including quiet entries, exits and uncertain boundaries. Sample ordinary stretches as well as suspected short plays. Compare the default and shifted decisions on the same passages, reporting added correct names and added wrong names per hour. If few short plays are audible, that frequency is itself an important result.
 
-1. **A fresh, registered test of the one-search rules on short shared passages and on a larger absent panel** [B2, B3]. The paper's second point rests on seen panels: the shared-passage result (0905: 35 added wrong pairs, two 10 s cuts in two indexes each, at ten whole-second offsets; the rules at 240 and 242, not the matched overlapping-window rule at 200, which was never run on that test) uses the development halves of 9 families, and the negative margins on 3,000 absent recordings (0793) are on recordings exposed by session 135. Needed: (a) passages of 10, 15 and 20 s shared between new related pairs, placed at a continuous phase, searched at the collection's size with the evidence saved; (b) 3,000 or more new absent recordings with the evidence saved, every rule of Table 2 scored once; (c) every rule of Table 2 at its matched threshold on the shared-passage test at a continuous phase, so that each error is measured at the threshold where the plays were counted. Material: the NAS collection and the ledger (new clusters exist; session 137 drew 600). Cost: about one session for each part, 2-3 h of NAS search each at 16 jobs, indicative. Relatives for (a) are the scarce part: 0711 had to reuse relatives, so a pilot must first count how many new related pairs with a measured shared passage the ledger leaves. Agents can do this without the user. Session 151 ran (b) on 3,000 new absent recordings for six rule settings, not every setting of Table 2 (the two-window rule at 187 was not scored), registered (0920-0923): the overlapping-window rule at 200 names files beyond the three-window rule on 3 recordings against the second search's 2 (3 discordant), the shifted decision on none (95% bound 0.10%); (a) and (c) remain, and session 86's saved alignments hold 79 candidate pairs new to the ledger for (a) (brief-151, D1).
-2. **Real mixes with short plays, marked by ear before any search** [N1]. Neither the two public development mixes (no detected span under 30 s, 0872) nor the three private development mixes (40 of 40 lines found, 0713) can show the window effect in a real set. Without this the paper speaks of generated plays only, which a referee will press on first. Material only the user can provide: two or more real mixes with tracklists where plays of 25 s or less are known to occur, ideally drum and bass with tracks in the collection, and the listening to mark those plays before search (about 3-5 h per two mixes by 0874's estimate; a second listener doubles it). The kept public drum and bass mixes ("Break the Mixter" volumes 2 and 3) may hold some, but they are reserved for the final test and must not be opened before it is registered.
-3. **The fresh panel's evidence in the bundle** [D3]. The bundle (0841) regenerates the earlier second-search test (0712, 0761) and the engine comparison (0802-0803), but not the registered fresh panel of 0794 that carries Sections 5.1-5.3, nor the public window test (which has its own recipe, 0854). An export of session 137's fresh and seen evidence and session 141's public evidence in `gunfinger-evidence/1` (planned as session 151) makes the headline checkable offline. Agents can do it; no search needed. **Done in session 152** (0930-0934): the bundle `work/release/2026-12-20-b/` recomputes 0794, 0793's column, 0906 and 0851 from its rows; 0794's intervals only within 0.10 points, since their resampling order uses private keys; `check_numbers.py` now compares the draft's numbers with the recomputed values (`check.md`). Still open: the release itself (decisions queue item 21), now with the disclosure of timed hits (0933).
-4. **The listening pack of 0804** [B2, C2, X2]. 58 blind questions on the strongest wrong names of both engines, ready to play (`gunfinger-eval audition work/s138/listening/questions/13-pack-s138.json`). Until it is heard, "unrelated" is a name rule and the related-version classes (f) and (d1) are inferences. The user's listening, about 1-2 h. The approval of the verdict lines of 2026-12-17 (13 pairs) belongs here too.
-5. **A prospective reading of the engine comparison** [C2]. Every arm of 0802 was scored before. Either a fresh NAS panel with both engines (the recipes of 0800, new clusters by the ledger; about 4 h of search for both engines) or the comparison moves out of this paper into the benchmark paper. My recommendation: move it, and keep Section 5.4 as a paragraph that shows the dependence on how risk is measured.
-6. **The JKU Mixotic set and the final test** [N3]. The user cannot download the archives at present (decisions queue, 2026-12-19). When they are available: mixes 044, 222 and 281 as development material, then one registered final test with everything frozen on the other seven mixes, UnmixDB's kept half (sets 123, 230, 275) and the kept public mixes. The decision when to register that test, and with which frozen rules, is the user's. It belongs to the benchmark paper rather than this one, unless the real-mix question (item 2) can only be answered there.
-7. **The ablation** [D4, B5]. Session 146's registered ablation (0890-0893) merged at 06:05 and is in Sections 3.1 and 5.3. Its block 3 was not run (D11 there), so it rests on 120 recordings; its absent arm (80 recordings) is too small to show any rule's protection.
-8. **The shifted decision on fresh material** [N2]. If the paper recommends the shifted decision as the practical answer, it needs its own registered fresh panel (ADR 0027's missing steps). The draft currently reports it as a finding about the mechanism, which needs no recommendation. Session 151 registered its absent arm (0921: no file beyond the three-window rule on 3,000 new absent recordings, bound 0.10%; the product's count checked, 0922); its shared-passage and plays arms on new material remain.
+<!-- src: 0870, 0871, 0872, 0874 -->
 
-## Text
+## Does a shared passage make the wrong version easier to name?
 
-- **Related work.** Read before citing: UnmixDB's paper (Schwarz and Fourer 2018), Sonnleitner and Widmer's quad papers (2014, 2016), and any further work the review lists. Check each of the six checked sources' exact claims against the sentence that cites them.
-- **Length.** The draft runs to about 4,500 words of text with two tables; an ISMIR paper of 6 pages holds about 4,000 words with two tables and two figures. Cut Section 5.4 to one paragraph (item 5) and the related work by a third. **Done in session 154** (4,067 words of prose; Section 5.4 is one paragraph; the related work shortened by nearly a third).
-- **Figures.** Three are named with their data; none is drawn. Figure 1 (recall against phase) carries the first point; Figure 2 (plays found against the related-version count and the margin) the second. **Done in session 154** for Figures 1 and 2 (`figures/draw.py`, SVG); Figure 2 shows the margin on the fresh absent arm only, because the related-version counts of the new rules and 0921's counts are in no committed data file; the engines' risk-curve figure left with Section 5.4's cut.
-- **Anonymity.** ISMIR reviews double-blind. The repository, the website and the evidence bundle identify the author; the submission needs an anonymised supplement (the claims table, the check program, the public recipe) and no link to the project.
-- **Names of private recordings in the experiment files** (decisions queue item 21). The paper names none, but a supplement that links to the repository exposes them beside their strengths; the bundle's release condition applies.
-- **A project-neutral account of the error classes and the ledger.** The draft states them in a paragraph each; a referee may ask for the cluster and family construction in detail (0801 and the duplicate-cluster method).
+A short passage may be identical in an original and a remix. On previously used material, two relaxed rules named related versions on two 10-second cuts that neither the default nor a second search got wrong at any tested offset. The shifted decision also added wrong names at some offsets, on passages where the default already made mistakes at other offsets.
 
-## Rights (0821)
+We tried random passages from 1,400 new recordings with relatives identified by name. A rule named a version on only 6 recordings. Each planned comparison required additions on at least 5 recordings by the two rules together. None qualified. A matching title gives little assurance that a randomly chosen passage contains shared audio.
 
-- **UnmixDB** is listed under CC BY-NC-ND (the review's source D4; the licence version is unresolved). The paper distributes no generated audio: the recipe regenerates the 702 queries locally from the reader's own download, and only digests are committed (0854). Whether a released bundle of evidence derived from UnmixDB queries counts as an adaptation is a question for the user.
-- **The two public mixes** are CC BY-NC 3.0; their tracks carry CC BY, BY-NC and the retired NC Sampling+ 1.0 (0821, Q1). The paper publishes counts, positions found and proposed times, no audio. Toucan asks for a link wherever credits are listed (Q5); the paper's citation of the mix should carry it. Which file is the reference at three positions of the 2010 mix (Q6) matters for the proposed annotations, not for the counts.
-- **Figure data** (decisions queue item 22): figure 2's illustration uses tracks under non-commercial licences (no audio); the website's audio excerpt is CC BY 4.0 with attribution. Not needed by the paper.
+A stronger test would locate shared passages independently of the identifier, then vary where each falls within a window. Keep the thresholds fixed and test both with and without the played recording in the index. Count a substitute separately from an extra version named alongside the right one. Report the number of families responsible so that repeated offsets of one cut cannot look like independent examples.
 
-## The venue
+<!-- src: 0905, 0940, 0941, 0942 -->
 
-**Recommendation: one ISMIR full paper (6 pages) on the mechanism and the comparison lesson, then a TISMIR paper with the benchmark.**
+## Would a higher hit count make two windows enough?
 
-The adviser proposed a short ISMIR paper on the mechanism and a later TISMIR benchmark paper, and advised against making equal risk a co-headline. Tonight's results change the first part and confirm the second:
+Adding a two-window alternative at 380 hits to the shifted decision found 3,124 of 4,000 generated plays, up from 2,897. We tried those thresholds on material we already knew. The strongest wrong file on the problematic cuts had 360 hits, and 380 was the next threshold sampled. A later check showed that the combined rule met the error criteria on both development panels even at 361 hits.
 
-- The mechanism now holds on three materials (seen, fresh and registered, public and registered), with a decision-level test that meets its registered bar (0.985 [0.974, 0.996]). That is enough for a mechanism paper.
-- The remedy the adviser expected the paper to carry (a second grid of windows) is superseded: a second decision on the same hits does the same with one search, and the relaxed rules that find more plays failed on other errors. The failure is the more interesting result for MIR readers, because it is about how identification rules are compared, and it needs the space of a full paper to state with its evidence. A short paper would have to drop either the mechanism's controls or the comparison lesson.
-- The adviser's caution about equal risk holds for the engine comparison: it is retrospective, so it stays a secondary paragraph here and becomes a registered result only in the benchmark paper.
-- If item 1 cannot be run before the deadline, the comparison lesson rests on seen panels; then the paper should be a short ISMIR paper on the mechanism alone, with the comparison as a limitation, as the adviser proposed.
+The cost is clearest on the shortest plays. Out of 1,400 plays of 10 seconds, two windows at 240 hits found 1,134. The combined rule at 380 found only 252. A new test needs both unseen shared passages and new short plays, with a threshold chosen before either search. Gunfinger offers only the shifted decision as an option for short plays.
 
-The TISMIR paper would carry the benchmark: the public recipe, the evidence bundle, the Mixotic and UnmixDB final test, annotated real mixes and the engine comparison read prospectively.
+<!-- src: 0961, 0962, adr-0028 -->
 
-## What only the user can provide or decide
+## Which apparent mistakes are different recordings?
 
-1. Real mixes with tracklists and known short plays, and the listening to mark them (item 2).
-2. The listening of the 58-question pack and the approval of the verdict lines of 2026-12-17 (item 4).
-3. The Mixotic download, and when to register the final test on the kept sets (item 6).
-4. The bundle's release form (decisions queue item 21) and the rights questions of 0821.
-5. The venue, the authorship and whether the project's repository may be linked after review.
+A file with an unfamiliar name may contain a second copy of the right recording. A title shared by two files may conceal different edits. The reported counts use frozen labels that include earlier listening judgements. Subsequent listening decisions have not been applied to those scores. The remaining uncertainty is how often the unresolved pairs are copies, related versions, tracks sharing only a sample or unrelated recordings.
+
+For each query and identifier we took the strongest candidate classed as wrong, even if it fell below the acceptance threshold. We grouped unresolved pairs across both identifiers, keeping each pair's highest strength relative to its identifier's threshold. Only pairs reaching at least a quarter of that threshold were eligible for random selection.
+
+The 58 blind listening questions include deliberately chosen cases too. To estimate proportions among eligible pairs, separate the deliberate cases, account for sampling probabilities and report pairs that could not be aligned or judged. Then rescore both identifiers with the same labels. Estimating proportions across all unresolved matches would require a wider sample.
+
+<!-- src: 0801, 0804 -->
+
+## Would the rules still compare the same way in another collection?
+
+Two rules named a related version on 108 of 419 calibration queries each. Two families supplied 199 queries. On 3,000 new recordings left out of the index, the overlapping rule added a file on 3 recordings and the second search on 2. That difference rests on three discordant cases. The shifted decision added none, with a one-sided 95% upper bound of 0.10% for this test.
+
+A prospective comparison would set separate limits on related and other errors, choose thresholds on development families and measure the actual rates on new families. Vary the balance of speed changes, blends, skips and loops. In a retrospective engine comparison, removing the break conditions changed which engine led on 30-second excerpts. Real mixes and generated plays should be reported separately. Mixotic and UnmixDB share recordings, so the split must keep related material together across datasets.
+
+<!-- src: 0761, 0792, 0921, 0801, 0802, 0803, lit -->
+
+## How much of the evidence can readers check?
+
+The [public recipe](/material/unmixdb-window-test/) rebuilds 702 plays from UnmixDB. The [manifest and digests](/material/#bundle) let readers compare their local files. The site withholds the three evidence files. The public test can demonstrate the placement effect, but it contains few opportunities for related-version errors.
+
+Replaying the private decisions needs hit times. Even without file names, repeated renders of the same recording produce similar timing patterns. Whether someone with a recording could recognise it from those patterns remains untested. Before releasing private evidence, compare how much timing detail replay needs with how much could identify a recording. Coarsening the times can move hits across the very boundaries being studied. Private release remains undecided.
+
+<!-- src: 0851, 0854, 0931, 0933, 0934 -->

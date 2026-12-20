@@ -108,6 +108,7 @@ const sources = [figureSources.points, figureSources.fresh].map((path) => ({
     <p class="axis">
       margin over the strongest unresolved candidate without a file-name link (hits)
     </p>
+    <p class="axis hint">Scroll sideways to see all rules →</p>
     <div
       class="scroll"
       tabindex="0"
@@ -213,6 +214,7 @@ const sources = [figureSources.points, figureSources.fresh].map((path) => ({
 
 <style>
   .plot {
+    container-type: inline-size;
     display: grid;
     gap: 4px;
     min-width: 0;
@@ -224,6 +226,11 @@ const sources = [figureSources.points, figureSources.fresh].map((path) => ({
   }
   .across {
     text-align: center;
+  }
+  @container (min-width: 580px) {
+    .hint {
+      display: none;
+    }
   }
   .scroll {
     overflow-x: auto;

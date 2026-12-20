@@ -22,14 +22,14 @@ const { noun, version, date, weak } = Astro.props;
     {version}, <time datetime={date}>{formatDate(date)}</time>. Its numbers and its wording may
     still change, and it has not been peer reviewed.
   </p>
-  <p>What is still weak:</p>
+  <p>Limits of the evidence</p>
   <ul>
     {weak.map((item) => (
       <li>{item}</li>
     ))}
   </ul>
   <p>
-    <a href={openQuestions.href}>The open questions of the draft, in full</a>
+    <a href={openQuestions.href}>Open questions</a>
   </p>
 </aside>
 

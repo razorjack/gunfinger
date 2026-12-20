@@ -2082,3 +2082,9 @@ keyboard. We checked every page and figure state at desktop and phone
 widths in both colour modes. The site build and checks pass after
 review. No change to the measurements, article sources or publication
 status. See `docs/brief-159.md` and `docs/website.md`.
+
+## 2026-12-20: session 160, the website paper
+
+The third draft, findings and open questions use the same frozen results.
+The source audit and numerical checks are in `docs/publication/paper/check.md`,
+section 6. The website remains a local draft. No release decision changed.

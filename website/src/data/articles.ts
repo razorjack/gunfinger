@@ -21,7 +21,7 @@ interface ArticleEntry {
   contents: boolean;
   /** Required while the status is "draft": what the draft marks on the page say. */
   draft?: {
-    /** Which draft this is, for example "Second draft". */
+    /** Which draft this is, for example "Third draft". */
     version: string;
     /** What is still weak, one sentence each. */
     weak: string[];
@@ -35,16 +35,15 @@ const entries: ArticleEntry[] = [
     status: "draft",
     date: "2026-12-20",
     summary:
-      "An identifier that counts matching hits in fixed windows of 10 s loses most of its missed short plays to where the windows fall. A second decision on the same hits makes most of the rescues of a second search, and window rules matched on one count of errors turn out not to carry equal risk elsewhere.",
+      "We moved the decision windows while keeping the matching hits fixed. On generated short plays this recovered most of the matches gained by searching again. We also tested what a single count of related versions misses.",
     source: "docs/publication/paper/draft.md",
     contents: true,
     draft: {
-      version: "Second draft",
+      version: "Third draft",
       weak: [
-        "Every short play in the main results is generated; whether the effect matters in real mixes is not shown.",
+        "The main results concern generated plays. The gain in real mixes is unknown.",
         "The errors on short shared passages come from an exploratory test on panels we had already used.",
-        "The class of wrong names without a name link is a rule on file names; a blind listening sample is prepared but not yet answered.",
-        "Three sources of the related work are not yet checked against the originals.",
+        "File names alone cannot tell us how many unresolved matches are unrelated recordings.",
       ],
     },
   },
@@ -54,14 +53,13 @@ const entries: ArticleEntry[] = [
     status: "draft",
     date: "2026-12-20",
     summary:
-      "The paper's findings in plain language, for a reader who knows DJ mixes and audio fingerprints and nothing about this project. Each finding states how sure we are (registered, public or exploratory) and how to rerun it.",
+      "Why a search can miss a track despite hundreds of matching hits, what the shifted decision recovers and which results you can check with public recordings.",
     source: "docs/publication/findings.md",
     contents: false,
     draft: {
-      version: "Written from the paper's second draft",
+      version: "Written from the paper's third draft",
       weak: [
-        "Every number comes from the paper's second draft and changes with it.",
-        "Every short play is generated; real mixes with short plays marked by ear are still needed.",
+        "The short plays are generated. We still need real mixes with independently timed plays.",
         "The errors on short shared passages are exploratory.",
       ],
     },

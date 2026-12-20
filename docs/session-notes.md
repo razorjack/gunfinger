@@ -182,6 +182,7 @@ that holds it.
 - "Session 156" (2026-12-20): the decision on the window rule carried out: `--shifted-windows` and the product's values `two-windows` and `overlapping` removed, `--window-rule shifted` kept, the two-grid search and the shared first pass out of the tree (held in `bba93940`); `identify`'s standard output (JSON, tracklist, table) and both harness product checks unchanged. `this file`
 - "Session 158" (2026-12-20): the website's first complete version (`website/`, Astro with Svelte figures, for `gunfinger.razorjack.net`): "How it works" on real data with twelve figures, the research articles marked as drafts, the public material; `figure-data mix` (0981); figure 1's speed-only renders had been clipped and were exported again limited (0980); nothing published. `this file`
 - "Session 159" (2026-12-20): website design approved, CLI output first, smaller headings, "How it works" opens on Kontempt, keyboard inspection of the spectrogram, visual checks on desktop and phone. `this file`
+- "Session 160" (2026-12-20): website paper, third draft, original sources and numerical audit, findings and open questions. `this file`
 
 ## Session 70
 
@@ -9386,3 +9387,34 @@ figure data, publication sources and audio credits still apply.
 - **Handoff.** The main session runs `scripts/check.sh` and merges.
   No push or deployment. The publication decisions and the author's
   revision of the personal account remain open as in session 158.
+
+## Session 160
+
+2026-12-20, branch `s160-paper-website` from master at `530d4e25`.
+See `docs/brief-160.md` and `docs/session-160-checklist.md`.
+
+- The paper now follows the fixed-hit comparison through the controls
+  and the limits of matching one count. The companion pages distinguish
+  generated plays, real mixes, listening labels and withheld evidence.
+  Section 6 of `docs/publication/paper/check.md` records the sources
+  and numerical checks. The site reads the same three Markdown files.
+- All 12 references checked at source, using the author manuscript
+  for the journal quad paper. The unchanged checker found 439 numbers
+  before and 528 after, none missing. Of the latter, 173 match a value
+  in the recomputed pool. The separate check of both figure datasets
+  and tables passed.
+- Read-only review by Codex `gpt-6.2-sol` at high reasoning effort.
+  All six findings addressed, including threshold selection, error
+  units, shared computation and the limits of the listening sample.
+- After review, `npm run check` (two unit tests), `npm run build`
+  (ten pages) and `npm run test` (14 checks) passed in `website/`.
+  Offline Playwright inspection covered the three articles and both
+  listings at 1280 and 390 px, light and dark. All 87 links to
+  fragments resolve uniquely. The narrow plot scrolls to the last
+  label and shows a hint. Captures, scripts and logs in `work/s160/`
+  in the main checkout.
+- Handoff to master for audit and merge. No publication. No new queries,
+  changes to scoring, labels, release switches or reserved material.
+  Independent shared passages, real mixes timed before search and
+  prospective engine comparisons remain open. See brief 160 for the
+  internal follow-ups that used to be on the questions page.

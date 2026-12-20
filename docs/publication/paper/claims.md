@@ -144,3 +144,28 @@ text for the rows, from 0942:
 The draft's Section 5.3 and Table 3 carry this in place of session 154's
 pending marks. The counts of ready, needs work and dropped do not change.
 
+
+## Third draft (session 160, supersedes the earlier editorial notes)
+
+The support counts stay unchanged. These qualifications apply to the rows above.
+
+- **A1-A4.** The private count below three windows is a diagnosis at
+  the observed placement. Only the continuous replay measures whether
+  some placement passes. The 469 are an intersection, with 7 rescues
+  unique to the second search and 10 unique to replay (0794). Table 2
+  uses the later search, 776 and 108, beside the original silence lead,
+  777 and 109 (0712, 0761, 0791-0792). The selection and the primary
+  difference follow 0790, including the tie on 897 and the margins.
+- **B1-B5, N2.** Keep 0941's floor per comparison and distinguish a
+  substitution from an additional name. The 0905 count is per result
+  and file, with offsets repeated. The 380-hit addition to shifted
+  (0960-0962) is exploratory on reused data. Only shifted at 240 is
+  offered for short plays, opt-in (ADRs 0027-0029). No risk ordering.
+- **C1-C3, D1.** Restore both operating points and their transfer
+  (0741, 0853), the achieved rates and the sensitivity to labels and
+  recipes (0801-0803). The strict budget counts inferred relations too.
+- **D2-D6, X2.** No inference about unheard pairs or completion of
+  listening. Frozen scoring predates subsequent listening decisions.
+  The timed-hit median range starts at 0.976 (0933). Only the recipe,
+  manifest and digests of the public kit are on the site. The three
+  data files are withheld and private release remains undecided.

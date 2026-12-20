@@ -149,3 +149,99 @@ draft, its figures and `docs/publication/findings.md` at `553b09a5` as
 a sceptical referee, with the experiment files. Nine findings, all
 taken (brief 154, D4); the number check above is the run after the
 fixes.
+
+## 6. Session 160, website draft
+
+### Source audit
+
+Checked the full texts at the links in the bibliography. For the six
+sources in the literature notes the local copies are in
+`work/papers/literature-2026-12-17/`. The Six papers are in
+`work/papers/`. Additional copies and text extracts are in `work/s160/`.
+No claim relies on an abstract or metadata alone.
+
+- Wang §§2.2-2.3 covers peak pairs and offset agreement. Fenet et al.
+  §§3-4 give the overlapping analysis frames, P = 12 and vote threshold
+  6. Brenner et al., US20190272834A1 [0039], give the example of six
+  seconds with three seconds of overlap. These are precedents.
+- Six and Leman §§2.2-2.5 cover triplets and time ratios. Six §2
+  describes the later transform and matching changes. The two
+  Sonnleitner and Widmer papers cover quad construction and normalisation
+  (DAFx §§4.1-4.2), neighbour search and verification (TASLP §§IV-VI).
+  Used the full author manuscript for the latter and Crossref for the
+  print year, volume and pages (2016, 24, 409-421, DOI year 2015).
+- Sonnleitner, Arzt and Widmer, Table 2, Mixotic rows A/P/Q, accuracy
+  over referenced seconds, 0.637/0.360/0.876. The thesis p. 75 describes
+  version confusions at high verification scores. It cannot give our
+  share of unrelated errors.
+- Araz et al., arXiv:2608.19919v1 §5.1 and Table 4, Fish, track HR@1
+  with 10 s segments, 92.7% to 99.9%. Misalignment of 2.5 s is an
+  upper bound (half a hop). Table 3 uses a different context.
+- Schwarz and Fourer §2 and Figure 1 describe the generated mixes,
+  excerpts and placement files. Our new plays come from 0850. Kim et al.,
+  Figure 6, count 342 fully identified mixes, distinct from the number
+  of annotated tracks. No licence inference.
+
+### Numerical audit
+
+    python3 -B docs/publication/paper/check_numbers.py --bundle-check /home/razorjack/Projects/opensource/gunfinger/work/s152/check.txt
+
+Before editing, 439 checked, 0 missing (158 recomputed pool matches,
+159 more citing covered experiments and 122 text only). Third draft,
+528 checked, 0 missing (173, 199, 156). Added panel sizes, selection,
+paired counts, both matched engine points, transfer and the exploratory
+threshold. Removed repeated figures and old wording. The checker is
+unchanged. Pool matches do not establish that a value is in the right
+row. The checker skips headings, references, small integers and years.
+It does not check the companion pages.
+
+Checked the mappings separately against the records and the rendered
+tables (`work/s160/map.py`, from the checkout root). No new searches.
+
+- 0790-0795 and 0850-0852 give the two different placement denominators.
+  The miss partition sums to 1,582. The rescue intersection is 469 of
+  476. The additional 10 explain the net 3 in 0908. For Figure 1,
+  regrouped both JSON files by duration, rule and floored phase and
+  compared all 160 counts and 40 denominators with the built values.
+  Regrouped the public rows for Table 1 and counted the 165 misses
+  whose continuous share is positive.
+- For Figure 2 and Table 2, summed the 11-25 s rows for all 12 settings
+  and subtracted the strongest hit count on the corresponding 0794
+  bundle line from H, using the same rule across thresholds. Checked
+  public totals against the play rows where present. Checked the
+  calibration, seen and older absent columns against 0792-0795, 0761
+  and 0851. The 777/109 silence lead of 0712/0761 differs from the
+  later 776/108 on the same material. The primary difference is
+  (2,894 - 3,772) / 40, with 879 gains and one loss for overlapping.
+- Table 3 uses 0792, 0794, 0921, 0905 and 0941 in order. Checked
+  threshold changes, units, the 242 fallback and 0940's floor. The
+  380 clause in 0962 is a later fit. Checked the ablation direction
+  (0891-0893), timing denominators (0907-0909), private development
+  credit (0713), detected spans (0871-0873), engine signs and intervals
+  (0740-0742, 0801-0803, 0853) and kit limits (0854, 0931-0934).
+  Used the existing offline output. No recheck of private labels,
+  retrieval or interval resampling.
+
+The bibliography has 12 entries and 13 links including the author
+manuscript. The IEEE DOI resolves to document 7358094. The publisher
+returned HTTP 202, so the journal text check uses the JKU manuscript.
+The other links returned the paper, its landing page or the patent.
+
+### Read-only review
+
+Codex `gpt-6.2-sol`, high reasoning effort, confirmed the headline
+counts and intervals, the source claims and both rendered figures.
+We addressed six findings.
+
+1. State the name-key split for the window study separately from
+   measured passages in the engine study, with 0931's agreement here.
+2. Restore the leave-one-family-out and absent-query eligibility
+   requirements in 0790.
+3. Give 0802's settings and 0801's tolerances. Rates count queries
+   with at least one error in a class per hour of query audio.
+4. Explain the initial partial window for both grids that start at
+   the half-window shift, and the work shared in the timing (ADR 0027).
+5. Limit listening estimates to the eligible strongest pairs in 0804,
+   with separately selected cases and missing judgements accounted for.
+6. At 361 hits the combined rule met the error criteria on development
+   material (0962). We clarified that in the paper and questions.

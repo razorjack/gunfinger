@@ -1,5 +1,5 @@
 ---
-// The paper's open questions, built from the project's working list beside the draft.
+// The paper's open questions, built from the companion article beside the draft.
 import Rendered from "../../../components/research/Rendered.astro";
 import { article, formatDate, openQuestions } from "../../../data/articles.ts";
 import Base from "../../../layouts/Base.astro";
@@ -19,7 +19,7 @@ const { parts } = await renderMarkdown(body, { source: openQuestions.source, sit
 
 <Base
   title={`Draft: open questions of "${paper.title}"`}
-  description="What is still weak in the paper's second draft: the project's working list of open questions, as it stands."
+  description="Which short plays a shifted decision might recover in real mixes, how to test for wrong versions and what readers can verify."
   draft
 >
   <article class="shell">
@@ -33,12 +33,9 @@ const { parts } = await renderMarkdown(body, { source: openQuestions.source, sit
       </h1>
       <aside class="note" aria-label="About this page">
         <p>
-          This is the working list kept beside the draft of <a href={paper.href}>{paper.title}</a>{" "}
-          <span class="draft-mark">Draft</span> ({paper.draft?.version.toLowerCase()},{" "}
-          <time datetime={paper.date}>{formatDate(paper.date)}</time>), printed as it stands. It was
-          written while a conference submission was planned, so it speaks of a venue, of page limits
-          and of anonymity. On 20 December 2026 we decided to publish the paper on this website
-          only. The questions about the evidence stand either way.
+          Companion to <a href={paper.href}>{paper.title}</a> <span class="draft-mark">Draft</span>{" "}
+          ({paper.draft?.version.toLowerCase()},{" "}
+          <time datetime={paper.date}>{formatDate(paper.date)}</time>).
         </p>
       </aside>
     </header>
@@ -47,8 +44,8 @@ const { parts } = await renderMarkdown(body, { source: openQuestions.source, sit
 
     <footer class="end">
       <p>
-        <span class="draft-mark">Draft</span> A working list, not a finished text. Back to{" "}
-        <a href={paper.href}>the paper</a> <span class="draft-mark">Draft</span>.
+        <span class="draft-mark">Draft</span> Back to <a href={paper.href}>the paper</a>{" "}
+        <span class="draft-mark">Draft</span>.
       </p>
       <p class="small muted">
         Built from{" "}

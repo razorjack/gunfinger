@@ -305,6 +305,10 @@ anything else:
    figures drawn and the findings for the website (`docs/brief-154.md`,
    `docs/session-154-checklist.md`; `docs/publication/paper/draft.md`,
    `figures/draw.py`, `docs/publication/findings.md`)
+   Session 160 revised the paper, findings and open questions for the
+   website (`docs/brief-160.md`, `docs/session-160-checklist.md`).
+   Read the third-draft qualifications in `claims.md` and the source
+   and number audits in `check.md`, section 6.
 19. for work on the website (from session 158): `docs/website.md` first
    (how the site is built, checked and published, and the rules it
    keeps), then `docs/brief-158.md` (the brief and the decisions D1-D13)

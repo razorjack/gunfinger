@@ -6,16 +6,15 @@ import Base from "../../layouts/Base.astro";
 
 <Base
   title="Research"
-  description="What we measured while building Gunfinger: the articles, each with its state, and the material published with them."
+  description="How window placement affects short plays in DJ mixes, which versions Gunfinger names and how to repeat the public test."
 >
   <div class="shell page">
     <header class="prose">
       <p class="eyebrow">Research</p>
       <h1>Research</h1>
       <p>
-        Every experiment behind Gunfinger was written down before the next one started. The articles
-        here report what holds up. Each one says how far along it is, and a draft is marked as a
-        draft wherever it is listed.
+        Why does Gunfinger miss a short play even when hundreds of hits line up? We tested how
+        moving the windows changes which tracks it finds and when it names another version.
       </p>
     </header>
 
@@ -37,7 +36,7 @@ import Base from "../../layouts/Base.astro";
             <p class="summary">{entry.summary}</p>
             {entry.isDraft && (
               <p class="small muted">
-                Numbers and wording may change. <a href={openQuestions.href}>What is still weak</a>
+                Numbers and wording may change. <a href={openQuestions.href}>Open questions</a>
               </p>
             )}
           </article>
@@ -46,12 +45,12 @@ import Base from "../../layouts/Base.astro";
     </ol>
 
     <section class="prose" aria-labelledby="with-the-articles">
-      <h2 id="with-the-articles">Published with the articles</h2>
+      <h2 id="with-the-articles">What you can check</h2>
       <p>
-        The <a href="/material/">material page</a> holds what a reader needs to check the numbers
-        without our private collection: the recipe that rebuilds the public test from UnmixDB, the
-        check program, the evidence bundle's manifest, the data of the site's figures and an audio
-        excerpt.
+        The <a href="/material/">material page</a> explains how to rerun the window test with
+        UnmixDB and compare the files you generate with the recorded digests. It includes the
+        manifest and figure data. The three public evidence files are withheld, and the private
+        collection and its evidence bundle are unavailable.
       </p>
     </section>
   </div>

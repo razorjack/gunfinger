@@ -1417,6 +1417,10 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   session 153's registered shared-passage result (0940 and up) into
   the sentence and row marked `PENDING`; real mixes and the listening
   pack (the user).
+  *Session 160:* third draft for the website. The random passages of
+  0941 produced too few additions to test 0905. Independent shared
+  passages, real mixes timed by ear and the release of private evidence
+  remain open (`docs/publication/paper/open-questions.md`).
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds

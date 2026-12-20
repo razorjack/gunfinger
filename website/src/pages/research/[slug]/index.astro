@@ -65,8 +65,8 @@ const noun = entry.kind === "paper" ? "paper" : "page";
           {entry.draft && (
             <p>
               <span class="draft-mark">Draft</span> {entry.draft.version}, {formatDate(entry.date)}.
-              Numbers and wording may change; <a href={openQuestions.href}>the open questions</a>{" "}
-              say what is still weak.
+              Numbers and wording may change. See{" "}
+              <a href={openQuestions.href}>the open questions</a> for the limits of the evidence.
             </p>
           )}
           <p class="small muted">

@@ -1,70 +1,71 @@
-<!--
-Findings for the website's research pages, session 154, 2026-12-20. Plain
-language for a reader who knows DJ mixes and audio fingerprints and nothing
-about this project. Every number comes from the paper's second draft
-(docs/publication/paper/draft.md), whose comments cite the experiment files;
-the experiment numbers are given here in comments only. No private recording
-is named.
--->
+<!-- Third draft. The experiment numbers below correspond to the sources in paper/draft.md. -->
 
 # What we found about identifying tracks in DJ mixes
 
-Gunfinger tells a DJ which tracks of their own collection a mix contains, by audio fingerprinting: it looks up landmarks of the mix's audio in an index of the collection and names a track when enough of them line up. In a mix, speed changes by a few percent, a track may play for only 15 or 20 seconds, tracks overlap, and remixes and edits of one track share long stretches of audio, so the most tempting wrong answer is often another version of the right track.
+A DJ plays a record for 15 seconds. Gunfinger finds hundreds of matching pairs of spectral peaks and still leaves a gap in the tracklist. Why?
 
-The identifier studied searches 82 speed settings and names a file at 240 matching landmarks spread over at least 3 windows of 10 seconds. Most results come from a private drum and bass collection of about 40,600 files, some from UnmixDB, a public dataset. The short plays tested are generated (a stretch of a track between passages of another, cut or crossfaded), not taken from real mixes.
+Gunfinger searches a listener's collection at 82 speed settings. To name a file confidently it usually requires at least 240 matching hits across three or more 10-second windows. Most of the tests below use generated plays between passages of another track. We know exactly when each play starts and ends, even when the search misses it.
 
-Each finding has a grade. **Registered**: the material, the comparison, how it would be read and the scoring program were committed before the search, on recordings never used as queries before. **Public**: anyone can regenerate the material and rerun the test. **Exploratory**: read from data we had already used, or analysed after the registered comparison.
+<!-- src: adr-0001, adr-0008, adr-0029, 0790 -->
 
-<!-- src: 0790, 0794, 0800, 0850, design -->
+## A short play can fall between the boundaries
 
-## 1. Short plays are lost to where the windows fall, not to missing evidence
+Start a 15-second play two seconds into a window and it fits inside two windows. Start it seven seconds in and it reaches a third. Among public plays with hard cuts, Gunfinger found 2 of 54 starting in the first half of a window and 51 of 63 starting in the second.
 
-When the identifier misses a short play, the matching landmarks are usually there but do not spread over three fixed 10-second windows. Of 1,582 plays missed on new recordings, 1,225 held 240 matching landmarks or more, in fewer than 3 windows. On the public plays, 165 of 239 misses (69%) would have been found had the windows started elsewhere. Whether a 15-second play is found depends on where it starts: with hard cuts, 2 of 54 public plays starting in the first half of a window are found, against 51 of 63 that reach a third window.
+On 400 new private recordings, 1,225 of 1,582 missed plays had enough hits but too few windows. We could test placement directly on the public data. Keeping the hits fixed and trying every possible grid start recovered 165 of 239 misses (69%) at some placement.
 
-**How sure:** registered on 400 new private recordings, and public and registered on 702 plays generated from UnmixDB (117 tracks). **Rerun it:** the public recipe, `docs/publication/unmixdb-window-test.md`.
+**How sure:** We registered the public placement test before searching 702 plays from 117 UnmixDB recordings. The breakdown by start time is descriptive. **Rerun it:** The [public recipe](/material/unmixdb-window-test/) generates the plays and scores the saved hits.
 
-<!-- src: 0794, 0851, 0852 -->
+<!-- src: 0794, 0850, 0851, 0852 -->
 
-## 2. Checking the same evidence a second time, with the windows moved, does almost all the work of a second search
+## Moving the boundaries can save a second search
 
-Searching twice, the second time with the windows moved by 5 seconds, raised the plays found from 636 to 777 of 900 on 150 new recordings, losing none. On a second panel of 400 new recordings, checking the landmarks already found a second time, with the windows moved, accounted for 469 of the second search's 476 rescues (98.5%, with an interval of 97.4% to 99.6% over recordings); 7 needed the second search's landmarks. Analysed afterwards, the second check found 2,897 short plays and the second search 2,894. The second search took 1.66 to 1.76 times as long on a 56-minute mix; the second check added no measurable time (a shared machine, so indicative).
+A second search moves the windows by 5 seconds and fits matches again. The shifted decision simply checks the first search's hits on both grids. Each grid must meet the full rule on its own to count as a match.
 
-**How sure:** the gain and the 98.5% share are registered on new private recordings; the 2,897 against 2,894 and the timing are exploratory. On the public plays the second search's gain is registered (559 against 463 of 702 plays, none lost). **Rerun it:** the public recipe.
+The second search recovered 476 misses on the private panel. The shifted decision recovered 469 of those (98.5%) and found 10 plays the second search missed. On a 56-minute mix, searching twice took 1.66 to 1.76 times as long as the default. The extra decision cost too little to distinguish from timing variation. Gunfinger offers it as `identify --window-rule shifted`, off by default.
 
-<!-- src: 0712, 0794, 0908, 0909, 0907, 0851 -->
+Lowering the hit threshold alone did little. In an earlier test, the default found 636 of 900 plays. Lowering the threshold to 187 found 637. Searching again after adding 5 seconds of silence found 777. Adding silence also changes where the audio analysis frames fall.
 
-## 3. Matching two rules on one kind of error does not make them equally safe
+**How sure:** The registered interval for the fraction recovered on unchanged hits was 97.4% to 99.6%. The lower threshold was tested on saved results. Timings on a shared machine are indicative. **Rerun it:** On the public plays the default found 463 of 702, the second search 559 and the shifted decision 563. The last count is descriptive.
 
-Rules that ask for fewer windows find more short plays. We set each rule's threshold so that it named as many related versions (remixes and edits of the right track) as the second search on a panel built for that. At that equal count, a rule with overlapping windows every 5 seconds found 3,772 of 4,000 new plays of 11 to 25 seconds against 2,894, about 22 points more (10.0 points over 15 to 25 seconds).
+<!-- src: 0712, 0761, 0794, 0795, 0851, 0907, 0909, adr-0027, adr-0028 -->
 
-The equal count did not establish equal risk elsewhere. On 30-second excerpts of 3,000 new recordings left out of the index, the overlapping-window rule named a file of another recording, beyond what the standard rule already named, on 3 recordings; the second search did so on 2. By file name, one of the three files shares no artist or title with the played track. Three against two shows a direction, not a size. Separately, on previously used passages shared between tracks, two relaxed rules near the standard threshold wrongly named related versions on two 10-second passages where the standard rule and the second search named nothing: 204 wrong result-file pairs against 169 and 179.
+## Matching one error count leaves other errors open
 
-**How sure:** the gain is registered; the 3 against 2 is registered but small; the shared-passage errors are exploratory. A registered test on random passages of 1,400 new recordings that have a related version in the collection did not reach them: a related version was named on only 6 recordings, too few to compare the rules, and no rule made a play newly wrong while the played track was in the index. **Rerun it:** the public plays rerun the gain (12.5 points, with thresholds carried over from the private collection, since UnmixDB has almost no related versions). The two error counts need the private collection and are not among the tables the evidence bundle recomputes.
+An experimental rule pools windows from both grids and counts each hit once. At 200 hits it named a related version on 108 of 419 calibration queries, just as often as the second search at 240. It found 3,772 of 4,000 generated plays of 11 to 25 seconds against 2,894, a lead of about 22 percentage points. Excluding the 11-second plays reduced the lead to 10 points.
 
-<!-- src: 0794, 0921, 0905, 0851, 0941 -->
+On 3,000 new recordings deliberately omitted from the index, the pooled rule added a file beyond the default on 3 recordings, the second search on 2 and the shifted decision on none. The rules differed too rarely to rank their error rates.
 
-## 4. Comparing two identifiers fairly needs the same ceilings on every kind of error
+At other thresholds, two relaxed rules named related versions on two shared 10-second passages that the default and second search never got wrong at the tested offsets. A follow-up drew random passages from 1,400 recordings with relatives by name. Versions were named on just 6 recordings. Too few recordings distinguished the rules to test the earlier observation.
 
-We also built a second identifier from published descriptions of speed-invariant fingerprints [Six and Leman 2014; Six 2021]. At their own thresholds it found 739 of 1,080 private 30-second excerpts against 621. Matched on related versions alone, the difference became an inconclusive -2.2 points, and the original identifier named more unresolved files on absent recordings (6 against 3). With thresholds chosen on development recordings under the same ceilings on both kinds of error, and read on another pool of excerpts, the original identifier led at 30 seconds by 9.5 points and the two were within five points at 60 seconds.
+**How sure:** The recall comparison and the test on absent recordings were registered. The shared passages were previously used, and the pooled rule at 200 was never tested on them. **Rerun it:** The public recipe reproduces a 12.54 point lead with the same thresholds. The version and absent-recording comparisons require private material.
 
-**How sure:** exploratory; every arm had been scored before. **Rerun it:** the ceiling readings can be recomputed from the evidence bundle.
+<!-- src: 0790, 0794, 0851, 0905, 0921, 0940, 0941 -->
 
-<!-- src: 0741, 0742, 0802, 0803 -->
+## The choice of threshold can change which identifier leads
 
-## 5. The private results can be recomputed without the private audio
+We compared Gunfinger's peak pairs with a research identifier that groups three landmarks into a fingerprint. At their own thresholds the triplet engine found 739 of 1,080 private 30-second excerpts against 621. Lowering the pair-hash threshold to match the triplet engine's count of related versions put the difference within statistical uncertainty. Matching in the other direction left the triplet engine ahead by 5.1 points.
 
-The collection's audio and fingerprints would let anyone test whether a recording is in it, so we prepared an evidence bundle instead: opaque identifiers, each candidate's counts, windows and class, and the timed matches behind 28,950 candidates. A program using only the Python standard library recomputes selected tables from it; all 388 comparisons with published values pass, one panel's intervals within a stated tolerance. The public half is a self-contained kit: from an empty directory its 40 checks pass.
+With separate limits on related and other errors, the pair-hash engine led by 9.5 points on another pool of 30-second excerpts. At 60 seconds the difference was within five points. Removing conditions with skips, cues and loops changed the 30-second result to a 1.7 point lead for triplets.
 
-The bundle is not released yet: the timed matches are specific to a recording (two renders of one passage repeat about 98 to 99% of their match times within one frame, a different recording about 36 to 40%), so, untested, they may reveal to someone holding a recording that it is among the saved matches. Whether to release, coarsen or withhold them is open.
+**How sure:** All these excerpts had been scored before. The exclusion of skips, cues and loops came after the comparison. **Rerun it:** Selected counts can be checked in the private evidence bundle. Its release is undecided.
 
-**How sure:** the check is run and recorded; the disclosure is an inference. **Rerun it:** the public kit (`docs/publication/README.md`, "The public half as a kit").
+<!-- src: 0741, 0742, 0801, 0802, 0803 -->
+
+## What readers can check
+
+The [material page](/material/#bundle) gives the public manifest, digests and instructions for rebuilding the three evidence files withheld from the site. The rebuilt public kit passed 40 offline checks. The larger bundle passed 388 comparisons, including selected private results. These check arithmetic and decisions on saved candidates. They cannot establish that the search found every candidate or that all labels are correct.
+
+The private evidence includes match times that recur across renders of the same passage. Someone with the recording might recognise that pattern. We have not tested whether this is possible.
+
+**How sure:** The checks use exact counts and stated tolerances for private intervals. **Rerun it:** Follow the [public kit instructions](/material/#kit) to regenerate evidence and run the offline check.
 
 <!-- src: 0930, 0931, 0933, 0934 -->
 
-## What we do not know yet
+## What remains uncertain
 
-- **Real mixes.** Every short play above is generated. In two real public mixes 31 of 33 positions were identified with no wrong name, but the identifier detected no play shorter than 30 seconds in them. Real mixes with short plays marked by ear before the search are needed.
-- **Labels heard by a person.** "Shares no artist or title" is a rule on file names; a blind listening test of the strongest wrong answers is prepared but not answered.
-- **Other styles, identifiers and datasets.** The collection is drum and bass, the window effect is measured for one identifier's rule, and half of UnmixDB and further public mixes are kept unsearched for one final test.
+The scores use frozen labels, including earlier decisions by ear. A missing artist or title link does not prove that recordings are unrelated. Later listening decisions are outside these results.
 
-<!-- src: 0871, 0872, 0905, 0804, 0850, 0870 -->
+On two real public mixes the pair-hash engine found 31 of 33 positions and reported no span shorter than 30 seconds. A missed play leaves no span. To measure the effect in real mixes we need short plays marked by ear before the search.
+
+<!-- src: 0801, 0804, 0871, 0872 -->
