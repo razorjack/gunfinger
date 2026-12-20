@@ -3,8 +3,8 @@
 //! serves (`invariant-nas panel --ladder-index`, `shared`, `scan`) are run
 //! through `search::trace_with`, the search `Matching::search` runs, once
 //! on the first grid (the report's detections) and once on the second
-//! (`Grid::Second`, the windows 5 s earlier, as `identify
-//! --shifted-windows` searches before it merges). One JSON line per query
+//! (`Grid::Second`, the windows 5 s earlier, as the removed `identify
+//! --shifted-windows` searched before it merged, ADR 0027). One JSON line per query
 //! goes to PATH with every detection of both searches and, for each
 //! detection of the second pass, the hits near its fitted alignment when
 //! they number `FLOOR_HITS` or more, so that window rules can be replayed

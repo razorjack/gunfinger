@@ -11,15 +11,16 @@
 //! time. Reports and detections do not change: they are the first grid's.
 //! The search times reports give include the second search.
 //!
-//! `--ladder-grid-shifted` (brief 136) makes the second grid the
-//! product's instead (`identify --shifted-windows`, `Grid::Second`): the
-//! same samples searched again with the windows shifted by half a window,
-//! no silence and no lead, and merged with the first grid as `identify`
-//! merges them (`search::merged_grids`). Its lines record `lead_seconds` 0
-//! and `shifted: true`, and `second` holds only the detections the merge
-//! adds, so that the first grid's confident files and `second`'s are the
-//! product's (the first-grid detections the merge replaces are never
-//! confident). Spans are in the render's time as searched. It takes no
+//! `--ladder-grid-shifted` (brief 136) makes the second grid the one
+//! `identify --shifted-windows` searched until session 156 removed it
+//! (ADR 0027, `Grid::Second`): the same samples searched again with the
+//! windows shifted by half a window, no silence and no lead, and merged
+//! with the first grid as that option merged them
+//! (`search::merged_grids`); experiments 0781 and 0831-0833 ran it. Its
+//! lines record `lead_seconds` 0 and `shifted: true`, and `second` holds
+//! only the detections the merge adds, so that the first grid's confident
+//! files and `second`'s are those of that option (the first-grid
+//! detections the merge replaces are never confident). Spans are in the render's time as searched. It takes no
 //! search over the gaps (`--gap-rungs`, `--gap-key-lock`).
 //!
 //! `--ladder-grid-lead SECONDS` sets another lead; a lead of a whole

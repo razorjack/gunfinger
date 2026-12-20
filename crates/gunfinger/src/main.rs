@@ -166,27 +166,14 @@ enum Command {
         /// measured).
         #[arg(long)]
         under: bool,
-        /// Also search with the 10 s windows shifted by 5 s, and list the
-        /// tracks only that search makes confident. A play of 15-25 s
-        /// reaches the third window the rule needs only at some places on
-        /// one set of windows; the shifted set gives many of them their
-        /// third. A track the first search finds confidently is listed as
-        /// without the option, and the matches of the two searches are
-        /// never added together. The second search shares the first one's
-        /// analysis of the audio: it adds about a tenth to the search time
-        /// with a few hundred library files and about four fifths with
-        /// 40,000 (ADR 0027, proposed; off by default).
-        #[arg(long)]
-        shifted_windows: bool,
-        /// Relax the rule's 3 windows of 10 s for short plays, in the same
-        /// search: `shifted` also counts each match's hits in windows
-        /// starting 5 s later and accepts 240 hits in 3 windows of either
-        /// set (what --shifted-windows decides, without its second search);
-        /// `two-windows` accepts 240 hits in 2 windows; `overlapping`
-        /// counts windows starting every 5 s and accepts 242 distinct hits
-        /// in 3 of them, or the default rule's 240 hits in 3 windows. A track listed without the option is listed with
-        /// it (ADR 0028, proposed; off by default).
-        #[arg(long, value_enum, conflicts_with_all = ["shifted_windows", "single_pass"])]
+        /// Also accept short plays that the 10 s windows cut badly. A track
+        /// is confident with 240 matching hits in 3 windows; `shifted` also
+        /// counts each match's hits in windows starting 5 s later and
+        /// accepts 240 in 3 of those. It finds many plays of about 15-25 s
+        /// that the default rule misses and adds no measurable search time;
+        /// a match the default rule calls confident stays confident. Plays
+        /// of 10 s are still missed (ADR 0028; off by default).
+        #[arg(long, value_enum, conflicts_with = "single_pass")]
         window_rule: Option<WindowRuleChoice>,
     },
     /// List every candidate around a moment of a recording, weak ones
@@ -390,7 +377,6 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             save_dir,
             again,
             under,
-            shifted_windows,
             window_rule,
         } => identify::run(&identify::Request {
             audio: &audio,
@@ -408,7 +394,6 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             save_dir: save_dir.as_deref(),
             again,
             under,
-            shifted_windows,
             window_rule: window_rule.map(WindowRuleChoice::rule),
             style: stdout_style,
             jobs,
@@ -567,21 +552,18 @@ fn color_error_reports(color: ColorChoice) {
     }));
 }
 
-/// `identify --window-rule`'s values (ADR 0028).
+/// `identify --window-rule`'s values (ADR 0028). The harness's
+/// `--window-rule` keeps the rules the product does not offer, for the
+/// experiments that measured them.
 #[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
 enum WindowRuleChoice {
     Shifted,
-    TwoWindows,
-    Overlapping,
 }
 
 impl WindowRuleChoice {
     fn rule(self) -> gunfinger_core::confidence::WindowRule {
-        use gunfinger_core::confidence::WindowRule;
         match self {
-            WindowRuleChoice::Shifted => WindowRule::Shifted,
-            WindowRuleChoice::TwoWindows => WindowRule::TwoWindows,
-            WindowRuleChoice::Overlapping => WindowRule::OVERLAPPING_ABOVE_STRANGERS,
+            WindowRuleChoice::Shifted => gunfinger_core::confidence::WindowRule::Shifted,
         }
     }
 }

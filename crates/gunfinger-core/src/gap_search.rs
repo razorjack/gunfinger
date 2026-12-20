@@ -20,8 +20,8 @@ use crate::index::Index;
 use crate::plays;
 use crate::profile::Profile;
 use crate::search::{
-    Detection, Options, WINDOW_SECONDS, joined, merged_grids, search_each_grid_with_progress,
-    search_with, search_with_progress, suppressed_in_order,
+    Detection, Options, WINDOW_SECONDS, joined, search_with, search_with_progress,
+    suppressed_in_order,
 };
 use crate::speed::{key_lock_ladder, ladder};
 
@@ -158,44 +158,33 @@ pub fn over_gaps(
 
 /// What `search` finds in each of `stretches` (seconds) of a query of
 /// `length` samples at `rate`, in the query's time, stretch by stretch.
-fn in_stretches<T: Moved>(
+fn in_stretches(
     stretches: &[(f64, f64)],
     length: usize,
     rate: u32,
-    mut search: impl FnMut(Range<usize>) -> T,
-) -> Vec<T> {
+    mut search: impl FnMut(Range<usize>) -> Vec<Detection>,
+) -> Vec<Vec<Detection>> {
     let rate = f64::from(rate);
     let mut found = Vec::new();
     for &(start, end) in stretches {
         let from = (start * rate).round() as usize;
         let to = ((end * rate).round() as usize).min(length);
         let offset = from as f64 / rate;
-        found.push(search(from..to).moved(offset));
+        found.push(moved(search(from..to), offset));
     }
     found
 }
 
 /// Detections timed from a stretch's start, moved to the query's time.
-trait Moved {
-    fn moved(self, offset: f64) -> Self;
-}
-
-impl Moved for Vec<Detection> {
-    fn moved(self, offset: f64) -> Self {
-        self.into_iter()
-            .map(|detection| Detection {
-                start_seconds: detection.start_seconds + offset,
-                end_seconds: detection.end_seconds + offset,
-                ..detection
-            })
-            .collect()
-    }
-}
-
-impl Moved for [Vec<Detection>; 2] {
-    fn moved(self, offset: f64) -> Self {
-        self.map(|detections| detections.moved(offset))
-    }
+fn moved(detections: Vec<Detection>, offset: f64) -> Vec<Detection> {
+    detections
+        .into_iter()
+        .map(|detection| Detection {
+            start_seconds: detection.start_seconds + offset,
+            end_seconds: detection.end_seconds + offset,
+            ..detection
+        })
+        .collect()
 }
 
 /// `identify --playback gaps` (ADR 0029, proposed): the turntable ladder
@@ -203,65 +192,27 @@ impl Moved for [Vec<Detection>; 2] {
 /// the stretches where that search has no confident play, joined
 /// confident detections first (`GapJoin::ConfidentFirst`). `progress` gets
 /// the parts of the turntable search's first pass.
-///
-/// With `shifted_windows` (ADR 0027) both searches run on both grids of
-/// windows. The stretches are those of the turntable search's two grids
-/// merged by `search::merged_grids`, so a play that either grid makes
-/// confident covers its time. Each grid's key-locked detections are then
-/// joined with the same grid's turntable detections, and the two joined
-/// grids are merged by `merged_grids`, so that no play holds hits of both
-/// grids.
 pub fn search_key_lock_over_gaps_with_progress(
     index: &Index,
     samples: &[f32],
     profile: &Profile,
     jobs: usize,
     options: Options,
-    shifted_windows: bool,
     progress: impl Fn(usize, usize) + Sync,
 ) -> OverGaps {
     let key_locked = key_lock_ladder();
-    let rate = profile.sample_rate;
-    if !shifted_windows {
-        let first =
-            search_with_progress(index, samples, profile, &ladder(), jobs, options, progress);
-        return over_gaps(
-            first,
-            samples.len(),
-            rate,
-            GapJoin::ConfidentFirst,
-            options,
-            |range| search_with(index, &samples[range], profile, &key_locked, jobs, options),
-        );
-    }
-    let [mut first, mut second] =
-        search_each_grid_with_progress(index, samples, profile, &ladder(), jobs, options, progress);
-    let merged = merged_grids(first.clone(), second.clone());
-    let stretches = stretches(&merged, samples.len() as f64 / f64::from(rate));
-    for [on_first, on_second] in in_stretches(&stretches, samples.len(), rate, |range| {
-        search_each_grid_with_progress(
-            index,
-            &samples[range],
-            profile,
-            &key_locked,
-            jobs,
-            options,
-            |_, _| {},
-        )
-    }) {
-        first.extend(on_first);
-        second.extend(on_second);
-    }
-    let first = GapJoin::ConfidentFirst.join(first, options);
-    let second = GapJoin::ConfidentFirst.join(second, options);
-    OverGaps {
-        detections: merged_grids(first, second),
-        stretches,
-    }
+    let first = search_with_progress(index, samples, profile, &ladder(), jobs, options, progress);
+    over_gaps(
+        first,
+        samples.len(),
+        profile.sample_rate,
+        GapJoin::ConfidentFirst,
+        options,
+        |range| search_with(index, &samples[range], profile, &key_locked, jobs, options),
+    )
 }
 
-/// `search_key_lock_over_gaps_with_progress` on one grid of windows,
-/// without progress: what `identify --under` searches the audio left
+/// `search_key_lock_over_gaps_with_progress` without progress: what `identify --under` searches the audio left
 /// under a confident track with when the playback is `gaps`. The turntable
 /// detections that `keep` rejects (those the caller drops anyway) are left
 /// out before the stretches are taken, so they cover no time.
@@ -456,56 +407,6 @@ mod tests {
 
         assert_eq!(by_hits, detections);
         assert_eq!(confident_first, detections);
-    }
-
-    /// `seconds` of silence at the profile's rate.
-    fn silence(seconds: f64) -> Vec<f32> {
-        vec![0.0; (seconds * f64::from(Profile::CURRENT.sample_rate)) as usize]
-    }
-
-    #[test]
-    fn with_shifted_windows_a_play_either_grid_makes_confident_covers_its_time() {
-        use crate::search::test_audio;
-        let profile = Profile::CURRENT;
-        let rate = profile.sample_rate;
-        let track = test_audio::track(120.0, rate);
-        let index = Index::build(&[test_audio::record("a.wav", &track)]).unwrap();
-        // 18 s of the track at 1-19 s: two windows of the first grid, three
-        // of the second.
-        let mut query = silence(1.0);
-        query.extend(test_audio::played(&track, 1.0, 40.0, 18.0, rate));
-        query.extend(silence(6.0));
-        let options = crate::search::Matcher::Fitted.options();
-        let search = |shifted| {
-            search_key_lock_over_gaps_with_progress(
-                &index,
-                &query,
-                &profile,
-                1,
-                options,
-                shifted,
-                |_, _| {},
-            )
-        };
-
-        let one_grid = search(false);
-        let both_grids = search(true);
-
-        assert!(
-            !one_grid
-                .detections
-                .iter()
-                .any(|found| found.evidence.is_confident())
-        );
-        assert_eq!(one_grid.stretches, [(0.0, 25.0)]);
-        assert!(both_grids.stretches.is_empty());
-        let plays = plays::group(&both_grids.detections);
-        let confident: Vec<_> = plays
-            .iter()
-            .filter(|play| play.confidence() == Confidence::Confident)
-            .collect();
-        assert_eq!(confident.len(), 1, "{:?}", both_grids.detections);
-        assert_eq!(confident[0].segments().len(), 1);
     }
 
     #[test]

@@ -187,23 +187,16 @@ with it or is tagged alike) are not reported. The step needs the
 library's audio, so it does not run on the peak store's own records
 (`--store-only`); `identify` says so.
 
-`--shifted-windows` searches the recording a second time with its 10 s
-windows shifted by 5 s (ADR 0027, proposed; off by default). A track is
-confident only with matches in three windows, and a play of 15-25 s
-reaches a third window only at some places on one set of windows; the
-shifted set gives many of those plays their third. A track that only
-the second search finds confidently gets its entry, unless the first
-search has a confident play of the same file within 90 s; a track the
-first search finds confidently is listed exactly as without the option,
-and the matches of the two searches are never added together. Without a
-new entry the output is the same as without the option, apart from the
-search settings a JSON report records (`search.second_grid`). The two
-searches share the analysis of the audio and the lookups in the index,
-so the option adds about 10% to the search time with a library of a few
-hundred files and about 80% with one of 40,000, where making each
-window's matches into lines takes most of the time (one 56-minute mix,
-4 threads). `--under` still searches under each confident track
-with the windows unshifted.
+`--window-rule shifted` also accepts short plays that the 10 s windows
+cut badly (ADR 0028; off by default). A track is confident with 240
+matching hits in 3 windows of 10 s, and a play of about 15-25 s reaches a
+third window only at some places; `shifted` also counts each match's hits
+in windows starting 5 s later and accepts 240 hits in 3 of those. It
+finds many of those plays and adds no measurable search time; a match
+the default rule calls confident stays confident. Plays of 10 s are
+still missed (none of 1,400 in a test).
+The JSON report records the rule in `search.confidence` and each
+segment's counts on both sets of windows in `overlapping`.
 
 `--format` (`-f`) also takes:
 

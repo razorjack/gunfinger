@@ -119,9 +119,12 @@ pub struct SearchSettings {
     /// them (`identify --under`); absent when that step did not run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub under: Option<String>,
-    /// How the search with the windows shifted by half a window was merged
-    /// with the first (`identify --shifted-windows`, ADR 0027); absent when
-    /// it did not run.
+    /// How a second search with the windows shifted by half a window was
+    /// merged with the first (`identify --shifted-windows` of earlier
+    /// versions, ADR 0027); absent when it did not run. The product no
+    /// longer runs that search and never sets this: it is read so that a
+    /// report saved with it differs from every current setting and is
+    /// searched again.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub second_grid: Option<String>,
     /// How key lock was searched over the stretches the turntable search
@@ -163,15 +166,6 @@ impl SearchSettings {
         }
     }
 
-    /// The settings with the second search of `identify --shifted-windows`
-    /// (ADR 0027).
-    pub fn with_second_grid(self) -> SearchSettings {
-        SearchSettings {
-            second_grid: Some(search::both_grids_design()),
-            ..self
-        }
-    }
-
     /// The settings with key lock searched over the gaps of the turntable
     /// search (`identify --playback gaps`, ADR 0029).
     pub fn with_key_lock_over_gaps(self) -> SearchSettings {
@@ -198,7 +192,7 @@ impl SearchSettings {
         } else if self.under != other.under {
             Some("another setting of --under")
         } else if self.second_grid != other.second_grid {
-            Some("another setting of --shifted-windows")
+            Some("a second search with shifted windows (--shifted-windows, no longer offered)")
         } else if self.key_lock_over_gaps != other.key_lock_over_gaps {
             Some("another search of key lock over the gaps (--playback gaps)")
         } else {
@@ -315,9 +309,9 @@ pub struct Segment {
     pub confidence: Level,
     pub windows: u32,
     pub hits: u32,
-    /// With `identify --overlapping-windows`: the counted windows of 10 s
-    /// starting every 5 s and their distinct hits, which the rule reads
-    /// (ADR 0028).
+    /// With `identify --window-rule`: the counted windows of 10 s
+    /// starting every 5 s and their distinct hits, and those of the
+    /// windows starting 5 s later alone, which the rule reads (ADR 0028).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub overlapping: Option<OverlappingWindows>,
 }
@@ -870,50 +864,44 @@ mod tests {
     }
 
     #[test]
-    fn the_shifted_windows_are_recorded_only_when_searched() {
+    fn a_report_saved_with_the_removed_second_search_is_searched_again() {
         let plain = SearchSettings::current(Matcher::default(), "library");
-        let shifted = plain.clone().with_second_grid();
-
         let json = serde_json::to_string(&plain).unwrap();
         assert!(!json.contains("second_grid"), "{json}");
         let restored: SearchSettings = serde_json::from_str(&json).unwrap();
         assert_eq!(restored, plain);
-        let json = serde_json::to_string(&shifted).unwrap();
-        let restored: SearchSettings = serde_json::from_str(&json).unwrap();
-        assert_eq!(restored, shifted);
-        assert_eq!(
-            plain.difference(&shifted),
-            Some("another setting of --shifted-windows")
+        // As `identify --shifted-windows` recorded it before the option was
+        // removed (ADR 0027).
+        let saved = json.replacen(
+            "\"library_revision\":\"library\"",
+            "\"library_revision\":\"library\",\"second_grid\":\"second-grid-v1 shift=5s add=confident same-speed=0.006\"",
+            1,
         );
-        assert_eq!(shifted.difference(&shifted.clone()), None);
+        let saved: SearchSettings = serde_json::from_str(&saved).unwrap();
+        assert!(saved.second_grid.is_some());
         assert_eq!(
-            plain.clone().with_under().difference(&shifted.with_under()),
-            Some("another setting of --shifted-windows")
+            saved.difference(&plain),
+            Some("a second search with shifted windows (--shifted-windows, no longer offered)")
+        );
+        assert_eq!(
+            saved.difference(&plain.clone().with_window_rule(WindowRule::Shifted)),
+            Some("another confidence rule")
         );
     }
 
     #[test]
-    fn the_overlapping_windows_are_their_own_confidence_rule() {
+    fn the_shifted_windows_are_their_own_confidence_rule() {
         let plain = SearchSettings::current(Matcher::default(), "library");
-        let overlapping = plain
-            .clone()
-            .with_window_rule(WindowRule::OVERLAPPING_ABOVE_STRANGERS);
+        let shifted = plain.clone().with_window_rule(WindowRule::Shifted);
 
         assert_eq!(
-            overlapping.confidence,
-            "confident: 242 distinct hits in 3 windows of 10 s starting every 5 s, or 240 hits in 3 windows; possible: 60 hits; play=max-segment"
+            shifted.confidence,
+            "confident: 240 hits in 3 windows starting at 0 s or at 5 s; possible: 60 hits; play=max-segment"
         );
-        assert_ne!(
-            overlapping,
-            plain.clone().with_window_rule(WindowRule::TwoWindows)
-        );
-        assert_eq!(
-            plain.difference(&overlapping),
-            Some("another confidence rule")
-        );
-        let json = serde_json::to_string(&overlapping).unwrap();
+        assert_eq!(plain.difference(&shifted), Some("another confidence rule"));
+        let json = serde_json::to_string(&shifted).unwrap();
         let restored: SearchSettings = serde_json::from_str(&json).unwrap();
-        assert_eq!(restored, overlapping);
+        assert_eq!(restored, shifted);
     }
 
     #[test]
