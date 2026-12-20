@@ -67,13 +67,14 @@ sessions, so the seconds are indicative; the shares agree between runs.
 | STFT and peaks per rung and block (`Query::points_near`) | 41.2 (89%) | 40.6 (19%) |
 | Hashing and looking up (`for_each_pair`, `scanned_postings`) | 0.9 (2%) | 1.2 (0.5%) |
 | Lines per window (`WindowHits::lines`) | 2.1 (5%) | 163.1 (77%) |
-| of which taking the hits off the lists / grouping by asset / the rest | 0.6 / 0.9 / 0.8 | 25.5 / 93.5 / 63 |
+| of which (second run, counters in the loop: lines 2.3 and 182) taking the hits off the lists / grouping by asset / the rest | 0.6 / 0.9 / 0.8 | 25.5 / 93.5 / 63 |
 | Chains and the first suppression | 0.0 | 0.1 |
 | Second pass (`refine`; its own STFT 1.9 and 6.0) | 2.0 (4%) | 7.3 (3%) |
 | Search, wall (4 jobs) | 11.6 s | 53.3 s |
 
 At NAS scale one window of one rung holds about 1.8 million hits
-(24.8 billion in the search), and grouping them by asset dominates.
+(24.8 billion in the search); taking them off the lists and grouping
+them by asset is about half of the search.
 With the option on, the search took 22.9 s and 115.9 s (2.0 and 2.2
 times).
 
@@ -224,3 +225,16 @@ standard output (or of each saved report), no tolerance.
   two builds off, alternated), so T3 is not run. T4's ratios are the
   final ones; no bar.
 - The regressions (I4) now wait for T4 and take 8 jobs.
+
+## Registration added at 01:11 (T5, before it runs)
+
+- In T1, T2 and T4 the new build used 1-6% more CPU than the start
+  build with the option off, though both builds' off runs sit
+  symmetrically in each series. T5: the option off only, Stakka at 262
+  tracks, `--jobs 2` (beside the NAS regression's 8), start a a start
+  three times (`work/s139/t5.sh`), the same measures. No bar; reported
+  as measured.
+- T4 ran under a load average of 35-42 on 32 hardware threads (the
+  freed machine taken up by other sessions); its NAS-scale series
+  drifted (start off 102.1 s first, 85.4 s last) by more than the
+  saving it was to measure.
