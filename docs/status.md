@@ -65,4 +65,4 @@ between sessions. See [handoffs](session-notes.md) for builds and jobs.
 Measured four reading paths, separated current decisions from evidence and
 preserved the records through `ecbd78dd`. See [brief 162](brief-162.md),
 [measurements and replay command](context-162.md) and the
-[handoff](session-notes.md#session-162). Master audits and integrates next.
+[handoff](session-notes.md#session-162). Merged locally after verifying `deb004b6`.

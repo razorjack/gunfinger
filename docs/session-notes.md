@@ -47,5 +47,8 @@ and [measurements](context-162.md).
   plan still requires over 44,000 words including research history.
 - Checks and scratch in `work/s162/` in the main checkout. No research,
   build, website or data changes. Store and baseline details come from
-  tracked records. Master handles unchanged core checks, audit and
-  local integration. No release or change to outstanding decisions.
+  tracked records. No release or change to outstanding decisions.
+- Local master advanced to `deb004b6`. The integration audit compared
+  the four archives with `ecbd78dd` and reproduced all eight counts
+  from the committed counter. The crates, scripts and toolchain inputs
+  match the passing checks at `530d4e25`. No new run was needed.
