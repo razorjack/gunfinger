@@ -441,9 +441,11 @@ def cmd_strangers(args):
         # The threshold at which the option names none of them, and what it
         # finds on 0712's plays (the plays run's per-play strengths).
         h = max(v['P'] for v in newly) + 1
-        plays = ql.read_json(args.plays)
         out['threshold_naming_none'] = h
-        out['plays_at_that_threshold'] = plays_found_at(plays, h)
+        if os.path.exists(args.plays):
+            out['plays_at_that_threshold'] = plays_found_at(ql.read_json(args.plays), h)
+        else:
+            out['plays_at_that_threshold'] = None
     dump(args.out, out)
     print(json.dumps({k: out[k] for k in out if k not in ('strongest',)}, default=str)[:3000])
     for k, v in strongest.items():
@@ -511,6 +513,42 @@ def cmd_strangers_replay(args):
            'chunks': list(args.chunk)}
     dump(args.out, out)
     print(json.dumps(out, default=str)[:3000])
+
+
+def confident_plays(report):
+    return [p for p in report['plays'] if p['confidence'] == 'confident']
+
+
+def cmd_devmix(args):
+    """Registered part 4 (0900): `identify` of one mix without and with
+    the option. Every confident play without it must be confident with it
+    (same file and segments); the plays only the option makes confident are
+    listed with their counts."""
+    out = {}
+    for spec in args.mix:
+        name, off_path, on_path = spec.split(',')
+        off, on = ql.read_json(off_path), ql.read_json(on_path)
+        if 'overlapping' in json.dumps(off) or on['search']['confidence'] != \
+                OVERLAPPING_RULE_TEXT + '; play=max-segment':
+            sys.exit(f'{name}: not a report without and one with the option')
+        key = (lambda p: (p['asset'], round(p['start_seconds'], 3), round(p['end_seconds'], 3)))
+        on_keys = {key(p) for p in confident_plays(on)}
+        lost = [key(p) for p in confident_plays(off) if key(p) not in on_keys]
+        off_keys = {key(p) for p in confident_plays(off)}
+        added = [dict(asset=p['asset'], start=p['start_seconds'], end=p['end_seconds'],
+                      speed=p['speed'], windows=p['windows'], hits=p['hits'],
+                      segments=[(sg['confidence'], sg['windows'], sg['hits'], sg.get('overlapping'))
+                                for sg in p['segments']])
+                 for p in confident_plays(on) if key(p) not in off_keys]
+        out[name] = {'confident_off': len(off_keys), 'confident_on': len(on_keys), 'lost': lost,
+                     'added': added, 'plays_off': len(off['plays']), 'plays_on': len(on['plays']),
+                     'gaps_off': len(off.get('gaps') or []), 'gaps_on': len(on.get('gaps') or [])}
+    dump(args.out, out)
+    for name, v in out.items():
+        print(name, {k: v[k] for k in ('confident_off', 'confident_on', 'plays_off', 'plays_on',
+                                       'gaps_off', 'gaps_on')}, 'lost', v['lost'])
+        for a in v['added']:
+            print('  added', a)
 
 
 # --- shared -------------------------------------------------------------------------
@@ -635,6 +673,9 @@ def main(argv=None):
     s = sub.add_parser('strangers-replay')
     s.add_argument('out')
     s.add_argument('chunk', nargs='+')
+    s = sub.add_parser('devmix')
+    s.add_argument('out')
+    s.add_argument('mix', nargs='+', help='NAME,OFF_REPORT,ON_REPORT')
     s = sub.add_parser('shared')
     s.add_argument('clusters')
     s.add_argument('run_clusters')
@@ -643,7 +684,8 @@ def main(argv=None):
     s.add_argument('run', nargs='+')
     args = ap.parse_args(argv)
     {'select': cmd_select, 'plays': cmd_plays, 'strangers': cmd_strangers,
-     'strangers-replay': cmd_strangers_replay, 'shared': cmd_shared}[args.cmd](args)
+     'strangers-replay': cmd_strangers_replay, 'devmix': cmd_devmix,
+     'shared': cmd_shared}[args.cmd](args)
 
 
 if __name__ == '__main__':

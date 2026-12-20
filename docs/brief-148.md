@@ -158,10 +158,10 @@ any run):
   changed detection prints `Found`'s Debug with `overlapping: None`
   (only in a failing regression's diagnostic).
 
-- D4 (03:50). The session was paused by the usage limit from about
-  02:05 to 03:30; the registration came at 03:50 instead of 03:05. The
+- D4 (03:38). The session was paused by the usage limit from about
+  02:05 to 03:30; the registration came at 03:38 instead of 03:05. The
   orchestrating thread gave 10 threads and moved the end to 07:00.
-- D5 (03:50). Review 2 (Codex `gpt-6.2-sol`, high) of the registration,
+- D5 (03:38). Review 2 (Codex `gpt-6.2-sol`, high) of the registration,
   scorer and run scripts: the selection reproduced exactly. Taken: the
   shared scorer requires every result of 142's report once and an equal
   first grid; the shared runs hard-link 142's renders instead of a
@@ -171,11 +171,37 @@ any run):
   counts; the pair key of the plays' errors; N2's scope and the smoke
   runs stated in 0900; the run scripts' digests in
   `work/s148/registered.txt`.
-- D6 (03:50). Session 137's evidence of session 135's control chunks
+- D6 (03:38). Session 137's evidence of session 135's control chunks
   (c1-c6, all 3,000 recordings) is read as a secondary replay of V3 on
   every query (the orchestrating thread's suggestion); the primary is the
   product's own search of the selected 316 queries.
 
+- D7 (03:51). The strangers' bar failed (0903: 7 pairs of groups (d1)
+  and (d2) on 6 recordings named by the option and not by today's rule;
+  P names none from 242). By the session's file, the measurements of
+  step 3 after it stop: the shared panels' run was stopped after its
+  first index had started (its partial work directory removed) and
+  `devnas.sh` was replaced by a note (its registered digest is in
+  `work/s148/registered.txt`). Kept: 0712's plays (part 1, which gives
+  the pair's second number), the cost (independent of the threshold)
+  and both regressions (the identity proof).
+- D8 (03:51). `window_vote.py` gained `devmix` (part 4's comparison,
+  used on the 262-track identity runs only) and an optional `--plays`
+  for the strangers' score, after the registration; the numbers review
+  checks them.
+
 ## Running now
 
-Nothing yet.
+Since 03:38 (logs in `work/s148/logs/`, queue in `queue.log`; tmux
+`s148-q1`, `s148-q2`, `s148-q3`):
+
+- queue 1 (`work/s148/queue1.sh`): `plays.sh 6` (0712's panel, report
+  `work/s148/seen/reports/library-nas-dnb-peaks/variant-overlapping-windows/`),
+  then `devnas.sh` (skipped if queue 3 ran it) and `cost.sh`.
+- queue 2: `strangers.sh 4` (control, blend; reports under
+  `work/s148/strangers/`), then `shared.sh 4` (`work/s148/wv-*`).
+- queue 3: after queue 2, `devnas.sh` and `regress.sh` (both
+  regressions).
+- Done: identity at 262 tracks (`work/s148/identity-s148-a/summary.txt`,
+  9 of 9 identical); the secondary replay
+  (`work/s148/scoring/strangers-replay.json`).
