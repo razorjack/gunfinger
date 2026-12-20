@@ -2021,3 +2021,17 @@ and the wrong versions' hits on 10 s shared passages (299-360) overlap
 true 10 s plays' (median 306). Not worth a registered test of its own;
 register it beside `shifted` if the validation halves are released.
 
+## 2026-12-20: session 156, the window rule as decided
+
+The user's decision of 2026-12-20 carried out (brief 156): `identify
+--shifted-windows` and the values `two-windows` and `overlapping` left
+the product; `--window-rule shifted` stays, off by default (ADR 0028
+accepted, ADR 0027 superseded). The product's two-grid search and
+session 139's shared first pass left the tree and are held in
+`bba93940`; the harness keeps its window options for the committed
+experiments. `identify`'s standard output (JSON, tracklist and table)
+on the three development mixes is byte-identical to master's at 262 tracks and at NAS scale, off and with
+`shifted` (0970), and the harness reproduces 0906's and 0922's product
+checks (0971). Decisions queue item 1 now holds only what is open: the
+default, the validation halves and a two-window clause.
+

@@ -77,7 +77,11 @@ anything else:
    arms, registered; `scripts/analysis/relatives_by_placement.py`); session
    155's (`docs/brief-155.md`, `docs/session-155-checklist.md`, experiments
    0960-0962: two windows at a higher threshold, replayed from the
-   night's saved evidence, exploratory; `scripts/analysis/two_window_threshold.py`)
+   night's saved evidence, exploratory; `scripts/analysis/two_window_threshold.py`);
+   session 156's (`docs/brief-156.md`, `docs/session-156-checklist.md`,
+   experiments 0970-0971: the decision of 2026-12-20 carried out,
+   `--shifted-windows` and the product's other window rules removed and
+   held in `bba93940`, the harness's window options kept)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)

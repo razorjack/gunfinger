@@ -192,11 +192,13 @@ cut badly (ADR 0028; off by default). A track is confident with 240
 matching hits in 3 windows of 10 s, and a play of about 15-25 s reaches a
 third window only at some places; `shifted` also counts each match's hits
 in windows starting 5 s later and accepts 240 hits in 3 of those. It
-finds many of those plays and adds no measurable search time; a match
-the default rule calls confident stays confident. Plays of 10 s are
-still missed (none of 1,400 in a test).
-The JSON report records the rule in `search.confidence` and each
-segment's counts on both sets of windows in `overlapping`.
+finds many of those plays and adds no measurable search time (1.01
+times the search without it, decoding included, on one mix at NAS
+scale); a match the default rule calls confident stays confident. Plays
+of 10 s are still missed: it found none of 1,400 in a test. The JSON
+report records the rule in `search.confidence`; each segment keeps the
+first windows' `windows` and `hits`, and `overlapping` adds the counts
+on the shifted windows and on both sets together.
 
 `--format` (`-f`) also takes:
 

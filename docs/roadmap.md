@@ -91,6 +91,9 @@ Each session takes the first item it can do without a pending decision.
    perturbations measured: no confident answer changed; short plays'
    hits and speeds move far more than long ones'; the bounded fit for
    short chains only is not a candidate (0286).
+   *2026-12-20:* decided as `identify --window-rule shifted`, opt-in
+   (ADR 0028; session 156); the confirmation on the validation halves
+   waits for the user (queue item 1).
 6. **Two records for a flagged inverted file**, the user's idea of
    2026-10-31 (queue item 3): a harness pilot that scores the two forms
    apart and never sums or chains their evidence; as-ripped and repaired
@@ -763,8 +766,10 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
 
 ## Matching
 
-- **A minimum span instead of 3 windows.** *Blocked on the user
-  (decisions queue item 1); measured.* No variant meets the fair test's
+- **A minimum span instead of 3 windows.** *Decided 2026-12-20 as an
+  option: `identify --window-rule shifted` (ADR 0028, accepted, off by
+  default); the default and a two-window clause stay open (decisions
+  queue item 1).* No variant meets the fair test's
   F and the grid criterion together. On the grid, B(15) makes 800 of 960
   queries confident with 0 flips, against 693 with 30 today (0136-0142).
   Facts: on session 28's
@@ -812,7 +817,8 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   shifted` takes the second grid's decision on one search's hits (240
   hits in 3 windows of either grid): 175 wrong pairs on the shared
   panels against the second grid's 179, as many plays (778 and 2,897
-  against 776 and 2,894), nothing named on 3,000 absent recordings, no
+  against 776 and 2,894), nothing named beyond today's rule on 3,000
+  absent recordings, no
   measurable added search time; `two-windows` and `overlapping` find a
   quarter more of the fresh short plays but fail the shared-material bars; V3 at 200
   names files on 6 of 3,000 absent recordings. Recommended: `shifted`
@@ -832,6 +838,12 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   halves and finds 252 of 1,400 plays of 10 s (two windows at 240:
   1,134), but 380 is fitted and the wrong versions' hits overlap true
   10 s plays'; testable only on the validation halves (beside `shifted`) or a new panel of measured shared passages.
+  Session 156 (0970-0971): `--shifted-windows` (ADR 0027, superseded),
+  the product's values `two-windows` and `overlapping` and the shared
+  first pass for two grids left the product (held in `bba93940`); the
+  harness keeps its window options for the committed experiments.
+  Next: the validation halves for `shifted`, if the user releases them,
+  or a real mix with short plays the default misses.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed
