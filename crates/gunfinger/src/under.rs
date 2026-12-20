@@ -18,6 +18,7 @@ use std::time::Instant;
 
 use gunfinger_core::confidence::Confidence;
 use gunfinger_core::decode::{DecodeError, Decoder, Played};
+use gunfinger_core::gap_search::search_key_lock_over_gaps;
 use gunfinger_core::index::{AssetId, Index};
 use gunfinger_core::parallel;
 use gunfinger_core::peaks::Peak;
@@ -30,6 +31,7 @@ use gunfinger_core::speed::{self, Rung};
 use crate::catalog::Catalog;
 use crate::console::Console;
 use crate::export::{Entry, entries};
+use crate::playback::PlaybackChoice;
 use crate::report::{FoundPlay, Level, PASSAGE_GAP_SECONDS, Playback, Report, SharedWith};
 
 /// The step as a report's search settings record it.
@@ -41,12 +43,15 @@ pub fn design() -> String {
 }
 
 /// The plays found under the report's confident entries in `samples`, the
-/// audio the report was made from, in order of start time.
+/// audio the report was made from, in order of start time. What is left
+/// under each entry is searched with `playback` as the recording was; with
+/// `gaps`, key lock only where the turntable rungs find no confident play
+/// in it. Shared material is judged on every rung `playback` may search.
 pub fn find(
     report: &Report,
     catalog: &Catalog,
     samples: &[f32],
-    ladder: &[Rung],
+    playback: PlaybackChoice,
     jobs: usize,
     console: &Console,
 ) -> Vec<FoundPlay> {
@@ -65,7 +70,7 @@ pub fn find(
     let mut found = Vec::new();
     for (taken_out, left) in taken_out.iter().zip(residuals) {
         let plays = left.and_then(|left| match left {
-            Some(left) => under_entry(report, catalog, &left, taken_out, ladder, jobs),
+            Some(left) => under_entry(report, catalog, &left, taken_out, playback, jobs),
             None => Ok(Vec::new()),
         });
         match plays {
@@ -169,33 +174,48 @@ fn under_entry(
     catalog: &Catalog,
     left: &Left,
     taken_out: &TakenOut,
-    ladder: &[Rung],
+    playback: PlaybackChoice,
     jobs: usize,
 ) -> Result<Vec<FoundPlay>, String> {
     let profile = Profile::CURRENT;
     let offset = left.offset;
-    let detections = search_with(
-        &catalog.index,
-        &left.samples,
-        &profile,
-        ladder,
-        jobs,
-        catalog.matcher.options(),
-    );
+    let ladder = playback.rungs();
+    let dropped = |detection: &Detection| {
+        let path = &catalog.index.asset(detection.asset).path;
+        let start = offset + detection.start_seconds;
+        let end = offset + detection.end_seconds;
+        Dropped::of(path, start, end, taken_out, &report.plays).is_some()
+    };
+    let detections = match playback {
+        // What would be dropped covers no time, so that key lock is still
+        // searched where only the taken-out track's remains, or a track
+        // named there already, are confident.
+        PlaybackChoice::Gaps => search_key_lock_over_gaps(
+            &catalog.index,
+            &left.samples,
+            &profile,
+            jobs,
+            catalog.matcher.options(),
+            |detection| !dropped(detection),
+        ),
+        _ => search_with(
+            &catalog.index,
+            &left.samples,
+            &profile,
+            &ladder,
+            jobs,
+            catalog.matcher.options(),
+        ),
+    };
     let candidates: Vec<Detection> = detections
         .into_iter()
         .filter(|detection| detection.evidence.confidence() >= Confidence::Possible)
-        .filter(|detection| {
-            let path = &catalog.index.asset(detection.asset).path;
-            let start = offset + detection.start_seconds;
-            let end = offset + detection.end_seconds;
-            Dropped::of(path, start, end, taken_out, &report.plays).is_none()
-        })
+        .filter(|detection| !dropped(detection))
         .collect();
     if candidates.is_empty() {
         return Ok(Vec::new());
     }
-    let shared = SharedMaterial::new(catalog, &taken_out.play.asset, ladder, jobs)?;
+    let shared = SharedMaterial::new(catalog, &taken_out.play.asset, &ladder, jobs)?;
     let mut verdicts: BTreeMap<AssetId, bool> = BTreeMap::new();
     let kept: Vec<Detection> = candidates
         .into_iter()

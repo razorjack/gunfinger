@@ -8,6 +8,7 @@ use std::time::{Duration, UNIX_EPOCH};
 
 use gunfinger_core::confidence::Confidence;
 use gunfinger_core::decode::Excerpt;
+use gunfinger_core::gap_search;
 use gunfinger_core::hash;
 use gunfinger_core::plays::{self, SameAudio};
 use gunfinger_core::profile::Profile;
@@ -123,6 +124,11 @@ pub struct SearchSettings {
     /// it did not run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub second_grid: Option<String>,
+    /// How key lock was searched over the stretches the turntable search
+    /// left without a confident play (`identify --playback gaps`, ADR
+    /// 0028); absent for the other playbacks.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub key_lock_over_gaps: Option<String>,
 }
 
 impl SearchSettings {
@@ -135,6 +141,7 @@ impl SearchSettings {
             library_revision: library_revision.to_owned(),
             under: None,
             second_grid: None,
+            key_lock_over_gaps: None,
         }
     }
 
@@ -151,6 +158,15 @@ impl SearchSettings {
     pub fn with_second_grid(self) -> SearchSettings {
         SearchSettings {
             second_grid: Some(search::both_grids_design()),
+            ..self
+        }
+    }
+
+    /// The settings with key lock searched over the gaps of the turntable
+    /// search (`identify --playback gaps`, ADR 0028).
+    pub fn with_key_lock_over_gaps(self) -> SearchSettings {
+        SearchSettings {
+            key_lock_over_gaps: Some(gap_search::key_lock_over_gaps_design()),
             ..self
         }
     }
@@ -173,6 +189,8 @@ impl SearchSettings {
             Some("another setting of --under")
         } else if self.second_grid != other.second_grid {
             Some("another setting of --shifted-windows")
+        } else if self.key_lock_over_gaps != other.key_lock_over_gaps {
+            Some("another search of key lock over the gaps (--playback gaps)")
         } else {
             None
         }

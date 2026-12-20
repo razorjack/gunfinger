@@ -20,6 +20,7 @@ use crate::fullest;
 use crate::gap_search::{self, GapSearch};
 use crate::set_aside;
 use crate::stereo::{FrontEnd, QueryAudio};
+use gunfinger_core::gap_search::GapJoin;
 
 #[derive(clap::Args, Clone, Copy, PartialEq)]
 pub struct Matching {
@@ -92,6 +93,28 @@ pub struct Matching {
     /// ladder's tempos (`gap_search`, brief 84).
     #[arg(long, global = true)]
     pub gap_key_lock: bool,
+    /// With `--gap-rungs` or `--gap-key-lock`: how the detections over the
+    /// gaps join the first search's (`GapJoin`): `hits`, strongest first
+    /// by hits (session 84's join), or `confident-first`, confident
+    /// detections first (the join of `identify --playback gaps`, ADR 0028).
+    #[arg(long, global = true, value_enum, default_value_t = Join::Hits)]
+    pub gap_join: Join,
+}
+
+/// `--gap-join`'s values, one per `GapJoin`.
+#[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Join {
+    Hits,
+    ConfidentFirst,
+}
+
+impl Join {
+    fn gap_join(self) -> GapJoin {
+        match self {
+            Join::Hits => GapJoin::Hits,
+            Join::ConfidentFirst => GapJoin::ConfidentFirst,
+        }
+    }
 }
 
 /// `--second-pass-fit`'s values, one per `SecondPassFit`.
@@ -148,6 +171,7 @@ impl fmt::Debug for Matching {
             second_pass_fit,
             gap_rungs,
             gap_key_lock,
+            gap_join,
         } = self;
         let mut fields = formatter.debug_struct("Matching");
         fields
@@ -173,6 +197,9 @@ impl fmt::Debug for Matching {
         if *gap_key_lock {
             fields.field("gap_key_lock", gap_key_lock);
         }
+        if *gap_join != Join::Hits {
+            fields.field("gap_join", gap_join);
+        }
         fields.finish()
     }
 }
@@ -197,6 +224,11 @@ impl Matching {
         if self.set_aside_share == Some(SKIPPED_SHARE) {
             return Err(format!(
                 "--set-aside-share {SKIPPED_SHARE} is the default; leave the option out"
+            ));
+        }
+        if self.gap_join != Join::Hits && self.gap_search().is_off() {
+            return Err(String::from(
+                "--gap-join chooses how a search over the gaps joins: give --gap-rungs or --gap-key-lock",
             ));
         }
         if self.apart_in_speed == Some(SAME_SPEED_SHARE) {
@@ -256,6 +288,9 @@ impl Matching {
         }
         if self.gap_key_lock {
             parts.push(String::from("gap-key-lock"));
+        }
+        if self.gap_join != Join::Hits {
+            parts.push(self.gap_join.gap_join().name().to_owned());
         }
         (!parts.is_empty()).then(|| parts.join("-"))
     }
@@ -367,6 +402,7 @@ impl Matching {
         GapSearch {
             extra_rungs: self.gap_rungs,
             key_lock: self.gap_key_lock,
+            join: self.gap_join.gap_join(),
         }
     }
 
@@ -441,6 +477,7 @@ mod tests {
         second_pass_fit: Fit::ChainSpeed,
         gap_rungs: 0,
         gap_key_lock: false,
+        gap_join: Join::Hits,
     };
 
     #[test]
@@ -462,6 +499,29 @@ mod tests {
         assert!(!format!("{DEFAULT:?}").contains("gap"));
         assert!(format!("{rungs:?}").contains("gap_rungs: 2"));
         assert!(format!("{key_lock:?}").contains("gap_key_lock: true"));
+        assert!(!format!("{key_lock:?}").contains("gap_join"));
+    }
+
+    #[test]
+    fn the_join_of_identify_writes_its_own_reports_and_needs_a_search_over_the_gaps() {
+        let product = Matching {
+            gap_key_lock: true,
+            gap_join: Join::ConfidentFirst,
+            ..DEFAULT
+        };
+        let alone = Matching {
+            gap_join: Join::ConfidentFirst,
+            ..DEFAULT
+        };
+
+        assert_eq!(product.gap_search().join, GapJoin::ConfidentFirst);
+        assert_eq!(
+            product.name().as_deref(),
+            Some("gap-key-lock-confident-first")
+        );
+        assert!(format!("{product:?}").contains("gap_join: ConfidentFirst"));
+        assert!(product.check().is_ok());
+        assert!(alone.check().is_err());
     }
 
     #[test]

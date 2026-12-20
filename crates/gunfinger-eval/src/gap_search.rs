@@ -1,31 +1,21 @@
-//! A second-chance search over the gaps (brief 84), a harness variant
-//! that `identify` does not run: after the search of the ladder, the
-//! stretches of the query that no segment of a confident play covers
-//! (`gaps::uncovered`, ADR 0023) are searched again on other rungs only,
-//! and the detections of both searches pass the search's last suppression
-//! together (`search::joined`; with the default matcher ADR 0021's second
-//! suppression). Every detection keeps its own evidence and so meets the
-//! same confidence rule.
+//! A second-chance search over the gaps (brief 84), a harness variant:
+//! after the search of the ladder, the stretches of the query that no
+//! segment of a confident play covers (`gap_search::stretches` of the core,
+//! ADR 0023) are searched again on other rungs only, and the detections of
+//! both searches are joined (`GapJoin`: by hits through the search's last
+//! suppression, session 84's join, or confident detections first, the join
+//! of `identify --playback gaps`, ADR 0028). Every detection keeps its own
+//! evidence and so meets the same confidence rule.
 
-use gunfinger_core::confidence::Confidence;
-use gunfinger_core::gaps::uncovered;
+use gunfinger_core::gap_search::{GapJoin, over_gaps};
 use gunfinger_core::index::Index;
-use gunfinger_core::plays;
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{Detection, Options, WINDOW_SECONDS, joined, search_signal_with};
+use gunfinger_core::search::{Detection, Options, search_signal_with};
 use gunfinger_core::spectrogram::Signal;
 use gunfinger_core::speed::{
     Playback, Rung, key_lock_ladder, key_lock_ladder_with_extra_rungs, ladder,
     ladder_with_extra_rungs,
 };
-
-/// Shorter stretches are not searched again: they hold less than a window
-/// of their own, and a play needs 3 windows to be confident.
-pub const MIN_STRETCH_SECONDS: f64 = WINDOW_SECONDS;
-/// Each stretch is searched with this much of the covered audio on either
-/// side, so that a play that begins or ends under a found one keeps a
-/// window of its evidence there.
-pub const PADDING_SECONDS: f64 = WINDOW_SECONDS;
 
 /// What is searched over the gaps.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -35,6 +25,8 @@ pub struct GapSearch {
     pub extra_rungs: u32,
     /// The key-locked rungs at the tempos of the turntable ladder searched.
     pub key_lock: bool,
+    /// How the detections over the gaps join the first search's.
+    pub join: GapJoin,
 }
 
 impl GapSearch {
@@ -86,32 +78,6 @@ fn beyond(ladder: &[Rung], playback: Playback, count: u32) -> Vec<Rung> {
         .collect()
 }
 
-/// The stretches of a query of `seconds` that the search over the gaps
-/// covers, in order: each stretch at least `MIN_STRETCH_SECONDS` long that
-/// no segment of a confident play among `detections` covers, widened by
-/// `PADDING_SECONDS` either side within the query, overlapping ones merged.
-pub fn stretches(detections: &[Detection], seconds: f64) -> Vec<(f64, f64)> {
-    let covered: Vec<(f64, f64)> = plays::group(detections)
-        .iter()
-        .filter(|play| play.confidence() == Confidence::Confident)
-        .flat_map(|play| {
-            play.segments()
-                .iter()
-                .map(|segment| (segment.start_seconds, segment.end_seconds))
-        })
-        .collect();
-    let mut stretches: Vec<(f64, f64)> = Vec::new();
-    for (start, end) in uncovered(&covered, 0.0, seconds, MIN_STRETCH_SECONDS) {
-        let start = (start - PADDING_SECONDS).max(0.0);
-        let end = (end + PADDING_SECONDS).min(seconds);
-        match stretches.last_mut() {
-            Some(last) if start <= last.1 => last.1 = last.1.max(end),
-            _ => stretches.push((start, end)),
-        }
-    }
-    stretches
-}
-
 /// One search of a query: what the search over its gaps repeats.
 pub struct Search<'a> {
     pub index: &'a Index,
@@ -123,114 +89,46 @@ pub struct Search<'a> {
 
 impl GapSearch {
     /// `first`, the detections of `search` over `signal`, joined with those
-    /// of the stretches without a confident match searched on `rungs`; with
-    /// the search off, `first` as it is.
+    /// of the stretches without a confident match searched on `rungs`
+    /// (`over_gaps`); with the search off, `first` as it is.
     pub fn search(self, search: &Search, signal: Signal, first: Vec<Detection>) -> Vec<Detection> {
         if self.is_off() {
             return first;
         }
         let rungs = self.rungs(search.ladder);
-        let rate = f64::from(search.profile.sample_rate);
-        let stretches = stretches(&first, signal.len() as f64 / rate);
-        let mut detections = first;
-        for (start, end) in stretches {
-            let from = (start * rate).round() as usize;
-            let to = ((end * rate).round() as usize).min(signal.len());
-            let offset = from as f64 / rate;
-            let found = search_signal_with(
-                search.index,
-                signal.slice(from..to),
-                search.profile,
-                &rungs,
-                search.jobs,
-                search.options,
-            );
-            detections.extend(found.into_iter().map(|detection| Detection {
-                start_seconds: detection.start_seconds + offset,
-                end_seconds: detection.end_seconds + offset,
-                ..detection
-            }));
-        }
-        joined(detections, search.options)
+        over_gaps(
+            first,
+            signal.len(),
+            search.profile.sample_rate,
+            self.join,
+            search.options,
+            |range| {
+                search_signal_with(
+                    search.index,
+                    signal.slice(range),
+                    search.profile,
+                    &rungs,
+                    search.jobs,
+                    search.options,
+                )
+            },
+        )
+        .detections
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use gunfinger_core::confidence::{Evidence, Pass};
-    use gunfinger_core::index::AssetId;
     use gunfinger_core::search::Matcher;
-    use gunfinger_core::speed::SpeedRatio;
 
     use super::*;
-
-    fn detection(asset: u32, start_seconds: f64, end_seconds: f64, hits: u32) -> Detection {
-        Detection {
-            asset: AssetId(asset),
-            start_seconds,
-            end_seconds,
-            track_start_seconds: 0.0,
-            track_end_seconds: end_seconds - start_seconds,
-            speed: SpeedRatio(1.0),
-            playback: Playback::Turntable,
-            evidence: Evidence {
-                windows: 6,
-                hits,
-                pass: Pass::Fitted,
-                counted: None,
-            },
-        }
-    }
-
-    #[test]
-    fn the_stretches_without_a_confident_play_are_padded_and_merged() {
-        let detections = vec![
-            detection(1, 30.0, 100.0, 900),
-            detection(2, 105.0, 200.0, 900), // 5 s after the first: too short
-            detection(3, 230.0, 300.0, 900), // 30 s after the second
-            detection(4, 310.0, 400.0, 900), // 10 s after: just long enough
-            detection(5, 420.0, 500.0, 100), // possible: covers nothing
-            detection(6, 560.0, 575.0, 900), // 15 s: the padded stretches merge
-        ];
-
-        let stretches = stretches(&detections, 600.0);
-
-        assert_eq!(
-            stretches,
-            [(0.0, 40.0), (190.0, 240.0), (290.0, 320.0), (390.0, 600.0)]
-        );
-    }
-
-    #[test]
-    fn a_confident_play_covers_its_possible_segments_too() {
-        // One asset at one alignment: a confident segment and a possible
-        // one 30 s later make one play, so both cover their time.
-        let mut later = detection(1, 130.0, 200.0, 100);
-        later.track_start_seconds = 130.0;
-        later.track_end_seconds = 200.0;
-        let mut strong = detection(1, 0.0, 100.0, 900);
-        strong.track_end_seconds = 100.0;
-
-        let stretches = stretches(&[strong, later], 200.0);
-
-        assert_eq!(stretches, [(90.0, 140.0)]);
-    }
-
-    #[test]
-    fn a_query_without_a_confident_play_is_one_stretch() {
-        assert_eq!(
-            stretches(&[detection(1, 0.0, 30.0, 100)], 30.0),
-            [(0.0, 30.0)]
-        );
-        assert_eq!(stretches(&[], 8.0), Vec::<(f64, f64)>::new());
-    }
 
     #[test]
     fn extra_rungs_over_the_gaps_are_those_the_wider_ladder_adds() {
         let both: Vec<Rung> = ladder().into_iter().chain(key_lock_ladder()).collect();
         let gap = GapSearch {
             extra_rungs: 2,
-            key_lock: false,
+            ..GapSearch::default()
         };
 
         let rungs = gap.rungs(&both);
@@ -256,8 +154,8 @@ mod tests {
     #[test]
     fn key_lock_over_the_gaps_takes_the_turntable_ladders_tempos() {
         let gap = GapSearch {
-            extra_rungs: 0,
             key_lock: true,
+            ..GapSearch::default()
         };
 
         assert_eq!(gap.rungs(&ladder()), key_lock_ladder());
@@ -359,7 +257,7 @@ mod tests {
         let off = GapSearch::default().search(&search, Signal::Mono(&query), first.clone());
         let on = GapSearch {
             extra_rungs: 3,
-            key_lock: false,
+            ..GapSearch::default()
         }
         .search(&search, Signal::Mono(&query), first.clone());
 

@@ -3,6 +3,7 @@
 pub mod confidence;
 pub mod decode;
 pub mod engine;
+pub mod gap_search;
 pub mod gaps;
 pub mod hash;
 pub mod index;
