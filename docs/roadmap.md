@@ -1366,6 +1366,13 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   named on the absent arm by any arm. Next: block 3 and a large absent
   arm for the window condition's protection; the set-aside and
   `--under` need their own material.
+  *Session 150:* the paper's first draft (`docs/publication/paper/`):
+  claims table (16 ready, 5 need an experiment, 4 dropped), the draft
+  for an ISMIR full paper, open questions, every number checked against
+  its source and the bundle. Next: a fresh registered test of the
+  one-search rules on short shared passages and a large absent panel;
+  real mixes with short plays (the user); session 137's fresh panel in
+  the bundle.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds
