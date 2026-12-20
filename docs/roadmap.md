@@ -1327,6 +1327,19 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   R at k +21 2,672. Next: session 143's bundle format for these plays
   (notes "Session 141"); the same test on the kept half only with the
   user's decision.
+  *Session 145 (0870-0874):* both engines on the two development mixes
+  (B1, T10). At a public index of their 37 source files, L, L+shift,
+  L+under, R and P2 all name the same 31 of 33 positions in the
+  tracklists' order with no wrong name; B1 #7 and T10 #16 are missed by
+  all (whether the pages' files are the versions played is for
+  listening).
+  With the NAS collection around: nothing lost, gained or named from
+  the collection. Detected spans of 46 to 387 s, none under 30 s by the
+  ladder; T10 runs 0.9-6.5% fast but for one play, B1 mostly at the
+  file's speed (0872). Proposed times
+  (unchecked) in `docs/experiments/data/0870-*-proposed-times.tsv`.
+  Next: the user's check by ear of the proposals (about 3-5 h, 0874),
+  then the kept mixes' registered test.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds

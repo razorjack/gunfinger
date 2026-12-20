@@ -257,4 +257,9 @@ anything else:
    `docs/session-141-checklist.md`, experiments 0850 and up;
    `scripts/analysis/unmixdb_window_plays.py`, `unmixdb_window_score.py`
    and `unmixdb_transfer.py`; the recipe
-   `docs/publication/unmixdb-window-test.md`)
+   `docs/publication/unmixdb-window-test.md`). Session 145 searched
+   the two development mixes with both engines, at a public index and with
+   the collection around it (`docs/brief-145.md`,
+   `docs/session-145-checklist.md`, experiments 0870-0874, the proposed
+   times `docs/experiments/data/0870-*-proposed-times.tsv`,
+   `scripts/analysis/public_mixes.py`; scratch data in `work/s145/`)
