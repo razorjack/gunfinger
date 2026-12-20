@@ -133,6 +133,19 @@ external review (`docs/research/2026-11-05-external-review.md`).
   a shared passage. Missing before a default could change: ADR 0027's
   list (validation halves, 0783's NAS panel, real mixes, NAS-scale
   repeats, both regressions with the option on).
+- **Public data (session 141, 0850-0854, registered in 0850).** On 702
+  plays of 15-25 s generated from UnmixDB's open half (117 public
+  recordings; anyone can regenerate them bit for bit), the second grid
+  finds 559 against today's rule's 463 (+13.7 points [+11.1, +16.2]),
+  69% of today's misses pass at another start of the grid when their
+  saved hits are replayed, and nothing
+  is named when the played recording is absent. V3 at 200 (windows
+  every 5 s on one search, 0790's alternative) finds 647, 12.5 points
+  more than the second grid, almost all at 15 s; its threshold was
+  matched on the private collection, and UnmixDB cannot measure
+  related versions, so this is a reading at transferred thresholds.
+  Nothing to decide from it alone; it bears on 0790's registered
+  reading.
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 

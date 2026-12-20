@@ -134,3 +134,19 @@ FFmpeg is 9.0.3 on this machine (common.md says 9.0.2).
   be built once for each of 702 queries. Either is more harness work
   than the session file allows before steps 1-4 are written up; session
   145 measures the collection around public tracks on two real mixes.
+- **Search done** (00:52): six runs, exit 0 (present 6:06, folds
+  0:55-1:11 at 6 jobs; indicative). Scored once by `work/s141/score.sh`
+  (10 min); 0851, 0852 written from it.
+- **D11** (01:00, the orchestrating thread). After the scored run the
+  night branch (`3dea1336`, with session 143's evidence schema) was
+  merged: conflicts in `mixes.rs` (session 142's `--ladder-second-grid`
+  recording kept after D1's search), `harness.rs` and CLAUDE.md, both
+  sides kept; the merged tree builds. The export of the 702 plays in
+  `gunfinger-evidence/1` was asked if it costs under about 30 minutes;
+  it needs an exporter and a table check inside session 143's
+  `evidence_bundle.py` (new panel and run values, both arms and grids,
+  V3, W2 and Z20 in its replay), more than that with a review, so the
+  notes ("Session 141") say what it needs instead.
+- **D12** (01:05). The numbers review (Codex `gpt-6.2-sol`, high)
+  checks 0851-0854 against the outputs; clippy and the tests of
+  `gunfinger-eval` run at 4 threads beside it.

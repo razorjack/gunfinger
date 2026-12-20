@@ -101,11 +101,11 @@ was session 141's (commit `7eea7db` or later).
 ## The scores
 
 ```sh
-python3 -I scripts/analysis/unmixdb_window_score.py --plays Q/plays.json \
+python3 -I scripts/analysis/unmixdb_window_score.py score.json --plays Q/plays.json \
   --present R/present/evidence.jsonl \
   --present-report R/present/reports/external-mixes-truth-present.json \
   --held-out R/fold-0/evidence.jsonl R/fold-1/evidence.jsonl R/fold-2/evidence.jsonl \
-    R/fold-3/evidence.jsonl R/fold-4/evidence.jsonl score.json
+    R/fold-3/evidence.jsonl R/fold-4/evidence.jsonl
 ```
 
 Expected (experiments 0851 and 0852), plays found of 702 (any overlap,
@@ -116,8 +116,9 @@ today's rule L at 240 463 (15 s cut 53, faded 20; 20 s 103 and 67;
 readings: L+S - L +13.68 points [+11.11, +16.24]; L+S - V3 at 200
 -12.54 [-14.39, -10.54]; placement's share of L's 239 misses 0.690
 [0.589, 0.796]. On the held-out arm no file is named under any rule.
-The scorer checks that the report's first grid equals the evidence and
-that every replayed detection reproduces its search.
+The scorer checks that the report's detections (file, hits and windows,
+in order) and its confident plays agree with the evidence's first grid,
+and that every replayed detection reproduces its search.
 
 ## Threshold transfer on UnmixDB's own mixes
 

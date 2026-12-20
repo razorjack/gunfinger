@@ -1754,3 +1754,17 @@ no confident answer flips when unrelated files are added or removed,
 with or without the option (0833). By the rule fixed beforehand the
 recommendation for decisions queue item 1 is to merge the option,
 off by default (0834; ADR 0027 updated). Seen material only.
+
+## 2026-12-20: session 141, the window effect on plays anyone can regenerate (UnmixDB)
+
+Publication session on the branch `s141-public-window-test`. 702 plays
+of 15-25 s generated from UnmixDB's open half (117 public recordings),
+regenerated bit for bit from the public archives (0854; recipe
+`docs/publication/unmixdb-window-test.md`). Registered in 0850 with
+session 137's rules: the second grid finds 559 against today's rule's
+463 (+13.7 points [+11.1, +16.2]); replayed on their saved hits, 69%
+of today's misses pass at another start of the grid; windows every 5 s at 200 hits (V3) find 647;
+with the played recording held out nothing is named (0851, 0852).
+0705's mixes at 0741's thresholds, as transfer: the ladder at 131 and R
+level, R at k +21 ahead by 8.6 points (0853).
+

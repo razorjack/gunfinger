@@ -7,10 +7,10 @@
 - [x] Generator, scorer, tests
 - [x] Libraries and stores (present, 5 folds); smoke test on seen UnmixDB mixes
 - [x] Review 1 (Codex `gpt-6.2-sol`, high); fixes
-- [ ] Registration 0850 committed before any generated query is searched
-- [ ] Search (present and held out), scoring; 0851, 0852
-- [ ] 0705 by effect at 0741's points (0853)
-- [ ] Recipe `docs/publication/unmixdb-window-test.md`; clean regeneration compared (0854)
-- [ ] Step 5 (if time allows)
+- [x] Registration 0850 committed before any generated query is searched
+- [x] Search (present and held out), scoring; 0851, 0852
+- [x] 0705 by effect at 0741's points (0853)
+- [x] Recipe `docs/publication/unmixdb-window-test.md`; clean regeneration compared (0854)
+- [x] Step 5 skipped (D10); the bundle export described in the notes (D11)
 - [ ] Numbers review; roadmap, notes "Session 141", status, CLAUDE.md item 18
 - [ ] fmt, clippy, tests of gunfinger-eval; commit; WORK-DONE

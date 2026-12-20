@@ -1304,6 +1304,18 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   kept. Next: start and end times by ear (estimate 11-22 h per listener
   for all five), a copy of Toucan 2017, and the rights questions of
   0821 before more than times, decisions and links is published.
+  *Session 141 (0850-0854):* the window effect on 702 plays of 15-25 s
+  generated from the open half's excerpts (117 targets, 24 unplayed
+  surroundings; `unmixdb_window_plays.py`, regenerated bit for bit;
+  recipe `docs/publication/unmixdb-window-test.md`). Registered in
+  0850 with 0790's rules: the second grid 559 against 463 of 702
+  (+13.7 points [+11.1, +16.2]), placement 69% [59, 80] of today's
+  misses, V3 at 200 647 (-12.5 for the grid), nothing named with the
+  target held out. 0705 at 0741's points (threshold transfer): the
+  ladder at 131 2,809 against R 2,795; the ladder at 240 2,368 against
+  R at k +21 2,672. Next: session 143's bundle format for these plays
+  (notes "Session 141"); the same test on the kept half only with the
+  user's decision.
   `seconds` on generated mixes and scans: 94.2% and 86.8-90.7% (0139).
 - **The printed tracklist.** *Measured and undecided (ours, with an
   ADR).* Grouping and printing lose nothing the search finds
