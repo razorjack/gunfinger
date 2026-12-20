@@ -262,4 +262,9 @@ anything else:
    the collection around it (`docs/brief-145.md`,
    `docs/session-145-checklist.md`, experiments 0870-0874, the proposed
    times `docs/experiments/data/0870-*-proposed-times.tsv`,
-   `scripts/analysis/public_mixes.py`; scratch data in `work/s145/`)
+   `scripts/analysis/public_mixes.py`; scratch data in `work/s145/`). Session 146 measured what each part of the
+   ladder buys by taking it away, on new recordings at an equal count of
+   related versions (`docs/brief-146.md`,
+   `docs/session-146-checklist.md`, experiments 0890-0893;
+   `--ladder original`, `--first-pass-only`,
+   `scripts/analysis/ladder_ablation.py`; data in `work/s146/`)

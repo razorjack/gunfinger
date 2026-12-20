@@ -168,6 +168,7 @@ that holds it.
 - "Session 147" (2026-12-20): figure data for the website from the engines' own code on public audio (a CC BY excerpt under 52 renders, two generated plays at 20 phases, the risk curves with intervals), formats, sizes and previews. `this file`
 - "Session 141" (2026-12-20): the window effect on 702 plays generated from UnmixDB's open half, regenerated bit for bit; the second grid +13.7 points, placement 69% of today's misses in the replay, V3 at 200 ahead by 12.5, nothing named with the target held out; 0705 at 0741's points. `this file`
 - "Session 145" (2026-12-20): both engines on the two development public mixes: 31 of 33 positions found in order by every system at a public index, none lost and no collection file named with the NAS collection around; what the mixes contain; proposed times, unchecked. `this file`
+- "Session 146" (2026-12-20): the ladder's ablation on 120 new recordings: speed search and key lock each lose whole conditions, the second pass 2.7 points (pitch ride, blend) at no measurable CPU, the 3-window condition costs 69 of 120 plays of 15 s and protects nothing measurable at an equal count of related versions. `this file`
 
 ## Session 70
 
@@ -8475,3 +8476,79 @@ Times are indicative (shared machine).
    index of corpus plus collection in a scratch work directory would
    most likely load faster (not measured), but it writes a private
    derived file, which this session avoided.
+
+## Session 146
+
+2026-12-20, night, unattended; branch `s146-ladder-ablation` from
+`night-2026-12-19` (`e64e1ced`). Brief `docs/brief-146.md` (D1-D14),
+checklist `docs/session-146-checklist.md`. Experiments 0890
+(registration, commit `298cf571`), 0891 (plays found), 0892 (wrong
+names, CPU), 0893 (against the adopting experiments). Reviews: Codex
+`gpt-6.2-sol` (high) of the harness options, the scorer and the
+registration (D8); the numbers review of 0891-0893, same model.
+Everything stopped from about 02:05 to 03:30 (the usage limit; D9).
+
+### State
+
+- **Builds.** `work/bin/s146-a/gunfinger-eval` (SHA-256 `8ae66eef...`),
+  built at the registration's code; the commit after it changes only
+  two tests' initialisers. Harness only: `--ladder original` (the
+  turntable rung at speed 1.000 alone; the report records its rungs)
+  and `--first-pass-only` (the default without its second pass: same
+  index view, links and set-aside, judged at `Pass::Ladder`'s 200 in 3).
+  The panel report now records the matcher's rule (`matching.rule()`,
+  unchanged for the default) and the rungs when `--ladder` is not
+  `both`. No store, saved index or cluster file was written. Defaults
+  unchanged; fmt, clippy and the 622 tests of `gunfinger-eval` green.
+- **Ledger.** `work/s146/ledger/` (session 109's `query_ledger.py
+  ledger`, 9,088 clusters with session 137's panels). The panels
+  `work/s146/panels/s146-seed-2460-b{1,2,3}-*.json` expose 180 present
+  and 120 absent clusters (blocks 1-2 searched, block 3 drawn and
+  rendered but never searched; all 300 count as exposed) and 40 seen
+  relatives. The pilot `work/s146/pilot/panels/` uses seen clusters only.
+- **Data.** Reports in `work/s146/runs/<arm>/`, the default's evidence
+  `work/s146/runs/default/evidence-*.jsonl`, renders
+  `work/s146/runs/renders/` (1.5 GB, kept for the merging session to
+  delete or reuse), calibration `work/s146/calibration.json`, score
+  `work/s146/score.json`, the alternating series `work/s146/timing/`.
+
+### Findings no experiment holds
+
+- On the shared panels' development halves the window condition makes
+  no difference to related versions named: hits alone at 241 names 105,
+  the default at 240 names 105 (0890's calibration).
+- The default's runs ran about 1.6 times slower than the pilot under
+  the night's load (51-60 min a block at 5 jobs).
+
+### Questions for the user
+
+1. The default's 14 group (d) pairs on the seen relatives (0892), most
+   of them relatives by session 86's measured passages and several
+   probably other copies of one recording: The New Nexus - Temperature
+   Rising (two files); Ram Trilogy - Titan (two rips); Reverb - Juice
+   (two folders); Militia - Brainwash (two files); Facs & Scythe -
+   Cloned You (opus and m4a); Gremlinz & Aspect - Kilo VIP against two
+   files of Kilo; Concord Dawn - Morning Light against its ChaseR
+   Bootleg; Dose, Menace & Trei - Valium Express against its VIP;
+   Rregula - Eyes Turn Black against its remaster; Serum - Look Sharp
+   against its VIP; Aphrodite - All Over Me (radio edit against the
+   white label); E-Z Rollers - Science Funktion (two files); E-Z
+   Rollers - Walk This Land (full length against the edit). Which are
+   the same recording, which related versions?
+2. Whether the publication's ablation should add the set-aside of
+   common hashes (an option that empties the cut) and real double drops
+   for `--under` (0893).
+
+### Handoff
+
+1. Block 3 (`work/s146/block.sh 3 5`, about 70 min at 5 jobs and
+   one NAS slot) would raise the present arm to 180 recordings; its
+   renders exist. Score with `work/s146/score.sh 1 2 3`; that is a new
+   reading, not the registered one.
+2. The absent arm (80 recordings) is too small to show any rule's
+   protection: no arm names anything there. A test of the window
+   condition's protection needs session 135's style of absent panel
+   (thousands of recordings) under hits alone at 241.
+3. The ladder's cost by part: key lock 1.75 times the turntable ladder,
+   second pass nothing measurable, the second grid 1.80 times (0812).
+

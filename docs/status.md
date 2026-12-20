@@ -1819,3 +1819,20 @@ a median overlap of successive detected spans of about 15 s. Proposed times, unc
 `scripts/analysis/public_mixes.py`; brief `docs/brief-145.md`; notes
 "Session 145".
 
+## 2026-12-20: session 146, what each part of the ladder buys
+
+The ladder's parts taken away one at a time from the final system, on
+120 recordings new to the query ledger under 14 generated conditions,
+with the rules that change scale matched at the default's count of
+related versions on the development panels (registered in 0890). One
+rung at speed 1.000 loses every play 2% or more off it; the turntable
+ladder alone loses 341 of 358 key-locked plays; without the second pass
+2.7 points [2.0, 3.5] are lost, under the pitch ride and in blends, at
+no measurable CPU (0891, 0892). Hits alone at 241 finds 69 more plays of
+15 s and names nothing more on the absent arm; windows every 5 s and the
+second grid recover the same plays (0891). Against the adopting
+experiments (0893): agreement for the speed search, key lock and the
+second grid; the window condition is a cost here, not a protection.
+`scripts/analysis/ladder_ablation.py`; brief `docs/brief-146.md`; notes
+"Session 146".
+
