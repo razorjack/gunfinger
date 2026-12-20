@@ -8779,12 +8779,12 @@ crate; build `work/bin/s151-a/` is the base's code.
   was searched). On 3,000 absent recordings new to the ledger (3,000
   control excerpts, 996 blends), recordings on which a file of group
   (c), (d1) or (d2) is named beyond today's rule: second search 2 (95%
-  bound 0.21%), `shifted` 0 (0.10%), two windows 0, overlapping at 200
+  bound 0.21%), `shifted` 0 (0.10%), two windows 0 (0.10%), overlapping at 200
   3 (0.26%; one (d2), 9 hits over), overlapping at 242 1 (a remaster,
   243 distinct hits). Reading S (shifted no more than the second
   search) holds; reading O (overlapping at 200 more than the second
   search) holds by 3 against 2. Blends: only overlapping at 200 names a
-  group file (2 blends, a second copy of SUV - Parklands). Product
+  group file (2 blends containing SUV - Parklands name a second copy of it). Product
   check (0922): 217 queries, identical first grids, no file differs,
   every rule's confident files agree. Outcome for item 1 and the paper
   in 0923.
@@ -8808,16 +8808,18 @@ crate; build `work/bin/s151-a/` is the base's code.
   `docs/experiments/data/0920-run-scripts/`.
 - **For listening** (an agent's reading of names; none heard): Liftin
   Spirits - Cup A Cha as UFO (Ray Keith) - Untitled (Volume 4 - B side)
-  (overlapping at 200 only); Kryptic Minds - The Truth as a label upload
-  of The Truth and as its 2021 remaster; Andy Skopes - Jah Jah Man VIP as
+  (overlapping at 200 only); Kryptic Minds - The Truth as another channel's
+  upload of The Truth (its name carries the label's catalogue name) and
+  as its 2021 remaster; Andy Skopes - Jah Jah Man VIP as
   Jah Jah Man; Bug Kann - Made In Two Minutes (New Class A Remix) as the
   New Class A Edit (second search only); SUV - Parklands as a second
-  copy; Loxy & Resound - The Story as Storyboard; Trust feat. Mental
+  copy (on control, and on the blends of Ricky Force - Make Ya Move with
+  SUV and of SUV with Isotop & Kaiza - The Kernel); Loxy & Resound - The Story as Storyboard; Trust feat. Mental
   Sharp - P.H.I.L.L.Y (VIP) as the original; Audio & Illusive - Vader as
   another copy; Dom & Roland - The Storm as its remix.
 - **Reviews.** Codex `gpt-6.2-sol` (high): review 1 of the registration
   and scorer (all findings taken, brief D6) and the numbers review of
-  0920-0923 before the final commit (brief D7).
+  0920-0923 before the final commit (all findings taken, brief D7).
 - **Handoff.** Not done: a shared-passage panel on new related pairs; a
   present arm (plays) registered for `shifted`; the validation halves
   (the user's release). Claims B2, B3 and N2 and open questions 1 and 8

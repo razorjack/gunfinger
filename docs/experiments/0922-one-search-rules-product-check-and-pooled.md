@@ -15,6 +15,6 @@
 | overlapping, 200 | 6 / 3 / 9 [0.26%] | 18 |
 | overlapping, 242 or today | 0 / 1 / 1 [0.079%] | 10 |
 
-Pooling a seen and a registered panel gives a larger count, not a registered test; the bound on both is the exact one-sided 95% Clopper-Pearson bound over 6,000 recordings.
+Pooling a seen and a registered panel gives a larger count, not a registered test, and is descriptive only: overlapping at 242's threshold was chosen on session 135's panel; the bound on both is the exact one-sided 95% Clopper-Pearson bound over 6,000 recordings.
 
-**Limits.** The sample of (1) holds every query with a group file at 150 or more and 200 random others, not all 3,996; times are from a shared machine (the product run: 4.0 s of search per query at 18 jobs against 9.4 s in 0921's runs at 9 jobs, indicative only). 30 s excerpts, not plays.
+**Limits.** The sample of (1) holds every query with a group file at 150 or more and 200 random others, not all 3,996; times are from a shared machine (the product run: 4.0 s of search per query at 18 jobs against 9.3 s in 0921's runs at 9 jobs, weighted by queries; indicative only). 30 s excerpts, not plays.

@@ -114,7 +114,8 @@ Your final message: the panel as registered and as run, the table per rule (unre
   review 1, `fresh_strangers.py cutoff` derives K once from the run log's
   `end` lines and writes `work/s151/K`, which the score and the product
   check both read.
-- **D6. Review 1 (Codex `gpt-6.2-sol`, high, 06:13-06:22), all findings
+- **D6. Review 1 (Codex `gpt-6.2-sol`, high, about 06:08-06:11, before the
+  registration commit at 06:12), all findings
   taken:** the product check's report path (`variant-shifted-240/`);
   clamped candidates settled from the first grid's counts and every
   unsettled one listed; K derived from the log, not given by hand, and the
@@ -137,8 +138,15 @@ Your final message: the panel as registered and as run, the table per rule (unre
   06:50-06:52 (holds). The pooled reading of both absent panels (0922)
   is secondary and labelled as mixing seen and registered material.
   The time saved (the panel finished 85 minutes before the cutoff) was
-  not spent on an unregistered arm. Numbers review by Codex
-  `gpt-6.2-sol` (high) before the final commit.
+  not spent on an unregistered arm. Numbers review (review 2) by
+  Codex `gpt-6.2-sol` (high) before the final commit, all findings taken:
+  S and O stated as observed counts on this panel (bounds limit each
+  rate, not the difference); the -9 margin named as that of the strongest
+  (d2) file today's rule does not name; open question 1 limited to the
+  six settings scored; files, recordings and queries kept apart (217
+  queries, 156 control and 61 blend); bounds beside every zero; the
+  blends' beatmatching (74 fallbacks) and the listening names corrected;
+  9.3 s weighted by queries; the load's source.
 
 ## Running now
 

@@ -13,5 +13,5 @@
 - [x] ADR 0028 and 0027 "What is missing", decisions queue item 1
 - [x] claims B2, B3, N2; draft numbers and the exploratory sentence; open questions 1 and 8
 - [x] CLAUDE.md item 10, notes, status, roadmap, ledger exposure named
-- [ ] Numbers review; fmt/clippy/tests of changed crates (none changed); Python tests
-- [ ] Renders deleted; WORK-DONE
+- [x] Numbers review; fmt/clippy/tests of changed crates (none changed); Python tests
+- [x] Renders deleted; WORK-DONE

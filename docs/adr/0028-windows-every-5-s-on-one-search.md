@@ -101,7 +101,10 @@ Session 151 (0920-0923) registered `shifted` on a fresh NAS panel of
 absent recordings: on 3,000 recordings new to the ledger it names no
 file of another recording beyond today's rule (95% bound 0.10% of
 recordings; the second search names 2), and `--window-rule
-shifted-240` decides as the replay on 217 of them (0922). Overlapping
+shifted-240` decides as the replay on 217 queries drawn from them
+(156 control excerpts, 61 blends; 0922). An observed count on one
+panel: it bounds `shifted`'s rate, not its difference from the second
+search. Overlapping
 windows at 242 name one file beyond today's rule there, a remaster of
 the played track. What follows is unchanged by it except that the
 fresh panel's absent arm now exists; its present arm (plays) and every

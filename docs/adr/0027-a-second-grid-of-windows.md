@@ -192,7 +192,8 @@ tracks); then both regressions with the option on and off, and the
 user's decision. Session 151 (0921) measured the second grid's risk on
 3,000 new absent recordings: it names a file of another recording
 beyond today's rule on 2 (a remaster and an edit of the played
-tracks, by name), where ADR 0028's `shifted` names none.
+tracks, by name), where ADR 0028's `shifted` names none (95% bound
+0.10% of recordings).
 
 ## Trying it
 
