@@ -15,9 +15,7 @@ use gunfinger_core::confidence::WindowRule;
 use gunfinger_core::decode::{Audio, Excerpt, decode};
 use gunfinger_core::gap_search::search_key_lock_over_gaps_with_progress;
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{
-    Matcher, Options, search_both_grids_with_progress, search_with_progress,
-};
+use gunfinger_core::search::{Matcher, Options, search_with_progress};
 use gunfinger_core::timecode::format_timecode;
 use miette::{IntoDiagnostic, WrapErr, miette};
 
@@ -44,10 +42,6 @@ pub struct Request<'a> {
     /// Search under each confident track once its audio is taken out
     /// (`--under`, ADR 0025).
     pub under: bool,
-    /// Search again with the windows shifted by half a window and add the
-    /// plays only that search makes confident (`--shifted-windows`, ADR
-    /// 0027).
-    pub shifted_windows: bool,
     /// Level the evidence by a rule of one search that relaxes its 3
     /// windows (`--window-rule`, ADR 0028).
     pub window_rule: Option<WindowRule>,
@@ -159,11 +153,6 @@ fn plan(
         let settings = match request.window_rule {
             Some(rule) => settings.with_window_rule(rule),
             None => settings,
-        };
-        let settings = if request.shifted_windows {
-            settings.with_second_grid()
-        } else {
-            settings
         };
         Some(if request.playback == PlaybackChoice::Gaps {
             settings.with_key_lock_over_gaps()
@@ -379,21 +368,10 @@ fn identify(
             &profile,
             request.jobs,
             options,
-            request.shifted_windows,
             progress,
         );
         key_lock_over = Some(over.stretches);
         over.detections
-    } else if request.shifted_windows {
-        search_both_grids_with_progress(
-            &catalog.index,
-            &audio.samples,
-            &profile,
-            &ladder,
-            request.jobs,
-            options,
-            progress,
-        )
     } else {
         search_with_progress(
             &catalog.index,
@@ -432,9 +410,6 @@ fn identify(
         &detections,
     );
     report.query.source = Some(source);
-    if request.shifted_windows {
-        report.search = report.search.take().map(SearchSettings::with_second_grid);
-    }
     if request.playback == PlaybackChoice::Gaps {
         report.search = report
             .search
@@ -526,7 +501,6 @@ mod tests {
             save_dir: None,
             again: false,
             under: false,
-            shifted_windows: false,
             window_rule: None,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,
@@ -581,7 +555,6 @@ mod tests {
             save_dir: None,
             again: false,
             under: false,
-            shifted_windows: false,
             window_rule: None,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,

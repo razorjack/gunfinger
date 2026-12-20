@@ -304,8 +304,8 @@ fn front_partition(postings: &[Posting], end: usize) -> usize {
 const BLOCK_WINDOWS: u32 = 12;
 
 /// The distinct lines of every rung (`distinct`), sorted by asset and
-/// window, on each grid of `shifts`. `progress` gets the parts of the
-/// search finished and their number after each.
+/// window. `progress` gets the parts of the search finished and their
+/// number after each.
 ///
 /// The query is searched a block of windows at a time on every rung, each
 /// block and rung a job for the next free worker thread. Once every rung
@@ -317,19 +317,16 @@ const BLOCK_WINDOWS: u32 = 12;
 ///
 /// An anchor at query frame `f` lies in window `(f + shift) / W`, `W`
 /// frames each (`Grid::shift_frames`): with a shift of 0 the first
-/// window starts at the query's start. The grids share each block's
-/// analysis, pair hashes and posting lists (ADR 0027, "Cost"); each grid
-/// keeps its own windows' hits, so each grid's lines are those of
-/// searching it alone.
-pub(super) fn on_ladder<const GRIDS: usize>(
+/// window starts at the query's start.
+pub(super) fn on_ladder(
     index: &Index,
     query: Query,
     profile: &Profile,
     ladder: &[Rung],
     jobs: usize,
-    shifts: [f64; GRIDS],
+    shift: f64,
     progress: impl Fn(usize, usize) + Sync,
-) -> [Vec<Line>; GRIDS] {
+) -> Vec<Line> {
     in_blocks(
         index,
         query,
@@ -337,35 +334,29 @@ pub(super) fn on_ladder<const GRIDS: usize>(
         ladder,
         jobs,
         BLOCK_WINDOWS,
-        shifts,
+        shift,
         progress,
     )
 }
 
 #[allow(clippy::too_many_arguments)]
-fn in_blocks<const GRIDS: usize>(
+fn in_blocks(
     index: &Index,
     query: Query,
     profile: &Profile,
     ladder: &[Rung],
     jobs: usize,
     block_windows: u32,
-    shifts: [f64; GRIDS],
+    shift: f64,
     progress: impl Fn(usize, usize) + Sync,
-) -> [Vec<Line>; GRIDS] {
-    // The grid with the most windows sets the blocks; the last block takes
-    // every window left on each grid.
-    let windows = shifts
-        .iter()
-        .map(|shift| ((query.frames(profile) + shift) / profile.frames(WINDOW_SECONDS)) as u32 + 1)
-        .max()
-        .unwrap_or(0);
+) -> Vec<Line> {
+    let windows = ((query.frames(profile) + shift) / profile.frames(WINDOW_SECONDS)) as u32 + 1;
     let blocks = windows.div_ceil(block_windows);
     let groups = rung_groups(ladder, profile);
     let work: Vec<_> = (0..blocks)
         .flat_map(|block| groups.iter().cloned().map(move |rungs| (block, rungs)))
         .collect();
-    let unmerged: Vec<Mutex<Unmerged<GRIDS>>> = (0..blocks)
+    let unmerged: Vec<Mutex<Unmerged>> = (0..blocks)
         .map(|_| {
             Mutex::new(Unmerged {
                 rungs: vec![None; ladder.len()],
@@ -373,13 +364,13 @@ fn in_blocks<const GRIDS: usize>(
             })
         })
         .collect();
-    let merged: Mutex<[Vec<Line>; GRIDS]> = Mutex::new(std::array::from_fn(|_| Vec::new()));
+    let merged = Mutex::new(Vec::new());
     let finished = AtomicUsize::new(0);
     let assets = index.assets().len();
     map_in_order_with(
         &work,
         jobs,
-        || std::array::from_fn(|_| WindowHits::new(assets)),
+        || WindowHits::new(assets),
         |hits, (block, rungs)| {
             let first = block * block_windows;
             let mut cached = KeyLockPeaks::default();
@@ -396,7 +387,7 @@ fn in_blocks<const GRIDS: usize>(
                     profile,
                     ladder[rung],
                     first..end,
-                    shifts,
+                    shift,
                     hits,
                     &mut cached,
                 );
@@ -407,11 +398,12 @@ fn in_blocks<const GRIDS: usize>(
                     (block.missing == 0).then(|| mem::take(&mut block.rungs))
                 };
                 if let Some(rungs) = complete {
-                    let kept = merged_rungs(rungs);
-                    let mut merged = lock(&merged);
-                    for (merged, kept) in merged.iter_mut().zip(kept) {
-                        merged.extend(kept);
+                    let mut lines = Vec::with_capacity(rungs.iter().flatten().map(Vec::len).sum());
+                    for rung in rungs.into_iter().flatten() {
+                        lines.extend(rung);
                     }
+                    let kept = distinct(lines);
+                    lock(&merged).extend(kept);
                 }
                 progress(
                     finished.fetch_add(1, Ordering::Relaxed) + 1,
@@ -423,22 +415,8 @@ fn in_blocks<const GRIDS: usize>(
     let mut lines = merged.into_inner().unwrap_or_else(PoisonError::into_inner);
     // Blocks finish in any order. Their windows differ, so a stable sort
     // gives the order merging all lines at once gives.
-    for lines in &mut lines {
-        lines.sort_by_key(|line| (line.asset, line.window));
-    }
+    lines.sort_by_key(|line| (line.asset, line.window));
     lines
-}
-
-/// One block's distinct lines on each grid, from its lines by rung in
-/// ladder order.
-fn merged_rungs<const GRIDS: usize>(rungs: Vec<Option<[Vec<Line>; GRIDS]>>) -> [Vec<Line>; GRIDS] {
-    let mut by_grid: [Vec<Line>; GRIDS] = std::array::from_fn(|_| Vec::new());
-    for rung in rungs.into_iter().flatten() {
-        for (lines, rung) in by_grid.iter_mut().zip(rung) {
-            lines.extend(rung);
-        }
-    }
-    by_grid.map(distinct)
 }
 
 fn rung_groups(ladder: &[Rung], profile: &Profile) -> Vec<Range<usize>> {
@@ -460,10 +438,10 @@ fn rung_groups(ladder: &[Rung], profile: &Profile) -> Vec<Range<usize>> {
     groups
 }
 
-/// One block's lines on each grid, by rung in ladder order, until every
-/// rung has searched it.
-struct Unmerged<const GRIDS: usize> {
-    rungs: Vec<Option<[Vec<Line>; GRIDS]>>,
+/// One block's lines, by rung in ladder order, until every rung has
+/// searched it.
+struct Unmerged {
+    rungs: Vec<Option<Vec<Line>>>,
     missing: usize,
 }
 
@@ -472,67 +450,53 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// Looks up the query hashes of the anchors in `windows` (on each grid
-/// `shifts` places, as `on_ladder` says) at one assumed speed and collects
-/// the lines each window's hits form, on each grid. The points are those
-/// of the frames every grid's windows need, analysed once; each pair hash
-/// is looked up once, and its postings kept for each grid whose window in
-/// `windows` holds its anchor. `hits` holds no hit before and after.
+/// Looks up the query hashes of the anchors in `windows` (on the grid
+/// `shift` places, as `on_ladder` says) at one assumed speed and collects
+/// the lines each window's hits form. `hits` holds no hit before and
+/// after.
 #[allow(clippy::too_many_arguments)]
-fn in_windows<'i, const GRIDS: usize>(
+fn in_windows<'i>(
     index: &'i Index,
     query: Query,
     profile: &Profile,
     rung: Rung,
     windows: Range<u32>,
-    shifts: [f64; GRIDS],
-    hits: &mut [WindowHits<'i>; GRIDS],
+    shift: f64,
+    hits: &mut WindowHits<'i>,
     cached: &mut KeyLockPeaks,
-) -> [Vec<Line>; GRIDS] {
+) -> Vec<Line> {
     let speed = rung.speed();
     let window_frames = profile.frames(WINDOW_SECONDS);
     // An anchor's targets lie up to `MAX_DELTA_FRAMES` reference frames
     // after it.
     let reach = (MAX_DELTA_FRAMES + 1.0) / speed.0;
-    // Of one grid, `min` and `max` give its own frames exactly.
-    let start = shifts
-        .iter()
-        .map(|shift| f64::from(windows.start) * window_frames - shift)
-        .fold(f64::INFINITY, f64::min);
-    let end = shifts
-        .iter()
-        .map(|shift| f64::from(windows.end) * window_frames - shift + reach)
-        .fold(f64::NEG_INFINITY, f64::max);
-    let points = query.points_near(rung, profile, start..end, cached);
-    for hits in hits.iter_mut() {
-        hits.phases.find(&points);
-    }
-    let mut lines: [Vec<Line>; GRIDS] = std::array::from_fn(|_| Vec::new());
-    let mut window = [0; GRIDS];
+    let points = query.points_near(
+        rung,
+        profile,
+        f64::from(windows.start) * window_frames - shift
+            ..f64::from(windows.end) * window_frames - shift + reach,
+        cached,
+    );
+    hits.phases.find(&points);
+    let mut lines = Vec::new();
+    let mut window = 0;
     for_each_pair(&points, |hash, anchor| {
-        let mut postings = None;
-        for grid in 0..GRIDS {
-            let anchor_window =
-                ((points[anchor].frame / speed.0 + shifts[grid]) / window_frames) as u32;
-            // Anchors are ordered by frame to within a frame, so a window
-            // only ever moves forward. Anchors of earlier STFT frames lie
-            // earlier, so the points before `points` cannot move it.
-            if anchor_window > window[grid] {
-                if windows.contains(&window[grid]) {
-                    lines[grid].extend(hits[grid].lines(window[grid], rung, &points));
-                }
-                window[grid] = anchor_window;
+        let anchor_window = ((points[anchor].frame / speed.0 + shift) / window_frames) as u32;
+        // Anchors are ordered by frame to within a frame, so a window only
+        // ever moves forward. Anchors of earlier STFT frames lie earlier, so
+        // the points before `points` cannot move it.
+        if anchor_window > window {
+            if windows.contains(&window) {
+                lines.extend(hits.lines(window, rung, &points));
             }
-            if windows.contains(&window[grid]) {
-                let postings = *postings.get_or_insert_with(|| index.scanned_postings(hash));
-                hits[grid].find(postings, anchor as u32);
-            }
+            window = anchor_window;
+        }
+        if windows.contains(&window) {
+            hits.find(index.scanned_postings(hash), anchor as u32);
         }
     });
-    for grid in 0..GRIDS {
-        if windows.contains(&window[grid]) {
-            lines[grid].extend(hits[grid].lines(window[grid], rung, &points));
-        }
+    if windows.contains(&window) {
+        lines.extend(hits.lines(window, rung, &points));
     }
     lines
 }
@@ -1357,17 +1321,33 @@ pub(super) mod tests {
         let half_window = profile.frames(WINDOW_SECONDS) / 2.0;
         for shift in [0.0, half_window] {
             for query in [Query::Samples(Signal::Mono(&played)), Query::Peaks(&peaks)] {
-                let whole = whole_query(&index, query, &ladder, shift);
+                let whole = distinct(
+                    ladder
+                        .iter()
+                        .flat_map(|&rung| {
+                            in_windows(
+                                &index,
+                                query,
+                                &profile,
+                                rung,
+                                0..u32::MAX,
+                                shift,
+                                &mut WindowHits::new(index.assets().len()),
+                                &mut KeyLockPeaks::default(),
+                            )
+                        })
+                        .collect(),
+                );
                 assert!(whole.len() >= 4, "{}", whole.len());
                 for block_windows in [1, 2, 4] {
-                    let [blocks] = in_blocks(
+                    let blocks = in_blocks(
                         &index,
                         query,
                         &profile,
                         &ladder,
                         3,
                         block_windows,
-                        [shift],
+                        shift,
                         |_, _| {},
                     );
                     assert!(
@@ -1375,76 +1355,6 @@ pub(super) mod tests {
                         "blocks of {block_windows} windows, shift {shift}"
                     );
                 }
-            }
-        }
-    }
-
-    /// The distinct lines of searching the whole query on each rung of
-    /// `ladder`, on the grid `shift` places, alone.
-    fn whole_query(index: &Index, query: Query, ladder: &[Rung], shift: f64) -> Vec<Line> {
-        let profile = Profile::CURRENT;
-        distinct(
-            ladder
-                .iter()
-                .flat_map(|&rung| {
-                    let [lines] = in_windows(
-                        index,
-                        query,
-                        &profile,
-                        rung,
-                        0..u32::MAX,
-                        [shift],
-                        &mut [WindowHits::new(index.assets().len())],
-                        &mut KeyLockPeaks::default(),
-                    );
-                    lines
-                })
-                .collect(),
-        )
-    }
-
-    #[test]
-    fn both_grids_searched_together_find_the_lines_of_each_searched_alone() {
-        let profile = Profile::CURRENT;
-        let rate = profile.sample_rate;
-        let original = test_audio::track(80.0, rate);
-        let index = Index::build(&[test_audio::record("original.wav", &original)]).unwrap();
-        // 37 s from 11.7 s in, 0.4% slow: the grids' windows hold different
-        // parts of the alignment.
-        let played = test_audio::played(&original, 0.996, 11.7, 37.0, rate);
-        let peaks = test_audio::record("played.wav", &played).peaks;
-        let mut ladder: Vec<Rung> = [0.992, 0.996, 1.0]
-            .into_iter()
-            .flat_map(|speed| {
-                [
-                    Rung::Turntable(SpeedRatio(speed)),
-                    Rung::KeyLocked(SpeedRatio(speed)),
-                ]
-            })
-            .collect();
-        // Adjacent key-locked rungs of one hop share one analysis of the
-        // block (`KeyLockPeaks`).
-        ladder.extend([
-            Rung::KeyLocked(SpeedRatio(1.004)),
-            Rung::KeyLocked(SpeedRatio(1.008)),
-        ]);
-        let shifts = [0.0, profile.frames(WINDOW_SECONDS) / 2.0];
-        for query in [Query::Samples(Signal::Mono(&played)), Query::Peaks(&peaks)] {
-            let alone = shifts.map(|shift| whole_query(&index, query, &ladder, shift));
-            assert!(alone[0].len() >= 3 && alone[1].len() >= 3, "{alone:?}");
-            assert_ne!(alone[0], alone[1]);
-            for block_windows in [1, 2, 3, 12] {
-                let together = in_blocks(
-                    &index,
-                    query,
-                    &profile,
-                    &ladder,
-                    3,
-                    block_windows,
-                    shifts,
-                    |_, _| {},
-                );
-                assert!(together == alone, "blocks of {block_windows} windows");
             }
         }
     }

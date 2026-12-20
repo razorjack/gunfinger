@@ -179,6 +179,7 @@ that holds it.
 - "Session 153" (2026-12-20): wrong versions by window placement on random passages of 1,400 new recordings with an indexed relative by name, registered: no rule makes a play newly wrong with the recording indexed, `shifted` finds as many plays as the second search (2,623 and 2,624 of 4,200), and the shared-passage readings were not tested (a relative named on 6 recordings). `this file`
 - "The night of 2026-12-19" (2026-12-20): the orchestrating thread's handoff: what is merged where, what was checked, what waits for the user.
 - "Session 155" (2026-12-20): two windows at a higher threshold, replayed from the night's saved evidence (exploratory): "`shifted` or H in 2 windows" meets the shared-panel bars from H = 380, a value fitted on seen passages, and keeps 252 of the 1,134 plays of 10 s that two windows at 240 found; the wrong versions' hits overlap true 10 s plays'. `this file`
+- "Session 156" (2026-12-20): the decision on the window rule carried out: `--shifted-windows` and the product's values `two-windows` and `overlapping` removed, `--window-rule shifted` kept, the two-grid search and the shared first pass out of the tree (held in `bba93940`); `identify`'s standard output (JSON, tracklist, table) and both harness product checks unchanged. `this file`
 
 ## Session 70
 
@@ -9159,3 +9160,70 @@ render, no build, no Rust change; no NAS read.
   curve `docs/experiments/data/0961-two-window-threshold-curve.json`.
 - **Handoff.** Nothing running; nothing to delete. Times are indicative
   (shared machine).
+
+## Session 156
+
+2026-12-20, daytime, branch `s156-window-rule-decided` (from master at
+`bba93940`). Brief `docs/brief-156.md` (the cut, D1-D6), checklist
+`docs/session-156-checklist.md`, experiments 0970-0971. Code commit
+`7f69ed23`; 8 CPU threads, one NAS slot.
+
+- **What left the product.** `identify --shifted-windows` and its
+  branch under `--playback gaps`; the values `two-windows` and
+  `overlapping` of `identify --window-rule`, which keeps `shifted` under
+  its approved name (D1). Clap rejects each removed option as an
+  unknown argument or invalid value; no alias. A report saved with the
+  removed option keeps `search.second_grid`, which the product reads so
+  that `--save-dir` searches it again (D2).
+- **What left the tree.** `search::search_both_grids_with_progress`,
+  `search_each_grid_with_progress`, `both_grids_design`, and session
+  139's shared first pass for two grids (`38a7a7f7`; `lines.rs` restored
+  to `38a7a7f7^` byte for byte): after the cut nothing called it with two
+  grids (D3-D4). `bba93940` holds their last implementation; each
+  experiment names the builds it ran.
+- **What stays, for committed experiments** (D5): `Grid::Second`,
+  `merged_grids`, `WindowRule` with all three kinds, `refine::overlapping`,
+  and the harness's `--ladder-second-grid`, `--ladder-grid-shifted`,
+  `--ladder-evidence` and `--window-rule` with its four values. D6 lists
+  the product commands of committed experiments that now run only from
+  `bba93940` (or `e92bb4de`, for 0907's V3 arm).
+- **Results.** 0970: 18 of 18 standard outputs (JSON, tracklist,
+  table) byte-identical to master at 262
+  tracks (twice) and 18 of 18 at NAS scale, off and with `shifted`.
+  0971: both harness product checks reproduced, 533 of 533 queries equal
+  to the saved reports apart from timing and render directories, both
+  scorers' outputs byte-identical; `--ladder-evidence` on 156 queries
+  equal to master's query by query; both strict regressions equal to
+  their baselines apart from timing.
+- **Documents.** ADR 0027 superseded by ADR 0028; ADR 0028 accepted as
+  an option off by default, with what is missing before a default and
+  the two-window clause as future work; ADR 0029's note on the removed
+  combination and on `shifted` shortening a gap; README and help text
+  for `shifted`. Decisions queue item 1 shortened to what is open (the
+  default, the validation halves, the two-window clause); its text up to
+  `bba93940` moved verbatim to
+  `docs/history/decisions-queue-item-1-2026-10-27-to-12-20.md`. Roadmap
+  item and active queue item 5 updated.
+- **Interpretation of the decision's wording.** The help text no
+  longer says that every listed track stays listed: with `--playback
+  gaps` a play that `shifted` makes confident can leave a stretch below
+  the 10 s minimum, so a key-locked play under it is not searched
+  (review 1; this predates the session). The help text keeps the brief's
+  wording ("plays of 10 s are still missed", "no measurable search
+  time"); the README gives their measurements (0 of 1,400 plays of 10 s
+  on one panel, 0941; 1.01 times on one mix at NAS scale, 0907). 0908
+  finds some 11 s cut plays.
+- **Kept a one-valued option.** `--window-rule shifted` stays an option
+  with one value, not a flag: the approved name, the reports' rule text,
+  and room for a two-window value later (D1).
+- **Reviews.** Review 1 of the code (Codex `gpt-6.2-sol`, high): no
+  search path changed; wording findings taken. Numbers review (the same
+  model, high): every total, comparison and exit line verified against
+  the saved data; its wording points taken (the scope of the 10 s and
+  timing claims in the README, the reproduction builds, the evidence
+  matched by label, the JSON fields, standard output named as what was
+  compared).
+- **Builds.** `work/bin/s156-base` (`bba93940`), `s156-a` (before
+  review 1; deleted), `s156-b` (`7f69ed23`, the final build).
+  Scratch in `work/s156/`; nothing running at the end.
+

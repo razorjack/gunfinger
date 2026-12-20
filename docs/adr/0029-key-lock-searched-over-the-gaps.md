@@ -39,9 +39,9 @@ on either side and merged where they overlap
 (`gunfinger_core::gap_search::stretches`, ADR 0023's covered time:
 every segment of a play that `plays::group` makes confident, its
 possible segments included). The stretches are taken from the
-turntable search's final detections, after its second pass and, with
-`--shifted-windows`, after its two grids are merged, and before any
-stretch is searched. Session 84's function moved from the harness to
+turntable search's final detections, after its second pass (and, with
+`--shifted-windows` up to `bba93940`, after its two grids were merged),
+and before any stretch is searched. Session 84's function moved from the harness to
 the core unchanged, so the harness's `--gap-key-lock` and the product
 run one implementation.
 
@@ -60,7 +60,9 @@ keeps it (0862). The harness keeps session 84's join as its default
 (`--gap-join hits`) and runs this one with `--gap-join
 confident-first`.
 
-**With `--shifted-windows`** (ADR 0027) both searches run on both grids.
+**With `--shifted-windows`** (ADR 0027; removed from the product in
+session 156, so this paragraph describes builds up to `bba93940`) both
+searches run on both grids.
 "Confident" for the stretches is the turntable search's output's: a
 play that either grid makes confident covers its time. Each grid's
 key-locked detections are joined with the same grid's turntable
@@ -72,9 +74,11 @@ option was measured): the rule levels every detection of both searches
 (`Options::window_rule`, read by `Evidence::confidence`), so with
 `--window-rule shifted` a play that rule makes confident covers its
 time, and the stretches, the confident-first join and the plays all
-follow that rule. With both `--window-rule` and `--shifted-windows`
-each grid's detections are levelled by the rule before the merges
-above. None of the measurements of session 144 used `--window-rule`.
+follow that rule. None of the measurements of session 144 used
+`--window-rule`. A play that `shifted` makes confident covers its time,
+so a key-locked play under it, in a stretch that is then shorter than
+`MIN_STRETCH_SECONDS`, is not searched; the default rule would have
+searched that stretch.
 
 **With `--under`** (ADR 0025) the audio left under each confident entry
 is searched by the same rule on one grid, as `--under` always is.

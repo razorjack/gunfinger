@@ -107,10 +107,11 @@ pub struct Matching {
     pub gap_join: Join,
     /// The second pass also counts each candidate's hits in the windows
     /// starting 5 s later, and a detection is levelled by a rule of one
-    /// search (`identify --window-rule`, ADR 0028, brief 148): V3 at 200 or
-    /// 242 distinct hits in 3 windows of both grids, the shifted decision
-    /// at 240 (L2r) or 240 hits in 2 windows (W2). Only with the default
-    /// matcher's measurement.
+    /// search (ADR 0028, brief 148): V3 at 200 or 242 distinct hits in 3
+    /// windows of both grids, the shifted decision at 240 (L2r) or 240 hits
+    /// in 2 windows (W2). Only with the default matcher's measurement.
+    /// `identify --window-rule` offers `shifted` (L2r) only; the other
+    /// values stay for the experiments that measured them (0900-0941).
     #[arg(long, global = true, value_enum, conflicts_with_all = ["single_pass", "speed_per_stretch", "first_pass_only"])]
     pub window_rule: Option<WindowRuleChoice>,
 }
@@ -420,9 +421,9 @@ impl Matching {
         self.over_gaps(index, Signal::Mono(samples), profile, ladder, jobs, first)
     }
 
-    /// Like `search`, with the windows of the product's second grid
-    /// (`Grid::Second`, `identify --shifted-windows`): the same peaks, the
-    /// windows shifted by half a window.
+    /// Like `search`, with the windows of the second grid (`Grid::Second`,
+    /// the removed `identify --shifted-windows`, ADR 0027): the same peaks,
+    /// the windows shifted by half a window.
     pub fn search_on_second_grid(
         &self,
         index: &Index,

@@ -1228,7 +1228,7 @@ fn key_lock_over_the_gaps_finds_a_key_locked_play_where_no_turntable_play_is() {
             "json",
         ];
         if shifted {
-            args.push("--shifted-windows");
+            args.extend(["--window-rule", "shifted"]);
         }
         let output = gunfinger(&dir, &args);
         serde_json::from_slice::<Value>(&output.stdout).unwrap()
@@ -1275,7 +1275,35 @@ fn key_lock_over_the_gaps_finds_a_key_locked_play_where_no_turntable_play_is() {
             .starts_with("key-lock-over-gaps-v1")
     );
     assert!(both["search"].get("key_lock_over_gaps").is_none());
-    assert!(gaps_shifted["search"]["second_grid"].is_string());
+    assert!(gaps_shifted["search"].get("second_grid").is_none());
+    assert!(
+        gaps_shifted["search"]["confidence"]
+            .as_str()
+            .unwrap()
+            .contains("windows starting at 0 s or at 5 s")
+    );
+}
+
+#[test]
+fn the_removed_window_options_are_refused_by_the_parser() {
+    for args in [
+        &["identify", "mix.wav", "--shifted-windows"][..],
+        &["identify", "mix.wav", "--window-rule", "two-windows"],
+        &["identify", "mix.wav", "--window-rule", "overlapping"],
+    ] {
+        let refused = Command::new(env!("CARGO_BIN_EXE_gunfinger"))
+            .args(args)
+            .env("NO_COLOR", "1")
+            .output()
+            .unwrap();
+        assert_eq!(refused.status.code(), Some(2), "{args:?}");
+        let message = String::from_utf8_lossy(&refused.stderr);
+        assert!(
+            message.contains("unexpected argument '--shifted-windows'")
+                || message.contains("invalid value"),
+            "{args:?}: {message}"
+        );
+    }
 }
 
 #[test]

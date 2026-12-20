@@ -1,15 +1,25 @@
-# 0028: Rules of one search for short plays (`identify --window-rule`)
+# 0028: Rules of one search for short plays (`identify --window-rule shifted`)
 
 ## Status
 
-Proposed, not decided (2026-12-20). Built in session 148 behind
-`identify --window-rule shifted|two-windows|overlapping`, off by
-default, on the branch `s148-window-vote` (made from
-`night-2026-12-19`, which holds ADR 0027's unmerged
-`--shifted-windows`). An alternative to ADR 0027's second search for
-the same question (decisions queue item 1); the two options exclude each
-other. Without the option nothing changes (experiment 0901). Session
-148 recommends `shifted` (0909): ADR 0027's decision on one search.
+Accepted on 2026-12-20 as an option, off by default: `identify
+--window-rule shifted`. The user decided (decisions queue, "Decided",
+2026-12-20) that `shifted` is the product's option for short plays and
+takes the place of ADR 0027's `--shifted-windows`, which ADR 0027 records
+as superseded; that the value `overlapping` is removed; and that
+`two-windows` is not offered until a threshold above 240 has passed a
+registered test (below, "Future work"). The default rule does not
+change. Session 156 carried this out: the product's `--window-rule`
+takes `shifted` only, and a removed value or `--shifted-windows` fails
+as clap's unknown argument or invalid value. The harness keeps
+`--window-rule overlapping-200|overlapping-242|two-windows-240|shifted-240`
+for the experiments that measured them (0901-0909, 0920-0923,
+0940-0941; brief 156, D5).
+
+Built in session 148 behind `identify --window-rule
+shifted|two-windows|overlapping`, off by default, on the branch
+`s148-window-vote`; without the option nothing changes (experiment
+0901).
 
 ## Context
 
@@ -25,7 +35,7 @@ found that 98.5% of the second grid's rescues come from its second
 decision on the first search's unchanged hits, not from the second
 search's own evidence.
 
-## Decision (proposed)
+## Decision
 
 **One search, two grids of windows in the second pass.** The search is
 today's: the first pass, its lines and chains on the first grid of 10 s
@@ -41,7 +51,8 @@ today. `confidence::Overlapping` holds the second grid's counted
 windows and hits alone, and both grids' windows with their distinct hits
 (a hit both grids count is counted once). Every value of the option
 computes all of them; the value chooses the rule
-(`confidence::WindowRule`):
+(`confidence::WindowRule`). The product offers `shifted` only; the other
+two are the harness's:
 
 - **`shifted`** (session 137's L2r at 240): confident at 240 hits in 3
   windows of the first grid, or 240 hits in 3 windows of the grid 5 s
@@ -97,53 +108,62 @@ with the default rule.
 
 ## What is missing before a default could change
 
-Session 151 (0920-0923) registered `shifted` on a fresh NAS panel of
-absent recordings: on 3,000 recordings new to the ledger it names no
-file of another recording beyond today's rule (95% bound 0.10% of
-recordings; the second search names 2), and `--window-rule
-shifted-240` decides as the replay on 217 queries drawn from them
-(156 control excerpts, 61 blends; 0922). An observed count on one
-panel: it bounds `shifted`'s rate, not its difference from the second
-search. Overlapping
-windows at 242 name one file beyond today's rule there, a remaster of
-the played track. What follows is unchanged by it except that the
-fresh panel's absent arm now exists; its present arm (plays) and every
-shared-passage test on new material do not.
+The registered evidence for `shifted` on material no session had seen
+is on absent recordings and on plays of recordings with a relative
+indexed: on 3,000 new absent recordings it names no file of another
+recording beyond today's rule (0921; 95% bound 0.10% of recordings),
+and on 1,400 new recordings with a relative it finds 2,623 of 4,200
+plays (the second search 2,624) and makes no play newly wrong with the
+recording indexed (0941). On the samples checked, the product's counts
+equal the replay's from 40 hits up, and every confident decision agrees
+(0922, 0941). Its shared-passage evidence is the
+development halves only (0905, seen), and its plays are generated, not
+played in real mixes. Before a default could change:
 
-Session 153 (0940-0942) registered a present arm of plays: 1,400
-recordings new to the ledger, each with a related version in the index
-by name, one random passage each played for 10, 15 and 20 s at a
-continuous phase, searched with the recording indexed and left out.
-`shifted` finds 2,623 of 4,200 plays, the second search 2,624; no rule
-makes a play newly wrong with the recording indexed; `shifted` names a
-VIP on one 20 s play where the second search does not (on both arms).
-This draw did not reach the shared-passage comparison: a relative is
-named on only 6 of the 1,400 recordings and the readings' additions
-fall below the registered floor, so they were not tested. The
-shared-passage leg still needs passages known to be shared
-(the validation halves, or a panel built from measured shared passages
-that handles the engine judging itself).
+- **Shared passages on unseen material.** The shared panels' validation
+  halves (unsearched), or a panel built from measured shared passages
+  that handles the engine judging itself. Session 153's draw could not
+  test this: a relative is named on only 6 of its 1,400 recordings, and
+  the readings' additions fell below the registered floor (0941).
+- **Real mixes with short plays.** On the three development mixes
+  `shifted` keeps every confident play and adds none at 262 tracks and at
+  NAS scale (0907; at NAS scale also with `--playback gaps`, against
+  `--playback both`, 0950), and these mixes cannot
+  show more: every referenced line there is found already (0713). A mix
+  with short plays today's rule misses has not been searched.
+- Also from ADR 0027's list: 0285's perturbations near the threshold (no
+  play of session 142's grid was decided within 115 hits of 240), both
+  regressions with the option on, and the user's decision.
 
-The same as ADR 0027's list, for `shifted` in place of the second
-search: the shared panels' validation halves (unsearched), 0285's
-perturbations near the threshold, a fresh NAS panel registered for
-`shifted` itself (session 137's fresh panel registered V3 at 200 only),
-real mixes with short plays, both regressions with the option on, and
-the user's decision. `two-windows` and `overlapping` find a quarter more
-of the fresh short plays but would need a rule that keeps related versions out of
-10 s passages; nothing here tests one.
+Details of the earlier steps. Session 151 (0920-0923) registered the
+absent arm: an observed count on one panel, which bounds `shifted`'s
+rate, not its difference from the second search; overlapping windows
+at 242 named one file beyond today's rule there, a remaster of the
+played track. Session 153 (0940-0942) registered the present arm:
+`shifted` names a VIP on one 20 s play where the second search does not
+(on both arms). `two-windows` and `overlapping` find about a quarter
+more of session 137's fresh short plays than `shifted` (0908) and half
+as many again of session 153's (3,918 against 2,623, 0941), but would
+need a rule that keeps related versions out of 10 s passages; nothing
+here tests one.
 
-A higher threshold for two windows (session 155, 0960-0962,
-exploratory, replayed from saved evidence): "`shifted`, or H
+## Future work: a two-window clause
+
+`shifted` found none of session 153's 1,400 plays of 10 s (0941). A
+clause of 2 windows at a higher threshold could (session 155,
+0960-0962, exploratory, replayed from saved evidence): "`shifted`, or H
 first-grid hits in 2 windows" meets 0831's bars on the development
 halves from H = 380 and there finds 252 of session 153's 1,400 plays of
-10 s (two windows at 240: 1,134; `shifted`: 0). The value is fitted on
-the seen passages (20 hits over their strongest wrong version), and the
-wrong versions' hits on 10 s shared passages (299-360) overlap those of
-true 10 s plays (median 306), so on these observed first-grid counts no single cutoff separates them; the bars hold from 361, just above the strongest wrong version (360).
-Missing for it: a registered reading on the validation halves, best
-taken beside `shifted`'s in the same run, since the fresh panels have
-been read at this H.
+10 s (two windows at 240: 1,134). The value is fitted on the seen
+passages (20 hits over their strongest wrong version), and the wrong
+versions' hits on 10 s shared passages (299-360) overlap those of true
+10 s plays (median 306), so on these observed first-grid counts no
+single cutoff separates them; the bars hold from 361, just above the
+strongest wrong version (360). The fresh panels have been read at this
+H, so a registered test needs the validation halves (best read beside
+`shifted`'s in the same run) or a new panel of measured shared
+passages. By the user's decision, a two-window value is offered only
+after such a test passes.
 
 ## Trying it
 

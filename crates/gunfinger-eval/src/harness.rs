@@ -194,11 +194,11 @@ pub struct SearchOptions {
     /// silence, though the frame phase can differ on rungs other than 1).
     #[arg(long, global = true, value_name = "SECONDS", requires = "ladder_second_grid", default_value_t = crate::ladder_grid::LEAD_SECONDS)]
     pub ladder_grid_lead: f64,
-    /// With --ladder-second-grid: make the second grid the product's
-    /// (`identify --shifted-windows`, brief 136): the same samples searched
-    /// again with the windows shifted by 5 s, without a lead of silence,
-    /// and merged as `identify` merges them; PATH's `second` holds what the
-    /// merge adds.
+    /// With --ladder-second-grid: make the second grid the one of the
+    /// removed `identify --shifted-windows` (ADR 0027, brief 136): the same
+    /// samples searched again with the windows shifted by 5 s, without a
+    /// lead of silence, and merged as that option merged them; PATH's
+    /// `second` holds what the merge adds.
     #[arg(
         long,
         global = true,

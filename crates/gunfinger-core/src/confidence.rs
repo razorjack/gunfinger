@@ -26,7 +26,7 @@ pub struct Evidence {
     /// lines, `None` for every other search.
     pub counted: Option<Counted>,
     /// The second pass's counts on both grids of windows and the rule that
-    /// reads them (`identify --window-rule`, ADR 0028, proposed): with
+    /// reads them (`identify --window-rule`, ADR 0028): with
     /// them, `Pass::Fitted` evidence is levelled by `Overlapping::level`.
     /// `None` for every search without the option.
     pub overlapping: Option<Overlapping>,
@@ -35,7 +35,9 @@ pub struct Evidence {
 /// A rule of one search that relaxes the window condition of
 /// `FITTED_RULE` (session 137, experiments 0790-0795; ADR 0028). Each reads
 /// the second pass's hits of one search; the possible tier stays 60 hits
-/// of the first grid.
+/// of the first grid. The product offers `Shifted` only (the user's
+/// decision of 2026-12-20); the harness keeps the other two for the
+/// experiments that measured them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WindowRule {
     /// "V3": `min_hits` distinct hits in 3 counted windows or more of both
@@ -43,7 +45,8 @@ pub enum WindowRule {
     Overlapping { min_hits: u32 },
     /// "L2r": `FITTED_RULE` on the first grid's windows or on the windows
     /// starting 5 s later, each grid's counted hits alone: the decision of
-    /// `--shifted-windows` without its second search.
+    /// ADR 0027's second search (the removed `--shifted-windows`) without
+    /// that search.
     Shifted,
     /// "W2": `FITTED_RULE`'s 240 hits in 2 windows of the first grid.
     TwoWindows,

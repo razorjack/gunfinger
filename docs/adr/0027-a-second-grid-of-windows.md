@@ -2,21 +2,29 @@
 
 ## Status
 
-Proposed, not decided (2026-12-17). Built in session 136 behind
-`identify --shifted-windows`, off by default, on the branch
-`s136-product-second-grid`, which stays unmerged until the user decides
-(decisions queue item 1). Without the option nothing changes: the
-search, the confidence rule (ADR 0006, ADR 0013), plays, the entries,
-the gaps (ADR 0023, ADR 0024) and `--under` (ADR 0025) run as before,
-and the JSON reports, tracklists and tables of the three development
-mixes are byte-identical, and the 262-track regression's reports equal
-its baseline's apart from timing (experiment 0780).
+Superseded by ADR 0028 (2026-12-20). The user decided that
+`identify --window-rule shifted` (ADR 0028), which makes this ADR's
+decision on the first search's hits without a second search, is the
+product's option for short plays, and that `--shifted-windows` leaves
+the product (decisions queue, "Decided", 2026-12-20). Session 156
+removed it: the option, the product's two-grid search
+(`search::search_both_grids_with_progress`,
+`search::search_each_grid_with_progress`, `search::both_grids_design`),
+its branch in `identify --playback gaps`, and session 139's shared first
+pass for two grids (`Search::first_passes`, `lines::on_ladder` with an
+array of shifts). Master at `bba93940` holds the last implementation of
+all of it; each experiment names the builds it ran (0810-0812, for
+example, `ce14e84` and `38a7a7f7`; brief 156, D3-D6).
 
-Session 148 proposes ADR 0028's `identify --window-rule shifted` in its
-place: the same decision (240 hits in 3 windows of either grid) on the
-first search's hits, without the second search, with a near-equal
-outcome on the shared panels (175 wrong pairs against 179) and no
-measurable added search time (experiments 0905-0909).
+What stays in the tree, for the harness's experiments: `search::Grid`
+with `Grid::Second`, `search::merged_grids`, and the harness's
+`--ladder-second-grid`, `--ladder-grid-shifted` and `--ladder-evidence`
+(brief 156, D5). A JSON report saved with the removed option still
+records `search.second_grid`; the product reads that field so that
+`--save-dir` searches such a recording again.
+
+The rest of this record is the proposal as it was built and measured
+(sessions 136, 139 and 142), kept unchanged apart from "Trying it".
 
 ## Context
 
@@ -197,13 +205,6 @@ tracks, by name), where ADR 0028's `shifted` names none (95% bound
 
 ## Trying it
 
-On one of your own mixes, with the configuration of the NAS collection:
-
-```sh
-gunfinger --config ~/.config/gunfinger/nas-dnb.toml identify MIX.mp3 -f json > without.json
-gunfinger --config ~/.config/gunfinger/nas-dnb.toml identify MIX.mp3 --shifted-windows -f json > with.json
-gunfinger show with.json
-```
-
-The entries only `with.json` lists are the plays the shifted windows
-added.
+The option ran until `bba93940`. To repeat a measurement of it, build
+that commit; the decision it made is available in the product as
+`identify --window-rule shifted` (ADR 0028).
