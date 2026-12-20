@@ -24,6 +24,30 @@ pub enum Figure {
     /// second, the evidence of both written to --evidence as
     /// `--ladder-evidence` writes it (session 137).
     Grid(GridArgs),
+    /// One mix searched against a library's peak store: its detections
+    /// with their chains, each found file's hits in every 10 s window, and
+    /// every hash hit of the windows named, for the website's figures
+    /// (brief 158). Only files with a detection are named, by their tags.
+    Mix(MixArgs),
+}
+
+#[derive(clap::Args)]
+pub struct MixArgs {
+    /// The mix.
+    #[arg(long, value_name = "FILE")]
+    pub audio: PathBuf,
+    /// The library root.
+    #[arg(long, value_name = "DIR")]
+    pub library: PathBuf,
+    /// The library's peak store, which is only read.
+    #[arg(long, value_name = "DIR")]
+    pub peaks_dir: PathBuf,
+    /// The 10 s windows of mix time whose hits are written, counted from 0.
+    #[arg(long, value_name = "WINDOW", value_delimiter = ',')]
+    pub windows: Vec<u32>,
+    /// The directory `mix.json` is written to.
+    #[arg(long, value_name = "DIR")]
+    pub output: PathBuf,
 }
 
 #[derive(clap::Args)]
@@ -84,6 +108,14 @@ pub struct SpeedArgs {
 pub fn figure_data(jobs: usize, args: FigureDataArgs) -> Result<(), String> {
     match args.figure {
         Figure::Grid(args) => grid(jobs, &args),
+        Figure::Mix(args) => figure_data::mix(
+            &args.audio,
+            &args.library,
+            &args.peaks_dir,
+            &args.windows,
+            &args.output,
+            jobs,
+        ),
         Figure::Speed(args) => {
             let text = fs::read_to_string(&args.credit)
                 .map_err(|error| format!("cannot read {}: {error}", args.credit.display()))?;
