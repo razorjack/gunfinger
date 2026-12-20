@@ -469,6 +469,7 @@ mod tests {
             invariant: false,
             verified: None,
             counted: None,
+            overlapping: None,
         }
     }
 
@@ -548,6 +549,7 @@ mod tests {
             invariant: false,
             verified: None,
             counted: None,
+            overlapping: None,
         };
 
         assert!(!confident_under(std::slice::from_ref(&found), None));

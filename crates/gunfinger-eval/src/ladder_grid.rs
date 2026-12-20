@@ -303,6 +303,7 @@ mod tests {
                 hits: 300,
                 pass: Pass::Fitted,
                 counted: None,
+                overlapping: None,
             },
         }];
 

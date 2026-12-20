@@ -220,6 +220,7 @@ fn found(index: &Index, detection: &Detection, verified: Option<Verification>) -
         verified,
         counted: None,
         placed: positions::of(detection),
+        overlapping: crate::scoring::overlapping_record(&detection.evidence),
     }
 }
 

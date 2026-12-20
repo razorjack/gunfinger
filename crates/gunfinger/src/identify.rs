@@ -11,10 +11,13 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use gunfinger_core::confidence::WindowRule;
 use gunfinger_core::decode::{Audio, Excerpt, decode};
 use gunfinger_core::gap_search::search_key_lock_over_gaps_with_progress;
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{Matcher, search_both_grids_with_progress, search_with_progress};
+use gunfinger_core::search::{
+    Matcher, Options, search_both_grids_with_progress, search_with_progress,
+};
 use gunfinger_core::timecode::format_timecode;
 use miette::{IntoDiagnostic, WrapErr, miette};
 
@@ -45,6 +48,9 @@ pub struct Request<'a> {
     /// plays only that search makes confident (`--shifted-windows`, ADR
     /// 0027).
     pub shifted_windows: bool,
+    /// Level the evidence by a rule of one search that relaxes its 3
+    /// windows (`--window-rule`, ADR 0028).
+    pub window_rule: Option<WindowRule>,
     pub style: Style,
     pub jobs: usize,
     pub console: &'a Console,
@@ -149,6 +155,10 @@ fn plan(
             settings.with_under()
         } else {
             settings
+        };
+        let settings = match request.window_rule {
+            Some(rule) => settings.with_window_rule(rule),
+            None => settings,
         };
         let settings = if request.shifted_windows {
             settings.with_second_grid()
@@ -357,6 +367,10 @@ fn identify(
             .console
             .progress(format_args!("searching: {}%", 100 * done / parts));
     };
+    let options = Options {
+        window_rule: request.window_rule,
+        ..catalog.matcher.options()
+    };
     let mut key_lock_over = None;
     let detections = if request.playback == PlaybackChoice::Gaps {
         let over = search_key_lock_over_gaps_with_progress(
@@ -364,7 +378,7 @@ fn identify(
             &audio.samples,
             &profile,
             request.jobs,
-            catalog.matcher.options(),
+            options,
             request.shifted_windows,
             progress,
         );
@@ -377,7 +391,7 @@ fn identify(
             &profile,
             &ladder,
             request.jobs,
-            catalog.matcher.options(),
+            options,
             progress,
         )
     } else {
@@ -387,7 +401,7 @@ fn identify(
             &profile,
             &ladder,
             request.jobs,
-            catalog.matcher.options(),
+            options,
             progress,
         )
     };
@@ -426,6 +440,12 @@ fn identify(
             .search
             .take()
             .map(SearchSettings::with_key_lock_over_gaps);
+    }
+    if let Some(rule) = request.window_rule {
+        report.search = report
+            .search
+            .take()
+            .map(|settings| settings.with_window_rule(rule));
     }
     if under {
         report.under = Some(under::find(
@@ -507,6 +527,7 @@ mod tests {
             again: false,
             under: false,
             shifted_windows: false,
+            window_rule: None,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,
             console: &console,
@@ -561,6 +582,7 @@ mod tests {
             again: false,
             under: false,
             shifted_windows: false,
+            window_rule: None,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,
             console: &console,

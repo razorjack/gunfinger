@@ -490,7 +490,8 @@ def panel_rows(args):
     for e in panel['excerpts']:
         if e['arm'] != 'present':
             forbidden.add(e['cluster'])
-        if (e['partner'].get('arm') or e['arm']) != 'present':
+        # Session 135's chunks of controls have no partner.
+        if 'partner' in e and (e['partner'].get('arm') or e['arm']) != 'present':
             forbidden.add(e['partner']['cluster'])
     rows = []
     for q in report['queries']:
@@ -519,7 +520,8 @@ def panel_rows(args):
                'asset': e['asset'], 'condition': q['condition'],
                'seconds': float(m.group(1)) if m else 30.0,
                'edge': m.group(2) if m else ('intact' if q['condition'] == 'control' else q['condition']),
-               'onset': play_onset(panel, e['number']) if m else 0.0, 'files': files}
+               'onset': play_onset(panel, e['number']) if m else 0.0, 'files': files,
+               'played_paths': sorted(set(e.get('cluster_members') or []) | {e['asset']})}
         # The right file's evidence, for the misses and the continuous start.
         row['right_first'] = [c for a in right for c in cands.get(a, [])]
         row['right_search'] = {
@@ -715,6 +717,22 @@ def strongest_wrong(rows, rule, h, arm):
     return {'strength': best[0], 'margin': h - best[0], 'where': best[1]}
 
 
+def strongest_unlinked(rows, rule, h, arm):
+    """As `strongest_wrong`, among group (d) files that share no artist and
+    no title with the played recording's files (session 135's d2, by
+    `stranger_tail.name_link`; added after the registration, beside)."""
+    import stranger_tail as st
+    best = (0, None)
+    for r in rows:
+        if r['arm'] != arm:
+            continue
+        for a, v in r['files'].items():
+            if v['group'] == 'd' and v[rule] > best[0] and st.name_link(a, r['played_paths']) is None:
+                best = (v[rule], (r['render'], a))
+    return {'strength': best[0], 'margin': h - best[0], 'share_of_threshold': round((h - best[0]) / h, 3),
+            'where': best[1]}
+
+
 def paired(rows, a, b, longest=None):
     """b against a on the present arm's plays (of `longest` s or shorter),
     paired by play: only-a and only-b counts with their recordings, and the
@@ -791,6 +809,7 @@ def panel_out(args):
     out['continuous'] = continuous(rows) if not args.no_continuous else None
     out['errors'] = {f'{r}@{h}': errors(rows, r, h) for r, h in systems}
     out['strongest_absent'] = {f'{r}@{h}': strongest_wrong(rows, r, h, 'absent') for r, h in systems}
+    out['strongest_unlinked_absent'] = {f'{r}@{h}': strongest_unlinked(rows, r, h, 'absent') for r, h in systems}
     out['paired_240'] = {r: paired(rows, ('L', LADDER_RULE), (r, LADDER_RULE)) for r in ['L+S'] + ALTERNATIVES}
     out['paired_matched'] = {f'{r}@{h}': paired(rows, (r, h), ('L+S', LADDER_RULE), BRIEF_LONGEST)
                              for r, h in at_matched}

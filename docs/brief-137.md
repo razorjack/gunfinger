@@ -147,3 +147,31 @@ at 22:50; D2-D5 say what this session does with each.
   ties by the margin over the strongest such file. The choice is V3 at
   200 (W2 at 187 ties on plays with a smaller margin). Decided on seen
   data before any fresh query was searched.
+- **Running** (00:19, after the registration commit `fa91108`): the
+  fresh renders (tmux `s137-frender`, 10 jobs), then the registered
+  search (`s137-queue3`: `work/s137/fresh.sh 13`, log
+  `work/s137/logs/fresh-ladder.log`); beside it session 135's chunks
+  (`s137-queue4`: `work/s137/chunk135.sh`, 3 jobs; stop with
+  `work/s137/STOP135`).
+- **D10** (00:28). The fresh search runs at about 48 queries a minute
+  at 13 jobs on a machine with a load near 42 (other sessions), so it
+  will take near 3 hours, not the 1.5 the seen run's rate promised. The
+  registered panel is not cut: the absent arm is searched last and a
+  cut would lose it. Session 135's chunks stop after chunk 1
+  (`work/s137/STOP135`) to leave the fresh search the threads.
+  Documents are written during the search so that only its numbers
+  remain at the end.
+- **D11** (00:59, after the registration, before any fresh result).
+  Changes that do not touch the primary: `window_rules_continuous.py`
+  computes the continuous start on several processes with the frozen
+  functions (checked equal to the single-process result on 0712's
+  panel: 625.92 and 773.976 plays both ways), and `score-fresh.sh` passes
+  `--no-continuous` to `score` and runs it (the registered copy is kept
+  as `score-fresh-registered.sh`); `panel_rows` accepts panels without
+  partners (session 135's chunks); `strongest_unlinked` (session 135's
+  d2 split by `stranger_tail.name_link`) is written beside, because the
+  orchestrating thread asked for stranger margins comparable with
+  session 135's. Session 135's chunks run on after chunk 1 at 3 jobs
+  beside the fresh search (16 threads in all): on chunk 1 the
+  one-search rules at their matched thresholds name an apparently
+  unrelated file that L+S does not.

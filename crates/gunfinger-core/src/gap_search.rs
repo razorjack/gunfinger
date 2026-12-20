@@ -319,6 +319,7 @@ mod tests {
                 hits,
                 pass: Pass::Fitted,
                 counted: None,
+                overlapping: None,
             },
         }
     }

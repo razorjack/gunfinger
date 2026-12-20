@@ -635,6 +635,12 @@ fn check_global_options(harness: &Harness, command: &Command) -> Result<(), Stri
             ));
         }
     }
+    if harness.search.matching.window_rule.is_some() && WITHOUT_OVERLAPPING.contains(&name) {
+        return Err(format!(
+            "--window-rule is not recorded by {}",
+            listed(&WITHOUT_OVERLAPPING)
+        ));
+    }
     // The searches that go through `stretches::search_traced`: the panel's
     // search (`invariant-nas panel`) does not, so it takes neither flag.
     let restrictable = match command {
@@ -848,6 +854,18 @@ fn choose_refined_records(harness: &Harness, command: &Command) -> Result<(), St
     crate::invariant::front_end::choose_refined_records(&crate::invariant::variant::profile())
 }
 
+/// Commands whose reports keep the first grid's counts without the window
+/// rule's, so that a later reading (calibrate, recall's misses) would level
+/// them by the fitted rule: they refuse `--window-rule`.
+const WITHOUT_OVERLAPPING: [&str; 6] = [
+    "recall",
+    "sweep",
+    "calibrate",
+    "robust",
+    "baseline",
+    "regress",
+];
+
 /// `a, b and c`.
 fn listed(names: &[&str]) -> String {
     match names.split_last() {
@@ -910,6 +928,13 @@ pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), Strin
     }
     if let Some(seconds) = harness.search.scan_lead {
         crate::ladder_grid::lead_scans(seconds)?;
+    }
+    if harness.search.matching.window_rule.is_some()
+        && (harness.search.ladder_second_grid.is_some() || harness.search.ladder_evidence.is_some())
+    {
+        return Err(String::from(
+            "--window-rule is one search under its own rule: no --ladder-second-grid or --ladder-evidence",
+        ));
     }
     if let Some(path) = &harness.search.ladder_second_grid {
         if harness.search.ladder_grid_shifted {

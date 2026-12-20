@@ -58,9 +58,12 @@ anything else:
    pass for both grids); session 137's window
    rules replayed on fixed evidence (`docs/brief-137.md`,
    `docs/session-137-checklist.md`, experiments 0790 and up;
-   `--ladder-evidence`, `scripts/analysis/window_rules.py`); for key
-   lock searched only where the turntable ladder finds nothing
-   confident, session 144's (`docs/brief-144.md`,
+   `--ladder-evidence`, `scripts/analysis/window_rules.py`); session
+   148's (`docs/brief-148.md`, `docs/session-148-checklist.md`,
+   experiments 0900-0909: rules of one search for short plays,
+   `identify --window-rule`, ADR 0028 proposed;
+   `scripts/analysis/window_vote.py`); for key lock searched only
+   where the turntable ladder finds nothing confident, session 144's (`docs/brief-144.md`,
    `docs/session-144-checklist.md`, experiments 0860-0864:
    `identify --playback gaps`, ADR 0029 proposed, the harness's
    `--gap-join`; `scripts/analysis/gap_key_lock.py`), with experiments

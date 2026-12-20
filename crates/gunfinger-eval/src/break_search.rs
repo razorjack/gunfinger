@@ -539,6 +539,7 @@ mod tests {
                     windows: 2,
                     pass: Pass::Ladder,
                     counted: None,
+                    overlapping: None,
                 },
             },
         }

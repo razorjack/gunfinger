@@ -65,6 +65,15 @@ key-locked detections are joined with the same grid's turntable
 detections, and the two joined grids are merged by `merged_grids`, so
 that no play holds hits of both grids, as ADR 0027 requires.
 
+**With `--window-rule`** (ADR 0028, session 148, merged after this
+option was measured): the rule levels every detection of both searches
+(`Options::window_rule`, read by `Evidence::confidence`), so with
+`--window-rule shifted` a play that rule makes confident covers its
+time, and the stretches, the confident-first join and the plays all
+follow that rule. With both `--window-rule` and `--shifted-windows`
+each grid's detections are levelled by the rule before the merges
+above. None of the measurements of session 144 used `--window-rule`.
+
 **With `--under`** (ADR 0025) the audio left under each confident entry
 is searched by the same rule on one grid, as `--under` always is.
 Turntable detections that `--under` drops anyway (the taken-out file's

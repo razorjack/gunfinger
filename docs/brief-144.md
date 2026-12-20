@@ -194,3 +194,15 @@ copied here); they bind this session beside `docs/session-rules.md`.
   figures, identity scoped (byte-identical outputs, regressions equal
   apart from timing), "wrong confident answer" throughout, and 0018 as
   the source of 1.57.
+- **D15 (05:45) Merge of `night-2026-12-19` (`4803a49`, with session
+  148).** Session 148 finished first and took ADR 0028, so this ADR is
+  0029 (renumbered in every document of this session, the registration
+  0860's cross-reference included). Conflicts: `Matching` (both
+  sessions' fields and enums kept), the harness's gap search tests
+  (this session's: moved to the core), `identify.rs` (148's
+  `Options { window_rule, .. }` passed to `--playback gaps` too, so the
+  window rule decides "confident" for the stretches; ADR 0029 says so),
+  CLAUDE.md item 10, notes and status (both kept). The test helpers
+  gained 148's `Evidence::overlapping` and `Request::window_rule`.
+  Checks on the merged build `s144-c`: identity against a build of
+  `4803a49` (`s144-night`), both regressions `--strict`.

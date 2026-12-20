@@ -178,6 +178,16 @@ enum Command {
         /// 40,000 (ADR 0027, proposed; off by default).
         #[arg(long)]
         shifted_windows: bool,
+        /// Relax the rule's 3 windows of 10 s for short plays, in the same
+        /// search: `shifted` also counts each match's hits in windows
+        /// starting 5 s later and accepts 240 hits in 3 windows of either
+        /// set (what --shifted-windows decides, without its second search);
+        /// `two-windows` accepts 240 hits in 2 windows; `overlapping`
+        /// counts windows starting every 5 s and accepts 242 distinct hits
+        /// in 3 of them, or the default rule's 240 hits in 3 windows. A track listed without the option is listed with
+        /// it (ADR 0028, proposed; off by default).
+        #[arg(long, value_enum, conflicts_with_all = ["shifted_windows", "single_pass"])]
+        window_rule: Option<WindowRuleChoice>,
     },
     /// List every candidate around a moment of a recording, weak ones
     /// included, with what each lacks for the next level.
@@ -381,6 +391,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             again,
             under,
             shifted_windows,
+            window_rule,
         } => identify::run(&identify::Request {
             audio: &audio,
             source: source(
@@ -398,6 +409,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             again,
             under,
             shifted_windows,
+            window_rule: window_rule.map(WindowRuleChoice::rule),
             style: stdout_style,
             jobs,
             console,
@@ -553,4 +565,23 @@ fn color_error_reports(color: ColorChoice) {
     let _ = miette::set_hook(Box::new(move |_| {
         Box::new(miette::MietteHandlerOpts::new().color(forced).build())
     }));
+}
+
+/// `identify --window-rule`'s values (ADR 0028).
+#[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
+enum WindowRuleChoice {
+    Shifted,
+    TwoWindows,
+    Overlapping,
+}
+
+impl WindowRuleChoice {
+    fn rule(self) -> gunfinger_core::confidence::WindowRule {
+        use gunfinger_core::confidence::WindowRule;
+        match self {
+            WindowRuleChoice::Shifted => WindowRule::Shifted,
+            WindowRuleChoice::TwoWindows => WindowRule::TwoWindows,
+            WindowRuleChoice::Overlapping => WindowRule::OVERLAPPING_ABOVE_STRANGERS,
+        }
+    }
 }

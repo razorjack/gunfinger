@@ -800,8 +800,25 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   the search at 262 tracks and 1.80 at NAS scale (2.0 before; one mix
   at 4 jobs, the NAS figure under the lighter of two loads; 0810-0812);
   a further saving would group each window's hits once for both grids
-  (ADR 0027, "Cost"). Next: the user's
-  decision (decisions queue item 1), then ADR 0027's missing steps.
+  (ADR 0027, "Cost"). Session 137 (0790-0795):
+  on fixed evidence the second grid's gain is almost all its second
+  decision (L2r, one search, nearly the same recall at 106 related
+  versions); V3 at 200 finds 22 points more fresh plays of 11.0-25 s at
+  an equal cost (registered) but names files sharing no artist or title
+  with absent recordings; W2 at 240 is the next candidate for the
+  shared-passage test (session 148).
+  Session 148 (0900-0909, branch
+  `s148-window-vote`, ADR 0028 proposed): `identify --window-rule
+  shifted` takes the second grid's decision on one search's hits (240
+  hits in 3 windows of either grid): 175 wrong pairs on the shared
+  panels against the second grid's 179, as many plays (778 and 2,897
+  against 776 and 2,894), nothing named on 3,000 absent recordings, no
+  measurable added search time; `two-windows` and `overlapping` find a
+  quarter more of the fresh short plays but fail the shared-material bars; V3 at 200
+  names files on 6 of 3,000 absent recordings. Recommended: `shifted`
+  in place of `--shifted-windows`, opt-in. Next: the user's decision
+  (decisions queue item 1), then ADR 0027's missing steps for the rule
+  chosen.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed

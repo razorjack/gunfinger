@@ -1645,6 +1645,7 @@ mod tests {
             gap_rungs: 0,
             gap_key_lock: false,
             gap_join: crate::matching::Join::Hits,
+            window_rule: None,
         };
 
         let QueryAudio::Mono(samples) = brief_audio(&play, &matching(FrontEnd::Downmix)).unwrap()

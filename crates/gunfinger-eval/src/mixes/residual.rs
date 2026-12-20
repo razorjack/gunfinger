@@ -832,6 +832,7 @@ mod tests {
             invariant: false,
             verified: None,
             counted: None,
+            overlapping: None,
         };
         let score = PlayScore {
             truth: a.clone(),
@@ -864,6 +865,7 @@ mod tests {
             invariant: false,
             verified: None,
             counted: None,
+            overlapping: None,
         }
     }
 

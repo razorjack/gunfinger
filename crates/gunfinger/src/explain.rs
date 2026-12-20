@@ -342,6 +342,7 @@ mod tests {
             hits: 220,
             pass: Pass::Fitted,
             counted: None,
+            overlapping: None,
         };
 
         assert_eq!(short_of(fitted), "confident: 20 more hits");
