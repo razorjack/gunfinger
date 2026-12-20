@@ -130,3 +130,19 @@ cable (local address 192.168.88.250) at 01:48.
   `hits-alone` matches at 241 (105) and `first-pass` at 178 (104)
   (`work/s146/calibration.json`, SHA-256 `1674aa60...`). Blocks 1 and 2
   run at once, 5 jobs each; block 3 only if both end before 05:45.
+- **Running** (03:36): `work/s146/render.sh 8` (tmux `s146-render`),
+  then `work/s146/queue.sh` starts `block.sh 1 5` and `block.sh 2 5`
+  (tmux `s146-b1`, `s146-b2`); logs in `work/s146/logs/` (`queue.log`,
+  one log per run), reports in `work/s146/runs/<arm>/`. Registered at
+  `298cf571` (`work/s146/registered.txt`).
+- **D11** (04:46, block 3 and the stray panel file). The default's runs
+  took 51 and 60 minutes per block (the pilot's rate on a lighter load
+  suggested about 35); blocks 1 and 2 end near 05:20, so block 3 cannot
+  end before 05:45 and is not run, as registered (decided on time alone,
+  no score read). From 03:36 to 04:45 the main checkout held another
+  session's untracked `docs/panels/sweep-seed-1441.json`; this session
+  ran no regression in that window and compares no report's provenance.
+- **D12** (05:12). Block 1 was scored alone once to check that the
+  scorer runs on real reports (`work/s146/score-b1-check.json`), after
+  D11 and while block 2 ran; nothing was changed after it, and the
+  registered score reads both blocks.
