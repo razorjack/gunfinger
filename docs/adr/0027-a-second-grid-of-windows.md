@@ -12,6 +12,12 @@ and the JSON reports, tracklists and tables of the three development
 mixes are byte-identical, and the 262-track regression's reports equal
 its baseline's apart from timing (experiment 0780).
 
+Session 148 proposes ADR 0028's `identify --window-rule shifted` in its
+place: the same decision (240 hits in 3 windows of either grid) on the
+first search's hits, without the second search, with a near-equal
+outcome on the shared panels (175 wrong pairs against 179) and no
+measurable added search time (experiments 0905-0909).
+
 ## Context
 
 The default matcher calls a detection confident at 240 hits in 3

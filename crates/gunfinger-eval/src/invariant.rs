@@ -1200,6 +1200,7 @@ pub fn scan_on(
             verified: None,
             counted: counted_record(&detection.evidence),
             placed: crate::positions::of(detection),
+            overlapping: None,
         })
         .collect();
     let duration_seconds = audio.samples.len() as f64 / f64::from(PROFILE.sample_rate);

@@ -25,6 +25,125 @@ pub struct Evidence {
     /// engine's union rule (`Union`): set by the harness from the chain's
     /// lines, `None` for every other search.
     pub counted: Option<Counted>,
+    /// The second pass's counts on both grids of windows and the rule that
+    /// reads them (`identify --window-rule`, ADR 0028, proposed): with
+    /// them, `Pass::Fitted` evidence is levelled by `Overlapping::level`.
+    /// `None` for every search without the option.
+    pub overlapping: Option<Overlapping>,
+}
+
+/// A rule of one search that relaxes the window condition of
+/// `FITTED_RULE` (session 137, experiments 0790-0795; ADR 0028). Each reads
+/// the second pass's hits of one search; the possible tier stays 60 hits
+/// of the first grid.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WindowRule {
+    /// "V3": `min_hits` distinct hits in 3 counted windows or more of both
+    /// grids together, windows of 10 s starting every 5 s.
+    Overlapping { min_hits: u32 },
+    /// "L2r": `FITTED_RULE` on the first grid's windows or on the windows
+    /// starting 5 s later, each grid's counted hits alone: the decision of
+    /// `--shifted-windows` without its second search.
+    Shifted,
+    /// "W2": `FITTED_RULE`'s 240 hits in 2 windows of the first grid.
+    TwoWindows,
+}
+
+impl WindowRule {
+    /// V3 at its threshold matched to the second grid's related versions on
+    /// the shared panels (0790): 200.
+    pub const OVERLAPPING_MATCHED: WindowRule = WindowRule::Overlapping { min_hits: 200 };
+    /// V3 one hit above the strongest file of groups (c) and (d) it names on
+    /// session 135's 3,000 absent recordings that `FITTED_RULE` does not
+    /// (241 hits, experiment 0903): 242.
+    pub const OVERLAPPING_ABOVE_STRANGERS: WindowRule = WindowRule::Overlapping { min_hits: 242 };
+
+    /// The rule's short name, as the harness's reports record it.
+    pub fn name(self) -> String {
+        match self {
+            WindowRule::Overlapping { min_hits } => format!("overlapping-{min_hits}"),
+            WindowRule::Shifted => String::from("shifted-240"),
+            WindowRule::TwoWindows => String::from("two-windows-240"),
+        }
+    }
+
+    /// The rule a `name` names.
+    pub fn from_name(name: &str) -> Option<WindowRule> {
+        match name {
+            "shifted-240" => Some(WindowRule::Shifted),
+            "two-windows-240" => Some(WindowRule::TwoWindows),
+            _ => name
+                .strip_prefix("overlapping-")?
+                .parse()
+                .ok()
+                .map(|min_hits| WindowRule::Overlapping { min_hits }),
+        }
+    }
+
+    /// The rule in words, as reports record it.
+    pub fn text(self) -> String {
+        let possible = MIN_POSSIBLE_HITS;
+        let hits = FITTED_RULE.min_hits;
+        match self {
+            WindowRule::Overlapping { min_hits } if min_hits <= hits => format!(
+                "confident: {min_hits} distinct hits in {MIN_WINDOWS} windows of 10 s starting every 5 s; possible: {possible} hits"
+            ),
+            WindowRule::Overlapping { min_hits } => format!(
+                "confident: {min_hits} distinct hits in {MIN_WINDOWS} windows of 10 s starting every 5 s, or {hits} hits in {MIN_WINDOWS} windows; possible: {possible} hits"
+            ),
+            WindowRule::Shifted => format!(
+                "confident: {hits} hits in {MIN_WINDOWS} windows starting at 0 s or at 5 s; possible: {possible} hits"
+            ),
+            WindowRule::TwoWindows => {
+                format!("confident: {hits} hits in 2 windows; possible: {possible} hits")
+            }
+        }
+    }
+}
+
+/// A detection's counted windows on two grids of 10 s windows, the second
+/// starting half a window after the first, and the hits of their densest
+/// runs: both grids together (a hit counted once when both grids' windows
+/// count it), and the second grid alone; the first grid's are the
+/// evidence's own `windows` and `hits`. Windows of both grids overlap, so
+/// `windows` counts windows starting every 5 s, not 10 s stretches of
+/// music. `rule` reads them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Overlapping {
+    pub rule: WindowRule,
+    pub windows: u32,
+    pub hits: u32,
+    pub shifted_windows: u32,
+    pub shifted_hits: u32,
+}
+
+impl Overlapping {
+    /// The level of `evidence`, whose counts these are, under `rule`.
+    /// Whenever `FITTED_RULE` passes on the first grid, each rule passes:
+    /// `Shifted` and `TwoWindows` read the first grid's counts directly, and
+    /// `Overlapping` accepts them besides its own count, since a threshold
+    /// above 240 could otherwise drop a detection whose second grid adds no
+    /// hit.
+    pub fn level(self, evidence: &Evidence) -> Confidence {
+        let hits = FITTED_RULE.min_hits;
+        let first = evidence.hits >= hits && evidence.windows >= MIN_WINDOWS;
+        let confident = match self.rule {
+            WindowRule::Overlapping { min_hits } => {
+                first || (self.hits >= min_hits && self.windows >= MIN_WINDOWS)
+            }
+            WindowRule::Shifted => {
+                first || (self.shifted_hits >= hits && self.shifted_windows >= MIN_WINDOWS)
+            }
+            WindowRule::TwoWindows => evidence.hits >= hits && evidence.windows >= 2,
+        };
+        if confident {
+            Confidence::Confident
+        } else if evidence.hits >= MIN_POSSIBLE_HITS {
+            Confidence::Possible
+        } else {
+            Confidence::Weak
+        }
+    }
 }
 
 /// The windows of one chain that each hold at least a quarter of the
@@ -329,13 +448,15 @@ impl Evidence {
             hits,
             pass: Pass::Ladder,
             counted: None,
+            overlapping: None,
         }
     }
 
     pub fn confidence(&self) -> Confidence {
-        match (self.pass, invariant_rule()) {
-            (Pass::Invariant, InvariantRule::Union(union)) => union.level(self),
-            (pass, _) => pass.rule().level(self),
+        match (self.pass, invariant_rule(), self.overlapping) {
+            (Pass::Invariant, InvariantRule::Union(union), _) => union.level(self),
+            (Pass::Fitted, _, Some(overlapping)) => overlapping.level(self),
+            (pass, _, _) => pass.rule().level(self),
         }
     }
 
@@ -365,6 +486,7 @@ mod tests {
             hits,
             pass: Pass::Invariant,
             counted: counted.map(|(windows, hits)| Counted { windows, hits }),
+            overlapping: None,
         }
     }
 
@@ -515,6 +637,103 @@ mod tests {
         assert!(
             text.starts_with("confident: A40 or T3-36 at quota 40 (hits x 20 / 40 of at least 40 in 3 windows, or at least 3 windows of hits x 4 >= 40 summing to at least 36 scaled hits)"),
             "{text}"
+        );
+    }
+
+    fn fitted(windows: u32, hits: u32, rule: WindowRule, counts: Option<[u32; 4]>) -> Evidence {
+        Evidence {
+            windows,
+            hits,
+            pass: Pass::Fitted,
+            counted: None,
+            overlapping: counts.map(
+                |[windows, hits, shifted_windows, shifted_hits]| Overlapping {
+                    rule,
+                    windows,
+                    hits,
+                    shifted_windows,
+                    shifted_hits,
+                },
+            ),
+        }
+    }
+
+    const V3: WindowRule = WindowRule::OVERLAPPING_MATCHED;
+
+    #[test]
+    fn overlapping_windows_take_their_threshold_of_distinct_hits_in_3_windows() {
+        // Two windows of the first grid, a third on the shifted grid.
+        let level = |w, h, c| fitted(w, h, V3, c).confidence();
+        assert_eq!(level(2, 230, Some([3, 200, 1, 50])), Confidence::Confident);
+        assert_eq!(level(2, 230, Some([3, 199, 1, 50])), Confidence::Possible);
+        assert_eq!(level(2, 230, Some([2, 400, 0, 0])), Confidence::Possible);
+        assert_eq!(level(1, 59, Some([2, 59, 1, 3])), Confidence::Weak);
+        // The possible tier reads the first grid's hits.
+        assert_eq!(level(1, 60, Some([2, 61, 1, 3])), Confidence::Possible);
+        let above = WindowRule::OVERLAPPING_ABOVE_STRANGERS;
+        assert_eq!(
+            fitted(2, 230, above, Some([3, 241, 1, 50])).confidence(),
+            Confidence::Possible
+        );
+        assert_eq!(
+            fitted(2, 230, above, Some([3, 242, 1, 50])).confidence(),
+            Confidence::Confident
+        );
+        // Above 240, today's rule still passes when the shifted grid adds
+        // no hit.
+        assert_eq!(
+            fitted(3, 240, above, Some([3, 240, 0, 0])).confidence(),
+            Confidence::Confident
+        );
+        assert_eq!(
+            above.text(),
+            "confident: 242 distinct hits in 3 windows of 10 s starting every 5 s, or 240 hits in 3 windows; possible: 60 hits"
+        );
+        // Without the counts, the fitted rule as before.
+        assert_eq!(level(2, 400, None), Confidence::Possible);
+        assert_eq!(level(3, 240, None), Confidence::Confident);
+        assert_eq!(level(3, 239, None), Confidence::Possible);
+    }
+
+    #[test]
+    fn the_shifted_decision_reads_either_grid_alone_at_240_in_3_windows() {
+        let level = |w, h, c| fitted(w, h, WindowRule::Shifted, Some(c)).confidence();
+        assert_eq!(level(2, 300, [5, 330, 3, 240]), Confidence::Confident);
+        assert_eq!(level(2, 300, [5, 330, 3, 239]), Confidence::Possible);
+        assert_eq!(level(2, 300, [5, 330, 2, 300]), Confidence::Possible);
+        assert_eq!(level(3, 240, [4, 240, 1, 10]), Confidence::Confident);
+        // Both grids' hits are never added.
+        assert_eq!(level(2, 200, [4, 239, 2, 200]), Confidence::Possible);
+    }
+
+    #[test]
+    fn two_windows_take_240_hits_of_the_first_grid() {
+        let level = |w, h| fitted(w, h, WindowRule::TwoWindows, Some([0, 0, 0, 0])).confidence();
+        assert_eq!(level(2, 240), Confidence::Confident);
+        assert_eq!(level(2, 239), Confidence::Possible);
+        assert_eq!(level(1, 900), Confidence::Possible);
+    }
+
+    #[test]
+    fn the_counts_apply_only_to_the_second_pass() {
+        // Single-pass evidence under 200 hits in 3 windows stays possible
+        // whatever counts it carries.
+        let ladder = Evidence {
+            pass: Pass::Ladder,
+            ..fitted(2, 150, WindowRule::TwoWindows, Some([3, 300, 3, 300]))
+        };
+        assert_eq!(ladder.confidence(), Confidence::Possible);
+        assert_eq!(
+            WindowRule::OVERLAPPING_MATCHED.text(),
+            "confident: 200 distinct hits in 3 windows of 10 s starting every 5 s; possible: 60 hits"
+        );
+        assert_eq!(
+            WindowRule::Shifted.text(),
+            "confident: 240 hits in 3 windows starting at 0 s or at 5 s; possible: 60 hits"
+        );
+        assert_eq!(
+            WindowRule::TwoWindows.text(),
+            "confident: 240 hits in 2 windows; possible: 60 hits"
         );
     }
 

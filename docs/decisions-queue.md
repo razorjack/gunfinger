@@ -179,6 +179,28 @@ external review (`docs/research/2026-11-05-external-review.md`).
   borders) and on a larger absent panel with the evidence saved. Not
   V3 or W2 at their matched thresholds: the cost in related versions
   misses the unrelated files they name.
+- **One search instead of two (session 148, 0900-0909, branch
+  `s148-window-vote`; ADR 0028 there, proposed).** `identify
+  --window-rule shifted|two-windows|overlapping`, off by default and
+  byte-identical when off (0901), counts each candidate's hits on the
+  grid 5 s later in the same search's second pass. `shifted` is the
+  second grid's decision without its second search (240 hits in 3
+  windows of either grid). Measured: on the shared panels at every
+  offset `shifted` passes 0831's bars (175 wrong pairs; today 169, the
+  second grid 179; true plays 414 against 415), on 3,000 absent
+  recordings it names nothing beyond today's rule, on the seen plays it
+  finds 778 against 776 and on 137's fresh plays 2,897 against 2,894,
+  and its count adds no measurable search time where the second search
+  takes 1.66-1.76 times as long (0907). `two-windows` (240 hits in 2 windows)
+  and `overlapping` (242 distinct hits in 3 windows every 5 s) find
+  891 of the seen plays and 3,642-3,643 of the fresh ones but name related versions on 10 s
+  shared passages (204 wrong pairs, N1 and N3 fail); V3 at 200, 137's
+  matched rule, names files beyond today's rule on 6 of 3,000 absent
+  recordings (0903). **Recommendation (session 148, by the rule fixed in
+  0904): `--window-rule shifted` in place of `--shifted-windows`**,
+  opt-in, off by default; the other two values are not offered. To
+  decide: whether ADR 0028's `shifted` replaces ADR 0027's second
+  search, and whether the other two values stay in the code.
 
 ### 2. `identify --under` on by default (ADR 0025, Proposed)
 

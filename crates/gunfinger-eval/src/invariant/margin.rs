@@ -50,6 +50,7 @@ fn evidence(windows: u32, hits: u32) -> Evidence {
         hits,
         pass: Pass::Invariant,
         counted: None,
+        overlapping: None,
     }
 }
 
@@ -58,6 +59,7 @@ const NO_EVIDENCE: Evidence = Evidence {
     hits: 0,
     pass: Pass::Invariant,
     counted: None,
+    overlapping: None,
 };
 
 pub fn run(reports: &Path, development_set: &str, rule: Rule) -> Result<(), String> {

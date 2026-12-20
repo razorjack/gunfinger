@@ -177,6 +177,7 @@ pub mod tests {
             confidence: Level::Confident,
             windows: 4,
             hits: 400,
+            overlapping: None,
         }
     }
 
@@ -205,6 +206,7 @@ pub mod tests {
                 confidence,
                 windows: 4,
                 hits,
+                overlapping: None,
             }],
             shares_material_with: None,
             other_titles: Vec::new(),

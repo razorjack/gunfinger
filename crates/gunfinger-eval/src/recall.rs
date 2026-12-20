@@ -1644,6 +1644,7 @@ mod tests {
             second_pass_fit: Fit::ChainSpeed,
             gap_rungs: 0,
             gap_key_lock: false,
+            window_rule: None,
         };
 
         let QueryAudio::Mono(samples) = brief_audio(&play, &matching(FrontEnd::Downmix)).unwrap()

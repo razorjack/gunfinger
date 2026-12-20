@@ -961,6 +961,7 @@ mod tests {
             verified: None,
             counted: None,
             placed: None,
+            overlapping: None,
         };
         for field in 0..4 {
             let mut new = old.clone();

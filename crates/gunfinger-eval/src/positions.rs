@@ -66,6 +66,7 @@ mod tests {
                 hits: 120,
                 pass: Pass::Ladder,
                 counted: None,
+                overlapping: None,
             },
         };
 
@@ -95,6 +96,7 @@ mod tests {
             verified: None,
             counted: None,
             placed: None,
+            overlapping: None,
         };
 
         let written = serde_json::to_string(&found).unwrap();
