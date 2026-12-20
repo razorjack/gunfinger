@@ -74,7 +74,10 @@ anything else:
    (`docs/brief-153.md`, `docs/session-153-checklist.md`, experiments
    0940 and up: wrong versions by window placement on passages drawn at
    random from new recordings with an indexed relative by name, both
-   arms, registered; `scripts/analysis/relatives_by_placement.py`)
+   arms, registered; `scripts/analysis/relatives_by_placement.py`); session
+   155's (`docs/brief-155.md`, `docs/session-155-checklist.md`, experiments
+   0960-0962: two windows at a higher threshold, replayed from the
+   night's saved evidence, exploratory; `scripts/analysis/two_window_threshold.py`)
 11. for recall beyond the corpus recordings: the roadmap's "Recall
    beyond the corpus recordings", experiments 0027, 0068 and 0074, and
    session 28's (0143-0145; 0150 is session 24b's)

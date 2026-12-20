@@ -827,7 +827,11 @@ inside the brief's bound; reopen only if `--under`'s default needs it).
   2,624; no play newly wrong with the recording indexed; a relative
   named on only 6 recordings, so the shared-passage readings were not
   tested. Next for `shifted`: a shared-passage panel of passages known
-  to be shared.
+  to be shared. Session 155 (0960-0962, exploratory replay): "`shifted`
+  or 380 hits in 2 windows" meets the shared-panel bars on the seen
+  halves and finds 252 of 1,400 plays of 10 s (two windows at 240:
+  1,134), but 380 is fitted and the wrong versions' hits overlap true
+  10 s plays'; testable only on the validation halves, beside `shifted`.
 - **Speed that wanders within a play.** *Done for pitch rides (ADR 0021,
   0232); open: wander within one side and rides inside short plays.*
   `SpansAtSpeed(0.006)` (the harness's opt-in was `--apart-in-speed
