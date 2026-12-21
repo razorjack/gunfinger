@@ -253,6 +253,8 @@ def main():
     parser.add_argument('--out', required=True, type=Path, help='new directory, must not exist')
     parser.add_argument('--jobs', type=int, default=2, help='workers per stage (1-8, default 2)')
     args = parser.parse_args()
+    if sys.version_info < (3, 11):
+        parser.error('Python 3.11 or later is required for tomllib in the scorer')
     if not 1 <= args.jobs <= 8:
         parser.error('--jobs must be between 1 and 8')
     out = args.out.absolute()

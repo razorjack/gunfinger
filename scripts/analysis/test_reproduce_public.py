@@ -93,6 +93,15 @@ class Repeat(unittest.TestCase):
             rp.extract(archive('set/file', stat.S_IFLNK), self.out, 'set')
         self.assertFalse(self.out.exists())
 
+    def test_old_python_stops_before_creating_output(self):
+        with patch.object(sys, 'argv', ['repeat', '--out', str(self.out), '--fetch']), \
+                patch.object(sys, 'version_info', (3, 10)), patch.object(sys, 'stderr', io.StringIO()) as err:
+            with self.assertRaises(SystemExit) as failure:
+                rp.main()
+            self.assertEqual(failure.exception.code, 2)
+            self.assertIn('Python 3.11', err.getvalue())
+        self.assertFalse(self.out.exists())
+
     def test_existing_directory_untouched(self):
         self.out.mkdir()
         with patch.object(sys, 'argv', ['repeat', '--out', str(self.out), '--fetch']):

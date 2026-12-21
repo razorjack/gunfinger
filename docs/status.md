@@ -213,3 +213,8 @@ The reviewed [runner](../scripts/analysis/reproduce_public.py) passed
 42 synthetic tests. Next run 1060 offline with four workers.
 [1061](experiments/1061-public-zip-names.md) records the first stop
 before indexing. Repeat with UTF-8 ZIP names and unchanged checks.
+[1062](experiments/1062-public-repeat-results.md) matched both scores
+and the two paired analyses offline. See the [recipe](publication/unmixdb-window-test.md)
+and [handoff](session-notes.md#session-176). Keep D21 and D22 unchanged.
+Final review corrected the Python minimum to 3.11. All 44 targeted
+tests passed. Verify the contents of any future public checkout.

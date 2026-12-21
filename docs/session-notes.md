@@ -27,6 +27,7 @@ Numbers can be missing and merges can arrive out of order.
 - [173](#session-173), 2026-12-21, fourth website draft and window counts, `s173-paper-and-explanation`.
 - [175](#session-175), 2026-12-21, stereo annotation, `s175-ddj-annotation`.
 - [174](#session-174), 2026-12-21, shared-passage inventory, `s174-shared-passage-feasibility`.
+- [176](#session-176), 2026-12-21, public window command, `s176-public-paper-reproduction`.
 
 ## Session 161
 
@@ -509,3 +510,30 @@ and [audit](research/2026-12-21-shared-passage-feasibility.md).
   registration revisions and exit lines, repeated the 13 synthetic
   tests and checked the reported counts against the saved aggregate.
   No new inventory run or baseline change.
+
+## Session 176
+
+2026-12-21, `s176-public-paper-reproduction` from local master `c90d5f64`.
+[Brief](brief-176.md), [checks](session-176-checklist.md),
+[recipe](publication/unmixdb-window-test.md) and
+[results and command](experiments/1062-public-repeat-results.md).
+
+- Registered 1060 at `99a21e60`. Independent Sol high review before
+  `5619322d` led to host selection, bounded downloads, reporting both
+  values and more tests. That run stopped before indexing (1061).
+  A second Sol high review cleared the ZIP correction at `1ac54319`.
+- The offline repeat matched all digests, controls and paired results.
+  Main checkout work/s176 holds both attempts and logs. Preserve locally.
+  No baselines changed. No kit, keys, paper or release changes.
+- A future public Git checkout needs the three Rust crates including
+  embedded resources, workspace manifests, Cargo.lock, stable toolchain,
+  the recipe, docs/experiments/data/0854-unmixdb-window-digests.txt and
+  the runner with its analysis scripts. Keep unmixdb_window_plays,
+  unmixdb_window_score, public_rescues, fixed_hit_replay and their
+  imports unmixdb_truth, equal_cost, mix_pieces, nas_panel, query_ledger,
+  rule_candidates, window_rule and window_rules. No panel or ledger
+  inputs are needed. Check that checkout separately before release.
+- Final independent Sol high review confirmed the claims and identified
+  the Python 3.11 minimum. Added an early check and regression test.
+  All 44 tests and the rendered recipe checks passed. S/verify.log
+  confirms the score digest. Linux only, with simulated downloads.

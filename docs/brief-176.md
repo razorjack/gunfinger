@@ -11,3 +11,6 @@ synthetic tests. No other audio, prior runs, private data, labels,
 panels, keys, reserved sets or general suite. Work locally under
 the assigned CPU limits. See the [checks](session-176-checklist.md)
 and [registration](experiments/1060-public-repeat.md).
+
+[1062](experiments/1062-public-repeat-results.md) completes the repeat
+after correcting the interpretation of unflagged UTF-8 filenames.
