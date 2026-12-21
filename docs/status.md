@@ -90,3 +90,12 @@ is unchanged. Integrated `7ca82fbf` locally after session 167.
 The [manual builds](cli-archives.md) await a hosted test
 and a distribution decision. See the [handoff](session-notes.md#session-165)
 and [checks](session-165-checklist.md).
+
+## 2026-12-21, session 168, version evidence on music
+
+[1000](experiments/1000-version-waveform.md) registers paired searches of
+both shared development plans on isolated indexes. D5 still stops set scans.
+[1001](experiments/1001-version-results.md) lost 137 of 279 correct
+names on development renders. Integrated `083bf3a1` locally after
+checking the counts against the saved searches. Stop the waveform rule. See the
+[handoff](session-notes.md#session-168) and D7 on presentation.

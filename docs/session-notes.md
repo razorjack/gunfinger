@@ -17,6 +17,7 @@ Numbers can be missing and merges can arrive out of order.
 - [163](#session-163), 2026-12-21, Knowledge Magazine credits, `master`.
 - [167](#session-167), 2026-12-21, version evidence, `s167-version-evidence`.
 - [165](#session-165), 2026-12-21, installation and the first tracklist, `s165-first-run`.
+- [168](#session-168), 2026-12-21, versions on development music, `s168-real-versions`.
 
 ## Session 161
 
@@ -138,3 +139,46 @@ with 429 hits using the extracted Linux x86-64 binary. Reindexing
 extracted no files. See `work/s165/master-check.log` and
 `work/s165/master-walk.log`. Workflow lint, five packaging tests
 and eight simulated draft cases passed. No hosted run or release.
+
+## Session 168
+
+2026-12-21, s168-real-versions at af826ebb. [Brief](brief-168.md),
+[checks](session-168-checklist.md), [registration](experiments/1000-version-waveform.md)
+at 95461614, [results](experiments/1001-version-results.md),
+[methods and tables](research/2026-12-21-real-versions.md).
+
+- Reused both shared development plans only. The 265 and 40,666 record
+  stores match status. The merged clusters digest starts 4c2c8d4f,
+  the map b556ddb3. Eligibility checks used exact development roles,
+  source headers, cluster membership and frozen labels. One plan copy
+  outside its source cluster and six identical decoded streams stayed
+  out. No new listening or changes to shared data, labels or baselines.
+- Release s156-b (7f69ed23), checksums verified. Only figure commands
+  differ in the crates. The default ladder searched scratch indexes.
+  No product changes, validation, set scans or regression runs. D5
+  still stops scans. Restricted access rules out scripts/check.sh
+  because harness tests embed other panels.
+- Main work/s168 contains affinity, REGISTERED, pilot.log, main.log,
+  the anonymous membership lists and reports, calibration.json and
+  both aggregate files. The searches took about 16 s and 267 s
+  including renders and scoring on a shared machine, both exit 0.
+  audit.log checks every result and independent.log checks exclusions
+  and totals. broad.log and mapped.log give the descriptive checks
+  after scoring. dual.log isolates the paired version controls. Removed
+  scratch audio and builds after checking. See the checklist for preparation.
+- Separate read-only Sol reviews before registration and before results.
+  The first reviewer reported running some read-only output filters
+  outside the wrapper. Parent computation paused during both reviews.
+  Main commands used run168 168, affinity 0–9, eight search workers
+  at most. No shared index writes or NAS-scale search.
+- Stop this rule. The loss of correct names fails both limits. D7
+  remains the user's choice on presenting shared passages. No rule
+  change or additional validation recommended.
+
+Integrated `083bf3a1` with local master at `801ea735`. The analysis
+code matches the registration. The integration check used saved index
+membership and search results to recount 30 pilot and 354 reporting
+searches without rerunning the audio. It reproduced the cutoff, both
+retention failures and the counts for dual play. See
+`work/s168/master-recount.log`. Eight Python tests, two Rust tests
+and Rust formatting passed on the combined tree.
