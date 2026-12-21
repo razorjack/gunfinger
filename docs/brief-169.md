@@ -11,3 +11,7 @@ Keep the scorer, product, research choices and publication unchanged.
 join. Review and test on synthetic inputs first. Record the commit locally,
 then compute, check independently and review the conclusions. Keep all
 outputs local. [Checklist](session-169-checklist.md).
+
+[1011](experiments/1011-public-rescue-results.md) answers the paired
+question. The [methods note](research/2026-12-21-public-rescues.md)
+separates the fixed shift from the continuous placement comparison.

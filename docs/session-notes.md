@@ -20,6 +20,7 @@ Numbers can be missing and merges can arrive out of order.
 - [168](#session-168), 2026-12-21, versions on development music, `s168-real-versions`.
 - [164](#session-164), 2026-12-21, names within entries, `s164-tracklist-names`.
 - [166](#session-166), 2026-12-21, home page, `s166-homepage`.
+- [169](#session-169), 2026-12-21, public rescues, `s169-public-rescues`.
 
 ## Session 161
 
@@ -270,3 +271,27 @@ the home page labels every other ten-minute grid line so the first two
 times stay apart. Added a browser check for spacing. The site checks,
 ten-page build and all 15 Chromium checks passed on the integrated tree.
 Final screenshots are in `work/s166/integrated/`.
+
+## Session 169
+
+2026-12-21, `s169-public-rescues` from `f2cc8d38`.
+[Brief](brief-169.md), [checklist and commands](session-169-checklist.md),
+[analysis](research/2026-12-21-public-rescues.md).
+
+- [1010](experiments/1010-public-rescues.md), `633818e8`, froze the
+  analysis after independent Sol high review. Added a direct 5 s
+  check, evidence diagnostics, two tests and the recipe-relative command.
+  All 32 synthetic Python tests passed. No builds, scans or Rust suite.
+- [1011](experiments/1011-public-rescue-results.md) finds 94 of 96
+  second-search rescues on fixed evidence. The two misses and six
+  extra plays involve six recordings. The original scorer and an
+  independent reconstruction agree. No held-out names.
+- A fresh Sol high review reproduced the recording counts, Wilson
+  interval and bootstrap boundary from aggregates. Clarified in 1011
+  that 0851(c) restricts hits to the label and varies grid start.
+- Main checkout `work/s169/` holds REGISTERED, input hashes,
+  rescues.json, the two audit programs, aggregate logs and WORK-DONE.
+  Only the authorised public outputs of 0850 in `work/s141/` were
+  read. No changes to data, stores, publication or product.
+- Integrate locally. This is a retrospective measurement. D1 still
+  needs independent evidence and D21 still governs release.

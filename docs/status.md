@@ -128,6 +128,8 @@ Integrated `2546d226` locally and separated the timeline labels on narrow phones
 
 ## 2026-12-21, session 169, paired public rescues
 
-[1010](experiments/1010-public-rescues.md) specifies a retrospective
-replay on the 702 generated queries from 0850. Check the intersection
-after freezing the analysis. See the [checks](session-169-checklist.md).
+[1011](experiments/1011-public-rescue-results.md) finds that 94 of 96
+second-search rescues survive on the first search's evidence in the
+702 generated public queries. The [paired analysis](research/2026-12-21-public-rescues.md)
+is retrospective. See the [handoff](session-notes.md#session-169)
+for checks. Independent real short plays remain open.
