@@ -172,6 +172,16 @@ fn authored_display_cases() {
 }
 
 #[test]
+fn a_single_credit_can_use_the_full_title_when_it_already_includes_the_artist() {
+    let credit = tags("Kraken", "Kraken - Side Effects (Teebee Remix)");
+    let mut r = pair(credit.clone(), credit);
+    let expected = " 1.    0:00  Kraken - Side Effects (Teebee Remix)\n";
+    assert_eq!(text(&r), expected);
+    r.plays.truncate(1);
+    assert_eq!(text(&r), expected);
+}
+
+#[test]
 fn flattened_fields_and_repeated_prefixes_cannot_hide_a_title() {
     let r = pair(tags("Alpha - Beta", "Song"), tags("Alpha", "Beta - Song"));
     assert_eq!(

@@ -126,15 +126,16 @@ impl<'a> Observation<'a> {
                     || s.ends_with(" (live tags)"))
         };
         let mut label = match self.artist.as_deref() {
-            Some(artist)
-                if ambiguous(artist)
-                    || ambiguous(&self.title)
-                    || self
-                        .title
-                        .strip_prefix(artist)
-                        .is_some_and(|s| s.starts_with(" - ")) =>
-            {
+            Some(artist) if ambiguous(artist) || ambiguous(&self.title) => {
                 format!("artist={artist:?} title={:?}", self.title)
+            }
+            Some(artist)
+                if self
+                    .title
+                    .strip_prefix(artist)
+                    .is_some_and(|s| s.starts_with(" - ")) =>
+            {
+                title
             }
             Some(artist) => format!("{} - {title}", escape(artist, multiple)),
             None if ambiguous(&self.title) => format!("title={:?}", self.title),

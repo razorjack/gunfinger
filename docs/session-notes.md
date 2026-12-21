@@ -226,4 +226,15 @@ and [ADR 0030](adr/0030-tracklist-names.md).
 - Implementation `b55902bf` passed `scripts/check.sh` after the fixes,
   including cross-target Clippy, 1,141 Rust tests, 14 listening page
   tests and 511 Python tests. No skips. The final replay reproduced
-  the counts above. Ready for local audit and integration.
+  the counts above.
+
+Integrated `31965bd2` locally. In the original report the only visible
+Side Effects credit already included the artist in its title. The
+integration fix prints that complete title once. Where two names
+compete, GF144 and GF243 still show the field boundaries. All 310
+case outputs match the reviewed branch. The only change from the
+original pre-session tracklist is the label for the second Dominion
+credit. The curated tracklist still matches the README. The other
+five formats match the pre-session bytes in every replay.
+The final integration run passed cross-target Clippy, 1,142 Rust
+tests, 14 listening page tests and 511 Python tests without skips.

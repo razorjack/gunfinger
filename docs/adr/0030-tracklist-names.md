@@ -66,7 +66,10 @@ Check every original pair for unresolved confident title differences.
 If representatives would hide one, retain distinct field pairs for that
 entry. Distinguish alternate credits, possible alternatives, different
 versions and a version specified on only one file. Escape controls and soft
-hyphens. Show field boundaries where flattening could hide them.
+hyphens. Show field boundaries where flattening could hide a difference.
+If only one name remains and its title already starts with the exact
+artist followed by ` - `, print the complete title once. Compare the
+original fields before applying this display rule.
 
 ## Consequences
 

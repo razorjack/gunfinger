@@ -46,3 +46,12 @@ to shorten the generated-audio tests. It passed without skips
 (`check-final.log`). Use this log for `b55902bf`. The earlier
 `check1.log` covers the pre-review build. We stopped that run after
 the revised code passed the full suite.
+
+At integration, repeat with the local build named `master`. Run
+`bash "$S/replay" master` and `python3 -B "$S/master-compare.py"`.
+The latter uses separate output files and compares the integrated CLI
+with the same baseline. See `master-counts` and `master-check.log`.
+The replay build replaced the executable during the first integration
+test run. We stopped it and reran `CARGO_PROFILE_TEST_OPT_LEVEL=2
+scripts/check.sh` without concurrent builds. Both profiles gave the
+same output in all six formats on both Knowledge Magazine reports.
