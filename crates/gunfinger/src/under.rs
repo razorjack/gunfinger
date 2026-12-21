@@ -776,7 +776,7 @@ mod tests {
         }
         assert_eq!(
             rendered(&found, ReportFormat::Tracklist),
-            " 1.    0:00  a\n 2.    0:10  x  (also: rip-of-x) (under 1.)\n 3.    0:38  b\n 4.    1:24  insert (possible)\n 5.    1:36  c\n"
+            " 1.    0:00  a\n 2.    0:10  file=\"x.wav\"  (also: file=\"rip-of-x.wav\") (under 1.)\n 3.    0:38  b\n 4.    1:24  insert (possible)\n 5.    1:36  c\n"
         );
     }
 

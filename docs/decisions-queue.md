@@ -159,6 +159,11 @@ to include and how to prevent linkage to published counts (0843,
 
 ## Decided
 
+- **2026-12-21, session 164.** The user approved comparing displayed
+  names within existing entries ([ADR 0030](adr/0030-tracklist-names.md)).
+  Grouping and the separate question of showing shared passages in D7
+  remain unchanged.
+
 - **2026-12-20, session 162.** The user approved shorter startup and
   recovery with the operating state separate from the complete history.
   No engineering or research decision changed.

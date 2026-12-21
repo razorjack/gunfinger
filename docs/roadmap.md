@@ -163,9 +163,11 @@ statistics wait for D7.
   seek independent shared passages, real short plays timed by ear and
   prospective comparisons (D1, D6, 0941,
   [questions](publication/paper/open-questions.md), [internal follow-ups](brief-160.md)).
-- **The printed tracklist.** Whether to retain marked plays or tighten
-  merging across titles needs an ADR. Check equal-rank and real double drops
-  first (0182–0185, 0217).
+- **The printed tracklist.** [ADR 0030](adr/0030-tracklist-names.md)
+  covers names within entries. Check independent examples before extending
+  comparison to plus signs or glyph variants. Retaining marked plays or
+  tightening merges across titles needs an ADR. Check equal-rank and real
+  double drops first (0182–0185, 0217).
 
 ## Engineering
 

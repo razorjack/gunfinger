@@ -18,10 +18,10 @@ use crate::timeline::timeline;
 #[derive(Clone, Copy, ValueEnum)]
 pub enum ReportFormat {
     /// A numbered list of the tracks with their start times, named from
-    /// the files' tags, with the other names their files give; an
-    /// unnumbered "ID - ID" line marks each stretch of 45 s or more without
-    /// a confident match, with an estimate of how many tracks it holds
-    /// ("about 1-3 tracks") where its audio repeats itself.
+    /// saved tags. Shows alternate credits, conflicting titles and possible
+    /// alternatives separately. An unnumbered "ID - ID" line marks each
+    /// stretch of 45 s or more without a confident match. Repeated audio
+    /// can give an estimate of how many tracks it holds ("about 1-3 tracks").
     Tracklist,
     /// A table of every play: its time, the part of the track heard, speed,
     /// confidence, hits and file path, with its segments; and a row for
@@ -36,7 +36,8 @@ pub enum ReportFormat {
     Json,
     /// One row per play, for spreadsheets.
     Csv,
-    /// A cue sheet of the confident tracks, named from their tags.
+    /// A cue sheet with one name per confident main entry. Check the
+    /// tracklist for conflicting tags.
     Cue,
 }
 
@@ -88,7 +89,18 @@ pub fn render(report: &Report, format: ReportFormat, style: Style) -> miette::Re
         }
         ReportFormat::Csv => export::csv(report),
         ReportFormat::Cue => export::cue(report, name),
-        ReportFormat::Tracklist => export::tracklist(report, name),
+        ReportFormat::Tracklist => {
+            let mut tags = HashMap::new();
+            export::tracklist(report, |asset| {
+                tags.entry(asset.to_owned())
+                    .or_insert_with(|| {
+                        gunfinger_core::decode::probe(&report.library.join(asset))
+                            .map(|file| crate::report::PlayTags::from(file.tags))
+                            .unwrap_or_default()
+                    })
+                    .clone()
+            })
+        }
     })
 }
 

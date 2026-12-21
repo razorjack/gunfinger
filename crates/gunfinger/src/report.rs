@@ -213,6 +213,10 @@ pub struct FoundPlay {
     pub same_audio_tags: BTreeMap<String, PlayTags>,
     pub start_seconds: f64,
     pub end_seconds: f64,
+    /// Legacy reports default absent positions to zero. Only the tracklist
+    /// distinguishes that default from a measured zero.
+    #[serde(skip)]
+    pub positions_known: bool,
     /// Where the first segment starts and the last ends in the track.
     #[serde(default)]
     pub track_start_seconds: f64,
@@ -546,9 +550,45 @@ impl Report {
                 path.display()
             )
         })?;
+        record_positions(&text, &mut report);
         mark_shared_material(&mut report.plays);
         mark_other_titles(&mut report.plays);
         Ok(report)
+    }
+}
+
+// Read presence separately so all legacy consumers, including re-export,
+// keep the same numeric defaults. Unknown provenance permits no new inference.
+fn record_positions(text: &str, report: &mut Report) {
+    #[derive(Deserialize)]
+    struct Positions {
+        track_start_seconds: Option<f64>,
+        track_end_seconds: Option<f64>,
+        #[serde(default)]
+        segments: Vec<Positions>,
+    }
+
+    impl Positions {
+        fn known(&self) -> bool {
+            self.track_start_seconds.is_some() && self.track_end_seconds.is_some()
+        }
+    }
+
+    #[derive(Deserialize)]
+    struct Saved {
+        plays: Vec<Positions>,
+        under: Option<Vec<Positions>>,
+    }
+
+    if let Ok(saved) = serde_json::from_str::<Saved>(text) {
+        let plays = report
+            .plays
+            .iter_mut()
+            .chain(report.under.iter_mut().flatten());
+        for (play, positions) in plays.zip(saved.plays.iter().chain(saved.under.iter().flatten())) {
+            play.positions_known =
+                positions.known() && positions.segments.iter().all(Positions::known);
+        }
     }
 }
 
@@ -605,7 +645,7 @@ const SAME_PASSAGE_OVERLAP: f64 = 0.5;
 /// same mix time, to within this many seconds. Uploads of one track agree to 1.6 s in the development mix
 /// at NAS scale; the remixes sharing material with a played track lie 86
 /// and 193 s away (experiment 0044's report).
-const SAME_RECORDING_SECONDS: f64 = 5.0;
+pub(crate) const SAME_RECORDING_SECONDS: f64 = 5.0;
 
 /// Marks each confident play with the confident plays of the same
 /// recording (`same_recording`) whose tags give another title. Titles are
@@ -751,14 +791,6 @@ impl FoundPlay {
         ))
     }
 
-    /// The title tags of a confident play's file and of its identical
-    /// copies, as titles are compared; none for other plays.
-    pub fn compared_titles(&self) -> impl Iterator<Item = String> + '_ {
-        self.tagged_files()
-            .filter(|_| self.confidence == Level::Confident)
-            .filter_map(|(_, tags)| compared_title(tags))
-    }
-
     fn tagged_files(&self) -> impl Iterator<Item = (&str, &PlayTags)> {
         self.tags
             .iter()
@@ -798,6 +830,7 @@ impl FoundPlay {
                 .collect(),
             start_seconds: offset + play.start_seconds(),
             end_seconds: offset + play.end_seconds(),
+            positions_known: true,
             track_start_seconds: play.track_start_seconds(),
             track_end_seconds: play.track_end_seconds(),
             speed: play.speed().0,
@@ -1132,7 +1165,7 @@ mod tests {
         );
         assert_eq!(
             text,
-            " 1.    0:00  a\n 2.    0:38  Artist B - Title B  (also: b-upload)\n 3.    1:24  insert (possible)\n 4.    1:36  c\n"
+            " 1.    0:00  a\n 2.    0:38  Artist B - Title B  (possible alternative: file=\"b-upload.wav\")\n 3.    1:24  insert (possible)\n 4.    1:36  c\n"
         );
     }
 }

@@ -187,6 +187,7 @@ pub mod tests {
             asset: String::from(asset),
             same_audio: Vec::new(),
             same_audio_tags: Default::default(),
+            positions_known: true,
             start_seconds: start,
             end_seconds: end,
             track_start_seconds: track_start,

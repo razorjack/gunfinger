@@ -20,6 +20,10 @@ key-locked play. Session 156 removed the second search and the product
 values `two-windows` and `overlapping`. See [CLI](cli.md) and
 [decisions 1–9](decisions-queue.md#open).
 
+The default tracklist compares names within each visible entry
+([ADR 0030](adr/0030-tracklist-names.md)). Grouping and omissions
+still follow ADRs 0017 and 0019.
+
 **Scoring snapshot.** Use the [staged protocol](evaluation.md#before-changing-detection).
 The Linux baselines in 0971 are `listening-2026-12-15-linux` and
 `listening-2026-12-15-linux-nas`. [Session 88](history/session-notes-70-161.md#session-88)
@@ -99,3 +103,13 @@ both shared development plans on isolated indexes. D5 still stops set scans.
 names on development renders. Integrated `083bf3a1` locally after
 checking the counts against the saved searches. Stop the waveform rule. See the
 [handoff](session-notes.md#session-168) and D7 on presentation.
+
+## 2026-12-21, session 164, names within a tracklist entry
+
+[ADR 0030](adr/0030-tracklist-names.md) changes the printed names
+only. Of 301 authored pairs sharing an entry, 39 lose a repeated
+name and three regain a hidden one. The curated eleven lines match
+the README exactly. See the [handoff](session-notes.md#session-164)
+for warning counts and [checks](session-164-checklist.md) for replay.
+The review led to four regression tests, including a check on the
+origins of overlapping confident segments. The full suite passed.

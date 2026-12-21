@@ -4,7 +4,9 @@
 
 Accepted (2026-10-13, session 16); its default output amended by ADR
 0019 (possible plays inside a confident play leave the tracklist,
-2026-10-14). Records our product principle in our words, the
+2026-10-14). [ADR 0030](0030-tracklist-names.md) supersedes the rules
+for displayed spellings, alternate names and warnings only.
+This record describes our product principle in our words, the
 scope and priorities that follow from it, the default output of
 `identify` and `show`, and how the tracklist groups plays into one entry
 per track. It ends two roadmap items for the product ("Report edits",

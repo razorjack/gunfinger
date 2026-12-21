@@ -226,11 +226,34 @@ match into segments. Segments of the same file up to 90 seconds apart
 form a play. One confident segment makes the play confident. The speed
 comes from the segment with the most hits. The tracklist groups plays
 over the same passage if their timing agrees or their normalised artist
-and title agree. The first name comes from the play with the most hits at the
-highest confidence level. A confident play always comes before a possible
-one. Look for additional names after `also:` or `titles disagree:`.
-Missing title tags fall back to
-file names. Use `-f human` for paths, speeds, spans, hits and segments.
+and title agree. The strongest play leads the entry.
+Confident plays come first, then the most hits.
+
+**Reading the names.** Each entry uses the files’ own tags. Copies that
+differ only in case, spacing or the Unicode composition of a letter can
+share one spelling. When confident matches line up directly, Gunfinger
+also recognises some ordered artist credits (`Alpha & Beta` and
+`Alpha and Beta`), explicit guest credits in either field and equivalent
+remix descriptions. It prints one observed spelling and keeps the
+artist order. Other names stay on the same line.
+
+```text
+ 1.    0:00  Alpha & Beta - Signal
+ 2.    4:10  Kraken - Dominion  (also credited as: Kranen - Dominion)
+ 3.    8:32  Nova - Arc (VIP)  (versions disagree: Nova - Arc (Dub))
+ 4.   12:05  Echo - Storm  (possible alternative: Echo - Storm (Edit))
+```
+
+`titles disagree` flags different titles on confident matches.
+`version unspecified on one file` means that one title gives a version
+and the other gives only the base. These notes describe the tags.
+They cannot tell you which version played. If the artist and title
+could run together, look for `artist="..."` and `title="..."`.
+
+Missing titles fall back to file names. With competing names, `file=`
+gives the path. On old reports without saved tags, `(live tags)` marks
+names read from the library now. Neither fallback produces a title
+warning. Use `-f human` for paths, speeds, spans, hits and segments.
 
 ### When a name is missing
 
@@ -280,6 +303,11 @@ gives the calculation and tests.
 | `json` | Full report | Yes | Yes |
 | `csv` | Play, with times in seconds | No | Yes, with `play` and `under_play` columns |
 | `cue` | Confident entry | No | No |
+
+CUE uses just the strongest file’s name, even when titles disagree.
+Check the tracklist for alternatives before exporting. JSON keeps the
+stored tags and its original per-play `other_titles` comparison. Tracklist
+warnings compare the whole entry and can differ from that field.
 
 JSON readers should check `schema_version` (currently 3) and tolerate
 additional fields. The [report types](../crates/gunfinger/src/report.rs)

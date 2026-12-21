@@ -9,6 +9,8 @@
 //! lead-in, an edit; ADR 0017). Such plays are one entry, named after the
 //! strongest, with the other names the tags give.
 
+mod credits;
+
 use gunfinger_core::timecode::format_seconds;
 
 use crate::gaps::gaps;
@@ -101,48 +103,6 @@ impl Entry<'_> {
     pub fn asset(&self) -> &str {
         &self.plays[0].asset
     }
-
-    /// Whether a confident play's file gives the entry another title than
-    /// the first play's file (`FoundPlay::other_titles`), or the files of
-    /// the entry's confident plays carry more than one title between them:
-    /// plays joined through a third need not be one recording themselves.
-    pub fn titles_disagree(&self) -> bool {
-        let mut titles = self.plays.iter().flat_map(|play| play.compared_titles());
-        self.plays.iter().any(|play| !play.other_titles.is_empty())
-            || titles
-                .next()
-                .is_some_and(|first| titles.any(|title| title != first))
-    }
-
-    /// The names of the other plays that differ from the first play's and
-    /// from each other, ignoring case.
-    pub fn other_names(&self, name: impl Fn(&str) -> TrackName) -> Vec<String> {
-        let mut seen = vec![name(self.asset()).full().to_lowercase()];
-        let mut others = Vec::new();
-        let other_assets = self
-            .plays
-            .iter()
-            .skip(1)
-            .map(|play| play.asset.as_str())
-            .chain(self.plays.iter().flat_map(|play| {
-                play.same_audio_tags
-                    .iter()
-                    .filter(|(_, tags)| {
-                        tags.title
-                            .as_deref()
-                            .is_some_and(|title| !title.trim().is_empty())
-                    })
-                    .map(|(asset, _)| asset.as_str())
-            }));
-        for asset in other_assets {
-            let full = name(asset).full();
-            if !seen.contains(&full.to_lowercase()) {
-                seen.push(full.to_lowercase());
-                others.push(full);
-            }
-        }
-        others
-    }
 }
 
 /// Groups the plays of one track, in order of start time.
@@ -214,7 +174,7 @@ fn first_plays(plays: &[FoundPlay]) -> Vec<usize> {
 /// found only as possible is left out, as above (ADR 0025). As the default
 /// output it says when nothing was found, so that an empty result does not
 /// look like a run that printed nothing.
-pub fn tracklist(report: &Report, name: impl Fn(&str) -> TrackName) -> String {
+pub fn tracklist(report: &Report, mut live: impl FnMut(&str) -> crate::report::PlayTags) -> String {
     let entries: Vec<Entry> = entries(report)
         .into_iter()
         .filter(|entry| {
@@ -267,21 +227,13 @@ pub fn tracklist(report: &Report, name: impl Fn(&str) -> TrackName) -> String {
             Level::Confident => under_mark,
             Level::Possible | Level::Weak => String::from(" (possible)"),
         };
-        let others = entry.other_names(&name);
-        let also = if others.is_empty() {
-            String::new()
-        } else if entry.titles_disagree() {
-            format!("  (titles disagree: {})", others.join(", "))
-        } else {
-            format!("  (also: {})", others.join(", "))
-        };
         lines.push((
             entry.start_seconds(),
             format!(
-                "{:>2}. {:>7}  {}{also}{mark}",
+                "{:>2}. {:>7}  {}{mark}",
                 number + 1,
                 format_seconds(entry.start_seconds()),
-                name(entry.asset()).full()
+                credits::render(entry, &mut live)
             ),
         ));
     }
@@ -358,8 +310,8 @@ fn cue_time(frame: u64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::report::{OtherTitle, PlayTags, SharedWith, Stretch};
-    use crate::table::tests::report;
+    use crate::report::{PlayTags, SharedWith, Stretch};
+    use crate::table::tests;
 
     fn names(asset: &str) -> TrackName {
         match asset {
@@ -369,6 +321,16 @@ mod tests {
             },
             _ => TrackName::from_file_name(asset),
         }
+    }
+
+    fn listed(report: &Report) -> String {
+        tracklist(report, |_| PlayTags::default())
+    }
+
+    fn report() -> Report {
+        let mut example = tests::report();
+        example.plays[0].tags = tagged(Some("Artist A"), Some("Track \"A\""));
+        example
     }
 
     #[test]
@@ -399,7 +361,7 @@ mod tests {
         // Ten minutes without a confident match: still no gap line.
         report.query.duration_seconds = 600.0;
 
-        assert_eq!(tracklist(&report, names), "no tracks found\n");
+        assert_eq!(listed(&report), "no tracks found\n");
     }
 
     #[test]
@@ -412,7 +374,7 @@ mod tests {
         report.plays[0].segments[0].confidence = Level::Possible;
         report.query.duration_seconds = 240.0;
 
-        let tracklist = tracklist(&report, names);
+        let tracklist = listed(&report);
 
         assert_eq!(
             tracklist,
@@ -438,7 +400,7 @@ mod tests {
                 .to_vec(),
         );
 
-        let tracklist = tracklist(&report, names);
+        let tracklist = listed(&report);
 
         assert_eq!(
             tracklist,
@@ -455,7 +417,7 @@ mod tests {
         report.plays[2].start_seconds = 81.0;
         report.plays[2].segments[0].start_seconds = 81.0;
 
-        let tracklist = tracklist(&report, names);
+        let tracklist = listed(&report);
 
         assert!(
             tracklist.ends_with(
@@ -474,7 +436,7 @@ mod tests {
             asset: String::from("b.wav"),
         });
 
-        let tracklist = tracklist(&report, names);
+        let tracklist = listed(&report);
 
         assert_eq!(
             tracklist,
@@ -484,7 +446,7 @@ mod tests {
 
     #[test]
     fn the_tracklist_numbers_recordings_and_marks_possible_ones() {
-        let tracklist = tracklist(&report(), names);
+        let tracklist = listed(&report());
 
         assert_eq!(
             tracklist,
@@ -513,11 +475,11 @@ mod tests {
         report.plays.insert(2, fast);
         report.plays.insert(3, same_name);
 
-        let tracklist = tracklist(&report, names);
+        let tracklist = listed(&report);
 
         assert_eq!(
             tracklist,
-            " 1.    0:00  Artist A - Track \"A\"\n 2.    0:38  b  (also: b-sped-up-upload)\n 3.    1:24  insert (possible)\n 4.    1:36  c\n"
+            " 1.    0:00  Artist A - Track \"A\"\n 2.    0:38  file=\"b.wav\"  (also: file=\"b-sped-up-upload.wav\")  (also: file=\"B.wav\")\n 3.    1:24  insert (possible)\n 4.    1:36  c\n"
         );
     }
 
@@ -526,14 +488,11 @@ mod tests {
         let mut report = report();
         let mut upload = on_another_record(&report, 1, "b-sped-up-upload.wav", 1.035);
         upload.hits -= 100;
-        upload.other_titles = vec![OtherTitle {
-            play: 2,
-            asset: String::from("b.wav"),
-            title: String::from("b"),
-        }];
+        report.plays[1].tags = tagged(None, Some("b"));
+        upload.tags = tagged(None, Some("b-sped-up-upload"));
         report.plays.insert(2, upload);
 
-        let tracklist = tracklist(&report, names);
+        let tracklist = listed(&report);
 
         assert!(
             tracklist.contains(" 2.    0:38  b  (titles disagree: b-sped-up-upload)\n"),
@@ -555,11 +514,11 @@ mod tests {
         report.plays.insert(2, fast);
         report.plays.insert(3, vip);
 
-        let tracklist = tracklist(&report, names);
+        let tracklist = listed(&report);
 
         assert_eq!(
             tracklist,
-            " 1.    0:00  Artist A - Track \"A\"\n 2.    0:38  b  (also: b-sped-up-upload)\n 3.    1:24  insert (possible)\n 4.    1:36  c\n"
+            " 1.    0:00  Artist A - Track \"A\"\n 2.    0:38  file=\"b.wav\"  (also: file=\"b-sped-up-upload.wav\")\n 3.    1:24  insert (possible)\n 4.    1:36  c\n"
         );
     }
 
@@ -656,11 +615,7 @@ mod tests {
         let report = report_with_a_longer_lead_in(tagged(Some("DJ HIDDEN"), Some("skektics!")));
         assert!(!report.plays[1].same_recording(&report.plays[2]));
 
-        let tracklist = tracklist(&report, |asset| match asset {
-            "skektics-upload.opus" => TrackName::named(Some("DJ HIDDEN"), Some("skektics!"), asset),
-            "b.wav" => TrackName::named(Some("Dj Hidden"), Some("Skektics"), asset),
-            _ => names(asset),
-        });
+        let tracklist = listed(&report);
 
         assert_eq!(
             assets_by_entry(&report)[1],
@@ -668,7 +623,7 @@ mod tests {
         );
         assert_eq!(
             tracklist,
-            " 1.    0:00  Artist A - Track \"A\"\n 2.    0:38  Dj Hidden - Skektics  (also: DJ HIDDEN - skektics!)\n 3.    1:24  insert (possible)\n 4.    1:36  c\n"
+            " 1.    0:00  Artist A - Track \"A\"\n 2.    0:38  Dj Hidden - Skektics  (titles disagree: DJ HIDDEN - skektics!)\n 3.    1:24  insert (possible)\n 4.    1:36  c\n"
         );
     }
 
@@ -729,11 +684,7 @@ mod tests {
         report.plays.insert(3, titled);
         assert!(!report.plays[1].same_recording(&report.plays[3]));
 
-        let tracklist = tracklist(&report, |asset| match asset {
-            "b.wav" => TrackName::named(Some("Dj Hidden"), Some("Skektics"), asset),
-            "other.mp3" => TrackName::named(Some("Dj Hidden"), Some("Twisted Logic"), asset),
-            _ => names(asset),
-        });
+        let tracklist = listed(&report);
 
         assert_eq!(
             assets_by_entry(&report)[1],
@@ -741,7 +692,7 @@ mod tests {
         );
         assert!(
             tracklist.contains(
-                " 2.    0:38  Dj Hidden - Skektics  (titles disagree: upload, Dj Hidden - Twisted Logic)\n"
+                " 2.    0:38  Dj Hidden - Skektics  (also: file=\"upload.opus\")  (titles disagree: Dj Hidden - Twisted Logic)\n"
             ),
             "{tracklist}"
         );
