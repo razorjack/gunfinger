@@ -181,4 +181,7 @@ the rendered tables and figures. D1 and D21–22 stand.
 
 [Brief](brief-175.md) and [checks](session-175-checklist.md) for a
 feasibility pilot. Start with a separate sound check and preserve unaided
-marks before any identification. Next, test the page on synthetic WAVs.
+marks before any identification. The [offline page](../evaluation/stereo/README.md)
+passed the synthetic Chromium check after review, including 40 intervals.
+See the [handoff](session-notes.md#session-175). The DJ can check playback
+and headphone isolation before an ordinary take. No recording or search.

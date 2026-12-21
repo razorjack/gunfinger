@@ -25,6 +25,7 @@ Numbers can be missing and merges can arrive out of order.
 - [171](#session-171), 2026-12-21, fixed-hit replay, `s171-fixed-hit-replay`.
 - [172](#session-172), 2026-12-21, private scoring audit, `s172-scoring-audit`.
 - [173](#session-173), 2026-12-21, fourth website draft and window counts, `s173-paper-and-explanation`.
+- [175](#session-175), 2026-12-21, stereo annotation, `s175-ddj-annotation`.
 
 ## Session 161
 
@@ -440,3 +441,32 @@ and [primary texts](publication/paper/prior-work.md).
 - The site remains a draft. D1 and D21–22 still apply. The remaining
   empirical questions need independent shared passages and real short
   plays timed before searching.
+
+## Session 175
+
+2026-12-21, `s175-ddj-annotation` from local master `476f9a6d`.
+[Brief](brief-175.md), [checks and commands](session-175-checklist.md),
+[DJ checklist and listener card](../evaluation/stereo/README.md),
+[format](../evaluation/stereo/format.md).
+
+- Open [Stereo notes](../evaluation/stereo/index.html) directly in
+  desktop Chrome or Chromium. Keep the two scripts and style sheet
+  beside it. Choose the unedited stereo WAV and coded roles. Save and
+  verify downloads locally. Reopen with matching WAV and JSON. Sealing
+  preserves first-pass intervals before optional aided identification.
+- Start with a separate DDJ-400 and rekordbox sound check in the page.
+  Check the blend and that a headphones-only cue stays out of the WAV.
+  Keep 15 minutes of ordinary mixing separate from any five-minute
+  exercise. A DJ's own review checks usability only. Stereo listening
+  can leave masked layers and versions unresolved.
+- Independent read-only Codex gpt-6.2-sol high review found two medium
+  and two low issues. Reject overlapping best times on a single layer,
+  check recorder compatibility before a full take, cap the overview
+  and allow disabling character shortcuts. Added regressions for all four.
+- Repeated the offline Chromium check on generated WAVs. It passed.
+  Main checkout `work/s175/test.log` and `work/s175/stereo-J8zG1c/`
+  hold results and screenshots, including laptop.png, narrow.png,
+  bounds.png, review.png and busy-1280.png. No actual listening, hardware,
+  macOS or screen reader checks. The full suite reads excluded inputs.
+- No new recordings, scores, registrations, roles, stores, baselines,
+  builds, product or release changes. Keep D1, D5, D6 and D21–22.
