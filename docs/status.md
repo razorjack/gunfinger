@@ -166,3 +166,9 @@ Integrated `cb21dd0e` locally after reproducing both replay outputs.
 [handoff](session-notes.md#session-172). Use the corrected comparison
 when revising the draft. Independent shared passages remain open.
 Integrated `bab9195e` locally after reproducing both audit outputs.
+
+## 2026-12-21, session 173, window placement on the website
+
+The [fourth draft assignment](brief-173.md) starts at `9dce5811`.
+The [baseline](session-173-checklist.md) accounts for 528 numbers.
+Next check the source mappings and prior work.
