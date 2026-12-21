@@ -19,13 +19,20 @@ export const launch = (): Promise<Browser> => chromium.launch();
 export const open = async (
   browser: Browser,
   path: string,
-  options: { width?: number; height?: number; dark?: boolean; reducedMotion?: boolean } = {},
+  options: {
+    width?: number;
+    height?: number;
+    dark?: boolean;
+    reducedMotion?: boolean;
+    touch?: boolean;
+  } = {},
 ): Promise<Opened> => {
   const context = await browser.newContext({
     viewport: { width: options.width ?? 1280, height: options.height ?? 900 },
     colorScheme: options.dark ? "dark" : "light",
     reducedMotion: options.reducedMotion ? "reduce" : "no-preference",
     deviceScaleFactor: 1,
+    hasTouch: options.touch ?? false,
   });
   const page = await context.newPage();
   const errors: string[] = [];

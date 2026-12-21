@@ -4,7 +4,7 @@
 
 **Priority.** About two thirds of the effort goes to sharing the research,
 one third to the product. The interactive explanation comes first on the
-[website](website.md). The paper is a third draft for the site alone.
+[website](website.md). The paper is a fourth draft for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The three UnmixDB files remain withheld over
 licensing despite approval in principle. Keep private evidence and keys
@@ -166,3 +166,13 @@ Integrated `cb21dd0e` locally after reproducing both replay outputs.
 [handoff](session-notes.md#session-172). Use the corrected comparison
 when revising the draft. Independent shared passages remain open.
 Integrated `bab9195e` locally after reproducing both audit outputs.
+
+## 2026-12-21, session 173, window placement on the website
+
+The [fourth draft](publication/paper/draft.md) distinguishes recovering
+94 of 96 plays on the first search’s hits from retaining every previously
+counted in-label entry on 48. The measured figure shows which hits change.
+After review the [audit](publication/paper/check.md) accounts for 665 numbers
+and all 16 browser checks pass. See the [handoff](session-notes.md#session-173)
+for review and screenshots. Integrated `8aafcad9` locally and verified
+the rendered tables and figures. D1 and D21–22 stand.

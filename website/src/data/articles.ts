@@ -21,7 +21,7 @@ interface ArticleEntry {
   contents: boolean;
   /** Required while the status is "draft": what the draft marks on the page say. */
   draft?: {
-    /** Which draft this is, for example "Third draft". */
+    /** Which draft this is, for example "Fourth draft". */
     version: string;
     /** What is still weak, one sentence each. */
     weak: string[];
@@ -33,16 +33,16 @@ const entries: ArticleEntry[] = [
     slug: "short-plays-and-window-placement",
     kind: "paper",
     status: "draft",
-    date: "2026-12-20",
+    date: "2026-12-21",
     summary:
-      "Of 476 short plays recovered by searching again, 469 could be recovered by counting the original hits in different windows. We compare that decision with pooling evidence across windows and test the risk of naming a related version.",
+      "A five-second recount recovered 94 of the 96 plays gained by searching again on public recordings. We trace which hits counted and test when looser rules also name the wrong version.",
     source: "docs/publication/paper/draft.md",
     contents: true,
     draft: {
-      version: "Third draft",
+      version: "Fourth draft",
       weak: [
         "We measured the gain on generated plays. Its size in real mixes is unknown.",
-        "We looked for errors on shared passages in an exploratory test that reused recordings.",
+        "The shared passages come from families already used for calibration.",
         "Two files with different names can still share audio. We haven’t classified every match by ear.",
       ],
     },
@@ -51,13 +51,13 @@ const entries: ArticleEntry[] = [
     slug: "findings",
     kind: "notes",
     status: "draft",
-    date: "2026-12-20",
+    date: "2026-12-21",
     summary:
-      "A DJ plays a record for 15 seconds. Will it make the tracklist? See why the start time matters, where the search can go wrong and how to repeat the test with public audio.",
+      "Why can a track with hundreds of matching hits be missing from the list? Move the windows, follow the count and try the test on public recordings.",
     source: "docs/publication/findings.md",
     contents: false,
     draft: {
-      version: "Written from the paper's third draft",
+      version: "Written from the paper's fourth draft",
       weak: [
         "We generated the short plays. Testing a DJ’s own cuts needs start and end times measured independently.",
         "We don’t know how often shared samples cause a wrong name in practice.",
@@ -105,7 +105,7 @@ export function article(slug: string): Article {
   return found;
 }
 
-/** "2026-12-20" as "20 December 2026". */
+/** "2026-12-21" as "21 December 2026". */
 export function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
     day: "numeric",

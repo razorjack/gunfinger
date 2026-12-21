@@ -1,28 +1,36 @@
 # When does moving the windows help?
 
-If a DJ plays a record for just long enough to recognise it, will moving the windows help? Gunfinger normally asks for 240 matching hits in at least three 10-second windows. The optional shifted decision gives the same hits a second chance to meet that rule, with the boundaries moved by 5 seconds. Either grid can qualify on its own.
+A five-second shift let Gunfinger find 94 of 96 generated plays that a second search recovered on public recordings. The recount kept the fitted alignments and chose which hits to count again in each window. On private recordings it found 469 of 476, even under exact recording credit. What evidence would tell us whether to use that extra count in ordinary mixes?
 
-On generated plays that extra count recovered 469 of the 476 misses we could recover by searching again. Two things determine how useful that will be in practice. How often do DJs play a record briefly enough for placement to matter? How often does another version of the record benefit from the same change?
-
-<!-- src: 0790, 0794, adr-0028 -->
+<!-- src: 0790, 0794, 1011, 1031, 1042, adr-0028 -->
 
 ## How many opportunities are there in real mixes?
 
 One DJ might play every record for minutes. Another might leave only 15 seconds of a record audible above the blend. In two public sets, the pair-hash engine found 31 of 33 positions and reported no detected span shorter than 30 seconds. A span can bridge gaps and its endpoints may differ from the audible ones. Missed plays have no span.
 
-We need to listen before we search. Mark the entry and exit of each deck, including quiet passages, and record how precisely each boundary can be placed. Sample ordinary stretches as well as likely short plays. Report how often short plays occur, then compare the two decisions on the same passages. Count both correct and wrong names added per hour. If short plays are rare, even a large gain on generated cuts may change few tracklists.
+We need to listen before we search. Mark the entry and exit of each deck, including quiet passages, and record how precisely each boundary can be placed. Sample ordinary stretches as well as likely short plays. Report how often short plays occur, then compare the two decisions on the same passages. Check the exact versions against the source recordings. Count both correct and wrong names added per hour after grouping plays, so a later return of the same record does not inflate the benefit. If short plays are rare, even a large gain on generated cuts may change few tracklists.
 
 <!-- src: 0870, 0871, 0872, 0874 -->
+
+## Does placement still matter in a long blend?
+
+On generated plays, 874 of the 878 net extra detections from pooling at 200 hits over searching twice at 240 came at 11 and 15 seconds. All plays ran 3% slow, with cuts or three-second fades. In four early 15-second successes the default needed hits in a window entirely outside the label. Timestamps alone cannot establish what was audible.
+
+Vary the start time independently of the surrounding music, and include longer fades and changes in speed. Compare the same plays with full and in-play hits. Report how many pass when the old counted hits must all survive. On the public recordings that stricter condition held for 48 of 96 rescues, leaving a majority unresolved.
+
+<!-- src: 0850, 1031, fixed-hits, 1042, scoring -->
 
 ## Does a shared passage make the wrong version easier to name?
 
 The same ten seconds can occur in an original and a remix. On material we’d used before, two relaxed rules named related versions on two 10-second cuts where the default and second search avoided those errors at every tested offset. The shifted decision added wrong names at some offsets too. In its case the default had made mistakes on those passages at other offsets.
 
+At the thresholds used for the main recall comparison, pooling at 200 hits produced 258 wrong result-file pairs on the first panel against 179 for the second search at 240. Two windows at 187 produced 281. All three produced zero on the second panel. The families had already contributed to calibration.
+
 Picking recordings by name didn’t give us enough examples. We drew random passages from 1,400 new recordings with relatives by name. A rule named a version on just 6 recordings. For each comparison we needed at least 5 recordings where one or both rules added a name in that condition. None qualified.
 
 A stronger test would locate shared audio independently of Gunfinger and vary where it falls in a window. Fix the thresholds before testing. Search with and without the played recording in the index. Count a substitute separately from a version named alongside the right one. Give the number of families behind the errors so that many offsets of one cut can’t be mistaken for independent examples.
 
-<!-- src: 0905, 0940, 0941, 0942 -->
+<!-- src: 0832, 1042, scoring, 0905, 0940, 0941, 0942 -->
 
 ## Would a higher hit count make two windows enough?
 
@@ -54,8 +62,8 @@ Report real sets separately from generated plays and vary the proportions of ble
 
 ## How much of the evidence can readers check?
 
-The [public recipe](/material/unmixdb-window-test/) generates 702 plays from UnmixDB. Compare the archives and generated audio with the recorded digests. Check your locally generated evidence against its own manifest, then compare the [results](/material/#kit) with ours. The site withholds the three evidence files. The public test gives us a way to check the placement effect but offers few chances to confuse versions.
+The [public recipe](/material/unmixdb-window-test/) generates 702 plays from UnmixDB. The paired replays need the recipe outputs in addition to the checks in the kit. Compare the archives and generated audio with the recorded digests. Check your locally generated evidence against its own manifest, then compare the [results](/material/#kit) with ours. The site withholds the three evidence files. The public test gives us a way to check the placement effect but offers few chances to confuse versions.
 
 For private recordings the data we need to replay a decision may also reveal which recording matched. Even with names removed, different renders of a passage produce similar patterns of hit times. We haven’t tested whether someone with a copy could recognise it. Reducing the precision could move hits across the boundaries we’re studying. We need to know how much precision replay requires and what it discloses. Private release remains undecided.
 
-<!-- src: 0851, 0854, 0931, 0933, 0934 -->
+<!-- src: 0851, 0854, 0931, 0933, 0934, 1021, 1031 -->

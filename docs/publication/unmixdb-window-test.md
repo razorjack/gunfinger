@@ -1,10 +1,8 @@
 # Repeat the short-play test on UnmixDB
 
-Can we recover a missed track by counting the same hits in different
-windows? In experiment 0712, adding a second search five seconds out
-of step with the first raised the count from 636 to 777 of 900 generated
-plays. Here you can test both interventions on recordings available
-from UnmixDB. The recipe follows experiments 0850 to 0854.
+Of 239 misses, how many pass when the windows move? Repeat the
+registered comparisons (0850–0852), then check the later paired
+replays (1011 and 1031) on the same saved hits.
 
 ## What the test asks
 
@@ -14,7 +12,7 @@ the beginning of the query. A short play may fit inside two windows.
 We vary where it starts and save the hits for each candidate so we
 can apply the rules of experiment 0790 without searching again.
 
-Use a fresh checkout, stable Rust, Python 3, FFmpeg (including
+Use a fresh checkout, stable Rust, Python 3.10 or later, FFmpeg (including
 `ffprobe`) and `unzip`. Start at the repository root and keep the
 same shell throughout. The checkout includes the Rust source, the Python
 scripts in `scripts/analysis` and the reference digest list. The commands
@@ -174,6 +172,28 @@ in the omitted-fold control.
 This completes the 702-query test. To export your results and check
 them independently, continue at step 3 of the public kit in
 `docs/publication/README.md`.
+
+## Which missed plays did both methods recover?
+
+These retrospective checks are separate from the kit. The clean repeat
+of the searches used `f2cc8d38` with FFmpeg `9.0.3`. Use a checkout
+with both replay scripts, such as `1cd2acac`, for the complete recipe.
+The scripts require the exact design and digest list. Keep the outputs
+local. In the directory containing `Q`, `R` and `score.json`, run
+
+```sh
+python3 -IB "$tools/public_rescues.py" Q R > rescues.json
+python3 -IB "$tools/fixed_hit_replay.py" . rescues.json > aggregate.json
+```
+
+The first command pairs the rescues. Of the 239 misses, 94 passed
+both ways, two only with a second search, six only on recount and
+137 with neither. The second command takes the 96 second-search
+rescues as its denominator. On the same first-search fit, 94 pass
+with new bands selected inside the label and 48 when every previously
+counted in-label entry must survive. Both overlap scores agree.
+To compare runs, sort each evidence file by line before comparing it.
+New kit keys change anonymised identifiers even when the scores agree.
 
 ## Threshold transfer on UnmixDB's own mixes
 

@@ -29,7 +29,17 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent.parent
 NUMBER = re.compile(r"(?<![\w.])[+-]?\d[\d,]*(?:\.\d+)?")
-SOURCE = re.compile(r"(?<![\d.,])(0\d{3}|adr-\d{4}|lit|design)(?!\d)")
+NOTES = {
+    "rescues": "public-rescues",
+    "reproduction": "public-reproduction",
+    "fixed-hits": "fixed-hit-replay",
+    "scoring": "scoring-audit",
+}
+SOURCE = re.compile(
+    r"(?<![\w.,-])(0[0-9]{3}|10(?:[123][01]|4[012])|adr-[0-9]{4}|lit|design|prior-work|"
+    + "|".join(map(re.escape, NOTES))
+    + r")(?![\w-]|[.,][0-9])"
+)
 BUNDLE_COVERED = {"0712", "0742", "0760", "0761", "0802", "0803", "0793", "0794", "0851", "0906"}
 # Small integers (windows, seconds, ranks) and years are not data.
 IGNORED = {str(n) for n in range(13)} | {
@@ -53,6 +63,10 @@ def numbers_in(text):
 
 
 def source_path(name):
+    if name == "prior-work":
+        return HERE / "prior-work.md"
+    if name in NOTES:
+        return DOCS / f"research/2026-12-21-{NOTES[name]}.md"
     if name == "lit":
         return DOCS / "research/2026-12-17-literature-review-notes.md"
     if name == "design":

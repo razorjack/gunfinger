@@ -1,79 +1,71 @@
-<!-- Third draft. The experiment numbers below correspond to the sources in paper/draft.md. -->
+<!-- Fourth draft. The source comments refer to the experiments and research notes mapped in paper/claims.md. -->
 
-# What we found about identifying tracks in DJ mixes
+# Why a short play can miss the tracklist
 
-Imagine hearing a record come in, play for 15 seconds and disappear. Later you find hundreds of matching pairs of peaks in the search results. Why is its name missing from the tracklist?
+A DJ cuts to another record for 15 seconds, then cuts back. You recognise the tune. Gunfinger finds hundreds of matching sounds from the right record. Why might it leave the name off the list?
 
-A peak marks a sound that stands out at a particular time and frequency. Gunfinger looks for pairs of peaks in the mix. Each time it finds a pair with the same fingerprint in your collection, it counts a hit. Gunfinger tries 82 speed settings. By default it needs at least 240 hits that agree on timing, spread over at least three 10-second windows. How the hits fall across the windows matters even when there are plenty of them.
+Try counting in tens. If the record comes in at second 2 and leaves at second 17, you hear it in two ten-second windows. Keep the music exactly where it is and put boundaries at seconds 5 and 15. Now the record plays across three windows. That third window can decide whether Gunfinger prints the name.
 
-For most of these tests we put a piece of one track between passages of another. That way we knew when the music started and stopped, including the plays that left no trace in the results.
+<!-- src: 0790, adr-0028 -->
 
-<!-- src: adr-0001, adr-0008, adr-0029, 0790 -->
+## Can we count again instead of searching again?
 
-## A short play can fall between the boundaries
+We made [702 short plays from public recordings](/material/unmixdb-window-test/). We inserted a track between passages of another, sometimes cutting straight in and sometimes fading over three seconds. Each of 117 tracks played for 15, 20 and 25 seconds both ways, slowed by 3%. We knew the start and end of every play, even the ones the search missed.
 
-Count from the beginning of a window. A cut from second 2 to second 17 fits into two windows. A cut from second 7 to second 22 reaches a third. Among the 15-second hard cuts on public recordings, Gunfinger found just 2 of 54 starting in the first half of a window. It found 51 of 63 starting in the second half.
+Gunfinger found 463 and missed 239. We took the hits timed inside each missed play and tried every placement of the windows. **165 misses could pass somewhere.** We could pick a different placement for each play because we knew what was playing when.
 
-We saw the same difficulty in a test on 400 new private recordings. Of 1,582 missed plays, 1,225 had enough hits but too few windows.
+For an unfamiliar mix we need a rule we can choose in advance. We moved every boundary by five seconds and searched again, letting Gunfinger fit the speed and position of each record afresh. That recovered 96 misses. Then we checked which of those plays we could get just by counting again on the original alignments.
 
-Would another placement actually help? For each miss on the public test we kept the hits in the play fixed and tried every possible start for the windows. For 165 of the 239 misses (69%), at least one placement worked. The placement could be different for every play.
+**The recount found 94 of the same 96 plays.** Two 15-second plays with crossfades passed only with the second search. Six more plays passed only on recount. Both methods kept the original 463, so the final scores were 559 for two searches and 563 for one search with a recount.
 
-**How sure:** We registered the public placement test before searching 702 plays from 117 UnmixDB recordings. The breakdown by start time is descriptive. **Rerun it:** The [public recipe](/material/unmixdb-window-test/) generates the plays and scores the saved hits.
+<!-- src: 0850, 0851, 1010, 1011, rescues -->
 
-<!-- src: 0794, 0850, 0851, 0852 -->
+## Which hits changed?
 
-## Moving the boundaries can save a second search
+A hit means a pair of peaks in the mix has the same fingerprint as a pair in a reference file. At the right playback speed, the two recordings should line up. Some hits point a little earlier or later in the file. In each window Gunfinger counts the largest group that agrees on timing to within two frames. A group needs at least three hits. The default asks for 240 counted hits in at least three windows.
 
-In practice we don’t know where the DJ started the record. We tried moving the windows by the same 5 seconds for every query. We could search again, fitting a new speed and position for each candidate. Or we could keep the candidates and hits we already had and count them again. We call that the *shifted decision*. A match has to pass the full rule in at least one arrangement.
+[Move the windows on a measured example](/how-it-works/#windows). At the initial play start, 633 hits count. After the shift, 15 join the count and four leave. Neighbouring groups now compete in the same window. The available hits stay put.
 
-Of the 476 private plays recovered by searching again, 469 (98.5%) also passed when we just counted again. The shifted decision found another 10 that the second search missed. On a 56-minute mix, searching twice took 1.66 to 1.76 times as long as the default. We couldn’t distinguish the cost of the extra count from ordinary timing variation. You can try it with `identify --window-rule shifted`. It’s off by default.
+<!-- src: adr-0001, adr-0008, adr-0028, 0882, true-play.json (first evidence at phase 5) -->
 
-Why keep the threshold at 240? On an earlier set of 900 plays, lowering it to 187 took us from 636 to 637. A second search after adding 5 seconds of silence took us to 777. Silence moved the boundaries but also changed which samples we analysed together. In the later test we could move the boundaries alone.
+We checked the public rescues again using only hits timed inside the play. Choosing the groups afresh still recovered 94 of 96. Then we kept just the entries that had counted inside the play originally. If every one had to survive, only 48 of 96 passed. In a later check on the other 46, enough hits and windows remained even after a few hits dropped out.
 
-**How sure:** The registered interval for the fraction recovered on unchanged hits was 97.4% to 99.6%. The lower threshold was tested on saved results. Timings on a shared machine are indicative. **Rerun it:** On the public plays the default found 463 of 702, the second search 559 and the shifted decision 563. The last count is descriptive.
+The first test of placement was planned before the searches. We paired the rescues and traced individual hits afterwards. Repeating the recipe gave the same results on the same music. Trials with the target left out of the index returned no confident file. There were few chances here to mistake one version for another.
 
-<!-- src: 0712, 0761, 0794, 0795, 0851, 0907, 0909, adr-0027, adr-0028 -->
+<!-- src: 0850, 0851, 1011, 1021, 1030, 1031, fixed-hits -->
 
-## Matching one error count leaves other errors open
+## Would two windows do?
 
-We also tried pooling the windows. This lets a play qualify with evidence from both arrangements even if neither would pass alone. We count each hit only once.
+In a much larger private collection the recount recovered 469 of 476 plays gained by searching again, even when we required the exact recording. That comparison covered 5,600 generated plays. You can try the recount with `identify --window-rule shifted`. It’s off by default. A match must pass the full rule in at least one of the two arrangements.
 
-On 419 calibration queries we counted how often each rule named a related version. We got the same answer, 108, for pooling at 200 hits and searching twice at 240. On 4,000 new plays of 11 to 25 seconds, pooling found 3,772 and searching twice found 2,894. That’s about 22 percentage points in favour of pooling. Leave out the 11-second plays and the lead falls to 10 points.
+For the 4,000 plays lasting 11 to 25 seconds we also tried two simpler ways to get enough windows. We could require just two, or count windows from both arrangements together, counting each hit only once. At 240 hits the two-window rule found 3,643 plays and pooling found 3,647. Searching twice found 2,894.
 
-The calibration count gives us no way to tell how often we might name a track that isn’t there. We took 3,000 new recordings out of the index and looked for files the default hadn’t named. Pooling added a file on 3 recordings, searching twice on 2 and the shifted decision on none. The rules differed too rarely to rank their error rates.
+<!-- src: 0790, 0794, 0795, 0908, 1042, scoring, adr-0028 -->
 
-We also tried two more permissive settings on passages we knew were shared. Both named related versions on two 10-second cuts where the default and second search avoided those errors at every offset we tried. When we drew random passages from 1,400 new recordings with relatives by name, a rule named a version on only 6 recordings. None of the planned comparisons had enough cases to test the earlier observation.
+How low could we set the hit threshold? We used 419 calibration queries with the played recording left out. Searching twice at 240 hits, pooling at 200 and two windows at 187 each named a related version on 108 queries. That counted a query just once however many wrong files appeared.
 
-**How sure:** The recall comparison and the test on absent recordings were registered. The shared passages were previously used, and the pooled rule at 200 was never tested on them. **Rerun it:** The public recipe reproduces a 12.54 point lead with the same thresholds. The version and absent-recording comparisons require private material.
+In the planned comparison, pooling at 200 found 3,772 plays against 2,894 for two searches. Of the 878 extra plays on balance, 874 lasted just 11 or 15 seconds. Two windows at 187 found 3,792. What a listener gains depends on how often a DJ makes cuts that short.
 
-<!-- src: 0790, 0794, 0851, 0905, 0921, 0940, 0941 -->
+<!-- src: 0790, 0792, 0794, 1042, scoring -->
 
-## The choice of threshold can change which identifier leads
+## What if a remix shares those seconds?
 
-What if we change the fingerprint itself? Gunfinger pairs peaks in a picture of the sound. A research engine groups three points at a time. At their own thresholds the triplet engine found 739 of 1,080 private 30-second excerpts and the pair engine found 621.
+We tried passages that we knew two versions shared. We started each cut at ten different offsets and varied which copies were in the index. This time we counted **each wrong file in each result**, including a wrong version named alongside the right one.
 
-The triplet engine also named more related versions. When we let the pair engine accept fewer hits to match that count, the difference in plays found fell within statistical uncertainty. When we instead made the triplet engine more selective to match the pair engine’s count, triplets led by 5.1 percentage points.
+On the first group of passages, across 1,120 results, the default made 169 such errors, the recount 175 and two searches 179. In a later replay at the thresholds used for calibration, pooling made 258 errors and the two-window rule made 281. In the second group, across 760 results, all those counts were zero. The same nine families of recordings supplied the calibration queries and both groups.
 
-On another pool of 30-second excerpts we set separate limits on related and other errors. Pairs led by 9.5 points. At 60 seconds the difference was within five points. Even the choice of effects mattered. Removing skips, cues and loops from the 30-second results gave triplets a 1.7 point lead.
+<!-- src: 0830, 0832, 0905, 1040, 1041, 1042, scoring -->
 
-**How sure:** All these excerpts had been scored before. The exclusion of skips, cues and loops came after the comparison. **Rerun it:** Selected counts can be checked in the private evidence bundle. Its release is undecided.
+On 3,000 new recordings left out of the index, pooling at 200 added files beyond the default on three recordings, searching twice on two and the recount at 240 on none. We also tried random passages from 1,400 new recordings with relatives by name. A rule named a version on only six recordings. Neither test gave us enough mistakes to rank the rules reliably.
 
-<!-- src: 0741, 0742, 0801, 0802, 0803 -->
+<!-- src: 0920, 0921, 0940, 0941 -->
 
-## What readers can check
+## What you can check
 
-You can check the public results from the audio up. We provide a [manifest and digests](/material/#bundle) and instructions to rebuild the three evidence files withheld from the site. The rebuilt public bundle passed 40 offline checks. The larger bundle passed 388 comparisons, including selected private results.
+The [recipe](/material/unmixdb-window-test/) takes you from the public audio through the search, then shows how to pair the recoveries and check which hits suffice. The separate [offline check](/material/#kit) repeats 40 comparisons on saved evidence. The three data files are withheld, so you need a checkout to rebuild them. The private counts depend on evidence we haven’t released. Even without names, the timing of hits could identify a recording.
 
-These checks tell us whether the arithmetic and decisions follow from the candidates we saved. They can’t tell us whether the search missed a candidate or a label was wrong. Repeating the private decisions would require precise hit times. We found similar timing patterns across renders of the same passage. Someone with the recording might recognise that pattern, though we haven’t tested the inference.
+<!-- src: 0931, 0933, 0934, 1021, 1031 -->
 
-**How sure:** The checks use exact counts and stated tolerances for private intervals. **Rerun it:** Follow the [public kit instructions](/material/#kit) to regenerate evidence and run the offline check.
+In two real public mixes the search found 31 of 33 tracklist positions. None of its reported spans was shorter than 30 seconds. A span can bridge a gap and a missed play leaves no span at all. To measure what changes for a listener we need to time the short plays by ear before searching. We also need to follow the record through the set. If the DJ brings it back for three minutes later, recovering the first cut might add no new name.
 
-<!-- src: 0930, 0931, 0933, 0934 -->
-
-## What remains uncertain
-
-We kept the labels fixed throughout, including earlier decisions by ear. A missing artist or title link leaves the relationship between recordings unresolved. Later listening decisions haven’t changed these scores.
-
-In two public DJ mixes the pair-hash engine found 31 of 33 positions. It reported no detected span shorter than 30 seconds. We can’t count short plays from those spans. A span can bridge a gap in the evidence, its ends can differ from what you hear and a missed play leaves no span at all. To find out what the extra count buys us in real sets, we need someone to mark short plays by ear before we search.
-
-<!-- src: 0801, 0804, 0871, 0872 -->
+<!-- src: 0870, 0871, 0872, 0874 -->

@@ -283,12 +283,55 @@ const windows = async (browser: Browser): Promise<void> => {
   const verdict = async (): Promise<string> =>
     ((await frame.locator(".verdict").textContent()) ?? "").replace(/\s+/g, " ");
   assert.match(await verdict(), /633 hits in 2 windows: not confident/);
+  const dots = frame.locator("circle");
+  const positions = () =>
+    dots.evaluateAll((nodes) => nodes.map((n) => [n.getAttribute("cx"), n.getAttribute("cy")]));
+  const before = await positions();
+  assert.equal(before.length, 648);
+  assert.equal(await frame.locator("circle.selected.changes").count(), 4);
+  const moved = frame.getByRole("button", { name: "Moved by 5 s" });
+  await moved.press("Space");
+  assert.deepEqual(await positions(), before);
+  assert.match(await verdict(), /644 hits in 3 windows: confident/);
+  assert.equal(await frame.locator("circle.selected.changes").count(), 15);
+  assert.equal(await frame.locator(".band").count(), 3);
+  await frame.getByRole("button", { name: "Windows at 0" }).press("Enter");
+  assert.match(await verdict(), /633 hits in 2 windows/);
   const slider = frame.locator('input[type="range"]');
   await slider.focus();
   await page.keyboard.press("ArrowRight");
   assert.match(await frame.innerText(), /10\.5 s/, "the arrow keys move the play");
   await frame.getByRole("button", { name: "Moved by 5 s" }).press("Space");
   assert.match(await verdict(), /in 3 windows: confident/);
+  await slider.press("Home");
+  assert.match(await frame.innerText(), /5\.0 s/);
+  assert.match(await verdict(), /in 2 windows: not confident on this grid/);
+  await frame.getByRole("button", { name: "Windows at 0" }).press("Enter");
+  assert.match(await verdict(), /in 3 windows: confident on this grid/);
+  await page.context().close();
+};
+
+const touchWindows = async (browser: Browser): Promise<void> => {
+  const { page, errors } = await open(browser, PAGE, {
+    width: 390,
+    touch: true,
+    dark: true,
+    reducedMotion: true,
+  });
+  const frame = page.locator("figure.frame", { hasText: "One play, two ways to count" });
+  await frame.scrollIntoViewIfNeeded();
+  const moved = frame.getByRole("button", { name: "Moved by 5 s" });
+  const plot = frame.locator("svg").last();
+  const top = () => plot.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  const original = await top();
+  await moved.tap();
+  assert.equal(await top(), original);
+  assert.ok(await frame.locator(".band-key").evaluate((el) => el.scrollWidth <= el.clientWidth));
+  assert.equal(await moved.getAttribute("aria-pressed"), "true");
+  assert.match(await frame.innerText(), /644 of 648/);
+  await frame.getByRole("button", { name: "Windows at 0" }).tap();
+  assert.match(await frame.innerText(), /633 of 648/);
+  assert.deepEqual(errors, []);
   await page.context().close();
 };
 
@@ -379,6 +422,7 @@ try {
     figureStates(browser, false),
   );
   await check("the same with reduced motion", () => figureStates(browser, true));
+  await check("window controls by touch with reduced motion", () => touchWindows(browser));
   await check("moving the windows turns two windows into three", () => windows(browser));
   await check("the skip link comes first and every control has a name", () => keyboard(browser));
   await check("with reduced motion nothing moves on its own", () => stillness(browser));

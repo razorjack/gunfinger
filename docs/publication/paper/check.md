@@ -245,3 +245,62 @@ We addressed six findings.
    with separately selected cases and missing judgements accounted for.
 6. At 361 hits the combined rule met the error criteria on development
    material (0962). We clarified that in the paper and questions.
+
+## 7. Session 173, fourth website draft
+
+We used the [primary texts](prior-work.md) and checked the supplied
+review against the later audits. The [claim map](claims.md) separates
+the registrations, retrospective analyses and reproduction.
+
+From the root with M the main checkout, under the session wrapper,
+
+    python3 -B docs/publication/paper/test_check_numbers.py
+    python3 -B docs/publication/paper/check_numbers.py --bundle-check "$M/work/s152/check.txt" --list
+
+The original draft gave 528 checked, zero missing (173, 199, 156)
+both before and after extending the parser. It now recognises only
+1010–1011, 1020–1021, 1030–1031 and 1040–1042 beyond the old range.
+Names map to the four December 21 notes and the primary text audit.
+Tests cover the paths, old IDs, punctuation, words, years, design
+parameters, decimals, thousands and longer digit strings.
+
+The fourth draft gave 665 checked, zero missing. Of these, 200 match
+a recomputed value, 228 cite a covered experiment without a match
+and 237 cite none covered. The new text includes replay results outside
+the bundle. We used the saved aggregate output only. This is a match
+within a pool, without a test of identity, units or context. The script
+skips headings, code, references, some citations, small integers and
+listed years. It cannot certify signs in the source text or check the
+companion pages, figures or rendering.
+
+### Checks independent of token matching
+
+- Recounted Table 1 from the 0851 figure input. The rows sum to 239,
+  94 + 2 = 96, 94 + 6 = 100. Counted the 165 positive continuous shares.
+  Cross-checked the 97 and 117 target populations, endpoints, 48 strict
+  successes, 33 exact selected sets, later 46 losses and four outside
+  windows against 1010–1011 and 1030–1031 with the research notes.
+  Compared the recipe commands and revision requirements with 1020–1021.
+- From the two committed figure inputs regrouped 15 and 20 s plays by
+  phase and rule. Compared the 160 numerators and 40 denominators with
+  the built Figure 1 tables. Recounted Table 2 by phase and join.
+  For all 12 Figure 2 points summed the fresh rows through 25 s.
+  Subtracted the corresponding strongest unresolved count from H
+  using the saved 0794 lines, reusing the count across thresholds.
+  Compared those values with the rendered points table and Table 3.
+  Checked public totals where present, and calibration, seen and older
+  absent columns against 0761, 0791–0795 and 0851. The earlier silence
+  lead is 777/109 and the later search 776/108 on the same material.
+- Checked the sign from (2,894 − 3,772) / 40, the net gain 879 − 1,
+  and 558 + 316 = 874. The registered interval uses original cluster
+  order. The kit’s opaque ordering is a different calculation.
+  Checked Table 4’s 32 counts and the index arithmetic against 0830–0832,
+  0904–0905 and the 1040–1042 audit. Table 5 changes both units and
+  thresholds across rows. The 0921 bounds concern additions per recording
+  and 0941’s minimum applies per comparison. Checked the engine directions,
+  transfer and sensitivity against 0741, 0801–0803 and 0853. The figure
+  on the guide uses only the existing 0882 export and recorded indices.
+- No new searches, listening, evidence export, calibration, resampling or
+  authentication of raw inputs. The original reports and labels are
+  outside this check. See the [checklist](../../session-173-checklist.md)
+  for commands, logs and capture paths.
