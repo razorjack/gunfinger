@@ -26,6 +26,7 @@ Numbers can be missing and merges can arrive out of order.
 - [172](#session-172), 2026-12-21, private scoring audit, `s172-scoring-audit`.
 - [173](#session-173), 2026-12-21, fourth website draft and window counts, `s173-paper-and-explanation`.
 - [175](#session-175), 2026-12-21, stereo annotation, `s175-ddj-annotation`.
+- [174](#session-174), 2026-12-21, shared-passage inventory, `s174-shared-passage-feasibility`.
 
 ## Session 161
 
@@ -475,3 +476,36 @@ and [primary texts](publication/paper/prior-work.md).
   take and a short 48 kHz 24-bit example. Both runs passed. See
   `work/s175/master/` for the logs, screenshots and `stereo-notes.zip`.
   The ZIP includes the listener card and omits the DJ exercise instructions.
+
+## Session 174
+
+2026-12-21, `s174-shared-passage-feasibility` from local master
+`476f9a6d`. [Brief](brief-174.md), [checks](session-174-checklist.md)
+and [audit](research/2026-12-21-shared-passage-feasibility.md).
+
+- Registration 1050 at `fb05667a` stopped before counts on unequal
+  floating-point fields. The 1051 amendment at `80aae4d1` verified
+  identical decisions across all registered cutoffs. The inventory
+  exited 0. No new searches or access to audio, judgments or validation.
+- [1052](experiments/1052-passage-inventory-results.md) finds no overlap
+  between the reconstructed absolute-span leads and the measured links
+  of 0940. Neither historical number can be recovered exactly here.
+  Ten groups remain outside the known exclusions. The detector chose
+  them. No independent families are certified.
+- In the main checkout, `work/s174/` holds both registration markers,
+  `run.log`, `run-1051.log`, `aggregate.json` and private `exclusions.json`.
+  The latter adds role lists to the pinned 153 ledger, without copying
+  its examples. It does not update the ledger. Reconcile aliases, old
+  detections, later use and eligibility before drawing anything.
+  No panel, candidate list, build, shared store or baseline changes.
+- Independent read-only reviews by Codex gpt-6.2-sol high before
+  registration, amendment and final report. See the checklist for
+  fixes and test scope.
+- Leave both shared validation halves for D1. For a separate benchmark
+  ask first for permission to audit a fresh catalogue frame and trial
+  the masked procedure on disjoint development pairs. No data roles,
+  publication, product changes or change to D5, D6 or D21–22.
+- Integrated `c89cfce7` locally after session 175. Verified both
+  registration revisions and exit lines, repeated the 13 synthetic
+  tests and checked the reported counts against the saved aggregate.
+  No new inventory run or baseline change.

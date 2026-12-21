@@ -186,3 +186,20 @@ passed the synthetic Chromium check after review, including 40 intervals.
 See the [handoff](session-notes.md#session-175). The DJ can check playback
 and headphone isolation before an ordinary take. No recording or search.
 Integrated `ddaf0755` locally and verified the portable copy offline.
+
+## 2026-12-21, session 174, shared-passage inventory
+
+[1050](experiments/1050-passage-inventory.md) registers an audit of
+saved metadata to distinguish unused pairs from independent families.
+[Checks and commands](session-174-checklist.md). Both shared validation
+halves remain reserved.
+The first run stopped before counting. [1051](experiments/1051-passage-measurements.md)
+checks adjacent floating-point values for identical cutoff decisions
+before repeating the inventory.
+[1052](experiments/1052-passage-inventory-results.md) leaves ten
+detector-selected families and no independently verified examples.
+Keep both halves closed. Seek permission for a separate catalogue
+screen before any broader version study. See the
+[handoff](session-notes.md#session-174).
+Integrated `c89cfce7` locally after session 175 and verified the
+aggregate counts and all 13 synthetic tests.
