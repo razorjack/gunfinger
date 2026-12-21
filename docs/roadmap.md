@@ -105,7 +105,8 @@ statistics wait for D7.
 - **The filter and famous breaks.** Count short fits that hinge on one hit
   and test real duplicates beyond padding (0222–0225, 0242, 0285–0287). For
   missing candidates try ranking by distinct files. See D4 and D11.
-- **A confidence statistic for shared material.** Wait for D7. Any evidence
+- **A confidence statistic for shared material.** Wait for D7. See the
+  [limits of passage order](research/2026-12-21-version-evidence.md) (0990). Any evidence
   change requires the shared development halves. Containment, session 21's
   frozen exploratory rule and another verifier need independent real mixes
   with checked versions (0091, 0116, 0133–0135, 0294).

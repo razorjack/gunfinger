@@ -15,6 +15,7 @@ Numbers can be missing and merges can arrive out of order.
   For 157 see [the decisions after that batch](history/status-2026-11-02-to-12-20.md#2026-12-20-the-users-decisions-after-the-night).
 - [162](#session-162), 2026-12-20, startup and recovery, `s162-session-context`.
 - [163](#session-163), 2026-12-21, Knowledge Magazine credits, `master`.
+- [167](#session-167), 2026-12-21, version evidence, `s167-version-evidence`.
 
 ## Session 161
 
@@ -78,3 +79,18 @@ and [checklist](session-163-checklist.md).
 - In `website/`, `npm run check`, `npm run build` and `npm run test`
   passed. The browser check compares all eleven timeline credits with
   the CLI text and checks that the remix remains separate. No release.
+
+## Session 167
+
+[Brief](brief-167.md), [checks](session-167-checklist.md),
+[0990](experiments/0990-version-order.md) and
+[research note](research/2026-12-21-version-evidence.md).
+Base 5f3a5b48. Registration 2de241de and results both reviewed
+read-only by separate gpt-6.2-sol high reviewers. Clarified the fixture
+criterion before scoring and corrected the absent count in the short
+record after review. Four unit checks passed. Independent enumeration
+of all token combinations against reference substrings agreed on all
+12 rows. Main work/s167 holds affinity, REGISTERED, run.log (exit 0)
+and WORK-DONE on completion. No builds, jobs, store or baseline changes.
+Only 0981's development export and symbolic fixtures. Master handles
+unchanged project checks. Stop the method. Wait for D7 on presentation.

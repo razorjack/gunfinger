@@ -27,3 +27,12 @@ block at equal zero false names on clean present reorder cues and lose
 none on clean ending cues. Any false name in any arm disqualifies order
 as sufficient identification. Stop there. Report unnamed indexed opportunities under masking and dual play.
 Neither the fixture nor the export estimates field performance.
+
+Result at 2de241de. In arm order present, absent, mask, both, edit, splice,
+true/false names (24, 24, 24, 16, 1, 1 placements per family).
+Reorder baseline 24/24 0/24 6/6 32/0 0/2 0/2, block 0/24 absent and 0/0 otherwise,
+order 10/0 0/24 0/0 16/0 0/1 0/1.
+Ending baseline 24/18 0/18 6/2 32/0 0/2 0/2,
+block and order 12/0 0/18 4/0 16/0 0/0 0/0.
+Fixture check passes. Sufficiency fails. Stop. See the [analysis](../research/2026-12-21-version-evidence.md)
+for misses and 0981's overlapping windows. No change to detection.

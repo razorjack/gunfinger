@@ -75,5 +75,7 @@ for verification. Any change to name comparison remains a proposal.
 
 ## 2026-12-21, session 167, evidence for a particular version
 
-[0990](experiments/0990-version-order.md) specifies a controlled comparison
-of audible order and individual blocks. D7 remains open.
+[0990](experiments/0990-version-order.md) found that order can distinguish
+two known arrangements but can also name an unplayed version in a
+controlled splice. [D7](decisions-queue.md) remains open. See the
+[handoff](session-notes.md#session-167) for checks.
