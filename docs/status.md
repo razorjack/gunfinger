@@ -203,3 +203,18 @@ screen before any broader version study. See the
 [handoff](session-notes.md#session-174).
 Integrated `c89cfce7` locally after session 175 and verified the
 aggregate counts and all 13 synthetic tests.
+
+## 2026-12-21, session 176, one public reproduction command
+
+[1060](experiments/1060-public-repeat.md) registered a repeat of 1021
+through scoring plus the two paired replays. The first run stopped
+before indexing. [1061](experiments/1061-public-zip-names.md) corrected
+how the [runner](../scripts/analysis/reproduce_public.py) reads UTF-8 ZIP
+names and kept the original checks.
+[1062](experiments/1062-public-repeat-results.md) matched both scores
+and the two paired analyses offline. See the [recipe](publication/unmixdb-window-test.md)
+and [handoff](session-notes.md#session-176). Keep D21 and D22 unchanged.
+Final review corrected the Python minimum to 3.11. All 44 targeted
+tests passed. Integrated `40539314` locally and repeated the
+[checks](session-176-checklist.md) on the saved results. Verify the
+contents of any future public checkout.

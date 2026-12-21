@@ -12,7 +12,62 @@ the beginning of the query. A short play may fit inside two windows.
 We vary where it starts and save the hits for each candidate so we
 can apply the rules of experiment 0790 without searching again.
 
-Use a fresh checkout, stable Rust, Python 3.10 or later, FFmpeg (including
+## Run it with one command
+
+Start at the root of a clean Git checkout containing
+`scripts/analysis/reproduce_public.py`. Use Linux or macOS with Git,
+Python 3.11 or later (standard library only), current stable Rust with
+Cargo and a linker, and FFmpeg with FFprobe on your PATH. Allow 10 GB
+free on a filesystem that supports hard links. The output directory
+must be new. It holds a fresh locked release build and all intermediate
+files. The stages run in order with two workers by default.
+Use `--jobs 1` through `--jobs 8` to change the worker limit.
+
+Put the three original ZIPs listed under Data in one directory, here
+`work/archives`. Keep their names. From the checkout run
+
+```sh
+python3 -I scripts/analysis/reproduce_public.py --archives-dir work/archives --out work/repeat --jobs 4
+```
+
+With local ZIPs the script never contacts Zenodo. Cargo may need to
+download locked dependencies. To prepare for a disconnected run, install
+the tools and run `cargo fetch --locked --target "$(rustc --print host-tuple)"`
+while online. Then set `export CARGO_NET_OFFLINE=true` before the command.
+Alternatively, to download just the three development ZIPs from Zenodo
+record 1422385 into the new output directory, run
+
+```sh
+python3 -I scripts/analysis/reproduce_public.py --fetch --out work/repeat
+```
+
+Both commands check archive sizes and SHA-256 before extraction and stop
+before indexing if any of the 843 audio digests or the design differs.
+The runner reads unmarked ZIP filenames as UTF-8 to preserve the names
+in set 222. It builds six indexes, searches the generated queries, scores
+both overlap rules and runs both paired analyses below. It prints the
+counts and 95% intervals. On success, `work/repeat/summary.json` records
+observed and expected aggregates. Look for 463, 559 and 563 of 702,
+zero names on 702 omitted controls, and 165 possible placements among
+239 misses. Table 1 splits the misses into 94, 2, 6 and 137. Of the 96
+second-search rescues, 94 pass the in-label test and 48 the strict test.
+
+On failure, check the named stage, `versions.json` and, from the build
+onward, `run.log`. Replace a damaged ZIP from Zenodo. For an audio
+mismatch compare the decoded excerpts first and check the FFmpeg build
+under “The 702 queries”. Keep the original digests. Retry with a new
+`--out` path. A partial directory does not establish a match.
+
+Keep the outputs local. This repeats the same generated plays. It skips
+the separate threshold transfer test on UnmixDB mixes. The optional
+kit checks the original comparisons only. To export it, set
+`root=$PWD` at the checkout root, change to `work/repeat` and follow
+step 3 in `docs/publication/README.md`. The two paired analyses need
+the checkout and saved evidence, and require no kit or key.
+
+## Manual route
+
+Use a fresh checkout, stable Rust, Python 3.11 or later, FFmpeg (including
 `ffprobe`) and `unzip`. Start at the repository root and keep the
 same shell throughout. The checkout includes the Rust source, the Python
 scripts in `scripts/analysis` and the reference digest list. The commands
