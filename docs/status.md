@@ -80,3 +80,8 @@ two known arrangements but can also name an unplayed version in a
 controlled splice. Integrated at `ac76bfb4` without changing detection.
 [D7](decisions-queue.md) remains open. See the
 [handoff](session-notes.md#session-167) for checks.
+
+## 2026-12-21, session 168, version evidence on music
+
+[1000](experiments/1000-version-waveform.md) registers paired searches of
+both shared development plans on isolated indexes. D5 still stops set scans.
