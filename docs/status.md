@@ -176,3 +176,9 @@ After review the [audit](publication/paper/check.md) accounts for 665 numbers
 and all 16 browser checks pass. See the [handoff](session-notes.md#session-173)
 for review and screenshots. Integrated `8aafcad9` locally and verified
 the rendered tables and figures. D1 and D21–22 stand.
+
+## 2026-12-21, session 175, stereo annotation
+
+[Brief](brief-175.md) and [checks](session-175-checklist.md) for a
+feasibility pilot. Start with a separate sound check and preserve unaided
+marks before any identification. Next, test the page on synthetic WAVs.
