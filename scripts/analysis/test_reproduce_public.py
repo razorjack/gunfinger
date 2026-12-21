@@ -80,6 +80,11 @@ class Repeat(unittest.TestCase):
                     rp.prepare(self.out, self.root)
             extract.assert_not_called()
 
+    def test_unflagged_utf8_preserves_combining_marks(self):
+        raw = archive('set/abc').getvalue().replace(b'abc', 'a\u0308'.encode())
+        rp.extract(io.BytesIO(raw), self.out, 'set')
+        self.assertEqual((self.out / 'set/a\u0308').read_bytes(), b'fixture')
+
     def test_rejects_escape_and_links(self):
         for name in ('/absolute', 'other/file', 'set/../../outside', 'set/back\\slash'):
             with self.assertRaisesRegex(ValueError, 'unsafe'):

@@ -21,3 +21,6 @@ target, a download limit, observed and expected aggregates and tests of
 oversize and late failure. S/input links only the three named cache ZIPs.
 Run 1060 with CARGO_NET_OFFLINE=true, tmux gf176-repeat-a, S/job.log
 and S/resources.log. Check its final exit line before reading results.
+
+S/job.log ended exit=1 before indexing (1061). Repeat in S/repeat
+with tmux gf176-repeat-b, S/repeat.log and S/repeat-resources.log.

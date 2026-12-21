@@ -26,7 +26,7 @@ ARCHIVES = {
 DESIGN = '32a59ce829a076e3c7ae03c8574cf251c06ca11a9a099b86947104d0a9eae4fb'
 DIGESTS = 'e5d415694c7b49e39e8c3c21fb4a9f1c68796fd41dc8352e29990231a08b1d3b'
 FOLDS = [f'fold-{i}' for i in range(5)]
-DECODER = 'Compare decoded excerpts in run.log and try the reference FFmpeg 9.0.3 on x86-64 Linux.'
+DECODER = 'Compare decoded excerpts in run.log and try the reference FFmpeg 9.0.3 on x86-64 Linux'
 
 
 def check(label, observed, expected):
@@ -44,7 +44,12 @@ def digest(stream):
 def extract(stream, out, folder):
     with zipfile.ZipFile(stream) as archive:
         for member in archive.infolist():
-            path = Path(member.filename)
+            # Set 222 stores UTF-8 bytes without the ZIP UTF-8 flag. Undo
+            # zipfile's CP437 fallback before validating the destination.
+            name = member.filename
+            if not member.flag_bits & 0x800:
+                name = name.encode('cp437').decode('utf-8')
+            path = Path(name)
             if path.parts[:1] == ('__MACOSX',) or path.name == '.DS_Store':
                 continue
             if (path.parts[:1] != (folder,) or '..' in path.parts or '\\' in member.filename

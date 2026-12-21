@@ -211,3 +211,5 @@ through scoring plus the two paired replays. Next, check the command
 on fixtures and review it before the [run](session-176-checklist.md).
 The reviewed [runner](../scripts/analysis/reproduce_public.py) passed
 42 synthetic tests. Next run 1060 offline with four workers.
+[1061](experiments/1061-public-zip-names.md) records the first stop
+before indexing. Repeat with UTF-8 ZIP names and unchanged checks.
