@@ -144,3 +144,13 @@ Independent real short plays remain open.
 and [handoff](session-notes.md#session-170). The checkout remains necessary
 to generate the evidence. Integrated `30c8a6f7` locally and reproduced
 the 94/96 result from 1011. Release still waits for D21.
+
+## 2026-12-21, session 171, counting the same hits
+
+[1031](experiments/1031-fixed-hit-results.md) found that 94 of 96
+second-search rescues pass on first-search hits timed inside the label.
+Requiring every previously counted in-label entry to survive gives 48.
+See the [analysis](research/2026-12-21-fixed-hit-replay.md) and
+[handoff](session-notes.md#session-171). Keep these retrospective
+claims separate in the next paper revision. D1 and D21–22 stand.
+Integrated `cb21dd0e` locally after reproducing both replay outputs.
