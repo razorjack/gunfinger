@@ -218,3 +218,16 @@ Final review corrected the Python minimum to 3.11. All 44 targeted
 tests passed. Integrated `40539314` locally and repeated the
 [checks](session-176-checklist.md) on the saved results. Verify the
 contents of any future public checkout.
+
+## 2026-12-22, session 177, previously counted hits
+
+[1070](experiments/1070-hit-sufficiency.md) registers a retrospective
+check on saved development evidence. See [commands](session-177-checklist.md).
+At `ddaed4f2` the public replay passed all 34 original checks.
+[1071](experiments/1071-frozen-entries.md) finds 94 of 96 rescues with
+losses allowed.
+[1072](experiments/1072-paired-pooling.md) verifies four private and
+one public addition at 240. See the [handoff for 178](research/2026-12-22-hit-sufficiency.md).
+Both reviews and 38 targeted tests passed. Leave the paper for 178.
+Integrated `253e725b` locally and verified the tests and paired tables
+against the saved results.

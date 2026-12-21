@@ -28,6 +28,7 @@ Numbers can be missing and merges can arrive out of order.
 - [175](#session-175), 2026-12-21, stereo annotation, `s175-ddj-annotation`.
 - [174](#session-174), 2026-12-21, shared-passage inventory, `s174-shared-passage-feasibility`.
 - [176](#session-176), 2026-12-21, public window command, `s176-public-paper-reproduction`.
+- [177](#session-177), 2026-12-22, previously counted entries and pooling, `s177-hit-sufficiency`.
 
 ## Session 161
 
@@ -541,4 +542,28 @@ and [audit](research/2026-12-21-shared-passage-feasibility.md).
   comparisons and the recipe render and shell checks. Reconciled the
   four paired counts with both scores and checked the digests of the
   audio list, design and score file against 1021. See `work/s176/master/`.
+  No new searches or baseline changes.
+
+## Session 177
+
+2026-12-22, `s177-hit-sufficiency` from local master `6fd16b53`.
+[Handoff for session 178](research/2026-12-22-hit-sufficiency.md),
+[commands and checks](session-177-checklist.md).
+
+- [1070](experiments/1070-hit-sufficiency.md) at `ddaed4f2` after
+  independent Sol high review. Added a comparison to surviving IDs
+  and a test where an extra entry changes the winning band.
+- [1071](experiments/1071-frozen-entries.md) separates sufficiency
+  (94/96) from strict C (48/96) and actual selection.
+  [1072](experiments/1072-paired-pooling.md) verifies four private
+  additions at 240 and one public addition.
+- Main checkout `work/s177` holds the two aggregate JSON files, logs
+  and registration. Inputs remain the 1062 repeat and the 0794 part
+  of 1040. No new search, validation, shared replay or paper edit.
+  Preserve D1, D5, D6, D21–22 and defaults.
+- A fresh Sol high review confirmed the aggregates and 38 synthetic
+  tests. Clarified the unit of the earlier shared-passage counts.
+- Integrated `253e725b` locally. Repeated the 38 tests, checked the
+  paired totals and duration and join tables against both saved
+  aggregates, and verified the new links. See `work/s177/master/`.
   No new searches or baseline changes.
