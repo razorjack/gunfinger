@@ -144,3 +144,9 @@ Independent real short plays remain open.
 and [handoff](session-notes.md#session-170). The checkout remains necessary
 to generate the evidence. Integrated `30c8a6f7` locally and reproduced
 the 94/96 result from 1011. Release still waits for D21.
+
+## 2026-12-21, session 172, private scoring audit
+
+[1040](experiments/1040-scoring-registration.md) registers retrospective
+checks of 0794 and 0905 on saved development evidence. Next, replay the
+historical credit rule and compare exact recording credit and error sets.
