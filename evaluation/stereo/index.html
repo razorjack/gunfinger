@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; form-action 'none'; base-uri 'none'">
+  <title>Stereo notes · Gunfinger evaluation</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="take.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body spellcheck="false">
+<main>
+  <header>
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M3 16v4m6-10v16m6-23v30m6-20v10m6-16v22m6-13v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h1>Stereo notes</h1>
+    </div>
+    <span class="tag">GUNFINGER / LOCAL EVALUATION</span>
+  </header>
+  <form id="setup" autocomplete="off">
+    <h2>Listen to a take</h2>
+    <p>Use a neutral copy of the unedited stereo WAV. Keep file notes and search results out of the first pass.</p>
+    <fieldset id="source">
+      <label>Original WAV<input required type="file" id="wav" accept=".wav"></label>
+      <div class="pair">
+        <label>Take code<input required id="take" placeholder="T01" maxlength="24" pattern="[a-zA-Z0-9_\-]+"></label>
+        <label>Listener code<input required id="listener" placeholder="L01" maxlength="24" pattern="[a-zA-Z0-9_\-]+"></label>
+        <label>Take<select id="role" required>
+          <option value="">Choose type</option><option value="ordinary">Ordinary</option><option value="exercise">Exercise</option>
+        </select></label>
+        <label>Listener<select id="reader" required>
+          <option value="">Choose role</option><option value="independent">Independent</option><option value="dj">DJ</option><option value="informed">Already informed</option>
+        </select></label>
+      </div>
+      <label>Resume from JSON <span>(leave empty to start)</span><input id="resume" type="file" accept=".json"></label>
+      <button class="primary" id="open">Open take</button>
+    </fieldset>
+    <p id="loading" role="status">No upload or autosave. Download a copy before closing.</p>
+  </form>
+
+  <section id="workspace" hidden aria-label="Listening desk">
+    <div class="row">
+      <div><h2 id="pass"></h2><div id="codes"></div></div>
+      <div class="group">
+        <span id="state" role="status"></span>
+        <button id="save">Save copy</button><button id="seal">Seal first pass</button>
+        <button id="help">Keys</button>
+      </div>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+    <section class="panel" aria-label="Playback">
+      <div class="row">
+        <div class="group">
+          <button class="primary" id="play">Play · K</button>
+          <div class="time"><strong id="clock"></strong> / <span id="duration"></span></div>
+        </div>
+        <div class="group">
+          <button data-step="-5000">-5 s</button><button data-step="-100">-0.1 s</button>
+          <button data-step="100">+0.1 s</button><button data-step="5000">+5 s</button>
+        </div>
+      </div>
+      <div id="timeline">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div id="bands" aria-hidden="true"></div>
+        <div id="head"></div>
+        <input type="range" min="0" step="1" value="0" id="seek" aria-label="Position in recording">
+      </div>
+      <div id="scale" aria-hidden="true"></div>
+      <div class="group">
+        <button id="enter"><kbd>I</kbd> New layer</button>
+        <button id="exit"><kbd>O</kbd> End selected</button>
+        <button id="repeat"><kbd>R</kbd> Return</button>
+        <button id="undo"><kbd>Z</kbd> Undo</button>
+      </div>
+      <div id="message" role="status"></div>
+    </section>
+
+    <div id="desk">
+      <section>
+        <div class="row"><h3>Intervals <span id="count"></span></h3><span><kbd>[</kbd> <kbd>]</kbd> Select</span></div>
+        <div id="list"></div>
+      </section>
+      <section id="detail" class="panel" hidden>
+        <div class="row"><h3 id="selected"></h3><button id="remove">Remove</button></div>
+        <div class="edges">
+          <button id="inReplay">Replay in</button><button id="outReplay">Replay out</button>
+          <button id="inSet">Set in here</button><button id="outSet">Set out here</button>
+        </div>
+        <button id="edit">Edit bounds &amp; notes</button>
+        <p id="summary"></p>
+        <p id="note"></p>
+      </section>
+    </div>
+    <p id="advice"></p>
+  </section>
+</main>
+
+<dialog id="editor" aria-labelledby="editTitle">
+  <form id="details" autocomplete="off">
+    <h2 id="editTitle"></h2>
+    <p>Enter m:ss.sss or seconds. Leave outer fields blank to use the best time. Clear all three Out fields to reopen.</p>
+    <div id="limits">
+      <span></span><span>Earliest</span><span>Best</span><span>Latest</span>
+      <strong>In</strong><input id="in0" aria-label="Earliest in"><input required id="in1" aria-label="Best in"><input id="in2" aria-label="Latest in">
+      <strong>Out</strong><input id="out0" aria-label="Earliest out"><input id="out1" aria-label="Best out"><input id="out2" aria-label="Latest out">
+    </div>
+    <label>Audible support<select id="support">
+      <option value="heard">Heard</option><option value="possible">Possible</option>
+      <option value="disputed">Disputed</option><option value="no">Not heard on review</option>
+    </select></label>
+    <div class="pair" id="aids" hidden>
+      <label>Identity<select id="identity">
+        <option value="unknown">Unknown</option><option value="candidate">Candidate</option>
+        <option value="family">Shared passage</option><option value="exact">Exact recording</option>
+        <option value="disputed">Disputed</option>
+      </select></label>
+      <label>Private reference code<input id="ref" maxlength="24" placeholder="Code only"></label>
+    </div>
+    <label>Listening notes <span>(no paths or names)</span><textarea id="notes" rows="3" maxlength="2000"></textarea></label>
+    <p role="alert" id="problem"></p>
+    <div class="group"><button class="primary">Apply changes</button><button type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="backup" aria-labelledby="saveTitle">
+  <h2 id="saveTitle"></h2>
+  <p id="explain"></p>
+  <button class="primary" id="download">Download JSON</button>
+  <label>Verify by choosing that download<input type="file" id="verify" accept=".json"></label>
+  <p id="check" role="status"></p>
+  <button data-close>Close without verifying</button>
+</dialog>
+<dialog id="keys" aria-labelledby="keyTitle">
+  <h2 id="keyTitle">Keyboard controls</h2>
+  <label><input id="shortcuts" type="checkbox" checked> Enable single-character shortcuts</label>
+  <p><kbd>Space</kbd> or <kbd>K</kbd> Play or pause. Space activates a focused button.</p>
+  <p><kbd>←</kbd> <kbd>→</kbd> Move 5 seconds. Hold Shift for 0.1 second.</p>
+  <p><kbd>I</kbd> Start a new layer. <kbd>O</kbd> End the selected interval.</p>
+  <p><kbd>[</kbd> <kbd>]</kbd> Select previous or next. <kbd>R</kbd> Start a return of this layer.</p>
+  <p><kbd>A</kbd> <kbd>B</kbd> Replay around the entrance or exit. <kbd>E</kbd> Edit.</p>
+  <p><kbd>Z</kbd> Undo. <kbd>S</kbd> Save a copy. <kbd>?</kbd> Show keys.</p>
+  <button data-close>Close</button>
+</dialog>
+</body>
+</html>

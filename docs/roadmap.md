@@ -157,7 +157,9 @@ statistics wait for D7.
 - **More development mixes.** D6 blocks new searches. Each genre needs its
   own development and held-out roles, independent tracklists and a
   speed-range check. For containment include versions sharing long passages
-  (0065, 0100).
+  (0065, 0100). The [stereo pilot](../evaluation/stereo/README.md)
+  starts with a private sound check before any ordinary take. It has
+  no development or held-out role.
 - **Automated counterexample search.** Compare a variant on the same seed.
   Extend damage, blends, fades and fault placement while keeping real
   positive controls (0264–0266).
