@@ -203,3 +203,9 @@ screen before any broader version study. See the
 [handoff](session-notes.md#session-174).
 Integrated `c89cfce7` locally after session 175 and verified the
 aggregate counts and all 13 synthetic tests.
+
+## 2026-12-21, session 176, one public reproduction command
+
+[1060](experiments/1060-public-repeat.md) registers a repeat of 1021
+through scoring plus the two paired replays. Next, check the command
+on fixtures and review it before the [run](session-176-checklist.md).
