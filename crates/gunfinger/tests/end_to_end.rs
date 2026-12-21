@@ -1024,9 +1024,9 @@ fn a_peak_store_holds_the_records_of_one_library() {
 #[test]
 fn an_unindexed_library_is_named_in_the_advice_to_index_it() {
     let dir = scratch_dir("unindexed");
-    std::fs::create_dir_all(dir.join("library")).unwrap();
+    std::fs::create_dir_all(dir.join("My Music")).unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_gunfinger"))
-        .args(["stats", "--library", "library", "--peaks-dir", "peaks"])
+        .args(["stats", "--library", "My Music", "--peaks-dir", "My Peaks"])
         .current_dir(&dir)
         .env("XDG_CONFIG_HOME", dir.join("config"))
         .env("XDG_CACHE_HOME", dir.join("cache"))
@@ -1037,7 +1037,11 @@ fn an_unindexed_library_is_named_in_the_advice_to_index_it() {
     assert!(!output.status.success());
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(
-        stderr.contains("run `gunfinger index library` first"),
+        stderr
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
+            .contains("gunfinger index --peaks-dir 'My Peaks' -- 'My Music'"),
         "{stderr}"
     );
 }

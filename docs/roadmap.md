@@ -172,8 +172,9 @@ statistics wait for D7.
   evidence bundle add 0741's tables, 0794's continuous grid start and 0802's
   intervals (0932–0933). Respect D21–22, 0821 and [site
   restrictions](website.md#rules-the-site-keeps).
-- **GitHub Actions.** Open. Run `scripts/check.sh` on push with FFmpeg for
-  codecs.
+- **GitHub Actions.** The [manual CLI builds](cli-archives.md) await a
+  first authorised test on the four runners. Running `scripts/check.sh`
+  on push with FFmpeg for codecs remains separate and open.
 
 ## Done and closed
 

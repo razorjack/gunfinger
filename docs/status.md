@@ -80,3 +80,13 @@ two known arrangements but can also name an unplayed version in a
 controlled splice. Integrated at `ac76bfb4` without changing detection.
 [D7](decisions-queue.md) remains open. See the
 [handoff](session-notes.md#session-167) for checks.
+
+## 2026-12-21, session 165, installation and the first tracklist
+
+The [installed CLI](../README.md#getting-started) and an extracted
+Linux x86-64 archive reproduced the previous first tracklist on generated
+audio. Settings now come before indexing in the guides. Store selection
+is unchanged. Integrated `7ca82fbf` locally after session 167.
+The [manual builds](cli-archives.md) await a hosted test
+and a distribution decision. See the [handoff](session-notes.md#session-165)
+and [checks](session-165-checklist.md).

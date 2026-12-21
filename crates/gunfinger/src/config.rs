@@ -111,26 +111,29 @@ impl Settings {
     }
 
     /// The library given on the command line, or the configured one.
-    pub fn library(&self, given: Option<PathBuf>) -> miette::Result<PathBuf> {
-        self.library_if_any(given)
-            .ok_or_else(|| miette!(help = library_help(), "no library given"))
+    pub fn library(&self, given: Option<PathBuf>, usage: &str) -> miette::Result<PathBuf> {
+        self.library_if_any(given).ok_or_else(|| {
+            miette!(
+                help = format!(
+                    "use `{usage}`, or set `library` in {}",
+                    self.config_location()
+                ),
+                "no library given"
+            )
+        })
+    }
+
+    pub fn config_location(&self) -> String {
+        self.file.clone().or_else(default_path).map_or_else(
+            || String::from("the configuration file"),
+            |path| path.display().to_string(),
+        )
     }
 
     /// The library given on the command line, the configured one, or none.
     pub fn library_if_any(&self, given: Option<PathBuf>) -> Option<PathBuf> {
         given.or_else(|| self.library.clone())
     }
-}
-
-/// How to name a library.
-pub fn library_help() -> String {
-    format!(
-        "pass --library, or set `library = \"...\"` in {}",
-        default_path().map_or_else(
-            || String::from("the configuration file"),
-            |path| path.display().to_string()
-        )
-    )
 }
 
 fn read(path: &Path) -> miette::Result<File> {
@@ -229,11 +232,11 @@ mod tests {
         assert_eq!(settings.map(|s| s.color), Some(ColorChoice::Never));
         assert_eq!(settings.map(|s| s.playback), Some(PlaybackChoice::Both));
         assert_eq!(
-            settings.and_then(|s| s.library(None).ok()),
+            settings.and_then(|s| s.library_if_any(None)),
             Some(PathBuf::from("/music"))
         );
         assert_eq!(
-            settings.and_then(|s| s.library(Some(PathBuf::from("/other"))).ok()),
+            settings.and_then(|s| s.library_if_any(Some(PathBuf::from("/other")))),
             Some(PathBuf::from("/other"))
         );
     }

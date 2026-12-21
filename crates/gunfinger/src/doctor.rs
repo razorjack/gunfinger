@@ -71,14 +71,15 @@ pub fn run(
     check_tools(&mut checkup);
 
     checkup.section("settings");
-    checkup.setting(
-        "config file",
-        settings
-            .file
-            .as_ref()
-            .map_or_else(|| String::from("none"), |path| path.display().to_string()),
-    );
-    let library = settings.library(library).ok();
+    if settings.file.is_some() {
+        checkup.setting("config file", settings.config_location());
+    } else {
+        checkup.setting(
+            "config file",
+            format!("none (looked for {})", settings.config_location()),
+        );
+    }
+    let library = settings.library_if_any(library);
     checkup.setting(
         "library",
         library.as_ref().map_or_else(
@@ -86,7 +87,7 @@ pub fn run(
             |path| path.display().to_string(),
         ),
     );
-    checkup.setting("peak store", settings.peaks_dir.display());
+    checkup.setting("peak store", absolute(&settings.peaks_dir).display());
     checkup.setting("jobs", settings.jobs);
     checkup.setting("playback", settings.playback.name());
     checkup.setting("track length", settings.track_length);

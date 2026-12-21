@@ -1,10 +1,31 @@
 # Using Gunfinger
 
-[Build the CLI and try a mix](../README.md#getting-started) first.
+[Install the CLI and try a mix](../README.md#getting-started) first.
 The commands here assume a configured library and peak store. Run
 `gunfinger COMMAND --help` for the options of a particular command.
 Results go to stdout. Progress and warnings go to stderr. Use `-v`
 for timings and skipped files, `-q` for results, warnings and errors.
+
+## Installation and troubleshooting
+
+From the checkout root, `cargo install --locked --path crates/gunfinger`
+builds the CLI in release mode. Repeat after updating the source.
+Use current stable Rust (the workspace declares 1.89 or later).
+With the default rustup setup, `command -v gunfinger` should point to
+`~/.cargo/bin/gunfinger`. Check for an earlier copy on `PATH` if
+`gunfinger --version` looks wrong. For a custom Cargo install root,
+put its `bin` on your shell’s path. To try the CLI without installing,
+run `cargo build --release --locked -p gunfinger` and use
+`./target/release/gunfinger` from the checkout.
+
+- If `index` fails to start the decoder, check `ffmpeg -version`.
+  If track names fall back to filenames, check `ffprobe -version`.
+  Install [FFmpeg](../README.md#getting-started) and run `index` again
+  to fill missing tags. Only playback needs `ffplay`.
+- If a new terminal finds no indexed files, run `gunfinger doctor`
+  there. Check the configuration path and the absolute peak store
+  before indexing again. A shell export lasts only in that shell
+  and its children. The saved index alone cannot replace a store.
 
 ## Configuration
 
@@ -51,6 +72,19 @@ and AIFF files. It stores peak records by relative path, with tags and
 source metadata. Keep one store per library. Giving a different library
 root to a store that already names one normally fails. For several
 collections use separate config files with distinct `peaks_dir` values.
+For example, use `gunfinger --config "$HOME/second.toml" index` and
+`gunfinger --config "$HOME/second.toml" identify mix.m4a`. Check for
+an exported `GUNFINGER_PEAKS_DIR` first. It overrides both files.
+
+If a configuration omits `peaks_dir`, the default still depends on the
+directory you run the command from. To keep an existing store, set
+`peaks_dir` to its absolute path. Older stores without `library.txt`
+adopt the first library indexed there and keep their records. Never
+reuse one for another collection. If the same library moved intact,
+check its new root, update `library` and follow the instructions in
+the store’s `library.txt` to update the absolute path. Then run
+`gunfinger doctor` and `gunfinger index`. For an offline copy see
+[Without the library](#without-the-library).
 
 Run `index` again after adding or replacing files. It checks size and
 modification time and remembers failures and rejected lengths.
