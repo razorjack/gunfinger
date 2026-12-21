@@ -175,6 +175,7 @@ statistics wait for D7.
   draft](publication/paper/draft.md) includes the replays through 1042.
   The [one-command repeat](publication/unmixdb-window-test.md) reproduced
   the public window results offline (1062).
+  Use the [paired checks](research/2026-12-22-hit-sufficiency.md) in the next revision.
   Seek independent shared passages, real short plays timed by ear and
   prospective comparisons (D1, D6, 0941,
   [questions](publication/paper/open-questions.md), [internal follow-ups](brief-160.md)).

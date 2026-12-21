@@ -10,3 +10,7 @@ Only the assigned saved 1062 development outputs and 0794 development
 replay with the 1040 snapshot. Offline, aggregate only. No retrieval,
 panel expansion, validation, listening, paper, product or release work.
 Keep 1030 unchanged. See the [checklist](session-177-checklist.md).
+
+[Results and handoff for 178](research/2026-12-22-hit-sufficiency.md).
+The analysis is complete on the assigned evidence. Transfer to real
+short plays and safety on independent versions remain open.
