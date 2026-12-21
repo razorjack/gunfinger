@@ -176,3 +176,10 @@ After review the [audit](publication/paper/check.md) accounts for 665 numbers
 and all 16 browser checks pass. See the [handoff](session-notes.md#session-173)
 for review and screenshots. Integrated `8aafcad9` locally and verified
 the rendered tables and figures. D1 and D21–22 stand.
+
+## 2026-12-21, session 174, shared-passage inventory
+
+[1050](experiments/1050-passage-inventory.md) registers an audit of
+saved metadata to distinguish unused pairs from independent families.
+[Checks and commands](session-174-checklist.md). Both shared validation
+halves remain reserved.
