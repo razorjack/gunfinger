@@ -15,6 +15,7 @@ Numbers can be missing and merges can arrive out of order.
   For 157 see [the decisions after that batch](history/status-2026-11-02-to-12-20.md#2026-12-20-the-users-decisions-after-the-night).
 - [162](#session-162), 2026-12-20, startup and recovery, `s162-session-context`.
 - [163](#session-163), 2026-12-21, Knowledge Magazine credits, `master`.
+- [165](#session-165), 2026-12-21, installation and the first tracklist, `s165-first-run`.
 
 ## Session 161
 
@@ -78,3 +79,33 @@ and [checklist](session-163-checklist.md).
 - In `website/`, `npm run check`, `npm run build` and `npm run test`
   passed. The browser check compares all eleven timeline credits with
   the CLI text and checks that the remix remains separate. No release.
+
+## Session 165
+
+2026-12-21, `s165-first-run` from local master `5f3a5b48`.
+See [brief](brief-165.md), [checklist and commands](session-165-checklist.md)
+and [archive checks and limits](cli-archives.md).
+
+- The two shell exports in the old instructions expired together.
+  A new shell could miss the CLI or try a fresh store. Install from
+  the checkout with Cargo and set both paths once in TOML. Searches
+  then need only the mix path. Reports are optional.
+- `doctor` shows the config path it looked for and the absolute store.
+  `index` now suggests its positional argument. The empty-index error
+  names the selected store and quotes both paths using the same helper
+  as `listen`. No change to matching, default paths, fallback, library
+  ownership, the example, shared stores, baselines or evaluation.
+- The manual Actions workflow tests four native builds. Only an explicit
+  draft request on the default branch can reach a write job. It requires
+  a matching tag on that commit. No push trigger or publication.
+- Main checkout scratch `work/s165/` has the logs and fixture scripts.
+  Only Linux x86-64 ran locally. Apple Silicon had cross-target Clippy.
+  Test the runners and actual minimum systems after approval. Revisit
+  yanked dependencies, licensing, signing and publication separately.
+- One read-only review found that recovery advice could lose a store
+  argument, a custom configuration or track limits. The advice includes
+  the store and reminds users to keep overrides. The review also noted
+  the gap between checking a tag and creating a draft. The workflow
+  checks the commit immediately before creation and records its SHA in
+  the draft. Protect the tag against changes and deletion beforehand.
+  Compare the tag with the build SHA again before any publication.

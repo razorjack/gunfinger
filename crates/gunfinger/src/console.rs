@@ -71,3 +71,14 @@ impl Console {
         eprintln!("{} {message}", self.style.red("error:"));
     }
 }
+
+pub fn shell_quote(arg: &str) -> String {
+    if arg
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || "-_./:=,+".contains(c))
+    {
+        arg.to_owned()
+    } else {
+        format!("'{}'", arg.replace('\'', "'\\''"))
+    }
+}

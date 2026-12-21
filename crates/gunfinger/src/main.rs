@@ -44,11 +44,12 @@ use style::{ColorChoice, Style};
 #[derive(Parser)]
 #[command(name = "gunfinger", version)]
 struct Cli {
-    /// Configuration file [default: $XDG_CONFIG_HOME/gunfinger/config.toml].
+    /// Configuration file [default: $XDG_CONFIG_HOME/gunfinger/config.toml,
+    /// or ~/.config/gunfinger/config.toml].
     #[arg(long, global = true, env = "GUNFINGER_CONFIG")]
     config: Option<PathBuf>,
 
-    /// Directory of the peak store [default: work/peaks].
+    /// Peak store for this library [default: work/peaks in the current directory].
     #[arg(long, global = true, env = "GUNFINGER_PEAKS_DIR")]
     peaks_dir: Option<PathBuf>,
 
@@ -356,7 +357,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             library,
             retry_skipped,
         } => index::run(
-            &settings.library(library)?,
+            &settings.library(library, "gunfinger index <LIBRARY>")?,
             peaks_dir,
             jobs,
             settings.track_length,
@@ -485,7 +486,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             yes,
             force,
         } => prune::run(&prune::Request {
-            library: &settings.library(library)?,
+            library: &settings.library(library, "gunfinger prune --library <LIBRARY>")?,
             peaks_dir,
             yes,
             force,

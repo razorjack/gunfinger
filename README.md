@@ -48,41 +48,51 @@ of its own. [See the results and limits](#results).
 
 ## Getting started
 
-Use stable Rust (the workspace specifies 1.89 or later) and put
-`ffmpeg` and `ffprobe` on your `PATH`. For playback you’ll also need
-`ffplay`. Install FFmpeg with `brew install ffmpeg` on macOS,
-`sudo apt install ffmpeg` on Debian or Ubuntu, or
-`sudo dnf install ffmpeg` on Fedora with RPM Fusion.
+Install [stable Rust with rustup](https://rust-lang.org/tools/install/)
+and reopen your terminal. You’ll also need a linker, Git and FFmpeg
+(`ffmpeg` and `ffprobe`, plus `ffplay` for listening).
 
-From the root of this checkout, build the CLI and add it to this shell’s
-path.
+- On macOS install Apple’s command line tools with `xcode-select --install`
+  and use [Homebrew](https://brew.sh/) for `brew install ffmpeg`.
+- On Debian or Ubuntu use `sudo apt install build-essential git ffmpeg`.
+- On Fedora with RPM Fusion use `sudo dnf install gcc git ffmpeg`.
 
-```sh
-cargo build --release --locked -p gunfinger
-export PATH="$PWD/target/release:$PATH"
-```
-
-Choose a folder of individual tracks and a mix to search. Replace both
-paths below with yours. Give the library its own directory for
-fingerprints, outside the music folder.
+From the root of the source checkout, install the CLI.
 
 ```sh
-music="$HOME/Music/library"
-mix="$HOME/Mixes/set.m4a"
-export GUNFINGER_PEAKS_DIR="$HOME/.local/share/gunfinger/peaks"
-
-gunfinger index "$music"
-gunfinger identify "$mix" --library "$music" --save-dir "$HOME/Mixes/reports"
+cargo install --locked --path crates/gunfinger
+gunfinger --version
 ```
 
-The first command decodes the tracks and saves their spectrogram peaks
-and tags. Run it again after changing the library. It skips unchanged
-tracks. The second prints a tracklist and saves a JSON report. With the
-example paths you can now inspect every match without searching again.
+With rustup’s defaults the command lives in `~/.cargo/bin`. If your
+shell can’t find it, run `. "$HOME/.cargo/env"` in Bash or Zsh.
+
+### Choose a library
+
+Start with a folder of individual tracks and a mix that contains some
+of them. Keep the mix outside the folder. Create the settings directory
+with `mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/gunfinger"`.
+In `~/.config/gunfinger/config.toml` (under `$XDG_CONFIG_HOME` if set),
+give the library its own folder for fingerprints, outside the music.
+Replace the examples with your paths. If you already indexed this
+library, keep using its existing peak store.
+
+```toml
+library = "~/Music/library"
+peaks_dir = "~/.local/share/gunfinger/peaks"
+```
+
+Run these commands from any directory, substituting your mix.
 
 ```sh
-gunfinger show "$HOME/Mixes/reports/set.json" --format human
+gunfinger index
+gunfinger identify "$HOME/Mixes/mix.m4a"
 ```
+
+The first command saves spectrogram peaks and tags. Run it again
+after changing the library. It skips unchanged tracks. The second
+prints a tracklist. For the next mix, just run `gunfinger identify`
+with its path.
 
 ## Usage
 
@@ -108,19 +118,18 @@ look like one. [Read the full example](docs/cli.md#when-a-name-is-missing).
 
 ## Configuration
 
-To use the same library in another shell, set both paths in
-`~/.config/gunfinger/config.toml` (under `$XDG_CONFIG_HOME` if set).
-Use the same paths you indexed.
+Run `gunfinger doctor` to check the settings, tools and files.
+Flags and environment variables override the file. Without a setting,
+the peak store defaults to `work/peaks` **in the current directory**.
+[Use a separate configuration for each library](docs/cli.md#configuration).
 
-```toml
-library = "~/Music/library"
-peaks_dir = "~/.local/share/gunfinger/peaks"
+To keep a report, add `--save-dir` to the search. Repeating the command
+skips a completed search. Use `show` to read the matches again.
+
+```sh
+gunfinger identify "$HOME/Mixes/mix.m4a" --save-dir "$HOME/Mixes/reports"
+gunfinger show "$HOME/Mixes/reports/mix.json" --format human
 ```
-
-Now `gunfinger index` and `gunfinger identify mix.m4a` work from any
-directory with the binary on your path. Without a setting, the peak
-store defaults to `work/peaks` **in the current directory**.
-Use `gunfinger doctor` to check the settings, tools and files.
 
 [The CLI guide](docs/cli.md) covers exclusions, offline use, batches,
 playback, short plays, quieter tracks, listening and exports.

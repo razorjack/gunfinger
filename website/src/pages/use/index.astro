@@ -16,42 +16,50 @@ const guide = `${site.repository}/blob/master/docs/cli.md`;
       You’ll need the recording of a mix and a folder of individual tracks. Start with a mix you
       know and include some of the records the DJ played. Everything runs locally.
     </p>
-    <h2 id="install">Build the command-line tool</h2>
+    <h2 id="install">Install the command-line tool</h2>
     <p>
-      Use stable Rust (1.89 or later) on macOS or Linux. Install FFmpeg so the shell can find{" "}
-      <code>ffmpeg</code> and <code>ffprobe</code>. For listening you’ll also need{" "}
-      <code>ffplay</code>.
+      Install <a href="https://rust-lang.org/tools/install/">stable Rust with rustup</a> and reopen
+      your terminal. You’ll need Git, a linker and FFmpeg. Check that the shell can find
+      <code>ffmpeg</code> and <code>ffprobe</code>. Only playback needs <code>ffplay</code>.
     </p>
     <ul>
       <li>
-        On macOS use <code>brew install ffmpeg</code>.
+        On macOS use <code>xcode-select --install</code> and then
+        <code>brew install ffmpeg</code> with <a href="https://brew.sh/">Homebrew</a>.
       </li>
       <li>
-        On Debian or Ubuntu use <code>sudo apt install ffmpeg</code>.
+        On Debian or Ubuntu use <code>sudo apt install build-essential git ffmpeg</code>.
       </li>
       <li>
-        On Fedora with RPM Fusion use <code>sudo dnf install ffmpeg</code>.
+        On Fedora with RPM Fusion use <code>sudo dnf install gcc git ffmpeg</code>.
       </li>
     </ul>
     <p>
-      Build from <a href={site.repository}>source</a> and add the binary to this shell’s path.
+      Install from <a href={site.repository}>source</a>. If you already have the checkout, start
+      with the Cargo command in its root directory.
     </p>
     <pre><code>git clone \
   {site.repository}
 cd gunfinger
-cargo build --release --locked \
-  -p gunfinger
-export PATH="$PWD/target/release:$PATH"</code></pre>
-    <h2 id="index">Index your tracks</h2>
+cargo install --locked \
+  --path crates/gunfinger
+gunfinger --version</code></pre>
     <p>
-      Replace the library path with yours. Give this collection its own folder for fingerprints,
-      outside the music folder. Keep using the same shell for the commands below.
+      With rustup’s defaults, the command lives in <code>~/.cargo/bin</code>. If Bash or Zsh can’t
+      find it, run <code>. "$HOME/.cargo/env"</code>.
     </p>
-    <pre><code>music="$HOME/Music/library"
-data="$HOME/.local/share/gunfinger"
-GUNFINGER_PEAKS_DIR="$data/peaks"
-export GUNFINGER_PEAKS_DIR
-gunfinger index "$music"</code></pre>
+    <h2 id="index">Index your tracks</h2>
+    <p>Keep the mix outside the folder of tracks. Make a directory for your settings.</p>
+    <pre><code>mkdir -p {'"${XDG_CONFIG_HOME:-$HOME/.config}/gunfinger"'}</code></pre>
+    <p>
+      In <code>~/.config/gunfinger/config.toml</code> (under <code>$XDG_CONFIG_HOME</code> if set),
+      replace the example paths with yours. Give each library its own folder for fingerprints
+      outside the music folder. If you already indexed this library, keep its existing peak store.
+    </p>
+    <pre><code>library = "~/Music/library"
+peaks_dir = "~/.local/share/gunfinger/peaks"</code></pre>
+    <p>Now run the following command from any directory.</p>
+    <pre><code>gunfinger index</code></pre>
     <p>
       Gunfinger decodes each track and stores its tags and the{" "}
       <a href="/how-it-works/#peaks">peaks in its spectrogram</a>, about 180 bytes per second of
@@ -60,14 +68,9 @@ gunfinger index "$music"</code></pre>
     </p>
     <h2 id="identify">Identify a mix</h2>
     <p>
-      Here the recording is called <code>mix.m4a</code>. Substitute your own path. You’ll get a
-      tracklist in the terminal and a JSON report in the directory you choose.
+      Substitute your mix’s path to print a tracklist. For the next mix, repeat just this command.
     </p>
-    <pre><code>mix="$HOME/Mixes/mix.m4a"
-reports="$HOME/Mixes/reports"
-gunfinger identify "$mix" \
-  --library "$music" \
-  --save-dir "$reports"</code></pre>
+    <pre><code>gunfinger identify "$HOME/Mixes/mix.m4a"</code></pre>
     <p>
       In the <a href="/#example">Stakka &amp; Skynet example</a>, <em>Kontempt</em> starts at 31:03.
       That’s where the first evidence appears. In a long blend you might put the changeover much
@@ -84,10 +87,15 @@ gunfinger identify "$mix" \
     </p>
     <h2 id="commands">Read the report and listen</h2>
     <p>
-      The report takes its name from the recording. For the example above, try the following
-      commands. Adjust the name and time to suit your mix.
+      Add <code>--save-dir</code> to the search to save a JSON report. Repeating the command skips a
+      completed search. Read the report with <code>show</code>. Adjust the name and time to suit
+      your mix.
     </p>
-    <pre><code>report="$reports/mix.json"
+    <pre><code>mix="$HOME/Mixes/mix.m4a"
+reports="$HOME/Mixes/reports"
+gunfinger identify "$mix" \
+  --save-dir "$reports"
+report="$reports/mix.json"
 gunfinger show "$report" -f human
 gunfinger listen "$report" --at 33:20
 gunfinger review "$report"</code></pre>
@@ -98,22 +106,14 @@ gunfinger review "$report"</code></pre>
       Use <code>review</code> to choose plays by ear.
     </p>
     <p>
-      To investigate a missing entry, run{" "}
-      <code>gunfinger explain "$mix" --library "$music" --at 33:20</code>. It searches around that
-      time and includes candidates too weak to appear in the report.
+      To investigate a missing entry, run <code>gunfinger explain "$mix" --at 33:20</code>. It
+      searches around that time and includes candidates too weak to appear in the report.
     </p>
-    <h2 id="configuration">Keep your settings</h2>
-    <p>
-      For future shells put the binary on your path and save these settings in{" "}
-      <code>~/.config/gunfinger/config.toml</code> (under <code>$XDG_CONFIG_HOME</code> if set). Use
-      the same paths you indexed.
-    </p>
-    <pre><code>library = "~/Music/library"
-peaks_dir = "~/.local/share/gunfinger/peaks"</code></pre>
+    <h2 id="configuration">Check your settings</h2>
     <p>
       Command-line options take precedence over environment variables, which take precedence over
-      this file. Without a setting Gunfinger looks for <code>work/peaks</code> in the current
-      directory. Run <code>gunfinger doctor</code> to check your setup and{" "}
+      the configuration file. Without a setting Gunfinger looks for <code>work/peaks</code> in the
+      current directory. Run <code>gunfinger doctor</code> to check your setup and{" "}
       <code>gunfinger stats</code> to see how much space the index takes.
     </p>
     <p>

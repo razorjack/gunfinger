@@ -72,3 +72,12 @@ preserved the records through `ecbd78dd`. See [brief 162](brief-162.md),
 The example uses separate copies for the tags of 18 files, with the
 original measurements from 0981. See the [handoff](session-notes.md#session-163)
 for verification. Any change to name comparison remains a proposal.
+
+## 2026-12-21, session 165, installation and the first tracklist
+
+The [installed CLI](../README.md#getting-started) and an extracted
+Linux x86-64 archive reproduced the previous first tracklist on generated
+audio. Settings now come before indexing in the guides. Store selection
+is unchanged. The [manual builds](cli-archives.md) await a hosted test
+and a distribution decision. See the [handoff](session-notes.md#session-165)
+and [checks](session-165-checklist.md).

@@ -23,7 +23,7 @@ use gunfinger_core::timecode::format_timecode;
 use miette::{IntoDiagnostic, WrapErr, miette};
 
 use crate::config;
-use crate::console::Console;
+use crate::console::{Console, shell_quote};
 
 /// What a search's index is built from: a library and its peak store, less
 /// the files excluded and those outside the track length range.
@@ -107,7 +107,7 @@ impl Indexable {
         if source.store_only {
             let Some((store, records)) = store_records(peaks_dir, source.jobs)? else {
                 return Err(miette!(
-                    help = "`gunfinger index` fills it from a library",
+                    help = "check --peaks-dir and choose a store with current records",
                     "no current peak records in {}",
                     peaks_dir.display()
                 ));
@@ -121,12 +121,9 @@ impl Indexable {
         let Some(root) = source.library else {
             let Some((store, records)) = store_records(peaks_dir, source.jobs)? else {
                 return Err(miette!(
-                    help = format!(
-                        "{}, or --peaks-dir with a peak store",
-                        config::library_help()
-                    ),
+                    help = index_help(peaks_dir, None),
                     "no library given, and no peak records in {}",
-                    peaks_dir.display()
+                    absolute(peaks_dir).display()
                 ));
             };
             console.info(format_args!(
@@ -426,11 +423,35 @@ fn empty_index(
         )
     } else {
         miette!(
-            help = format!("run `gunfinger index {}` first", root.display()),
-            "no indexed assets in {}",
-            root.display()
+            help = index_help(store.dir(), Some(root)),
+            "no indexed assets in {} for the peak store {}",
+            root.display(),
+            absolute(store.dir()).display()
         )
     }
+}
+
+fn index_help(peaks_dir: &Path, root: Option<&Path>) -> String {
+    let store = shell_quote(&peaks_dir.to_string_lossy());
+    let mut help = format!(
+        "keep any --config, --min-track and --max-track options on both commands. \
+         Check the store with `gunfinger doctor --peaks-dir {store}"
+    );
+    let library = match root {
+        Some(path) => {
+            let path = shell_quote(&path.to_string_lossy());
+            help.push_str(&format!(" --library={path}"));
+            path
+        }
+        None => String::from("<LIBRARY>"),
+    };
+    help.push_str(&format!(
+        "`. To index a library, run `gunfinger index --peaks-dir {store} -- {library}`"
+    ));
+    if root.is_none() {
+        help.push_str(", then search with --library <LIBRARY>");
+    }
+    help
 }
 
 /// Scans the library, counting the files seen on a terminal: a large
@@ -523,7 +544,7 @@ fn report_left_out(problems: &[StoreError], console: &Console) {
                 "{} library files are not indexed, so their tracks cannot be found",
                 not_indexed.len()
             )
-        } + "; run `gunfinger index`";
+        } + "; run `gunfinger index` with the same library, store and settings";
         if console.is_verbose() {
             console.warning(listed(&format!("{summary}:"), &not_indexed));
         } else {

@@ -1,0 +1,135 @@
+name: CLI archives
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Test builds or prepare an unpublished draft from the default branch
+        options: [test, draft]
+        default: test
+        required: true
+      tag:
+        type: string
+        description: For draft only, an existing vX.Y.Z tag on this commit
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: 1.98.0
+  MACOSX_DEPLOYMENT_TARGET: "11.0"
+  TAG: ${{ inputs.tag }}
+
+jobs:
+  build:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            target: aarch64-apple-darwin
+          - runner: macos-26-intel
+            target: x86_64-apple-darwin
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - run: python3 scripts/test-package-cli.py
+      - name: Build and smoke-test the extracted CLI
+        env:
+          MODE: ${{ inputs.mode }}
+          TARGET: ${{ matrix.target }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          case "$MODE" in
+            test)
+              [[ -z "$TAG" ]] || { echo "Leave tag empty for test builds"; exit 1; }
+              python3 scripts/package-cli.py --target "$TARGET" package
+              ;;
+            draft)
+              [[ "$GITHUB_REF" == "refs/heads/$DEFAULT_BRANCH" ]] || { echo "Select the default branch"; exit 1; }
+              python3 scripts/package-cli.py --target "$TARGET" --tag "$TAG" package
+              ;;
+            *) exit 1 ;;
+          esac
+      - if: inputs.mode == 'draft'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.target }}
+          path: package/
+          if-no-files-found: error
+          retention-days: 1
+
+  check:
+    if: inputs.mode == 'draft'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      bundle: ${{ steps.bundle.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: packages
+          digest-mismatch: error
+      - run: python3 scripts/package-cli.py --tag "$TAG" --collect packages release
+      - id: bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checked-archives
+          path: release/
+          if-no-files-found: error
+          retention-days: 1
+
+  draft:
+    if: inputs.mode == 'draft' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    needs: check
+    concurrency: cli-draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.check.outputs.bundle }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: release
+      - name: Check the tag and create a draft without publishing
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha256sum --strict --check SHA256SUMS
+          repo="repos/$GITHUB_REPOSITORY"
+          existing=$(gh api --paginate "$repo/releases" --jq '.[].tag_name')
+          if grep -Fxq "$TAG" <<< "$existing"; then
+            echo "Inspect the existing release or draft before retrying"
+            exit 1
+          fi
+          object=$(gh api "$repo/git/ref/tags/$TAG" --jq .object)
+          if [[ $(jq -r .type <<< "$object") == tag ]]; then
+            object=$(gh api "$repo/git/tags/$(jq -r .sha <<< "$object")" --jq .object)
+          fi
+          [[ $(jq -r .type <<< "$object") == commit && $(jq -r .sha <<< "$object") == "$GITHUB_SHA" ]] ||
+            { echo "The tag must point to the selected commit"; exit 1; }
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "Gunfinger $TAG" --notes "Built from $GITHUB_SHA. Requires FFmpeg. No Developer ID signature or notarization." \
+            SHA256SUMS gunfinger-*.tar.gz

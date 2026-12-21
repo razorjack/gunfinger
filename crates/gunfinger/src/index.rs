@@ -11,7 +11,7 @@ use gunfinger_core::profile::Profile;
 use gunfinger_core::store::{PeakStore, SkipReason};
 use miette::{IntoDiagnostic, miette};
 
-use crate::catalog::{report_vanished, scan_library};
+use crate::catalog::{absolute, report_vanished, scan_library};
 use crate::console::Console;
 
 pub fn run(
@@ -37,7 +37,7 @@ pub fn run(
         "indexing {} audio files from {} into {} with {} jobs; tracks are {track_length}",
         library.assets.len(),
         library_root.display(),
-        store.dir().display(),
+        absolute(store.dir()).display(),
         options.jobs
     ));
 

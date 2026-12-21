@@ -9,7 +9,7 @@ use gunfinger_core::decode::{Container, INSTALL_FFMPEG};
 use gunfinger_core::timecode::format_seconds;
 use miette::miette;
 
-use crate::console::Console;
+use crate::console::{Console, shell_quote};
 use crate::report::{FoundPlay, Playback, Report, Segment};
 use crate::table::{named, span};
 
@@ -174,17 +174,6 @@ fn ffplay_args(clip: &Clip, seconds: f64) -> Vec<String> {
     args.extend(Container::of(&clip.path).input_args());
     args.push(clip.path.to_string_lossy().into_owned());
     args
-}
-
-fn shell_quote(arg: &str) -> String {
-    if arg
-        .chars()
-        .all(|c| c.is_ascii_alphanumeric() || "-_./:=,+".contains(c))
-    {
-        arg.to_owned()
-    } else {
-        format!("'{}'", arg.replace('\'', "'\\''"))
-    }
 }
 
 #[cfg(test)]
