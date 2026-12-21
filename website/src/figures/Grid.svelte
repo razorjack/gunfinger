@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { count, loadJson, reducedMotion } from "../lib/figure.ts";
+  import { compareBands, type Selection } from "../lib/grid.ts";
   import Frame from "./Frame.svelte";
 
   interface Found {
@@ -15,8 +16,9 @@
     first: Found | null;
     second: Found | null;
     hits: number[];
-    counted: [window: number, hits: number][];
-    shifted: [window: number, hits: number][];
+    deviations: number[];
+    counted: Selection[];
+    shifted: Selection[];
   }
   interface GridData {
     windowSeconds: number;
@@ -42,10 +44,13 @@
     for (const hit of phase?.hits ?? []) bins[Math.min(79, Math.floor(hit / 50))]!++;
     return bins;
   });
+  const selection = $derived(compareBands(phase?.counted ?? [], phase?.shifted ?? []));
+  const active = $derived(moved ? selection.second : selection.first);
+  const bands = $derived((moved ? phase?.shifted : phase?.counted) ?? []);
   const windows = $derived.by(() => {
     if (!phase) return [];
     // The first grid's windows start at 0, 10, 20 and 30 s; the moved grid's 5 s earlier.
-    const counted = new Map(moved ? phase.shifted : phase.counted);
+    const counted = new Map(bands.map((band) => [band.window, band.hits]));
     const starts = moved ? [-5, 5, 15, 25, 35] : [0, 10, 20, 30];
     return starts.map((start) => {
       const index = moved ? (start + 5) / 10 : start / 10;
@@ -59,6 +64,30 @@
   let narrow = $state(false);
   const width = $derived(narrow ? 460 : 1000);
   const x = (seconds: number): number => ((seconds + 5) / 50) * width;
+
+  const y = (residual: number): number => 108 - residual * 28;
+  const rectangles = $derived(
+    bands.map((band) => {
+      const values = band.hits_index.map((i) => phase!.deviations[i]!);
+      const top = y(Math.max(...values));
+      return {
+        start: band.window * 10 - (moved ? 5 : 0),
+        top,
+        height: y(Math.min(...values)) - top,
+      };
+    }),
+  );
+  const dots = $derived(
+    (phase?.hits ?? [])
+      .map((time, i) => ({
+        time,
+        i,
+        deviation: phase!.deviations[i]!,
+        changes: selection.gained.has(i) || selection.lost.has(i),
+      }))
+      .sort((a, b) => Number(a.changes) - Number(b.changes)),
+  );
+  const outside = $derived(phase?.deviations.filter((value) => Math.abs(value) > 3).length ?? 0);
 
   onMount(() => {
     void loadJson<GridData>("/data/grid.json").then((loaded) => (data = loaded));
@@ -92,7 +121,7 @@
       aria-label={`In this 40-second mix the track plays for 20 seconds, from ${phase.from} to ${phase.to} seconds. ${moved ? "Windows moved by 5 seconds" : "Windows at 0, 10, 20 and 30 seconds"}: ${windows
         .filter((w) => w.hits >= 3)
         .map((w) => `${w.hits} hits from ${w.start} s`)
-        .join(", ")}. ${confident ? "Confident." : "Not confident."}`}
+        .join(", ")}. ${confident ? "Confident" : "Not confident"} on this grid.`}
     >
       <!-- the other audio before and after, and the play -->
       <rect x={x(0)} y="20" width={x(40) - x(0)} height="26" class="other" />
@@ -140,7 +169,7 @@
             {window.hits >= 3 ? count(window.hits) : "–"}
           </text>
           <text x={x(window.start + 5)} y="176" text-anchor="middle" class="label">
-            {window.hits >= 3 ? "hits" : "no hits"}
+            {window.hits >= 3 ? "hits" : "none"}
           </text>
         </g>
       {/each}
@@ -150,7 +179,7 @@
     </svg>
     <p class={["verdict", { yes: confident }]} aria-live="polite">
       {count(total)} hits in {countedWindows} window{countedWindows === 1 ? "" : "s"}:
-      {confident ? "confident" : `not confident (the rule asks for ${MIN_WINDOWS})`}
+      {confident ? "confident" : "not confident"} on this grid
     </p>
     <div class="controls">
       <button type="button" class="button" onclick={slide} aria-pressed={sliding}>
@@ -177,13 +206,56 @@
         </button>
       </div>
     </div>
+    <p class="detail" aria-live="polite">
+      <strong>{active.size} of {phase.hits.length} hits count.</strong>
+      The 5 s shift adds {selection.gained.size} and drops {selection.lost.size}.
+    </p>
+    <svg
+      viewBox="0 0 {width} 220"
+      class={{ narrow }}
+      role="img"
+      aria-label={`Offset from the fit, in frames. ${moved ? "Shifted" : "Original"} windows. ${bands.map((band) => `${band.hits} hits from ${band.window * 10 - (moved ? 5 : 0)} seconds`).join(", ")}. ${outside} hits outside the plotted range.`}
+    >
+      <text x={x(0)} y="15" class="label">Offset from the fit (frames)</text>
+      {#each [-3, 0, 3] as tick (tick)}
+        <line x1={x(0)} x2={x(40)} y1={y(tick)} y2={y(tick)} class="guide" />
+        <text x={x(0) - 7} y={y(tick) + 5} text-anchor="end" class="label">{tick}</text>
+      {/each}
+      {#each windows as w (w.start)}
+        {#if w.start > 0}
+          <line x1={x(w.start)} x2={x(w.start)} y1={y(3)} y2={y(-3)} class="edge" />
+        {/if}
+      {/each}
+      {#each rectangles as { start, top, height } (start)}
+        <rect x={x(start)} width={x(10) - x(0)} y={top} {height} class="band" />
+      {/each}
+      {#each dots as { time, i, deviation, changes } (i)}
+        {#if Math.abs(deviation) <= 3}
+          <circle
+            cx={x(time / 100)}
+            cy={y(deviation)}
+            r={changes ? 5 : 2}
+            class={{ selected: active.has(i), changes }}
+          />
+        {/if}
+      {/each}
+      {#each [0, 10, 20, 30, 40] as tick (tick)}
+        <text x={x(tick)} y="214" text-anchor="middle" class="label">{tick} s</text>
+      {/each}
+    </svg>
+    <p class="band-key">
+      Filled dots count. Large dots switch in or out. Shading shows the winning band in each window.
+      Some hits share a dot.
+      {#if outside}{outside} outside ±3 frames.{/if}
+    </p>
   {:else}
     <p class="readout">Loading the window counts…</p>
   {/if}
   {#snippet caption()}
     We put 20 seconds of this track between two others, slowed the middle track by 3% and searched
-    21 files from a public label mix. The slider changes when the track starts. The buttons move the
-    windows used to count the hits.
+    21 files from a public label mix. The slider changes when the track starts. The buttons show one
+    grid at a time. We replayed the count on the original alignment to find the shifted bands, then
+    rounded the positions for display. The shifted option accepts a match if either grid passes.
     {#if data}
       Tracks:
       {#each data.credits as credit, index (credit.page)}
@@ -202,6 +274,46 @@
   svg {
     width: 100%;
     height: auto;
+  }
+  .detail,
+  .band-key {
+    text-align: center;
+  }
+  .detail {
+    margin: 1.25rem 0 0.6rem;
+  }
+  .band-key {
+    font-size: 0.94rem;
+    color: var(--muted-foreground);
+    margin: 0.35rem 0 0;
+  }
+  .guide {
+    stroke: var(--grid);
+  }
+  .edge {
+    stroke: var(--axis);
+    stroke-dasharray: 4 3;
+  }
+  .band {
+    fill: color-mix(in srgb, var(--agree) 14%, transparent);
+    stroke: var(--agree);
+  }
+  circle {
+    fill: var(--surface);
+    stroke: var(--axis);
+  }
+  .selected {
+    fill: var(--agree);
+    stroke: none;
+  }
+  .changes {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .selected.changes {
+    fill: var(--accent);
+    stroke: var(--surface);
+    stroke-width: 1;
   }
   .other {
     fill: var(--sunken);
@@ -249,11 +361,16 @@
     font-weight: 600;
     text-align: center;
   }
+  @media (max-width: 600px) {
+    .verdict {
+      min-height: 2lh;
+    }
+  }
   .verdict.yes {
     color: var(--foreground);
   }
   .narrow .label {
-    font-size: 14px;
+    font-size: 16px;
   }
   .narrow .count {
     font-size: 22px;

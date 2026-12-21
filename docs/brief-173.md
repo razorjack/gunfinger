@@ -11,3 +11,8 @@ primary papers and the saved aggregate check only. No experiments, private
 reports, panels, judgments, audio collections or changes to product,
 release or validation decisions. Keep the draft local for integration.
 See the [checklist](session-173-checklist.md) for recovery and checks.
+
+The [fourth draft](publication/paper/draft.md) and measured figure
+passed review with corrections. The existing export supplies both
+selections. No simulated data were needed. See the
+[handoff](session-notes.md#session-173) for checks and remaining limits.

@@ -296,15 +296,22 @@ const findings = articles.find((article) => article.kind === "notes")!;
 
     <h2 id="windows">A record that plays for just 20 seconds</h2>
     <p>
-      Start the record at 10.0 seconds. It stops at 30.0. There are 633 hits, but they fit into
-      exactly two windows. Leave the music alone and choose <strong>Moved by 5 s</strong>. Now one
-      window catches the beginning, one the middle and one the end.
+      Start the record at 10.0 seconds. It stops at 30.0. Of the 648 hits near the fitted line, 633
+      count. They fit into just two windows. Leave the music alone and choose{" "}
+      <strong>Moved by 5 s</strong>. Now one window catches the beginning, one the middle and one
+      the end.
+    </p>
+    <p>
+      Look at the dots below the controls. Height shows how far each hit falls above or below the
+      fitted line. In each window Gunfinger finds the band that holds the most hits within two
+      frames of one another. It needs at least three hits to count the band. Watch the large dots
+      when you switch back and forth.
     </p>
     <Grid client:visible />
     <p>
-      Why did 633 become 644? The available hits stayed the same. Gunfinger counts the largest group
-      of hits that agree on the offset in each window. Move the edges and a different group can win.
-      Try sliding the play instead. Even half a second can change which windows have enough hits.
+      At the original start time, 15 hits join the count and four drop out. That’s how 633 becomes
+      644 without a single dot moving. Now try sliding the play. Each step loads another render of
+      the example, so the hits themselves can change.
     </p>
     <Starts />
     <p>

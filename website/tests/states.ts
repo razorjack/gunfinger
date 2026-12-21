@@ -110,7 +110,11 @@ export const figures: FigureStates[] = [
   {
     title: "One play, two ways to count",
     states: [
-      { name: "windows-moved", steps: [{ press: "Moved by 5 s" }] },
+      {
+        name: "windows-moved",
+        steps: [{ press: "Moved by 5 s" }],
+      },
+      { name: "same-count", steps: [{ slide: 0, to: 1 / 19 }, { press: "Moved by 5 s" }] },
       { name: "play-at-the-start", steps: [{ slide: 0, to: 0 }] },
       { name: "play-late", steps: [{ slide: 0, to: 1 }] },
       { name: "sliding", steps: [{ press: "Slide the play" }], shows: "Stop" },

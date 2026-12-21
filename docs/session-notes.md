@@ -24,6 +24,7 @@ Numbers can be missing and merges can arrive out of order.
 - [170](#session-170), 2026-12-21, public reproduction, `s170-public-reproduction`.
 - [171](#session-171), 2026-12-21, fixed-hit replay, `s171-fixed-hit-replay`.
 - [172](#session-172), 2026-12-21, private scoring audit, `s172-scoring-audit`.
+- [173](#session-173), 2026-12-21, fourth website draft and window counts, `s173-paper-and-explanation`.
 
 ## Session 161
 
@@ -401,3 +402,36 @@ Final screenshots are in `work/s166/integrated/`.
   Comparing the two runs confirmed that the amendment changed only
   version classification, N2 and the checks that use it. The original
   private scorer outputs remain unverified. No baseline changes.
+
+## Session 173
+
+2026-12-21, `s173-paper-and-explanation` from local master `9dce5811`.
+[Brief](brief-173.md), [checklist and commands](session-173-checklist.md),
+[claims](publication/paper/claims.md), [numbers](publication/paper/check.md)
+and [primary texts](publication/paper/prior-work.md).
+
+- The fourth website draft, findings and questions lead with the public
+  recipe. The paired analyses use the same plays. The recipe now gives
+  both commands and distinguishes these checks from the public kit.
+  The private comparison keeps the registered sign and settings and
+  reports both shared panels at the thresholds actually compared.
+- The guide shows winning bands on the measured 0882 example, using the
+  saved indices before display rounding. With the play starting at 10 s,
+  633 of 648 count initially, then 644. Fifteen join and four leave.
+- Independent read-only Codex gpt-6.2-sol high review confirmed the main
+  comparisons. Clarified replay spans versus the CLI, shared index size,
+  the Table 5 reference and the registered versus additional thresholds.
+  Labelled the verdict per grid and tested the reverse case at 5.0 s.
+- The extended number check reproduces the baseline of 528. All 665
+  checked numbers in the revision have sources. Checked the rendered
+  figures and tables separately. Two Python tests, Node 24 checks,
+  four unit tests, the ten-page build and all 16 browser checks pass.
+  npm ci reported five moderate vulnerabilities. Dependencies unchanged.
+  The full project suite reads excluded data and was outside this task.
+- Main checkout `work/s173/` holds logs and captures. See `screens/pages/`
+  for 1280 and 390 px in both modes and `detail/` for the grid, figures,
+  tables and review changes. Keep scratch local. No new experiments,
+  baselines, product, validation or release changes.
+- Ready for local integration only. The site remains a draft. D1 and
+  D21–22 still apply. The remaining empirical questions need independent
+  shared passages and real short plays timed before searching.

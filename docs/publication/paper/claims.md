@@ -6,6 +6,53 @@ Session 150, 2026-12-20; brought up to the second draft by session 154
 draft's prose uses descriptive names; this table uses the project's
 names so that each row can be checked against its experiment files.
 
+## Fourth draft, 2026-12-21
+
+This map supersedes the earlier editorial notes and section numbers below.
+The [paper](draft.md) has a rule key, five numbered tables and two
+figures. The [source audit](prior-work.md) covers the literature.
+Findings and questions use the same definitions.
+
+- **A1–A2, Figure 1 and Table 2.** Registered 0850–0851, descriptive
+  0852. Distinguish the 166 with enough hits at zero from the 165 of
+  239 feasible somewhere on in-label hits. [1031](../../experiments/1031-fixed-hit-results.md)
+  confirms the same 165 on full lists and traces the four early 15 s
+  successes to bins outside the label. Anchor time cannot establish
+  audibility. Private 0794 counts both observed and integrated placements.
+- **A3–A4, Table 1.** [1010–1011](../../research/2026-12-21-public-rescues.md)
+  pair the 702 public plays retrospectively. Both 94, second only 2,
+  recount only 6, neither 137 among misses. Positive overlap and event
+  IoU ≥ 0.30 agree. The replay spans selected hits on each grid.
+  ADR 0028 keeps the original span in the CLI. Resample 97 targets with misses. In
+  [1030–1031](../../research/2026-12-21-fixed-hit-replay.md) resample all
+  117. Reselecting within the label gives 94/96 [94.7%, 100%].
+  Strict retention gives 48/96 [39.6%, 60.2%], majority unresolved.
+  Full selection equals the frozen in-label set on 33. Losing 1–12
+  entries still leaves numerical support in all other 46, checked
+  after scoring. No claim that replacement was necessary.
+- **A3, A5 and B1, Table 3 and Figure 2.** [1040–1042](../../research/2026-12-21-scoring-audit.md)
+  check 0794 retrospectively. Requiring exact recording clusters changes
+  no play credit. Of 5,600 plays on 400 targets, 469/476 rescues
+  overlap, seven only for the second search and ten only for the recount.
+  The registered S240 minus V200 difference on 4,000 is −21.95 points
+  [−22.68, −21.18]. Of 878 net gains, 874 come at 11 and 15 s. At
+  240 hits W finds 3,643 and V 3,647 (0795, 1042), distinct from 3,642
+  for V242 with fallback (0908). No equivalence test.
+- **B2–B5, Tables 4–5.** S240, V200 and W187 each charge 108 of 419
+  calibration queries. On the first panel these give 179, 258 and 281
+  wrong result-file pairs across 1,120 results. All give zero on the
+  second panel’s 760. The S row comes from 0832. The replay compares
+  sets internally, with version membership amended after inspection
+  (1041). This closes the missing threshold comparison on reused
+  families only. The registered comparisons in 0921 and 0941 omit
+  W187. The latter also reports W187 with the target indexed. N1–N3
+  below still need independent material.
+- **D3.** [1020–1021](../../research/2026-12-21-public-reproduction.md)
+  repeat the public recipe and 40 kit checks on the same recordings.
+  The two additional scripts need the original recipe output. No new
+  evidence has been released. The findings’ illustration reads both
+  sets of indices from the existing 0882 true-play export, start 10 s.
+
 ## Names used here and in the draft
 
 | Here (project) | In the draft | What it is |
@@ -58,11 +105,11 @@ names so that each row can be checked against its experiment files.
 | # | Claim | Kind | Experiments and data | Material | Interval | What would falsify it | What a referee will object | Status |
 |---|---|---|---|---|---|---|---|---|
 | B1 | Matched to the second search's related-version count, the overlapping-window rule at 200 hits on one search finds about 22 points more short plays, mostly of 11 and 15 s (the two-window rule at 187: +22.45, not registered). | P-reg; Pub (registered, transferred thresholds) | 0790 (registration), 0794 (3,772 against 2,894; -21.95 [-22.68, -21.18]; 558 of the extra plays at 11.0 s, 316 at 15 s), 0851 (b) (647 against 559; -12.54 [-14.39, -10.54]) | fresh 4,000 plays of 11.0-25 s, 400 recordings; public 702 plays | over recordings | the registered difference within -3 to +3 | The alternative was chosen on seen plays and matched on a seen panel; that is what the registration said, and the claim is the reading, not an endorsement of the rule. | Ready |
-| B2 | Split by rule and threshold: (a) at the matched thresholds, the overlapping-window rule at 200 and the two-window rule at 187 name unresolved files without a name link on absent recordings that the second search does not (margins -4 and -10 fresh, -41 and -29 on 3,000 seen); the overlapping-window rule at 200 names files beyond the three-window rule on 6 of 3,000 (two uploads or previews, two versions, two apparently unrelated by name, one of them with a measured shared passage); (b) at 240 (two-window) and 242 (overlapping-window or the three-window rule), not lowered, they name related versions on two 10 s cuts, each in two indexes, at whole-second offsets where neither the three-window rule nor the second search does. The overlapping-window rule at 200 was not run on the shared-passage test. On 3,000 new absent recordings, registered (0920-0921), the overlapping-window rule at 200 names files beyond the three-window rule on 3 recordings against the second search's 2 (2 only by it, 1 only by the second search; the strongest d2 file that the three-window rule does not name 9 hits over), and at 242 on 1. | P-reg (0794's registered panel, its d2 split and margins read after the registration; 3,000 new absent recordings, 0921, registered counts); Seen (3,000 absent recordings of session 135; shared panels by offset) | 0921 (registered: recordings named beyond the three-window rule, of 3,000: overlapping 200 3 [95% bound 0.26%], second search 2 [0.21%], overlapping 242 1, two-window 240 0, shifted 0 [0.10%]; margins of the strongest d2 file the three-window rule does not name -9, +66, +33, +66, +60); 0794 (fresh absent margin: -4 hits for the overlapping-window rule at 200, -10 for the two-window rule at 187, +43 for the second search); 0793 (session 135's 3,000: -41, -29 against +12); 0903, 0906 (6 of 3,000 absent recordings named beyond the three-window rule); 0905 (two-window rule at 240 and overlapping rule at 242: 204 wrong result-file pairs against 169 for the three-window rule (35 added) and 179 for the second search (25 more in total); 4 passage-index cases of 10 s newly wrong; ten whole-second offsets; bars N1, N3 fail) | 200 fresh absent recordings (3,000 queries); 3,000 new absent recordings (3,996 queries, registered); 3,000 absent recordings (seen); 750 shared-passage queries, 22 recordings in 9 families (seen) | one-sided 95% bounds on the shares (0921); none for the margins (single strongest file); counts on fixed panels | for (a): met on new recordings only narrowly (3 against 2 recordings); the one-search rules naming no file beyond the second search on fresh shared passages would falsify (b) | The margin is a single strongest detection, so it is noisy; the d2 class is a name rule, not a verdict; no detection was heard. The shared-passage panels are seen and hold wrong answers in 2 families. | Needs work: (a) now has a registered fresh absent panel (0921), on which the difference from the second search is 3 recordings against 2, stated in the draft as a direction; (b) waits for session 153's registered test on new recordings with an indexed relative (0940 and up), marked `PENDING` in the draft |
-| B3 | Hence a rule comparison at an equal related-version count on one panel does not establish equal risk; risk has to be measured on each kind of error, on panels whose passages are as short as the plays the rule is meant to find. | Seen (an argument from B1-B2); its absent-recording half P-reg (0921) | 0790, 0792 (on the cost panel the window rules separate little at 240: 105-108; long passages), 0794, 0795, 0905, 0909, 0921 (on new absent recordings, the overlapping-window rule matched at 200 names files beyond the three-window rule on 3 of 3,000 against the second search's 2, a d2 file 9 hits over) | as B1-B2 | none | a panel design under which the matched count predicts the absent-arm and shared-passage risks | "This is one case." It is: one engine, one pair of rule families, and the errors in (b) are at different thresholds from the matched ones. The explanation (the matching panel scores each query at one placement) is an inference, not tested. | Ready only as an example of a matching failure on these panels; generality needs B2's experiments |
-| B4 | A margin of the threshold over the strongest unrelated file, measured on 120 absent recordings, did not hold on 3,000. | Seen | 0793 (margins 72-85 hits on 120 recordings; negative on 3,000 for every matched one-search rule), 0771 | 120 and 3,000 absent recordings | none | - | Two panels differ in design as well as size (plays at -3% against intact excerpts at 0%); 0793 says so. | Ready (as a caution) |
+| B2 | Split by rule and threshold: (a) at the matched thresholds, the overlapping-window rule at 200 and the two-window rule at 187 name unresolved files without a name link on absent recordings that the second search does not (margins -4 and -10 fresh, -41 and -29 on 3,000 seen); the overlapping-window rule at 200 names files beyond the three-window rule on 6 of 3,000 (two uploads or previews, two versions, two apparently unrelated by name, one of them with a measured shared passage); (b) at 240 (two-window) and 242 (overlapping-window or the three-window rule), not lowered, they name related versions on two 10 s cuts, each in two indexes, at whole-second offsets where neither the three-window rule nor the second search does. 1042 adds the matched V200 and W187 replay on those passages. On 3,000 new absent recordings, registered (0920-0921), the overlapping-window rule at 200 names files beyond the three-window rule on 3 recordings against the second search's 2 (2 only by it, 1 only by the second search; the strongest d2 file that the three-window rule does not name 9 hits over), and at 242 on 1. | P-reg (0794's registered panel, its d2 split and margins read after the registration; 3,000 new absent recordings, 0921, registered counts); Seen (3,000 absent recordings of session 135; shared panels by offset) | 0921 (registered: recordings named beyond the three-window rule, of 3,000: overlapping 200 3 [95% bound 0.26%], second search 2 [0.21%], overlapping 242 1, two-window 240 0, shifted 0 [0.10%]; margins of the strongest d2 file the three-window rule does not name -9, +66, +33, +66, +60); 0794 (fresh absent margin: -4 hits for the overlapping-window rule at 200, -10 for the two-window rule at 187, +43 for the second search); 0793 (session 135's 3,000: -41, -29 against +12); 0903, 0906 (6 of 3,000 absent recordings named beyond the three-window rule); 0905 (two-window rule at 240 and overlapping rule at 242: 204 wrong result-file pairs against 169 for the three-window rule (35 added) and 179 for the second search (25 more in total); 4 passage-index cases of 10 s newly wrong; ten whole-second offsets; bars N1, N3 fail) | 200 fresh absent recordings (3,000 queries); 3,000 new absent recordings (3,996 queries, registered); 3,000 absent recordings (seen); 750 shared-passage queries, 22 recordings in 9 families (seen) | one-sided 95% bounds on the shares (0921); none for the margins (single strongest file); counts on fixed panels | for (a): met on new recordings only narrowly (3 against 2 recordings); the one-search rules naming no file beyond the second search on fresh shared passages would falsify (b) | The margin is a single strongest detection, so it is noisy; the d2 class is a name rule, not a verdict; no detection was heard. The shared-passage panels are seen and hold wrong answers in 2 families. | Needs work: (a) now has a registered fresh absent panel (0921), on which the difference from the second search is 3 recordings against 2, stated in the draft as a direction; (b) needs independent shared passages after 0941 and 1042 |
+| B3 | Hence a rule comparison at an equal related-version count on one panel does not establish equal risk; risk has to be measured on each kind of error, on panels whose passages are as short as the plays the rule is meant to find. | Seen (an argument from B1-B2); its absent-recording half P-reg (0921) | 0790, 0792 (on the cost panel the window rules separate little at 240: 105-108; long passages), 0794, 0795, 0905, 0909, 0921 (on new absent recordings, the overlapping-window rule matched at 200 names files beyond the three-window rule on 3 of 3,000 against the second search's 2, a d2 file 9 hits over) | as B1-B2 | none | a panel design under which the matched count predicts the absent-arm and shared-passage risks | "This is one case." It is: one engine, one pair of rule families, and the matched thresholds were replayed on the same families (1042). The explanation (the matching panel scores each query at one placement) is an inference, not tested. | Ready only as an example of a matching failure on these panels; generality needs B2's experiments |
+| B4 | A margin of the threshold over the strongest unresolved file under that classification, measured on 120 absent recordings, did not hold on 3,000. | Seen | 0793 (margins 72-85 hits on 120 recordings; negative on 3,000 for every matched one-search rule), 0771 | 120 and 3,000 absent recordings | none | - | Two panels differ in design as well as size (plays at -3% against intact excerpts at 0%); 0793 says so. | Ready (as a caution) |
 
-### C. The two engines compared at an equal risk
+### C. The two engines compared under error constraints
 
 | # | Claim | Kind | Experiments and data | Material | Interval | What would falsify it | What a referee will object | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -104,7 +151,7 @@ names so that each row can be checked against its experiment files.
 
 | # | Claim | Why |
 |---|---|---|
-| X1 | A second grid of windows is the remedy for short plays. | Superseded: the second search's own evidence adds 7 plays in 5,600 (0794); the shifted decision on one search gives the same recall (0908, 0909). Reported as a finding about the mechanism, not as a method. |
+| X1 | A second grid of windows is the remedy for short plays. | Superseded: the second search's own evidence adds 7 plays in 5,600 (0794); the shifted decision on one search gives similar recall (0908, 0909). Reported as a finding about the mechanism, not as a method. |
 | X2 | The strongest false matches are mostly related versions (measured shares). | The blind listening pack (0804, 58 questions) has not been heard; without it the shares are name-based. |
 | X3 | Leads on 30 s excerpts that vanish at 60 s. | Supporting evidence only (review notes, claim 5); one sentence in the engine comparison. |
 | X4 | Pooling evidence across a break in a play. | Known (review notes, claim 7); not needed for the argument. |

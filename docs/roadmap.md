@@ -166,8 +166,9 @@ statistics wait for D7.
   the proposed times and two misses by ear (0871–0874). Before final tests
   resolve missing files, independent annotation, roles and registration
   (0820–0822). For ablation test block 3 and a large absent arm. The
-  set-aside and masking need separate material (0893). For the website paper
-  seek independent shared passages, real short plays timed by ear and
+  set-aside and masking need separate material (0893). The [fourth website
+  draft](publication/paper/draft.md) includes the replays through 1042.
+  Seek independent shared passages, real short plays timed by ear and
   prospective comparisons (D1, D6, 0941,
   [questions](publication/paper/open-questions.md), [internal follow-ups](brief-160.md)).
 - **The printed tracklist.** [ADR 0030](adr/0030-tracklist-names.md)

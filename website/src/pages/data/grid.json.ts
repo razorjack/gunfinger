@@ -3,6 +3,8 @@
 import type { APIRoute } from "astro";
 import { jsonResponse, readDocsJson } from "../../lib/docs.ts";
 
+import type { Selection } from "../../lib/grid.ts";
+
 interface Found {
   hits: number;
   windows: number;
@@ -29,8 +31,9 @@ interface Play {
       second: Found | null;
       first_evidence: {
         hit_seconds: number[];
-        counted: Counted[];
-        counted_replayed_at_5: Counted[];
+        hit_deviations: number[];
+        counted: Selection[];
+        counted_replayed_at_5: Selection[];
       } | null;
       second_evidence: { counted: Counted[] } | null;
     };
@@ -78,8 +81,9 @@ export const GET: APIRoute = () => {
       second: phase.true_file.second,
       // Hit times in hundredths of a second of query time.
       hits: (phase.true_file.first_evidence?.hit_seconds ?? []).map((s) => Math.round(s * 100)),
-      counted: pairs(phase.true_file.first_evidence?.counted),
-      shifted: pairs(phase.true_file.first_evidence?.counted_replayed_at_5),
+      deviations: phase.true_file.first_evidence?.hit_deviations ?? [],
+      counted: phase.true_file.first_evidence?.counted ?? [],
+      shifted: phase.true_file.first_evidence?.counted_replayed_at_5 ?? [],
       secondCounted: pairs(phase.true_file.second_evidence?.counted),
     })),
     population: index.population.series.map((series) => ({
