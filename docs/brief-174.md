@@ -17,3 +17,9 @@ No individual inspection, validation, searches, audio, verdicts, roles,
 shared writes or publication. Both shared validation halves stay closed.
 Keep D1, D5, D6, D21–22, ADR 0028 and all defaults. See the
 [checklist](session-174-checklist.md) and [registration](experiments/1050-passage-inventory.md).
+
+[1051](experiments/1051-passage-measurements.md) amended the input
+comparison before counting. [1052](experiments/1052-passage-inventory-results.md)
+reports the inventory. The [study proposal](research/2026-12-21-shared-passage-feasibility.md)
+leaves both validation halves and all potential new subjects unassigned
+to any new study.

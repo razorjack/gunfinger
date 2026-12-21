@@ -186,3 +186,8 @@ halves remain reserved.
 The first run stopped before counting. [1051](experiments/1051-passage-measurements.md)
 checks adjacent floating-point values for identical cutoff decisions
 before repeating the inventory.
+[1052](experiments/1052-passage-inventory-results.md) leaves ten
+detector-selected families and no independently verified examples.
+Keep both halves closed. Seek permission for a separate catalogue
+screen before any broader version study. See the
+[handoff](session-notes.md#session-174).

@@ -91,6 +91,9 @@ statistics wait for D7.
   On the private panel the recount recovered 469 of 476 second-search
   rescues under either credit rule. The matched thresholds increased
   wrong file counts on shared passages ([1042](experiments/1042-scoring-results.md)).
+  [1052](experiments/1052-passage-inventory-results.md) leaves ten
+  detector-selected families with no independent verification. Keep
+  validation for D1 and seek a separate catalogue screen for a version study.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test
   per-stretch speed only for a real marginal play. Short rides depend on the
   window rule (0180). Fitted alternatives failed (0251–0253, 0286).

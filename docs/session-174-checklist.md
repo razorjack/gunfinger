@@ -6,9 +6,9 @@
 - [x] Synthetic tests, import and default checks, independent read-only
   review. Inspect working and staged changes and both verdict diffs.
   Commit 1050, write full revision to `$S/REGISTERED`.
-- [ ] Run the inventory, verify exit and totals, assess missing exposure
+- [x] Run the inventory, verify exit and totals, assess missing exposure
   and outline independent screening. Obtain a fresh aggregate review.
-- [ ] Recheck, inspect both diffs and commit. Write only the full head
+- [x] Recheck, inspect both diffs and commit. Write only the full head
   to `$S/WORK-DONE`. No merge.
 
 From the assigned worktree, M is the main checkout, S is `$M/work/s174`,
@@ -34,3 +34,17 @@ and amendment before candidate counts. Preserve both registrations.
 The amendment review added checks for invalid coverage and speed even
 when equal, a validity transition test and a clean amendment check.
 All 13 synthetic tests pass.
+
+Amended registration `80aae4d186fc9589a56dd45c0967d5b041fc86b5`.
+Both runs used `/usr/bin/time -v` inside the wrapper, with stdout,
+stderr and the exit line in private logs. `$S/run-1051.log` ends in
+exit 0. No detached jobs. The output files are exclusive creates.
+Preserve them. A separately authorised replay requires the registered
+checkout and the original output paths free after archiving.
+
+The final read-only review verified 1052 against the aggregate and
+reran all 13 synthetic tests. It did not inspect private records,
+digests or exit logs. Clarified unordered cluster pairs and reciprocal
+thresholds. `"$R" 174 python3 -B "$S/verify.py"` checked the table,
+aggregate arithmetic, duration and exclusion checks, note lengths and
+links. Working and staged checks include both verdict diffs.
