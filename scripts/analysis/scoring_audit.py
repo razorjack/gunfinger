@@ -326,12 +326,30 @@ def expected_keys(plan, baseline, run_cluster):
     return expected
 
 
-def stress_rows(plan, base, runs, cluster, run_cluster):
+def development_versions(scenarios, family):
+    """Prove membership only from recordings in the development directions (1041)."""
+    members = defaultdict(set)
+    origins = defaultdict(set)
+    own = {}
+    for s in scenarios:
+        name = s['name']
+        # shared_panel.freeze appends a direction number to the family name.
+        source, suffix = name.rsplit('-', 1)
+        require(suffix.isdigit(), 'unexpected direction name')
+        origins[family[name]].add(source)
+        own[name] = set(s['played_recording']) | set(s['related_recording'])
+        members[family[name]].update(own[name])
+    require(all(len(sources) == 1 for sources in origins.values()), 'component crosses families')
+    return {name: members[family[name]] - files for name, files in own.items()}
+
+
+def stress_rows(plan, base, runs, cluster, run_cluster, family):
     baseline = result_map(base, plan)
     expected = expected_keys(plan, baseline, run_cluster)
     require(expected.keys() == baseline.keys(), 'offset or index coverage')
     roles = ss.Roles(base, plan if 'families' in plan else {'families': []}, cluster, run_cluster)
     scenarios = {s['name']: s for s in plan['scenarios']}
+    versions = {} if roles.panel else development_versions(plan['scenarios'], family)
     selected = {name: set() for name in POLICIES}
     labels = {}
     fields = ('asset', 'hits', 'windows', 'start_seconds', 'end_seconds', 'speed', 'role')
@@ -353,9 +371,10 @@ def stress_rows(plan, base, runs, cluster, run_cluster):
                 a = d['asset']
                 require(a not in omitted, 'excluded file detected')
                 require(roles.harness(scenarios[k[0]], a) == d['role'], 'role mismatch')
-                # Only the unsplit first plan lists extra versions. Unknowns stay unresolved.
                 role = (roles.of(k[0], d) if roles.panel else so.reroled(d, roles.recordings[k[0]]))
-                labels[k, a] = 'unknown' if role == 'other' and not roles.panel else role
+                if role == 'other' and not roles.panel:
+                    role = 'version' if a in versions[k[0]] else 'unknown'
+                labels[k, a] = role
                 passes = accepted(d)
                 require(passes['D'] == (d['level'] == 'confident'), 'run level mismatch')
                 for rule, ok in passes.items():
@@ -428,7 +447,7 @@ def stress(name, family):
     runs = [(index, ql.read_json(ROOT / 'work/s148' / ('wv-' + index.replace(' ', '-')) /
                                  'reports/library-other/variant-shifted-240' / filename)) for index in INDEXES]
     rows = stress_rows(plan, base, runs, so.clusters_of(ROOT / ec.NAS_CLUSTERS[0]),
-                       so.clusters_of(ROOT / BASE / 'duplicate-clusters.json'))
+                       so.clusters_of(ROOT / BASE / 'duplicate-clusters.json'), family)
     return stress_counts(*rows, family, {s['name']: s['played'] for s in plan['scenarios']})
 
 

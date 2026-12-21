@@ -148,5 +148,6 @@ the 94/96 result from 1011. Release still waits for D21.
 ## 2026-12-21, session 172, private scoring audit
 
 [1040](experiments/1040-scoring-registration.md) registers retrospective
-checks of 0794 and 0905 on saved development evidence. Next, replay the
-historical credit rule and compare exact recording credit and error sets.
+checks of 0794 and 0905 on saved development evidence. [1041](experiments/1041-scoring-replay.md)
+reproduced 0794 with either credit rule. Next, verify N2 from the first
+development plan and repeat the comparison.

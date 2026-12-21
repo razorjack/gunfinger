@@ -29,3 +29,10 @@ The program also writes `$S/distributions.json`. Session 148's
 `registered.txt` pins the 0904 amendment at `2d7cd283` and the digest
 of `score-shared.sh` (verified). Read the paths only. Use its
 `variant-shifted-240` reports and the development plans exclusively.
+
+Registration `f113c21e8e240e6a852295d1c64e09f15a2bba8d` in S/REGISTERED.
+Detached job `gf172scoreA` ran the scoring block in `$S/run-audit.sh`
+via the wrapper. Preserved `registered.log` (exit 1),
+`registered-aggregate.json` and `registered-distributions.json`.
+See [1041](experiments/1041-scoring-replay.md) for the two N2 flags and
+the subsequent membership check. Eight synthetic tests pass.

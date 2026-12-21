@@ -58,6 +58,17 @@ class Stress(unittest.TestCase):
         self.assertEqual(len(keys), 60)
         self.assertEqual(keys['a', 15, 'source left out', 3], (2, 18.4, {'f'}))
 
+    def test_membership_preserves_own_recordings_and_excludes_other_families(self):
+        scenarios = [dict(name='x-1', played_recording=['a', 'copy'], related_recording=['b']),
+                     dict(name='x-2', played_recording=['b'], related_recording=['c']),
+                     dict(name='y-1', played_recording=['d'], related_recording=['e'])]
+        family = {'x-1': 1, 'x-2': 1, 'y-1': 2}
+        versions = audit.development_versions(scenarios, family)
+        self.assertEqual(versions, {'x-1': {'c'}, 'x-2': {'a', 'copy'}, 'y-1': set()})
+        family['y-1'] = 1
+        with self.assertRaises(ValueError):
+            audit.development_versions(scenarios, family)
+
     def test_file_swaps_and_unknown_roles(self):
         k = ('s', 10, 'everything', 0)
         a, b, t = (k, 'a'), (k, 'b'), (k, 't')
