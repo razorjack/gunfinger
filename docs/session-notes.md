@@ -23,6 +23,7 @@ Numbers can be missing and merges can arrive out of order.
 - [169](#session-169), 2026-12-21, public rescues, `s169-public-rescues`.
 - [170](#session-170), 2026-12-21, public reproduction, `s170-public-reproduction`.
 - [171](#session-171), 2026-12-21, fixed-hit replay, `s171-fixed-hit-replay`.
+- [172](#session-172), 2026-12-21, private scoring audit, `s172-scoring-audit`.
 
 ## Session 161
 
@@ -366,3 +367,37 @@ Final screenshots are in `work/s166/integrated/`.
   and the private trace byte for byte. The independent recount confirmed
   that all 46 cases losing entries still met the numerical thresholds.
   See `work/s171/master/`. No change to baselines or release decisions.
+
+## Session 172
+
+2026-12-21, `s172-scoring-audit` from `37da261c`.
+[Brief](brief-172.md), [checklist and commands](session-172-checklist.md),
+[registration](experiments/1040-scoring-registration.md) at `f113c21e`,
+[amendment](experiments/1041-scoring-replay.md) at `c1b166c0`,
+[results](experiments/1042-scoring-results.md) and
+[claim and revision map](research/2026-12-21-scoring-audit.md).
+
+- Saved development evidence only. Exact cluster credit gives the same
+  rescue intersection and primary comparison. The first shared panel
+  gives 258 wrong result-file pairs for V200 and 281 for W187. The
+  0832 second-search file sets remain outside this audit.
+- The initial run stopped on two unresolved N2 checks. Development
+  directions prove membership in the same family. All 17 checks passed
+  after that amendment. Play and error counts, intervals and private
+  distributions were unchanged.
+- Main checkout `work/s172/` holds both runs, SHA markers and the private
+  comparison. Keep the histograms and detailed records local. No changes
+  to scoring defaults, labels, panels, product or publication.
+- Independent Sol high reviews covered the method before registration
+  and the final aggregates and amendment. Clarified the scope of the
+  file comparisons and named the thresholds in the proposed wording.
+  All 43 targeted synthetic tests passed. The full suite selects
+  excluded data.
+- Next, use the suggested wording for the paper. Keep D1, D21–22 and
+  validation restrictions. These results cannot decide behaviour on new
+  families or real short plays.
+- Integrated `bab9195e` locally after checking all 24 input hashes.
+  The replay in `work/s172/master/` matched both outputs byte for byte.
+  Comparing the two runs confirmed that the amendment changed only
+  version classification, N2 and the checks that use it. The original
+  private scorer outputs remain unverified. No baseline changes.

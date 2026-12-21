@@ -154,3 +154,15 @@ See the [analysis](research/2026-12-21-fixed-hit-replay.md) and
 [handoff](session-notes.md#session-171). Keep these retrospective
 claims separate in the next paper revision. D1 and D21–22 stand.
 Integrated `cb21dd0e` locally after reproducing both replay outputs.
+
+## 2026-12-21, session 172, private scoring audit
+
+[1040](experiments/1040-scoring-registration.md) and the
+[1041 amendment](experiments/1041-scoring-replay.md) led to
+[1042](experiments/1042-scoring-results.md). Exact credit preserves the
+469/476 overlap. On the first shared panel V200 and W187 retain all
+204 wrong pairs and add 54 and 77 respectively. See the
+[audit](research/2026-12-21-scoring-audit.md) and
+[handoff](session-notes.md#session-172). Use the corrected comparison
+when revising the draft. Independent shared passages remain open.
+Integrated `bab9195e` locally after reproducing both audit outputs.

@@ -88,6 +88,9 @@ statistics wait for D7.
   previously scored generated plays. On those plays the in-label recount
   covers 94 of 96 rescues, strict regrouping 48
   ([1031](experiments/1031-fixed-hit-results.md)).
+  On the private panel the recount recovered 469 of 476 second-search
+  rescues under either credit rule. The matched thresholds increased
+  wrong file counts on shared passages ([1042](experiments/1042-scoring-results.md)).
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test
   per-stretch speed only for a real marginal play. Short rides depend on the
   window rule (0180). Fitted alternatives failed (0251–0253, 0286).
