@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import handDark from "../../../docs/assets/gunfinger-hand-dark.png";
 import handLight from "../../../docs/assets/gunfinger-hand-light.png";
 import MixResult from "../components/mix/MixResult.astro";
-import { articles, formatDate, kindLabels } from "../data/articles.ts";
 import { site } from "../data/site.ts";
 import Base from "../layouts/Base.astro";
 import { mixData } from "../lib/mix-data.ts";
@@ -16,16 +15,17 @@ const hand = "A hand holding a record with its index finger extended and thumb r
   <div class="shell page-top home">
     <section class="hero">
       <div class="words">
-        <h1>Gunfinger</h1>
+        <h1>What’s that tune?</h1>
         <p class="lede">
-          Give Gunfinger a DJ mix and a folder of music. It compares the audio and prints a
-          tracklist with the time it first heard each record.
+          Gunfinger is a Rust CLI that finds tracks from your music collection in a DJ mix and
+          prints a timed tracklist. It can match your vinyl rip even when the DJ plays the record
+          faster.
         </p>
         <p class="actions">
-          <a class="listen" href="/how-it-works/">
-            How it works <span aria-hidden="true">→</span>
+          <a class="install" href="/use/">
+            Install with Cargo <span aria-hidden="true">→</span>
           </a>
-          <a href="/use/">Install and use</a>
+          <a href="/how-it-works/">How it works</a>
           <a href={site.repository}>GitHub</a>
         </p>
       </div>
@@ -41,86 +41,41 @@ const hand = "A hand holding a record with its index finger extended and thumb r
     </section>
 
     <section class="example" aria-labelledby="example">
-      <h2 id="example">
-        Stakka &amp; Skynet <span>Knowledge Magazine mix, April 2001</span>
-      </h2>
-      <p>
-        We indexed {String(mix.made.libraryFiles)} files and ran one command on 56 minutes of drum
-        &amp; bass mixed on vinyl. Gunfinger found all eleven records in order.
-      </p>
+      <div class="recording">
+        <h2 id="example">
+          Stakka &amp; Skynet <span>Knowledge Magazine mix, April 2001</span>
+        </h2>
+        <p>
+          Stakka &amp; Skynet mixed 56 minutes of drum &amp; bass on vinyl. Searching a library of{" "}
+          {String(mix.made.libraryFiles)} files, Gunfinger found all eleven records in order.
+        </p>
+      </div>
       <pre
         class="terminal"
         aria-label="The identify command and the eleven entries it printed"
       ><code><span class="command"><span class="prompt">$</span> gunfinger identify mix.m4a</span>
 {mix.tracklist.trimEnd().split("\n").map((line, index) => <>{index > 0 && "\n"}<span class="track">{line}</span></>)}</code></pre>
-      <p>
-        Seven of those records had two copies in the library. Gunfinger grouped each pair into one
-        entry. At 31:03, <em>Kontempt</em> comes in while <em>Dominion</em> is still playing. You
-        can see the overlap on the timeline below.
+      <p class="copies">
+        The library held two copies of seven of those records. Gunfinger listed each pair once. The
+        credits come from the tags on the example copies.
+      </p>
+      <p class="blend">
+        At <strong>31:03</strong>, Gunfinger first picks up <em>Kontempt</em> while{" "}
+        <em>Dominion</em> is still playing. The DJs play <em>Kontempt</em> about 2.9% faster than
+        our copy. <a href="/how-it-works/">See how Gunfinger found the match</a>.
       </p>
       <MixResult />
     </section>
 
-    <section aria-labelledby="sections">
-      <h2 id="sections" class="visually-hidden">
-        Explore Gunfinger
-      </h2>
-      <ul class="ways">
-        <li>
-          <h3>
-            <a href="/how-it-works/">How it works</a>
-          </h3>
-          <p>Why does the eighth record stand out? Try the search one step at a time.</p>
-        </li>
-        <li>
-          <h3>
-            <a href="/research/">Research</a>
-          </h3>
-          <p>See how a track with hundreds of matching hits can still go missing.</p>
-        </li>
-        <li>
-          <h3>
-            <a href="/material/">Material</a>
-          </h3>
-          <p>Download the measurements and repeat the short-play test on public recordings.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="prose" aria-labelledby="articles">
-      <h2 id="articles">Articles</h2>
-      <ul class="articles">
-        {articles.map((entry) => (
-          <li>
-            <a href={entry.href}>{entry.title}</a>{" "}
-            {entry.isDraft && <span class="draft-mark">Draft</span>}
-            <span class="small muted">
-              {kindLabels[entry.kind]}, {formatDate(entry.date)}
-              {entry.draft && `, ${entry.draft.version.toLowerCase()}`}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="prose" aria-labelledby="principles">
-      <h2 id="principles">Using your own collection</h2>
+    <section class="next" aria-labelledby="own">
+      <h2 id="own">Try a mix you know by heart</h2>
       <p>
-        We built Gunfinger for jungle and drum &amp; bass sets where DJs change a record’s speed by
-        up to about 8% either way. It also checks for changes of tempo with the key held steady.
+        <a href="/use/">Install Gunfinger</a> on macOS or Linux and index a folder of tracks. Each
+        search runs locally and leaves your music untouched.
       </p>
       <p>
-        You need a copy of the music you hope to find. A short play can slip through, and an edit
-        that shares a long passage with the original can get a match of its own. We mark weaker
-        matches <em>possible</em> and leave gaps in the list where there’s too little to go on.
-      </p>
-      <p>
-        Gunfinger is a proof of concept. <a href="/use/">Build the command-line tool</a> on macOS or
-        Linux. The audio stays on your computer and Gunfinger leaves your files alone.
-      </p>
-      <p>
-        Read about the 25-year search for a few track IDs in{" "}
-        <a href="/why/">Why Gunfinger exists</a>. <span class="draft-mark">Draft</span>
+        Save the report and you can listen back to a blend, then hear your own copy of each matching
+        track at the same point and speed.
       </p>
     </section>
   </div>
@@ -130,8 +85,8 @@ const hand = "A hand holding a record with its index finger extended and thumb r
   .home {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(32px, 3.5vw, 48px);
-    padding-top: clamp(16px, 2.8vw, 36px);
+    gap: clamp(28px, 3vw, 40px);
+    padding-top: clamp(8px, 2vw, 28px);
   }
   .hero {
     display: grid;
@@ -164,7 +119,7 @@ const hand = "A hand holding a record with its index finger extended and thumb r
     gap: 10px clamp(14px, 2vw, 28px);
     font-weight: 550;
   }
-  .listen {
+  .install {
     display: inline-flex;
     align-items: center;
     gap: 14px;
@@ -174,21 +129,21 @@ const hand = "A hand holding a record with its index finger extended and thumb r
     text-decoration: none;
     border-radius: var(--radius);
   }
-  .listen span {
+  .install span {
     font-size: 1.35em;
     line-height: 1;
     color: var(--mix);
   }
-  .listen:hover {
+  .install:hover {
     color: var(--accent-foreground);
     background: var(--accent);
   }
-  .listen:hover span {
+  .install:hover span {
     color: inherit;
   }
   .hero :global(.hand) {
     justify-self: center;
-    width: min(100%, 256px);
+    width: min(100%, 232px);
     height: auto;
   }
   .hero :global(.hand.dark),
@@ -198,21 +153,58 @@ const hand = "A hand holding a record with its index finger extended and thumb r
   :global(html.dark) .hero :global(.hand.dark) {
     display: block;
   }
+  .example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1em;
+  }
   .example h2 {
     font-weight: 680;
     letter-spacing: -0.035em;
     text-wrap: initial;
   }
   .example h2 span {
-    margin-left: 0.3em;
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75em;
     font-weight: 420;
     color: var(--muted-foreground);
   }
-  .example > p {
-    margin-block: 0.6em 1.2em;
+  .recording p,
+  .next p {
+    margin-top: 0.75em;
+  }
+  .blend,
+  .next {
+    max-width: var(--measure);
+    justify-self: center;
+  }
+  .blend {
+    margin-block: 0.75em 0.25em;
+  }
+  .blend strong {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+  @media (min-width: 1000px) {
+    .example {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      column-gap: 4%;
+    }
+    .recording {
+      align-self: end;
+    }
+    .terminal {
+      grid-row: 1 / 3;
+      grid-column: 1;
+    }
+    .blend,
+    .example > :global(figure) {
+      grid-column: 1 / -1;
+    }
   }
   .terminal {
-    margin-bottom: 2em;
     padding: 0 clamp(12px, 2vw, 24px) 1em;
     background: var(--surface);
     border: 0;
@@ -249,56 +241,16 @@ const hand = "A hand holding a record with its index finger extended and thumb r
   }
   @media (max-width: 600px) {
     .track {
-      padding-left: 6ch;
-      text-indent: -6ch;
       padding-block: 0.2em;
     }
-  }
-  .ways {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 26px;
-    list-style: none;
-  }
-  .ways li {
-    display: grid;
-    align-content: start;
-    gap: 8px;
-    padding-top: 14px;
-    border-top: 2px solid var(--foreground);
-  }
-  .ways h3 {
-    font-size: 1.08em;
-  }
-  .ways p {
-    color: var(--muted-foreground);
-    font-size: 0.94em;
-  }
-  .home .prose > h2 {
-    margin-top: 0;
-  }
-  .home .articles {
-    padding-left: 0;
-    list-style: none;
-  }
-  .articles li {
-    padding-block: 10px;
-    border-top: 1px solid var(--border);
-  }
-  .articles li:last-child {
-    border-bottom: 1px solid var(--border);
-  }
-  .articles li + li {
-    margin-top: 0;
-  }
-  .articles .small {
-    display: block;
-    margin-top: 2px;
   }
   @media (max-width: 760px) {
     .hero {
       grid-template-columns: 1fr auto;
-      gap: 16px 0;
+      gap: 12px 0;
+    }
+    h1 {
+      font-size: clamp(1.55rem, 8vw, 2.2rem);
     }
     .words {
       display: contents;
@@ -306,39 +258,31 @@ const hand = "A hand holding a record with its index finger extended and thumb r
     .hero :global(.hand) {
       grid-column: 2;
       grid-row: 1;
-      width: min(26vw, 116px);
+      width: min(23vw, 116px);
     }
     .lede,
     .actions {
       grid-column: 1 / -1;
     }
     .actions {
-      font-size: clamp(0.86rem, 4vw, 1.05rem);
+      font-size: clamp(0.84rem, 3.9vw, 1.05rem);
     }
-    .listen {
+    .install {
       padding: 10px 12px;
       gap: 7px;
     }
-    .example h2 span {
-      display: block;
-      margin: 4px 0 0;
-      font-size: 0.83em;
-    }
-    .ways {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 380px) {
+    .track {
+      padding-left: 6ch;
+      text-indent: -6ch;
+    }
     .actions {
       column-gap: 10px;
     }
-    .listen {
+    .install {
       padding-inline: 8px;
       gap: 4px;
-    }
-    .track {
-      padding-left: 4ch;
-      text-indent: -4ch;
     }
   }
 </style>

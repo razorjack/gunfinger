@@ -19,6 +19,7 @@ Numbers can be missing and merges can arrive out of order.
 - [165](#session-165), 2026-12-21, installation and the first tracklist, `s165-first-run`.
 - [168](#session-168), 2026-12-21, versions on development music, `s168-real-versions`.
 - [164](#session-164), 2026-12-21, names within entries, `s164-tracklist-names`.
+- [166](#session-166), 2026-12-21, home page, `s166-homepage`.
 
 ## Session 161
 
@@ -238,3 +239,29 @@ credit. The curated tracklist still matches the README. The other
 five formats match the pre-session bytes in every replay.
 The final integration run passed cross-target Clippy, 1,142 Rust
 tests, 14 listening page tests and 511 Python tests without skips.
+
+## Session 166
+
+2026-12-21, `s166-homepage` from local master `34d54416`.
+See [brief](brief-166.md) and [checklist](session-166-checklist.md).
+
+- The home page opens with the Rust CLI and links to the Cargo instructions,
+  the interactive guide and GitHub. Wide screens put the mix details beside
+  the terminal. On phones the notes about copies follow the tracklist.
+  The overlap at 31:03 leads into the timeline. The page ends with listening
+  from a saved report. The article list remains on the research page.
+- The example still uses Figure 4 with session 163’s credits and the
+  shared timeline. No change to other pages, the CLI, data, publication
+  settings or deployment. D21–22 still apply.
+- One read-only review found that narrow phones split short artist credits.
+  Restored a shorter indent there and removed balanced wrapping. Clarified
+  that 31:03 marks the first match and that the credits come from the tags
+  on the example copies.
+- In the main checkout see `work/s166/before/` and `work/s166/final/`.
+  The first screen includes the command at 320 × 640. At 1280 × 900
+  it includes all eleven entries in both themes. Browser checks use
+  Chromium viewports. No physical phone, other browser or Rust run.
+- Node 24.18.0 passed the site checks, both unit tests, the ten-page build
+  and all 15 browser checks, including the new first-screen check.
+  `npm ci` reported five moderate vulnerabilities. Dependencies unchanged.
+  Next step is the local integration audit.

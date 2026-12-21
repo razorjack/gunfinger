@@ -116,3 +116,11 @@ origins of overlapping confident segments. The full suite passed on
 `b55902bf`. Integrated `31965bd2` locally and kept the single-line
 Side Effects credit after replaying the original tags. The full
 suite passed again. Check independent examples before widening the rules.
+
+## 2026-12-21, session 166, home page
+
+The [home page](../website/src/pages/index.astro) introduces the Rust CLI
+and shows the complete tracklist beside the mix details on desktop.
+The [decision](decisions-queue.md#decided) leaves publication unchanged.
+Both unit tests and all 15 browser checks passed after review. See the
+[handoff](session-notes.md#session-166) for screenshots and review fixes. Local integration is next.

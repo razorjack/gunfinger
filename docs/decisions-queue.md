@@ -159,6 +159,11 @@ to include and how to prevent linkage to published counts (0843,
 
 ## Decided
 
+- **2026-12-21, session 166.** The user wants the home page to introduce
+  the Rust CLI and show why to try it through the complete tracklist.
+  Keep the command before the timeline. Leave detailed qualifications to
+  the guide and research. [Brief](brief-166.md). D21–22 still apply.
+
 - **2026-12-21, session 164.** The user approved comparing displayed
   names within existing entries ([ADR 0030](adr/0030-tracklist-names.md)).
   Grouping and the separate question of showing shared passages in D7

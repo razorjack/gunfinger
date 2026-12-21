@@ -182,6 +182,7 @@ statistics wait for D7.
 
 ## Done and closed
 
+- **Home page.** [Session 166](session-notes.md#session-166) leads with the Rust CLI and the full example.
 - **Results by family and the split audit.** Done (0297). Further families
   require judged pairs or new mixes.
 - **Hash-rarity weighting.** Closed (0294). Register file-relative weighting

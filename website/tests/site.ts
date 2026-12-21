@@ -160,6 +160,28 @@ const eachPage = async (browser: Browser): Promise<void> => {
       }
 };
 
+const opening = async (browser: Browser): Promise<void> => {
+  for (const [width, height] of [
+    [320, 640],
+    [390, 844],
+    [1280, 900],
+  ] as const) {
+    const { page } = await open(browser, "/", { width, height });
+    await page.evaluate(() => document.fonts.ready);
+    const intro = page.locator(".hero").getByText("Rust CLI");
+    for (const element of [
+      intro,
+      page.locator('.hero a[href="/use/"]'),
+      page.locator('.hero a[href="/how-it-works/"]'),
+      page.locator(".terminal .command"),
+    ]) {
+      const box = await element.boundingBox();
+      assert.ok(box && box.y >= 0 && box.y + box.height <= height, `${element} at ${width}px`);
+    }
+    await page.context().close();
+  }
+};
+
 const tracklist = async (browser: Browser): Promise<void> => {
   const output = readFileSync(
     resolve(dist, "../../docs/publication/figures/data/fig4-mix/tracklist.txt"),
@@ -333,6 +355,9 @@ try {
   await check(
     `${pages.length} pages at four widths in both modes: no error, no other host, no sideways scroll`,
     () => eachPage(browser),
+  );
+  await check("the first screen shows Rust CLI, installation, the guide and the command", () =>
+    opening(browser),
   );
   await check("the CLI example precedes the timeline and wraps without changing the output", () =>
     tracklist(browser),
