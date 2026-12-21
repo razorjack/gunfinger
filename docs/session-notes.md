@@ -264,4 +264,9 @@ See [brief](brief-166.md) and [checklist](session-166-checklist.md).
 - Node 24.18.0 passed the site checks, both unit tests, the ten-page build
   and all 15 browser checks, including the new first-screen check.
   `npm ci` reported five moderate vulnerabilities. Dependencies unchanged.
-  Next step is the local integration audit.
+
+Integrated `2546d226` on local master. On screens up to 380 px wide,
+the home page labels every other ten-minute grid line so the first two
+times stay apart. Added a browser check for spacing. The site checks,
+ten-page build and all 15 Chromium checks passed on the integrated tree.
+Final screenshots are in `work/s166/integrated/`.

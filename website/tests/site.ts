@@ -197,6 +197,16 @@ const tracklist = async (browser: Browser): Promise<void> => {
     assert.ok(await example.evaluate((element) => element.scrollWidth <= element.clientWidth));
     const timeline = page.locator("pre.terminal ~ figure.mix-result");
     assert.equal(await timeline.count(), 1);
+    const ticks = await timeline.locator(".axis span:visible").evaluateAll((labels) =>
+      labels.map((label) => {
+        const { left, right } = label.getBoundingClientRect();
+        return { left, right };
+      }),
+    );
+    assert.ok(ticks.length >= 3);
+    for (const [i, tick] of ticks.entries()) {
+      if (i > 0) assert.ok(tick.left - ticks[i - 1]!.right >= 4, `timeline spacing at ${width}px`);
+    }
     const names = output.split("\n").map((line) => line.replace(/^\s*\d+\.\s+\S+\s+/, ""));
     assert.deepEqual(await timeline.locator(".name").allInnerTexts(), names);
     assert.equal(await timeline.locator(".possible").count(), 1);

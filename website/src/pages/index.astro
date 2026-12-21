@@ -273,6 +273,9 @@ const hand = "A hand holding a record with its index finger extended and thumb r
     }
   }
   @media (max-width: 380px) {
+    .example :global(.mix-result .axis span:nth-child(even)) {
+      display: none;
+    }
     .track {
       padding-left: 6ch;
       text-indent: -6ch;

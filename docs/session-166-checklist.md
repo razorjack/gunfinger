@@ -31,3 +31,7 @@ absolute path to the main checkout’s scratch directory as S.
   helper. Compare `{desktop,phone,small,tablet}.{light,dark}.{top,full}.png`
   at 1280 × 900, 390 × 844, 320 × 640 and 768 × 900 respectively.
   The text of the final page is in `homepage.txt`.
+- After integration run `npm run check`, `npm run build` and
+  `node "$S/master-home.mjs" "$S/integrated"` for the narrow phone fix
+  (`master-final.log`). The first browser run exited with status 143.
+  Run `npm run test` separately (`retest.log`).
