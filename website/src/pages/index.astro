@@ -42,7 +42,7 @@ const hand = "A hand holding a record with its index finger extended and thumb r
 
     <section class="example" aria-labelledby="example">
       <h2 id="example">
-        Stakka &amp; Skynet <span>Knowledge Magazine mix, 2000</span>
+        Stakka &amp; Skynet <span>Knowledge Magazine mix, April 2001</span>
       </h2>
       <p>
         We indexed {String(mix.made.libraryFiles)} files and ran one command on 56 minutes of drum
@@ -51,11 +51,12 @@ const hand = "A hand holding a record with its index finger extended and thumb r
       <pre
         class="terminal"
         aria-label="The identify command and the eleven entries it printed"
-      ><code><span class="command"><span class="prompt">$</span> gunfinger identify "Stakka &amp; Skynet - Knowledge Magazine Mix (2000).m4a"</span>
+      ><code><span class="command"><span class="prompt">$</span> gunfinger identify mix.m4a</span>
 {mix.tracklist.trimEnd().split("\n").map((line, index) => <>{index > 0 && "\n"}<span class="track">{line}</span></>)}</code></pre>
       <p>
-        At 25:20 two files match <em>Dominion</em>. The names differ because the tags do. Even the
-        artist’s name cut short at 37:07 comes straight from a tag.
+        Seven of those records had two copies in the library. Gunfinger grouped each pair into one
+        entry. At 31:03, <em>Kontempt</em> comes in while <em>Dominion</em> is still playing. You
+        can see the overlap on the timeline below.
       </p>
       <MixResult />
     </section>

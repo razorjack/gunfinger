@@ -88,10 +88,10 @@ const minutes = Array.from({ length: Math.floor(mix.seconds / 600) + 1 }, (_, at
   </ol>
   {possible.map((entry) => (
     <p class="possible small">
-      <strong>One possible match stays off the list.</strong> The {count(entry.detections[0]!.hits)}{" "}
-      hits for {entry.name} all fall between {clock(entry.detections[0]!.start)} and{" "}
-      {clock(entry.detections[0]!.end)}. That passage also occurs in the original, which is playing
-      here. You can see both matches in the detailed report.
+      The DJs played the original <em>Clockwork</em>. Stakka’s later remix also matched between{" "}
+      {clock(entry.detections[0]!.start)} and {clock(entry.detections[0]!.end)}, during a passage
+      the two versions share. Gunfinger kept those {count(entry.detections[0]!.hits)} hits in the
+      detailed report and listed only the original.
     </p>
   ))}
   <figcaption>

@@ -66,3 +66,9 @@ Measured four reading paths, separated current decisions from evidence and
 preserved the records through `ecbd78dd`. See [brief 162](brief-162.md),
 [measurements and replay command](context-162.md) and the
 [handoff](session-notes.md#session-162). Merged locally after verifying `deb004b6`.
+
+## 2026-12-21, session 163, Knowledge Magazine credits
+
+The example uses separate copies for the tags of 18 files, with the
+original measurements from 0981. See the [handoff](session-notes.md#session-163)
+for verification. Any change to name comparison remains a proposal.

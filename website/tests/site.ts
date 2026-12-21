@@ -165,7 +165,7 @@ const tracklist = async (browser: Browser): Promise<void> => {
     resolve(dist, "../../docs/publication/figures/data/fig4-mix/tracklist.txt"),
     "utf8",
   ).trimEnd();
-  const command = '$ gunfinger identify "Stakka & Skynet - Knowledge Magazine Mix (2000).m4a"';
+  const command = "$ gunfinger identify mix.m4a";
   for (const width of [320, 390, 1280]) {
     const { page } = await open(browser, "/", { width });
     await page.evaluate(() => document.fonts.ready);
@@ -173,7 +173,11 @@ const tracklist = async (browser: Browser): Promise<void> => {
     assert.ok(await example.isVisible());
     assert.equal(await example.innerText(), command + "\n" + output);
     assert.ok(await example.evaluate((element) => element.scrollWidth <= element.clientWidth));
-    assert.equal(await page.locator("pre.terminal ~ figure.mix-result").count(), 1);
+    const timeline = page.locator("pre.terminal ~ figure.mix-result");
+    assert.equal(await timeline.count(), 1);
+    const names = output.split("\n").map((line) => line.replace(/^\s*\d+\.\s+\S+\s+/, ""));
+    assert.deepEqual(await timeline.locator(".name").allInnerTexts(), names);
+    assert.equal(await timeline.locator(".possible").count(), 1);
     await page.context().close();
   }
 };

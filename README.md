@@ -13,34 +13,31 @@ a tracklist. It compares the audio, so a vinyl rip can match a record
 the DJ played a little faster. The names come from your files. Everything
 runs locally on macOS or Linux.
 
-Here’s what we got for Stakka & Skynet’s *Knowledge Magazine* mix,
-56 minutes of drum & bass on vinyl, with 265 files in the library.
+We searched Stakka & Skynet’s [April 2001 *Knowledge Magazine* mix](https://kmag.co.uk/kmag-issue-37-stakka-skynet-cover-cd/)
+against a library of 265 files. Gunfinger found all eleven records in
+order across 56 minutes of drum & bass mixed on vinyl.
 
 ```console
-$ gunfinger identify "Stakka & Skynet - Knowledge Magazine Mix (2000).m4a"
- 1.    0:00  Stakka And Skynet - Nightlore
+$ gunfinger identify mix.m4a
+ 1.    0:00  Stakka & Skynet - Nightlore
  2.    4:45  Stakka & Skynet - Decoy
- 3.    9:45  Konflict - Star Trails
+ 3.    9:45  Kemal & Rob Data - Star Trails
  4.   14:22  Stakka & Skynet - Pathogen
  5.   17:32  Stakka & Skynet - Clockwork
- 6.   21:22  Kraken - Side Effects (Teebee remix)
- 7.   25:20  Kraken+Arkane - Dominion  (also: KRAKEN - dominion)
- 8.   31:03  Kemal And Paul Reset - Kontempt
- 9.   37:07  Stakka & Skynet feat. Kemal an - Bios-Fear
-10.   43:22  Stakka + Skynet - Logistics
+ 6.   21:22  Kraken - Side Effects (Teebee Remix)
+ 7.   25:20  Kraken - Dominion
+ 8.   31:03  Kemal & Paul Reset - Kontempt
+ 9.   37:07  Stakka & Skynet feat. Kemal & Rob Data - Bios-Fear
+10.   43:22  Stakka & Skynet - Logistics
 11.   49:46  Stakka & K.Tee - Auto Ignition
 ```
 
-All eleven tracks are here in order. At 25:20 two files matched
-*Dominion*. Their tags differ, so you see both names. The cut-off artist
-on *Bios-Fear* also comes straight from a tag. Gunfinger leaves the
-files alone.
+The library had two copies of seven of those records. Gunfinger grouped
+each pair into one entry. The names come from the files’ tags.
 
-There’s a third detail you can’t see in the tracklist. The library
-contains a later remix of *Clockwork*. It matched for 18 seconds inside
-the original. Gunfinger kept that weaker match in the
-[detailed report](docs/cli.md#reading-a-report) and left it out of the
-list of tracks played.
+A later remix of *Clockwork* matched for 18 seconds during the original.
+Gunfinger kept that weaker match in the [detailed report](docs/cli.md#reading-a-report)
+and left it off the tracklist.
 
 **Proof of concept.** We built Gunfinger for jungle and drum & bass,
 with pitch and tempo moving together by up to about 8% either way.

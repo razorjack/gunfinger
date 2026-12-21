@@ -14,6 +14,7 @@ Numbers can be missing and merges can arrive out of order.
   [the December 19 batch](history/session-notes-70-161.md#the-night-of-2026-12-19).
   For 157 see [the decisions after that batch](history/status-2026-11-02-to-12-20.md#2026-12-20-the-users-decisions-after-the-night).
 - [162](#session-162), 2026-12-20, startup and recovery, `s162-session-context`.
+- [163](#session-163), 2026-12-21, Knowledge Magazine credits, `master`.
 
 ## Session 161
 
@@ -52,3 +53,28 @@ and [measurements](context-162.md).
   the four archives with `ecbd78dd` and reproduced all eight counts
   from the committed counter. The crates, scripts and toolchain inputs
   match the passing checks at `530d4e25`. No new run was needed.
+
+## Session 163
+
+2026-12-21, local master from `39068f30`. See [brief](brief-163.md)
+and [checklist](session-163-checklist.md).
+
+- The user chose separate copies for the example. The 18 files behind
+  the eleven entries include 17 MP3s and one Opus file. Eleven copies
+  needed new artist or title tags. The other seven were already correct.
+  No original, store, baseline, listening record or manifest changed.
+- Scratch under `work/s163/` includes the copies, the per-track sources
+  in `credits.json`, the tagging script and `verify.py`. The latter
+  compares audio packets, unrelated tags and hashes of the originals.
+  It runs `gunfinger show` on a copy of the saved 158 report with the
+  updated tags. The original report reproduces the previous output.
+  Only the artist and title fields in Figure 4 changed in the trace.
+  The possible remix retains its original tags. No new search.
+- `compare.py` reproduces the distinction between grouping and printing
+  with scratch reports. Case already folds. Separators can cause an
+  alternate name even on a single entry. A change to grouping would
+  also affect shared material and masking (ADRs 0017, 0019, 0025).
+  The product rules are unchanged. See `homepage-audit.md` in scratch.
+- In `website/`, `npm run check`, `npm run build` and `npm run test`
+  passed. The browser check compares all eleven timeline credits with
+  the CLI text and checks that the remix remains separate. No release.

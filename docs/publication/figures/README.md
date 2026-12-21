@@ -35,7 +35,7 @@ summarises saved results. Figure 4 includes measurements from a DJ mix.
 - **Figure 3.** We calculated rates and counts from saved searches
   of the private collection in session 138. The file contains no names.
 - **Figure 4.** We searched Stakka & Skynet’s *Knowledge Magazine*
-  mix (2000) against 265 files. The permission of 20 December 2026
+  mix (April 2001) against 265 files. The permission of 20 December 2026
   covers this mix’s title, tracklist and search output on the site.
   We use tags for files that matched and numbers for the rest. We
   supply no audio from the set or the records in it.
@@ -347,8 +347,15 @@ the search's own, and unless the hits counted in a window agree with the
 search's lines of that window. Times are seconds, speeds are ratios, a
 window is 10 s and window `w` starts at `10 w` s.
 
-- `tracklist.txt`: the output of `gunfinger identify` on the mix, as the
-  README prints it.
+Session 163 refreshed the artist and title fields for the 18 files
+behind the eleven entries. We tagged separate copies, checked their
+audio against the originals and used the same credits in the saved
+report and the `tracks` array. The detections, times, counts and
+unplayed remix are unchanged. The original command records a filename
+with the wrong year. [Knowledge dates the cover CD to April 2001](https://kmag.co.uk/kmag-issue-37-stakka-skynet-cover-cd/).
+
+- `tracklist.txt`: `gunfinger show` on the saved report with those tags.
+  It uses the same tracklist renderer as `identify`.
 - `mix.json`:
   - `made`: `command`, the ladder's `ladder_profile`,
     `ladder_hash_design` and `ladder_search_design`, `library_files`
@@ -396,8 +403,8 @@ in the file. Session 158's review found both; the counts differed by one
 or two hits and by one rung (0981).
 
 The numbers of other files carry no meaning beyond this file and name
-nothing. The recorded command holds the mix under the name the README
-gives it: the export was run through a link of that name.
+nothing. The recorded command uses the name of the link we used for
+the export. The README calls the same recording `mix.m4a`.
 
 ## Sizes, commands, builds
 
@@ -410,7 +417,7 @@ gives it: the export was run through a link of that name.
 | `audio/fig1-excerpt.opus` | 1 | 180,180 |
 | `audio/fig1-excerpt.m4a` | 1 | 247,458 |
 | `audio/fig1-excerpt-8k.s16le` | 1 | 334,080 |
-| `data/fig4-mix/` (`mix.json`, `tracklist.txt`) | 2 | 1,898,319 |
+| `data/fig4-mix/` (`mix.json`, `tracklist.txt`) | 2 | 1,898,299 |
 
 A page loads one render or one play at a time. Build: `gunfinger-eval` of
 commit `df594fca` (`work/bin/s147-final/`, SHA-256 `9540bab6...`), run by

@@ -57,7 +57,7 @@ export const mixData = () => {
   const mix = readDocsJson<Source>(base + "mix.json");
   const tracklist = readDocsText(base + "tracklist.txt");
 
-  // The tracklist's lines: " 7.   25:20  Kraken+Arkane - Dominion  (also: KRAKEN - dominion)".
+  // The first name and any alternate names refer to the same entry.
   const listed = tracklist
     .split("\n")
     .map((line) =>
