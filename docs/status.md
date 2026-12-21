@@ -125,3 +125,9 @@ The [decision](decisions-queue.md#decided) leaves publication unchanged.
 Both unit tests and all 15 browser checks passed after review. See the
 [handoff](session-notes.md#session-166) for screenshots and review fixes.
 Integrated `2546d226` locally and separated the timeline labels on narrow phones.
+
+## 2026-12-21, session 169, paired public rescues
+
+[1010](experiments/1010-public-rescues.md) specifies a retrospective
+replay on the 702 generated queries from 0850. Check the intersection
+after freezing the analysis. See the [checks](session-169-checklist.md).
