@@ -209,3 +209,5 @@ aggregate counts and all 13 synthetic tests.
 [1060](experiments/1060-public-repeat.md) registers a repeat of 1021
 through scoring plus the two paired replays. Next, check the command
 on fixtures and review it before the [run](session-176-checklist.md).
+The reviewed [runner](../scripts/analysis/reproduce_public.py) passed
+42 synthetic tests. Next run 1060 offline with four workers.
