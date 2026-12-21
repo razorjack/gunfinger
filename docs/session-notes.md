@@ -22,6 +22,7 @@ Numbers can be missing and merges can arrive out of order.
 - [166](#session-166), 2026-12-21, home page, `s166-homepage`.
 - [169](#session-169), 2026-12-21, public rescues, `s169-public-rescues`.
 - [170](#session-170), 2026-12-21, public reproduction, `s170-public-reproduction`.
+- [172](#session-172), 2026-12-21, private scoring audit, `s172-scoring-audit`.
 
 ## Session 161
 
@@ -335,3 +336,32 @@ Final screenshots are in `work/s166/integrated/`.
   The aggregate output matches 1011 byte for byte. The independent
   reconstruction agrees on every play. All six evidence files differ
   only in row order. See `work/s170/master/` for the checks.
+
+## Session 172
+
+2026-12-21, `s172-scoring-audit` from `37da261c`.
+[Brief](brief-172.md), [checklist and commands](session-172-checklist.md),
+[registration](experiments/1040-scoring-registration.md) at `f113c21e`,
+[amendment](experiments/1041-scoring-replay.md) at `c1b166c0`,
+[results](experiments/1042-scoring-results.md) and
+[claim and revision map](research/2026-12-21-scoring-audit.md).
+
+- Saved development evidence only. Exact cluster credit gives the same
+  rescue intersection and primary comparison. The first shared panel
+  gives 258 wrong result-file pairs for V200 and 281 for W187. The
+  0832 second-search file sets remain outside this audit.
+- The initial run stopped on two unresolved N2 checks. Development
+  directions prove membership in the same family. All 17 checks passed
+  after that amendment. Play and error counts, intervals and private
+  distributions were unchanged.
+- Main checkout `work/s172/` holds both runs, SHA markers and the private
+  comparison. Keep the histograms and detailed records local. No changes
+  to scoring defaults, labels, panels, product or publication.
+- Independent Sol high reviews covered the method before registration
+  and the final aggregates and amendment. Clarified the scope of the
+  file comparisons and named the thresholds in the proposed wording.
+  All 43 targeted synthetic tests passed. The full suite selects
+  excluded data.
+- Next, use the suggested wording for the paper. Keep D1, D21–22 and
+  validation restrictions. These results cannot decide behaviour on new
+  families or real short plays.

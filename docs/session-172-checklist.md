@@ -7,8 +7,8 @@ use 172-review), CPUs 2 and 3, nice 19. One job at a time.
 
 - [x] Check branch, base, clean status, affinity, source versions and access.
 - [x] Synthetic tests, method review, local registration, SHA in S/REGISTERED.
-- [ ] Verify replay, inspect aggregate checks and keep histograms private.
-- [ ] Record findings and limits, second review, diff and verdict checks,
+- [x] Verify replay, inspect aggregate checks and keep histograms private.
+- [x] Record findings and limits, second review, diff and verdict checks,
       final local commit and SHA in S/WORK-DONE.
 
 The pre-registration Sol high review prompted separate D4 sampling,
@@ -18,7 +18,8 @@ Seven synthetic tests passed after the changes. Run from this checkout
 under the wrapper with `umask 077`, `S=$M/work/s172` and stderr private.
 
 ```sh
-python3 -B scripts/analysis/test_scoring_audit.py
+python3 -B scripts/analysis/test_scoring_audit.py || exit 1
+set +e
 /usr/bin/time -v python3 -B scripts/analysis/scoring_audit.py >"$S/aggregate.json" 2>"$S/run.log"
 rc=$?
 echo "exit $rc" >>"$S/run.log"
@@ -36,3 +37,28 @@ via the wrapper. Preserved `registered.log` (exit 1),
 `registered-aggregate.json` and `registered-distributions.json`.
 See [1041](experiments/1041-scoring-replay.md) for the two N2 flags and
 the subsequent membership check. Eight synthetic tests pass.
+
+Job `gf172scoreB` repeated the scoring block at
+`c1b166c001463936ef21248f2edb7791d2acf990`. See `run.log` (exit 0),
+`aggregate.json` and `distributions.json`. Both jobs used the same
+wrapper inside tmux. `python3 -B "$S/compare.py"` checked the permitted
+differences and the private distributions (`compare.log`, exit 0).
+`review.json` omits the family size list. Treat every output as private.
+
+The following targeted synthetic tests passed (43 total, see each
+`test-NAME.log` under S). The full suite reads excluded inputs.
+
+```sh
+for t in scoring_audit window_rules window_vote shifted_safety two_window_threshold
+do
+  "$M/work/day-2026-12-21/run171-172" 172 python3 -B "scripts/analysis/test_$t.py" || exit 1
+done
+```
+
+The independent Sol high results review checked the aggregates and
+1041 amendment and repeated all 43 tests. No scoring defect found.
+Clarified the comparator, thresholds and denominator in the suggested
+wording and distinguished published totals from the replay's key sets.
+The original private scorer outputs remain unverified. The input
+checksums in S/input.sha256 pin this audit's 24 local input and
+provenance files. Both verdict diffs were empty before each commit.

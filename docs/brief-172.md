@@ -12,3 +12,7 @@ and command provenance. No search, new labels, unsplit panels, validation,
 listening, product or publication changes. Keep derived records local.
 Can exact recording credit change eligibility for a rescue? Do lower
 thresholds preserve each wrong file? Which claims need narrower wording?
+
+[The audit](research/2026-12-21-scoring-audit.md) answers all three.
+The shared second search is historical only. [1041](experiments/1041-scoring-replay.md)
+records the single change to the registered procedure.

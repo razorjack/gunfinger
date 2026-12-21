@@ -85,7 +85,9 @@ statistics wait for D7.
   0146–0148). See D1, ADRs 0027–0028, 0905, 0921, 0941 and 0960–0971. Seek
   independent shared passages and real missed short plays. The paired
   replay in [1011](experiments/1011-public-rescue-results.md) uses
-  previously scored generated plays.
+  previously scored generated plays. [1042](experiments/1042-scoring-results.md)
+  confirms the private rescue overlap with exact credit and more wrong
+  files at the matched thresholds on previously used shared passages.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test
   per-stretch speed only for a real marginal play. Short rides depend on the
   window rule (0180). Fitted alternatives failed (0251–0253, 0286).
