@@ -218,3 +218,8 @@ Final review corrected the Python minimum to 3.11. All 44 targeted
 tests passed. Integrated `40539314` locally and repeated the
 [checks](session-176-checklist.md) on the saved results. Verify the
 contents of any future public checkout.
+
+## 2026-12-22, session 177, previously counted hits
+
+[1070](experiments/1070-hit-sufficiency.md) registers a retrospective
+check on saved development evidence. See [commands](session-177-checklist.md).
