@@ -293,5 +293,11 @@ Final screenshots are in `work/s166/integrated/`.
   rescues.json, the two audit programs, aggregate logs and WORK-DONE.
   Only the authorised public outputs of 0850 in `work/s141/` were
   read. No changes to data, stores, publication or product.
-- Integrate locally. This is a retrospective measurement. D1 still
-  needs independent evidence and D21 still governs release.
+- Integrated `ea731a43` on local master after verifying the registration,
+  both reviews and the input hashes. All 32 tests passed again.
+  The repeated analysis and separate reconstruction matched the original
+  outputs byte for byte, including all 702 classifications and both
+  interval limits. See `work/s169/master-{tests,replay,audit}.log`.
+  Recheck the counts on the new recipe outputs when session 170 finishes.
+  This is a retrospective measurement. D1 still needs independent
+  evidence and D21 still governs release.

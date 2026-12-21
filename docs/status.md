@@ -132,4 +132,6 @@ Integrated `2546d226` locally and separated the timeline labels on narrow phones
 second-search rescues survive on the first search's evidence in the
 702 generated public queries. The [paired analysis](research/2026-12-21-public-rescues.md)
 is retrospective. See the [handoff](session-notes.md#session-169)
-for checks. Independent real short plays remain open.
+for checks. Integrated `ea731a43` locally after reproducing the paired
+counts. The next check is to repeat the analysis on the fresh recipe
+outputs from session 170. Independent real short plays remain open.
