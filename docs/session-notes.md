@@ -85,12 +85,17 @@ and [checklist](session-163-checklist.md).
 [Brief](brief-167.md), [checks](session-167-checklist.md),
 [0990](experiments/0990-version-order.md) and
 [research note](research/2026-12-21-version-evidence.md).
-Base 5f3a5b48. Registration 2de241de and results both reviewed
-read-only by separate gpt-6.2-sol high reviewers. Clarified the fixture
+Base 5f3a5b48. Separate reviewers checked the method before
+registration at 2de241de and the results after scoring. Clarified the fixture
 criterion before scoring and corrected the absent count in the short
 record after review. Four unit checks passed. Independent enumeration
 of all token combinations against reference substrings agreed on all
 12 rows. Main work/s167 holds affinity, REGISTERED, run.log (exit 0)
-and WORK-DONE on completion. No builds, jobs, store or baseline changes.
-Only 0981's development export and symbolic fixtures. Master handles
-unchanged project checks. Stop the method. Wait for D7 on presentation.
+and WORK-DONE. No builds, jobs, store or baseline changes.
+Only 0981's development export and symbolic fixtures.
+
+Merged locally at `ac76bfb4`. All 503 analysis tests passed. The
+integration audit checked the twelve rows against the log and the
+window counts against 0981. The Rust and listening tests passed at
+`530d4e25` and their inputs are unchanged. Stop the method. Wait for
+D7 on presentation.
