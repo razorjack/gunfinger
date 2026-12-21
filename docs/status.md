@@ -144,3 +144,9 @@ Independent real short plays remain open.
 and [handoff](session-notes.md#session-170). The checkout remains necessary
 to generate the evidence. Integrated `30c8a6f7` locally and reproduced
 the 94/96 result from 1011. Release still waits for D21.
+
+## 2026-12-21, session 171, counting the same hits
+
+[Brief 171](brief-171.md) separates a recount on saved hits from regrouping
+the entries already counted. [1030](experiments/1030-fixed-hit-replay.md) fixes the
+comparison after review and 45 synthetic tests. Next, replay 1021.
