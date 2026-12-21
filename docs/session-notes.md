@@ -18,6 +18,7 @@ Numbers can be missing and merges can arrive out of order.
 - [167](#session-167), 2026-12-21, version evidence, `s167-version-evidence`.
 - [165](#session-165), 2026-12-21, installation and the first tracklist, `s165-first-run`.
 - [168](#session-168), 2026-12-21, versions on development music, `s168-real-versions`.
+- [164](#session-164), 2026-12-21, names within entries, `s164-tracklist-names`.
 
 ## Session 161
 
@@ -182,3 +183,47 @@ searches without rerunning the audio. It reproduced the cutoff, both
 retention failures and the counts for dual play. See
 `work/s168/master-recount.log`. Eight Python tests, two Rust tests
 and Rust formatting passed on the combined tree.
+
+## Session 164
+
+2026-12-21, `s164-tracklist-names` from local master `b2620271`.
+See [brief](brief-164.md), [replay commands](session-164-checklist.md)
+and [ADR 0030](adr/0030-tracklist-names.md).
+
+- Only the default tracklist compares the saved fields within each
+  visible entry. A copy uses its play’s evidence. Direct comparisons
+  require aligned, overlapping confident segments. Plus and glyph changes
+  stay separate. No grouping, containment, masking, search, store,
+  scoring, website or export changes. D7 remains open.
+- In the supplied revision 1 examples, 301 of 310 pairs share a visible
+  entry. The rest are seven separate and two omitted. The 301 have
+  271 alternate names at base, 266 after field comparison and 235
+  after the paired grammar. Of the 39 removed, eight differ in layout
+  or canonical spelling, seven in joins, twelve in explicit guests and
+  twelve in version notation. GF144, GF243 and GF273 regain a name.
+- Warnings on those pairs went from 125 to 154 to 135. The 14 removed
+  since base cover two spelling differences, seven guest moves or
+  spellings and five version spellings. The 24 added include the three
+  collisions. All 108 ambiguous keeps remain distinct where visible.
+  Five plus and five glyph examples intentionally keep both observations,
+  adding six warnings relative to the proposal. These are authored
+  expectations with assumed audio. No independent accuracy estimate.
+- Replayed both Knowledge Magazine reports offline. The curated eleven
+  lines match the README exactly. The original shows the repeated artist
+  inside the Side Effects title and labels the second Dominion credit.
+  No name removed or warning changed on either. Both omit the possible
+  Clockwork remix. All entry numbers and times match, as do the bytes of
+  JSON, CSV, CUE, table and timeline across both reports and 310 cases.
+- Private inputs, logs and outputs stay in the main checkout’s
+  `work/s164`. No shared artifacts changed. Before widening comparison,
+  check independent examples, particularly short names, ambiguous
+  artist joins and remixer punctuation. CUE retains only one name.
+- Read-only review found four gaps. The overlapping confident segments
+  now have to agree on the file origin even when earlier possible
+  segments align. A number alone cannot confirm a remixer, a soft
+  hyphen prints as an escape and whitespace-only tags count as absent.
+  All four regression tests passed along with the other 14 focused tests.
+- Implementation `b55902bf` passed `scripts/check.sh` after the fixes,
+  including cross-target Clippy, 1,141 Rust tests, 14 listening page
+  tests and 511 Python tests. No skips. The final replay reproduced
+  the counts above. Ready for local audit and integration.

@@ -112,4 +112,5 @@ name and three regain a hidden one. The curated eleven lines match
 the README exactly. See the [handoff](session-notes.md#session-164)
 for warning counts and [checks](session-164-checklist.md) for replay.
 The review led to four regression tests, including a check on the
-origins of overlapping confident segments. The full suite passed.
+origins of overlapping confident segments. The full suite passed on
+`b55902bf`. Next, audit and integrate locally.

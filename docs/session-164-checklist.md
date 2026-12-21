@@ -8,7 +8,7 @@ with Rust 1.98.0. Scratch and logs in the main checkout under `work/s164`.
 - [x] Separate observed fields and confidence from printed labels.
 - [x] Test direct comparisons, groups, omissions, exports and both reports.
 - [x] Document limits and examples. Run scripts/check.sh and inspect skips.
-- [ ] Obtain read-only review, address findings, check diffs and hand off.
+- [x] Obtain read-only review, address findings, check diffs and hand off.
 
 ## Reproduction
 
@@ -33,3 +33,16 @@ All binaries and pair comparisons are for software tests only.
   synthetic reports with the same contexts as the Rust tests, including
   a third possible play for bridges. See `pairs.txt` and `counts`.
 - `scripts/check.sh` logs in S. No real search, scoring or new baseline.
+
+## Completion
+
+The read-only review used cores 0–1 with the other checks paused.
+See the [handoff](session-notes.md#session-164) for the four fixes.
+`review-tests.log` records the 18 focused tests. After the fixes,
+`bash "$S/verify"` rebuilt the CLI, checked both help texts and repeated
+the comparisons. The full rerun used
+`CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_DEBUG=0 scripts/check.sh`
+to shorten the generated-audio tests. It passed without skips
+(`check-final.log`). Use this log for `b55902bf`. The earlier
+`check1.log` covers the pre-review build. We stopped that run after
+the revised code passed the full suite.
