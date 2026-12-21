@@ -16,8 +16,11 @@ can apply the rules of experiment 0790 without searching again.
 
 Use a fresh checkout, stable Rust, Python 3, FFmpeg (including
 `ffprobe`) and `unzip`. Start at the repository root and keep the
-same shell throughout. The following commands build both binaries
-and switch to a new working directory. Keep the extracted audio here.
+same shell throughout. The checkout includes the Rust source, the Python
+scripts in `scripts/analysis` and the reference digest list. The commands
+below build both binaries and switch to a new working directory. Allow about
+9 GB there for the archives, extracted audio and results, plus space
+for the build. Keep the extracted audio in the working directory.
 The library builder makes hard links, so the audio and libraries need
 to be on the same filesystem.
 
@@ -85,6 +88,8 @@ python3 -I "$tools/unmixdb_window_plays.py" compare \
   "$root/docs/experiments/data/0854-unmixdb-window-digests.txt" Q/digests.txt
 ```
 
+Expect `843 and 843 digests, 0 differ`. Check the design file too with
+`shasum -a 256 Q/plays.json` on macOS or `sha256sum Q/plays.json` on Linux.
 Our `plays.json` has SHA-256
 `32a59ce829a076e3c7ae03c8574cf251c06ca11a9a099b86947104d0a9eae4fb`.
 We used FFmpeg 9.0.3 on x86-64 Linux. The list includes each query
@@ -118,10 +123,9 @@ omitted fold, with no indexed play. Any confident name in this control
 is wrong. The empty configuration, labels and singleton clusters keep
 the searches independent of your library.
 
-Keep `Q` and `R` for the separate bundle check in
-`docs/publication/README.md`. The generator dates from commit
-`7eea7db`. Record your own revision and FFmpeg version if the counts
-differ.
+Keep `Q` and `R` for scoring and the public export. The generator dates
+from commit `7eea7db`. Record your own revision and FFmpeg version
+if the counts differ.
 
 ## The scores
 
@@ -156,12 +160,20 @@ each out of 117.
 | Two windows (W2), 187 | 650 | 106 / 99 | 109 / 107 | 116 / 113 |
 | Gridless (Z20), 114 | 672 | 112 / 107 | 112 / 112 | 116 / 113 |
 
-The three registered comparisons use 95% intervals from resampling
-the 117 recordings. L+S gained 13.68 percentage points over L
-[+11.11, +16.24] and trailed V3 by 12.54 points [−14.39, −10.54]
-when expressed as L+S minus V3. Of L’s 239 misses, 165 passed at some
-other placement on fixed evidence, a share of 0.690 [0.589, 0.796].
-No rule named a file in the omitted-fold control.
+For the two differences in recall, we resampled all 117 recordings
+with six plays each to get 95% intervals. L+S gained 13.68 percentage
+points over L [+11.11, +16.24]. L+S minus V3 was −12.54 points
+[−14.39, −10.54].
+
+Of L’s 239 misses, 165 passed at some other window placement using
+the target’s saved first-grid hits within the labelled play. The share
+was 0.690 [0.589, 0.796]. For this interval we resampled the 97 recordings
+with misses and counted only their missed plays. No rule named a file
+in the omitted-fold control.
+
+This completes the 702-query test. To export your results and check
+them independently, continue at step 3 of the public kit in
+`docs/publication/README.md`.
 
 ## Threshold transfer on UnmixDB's own mixes
 

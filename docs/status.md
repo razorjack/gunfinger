@@ -128,6 +128,8 @@ Integrated `2546d226` locally and separated the timeline labels on narrow phones
 
 ## 2026-12-21, session 170, public reproduction
 
-[1020](experiments/1020-public-reproduction.md) registers a clean repeat
-of the 702 generated queries. Check the [recipe](publication/unmixdb-window-test.md)
-and public kit from the three development archives, then trace the site links.
+[1020](experiments/1020-public-reproduction.md) registered the clean run.
+[1021](experiments/1021-public-reproduction-result.md) reproduced the
+702 queries and all 40 public checks. See the [audit](research/2026-12-21-public-reproduction.md)
+and [handoff](session-notes.md#session-170). The checkout remains necessary
+to generate the evidence. Release still waits for D21.

@@ -84,11 +84,11 @@ What the bundle discloses about the collection is in 0843.
 
 ## The public half as a kit
 
-Use `unmixdb-window-test.md` for the commands that build Gunfinger and
-search the 702 generated plays. Stay in the recipe’s working directory
-for the export and check below. The variable `root` points to the
-repository. The export needs the scripts and the committed inventory.
-The check itself needs only Python 3 and the bundle (experiment 0934).
+Follow `unmixdb-window-test.md` through “The scores” for the 702
+generated plays. Stop before the separate threshold transfer test.
+Stay in the same shell and working directory. Keep the checkout that
+`root` points to for the export. The exporter reads the list of allowed
+excerpt names from the digest file in step 2.
 
 1. **Verify the input.** Compare the three archives from
    [Zenodo record 1422385](https://zenodo.org/records/1422385)
@@ -132,6 +132,15 @@ The check itself needs only Python 3 and the bundle (experiment 0934).
 
        python3 -I "$root/scripts/analysis/evidence_bundle.py" check --public B
 
+   To repeat the check outside the checkout, copy
+   `scripts/analysis/evidence_bundle.py` from the repository and the
+   entire `B` directory into an empty directory. From there run
+
+       python3 -I -S evidence_bundle.py check --public B
+
+   This uses only Python 3’s standard library, the script and the four
+   files in `B` (experiment 0934). Leave the key behind.
+
 5. **Compare the results.** For each rule and hit threshold, we got the
    same count out of 702 with either scoring method. One accepts any
    overlap and the other requires an intersection over union of 0.30.
@@ -149,11 +158,15 @@ The check itself needs only Python 3 and the bundle (experiment 0934).
    114 hard cuts and 20, 67 and 106 fades. L+S at 240 found 90, 107 and
    114 cuts and 36, 103 and 109 fades.
 
-   The check resamples the 117 recordings in public name order, so it
-   can reproduce all three registered intervals exactly. L+S minus L
-   was +13.68 percentage points [+11.11, +16.24]. L+S minus V3 was
-   −12.54 [−14.39, −10.54]. Of the 239 misses under L, 165 passed at
-   some other window placement and 74 did not. The share lost to
-   placement was 0.690 [0.589, 0.796]. With targets omitted, no rule
-   named a file. The strongest other file reached 27 hits in three
-   windows, or 32 hits with the second grid.
+   The check sorts recordings by public name before resampling.
+   Both recall comparisons use all 117 recordings. L+S minus L was
+   +13.68 percentage points [+11.11, +16.24]. L+S minus V3 was
+   −12.54 [−14.39, −10.54].
+
+   Of the 239 misses under L, 165 passed at another window placement
+   on the target’s saved first-grid hits within the labelled play and
+   74 did not. The placement share was 0.690 [0.589, 0.796]. This
+   interval uses only missed plays, resampling the 97 recordings with
+   at least one miss. With targets omitted, no rule named a file. The
+   strongest other file reached 27 hits in three windows, or 32 hits
+   with the second grid.

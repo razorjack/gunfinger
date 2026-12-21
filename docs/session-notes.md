@@ -20,6 +20,7 @@ Numbers can be missing and merges can arrive out of order.
 - [168](#session-168), 2026-12-21, versions on development music, `s168-real-versions`.
 - [164](#session-164), 2026-12-21, names within entries, `s164-tracklist-names`.
 - [166](#session-166), 2026-12-21, home page, `s166-homepage`.
+- [170](#session-170), 2026-12-21, public reproduction, `s170-public-reproduction`.
 
 ## Session 161
 
@@ -270,3 +271,34 @@ the home page labels every other ten-minute grid line so the first two
 times stay apart. Added a browser check for spacing. The site checks,
 ten-page build and all 15 Chromium checks passed on the integrated tree.
 Final screenshots are in `work/s166/integrated/`.
+
+## Session 170
+
+2026-12-21, `s170-public-reproduction` from `f2cc8d38`.
+[Brief](brief-170.md), [checklist](session-170-checklist.md),
+[registration](experiments/1020-public-reproduction.md) at `0d218936`,
+[result](experiments/1021-public-reproduction-result.md) and
+[audit](research/2026-12-21-public-reproduction.md).
+
+- All three direct Zenodo downloads matched. A clean release build and
+  six isolated searches reproduced the public numbers. Only generated
+  queries, no threshold transfer. No scoring or detector change.
+- The [recipe](publication/unmixdb-window-test.md) points to the
+  [kit](publication/README.md#the-public-half-as-a-kit) after scoring.
+  Copy the checker separately from the bundle. All 40 comparisons passed
+  from the checkout, in isolation and from the rendered command.
+- Main checkout `work/s170/results/` holds Q, R, score.json and B.
+  Keep this worktree’s `work/window-test/` for the original paths.
+  See `work/s170/logs/` for times and checks, including all 40 lines.
+  Keep derived material and the disposable key local.
+- 11 window and 42 bundle tests passed on synthetic inputs. The two
+  material pages passed a targeted Astro build and Chromium checks with
+  fixtures. Full Rust and site suites read excluded inputs. No deployment.
+- Ready for local integration. D21 and D22 unchanged. The material page’s
+  one-run statement describes the original experiment. If updating that
+  history, distinguish this repeat from a test on new recordings.
+- Independent Sol high review confirmed the results. Corrected the
+  interval descriptions and reran the page checks. One follow-up outside
+  this assignment remains in [the material page](../website/src/pages/material/index.astro).
+  In “Verify a bundle”, point readers to step 4 of the kit to copy
+  `evidence_bundle.py` alongside B for the standalone check.

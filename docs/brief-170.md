@@ -16,3 +16,7 @@ No private, reserved, panel or listening data. No actual mix scans,
 threshold transfer, detection changes, release or distribution.
 Keep fresh outputs local for audit. See [1020](experiments/1020-public-reproduction.md)
 and the [checklist](session-170-checklist.md).
+
+[1021](experiments/1021-public-reproduction-result.md) answers both
+questions. The [audit](research/2026-12-21-public-reproduction.md)
+records the checkout dependencies and the separate checker.
