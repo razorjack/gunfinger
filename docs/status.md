@@ -147,6 +147,9 @@ the 94/96 result from 1011. Release still waits for D21.
 
 ## 2026-12-21, session 171, counting the same hits
 
-[Brief 171](brief-171.md) separates a recount on saved hits from regrouping
-the entries already counted. [1030](experiments/1030-fixed-hit-replay.md) fixes the
-comparison after review and 45 synthetic tests. Next, replay 1021.
+[1031](experiments/1031-fixed-hit-results.md) found that 94 of 96
+second-search rescues pass on first-search hits timed inside the label.
+Requiring every previously counted in-label entry to survive gives 48.
+See the [analysis](research/2026-12-21-fixed-hit-replay.md) and
+[handoff](session-notes.md#session-171). Keep these retrospective
+claims separate in the next paper revision. D1 and D21–22 stand.

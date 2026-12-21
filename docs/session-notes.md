@@ -22,6 +22,7 @@ Numbers can be missing and merges can arrive out of order.
 - [166](#session-166), 2026-12-21, home page, `s166-homepage`.
 - [169](#session-169), 2026-12-21, public rescues, `s169-public-rescues`.
 - [170](#session-170), 2026-12-21, public reproduction, `s170-public-reproduction`.
+- [171](#session-171), 2026-12-21, fixed-hit replay, `s171-fixed-hit-replay`.
 
 ## Session 161
 
@@ -335,3 +336,28 @@ Final screenshots are in `work/s166/integrated/`.
   The aggregate output matches 1011 byte for byte. The independent
   reconstruction agrees on every play. All six evidence files differ
   only in row order. See `work/s170/master/` for the checks.
+
+## Session 171
+
+2026-12-21, `s171-fixed-hit-replay` from `37da261c`.
+[Brief](brief-171.md), [checklist and commands](session-171-checklist.md),
+[analysis and wording](research/2026-12-21-fixed-hit-replay.md).
+
+- [1030](experiments/1030-fixed-hit-replay.md) at `1cd2acac` froze
+  the code after independent Sol high review. Added checks against
+  first-grid report spans and merged recount credit, rounding tests
+  and a private trace command. All 45 synthetic tests passed.
+- [1031](experiments/1031-fixed-hit-results.md) reproduced 1011 on
+  1021's outputs. The fixed shift passes on in-label hits for 94 of
+  96 rescues. Strict regrouping gives 48. A majority for the latter
+  remains unresolved. Four early successes use out-of-label windows.
+- A fresh Sol high review checked the aggregates, intervals, omission
+  ranges and early cases and repeated the 45 tests. Clarified the
+  rounding comparison and the scope of the merged event check.
+- Main checkout `work/s171/` holds REGISTERED, input hashes, test and
+  replay logs, aggregate.json, the private early trace, verification
+  and explanatory checks. No change to registered code or scoring.
+  Do not release evidence or infer audibility. No searches, builds,
+  full suite, product or paper edits.
+- Next, distinguish fixed raw hits from counted IDs in any later
+  revision. Real short plays and the default question remain open.

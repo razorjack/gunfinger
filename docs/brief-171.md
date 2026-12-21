@@ -17,3 +17,8 @@ Keep detailed evidence local. D1 and D21–22 stand.
 Register the stages, scoring, controls and resampling in 1030 with
 reviewed code before scoring. Report the paired results and limitations
 in 1031 and a research note. See the [checklist](session-171-checklist.md).
+
+[1031](experiments/1031-fixed-hit-results.md) supports a majority for
+the restricted recount. A majority for strict regrouping remains open.
+The [analysis](research/2026-12-21-fixed-hit-replay.md) separates
+the registered results from the later check on lost IDs.
