@@ -72,3 +72,8 @@ preserved the records through `ecbd78dd`. See [brief 162](brief-162.md),
 The example uses separate copies for the tags of 18 files, with the
 original measurements from 0981. See the [handoff](session-notes.md#session-163)
 for verification. Any change to name comparison remains a proposal.
+
+## 2026-12-21, session 167, evidence for a particular version
+
+[0990](experiments/0990-version-order.md) specifies a controlled comparison
+of audible order and individual blocks. D7 remains open.
