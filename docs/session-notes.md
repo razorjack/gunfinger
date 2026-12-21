@@ -21,6 +21,7 @@ Numbers can be missing and merges can arrive out of order.
 - [164](#session-164), 2026-12-21, names within entries, `s164-tracklist-names`.
 - [166](#session-166), 2026-12-21, home page, `s166-homepage`.
 - [169](#session-169), 2026-12-21, public rescues, `s169-public-rescues`.
+- [170](#session-170), 2026-12-21, public reproduction, `s170-public-reproduction`.
 
 ## Session 161
 
@@ -298,6 +299,39 @@ Final screenshots are in `work/s166/integrated/`.
   The repeated analysis and separate reconstruction matched the original
   outputs byte for byte, including all 702 classifications and both
   interval limits. See `work/s169/master-{tests,replay,audit}.log`.
-  Recheck the counts on the new recipe outputs when session 170 finishes.
+  [Session 170](#session-170) confirmed the counts on fresh outputs.
   This is a retrospective measurement. D1 still needs independent
   evidence and D21 still governs release.
+
+## Session 170
+
+2026-12-21, `s170-public-reproduction` from `f2cc8d38`.
+[Brief](brief-170.md), [checklist](session-170-checklist.md),
+[registration](experiments/1020-public-reproduction.md) at `0d218936`,
+[result](experiments/1021-public-reproduction-result.md) and
+[audit](research/2026-12-21-public-reproduction.md).
+
+- All three direct Zenodo downloads matched. A clean release build and
+  six isolated searches reproduced the public numbers. Only generated
+  queries, no threshold transfer. No scoring or detector change.
+- The [recipe](publication/unmixdb-window-test.md) points to the
+  [kit](publication/README.md#the-public-half-as-a-kit) after scoring.
+  Copy the checker separately from the bundle. All 40 comparisons passed
+  from the checkout, in isolation and from the rendered command.
+- Main checkout `work/s170/results/` holds Q, R, score.json and B.
+  Keep this worktree’s `work/window-test/` for the original paths.
+  See `work/s170/logs/` for times and checks, including all 40 lines.
+  Keep derived material and the disposable key local.
+- 11 window and 42 bundle tests passed on synthetic inputs. The two
+  material pages passed a targeted Astro build and Chromium checks with
+  fixtures. Full Rust and site suites read excluded inputs. No deployment.
+- Independent Sol high review confirmed the results. Corrected the
+  interval descriptions and reran the page checks.
+- Integrated `30c8a6f7` locally. The [material page](../website/src/pages/material/index.astro)
+  records the repeat on the same archives and directs readers to step 4
+  for standalone verification. Checked both pages at 320, 390, 768 and
+  1280 px in the isolated build. D21 and D22 unchanged.
+- Rechecked all 40 comparisons and ran 1010 on the new Q and R.
+  The aggregate output matches 1011 byte for byte. The independent
+  reconstruction agrees on every play. All six evidence files differ
+  only in row order. See `work/s170/master/` for the checks.

@@ -257,10 +257,11 @@ const items = [
         and how to check the results independently.
       </p>
       <p>
-        All 843 entries in the <a href={repositoryLink(digestList)}>digest list</a> matched on three
-        runs with 6, 3 and 4 workers. That covers the 702 queries and the 141 excerpts decoded at
-        −3% with FFmpeg 9.0.3 on x86-64 Linux. A different decoder build may change a sample and
-        occasionally a count near a threshold. We ran the six searches and the scoring once.
+        We repeated the six searches from a fresh checkout and new downloads of the same three
+        archives. All 843 entries in the <a href={repositoryLink(digestList)}>digest list</a>{" "}
+        matched, and we reproduced the counts and intervals below. The list covers 702 queries and
+        141 excerpts decoded at −3% with FFmpeg 9.0.3 on x86-64 Linux. A different decoder build may
+        change a sample and occasionally a count near a threshold.
       </p>
       <h3 id="kit-steps">From the archives to the results</h3>
       <Names />
@@ -303,8 +304,10 @@ const items = [
       <pre><code>python3 -I "$root/scripts/analysis/evidence_bundle.py" check --public B</code></pre>
       <p>
         Run this in the recipe’s working directory. <code>root</code> points to the checkout and{" "}
-        <code>B</code> is your export. All 40 comparisons should pass. We also verified that the
-        program works in an empty directory with just a copy of the bundle.
+        <code>B</code> is your export. All 40 comparisons should pass. To check the results without
+        the checkout, copy <code>evidence_bundle.py</code> and the entire <code>B</code> directory
+        into an empty folder. Leave the key behind. Then run the standalone command in{" "}
+        <a href="#kit-steps">step 4 of the kit</a>.
       </p>
       <dl class="facts">
         <div>

@@ -133,5 +133,14 @@ second-search rescues survive on the first search's evidence in the
 702 generated public queries. The [paired analysis](research/2026-12-21-public-rescues.md)
 is retrospective. See the [handoff](session-notes.md#session-169)
 for checks. Integrated `ea731a43` locally after reproducing the paired
-counts. The next check is to repeat the analysis on the fresh recipe
-outputs from session 170. Independent real short plays remain open.
+counts. Session 170 repeated the analysis on fresh recipe outputs.
+Independent real short plays remain open.
+
+## 2026-12-21, session 170, public reproduction
+
+[1020](experiments/1020-public-reproduction.md) registered the clean run.
+[1021](experiments/1021-public-reproduction-result.md) reproduced the
+702 queries and all 40 public checks. See the [audit](research/2026-12-21-public-reproduction.md)
+and [handoff](session-notes.md#session-170). The checkout remains necessary
+to generate the evidence. Integrated `30c8a6f7` locally and reproduced
+the 94/96 result from 1011. Release still waits for D21.
