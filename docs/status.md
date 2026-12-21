@@ -85,3 +85,6 @@ controlled splice. Integrated at `ac76bfb4` without changing detection.
 
 [1000](experiments/1000-version-waveform.md) registers paired searches of
 both shared development plans on isolated indexes. D5 still stops set scans.
+[1001](experiments/1001-version-results.md) lost 137 of 279 correct
+names on development renders. Stop the waveform rule. See the
+[handoff](session-notes.md#session-168) and D7 on presentation.

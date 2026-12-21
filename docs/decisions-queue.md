@@ -54,6 +54,9 @@ Confirm whether to stop statistic work and show shared passages
 instead (0294). A related version can be useful to the listener.
 [0990](research/2026-12-21-version-evidence.md) shows why even a distinctive
 transition can belong to an unindexed edit.
+[1001](research/2026-12-21-real-versions.md) lost nearly half the correct
+names when requiring waveform agreement. Keep the current tracklist
+while deciding whether to describe shared passages in detail.
 Scoring still requires explicit credit (ADR 0022). See 19 and 20.
 
 ### [8. Diagnostic code kept after a negative result](history/decisions-queue-161.md#8-diagnostic-code-kept-after-a-negative-result)
