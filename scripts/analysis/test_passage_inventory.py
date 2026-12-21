@@ -52,6 +52,28 @@ class Inventory(unittest.TestCase):
         b['query_start_seconds'] = 30
         self.assertFalse(inv.candidates([a, b], {}, set()))
 
+    def test_reloaded_doubles(self):
+        p = pair('a', 'b', coverage=.40)
+        up = inv.math.nextafter(.40, 1)
+        self.assertEqual(inv.check_measurements([p], [dict(p, coverage=up)]), {'coverage': 1})
+        for q in (dict(p, coverage=inv.math.nextafter(.40, 0)),
+                  dict(p, coverage=inv.math.nextafter(up, 1)),
+                  dict(p, query_end_seconds=inv.math.nextafter(23, 0)),
+                  dict(p, hits=29), dict(p, found='c')):
+            with self.assertRaises(ValueError):
+                inv.check_measurements([p], [q])
+        with self.assertRaises(ValueError):
+            inv.check_measurements([p, p], [p, p])
+
+    def test_invalid_reload(self):
+        p = pair('a', 'b')
+        for q in (dict(p, coverage=float('inf')), dict(p, speed=None)):
+            with self.assertRaises(ValueError):
+                inv.check_measurements([q], [q])
+        with self.assertRaises(ValueError):
+            inv.check_measurements([dict(p, query_end_seconds=3)],
+                                   [dict(p, query_end_seconds=inv.math.nextafter(3, 4))])
+
     def test_inventory(self):
         a, b, c, d, e, f, g, h = ['second-library/' + x for x in 'abcdefgh']
         rows = [pair(a, b), pair(b, c, 8, .4), pair(d, e), pair(e, d, hits=29),

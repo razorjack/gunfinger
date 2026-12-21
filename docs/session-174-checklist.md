@@ -26,3 +26,11 @@ Registration review led to the cross-tabulation of both screens, a
 namespace check across all members, separate alias losses, missing-time
 handling, a synthetic inventory and a revision check. All 11 synthetic
 tests pass. Import and help perform no data reads.
+
+The initial registration `fb05667adb36e0733910e47170d63763d9589363`
+stopped on the measurement comparison (`$S/run.log`, exit 1).
+[1051](experiments/1051-passage-measurements.md) records the diagnostic
+and amendment before candidate counts. Preserve both registrations.
+The amendment review added checks for invalid coverage and speed even
+when equal, a validity transition test and a clean amendment check.
+All 13 synthetic tests pass.

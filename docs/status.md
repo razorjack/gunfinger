@@ -183,3 +183,6 @@ the rendered tables and figures. D1 and D21–22 stand.
 saved metadata to distinguish unused pairs from independent families.
 [Checks and commands](session-174-checklist.md). Both shared validation
 halves remain reserved.
+The first run stopped before counting. [1051](experiments/1051-passage-measurements.md)
+checks adjacent floating-point values for identical cutoff decisions
+before repeating the inventory.

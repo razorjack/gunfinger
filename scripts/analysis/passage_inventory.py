@@ -168,6 +168,7 @@ def span(p, clocks):
 
 
 BOTH = ('query', 'found')
+DURATIONS = (10, 15, 20, 25, 30, 31.2, 35)
 
 
 def links(maps, of):
@@ -240,10 +241,39 @@ def signature(p):
             *(time(f'{side}_{key}_seconds') for side in BOTH for key in ('start', 'end')))
 
 
+def check_measurements(raw, wide):
+    by_key = {(p['query'], p['found']): p for p in raw}
+    require(len(by_key) == len(raw) == len(wide), 'repeated or missing raw direction')
+    changes = Counter()
+    for clustered in wide:
+        source = by_key.pop((clustered['query'], clustered['found']), None)
+        require(source is not None and source['hits'] == clustered['hits'], '0295 direction or hits')
+        require(all(type(v) in (float, int) and math.isfinite(v)
+                    for row in (source, clustered) for v in (row['coverage'], row['speed'])),
+                'invalid coverage or speed')
+        # 0295 reloaded and serialized the pairs. Permit adjacent doubles only
+        # when both representations give exactly the same eligibility decisions.
+        for key, x, y in zip(('coverage', 'speed', 'q_start', 'q_end', 'f_start', 'f_end'),
+                             signature(source)[3:], signature(clustered)[3:], strict=True):
+            if x != y:
+                require(x is not None and y is not None and math.isfinite(x) and math.isfinite(y)
+                        and math.nextafter(x, y) == y, '0295 measurements disagree')
+                changes[key] += 1
+        for threshold in (.20, .40, .80):
+            require((source['coverage'] >= threshold) == (clustered['coverage'] >= threshold),
+                    '0295 coverage crosses a threshold')
+        for clocks in (BOTH, ['query'], ['found']):
+            left, right = span(source, clocks), span(clustered, clocks)
+            require((left is None) == (right is None), '0295 validity changed')
+            if left is not None:
+                require(all((left >= t) == (right >= t) for t in DURATIONS),
+                        '0295 duration crosses a threshold')
+    return dict(changes)
+
+
 def inventory(raw, maps, of, stages, kinds):
     wide = maps[-1]['pairs']
-    require(Counter(map(signature, raw)) == Counter(map(signature, wide)),
-            '0295 measurements disagree')
+    changes = check_measurements(raw, wide)
     require(all(p['coverage'] >= .20 and p['same_recording'] == (p['coverage'] >= .80)
                 for p in raw), 'unexpected raw coverage')
     graphs = links(maps, of)
@@ -251,7 +281,7 @@ def inventory(raw, maps, of, stages, kinds):
     latest = stages['relatives']
     ids = set(graph.parent) | set(of.values()) | latest
     cross = [p for p in raw if len(set(ends(p, of))) == 2]
-    control = {'rows': len(raw), 'within': len(raw) - len(cross), 'cross': len(cross),
+    control = {'adjacent': changes, 'rows': len(raw), 'within': len(raw) - len(cross), 'cross': len(cross),
                'cross_same': sum(p['same_recording'] for p in cross),
                'missing': sum(span(p, BOTH) is None for p in cross)}
     measured_edges = {frozenset(ends(p, of)) for p in wide if measured(p)
@@ -295,7 +325,7 @@ def inventory(raw, maps, of, stages, kinds):
         for label, affected in [('namespace', outside), ('alias', aliases), ('both', outside & aliases)]
     }
     control.update(alias_clusters=len(collisions), outside_namespace=len(unknown - latest))
-    for seconds in (10, 15, 20, 25, 30, 31.2, 35):
+    for seconds in DURATIONS:
         rows = candidates(cross, of, blocked, seconds)
         strong = candidates(cross, of, blocked, seconds, floor=30)
         directions = {(p['query'], p['found']) for p in strong}
@@ -316,7 +346,8 @@ def main():
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     check_registration(OUT / 'REGISTERED', head)
     subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'scripts/analysis/passage_inventory.py',
-                    'scripts/analysis/query_ledger.py', 'docs/experiments/1050-passage-inventory.md'],
+                    'scripts/analysis/query_ledger.py', 'docs/experiments/1050-passage-inventory.md',
+                    'docs/experiments/1051-passage-measurements.md'],
                    check=True)
     maps = [read(name) for name in (SMALL, LARGE, WIDE)]
     of, members = cluster_map(maps)
