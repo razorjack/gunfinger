@@ -1,8 +1,10 @@
 # Repeat the short-play test on UnmixDB
 
-Of 239 misses, how many pass when the windows move? Repeat the
-registered comparisons (0850–0852), then check the later paired
-replays (1011 and 1031) on the same saved hits.
+The [window study](/research/short-plays-and-window-placement/) <span class="draft-mark">Draft</span>
+compares two searches with a recount on the first search’s hits.
+The tested route uses local archives and runs 34 checks. Keep the
+output directory for the [later check](#can-the-original-entries-suffice).
+The [kit](/material/#kit) runs a separate 40 checks on the original scores.
 
 ## What the test asks
 
@@ -30,6 +32,15 @@ Put the three original ZIPs listed under Data in one directory, here
 python3 -I scripts/analysis/reproduce_public.py --archives-dir work/archives --out work/repeat --jobs 4
 ```
 
+We tested the local-archive command offline on x86-64 Linux at
+`1ac543198ef0ff9f8cbca2de1158e7aa8ca2802a` with Rust 1.99.1,
+Python 3.15.3 and FFmpeg 9.0.3. Revision
+`40539314cd1ad8ebfd4edcaa38b4edc402f6c590` added the Python 3.11
+minimum check. These identify local revisions. We still need to verify
+a complete public checkout, including the locked workspace, embedded
+resources, analysis scripts and digest list. We have not tested the
+whole run on macOS or with the runner’s download option.
+
 With local ZIPs the script never contacts Zenodo. Cargo may need to
 download locked dependencies. To prepare for a disconnected run, install
 the tools and run `cargo fetch --locked --target "$(rustc --print host-tuple)"`
@@ -49,7 +60,7 @@ both overlap rules and runs both paired analyses below. It prints the
 counts and 95% intervals. On success, `work/repeat/summary.json` records
 observed and expected aggregates. Look for 463, 559 and 563 of 702,
 zero names on 702 omitted controls, and 165 possible placements among
-239 misses. Table 1 splits the misses into 94, 2, 6 and 137. Of the 96
+239 misses. The study’s first table splits the misses into 94, 2, 6 and 137. Of the 96
 second-search rescues, 94 pass the in-label test and 48 the strict test.
 
 On failure, check the named stage, `versions.json` and, from the build
@@ -209,6 +220,8 @@ each out of 117.
 | Three windows (L), 240 | 463 | 53 / 20 | 103 / 67 | 114 / 106 |
 | Search twice (L+S), 240 | 559 | 90 / 36 | 107 / 103 | 114 / 109 |
 | Shifted (L2r), 240 | 563 | 91 / 37 | 108 / 104 | 114 / 109 |
+| Two windows (W2), 240 | 629 | 102 / 90 | 108 / 106 | 114 / 109 |
+| Overlap (V3), 240 | 630 | 102 / 90 | 109 / 106 | 114 / 109 |
 | Overlap (V3), 200 | 647 | 106 / 97 | 109 / 107 | 115 / 113 |
 | Two windows (W2), 187 | 650 | 106 / 99 | 109 / 107 | 116 / 113 |
 | Gridless (Z20), 114 | 672 | 112 / 107 | 112 / 112 | 116 / 113 |
@@ -233,6 +246,7 @@ them independently, continue at step 3 of the public kit in
 These retrospective checks are separate from the kit. The clean repeat
 of the searches used `f2cc8d38` with FFmpeg `9.0.3`. Use a checkout
 with both replay scripts, such as `1cd2acac`, for the complete recipe.
+For the later check below use the runner instead of the manual route.
 The scripts require the exact design and digest list. Keep the outputs
 local. In the directory containing `Q`, `R` and `score.json`, run
 
@@ -250,13 +264,36 @@ counted in-label entry must survive. Both overlap scores agree.
 To compare runs, sort each evidence file by line before comparing it.
 New kit keys change anonymised identifiers even when the scores agree.
 
+## Can the original entries suffice?
+
+We ran this additional retrospective check at
+`ddaed4f2a942b016940b858a233436bec289f4d8` on the saved local-archive
+run. Start in the checkout root with that script and its imports.
+Use the complete runner directory, including `summary.json` and
+`versions.json`. The manual steps alone do not produce those files.
+
+```sh
+python3 -IB scripts/analysis/hit_sufficiency.py public work/repeat > work/sufficiency.json
+```
+
+The check requires the recorded `score.json` SHA-256
+`4ea469580ee6fa51c1bb62ea9c04dd59eac5f4e2fc74004cf90ba4fd74d52c56`.
+It checks both scores through merged events on the original in-play
+entries, now allowing losses. Expect 94 successes, including 46 with
+losses. It also checks the paired two-window and pooled decisions.
+At 240 hits both find 629 plays and pooling alone finds one more.
+The original scorer’s `score.json` includes further diagnostics, among
+them four pooled windows, whole-second starts and the continuous
+placement fractions. Keep these outputs local.
+
 ## Threshold transfer on UnmixDB's own mixes
 
-This separate test needs its own inputs. The 702 queries above do
+The [engine comparison](/research/comparing-fingerprints/) <span class="draft-mark">Draft</span>
+uses a separate test. This is a rescoring command for readers with its inputs. The 702 queries above do
 not produce them. Experiment 0853 used the saved reports for 1,212
-open mixes from session 128 (`docs/research/2026-12-06-unmixdb-reproduction.md`).
-Here `W` stands for that run directory and `SILENT` for its silence
-input. The thresholds came from experiment 0741.
+open mixes from experiment 0705 (`docs/research/2026-12-06-unmixdb-reproduction.md`).
+Set `tools` to the absolute path of `scripts/analysis`. Here `W` stands for that run directory and `SILENT` for its silence
+input. Replace both placeholders with the actual paths. The thresholds came from experiment 0741.
 
 ```sh
 python3 -I "$tools/unmixdb_transfer.py" W/truth/truth.json transfer.json \

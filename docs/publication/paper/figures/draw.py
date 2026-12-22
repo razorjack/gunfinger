@@ -1,58 +1,49 @@
-"""Draw the paper's figures as SVG.
+"""Draw both paper figures with the standard library.
 
-Uses matplotlib 3.11.2 on Python 3.15.3, installed in a virtual
-environment outside the repository (work/s154/venv in the main checkout):
-
-    python3 -m venv work/s154/venv && work/s154/venv/bin/pip install matplotlib==3.11.2
-    work/s154/venv/bin/python docs/publication/paper/figures/draw.py \
-        --bundle-check /path/to/work/s152/check.json
-
-Inputs: docs/experiments/data/0794-window-rules-figure.json (fresh panel,
-plays found by onset), docs/experiments/data/0851-unmixdb-window-plays.json
-(public plays), and the JSON output of `evidence_bundle.py check` on the
-bundle work/release/2026-12-20-b/ (0931), which holds the recomputed
-strongest unresolved file without a name link on the fresh absent arm.
-Figure 2's values are written to figure-2-points.json beside the SVG so
-that the figure can be checked without the bundle.
+Pass --bundle-check path/to/check.txt (or check.json) from the 0931 bundle
+check. Figure 2 combines its recomputed strongest candidates with the
+committed play counts. The website reads the same counts and points.
 """
 
 import argparse
 import json
 import pathlib
+import re
 from collections import defaultdict
-
-import matplotlib
-
-matplotlib.use("svg")
-import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 FRESH = REPO / "docs/experiments/data/0794-window-rules-figure.json"
 PUBLIC = REPO / "docs/experiments/data/0851-unmixdb-window-plays.json"
 
-# Okabe-Ito colours; each rule also has its own line style and marker so
-# that the curves stay apart in grey.
 RULES = [
-    ("L@240", "L@240", "three-window, 240", "#000000", "-", "o"),
-    ("L+S@240", "L+S@240", "second search, 240", "#E69F00", "--", "s"),
-    ("L2r@240", "L2r@240", "shifted decision, 240", "#0072B2", ":", "^"),
-    ("V3@200", "V3@200", "overlapping-window, 200", "#009E73", "-.", "D"),
+    ("L@240", "three-window, 240", "#222", "circle"),
+    ("L+S@240", "second search, 240", "#ac5600", "square"),
+    ("L2r@240", "shifted decision, 240", "#0066a1", "triangle"),
+    ("V3@200", "overlapping-window, 200", "#007354", "diamond"),
 ]
 
-plt.rcParams.update({
-    "font.family": "DejaVu Sans",
-    "font.size": 8,
-    "axes.titlesize": 8,
-    "axes.labelsize": 8,
-    "legend.fontsize": 7,
-    "xtick.labelsize": 7,
-    "ytick.labelsize": 7,
-    "svg.fonttype": "none",
-    "svg.hashsalt": "gunfinger-s154",
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-})
+
+def canvas(title, description, height):
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{height}" '
+            f'viewBox="0 0 1000 {height}" font-family="sans-serif" font-size="16" fill="#222">',
+            f'<title>{title}</title><desc>{description}</desc>',
+            '<rect width="100%" height="100%" fill="white"/>']
+
+
+def label(x, y, text, anchor="start"):
+    return f'<text x="{x}" y="{y}" text-anchor="{anchor}">{text}</text>'
+
+
+def marker(x, y, colour, shape, title):
+    symbols = {
+        "circle": '<circle r="4"/>',
+        "square": '<rect x="-4" y="-4" width="8" height="8"/>',
+        "triangle": '<path d="M0 -5 L4.5 4 H-4.5Z"/>',
+        "diamond": '<path d="M0 -5 L5 0 L0 5 L-5 0Z"/>',
+    }
+    return (f'<g transform="translate({x:.2f} {y:.2f})" fill="{colour}">'
+            f'<title>{title}</title>{symbols[shape]}</g>')
 
 
 def fresh_by_onset(rows, rule, seconds):
@@ -78,38 +69,43 @@ def public_by_phase(plays, rule, seconds):
     return xs, [found[x] / count[x] for x in xs], [count[x] for x in xs]
 
 
-def figure_1(out, view=None):
+def figure_1(out):
     fresh = json.loads(FRESH.read_text())["fresh"]["rows"]
     public = json.loads(PUBLIC.read_text())["plays"]
-    fig, axes = plt.subplots(2, 2, figsize=(6.8, 4.7), sharex=True, sharey=True)
+    svg = canvas("Share of plays found by start time",
+                 "Symbols for four rules are spaced within each one-second bin. "
+                 "The dashed divider marks five seconds.", 690)
+    for i, (_, name, colour, shape) in enumerate(RULES):
+        svg.extend([marker(25 + i * 235, 26, colour, shape, name), label(38 + i * 235, 31, name)])
     counts = {}
     for row, seconds in enumerate((15, 20)):
-        for col, (title, getter) in enumerate((
-            ("Private collection, new recordings", lambda r, s: fresh_by_onset(fresh, r, float(s))),
-            ("Public (UnmixDB open half)", lambda r, s: public_by_phase(public, r, s)),
+        for col, (title, getter, data) in enumerate((
+            ("Private", fresh_by_onset, fresh), ("Public", public_by_phase, public)
         )):
-            ax = axes[row][col]
-            for fresh_key, public_key, label, colour, style, marker in RULES:
-                key = fresh_key if col == 0 else public_key
-                xs, ys, ns = getter(key, seconds)
-                counts[(col, seconds)] = (min(ns), max(ns))
-                ax.plot(xs, ys, color=colour, linestyle=style, marker=marker,
-                        markersize=3.5, linewidth=1.3, label=label)
-            ax.set_ylim(-0.03, 1.03)
-            ax.set_xticks(range(10))
-            ax.grid(axis="y", color="#cccccc", linewidth=0.5)
-            lo, hi = counts[(col, seconds)]
-            ax.set_title(f"{title}: {seconds} s plays\n({lo}-{hi} plays per second of phase)")
-            if col == 0:
-                ax.set_ylabel("share of plays found")
-            if row == 1:
-                ax.set_xlabel("play start within the first grid's 10 s window (1 s bins)")
-    handles, names = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, names, loc="lower center", ncol=4, frameon=False)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
-    fig.savefig(out, metadata={"Date": None})
-    if view:
-        fig.savefig(pathlib.Path(view) / (out.stem + ".png"), dpi=200)
+            left, bottom = 54 + 490 * col, 290 + 300 * row
+            for tick in range(6):
+                y = bottom - tick * 38
+                svg.append(label(left - 10, y + 5, f"{tick / 5:.1f}", "end"))
+                svg.append(f'<path d="M{left} {y}h430" stroke="#ddd"/>')
+            svg.append(f'<path d="M{left + 215} {bottom}v-190" stroke="#666" stroke-dasharray="4 4"/>')
+            for second in range(10):
+                svg.append(label(left + (second + 0.5) * 43, bottom + 24, second, "middle"))
+            for index, (key, name, colour, shape) in enumerate(RULES):
+                xs, ys, ns = getter(data, key, seconds)
+                assert xs == list(range(10))
+                if index == 0:
+                    denominators = ns
+                    counts[col, seconds] = min(ns), max(ns)
+                    svg.append(label(left, bottom - 215,
+                                     f"{title}, {seconds} s plays · {min(ns)}-{max(ns)} per bin"))
+                assert ns == denominators
+                for second, share, total in zip(xs, ys, ns, strict=True):
+                    x = left + (second + (index + 0.5) / 4) * 43
+                    y = bottom - 190 * share
+                    note = f"{name}, [{second}, {second + 1}) s, {round(share * total)} of {total}"
+                    svg.append(marker(x, y, colour, shape, note))
+    svg.append(label(500, 654, "Share found by start phase in one-second bins (labels give lower bounds)", "middle"))
+    out.write_text("\n".join([*svg, "</svg>", ""]))
     return counts
 
 
@@ -131,18 +127,37 @@ FIG2 = [
 ]
 
 
-def figure_2(out, bundle_check, points_out, view=None):
+def bundle_table(path):
+    report = pathlib.Path(path).read_text()
+    if report.lstrip().startswith("{"):
+        return json.loads(report)["0794"]["table"]
+    table = defaultdict(dict)
+    for line in report.splitlines():
+        match = re.match(r"ok\s+0794 (\S+ \d+) (plays |absent \(d\) pairs;).*?, recomputed (.*)$", line)
+        if not match:
+            continue
+        key, field, raw = match.groups()
+        values = json.loads(raw)
+        if field.startswith("plays"):
+            table[key]["cells"] = {"brief": values[0]}
+        else:
+            table[key]["strongest d2 absent"] = values[1]
+            table[key]["margin"] = values[2]
+    return table
+
+
+def figure_2(out, bundle_check, points_out):
     rows = json.loads(FRESH.read_text())["fresh"]["rows"]
-    table = json.loads(pathlib.Path(bundle_check).read_text())["0794"]["table"]
+    table = bundle_table(bundle_check)
     points = []
-    for label, rule, bundle_key, threshold in FIG2:
+    for name, rule, bundle_key, threshold in FIG2:
         plays = sum(r["found"] for r in rows
                     if r["rule"] == rule and 11.0 <= r["seconds"] <= 25.0)
         strongest = table[bundle_key]["strongest d2 absent"]
         if bundle_key.replace(" ", "@") == rule:
             assert table[bundle_key]["cells"]["brief"] == plays, (rule, plays)
             assert table[bundle_key]["margin"] == threshold - strongest
-        points.append({"rule": label, "data_key": rule, "plays_found_of_4000": plays,
+        points.append({"rule": name, "data_key": rule, "plays_found_of_4000": plays,
                        "strongest_unresolved_without_name_link": strongest,
                        "threshold": threshold, "margin": threshold - strongest})
     pathlib.Path(points_out).write_text(json.dumps({
@@ -155,60 +170,33 @@ def figure_2(out, bundle_check, points_out, view=None):
                  "strongest file under the same count at the matched threshold.",
         "points": points}, indent=1) + "\n")
 
-    fig, ax = plt.subplots(figsize=(6.8, 3.9))
-    ax.axhline(0, color="#555555", linewidth=0.8)
-    ax.axhspan(-70, 0, color="#eeeeee", zorder=0)
-    ax.text(2350, -64, "0 or below: that candidate is named",
-            fontsize=7, color="#333333", va="bottom")
-    # Points that nearly coincide share one label.
-    labels = {
-        "three-window, 240": ("three-window, 240", (6, 4)),
-        "second search, 240": ("second search, 240;\nshifted decision, 240", (8, -4)),
-        "two-window, 240": ("two-window, 240", (-78, 3)),
-        "overlapping-window, 240": ("overlapping-window, 240", (-114, -6)),
-        "shifted decision, 198": ("shifted decision, 198", (6, 4)),
-        "three-window, 187": ("three-window, 187;\nspan, 187", (8, -6)),
-        "supported-seconds, 187": ("supported-seconds, 187", (6, 4)),
-        "overlapping-window, 200": ("overlapping-window, 200", (-118, -2)),
-        "two-window, 187": ("two-window, 187", (6, -10)),
-        "gridless, 114": ("gridless, 114", (-64, -3)),
-    }
-    for p in points:
-        at240 = p["threshold"] == 240
-        ax.plot(p["plays_found_of_4000"], p["margin"],
-                marker="o" if at240 else "s", markersize=5,
-                markerfacecolor="white" if at240 else "#0072B2",
-                markeredgecolor="#0072B2" if not at240 else "#000000",
-                linestyle="none")
-        if p["rule"] in labels:
-            text, (dx, dy) = labels[p["rule"]]
-            ax.annotate(text, (p["plays_found_of_4000"], p["margin"]), xytext=(dx, dy),
-                        textcoords="offset points", fontsize=6.5, va="center")
-    ax.plot([], [], marker="o", markerfacecolor="white", markeredgecolor="#000000",
-            linestyle="none", label="default threshold, 240 hits")
-    ax.plot([], [], marker="s", color="#0072B2", linestyle="none",
-            label="threshold chosen under the ceiling of 108 related queries")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False)
-    ax.set_xlim(2300, 4000)
-    ax.set_ylim(-70, 60)
-    ax.set_xlabel("plays of 11-25 s found, of 4,000 (400 new recordings)")
-    ax.set_ylabel("margin over the strongest\nunresolved candidate without\na file-name link (hits)")
-    ax.grid(color="#dddddd", linewidth=0.5)
-    fig.tight_layout()
-    fig.savefig(out, metadata={"Date": None})
-    if view:
-        fig.savefig(pathlib.Path(view) / (out.stem + ".png"), dpi=200)
+    svg = canvas("Plays found and margin in hits",
+                 "At zero or below, the strongest unresolved candidate without a name link passes.", 565)
+    svg.extend([label(32, 38, "Rule, threshold"), label(410, 38, "Found of 4,000", "end"),
+                label(670, 38, "Margin from zero (hits)", "middle")])
+    for index, point in enumerate(points):
+        y = 75 + 37 * index
+        margin = point["margin"]
+        length = abs(margin) * 3.8
+        x = 670 if margin >= 0 else 670 - length
+        colour = "#0066a1" if margin >= 0 else "#ac5600"
+        svg.extend([label(32, y, point["rule"]),
+                    label(410, y, f"{point['plays_found_of_4000']:,}", "end"),
+                    f'<rect x="{x:.2f}" y="{y - 14}" width="{length:.2f}" height="16" fill="{colour}"/>',
+                    label(956, y, f"{margin:+d}", "end")])
+    svg.extend(['<path d="M670 50v440" stroke="#222"/>',
+                label(32, 531, "At zero or below, the strongest unresolved candidate without a name link passes.")])
+    out.write_text("\n".join([*svg, "</svg>", ""]))
     return points
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--bundle-check", required=True)
-    ap.add_argument("--view", help="directory for PNG copies to look at (not committed)")
     args = ap.parse_args()
-    counts = figure_1(HERE / "figure-1-phase.svg", args.view)
+    counts = figure_1(HERE / "figure-1-phase.svg")
     points = figure_2(HERE / "figure-2-risk.svg", args.bundle_check,
-                      HERE / "figure-2-points.json", args.view)
+                      HERE / "figure-2-points.json")
     print(json.dumps({str(k): v for k, v in counts.items()}))
     for p in points:
         print(p["rule"], p["plays_found_of_4000"], p["margin"])

@@ -29,6 +29,7 @@ Numbers can be missing and merges can arrive out of order.
 - [174](#session-174), 2026-12-21, shared-passage inventory, `s174-shared-passage-feasibility`.
 - [176](#session-176), 2026-12-21, public window command, `s176-public-paper-reproduction`.
 - [177](#session-177), 2026-12-22, previously counted entries and pooling, `s177-hit-sufficiency`.
+- [178](#session-178), 2026-12-22, fifth website draft and engine article, `s178-fifth-draft`.
 
 ## Session 161
 
@@ -567,3 +568,39 @@ and [audit](research/2026-12-21-shared-passage-feasibility.md).
   paired totals and duration and join tables against both saved
   aggregates, and verified the new links. See `work/s177/master/`.
   No new searches or baseline changes.
+
+## Session 178
+
+2026-12-22, `s178-fifth-draft` from local master `9067ab85`.
+[Brief](brief-178.md), [commands and checks](session-178-checklist.md),
+[claims](publication/paper/claims.md), [audit](publication/paper/check.md)
+and [primary texts](publication/paper/prior-work.md).
+
+- The [fifth website draft](publication/paper/draft.md) leads with
+  the paired result from 1011. It separates selection, strict retention
+  (1031) and sufficiency with losses (1071), then compares two windows
+  with pooling at equal and unequal thresholds (1072). The revised
+  error tables distinguish historical and replayed settings (1042).
+  [Methods](publication/paper/methods.md) cover candidate selection.
+- [Engine comparison](publication/paper/engines.md) is a separate
+  draft at `/research/comparing-fingerprints/`. Kept existing URLs
+  and revised the companion, questions, plots and research listings.
+  The [recipe](publication/unmixdb-window-test.md) distinguishes the
+  34 runner checks, subsequent replay and separate kit’s 40 checks.
+- Two independent read-only Sol high reviews before commit. The first
+  corrected calibration eligibility, unresolved names, minimum counts
+  and linkage, and prompted checker regressions. The second corrected
+  the registered population for 469/476 (all 5,600 plays), fixed audio
+  versus fixed evidence, phase labels and two ambiguous denominators.
+  The 4,000 shorter plays remain the primary comparison with pooling.
+- Scoped checks passed. Both papers matched 716 numerical tokens.
+  Four checker tests, Node 24 checks including four unit tests,
+  11 built pages and 17 browser checks. Inspected both themes at
+  390 and 1280 px, including the measured example. Compared tables,
+  plotted coordinates and recipe commands with sources. Logs and
+  captures in the main checkout’s `work/s178/`, including `screens/`.
+- No new experiments, searches, Rust suite, changes to detection,
+  stores, release settings or decisions. D1, D5–7 and D21–22 stand.
+  The three UnmixDB files remain withheld. Verify any public checkout
+  before release. Effects on independently timed live plays remain
+  unknown. Master handles integration.

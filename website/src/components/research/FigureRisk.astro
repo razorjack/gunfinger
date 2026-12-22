@@ -4,7 +4,6 @@
 import { repositoryLink } from "../../lib/markdown.ts";
 import { figureSources, riskPoints } from "../../lib/research-figures.ts";
 import FigureFrame from "./FigureFrame.astro";
-import Marker from "./Marker.astro";
 
 interface Props {
   caption: string;
@@ -12,74 +11,9 @@ interface Props {
 const { caption } = Astro.props;
 const points = riskPoints();
 
-const width = 640;
-const height = 334;
-const plot = { left: 34, right: 620, top: 8, bottom: 310 };
-const domain = { x: [2300, 4000], y: [-70, 60] } as const;
-const x = (plays: number) =>
-  plot.left + ((plays - domain.x[0]) / (domain.x[1] - domain.x[0])) * (plot.right - plot.left);
-const y = (margin: number) =>
-  plot.bottom - ((margin - domain.y[0]) / (domain.y[1] - domain.y[0])) * (plot.bottom - plot.top);
-const n = (value: number) => value.toFixed(2);
-const xTicks = [2400, 2600, 2800, 3000, 3200, 3400, 3600, 3800, 4000];
-const yTicks = [-60, -40, -20, 0, 20, 40, 60];
-
-// As in the script, points that nearly coincide share one label. Offsets are in the plot's units.
-type Label = { lines: string[]; anchor: "start" | "end"; dx: number; dy: number };
-const labels: Record<string, Label> = {
-  "three-window, 240": { lines: ["three-window, 240"], anchor: "start", dx: 10, dy: -7 },
-  "second search, 240": {
-    lines: ["second search, 240;", "shifted decision, 240"],
-    anchor: "start",
-    dx: 12,
-    dy: 2,
-  },
-  "two-window, 240": { lines: ["two-window, 240"], anchor: "end", dx: -10, dy: -7 },
-  "overlapping-window, 240": {
-    lines: ["overlapping-window, 240"],
-    anchor: "end",
-    dx: -10,
-    dy: 13,
-  },
-  "shifted decision, 198": { lines: ["shifted decision, 198"], anchor: "start", dx: 10, dy: -7 },
-  "three-window, 187": {
-    lines: ["three-window, 187;", "span, 187"],
-    anchor: "start",
-    dx: -14,
-    dy: 21,
-  },
-  "supported-seconds, 187": {
-    lines: ["supported-seconds, 187"],
-    anchor: "start",
-    dx: 10,
-    dy: -7,
-  },
-  "overlapping-window, 200": {
-    lines: ["overlapping-window, 200"],
-    anchor: "end",
-    dx: -10,
-    dy: 2,
-  },
-  "two-window, 187": { lines: ["two-window, 187"], anchor: "end", dx: 8, dy: 22 },
-  "gridless, 114": { lines: ["gridless, 114"], anchor: "end", dx: -10, dy: 4 },
-};
-const labelled = new Set(Object.values(labels).flatMap((label) => label.lines));
-for (const point of points) {
-  if (![...labelled].some((line) => line.replace(/;$/, "") === point.rule)) {
-    throw new Error(`Figure 2: the point "${point.rule}" has no label`);
-  }
-}
-
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
 const thousands = (value: number) => value.toLocaleString("en-US");
-const legend = [
-  { hollow: true, shape: "circle", text: "default threshold, 240 hits" },
-  {
-    hollow: false,
-    shape: "square",
-    text: "threshold chosen under the ceiling of 108 related queries",
-  },
-] as const;
+const maxMargin = Math.max(...points.map((point) => Math.abs(point.margin)));
 const sources = [figureSources.points, figureSources.fresh].map((path) => ({
   path,
   href: repositoryLink(path),
@@ -87,105 +21,31 @@ const sources = [figureSources.points, figureSources.fresh].map((path) => ({
 ---
 
 <FigureFrame id="figure-2" caption={caption} sources={sources}>
-  <ul class="rfig-legend" slot="legend" aria-label="The thresholds">
-    {legend.map((entry) => (
-      <li>
-        <svg
-          class={entry.hollow ? "default" : "matched"}
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
-          aria-hidden="true"
-        >
-          <Marker shape={entry.shape} x={7} y={7} r={4.6} hollow={entry.hollow} />
-        </svg>
-        {entry.text}
-      </li>
-    ))}
-  </ul>
-
   <div class="plot">
-    <p class="axis">
-      margin over the strongest unresolved candidate without a file-name link (hits)
-    </p>
-    <p class="axis hint">Scroll sideways to see all rules →</p>
-    <div
-      class="scroll"
-      tabindex="0"
-      role="group"
-      aria-label="Figure 2. Scroll horizontally for all rules."
-    >
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        role="img"
-        aria-label="Moving right means more of 4,000 plays found. Moving up means more hits between the strongest unresolved candidate without a file-name link and the decision threshold. At zero or below the rule names that candidate. Expand the table for exact values."
-      >
-        <rect
-          class="named"
-          x={plot.left}
-          y={n(y(0))}
-          width={plot.right - plot.left}
-          height={n(plot.bottom - y(0))}
-        />
-        {yTicks.map((tick) => (
-          <>
-            <line
-              class={tick === 0 ? "zero" : "rfig-grid"}
-              x1={plot.left}
-              x2={plot.right}
-              y1={n(y(tick))}
-              y2={n(y(tick))}
-            />
-            <text x={plot.left - 7} y={n(y(tick) + 4.2)} font-size="12" text-anchor="end">
-              {tick}
-            </text>
-          </>
-        ))}
-        {xTicks.map((tick) => (
-          <>
-            <line
-              class="rfig-grid"
-              x1={n(x(tick))}
-              x2={n(x(tick))}
-              y1={plot.top}
-              y2={plot.bottom}
-            />
-            <text x={n(x(tick))} y={plot.bottom + 19} font-size="12" text-anchor="middle">
-              {tick}
-            </text>
-          </>
-        ))}
-        <line class="rfig-axis" x1={plot.left} x2={plot.right} y1={plot.bottom} y2={plot.bottom} />
-        <text x={plot.left + 10} y={plot.bottom - 10} font-size="12">
-          0 or below: that candidate is named
-        </text>
-        {points.map((point) => {
-          const label = labels[point.rule];
-          const hollow = point.threshold === 240;
-          const px = x(point.plays_found_of_4000);
-          const py = y(point.margin);
-          return (
-            <g class={hollow ? "default" : "matched"}>
-              <title>
-                  {point.rule}: {thousands(point.plays_found_of_4000)} plays found, margin{" "}
-                  {signed(point.margin)} hits
-                </title>
-              <Marker shape={hollow ? "circle" : "square"} x={px} y={py} r={4.6} hollow={hollow} />
-              {label && (
-                <text class="label" font-size="12" text-anchor={label.anchor}>
-                  {label.lines.map((line, index) => (
-                    <tspan x={n(px + label.dx)} y={n(py + label.dy + index * 14)}>
-                      {line}
-                    </tspan>
-                  ))}
-                </text>
-              )}
-            </g>
-          );
-        })}
-      </svg>
+    <div class="row heading">
+      <span>Rule, hits</span>
+      <span>Found of 4,000</span>
+      <span>Margin from zero (hits)</span>
     </div>
-    <p class="axis across">plays of 11-25 s found, of 4,000 (400 new recordings)</p>
+    {points.map((point) => (
+      <div class="row">
+        <span>{point.rule}</span>
+        <span class="found">{thousands(point.plays_found_of_4000)}</span>
+        <span class="margin">
+          <span class="track" aria-hidden="true">
+            <span
+              class:list={["bar", { negative: point.margin < 0 }]}
+              style={{ width: `${(50 * Math.abs(point.margin)) / maxMargin}%` }}
+            ></span>
+          </span>
+          <span>{signed(point.margin)}</span>
+        </span>
+      </div>
+    ))}
+    <p>
+      Bars start at zero. At zero or below, the rule names the strongest unresolved candidate
+      without a name link.
+    </p>
   </div>
 
   <div
@@ -220,49 +80,74 @@ const sources = [figureSources.points, figureSources.fresh].map((path) => ({
 
 <style>
   .plot {
-    container-type: inline-size;
+    font-size: 0.84em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+  .row {
     display: grid;
-    gap: 4px;
-    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) 5ch minmax(0, 1fr);
+    gap: clamp(6px, 3cqi, 24px);
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-block: 0.45em;
+    overflow-wrap: anywhere;
   }
-  .axis {
-    color: var(--muted-foreground);
-    font-size: 0.76em;
-    line-height: 1.3;
-  }
-  .across {
-    text-align: center;
-  }
-  @container (min-width: 580px) {
-    .hint {
-      display: none;
+  @container (min-width: 510px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) 13ch minmax(0, 1.25fr);
     }
   }
-  .scroll {
-    overflow-x: auto;
+  .heading {
+    font-weight: 600;
+    align-items: end;
+    padding-top: 0;
   }
-  .scroll svg {
-    width: 100%;
-    min-width: 580px;
-    height: auto;
+  .heading span:nth-child(2),
+  .found,
+  .margin {
+    text-align: right;
   }
-  .named {
-    fill: var(--sunken);
+  .margin {
+    display: grid;
+    grid-template-columns: 1fr 3.5ch;
+    align-items: center;
+    gap: 4px;
   }
-  .zero {
-    stroke: var(--axis);
-    stroke-width: 1.2;
+  .track {
+    position: relative;
+    height: 1.3em;
+    background: var(--sunken);
   }
-  .default {
-    color: var(--foreground);
+  .track::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-left: 1px solid var(--foreground);
   }
-  .matched {
-    color: var(--track);
+  .bar {
+    position: absolute;
+    inset: 20% auto 20% 50%;
+    background: var(--track);
   }
-  .rfig-legend svg {
-    overflow: visible;
+  .bar::after {
+    content: "";
+    position: absolute;
+    inset: -2px -1px -2px auto;
+    width: 2px;
+    background: inherit;
   }
-  svg text.label {
-    fill: var(--foreground);
+  .negative::after {
+    left: -1px;
+    right: auto;
+  }
+  .negative {
+    left: auto;
+    right: 50%;
+    background: var(--mix);
+  }
+  .plot p {
+    margin-top: 0.8em;
+    color: var(--muted-foreground);
   }
 </style>

@@ -13,29 +13,30 @@ import {
 import { sitePages } from "../../../lib/research-pages.ts";
 
 const paper = article("short-plays-and-window-placement");
+const engines = article("comparing-fingerprints");
 const { title, body } = splitTitle(stripComments(readRepositoryFile(openQuestions.source)));
 const { parts } = await renderMarkdown(body, { source: openQuestions.source, sitePages });
 ---
 
 <Base
-  title={`Draft: Open questions about "${paper.title}"`}
+  title={`Draft: Open questions · ${title}`}
   description="What would it take to measure the gain in real DJ mixes and tell which rule names fewer wrong versions?"
   draft
 >
   <article class="shell">
     <header class="head">
       <p class="eyebrow">
-        <a href="/research/">Research</a> · <a href={paper.href}>Paper</a>{" "}
-        <span class="draft-mark">Draft</span> · Open questions
+        <a href="/research/">Research</a> · Open questions
       </p>
       <h1>
         {title} <span class="draft-mark">Draft</span>
       </h1>
       <aside class="note" aria-label="About this page">
         <p>
-          Tests and limits discussed in <a href={paper.href}>{paper.title}</a>{" "}
-          <span class="draft-mark">Draft</span> ({paper.draft?.version.toLowerCase()},{" "}
-          <time datetime={paper.date}>{formatDate(paper.date)}</time>).
+          Open questions for <a href={paper.href}>{paper.title}</a>{" "}
+          <span class="draft-mark">Draft</span> and <a href={engines.href}>{engines.title}</a>{" "}
+          <span class="draft-mark">Draft</span>. Updated{" "}
+          <time datetime={paper.date}>{formatDate(paper.date)}</time>.
         </p>
       </aside>
     </header>
@@ -44,7 +45,7 @@ const { parts } = await renderMarkdown(body, { source: openQuestions.source, sit
 
     <footer class="end">
       <p>
-        Return to <a href={paper.href}>the paper</a> <span class="draft-mark">Draft</span>.
+        Return to <a href="/research/">all research</a>.
       </p>
       <p class="small muted">
         Read the source in{" "}

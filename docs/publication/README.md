@@ -111,7 +111,7 @@ excerpt names from the digest file in step 2.
    after the searches.
 
 3. **Export the results.** Choose a new directory `B` and keep the key
-   outside it. On first use the exporter creates a key of 32 random
+   outside it. The exporter creates `K` if needed. On first use it creates a key of 32 random
    bytes with mode 0600.
 
        python3 -I "$root/scripts/analysis/evidence_bundle.py" export-public B --key K/key.txt \
