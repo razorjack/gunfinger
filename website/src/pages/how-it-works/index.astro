@@ -57,7 +57,7 @@ const sections = [
   ["windows", "A record that plays for just 20 seconds"],
   ["simplified", "How we made the figures"],
 ] as const;
-const paper = articles.find((article) => article.kind === "paper")!;
+const paper = articles.find((article) => article.slug === "short-plays-and-window-placement")!;
 const findings = articles.find((article) => article.kind === "notes")!;
 ---
 
@@ -322,8 +322,8 @@ const findings = articles.find((article) => article.kind === "notes")!;
     <p>
       A complete second search with the windows moved found 476 of the misses. For 469 of those, we
       could get the same answer simply by counting again on the alignments we’d kept. You can try
-      that with <code>--window-rule shifted</code>. Gunfinger accepts a match if either count
-      passes. The default uses only the original windows.
+      that with <code>--window-rule shifted</code>. Gunfinger accepts a match if either count passes
+      and keeps the original time span. The default uses only the original windows.
     </p>
     <p>
       We made these tests by cutting music into other tracks. How often do the edges matter in a

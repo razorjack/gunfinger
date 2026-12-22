@@ -137,6 +137,24 @@ await check("a draft says so on its page, in its metadata and in every list", ()
         assert.match(match[1]!, /class="draft-mark"/, `${path}: the link to ${article}`);
 });
 
+await check("both papers link to each other and to the relevant material", () => {
+  const windows = "/research/short-plays-and-window-placement/";
+  const engines = "/research/comparing-fingerprints/";
+  const recipe = "/material/unmixdb-window-test/";
+  for (const [from, to] of [
+    [windows, engines],
+    [engines, windows],
+    [windows, recipe],
+  ] as const) {
+    assert.ok(html(from).includes(`href="${to}"`), `${from} -> ${to}`);
+  }
+  for (const path of [windows, engines, recipe]) {
+    for (const match of html(path).matchAll(/href="(\/[^"#]*)#([^"]+)"/g)) {
+      assert.ok(html(match[1]!).includes(`id="${match[2]}"`), `${path} -> ${match[0]}`);
+    }
+  }
+});
+
 const eachPage = async (browser: Browser): Promise<void> => {
   for (const path of pages)
     for (const dark of [false, true])

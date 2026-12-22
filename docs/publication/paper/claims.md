@@ -1,8 +1,29 @@
-# Claims of the paper's draft
+# Claims in the two website drafts
+
+## Fifth revision, 2026-12-22
+
+This map and the comments following each passage supersede earlier
+editorial notes. Earlier claim IDs below are retained for provenance.
+See the [source review](prior-work.md) and [audit](check.md).
+
+| Claim in the window article | Evidence and scope |
+|---|---|
+| Table 1 and opening | 0850–0852 planned the gain and placement tests. 1010–1011 pair the 239 misses retrospectively. 1030–1031 give strict C. 1070–1071 and the [research note](../../research/2026-12-22-hit-sufficiency.md) check target sets, 61/63, controls and tails. Six dependent renders per target, two losses on different targets. |
+| Counting, credit and the CLI | [Selection](methods.md), 0850, 1011, 1031, ADR 0028. The replay uses winning spans. The option keeps the first span. Neither replays unretained fits. |
+| A, B and C | 1031 and [the replay](../../research/2026-12-21-fixed-hit-replay.md). 1071 verifies the separate frozen test through both scores. 48 strict plus 46 with losses. Equality of A with frozen or full original winners (33 or 38) concerns selection, not sufficiency. 165 is per-play feasibility, including 63 misses of both fixed policies. |
+| Phase and private agreement | 0790, 0793–0795, 0851–0852, 1040–1042 and 1071. Figure 1 pools joins within one-second bins. Exact credit leaves 469/476 across all 5,600 plays. The primary comparison with pooling uses 4,000. No within-recording phase experiment. |
+| Table 2 | [Proof, assumptions and counterexamples](../../research/2026-12-22-hit-sufficiency.md), 1070, 1072. One fit, H ≥ 9, then accepted files. IoU checked separately. Compare 240/240 apart from 187/200. |
+| Table 3 and Figure 2 | 0790–0795, 0851–0852, 0905–0906. The signed planned contrast is second search minus pooling at 200. The 200 and 3,000 omitted panels have different protocols. The strongest unlinked candidate is one class of error. |
+| Table 4 | 0905–0908, 1040–1042 with amendment. First panel counts pairs and affected results separately. Historical second search, shifted 240, two windows 240 and pooling 242 with fallback have distinct evidence. No claim about what protected two cuts. No shifted 198 passage result. |
+| Table 5 | 0920–0921, 0940–0941. New omitted recordings, then present and absent random passages. Added files can affect an already wrong result. No registered comparison cleared the minimum for additions on random passages. |
+| Repetition and listening | 1020–1021 and 1060–1062, then 1070–1072. The kit, runner and subsequent replay cover different checks. Real sets (0870–0874) supply no independent short-play denominator. |
+| Engine article, Tables 1–2 | 0690, 0740–0743 and 0850, 0853–0854. Triplet minus pair. Matching related queries at either level does not match the other costs. Public settings transfer to plays, not error rates. |
+| Engine article, Table 3 and controls | 0800–0805, 0841 and 0931–0932. Per-hour ceilings on two classes, strict selection, test overshoots, repeated conditions, small numbers of informative families. No general engine ranking. |
+
+## Earlier record
 
 Session 150, 2026-12-20; brought up to the second draft by session 154
-(section "Changes for the second draft" below). One row per claim that
-`draft.md` makes. The
+(section "Changes for the second draft" below). One row per claim in that revision. The
 draft's prose uses descriptive names; this table uses the project's
 names so that each row can be checked against its experiment files.
 

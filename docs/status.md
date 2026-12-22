@@ -4,7 +4,8 @@
 
 **Priority.** About two thirds of the effort goes to sharing the research,
 one third to the product. The interactive explanation comes first on the
-[website](website.md). The paper is a fourth draft for the site alone.
+[website](website.md). The [fifth draft](publication/paper/draft.md) and
+[engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The three UnmixDB files remain withheld over
 licensing despite approval in principle. Keep private evidence and keys
@@ -231,3 +232,16 @@ one public addition at 240. See the [handoff for 178](research/2026-12-22-hit-su
 Both reviews and 38 targeted tests passed. Leave the paper for 178.
 Integrated `253e725b` locally and verified the tests and paired tables
 against the saved results.
+
+## 2026-12-22, session 178, research drafts
+
+The [fifth draft](publication/paper/draft.md) separates 94 shared
+recoveries from 48 retaining every previously counted in-play entry.
+It includes 1071–1072. The [engine comparison](publication/paper/engines.md)
+now has its own draft. The [audit](publication/paper/check.md) covers
+both articles and the [checks](session-178-checklist.md) include all
+17 browser tests. See the [handoff](session-notes.md#session-178) for
+both reviews. Keep D1 and D21–22. Verify any public checkout before release.
+Integrated `c9f60330` locally. Rechecked the numbers, rendered tables,
+plots, recipe commands and all 17 browser checks after clarifying the
+replay and the populations in the companion.

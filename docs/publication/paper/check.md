@@ -304,3 +304,115 @@ companion pages, figures or rendering.
   authentication of raw inputs. The original reports and labels are
   outside this check. See the [checklist](../../session-173-checklist.md)
   for commands, logs and capture paths.
+
+## 8. Session 178, fifth website draft and separate engine comparison
+
+The [map](claims.md) supersedes the earlier draft’s claim order. Both
+papers remain website drafts. The fourth paper matched 665 numbers and
+both source tests before editing. See the [checklist](../../session-178-checklist.md)
+for the commands, logs and review sequence.
+
+### Disposition of the editorial review
+
+1. **Opening and scope.** Lead with paired plays, duration and join,
+   then count targets. No inference about additional names in a mix.
+   The companion explains the mechanism without requiring the paper.
+2. **Public evidence.** Keep the original gain, the six pairs of
+   cells and both overlap scores. Distinguish the fixed extra decision
+   from moving the grid separately for each labelled miss. The latter
+   uses information unavailable to the detector.
+3. **Hit identity.** Retain A/B/C. The suggested deduction about
+   tolerating losses now has a direct check through event credit
+   (1071). Keeping exactly the entries selected by A answers a
+   different question. An anchor inside a label cannot certify that
+   the whole feature came from the labelled recording.
+4. **Uncertainty.** Give the target endpoint alongside the ratio.
+   Omitting both targets with losses explains the upper endpoint.
+   Include the leave-one-surrounding-excerpt checks. Do not treat
+   renders as independent, interpret the bootstrap as a guarantee or
+   publish a per-target trace. The other dependence structures would
+   require a different design.
+5. **Thresholds and errors.** Present the inclusion proof and both
+   paired comparisons in 1072. Preserve the signed primary difference,
+   calibration constraints and dependence on duration. Separate the
+   shifted thresholds, historical second search and fallback setting.
+   Count wrong pairs, affected queries, additions and substitutions
+   separately. Drop the attribution about two cuts and the hits-only
+   ablation, which did not isolate their cause. The proposed higher
+   threshold remains an open question.
+6. **Precedents.** [Primary texts](prior-work.md) identify overlapping
+   matches, smoothing after alignment, shifted queries and scoring
+   units. The splice belongs to §2. Omit distant comparisons, timings
+   and any suggestion that window overlap itself is novel.
+7. **Reproduction.** The offline runner supersedes the old opening
+   instructions. Give revisions, the Python minimum, the later
+   frozen-entry command and the separate kit limits. The tested route
+   assumes a compatible checkout. No claim about public availability,
+   a complete public build or independent access to private results.
+8. **Focus.** Split the engine study. Keep the two error units and the
+   direction of subtraction explicit. Move implementation detail to
+   [methods](methods.md). Separate phase symbols and replace nearly
+   coincident risk points with one signed bar per rule.
+9. **Further evidence.** Leave independent timings, longer fades,
+   unseen shared passages and product outcomes in the questions.
+   We did not add experiments or inspect reserved material.
+10. **Publication.** Adopt the question title. The author still
+    controls release. Keep all draft and indexing restrictions.
+
+### Scientific review
+
+The first independent review confirmed the main counts, signed effects
+and figures. Corrected four descriptions. The shifted decision did not
+compete for selection, unresolved files may include copies, each of the
+four comparisons has a minimum on its own index condition, and links
+can skip intervening windows regardless of occupancy. The review also
+found that swapping headings or borrowing another row’s interval passed
+the old checks. Added exact headers, private and public engine rows
+from 0741 and 0853, and regression cases for both mutations.
+
+### Independent checks of the revised pages
+
+- Both drafts together matched 716 numerical tokens to cited texts or
+  arithmetic. Of those, 215 also matched the recomputation pool,
+  197 cited a covered record without a pool match and 304 cited only
+  other sources. Pool matches alone cannot establish wording, units,
+  signs or denominators. The four tests include mutations with values
+  that also occur elsewhere. The bundle was not opened.
+- Checked the partitions of 239 and 1,582 misses, common and unequal
+  thresholds, the two signed effects, shared-passage denominators,
+  additions and engine populations by arithmetic. The Wilson endpoints
+  for 61/63 round to 89.1% and 99.1%. The omission probability is
+  13.25%. No fresh sampling or retrieval.
+- Compared every row of the nine rendered article tables with Markdown
+  (61 rows including headers) and all 11 recipe blocks with source.
+  Regrouped the two figure inputs by duration, rule and bin. All 160
+  numerators and 40 denominators agreed with the HTML. The private
+  totals in legend order were 238/467/470/783 and 629/796/795/798 for
+  15 and 20 s respectively. Public totals were 73/126/128/203 and
+  170/210/212/216. Checked the SVG coordinates, browser marker
+  positions, signed bars, thresholds and displayed counts. Regenerating
+  the points from the bundle check text left the JSON unchanged.
+- Inspected both widths and both themes. Put the zero line behind
+  the bar and marked its end so the one-hit margin remains visible
+  on a phone. Browser tests also keep all 648 example points fixed
+  as 15 enter the winning bands and four leave them. The slider
+  changes the start of the play. The grid buttons change the count.
+
+### Final review
+
+The second independent review checked the corrected articles, references,
+figures, captures and built links. It confirmed the main counts, engine
+intervals, passage settings and disclosure checks. Four corrections follow.
+
+- The planned private recount analysis covered all 5,600 plays (0794,
+  D4). All 1,582 misses occurred among the 4,000 shorter plays, which
+  are the population for the primary comparison with pooling.
+- Both approaches use the same audio. Only the recount also fixes
+  the first search’s retained fits and hit lists.
+- Ticks sit at bin centres. Their labels give the lower bounds.
+  Updated the website, SVG and caption together.
+- Neither method recovered any of the three missed 25 s cuts. There
+  is no second-search recovery in that row to retain. The companion
+  now locates the 46 additional successes among the 96 rescues.
+
+The final number and rendering checks above still pass.

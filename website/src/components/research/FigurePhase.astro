@@ -23,12 +23,14 @@ const shapes: Record<PhaseRule["style"], "circle" | "square" | "triangle" | "dia
 const width = 330;
 const height = 196;
 const plot = { left: 32, right: 324, top: 6, bottom: 170 };
-const x = (second: number) => plot.left + ((second + 0.45) / 9.9) * (plot.right - plot.left);
+// Offset the four symbols within each bin so equal results remain visible.
+const x = (second: number, index = 1.5) =>
+  plot.left + ((second + 0.5 + (index - 1.5) / 4) / 10) * (plot.right - plot.left);
 const y = (share: number) => plot.bottom - ((share + 0.03) / 1.06) * (plot.bottom - plot.top);
 const n = (value: number) => value.toFixed(2);
 const shareTicks = ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"];
 const seconds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-const xLabel = "start in the original window (1 s bins)";
+const xLabel = "start phase in one-second bins (lower bound, s)";
 const sources = [figureSources.fresh, figureSources.public].map((path) => ({
   path,
   href: repositoryLink(path),
@@ -67,7 +69,7 @@ const sources = [figureSources.fresh, figureSources.public].map((path) => ({
         <svg
           viewBox={`0 0 ${width} ${height}`}
           role="img"
-          aria-label={`${panel.title}, plays of ${panel.seconds} s. Each line shows the share found as the start moves through a ten-second window. Expand the table for counts by rule and start time.`}
+          aria-label={`${panel.title}, plays of ${panel.seconds} s. Each symbol shows the share found as the start moves through a ten-second window. Expand the table for counts by rule and start time.`}
         >
           {shareTicks.map((tick) => (
             <>
@@ -104,23 +106,36 @@ const sources = [figureSources.fresh, figureSources.public].map((path) => ({
               </text>
             </>
           ))}
-          {panel.series.map((series) => (
+          <line
+            class="rfig-axis"
+            stroke-dasharray="3 3"
+            x1={x(4.5)}
+            x2={x(4.5)}
+            y1={plot.top}
+            y2={plot.bottom}
+          />
+          {panel.series.map((series, index) => (
             <g class={`rfig-series-${series.rule.style}`}>
               <polyline
                 class="rfig-line"
+                opacity="0.55"
                 points={series.points
-                  .map((point) => `${n(x(point.second))},${n(y(point.found / point.plays))}`)
+                  .map((point) => `${n(x(point.second, index))},${n(y(point.found / point.plays))}`)
                   .join(" ")}
               />
+            </g>
+          ))}
+          {panel.series.map((series, index) => (
+            <g class={`rfig-series-${series.rule.style}`}>
               {series.points.map((point) => (
                 <g>
                   <title>
-                      {series.rule.label}: {point.found} of {point.plays} plays found, start at{" "}
-                      {point.second} s
+                      {series.rule.label}: {point.found} of {point.plays} plays found, start in [{point.second}, {point.second + 1}) s
                     </title>
                   <Marker
                     shape={shapes[series.rule.style]}
-                    x={x(point.second)}
+                    r={2.5}
+                    x={x(point.second, index)}
                     y={y(point.found / point.plays)}
                   />
                 </g>
@@ -147,7 +162,7 @@ const sources = [figureSources.fresh, figureSources.public].map((path) => ({
           </caption>
           <thead>
             <tr>
-              <th align="right">Start (s)</th>
+              <th align="right">Bin from (s)</th>
               <th align="right">Plays</th>
               {panel.series.map((series) => (
                 <th align="right">{series.rule.label}</th>

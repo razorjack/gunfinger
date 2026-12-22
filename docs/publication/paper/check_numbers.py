@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check every number in draft.md against the sources its comments cite.
+"""Check the numbers in both papers against the sources their comments cite.
 
 Each run of text between two source comments is a group. Its numbers must
 appear in one of the files named by the group's "src:" comments, or equal a
@@ -22,6 +22,7 @@ Exits 1 if any number is not found in its sources.
 """
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -34,9 +35,10 @@ NOTES = {
     "reproduction": "public-reproduction",
     "fixed-hits": "fixed-hit-replay",
     "scoring": "scoring-audit",
+    "sufficiency": "hit-sufficiency",
 }
 SOURCE = re.compile(
-    r"(?<![\w.,-])(0[0-9]{3}|10(?:[123][01]|4[012])|adr-[0-9]{4}|lit|design|prior-work|"
+    r"(?<![\w.,-])(0[0-9]{3}|10(?:[123][01]|[467][012])|adr-[0-9]{4}|lit|design|prior-work|methods|"
     + "|".join(map(re.escape, NOTES))
     + r")(?![\w-]|[.,][0-9])"
 )
@@ -63,6 +65,10 @@ def numbers_in(text):
 
 
 def source_path(name):
+    if name == "methods":
+        return HERE / "methods.md"
+    if name == "sufficiency":
+        return DOCS / "research/2026-12-22-hit-sufficiency.md"
     if name == "prior-work":
         return HERE / "prior-work.md"
     if name in NOTES:
@@ -139,47 +145,188 @@ def recomputed(number, negative, percent, pool):
     return False
 
 
+def table(markdown, heading):
+    lines = markdown.splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith("| " + heading + " |"))
+    rows = []
+    for line in lines[start + 2:]:
+        if not line.startswith("|"):
+            break
+        rows.append([cell.strip().replace("**", "").replace("−", "-")
+                     for cell in line.strip("|").split("|")])
+    return rows
+
+
+def check_tables(window, engines):
+    """Compare whole rows so a swap of two supported counts still fails."""
+    errors = []
+
+    def compare(label, actual, expected):
+        if actual != expected:
+            errors.append((label, f"got {actual}, expected {expected}"))
+
+    def source(name, heading):
+        return table(source_path(name).read_text(), heading)
+
+    def headers(markdown):
+        lines = markdown.splitlines()
+        return [line for line, following in zip(lines, lines[1:])
+                if line.startswith("|") and following.startswith("|--")]
+
+    compare("Window columns", headers(window), [
+        "| Play | Original | Search | Recount | Misses | Both | Search only | Recount only | Neither | Strict |",
+        "| Plays | Hits | Both | Two only | Pool only | Neither |",
+        "| Rule, threshold | Related | Seen | New | Public | Margin, new | Margin, 3,000 |",
+        "| Rule, hits | Pairs | Affected | Correct / 660 | Second panel correct / 470 |",
+        "| Rule, hits | Any flagged file | Added | Beside target | Added versions |",
+        "| Evidence | Question | Program |",
+    ])
+    compare("Engine columns", headers(engines), [
+        "| Pair H | Triplet k | Related queries, pair / triplet | Pair | Triplet | Difference |",
+        "| Pair H | Triplet k | Pair | Triplet | Difference |",
+        "| Ceilings, related / other | H / k | Related | Other | 30 s difference | 60 s difference |",
+    ])
+
+    paired = source("1011", "Play")
+    strict = source("1031", "Play")
+    expected = []
+    for row, retained in zip(paired[:-1], strict[:-1], strict=True):
+        compare("strict join", row[0], retained[0])
+        label = "All 702" if row[0] == "Plays" else row[0]
+        expected.append([label, *row[1:], retained[-1]])
+    compare("Public recoveries", table(window, "Play"), expected)
+
+    expected = []
+    for label, hits, *counts in source("1072", "Panel")[:4]:
+        if label:
+            panel = label.split(",")[0].replace("4000", "4,000")
+        expected.append([panel, hits.replace("/", " / "), *[f"{int(n):,}" for n in counts]])
+    compare("Two windows and pooling", sorted(table(window, "Plays")), sorted(expected))
+
+    points = json.loads((HERE / "figures/figure-2-points.json").read_text())["points"]
+    operating = table(window, "Rule, threshold")
+    compare("Figure 2 and operating points",
+            [[row[0], row[3], row[5]] for row in operating],
+            [[p["rule"], f"{p['plays_found_of_4000']:,}", f"{p['margin']:+d}"] for p in points])
+    original = source("0795", "Rule at H (related named, of 419)")
+    by_rule = {row[0].split(" (")[0]: row for row in original}
+    for point, row in zip(points, operating):
+        key = point["data_key"].replace("@", " ")
+        if key in by_rule:
+            label, seen, fresh, margin, older = by_rule[key]
+            related = label.split("(")[1].rstrip(")")
+            compare(key, row[1:4] + row[5:],
+                    [related, seen, fresh, margin.split(", ")[1], older.split(", ")[1]])
+
+    # Map the audit's joint W240/V242 row to each of the two published rules.
+    shared = source("scoring", "First panel")
+    expected = []
+    for label, index in [("Default, 240", 0), ("Second search, 240 (historical)", None),
+                         ("Shifted decision, 240", 1), ("Two windows, 240", 2),
+                         ("Pooling, 242 with fallback", 2), ("Pooling, 240", 3),
+                         ("Pooling, 200", 4), ("Two windows, 187", 5)]:
+        if index is None:
+            expected.append([label, "179", "–", "415", "306"])
+        else:
+            row = shared[index]
+            expected.append([label, row[1], row[3], row[8], row[9]])
+    compare("Shared passages", table(window, "Rule, hits"), expected)
+
+    labels = ["Default, 240", "Second search, 240", "Shifted decision, 240",
+              "Two windows, 240", "Pooling, 200", "Pooling, 242 with fallback"]
+    # The absent arm is in prose. Present column 5 happens to agree, but
+    # measures a different outcome and cannot establish the absent count.
+    absent_arm = source_path("0941").read_text().split("**Absent arm")[1]
+    additions = absent_arm.split("Newly over today: ")[1].split(". (d1)")[0]
+    expected = []
+    for label, absent, present, added in zip(labels, source("0921", "Rule"),
+                                      source("0941", "Rule")[:6], additions.split("; "), strict=True):
+        compare("Rule in 0921 and 0941", absent[0], present[0])
+        counts = [absent[1], absent[2], present[4], "–" if label == labels[0] else added]
+        expected.append([label, *[cell.split()[0].replace("-", "–") for cell in counts]])
+    compare("New recordings", table(window, "Rule, hits | Any flagged file"), expected)
+
+    budgets = source("0802", "Budget (related / other per h)")
+    expected = []
+    for budget, reading, rules, related, other, _, short, long in budgets:
+        if reading == "strict":
+            thresholds = rules.split(" / ")[0] + " / " + rules.split("(")[1].rstrip(")")
+            expected.append([budget[3:], thresholds, related, other,
+                             short.split("]")[0] + "]", long.split("]")[0] + "]"])
+    compare("Joint ceilings", table(engines, "Ceilings, related / other"), expected)
+    private = source("0741", "Material")[0]
+    expected = []
+    for h, k, related, index in [("240", "0", "105 / 181", 1),
+                                 ("131", "0", "181 / 181", 2),
+                                 ("240", "+21", "105 / 105", 4)]:
+        counts, difference = private[index].split(", ", 1)
+        expected.append([h, k, related, *counts.split(" / "), difference])
+    # The lower point on the same cost plateau is in the prose of 0741.
+    expected.append(["220", "+21", "105 / 105", "645", "676", "+2.9"])
+    compare("Private engines", table(engines, "Pair H | Triplet k | Related queries, pair / triplet"),
+            expected)
+
+    public = source("0853", "Effect (audible plays)")[-1]
+    own = source_path("0853").read_text().split("lead at the engines' own rules (")[1].split(")")[0].replace(" points", "")
+    compare("Public engines", table(engines, "Pair H | Triplet k | Pair"), [
+        ["240", "0", public[1], public[3], own],
+        ["131", "0", public[2], public[3], public[5]],
+        ["240", "+21", public[1], public[4], public[6]],
+    ])
+
+    for heading, total, digits in [("Related queries, pair / triplet", 1080, 1),
+                                    ("Pair", 3542, 2)]:
+        for row in table(engines, "Pair H | Triplet k | " + heading):
+            pair, triplet, difference = row[-3:]
+            net = int(triplet.replace(",", "")) - int(pair.replace(",", ""))
+            compare(f"Triplet minus pair, {total}, {row[:2]}", difference.split()[0],
+                    f"{100 * net / total:+.{digits}f}")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle-check")
     parser.add_argument("--list", action="store_true", help="list the numbers checked against text only")
     args = parser.parse_args()
-    draft = (HERE / "draft.md").read_text()
+    papers = ["draft.md", "engines.md"]
     covered = bundle_values(args.bundle_check)
     cache, missing, checked, confirmed, text_only_covered = {}, [], 0, 0, []
-    for text, comments in groups(draft):
-        printed = [x for x in signed_numbers(text) if x[0] not in IGNORED]
-        wanted = [x[0] for x in printed]
-        if not wanted:
-            continue
-        names, allowed = set(), set()
-        for comment in comments:
-            for line in comment.splitlines():
-                if "src:" in line:
-                    names.update(SOURCE.findall(line.split("src:", 1)[1]))
-                if "derived:" in line:
-                    expr, _, shown = line.split("derived:", 1)[1].rstrip(" ->").rpartition("=")
-                    value = eval(expr, {"__builtins__": {}})  # expressions written in this file
-                    digits = len(shown.strip().partition(".")[2])
-                    if round(value, digits) != float(shown):
-                        missing.append((text.strip()[:60], f"derived {expr.strip()} = {value}, shown {shown.strip()}"))
-                    allowed.add(normalise(shown.strip()))
-        pool = set(allowed)
-        for name in names:
-            if name not in cache:
-                found = numbers_in(source_path(name).read_text())
-                cache[name] = set(found) | {n.lstrip("-") for n in found}
-            pool |= cache[name]
-        cited = names & BUNDLE_COVERED
-        bundle_pool = [v for n in cited for v in covered.get(n, [])]
-        for number, negative, percent in printed:
-            checked += 1
-            if bundle_pool and recomputed(number, negative, percent, bundle_pool):
-                confirmed += 1
-            elif cited:
-                text_only_covered.append((number, sorted(cited), text.strip()[:50]))
-            if number not in pool:
-                missing.append((text.strip()[:60], f"{number} not in {sorted(names) or 'no source'}"))
+    for paper in papers:
+        draft = (HERE / paper).read_text()
+        for text, comments in groups(draft):
+            printed = [x for x in signed_numbers(text) if x[0] not in IGNORED]
+            if not printed:
+                continue
+            names, allowed = set(), set()
+            for comment in comments:
+                for line in comment.splitlines():
+                    if "src:" in line:
+                        names.update(SOURCE.findall(line.split("src:", 1)[1]))
+                    if "derived:" in line:
+                        expr, _, shown = line.split("derived:", 1)[1].rstrip(" ->").rpartition("=")
+                        value = eval(expr, {"__builtins__": {}})  # expressions written in this file
+                        digits = len(shown.strip().partition(".")[2])
+                        if round(value, digits) != float(shown):
+                            missing.append((text.strip()[:60], f"derived {expr.strip()} = {value}, shown {shown.strip()}"))
+                        allowed.add(normalise(shown.strip()))
+            pool = set(allowed)
+            for name in names:
+                if name not in cache:
+                    found = numbers_in(source_path(name).read_text())
+                    cache[name] = set(found) | {n.lstrip("-") for n in found}
+                pool |= cache[name]
+            cited = names & BUNDLE_COVERED
+            bundle_pool = [v for n in cited for v in covered.get(n, [])]
+            for number, negative, percent in printed:
+                checked += 1
+                if bundle_pool and recomputed(number, negative, percent, bundle_pool):
+                    confirmed += 1
+                elif cited:
+                    text_only_covered.append((number, sorted(cited), text.strip()[:50]))
+                if number not in pool:
+                    missing.append((text.strip()[:60], f"{number} not in {sorted(names) or 'no source'}"))
+    missing.extend(check_tables(*[(HERE / name).read_text() for name in papers]))
     for where, what in missing:
         print(f"MISSING  {what}  [{where!r}]")
     if args.list:

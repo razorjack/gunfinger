@@ -171,11 +171,13 @@ statistics wait for D7.
   the proposed times and two misses by ear (0871–0874). Before final tests
   resolve missing files, independent annotation, roles and registration
   (0820–0822). For ablation test block 3 and a large absent arm. The
-  set-aside and masking need separate material (0893). The [fourth website
-  draft](publication/paper/draft.md) includes the replays through 1042.
+  set-aside and masking need separate material (0893). The [fifth draft](publication/paper/draft.md)
+  includes the [paired checks](research/2026-12-22-hit-sufficiency.md)
+  through 1072. The [engine comparison](publication/paper/engines.md)
+  is a separate website draft.
   The [one-command repeat](publication/unmixdb-window-test.md) reproduced
   the public window results offline (1062).
-  Use the [paired checks](research/2026-12-22-hit-sufficiency.md) in the next revision.
+  Verify the contents of a public checkout before release.
   Seek independent shared passages, real short plays timed by ear and
   prospective comparisons (D1, D6, 0941,
   [questions](publication/paper/open-questions.md), [internal follow-ups](brief-160.md)).
