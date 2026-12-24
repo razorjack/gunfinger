@@ -8,8 +8,9 @@ one third to the product. The interactive explanation comes first on the
 [engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The three UnmixDB files remain withheld over
-licensing despite approval in principle. Keep private evidence and keys
-local. See [decisions 21 and 22](decisions-queue.md#publication).
+licensing despite approval in principle. The credited 20.88 s analysis
+input is approved. Keep the mix audio, private evidence and keys local.
+See [decisions 21 and 22](decisions-queue.md#publication).
 
 **Product.** The ladder defaults to `--playback both` and one grid.
 Confidence requires at least 240 hits in at least three 10 s windows.
@@ -255,3 +256,10 @@ include a locked offline build, 95 synthetic Python tests and all 34
 comparisons on saved public results. See the [handoff](session-notes.md#session-179).
 Integrated `aacb926f` locally. Repeated the paper and saved-result
 checks and verified the rebuilt site's downloads, links and 20 site checks.
+
+## 2026-12-24, publication decisions after the audit
+
+The [author’s decisions](decisions-queue.md#decided) cover the analysis
+margins, a free project with optional tips still undecided, and preserving
+development history. Assess the remaining uses from Poland, including
+a possible quotation from the mix. No release or audio change.

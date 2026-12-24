@@ -150,14 +150,27 @@ apparently unrelated files up to 230 hits. See 7 and 0803.
 
 ### [21. Releasing the evidence bundle (since 2026-12-20)](history/decisions-queue-161.md#21-releasing-the-evidence-bundle-since-2026-12-20)
 
-Resolve the UnmixDB derivative-work question, including implications
-for figure 2. The public kit still needs a host and release date.
-Show only the recipe, manifest and digests for now. Separately decide
-whether to withhold, round or release private timing, which candidates
+Assess UnmixDB aggregates, play rows and timed evidence separately.
+The [audit](publication/audit-179.md) identifies the window paper’s
+Figure 1 dependency on play rows. Aggregate bins are the fallback
+pending review. Keep the three kit files withheld. Show only the recipe,
+manifest and digests until the licence question is resolved. The public
+kit still needs a host and release date. Check the non-commercial terms
+for the guide’s Figure 2 separately.
+
+Decide whether to withhold, round or release private timing, which candidates
 to include and how to prevent linkage to published counts (0843,
 0933). Keep the key private in every case.
 
 ## Decided
+
+- **2026-12-24, publication planning.** Gunfinger stays free. Optional
+  tips are under consideration only if they leave the material and site
+  intact. Assess publication from Poland. Preserve development history
+  and review it for disclosure before any release. The author approved
+  the analysis margins in decision 22. Assess a Knowledge Magazine
+  quotation separately. No permission to distribute mix audio, change
+  repository visibility or publish the site follows from this decision.
 
 - **2026-12-21, session 166.** The user wants the home page to introduce
   the Rust CLI and show why to try it through the complete tracklist.
@@ -185,8 +198,10 @@ to include and how to prevent linkage to published counts (0843,
 
 ### [22. Publishing the figure data and an audio excerpt (since 2026-12-20)](history/decisions-queue-161.md#22-publishing-the-figure-data-and-an-audio-excerpt-since-2026-12-20)
 
-Settled for the site with attribution (0880–0883). This covers the
-licensed 20 s excerpt, not audio of the named development mix.
+Settled for the site with attribution (0880–0883). On 2026-12-24
+the author approved the 20.88 s analysis input alongside the 20 s
+playback excerpt, including 0.384 s before and 0.496 s after it.
+This covers the credited Beat Doctor remix only.
 The licence question for figure 2 remains open under
 [decision 21](#21-releasing-the-evidence-bundle-since-2026-12-20).
 Site publication and any additional audio need separate decisions.

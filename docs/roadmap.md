@@ -190,11 +190,11 @@ statistics wait for D7.
 ## Engineering
 
 - **Before publishing.** Follow the [audit](publication/audit-179.md).
-  The author rewrites the personal page and decides on the PCM margins,
-  derived figures and access to the 0851 input used to build and link
-  Figure 1. Verify a sanitised checkout and review history before any
-  release. Check history for private audio. Library names stay in the
-  local record. For the
+  The author rewrites the personal page. Resolve the derived figures
+  and access to the 0851 input used to build and link Figure 1.
+  Preserve development history. Audit it for private audio, names and
+  other restricted data and verify the proposed distribution before
+  release. The credited PCM margins are approved (D22). For the
   evidence bundle add 0741's tables, 0794's continuous grid start and 0802's
   intervals (0932–0933). Respect D21–22, 0821 and [site
   restrictions](website.md#rules-the-site-keeps).

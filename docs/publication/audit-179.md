@@ -133,8 +133,9 @@ They offer no access control.
 - The Toucan release page credits the remix under CC BY 4.0. Opus and
   AAC contain the 20 s excerpt. The analysis PCM has 167,040 samples at
   8 kHz, including 0.384 s before and 0.496 s after the excerpt.
-  We corrected its attribution and description. Confirm the extra
-  audio before release. Keep the credit alongside all formats.
+  We corrected its attribution and description. After the audit the
+  author approved the margins on 24 December 2026. Keep the credit
+  alongside all formats.
 - The approved Knowledge Magazine example includes the tracklist and
   search output, without mix audio. The full Figure 4 download also
   includes the possible unplayed remix, anonymous weaker matches and
