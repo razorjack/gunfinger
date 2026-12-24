@@ -31,6 +31,7 @@ Numbers can be missing and merges can arrive out of order.
 - [177](#session-177), 2026-12-22, previously counted entries and pooling, `s177-hit-sufficiency`.
 - [178](#session-178), 2026-12-22, fifth website draft and engine article, `s178-fifth-draft`.
 - [179](#session-179), 2026-12-24, publication audit, `s179-publication-audit`.
+- [180](#session-180), 2026-12-24, repository privacy and history, `s180-repository-audit`.
 
 ## Session 161
 
@@ -645,3 +646,26 @@ and [primary texts](publication/paper/prior-work.md).
   20 site checks. Verified 417 local references, download contents and
   the Figure 1 source link. Logs in `work/s179/master/`. Clarified
   the existing D22 approval and remaining D21 question in the audit.
+
+## Session 180
+
+2026-12-24, `s180-repository-audit` from local master `9786c5a6`.
+[Brief](brief-180.md), [checks](session-180-checklist.md) and
+[repository audit](publication/audit-180.md).
+
+- Keep the original history private. Master has 1,872 commits and
+  8,764 distinct blobs, 3,000 closed to content inspection. The local
+  remote-tracking tip is only three commits behind. Check existing
+  access separately. No host checks or publication.
+- The first independent Sol high review prompted stricter path and
+  direct-tree exclusions, all candidate lines for credential patterns,
+  alias and tag tests and a separate path check. Both graph walks and
+  the independent Git inventory agreed.
+- The second independent Sol high review confirmed the hold. Separated
+  the three alias fixtures, counted opaque strings and clarified checks
+  on the isolated object store and the destination. The fixture and
+  documentation checks passed again.
+- Scratch is in the original checkout's `work/s180`. No builds, data
+  evaluations, remediation or changes to D21–22. The owner decides
+  attribution and permitted disclosure. Check the actual public history,
+  provenance links, tests, recipe and website inputs before any release.

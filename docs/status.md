@@ -263,3 +263,11 @@ The [author’s decisions](decisions-queue.md#decided) cover the analysis
 margins, a free project with optional tips still undecided, and preserving
 development history. Assess the remaining uses from Poland, including
 a possible quotation from the mix. No release or audio change.
+
+## 2026-12-24, session 180, repository privacy and history
+
+[Scope](brief-180.md) and [checks](session-180-checklist.md) at
+`9786c5a6` include the decisions after 179. [Hold the repository](publication/audit-180.md).
+The tip alone includes material outside the site review. Local
+remote-tracking refs reach 1,869 of 1,872 master commits. Preserve
+the private original and verify access before planning a public copy.
