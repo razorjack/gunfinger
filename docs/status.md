@@ -271,3 +271,13 @@ sessions, automatic retirement after integration and retrospective
 cleanup. The [checks](session-181-checklist.md) include a read-only
 plan through session 179. Actual deletion tests used disposable Git
 repositories. See the [handoff](session-notes.md#session-181).
+
+## 2026-12-24, session 180, repository privacy and history
+
+[Scope](brief-180.md) and [checks](session-180-checklist.md) at
+`9786c5a6` include the decisions after 179. [Hold the repository](publication/audit-180.md).
+The tip alone includes material outside the site review. Local
+remote-tracking refs reach 1,869 of 1,872 master commits. Preserve
+the private original and verify access before planning a public copy.
+Integrated `81b18838` locally after session 181. Verified the pinned
+counts, synthetic fixture and [handoff](session-notes.md#session-180).
