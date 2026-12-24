@@ -193,7 +193,8 @@ statistics wait for D7.
 
 - **Before publishing.** Follow the [audit](publication/audit-179.md).
   The author rewrites the personal page. Resolve the derived figures
-  and access to the 0851 input used to build and link Figure 1.
+  and review [study table linkage](publication/study-tables.md).
+  Figure 1 now uses aggregate public bins. Keep individual rows local.
   Keep the [repository](publication/audit-180.md) private. Preserve the
   original history. Verify existing access,
   agree on redactions and check the proposed history and distribution

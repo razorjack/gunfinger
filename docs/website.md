@@ -98,6 +98,11 @@ What the checks cover:
   the address they are served from beside it. The proposed place is the
   assets of a GitHub release (9.7 MB, nothing added to the repository);
   serving them from the site would add 9.7 MB to the repository for good.
+- **The window paper's Figure 1** reads and links to [aggregate counts](publication/paper/figures/figure-1-bins.json)
+  for its public panels. Keep the 0851 play rows, 0854 digest list
+  and [study tables](publication/study-tables.md) off the site. The recipe
+  verifies the entire local list with one checksum. Review what the
+  counts and recipe reveal together before distribution.
 - **No other host.** Fonts are installed from npm and served by the
   site. There is no analytics script and no embedded content.
 - **Both colour modes.** Colours are CSS variables in

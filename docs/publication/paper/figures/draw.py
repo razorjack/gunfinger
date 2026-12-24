@@ -14,7 +14,7 @@ from collections import defaultdict
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 FRESH = REPO / "docs/experiments/data/0794-window-rules-figure.json"
-PUBLIC = REPO / "docs/experiments/data/0851-unmixdb-window-plays.json"
+PUBLIC = HERE / "figure-1-bins.json"
 
 RULES = [
     ("L@240", "three-window, 240", "#222", "circle"),
@@ -62,16 +62,35 @@ def public_by_phase(plays, rule, seconds):
     count = defaultdict(int)
     for p in plays:
         if p["length_seconds"] == seconds:
-            b = int(p["phase_seconds"]) % 10
+            b = p["second"]
             found[b] += p["found"][rule]
-            count[b] += 1
+            count[b] += p["plays"]
     xs = sorted(count)
     return xs, [found[x] / count[x] for x in xs], [count[x] for x in xs]
 
 
+def public_bins(data):
+    if set(data) != {"bins"} or not isinstance(data["bins"], list):
+        raise ValueError("unexpected phase document")
+    public = data["bins"]
+    expected = {(n, s) for n in (15, 20) for s in range(10)}
+    for row in public:
+        if (set(row) != {"length_seconds", "second", "plays", "found"}
+                or set(row["found"]) != {rule[0] for rule in RULES}):
+            raise ValueError("unexpected phase fields")
+        n, second, count = row["length_seconds"], row["second"], row["plays"]
+        if (type(second) is not int or (n, second) not in expected or type(count) is not int or count < 1
+                or any(type(v) is not int or not 0 <= v <= count for v in row["found"].values())):
+            raise ValueError("invalid phase bin")
+        expected.remove((n, second))
+    if expected:
+        raise ValueError("missing phase bin")
+    return public
+
+
 def figure_1(out):
     fresh = json.loads(FRESH.read_text())["fresh"]["rows"]
-    public = json.loads(PUBLIC.read_text())["plays"]
+    public = public_bins(json.loads(PUBLIC.read_text()))
     svg = canvas("Share of plays found by start time",
                  "Symbols for four rules are spaced within each one-second bin. "
                  "The dashed divider marks five seconds.", 690)

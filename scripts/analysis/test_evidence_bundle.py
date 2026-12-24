@@ -363,9 +363,11 @@ class PublicPart(unittest.TestCase):
 
     def setUp(self):
         self.inventory = eb.UNMIXDB_INVENTORY
+        self.pin = eb.S141_DIGESTS
 
     def tearDown(self):
         eb.UNMIXDB_INVENTORY = self.inventory
+        eb.S141_DIGESTS = self.pin
 
     def test_public_names_keep_the_order_and_refuse_the_kept_sets(self):
         targets = ['set044/b.excerpt40.mp3', 'set044/a b.excerpt40.mp3', 'set222/0.mp3', 'set281/z.mp3']
@@ -405,16 +407,28 @@ class PublicPart(unittest.TestCase):
                     dets = [found(0)] if held_names_target else [stranger]
                     f.write(json.dumps(dict(rec(dets, []), label='t000-25s-cut')) + '\n')
 
-    def export(self, d):
+    def export(self, d, alternate=False):
         with open(os.path.join(d, 'inventory.txt'), 'w') as f:
             for name in ('set044/a.excerpt40.mp3', 'set222/s.mp3', 'set281/u.mp3'):
                 f.write(f'{"0" * 64}  decoded/{name}\n')
         eb.UNMIXDB_INVENTORY = os.path.join(d, 'inventory.txt')
+        eb.S141_DIGESTS = eb.sha256_file(eb.UNMIXDB_INVENTORY)
+        options = ['--any-plays']
+        if alternate:
+            options.extend(['--inventory', eb.UNMIXDB_INVENTORY])
+            eb.UNMIXDB_INVENTORY = os.path.join(d, 'missing')
+            with open(os.path.join(d, 'digests.txt'), 'w') as f:
+                f.write('alternate design')
         key = os.path.join(d, 'key', 'k.txt')
-        eb.main(['export-public', os.path.join(d, 'bundle'), '--key', key, '--any-plays',
+        eb.main(['export-public', os.path.join(d, 'bundle'), '--key', key, *options,
                  '--plays', os.path.join(d, 'plays.json'), '--present', os.path.join(d, 'present.jsonl'),
                  '--held-out', *[os.path.join(d, f'held-{k}.jsonl') for k in range(5)]])
         return os.path.join(d, 'bundle')
+
+    def test_alternate_design_with_separate_pinned_inventory(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.runs(d)
+            self.assertEqual(len(eb.Bundle(self.export(d, alternate=True)).material), 2)
 
     def test_export_and_read_back(self):
         d = tempfile.mkdtemp()

@@ -142,7 +142,7 @@ class Repeat(unittest.TestCase):
             command.return_value.returncode = 0
             with self.assertRaisesRegex(ValueError, 'FFmpeg'):
                 rp.run_recipe(self.out, [], '2', log, 'synthetic')
-            self.assertEqual(command.call_count, 3)
+            self.assertEqual(command.call_count, 2)
 
     def test_mismatch_reports_both_values(self):
         with self.assertRaisesRegex(ValueError, 'strict: got 47, expected 48'):

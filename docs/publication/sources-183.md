@@ -127,14 +127,14 @@ appears on the playlist but has no matching title or filename among the
   runs. Check each SA version before sharing adaptations. Leave sounds,
   renders, archives and track lists out of distribution.
 - **Results.** Prefer aggregate counts and phase bins with methods,
-  citations and archive checksums. The material page links the recipe’s
-  digest list. Its 141 decoded paths disclose the reference filenames.
-  Query numbers follow sorted targets, so the recipe and archives can
-  restore the mapping. Review that list, the runner’s pinned digest and
-  links separately before promising an aggregate-only distribution. Review 0851 separately for source identifiers,
-  order and timing. For a reduced table test whether local keys, seeds,
-  ordering or joins reconstruct the catalogue. Drop those links and
-  unnecessary precision before reassessment. Keep all three [kit tables](evidence-schema.md)
+  citations and archive checksums. At review the material page linked
+  the recipe’s digest list. Its 141 decoded paths disclose the reference
+  filenames. Session 182 removed the link and switched Figure 1 to
+  aggregate counts. The [study table checks](study-tables.md#recounts-and-limits)
+  show how the recipe recovers the order of all 117 targets from timing
+  and how some aggregate counts reveal individual outcomes. Review those
+  inferences and the original files in history before distribution.
+  Keep all three [kit tables](evidence-schema.md)
   withheld. Material names sources, opportunity records candidates and
   evidence adds timed patterns. Review recording linkage and recoverable
   expression independently of database reuse. Check every reachable

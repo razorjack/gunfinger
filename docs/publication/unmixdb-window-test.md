@@ -39,7 +39,7 @@ Python 3.15.3 and FFmpeg 9.0.3. Revision
 `40539314cd1ad8ebfd4edcaa38b4edc402f6c590` added the Python 3.11
 minimum check. These identify local revisions. We still need to verify
 a complete public checkout, including the locked workspace, embedded
-resources, analysis scripts and digest list. We have not tested the
+resources and analysis scripts. We have not tested the
 whole run on macOS or with the runner’s download option.
 
 With local ZIPs the script never contacts Zenodo. Cargo may need to
@@ -66,7 +66,7 @@ second-search rescues, 94 pass the in-label test and 48 the strict test.
 
 On failure, check the named stage, `versions.json` and, from the build
 onward, `run.log`. Replace a damaged ZIP from Zenodo. For an audio
-mismatch compare the decoded excerpts first and check the FFmpeg build
+mismatch check the FFmpeg build
 under “The 702 queries”. Keep the original digests. Retry with a new
 `--out` path. A partial directory does not establish a match.
 
@@ -82,7 +82,7 @@ the checkout and saved evidence, and require no kit or key.
 Use a fresh checkout, stable Rust, Python 3.11 or later, FFmpeg (including
 `ffprobe`) and `unzip`. Start at the repository root and keep the
 same shell throughout. The checkout includes the Rust source, the Python
-scripts in `scripts/analysis` and the reference digest list. The commands
+scripts in `scripts/analysis` and the reference checksums. The commands
 below build both binaries and switch to a new working directory. Allow about
 9 GB there for the archives, extracted audio and results, plus space
 for the build. Keep the extracted audio in the working directory.
@@ -146,16 +146,20 @@ assigns targets to five groups called folds.
 
 You should now have the mono 44.1 kHz, 32-bit float files in
 `Q/queries/*.wav`, the draws, splices and digests in `Q/plays.json`,
-the harness truth files and a digest list. Compare the list with ours.
+the harness truth files and a local digest list. Verify both files before indexing.
 
 ```sh
-python3 -I "$tools/unmixdb_window_plays.py" compare \
-  "$root/docs/experiments/data/0854-unmixdb-window-digests.txt" Q/digests.txt
+python3 -I "$tools/reproduce_public.py" --verify-generated Q
 ```
 
-Expect `843 and 843 digests, 0 differ`. Check the design file too with
-`shasum -a 256 Q/plays.json` on macOS or `sha256sum Q/plays.json` on Linux.
-Our `plays.json` has SHA-256
+Expect `843 audio digests and design match.` The SHA-256 of the entire
+`Q/digests.txt` file is
+`e5d415694c7b49e39e8c3c21fb4a9f1c68796fd41dc8352e29990231a08b1d3b`.
+Keep the list local. Each line contains a lowercase SHA-256, two spaces,
+a relative path in UTF-8 and LF. Include duplicate digests. Sort the
+702 complete query WAVs by query name first, then the 141 decoded
+sample streams by excerpt path, both in Python string order.
+The SHA-256 of `Q/plays.json` is
 `32a59ce829a076e3c7ae03c8574cf251c06ca11a9a099b86947104d0a9eae4fb`.
 We used FFmpeg 9.0.3 on x86-64 Linux. The list includes each query
 and each excerpt decoded at −3% as little-endian 32-bit floats. If a

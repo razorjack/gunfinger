@@ -214,6 +214,13 @@ await check("both papers link to each other and to the relevant material", () =>
   }
 });
 
+await check("the phase plot links to counts and leaves the inventories out", () => {
+  assert.match(html("/research/short-plays-and-window-placement/"), /figure-1-bins\.json/);
+  const excluded = /0851-unmixdb-window-plays|0854-unmixdb-window-digests|study-.*\.jsonl/;
+  for (const file of files) assert.doesNotMatch(file, excluded);
+  for (const file of text) assert.doesNotMatch(readFileSync(file, "utf8"), excluded);
+});
+
 await check("links to sections lead to an id on the destination page", () => {
   for (const path of pages) {
     for (const match of html(path).matchAll(/href="(\/[^"#]*)?#([^"]+)"/g)) {

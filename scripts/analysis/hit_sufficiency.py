@@ -66,7 +66,7 @@ def inclusion(record, counts):
 
 def verify_public(root):
     q, runs = root / 'Q', root / 'R'
-    require((q / 'digests.txt').read_bytes() == runner.REFERENCE.read_bytes()
+    require(sc.sha256_file(q / 'digests.txt') == runner.DIGESTS
             and sc.sha256_file(root / 'score.json') == SCORE, '0854 or 1021 mismatch')
     design, score, previous, fixed, summary, versions = [
         json.loads((root / (name + '.json')).read_text())

@@ -290,3 +290,14 @@ licence field in the attribution list. Keep the release holds. See
 [checks](session-183-checklist.md) for the website and archive checks.
 Integrated `d16ecd81` locally. Rechecked the attribution counts and
 corrected the spacing around credit links in the rendered pages.
+
+## 2026-12-25, session 182, study tables
+
+The [local candidate](publication/study-tables.md) preserves all 702
+plays. Both phase and onset recover the original target order. Keep
+the tables local. Figure 1 uses only aggregate public counts. The
+legacy kit passed 40 checks without the archival digest list.
+See the [checks](session-182-checklist.md) for the saved comparisons.
+Integrated `99e0ddb4` locally after session 183. The recipe and
+unanimous bins reveal at least one outcome for 186 of the 468 plotted
+plays. Review that disclosure before release.

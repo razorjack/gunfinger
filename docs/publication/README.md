@@ -5,7 +5,8 @@ score the queries. [The five steps below](#the-public-half-as-a-kit)
 include an independent check on the resulting tables. Only the public
 manifest, digests and instructions are available for this bundle.
 We withhold its three data files pending a licence decision. The private
-bundle also remains withheld.
+bundle also remains withheld. The [study tables](study-tables.md)
+are a separate local candidate. They contain no hit vectors.
 
 ## The evidence bundle
 
@@ -107,8 +108,9 @@ excerpt names from the digest file in step 2.
    registered confirmation. The generator rejects them.
 
 2. **Generate, compare and search.** The recipe compares the 702 queries
-   and 141 decoded excerpts with
-   `docs/experiments/data/0854-unmixdb-window-digests.txt`. It writes the
+   and 141 decoded excerpts by checking the whole local list
+   `Q/digests.txt` against a fixed SHA-256. The exporter checks this
+   file before using the excerpt names. The recipe writes the
    design to `Q/plays.json` and builds six libraries in `L`. Look for
    `evidence.jsonl` in `R/present` and `R/fold-0` through `R/fold-4`
    after the searches.
@@ -125,7 +127,10 @@ excerpt names from the digest file in step 2.
    The exporter checks the design file against ours. If the digest
    differs, inspect the decoder and query comparisons first. Another
    FFmpeg build can change individual samples. Only use `--any-plays`
-   if you intend to check a different design. The results may then
+   if you intend to check a different design. That still requires the
+   original verified list. Pass `--inventory /path/to/original/digests.txt`
+   if the archival checkout is unavailable.
+   The results may then
    differ too. A new key changes identifiers and table digests, but
    preserves public names and counts for the same searches.
 
