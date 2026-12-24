@@ -21,7 +21,6 @@ sys.path.insert(0, str(TOOLS))
 from space import require_space
 
 ROOT = TOOLS.parents[1]
-REFERENCE = ROOT / 'docs/experiments/data/0854-unmixdb-window-digests.txt'
 ARCHIVES = {
     '044': (889938864, 'a07a5a381ae4bc705c9d04a8583440332368ef9824b5cc9ac1dcb87cd725cf0f'),
     '222': (85106114, 'd82183a9b5c8cc0894a662f5132f2666335086f01362bde90937b5ecff13802c'),
@@ -30,7 +29,7 @@ ARCHIVES = {
 DESIGN = '32a59ce829a076e3c7ae03c8574cf251c06ca11a9a099b86947104d0a9eae4fb'
 DIGESTS = 'e5d415694c7b49e39e8c3c21fb4a9f1c68796fd41dc8352e29990231a08b1d3b'
 FOLDS = [f'fold-{i}' for i in range(5)]
-DECODER = 'Compare decoded excerpts in run.log and try the reference FFmpeg 9.0.3 on x86-64 Linux'
+DECODER = 'Check the local digest list and try the reference FFmpeg 9.0.3 on x86-64 Linux'
 
 
 def check(label, observed, expected):
@@ -102,6 +101,13 @@ def versions():
                 ffmpeg=first('ffmpeg', '-version'), ffprobe=first('ffprobe', '-version'))
 
 
+def verify_generated(directory):
+    for file, sha in [('digests.txt', DIGESTS), ('plays.json', DESIGN)]:
+        with (directory / file).open('rb') as source:
+            check(f'{file} SHA-256. {DECODER}', digest(source), sha)
+    print('843 audio digests and design match.', flush=True)
+
+
 def run_recipe(out, sets, jobs, log, host):
     env = {k: v for k, v in os.environ.items() if not k.startswith('GUNFINGER_')}
 
@@ -111,8 +117,7 @@ def run_recipe(out, sets, jobs, log, host):
         result = subprocess.run(cmd, cwd=cwd, env=env, stdout=stdout, stderr=log,
                                 stdin=subprocess.DEVNULL)
         if result.returncode:
-            hint = DECODER if stage == 'Compare audio' else ''
-            raise ValueError(f'{stage} exited {result.returncode}. See {log.name}. {hint}')
+            raise ValueError(f'{stage} exited {result.returncode}. See {log.name}.')
 
     target = out / 'target'
     run('Build', 'cargo', 'build', '--locked', '--release', '--workspace',
@@ -122,11 +127,7 @@ def run_recipe(out, sets, jobs, log, host):
     plays = [*python, TOOLS / 'unmixdb_window_plays.py']
     design = 'Q/plays.json'
     run('Generate', *plays, 'generate', *sets, '--seed', '2410', '--out', 'Q', '--jobs', jobs)
-    run('Compare audio', *plays, 'compare', REFERENCE, 'Q/digests.txt')
-    for file, sha in [('Q/digests.txt', DIGESTS), (design, DESIGN)]:
-        with (out / file).open('rb') as source:
-            check(f'{file} SHA-256. {DECODER}', digest(source), sha)
-    print('843 audio digests and design match.', flush=True)
+    verify_generated(out / 'Q')
     run('Libraries', *plays, 'libraries', *sets, '--plays', design, '--out', 'L')
     for name in ('empty.toml', 'verdicts.txt', 'titles.txt'):
         (out / 'L' / name).touch(exist_ok=False)
@@ -254,11 +255,18 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--archives-dir', type=Path, help='directory with the three original ZIPs')
     source.add_argument('--fetch', action='store_true', help='download the three ZIPs from Zenodo')
-    parser.add_argument('--out', required=True, type=Path, help='new directory, must not exist')
+    source.add_argument('--verify-generated', type=Path, help='only verify digests.txt and plays.json in Q')
+    parser.add_argument('--out', type=Path, help='new directory, must not exist')
     parser.add_argument('--jobs', type=int, default=2, help='workers per stage (1-8, default 2)')
     args = parser.parse_args()
     if sys.version_info < (3, 11):
         parser.error('Python 3.11 or later is required for tomllib in the scorer')
+    if args.verify_generated is not None:
+        if args.out:
+            parser.error('--verify-generated takes no --out')
+        return verify_generated(args.verify_generated)
+    if not args.out:
+        parser.error('specify --out for a repeat')
     if not 1 <= args.jobs <= 8:
         parser.error('--jobs must be between 1 and 8')
     out = args.out.absolute()

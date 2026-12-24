@@ -5,7 +5,7 @@
 import { readRepositoryFile } from "./markdown.ts";
 
 const FRESH = "docs/experiments/data/0794-window-rules-figure.json";
-const PUBLIC = "docs/experiments/data/0851-unmixdb-window-plays.json";
+const PUBLIC = "docs/publication/paper/figures/figure-1-bins.json";
 const POINTS = "docs/publication/paper/figures/figure-2-points.json";
 
 export const figureSources = { fresh: FRESH, public: PUBLIC, points: POINTS } as const;
@@ -19,9 +19,10 @@ interface FreshRow {
   seconds: number;
 }
 
-interface PublicPlay {
+interface PublicBin {
   length_seconds: number;
-  phase_seconds: number;
+  second: number;
+  plays: number;
   found: Record<string, number>;
 }
 
@@ -90,11 +91,45 @@ function panel(
   };
 }
 
+function exactFields(value: object, fields: string[]) {
+  if (Object.keys(value).length !== fields.length || fields.some((k) => !Object.hasOwn(value, k)))
+    throw new Error("Unexpected phase fields");
+}
+
+export function publicBins(source: string): PublicBin[] {
+  const data = JSON.parse(source) as { bins: PublicBin[] };
+  exactFields(data, ["bins"]);
+  const { bins } = data;
+  if (!Array.isArray(bins) || bins.length !== 20) throw new Error("Expected 20 phase bins");
+  const seen = new Set<string>();
+  for (const bin of bins) {
+    exactFields(bin, ["length_seconds", "second", "plays", "found"]);
+    exactFields(
+      bin.found,
+      phaseRules.map((rule) => rule.key),
+    );
+    const { length_seconds, second, plays } = bin;
+    const key = `${length_seconds}/${second}`;
+    if (
+      ![15, 20].includes(length_seconds) ||
+      !Number.isInteger(second) ||
+      second < 0 ||
+      second > 9 ||
+      !Number.isInteger(plays) ||
+      plays < 1 ||
+      seen.has(key)
+    )
+      throw new Error(`Invalid phase bin ${key}`);
+    seen.add(key);
+  }
+  return bins;
+}
+
 /** Figure 1: plays found by the play's start within the window; cut and faded plays pooled. */
 export function phasePanels(): PhasePanel[] {
   const fresh = (JSON.parse(readRepositoryFile(FRESH)) as { fresh: { rows: FreshRow[] } }).fresh
     .rows;
-  const plays = (JSON.parse(readRepositoryFile(PUBLIC)) as { plays: PublicPlay[] }).plays;
+  const bins = publicBins(readRepositoryFile(PUBLIC));
   return [15, 20].flatMap((seconds) => [
     panel("private", "Private collection, new recordings", seconds, (rule) =>
       pool(
@@ -105,12 +140,13 @@ export function phasePanels(): PhasePanel[] {
     ),
     panel("public", "Public (UnmixDB open half)", seconds, (rule) =>
       pool(
-        plays
-          .filter((play) => play.length_seconds === seconds)
-          .map((play) => {
-            const found = play.found[rule];
-            if (found === undefined) throw new Error(`a public play lacks the rule ${rule}`);
-            return [Math.trunc(play.phase_seconds) % 10, found, 1];
+        bins
+          .filter((bin) => bin.length_seconds === seconds)
+          .map((bin) => {
+            const found = bin.found[rule];
+            if (found === undefined || !Number.isInteger(found) || found < 0 || found > bin.plays)
+              throw new Error(`invalid count for ${rule}`);
+            return [bin.second, found, bin.plays];
           }),
       ),
     ),

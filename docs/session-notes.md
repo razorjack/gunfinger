@@ -33,6 +33,7 @@ Numbers can be missing and merges can arrive out of order.
 - [179](#session-179), 2026-12-24, publication audit, `s179-publication-audit`.
 - [181](#session-181), 2026-12-24, session disk space, `master`.
 - [180](#session-180), 2026-12-24, repository privacy and history, `s180-repository-audit`.
+- [182](#session-182), 2026-12-25, study tables, `s182-study-tables`.
 
 ## Session 161
 
@@ -691,3 +692,28 @@ and [primary texts](publication/paper/prior-work.md).
   synthetic tests, checked all four exit lines, verified the counts
   against Git and checked the merged documentation. The audit covers
   the pinned revision. Review subsequent changes before distribution.
+
+## Session 182
+
+- [Scope](brief-182.md), [verification](session-182-checklist.md)
+  and [schema](publication/study-tables.md). Base 626c9c38. No change
+  to detection, experiments, licences, draft status or release switches.
+- The 702 local rows match 0851. The 20 pooled public bins reproduce
+  the SVG and browser markers. A single pinned checksum verifies the
+  local list. The legacy kit still uses names, now allowed from a
+  verified local list. Never distribute its local export by mistake.
+- First Sol high review exposed the exact timing join. Even without
+  the key, all 117 phases recover target order with the public recipe.
+  Reassess the combined files before any decision on full precision.
+  The first review also prompted the standalone recount, explicit
+  alternate inventory and stricter bin checks.
+- Keep primary work/s182/candidate and the separate private directory
+  local. The table-only check covers 12 settings. See the checklist
+  for the 34 saved comparisons, 40 fresh kit checks and omitted report.
+  The original source records still exist in the private repository.
+  Check history, links, checkout dependencies and the complete runner
+  on the actual proposed distribution. D21 and D22 still apply.
+- Final Sol high review prompted rejection of extra fields in linked
+  bins and checks for shared onset. A unanimous bin can reveal outcomes
+  by ordinal. Both final test runs passed. Of 716 source matches,
+  215 also match a recomputed bundle value. See the checklist for scope.

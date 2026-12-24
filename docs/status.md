@@ -281,3 +281,11 @@ remote-tracking refs reach 1,869 of 1,872 master commits. Preserve
 the private original and verify access before planning a public copy.
 Integrated `81b18838` locally after session 181. Verified the pinned
 counts, synthetic fixture and [handoff](session-notes.md#session-180).
+
+## 2026-12-25, session 182, study tables
+
+The [local candidate](publication/study-tables.md) preserves all 702
+plays. Both phase and onset recover the original target order. Keep
+the tables local. Figure 1 uses only aggregate public counts. The
+legacy kit passed 40 checks without the archival digest list.
+See the [checks](session-182-checklist.md) for the saved comparisons.

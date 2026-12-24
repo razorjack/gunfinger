@@ -815,6 +815,7 @@ def export_s137_s135(keyed, mods, by_key, opportunities, evidence):
         sys.exit(f'session 137\'s search of session 135\'s controls covers {len(seen)} of 3,000 queries')
 
 
+S141_DIGESTS = 'e5d415694c7b49e39e8c3c21fb4a9f1c68796fd41dc8352e29990231a08b1d3b'
 UNMIXDB_INVENTORY = os.path.join(HERE, '..', '..', 'docs', 'experiments', 'data', '0854-unmixdb-window-digests.txt')
 
 
@@ -825,8 +826,11 @@ def unmixdb_inventory(path=None):
     path = path or UNMIXDB_INVENTORY
     if not os.path.exists(path):
         sys.exit(f'{path}: the inventory of UnmixDB\'s open half is missing')
-    with open(path) as f:
-        return {line.split(None, 1)[1].strip()[len('decoded/'):] for line in f
+    with open(path, 'rb') as f:
+        data = f.read()
+    if hashlib.sha256(data).hexdigest() != S141_DIGESTS:
+        sys.exit('UnmixDB inventory differs from the registered digest list')
+    return {line.split(None, 1)[1].strip()[len('decoded/'):] for line in data.decode().splitlines()
                 if line.split(None, 1)[1].startswith('decoded/')}
 
 
@@ -863,6 +867,10 @@ def export_s141(keyed, plays_path, present_path, held_paths, materials, opportun
     names = [q['name'] for q in design['queries']]
     if len(set(names)) != len(names) or set(present) != set(names) or set(held) != set(names):
         sys.exit('the runs are not one line per play on each arm')
+    # Older archival runs and alternate designs use the original inventory.
+    local = os.path.join(os.path.dirname(plays_path), 'digests.txt')
+    if inventory_path is None and (digest or not os.path.exists(UNMIXDB_INVENTORY)) and os.path.exists(local):
+        inventory_path = local
     inventory = unmixdb_inventory(inventory_path)
     outside = sorted({x for q in design['queries'] for x in (q['target'], q['surroundings'])} - inventory)
     if outside:
@@ -948,7 +956,7 @@ def cmd_export_public(args):
     keyed = Keyed(load_key(args.key, args.outdir))
     materials, opportunities, evidence = [], [], []
     export_s141(keyed, args.plays, args.present, args.held_out, materials, opportunities, evidence,
-                digest=not args.any_plays)
+                digest=not args.any_plays, inventory_path=args.inventory)
     write_bundle(args.outdir, materials, opportunities, evidence)
 
 
@@ -2632,6 +2640,7 @@ def main(argv=None):
     e.add_argument('--plays', required=True)
     e.add_argument('--present', required=True)
     e.add_argument('--held-out', nargs=5, required=True)
+    e.add_argument('--inventory', help='original pinned digests.txt for an alternate design')
     e.add_argument('--any-plays', action='store_true', help='accept a plays file other than session 141\'s')
     e = sub.add_parser('public')
     e.add_argument('bundle')

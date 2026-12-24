@@ -38,7 +38,6 @@ const licences = await renderMarkdown(
 );
 
 const recipe = "docs/publication/unmixdb-window-test.md";
-const digestList = "docs/experiments/data/0854-unmixdb-window-digests.txt";
 const checkProgramBytes = statSync(repositoryPath(bundle.checkProgram)).size;
 const recipeBytes = statSync(repositoryPath(recipe)).size;
 
@@ -265,11 +264,10 @@ const items = [
       </p>
       <p>
         We repeated the searches on all six indexes from a fresh checkout and new downloads of the
-        same three archives. All 843 entries in the{" "}
-        <a href={repositoryLink(digestList)}>digest list</a> matched, and we reproduced the counts
-        and intervals below. The list covers 702 queries and 141 excerpts decoded at −3% with FFmpeg
-        9.0.3 on x86-64 Linux. A different decoder build may change a sample and occasionally a
-        count near a threshold.
+        same three archives. All 843 digests matched, and we reproduced the counts and intervals
+        below. The recipe checks the entire local list with one SHA-256 value. The list covers 702
+        queries and 141 excerpts decoded at −3% with FFmpeg 9.0.3 on x86-64 Linux. A different
+        decoder build may change a sample and occasionally a count near a threshold.
       </p>
       <h3 id="kit-steps">From the archives to the results</h3>
       <Names />
@@ -284,8 +282,8 @@ const items = [
         <div>
           <dt>Rights</dt>
           <dd>
-            Get the audio directly from Zenodo record 1422385. We provide digests for the queries
-            you generate locally. The scripts are in{" "}
+            Get the audio directly from Zenodo record 1422385. We give a checksum for the list you
+            generate locally. The scripts are in{" "}
             <a href={repositoryLink("scripts/analysis")}>the repository</a>.
           </dd>
         </div>
