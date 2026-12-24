@@ -18,10 +18,7 @@ interface Play {
   play_seconds: number;
   speed: number;
   true_asset: string;
-  credits: Record<
-    string,
-    { table_licence: string; table_licence_url: string; attribution: string; page_url: string }
-  >;
+  credits: Record<string, { page_url: string }>;
   phases: {
     phase: number;
     play_from_seconds: number;
@@ -59,6 +56,7 @@ const base = "publication/figures/data/fig2-grid/";
 export const GET: APIRoute = () => {
   const index = readDocsJson<Index>(base + "index.json");
   const play = readDocsJson<Play>(base + "true-play.json");
+  const { sources } = readDocsJson<{ sources: { page: string }[] }>(base + "credits.json");
   const pairs = (counted: Counted[] | undefined): [number, number][] =>
     (counted ?? []).map(({ window, hits }) => [window, hits]);
   return jsonResponse({
@@ -67,12 +65,11 @@ export const GET: APIRoute = () => {
     note: index.note,
     playSeconds: play.play_seconds,
     speed: play.speed,
-    credits: Object.values(play.credits).map((credit) => ({
-      licence: credit.table_licence,
-      licenceUrl: credit.table_licence_url,
-      attribution: credit.attribution.replaceAll('\\"', '"'),
-      page: credit.page_url,
-    })),
+    credits: Object.values(play.credits).map(({ page_url }) => {
+      const credit = sources.find((source) => source.page === page_url);
+      if (!credit) throw new Error(`Missing Figure 2 credit for ${page_url}`);
+      return credit;
+    }),
     phases: play.phases.map((phase) => ({
       phase: phase.phase,
       from: phase.play_from_seconds,

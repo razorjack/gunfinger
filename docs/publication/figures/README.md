@@ -10,32 +10,46 @@ is `website/` (`docs/website.md`); it reads these files where they are.
 
 ## Material and licences
 
-Figures 1 and 2 use public recordings. The two Figure 2 examples
-`true-play.json` and `shared-passage.json` give the source pages,
-licences and attributions for the five files used in the examples.
+Figures 1 and 2 use public recordings. The licences below describe the
+source music. The Figure 2 downloads contain measurements and credits,
+without the test audio. Keep `credits.json` with the examples. It expands
+the abbreviated sample names in the exports and distinguishes the two
+Redmann files. We checked the source pages on 24 December 2026.
 
-- **Figure 1’s excerpt** is 140.0-160.0 s of "World of Fantasy (Beat
-  Doctor remix)" by Psychadelik Pedestrian, position 4 of "Toucan Music
-  presents 2010" (release page https://www.toucanmusic.com/releases/tou272;
-  file SHA-256 `ad745169...`), licensed CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). The release page credits it as follows.
-  "2010 Remixes : Part 3 by Psychadelik Pedestrian is licensed under a
-  Creative Commons Attribution 4.0 International License." The same
-  credit is inside `fig1-speed/reference.json` (`made.credit`).
-- **Figure 2.** The index covers 18 tracks from "Toucan Music presents
-  2010" and a second file for positions 2, 13 and 15, making 21 files.
-  Each test places 20 seconds of a target between passages from two
-  unindexed tracks on "Break the Mixter" volume 1. We export the
-  measurements and credits (`credits`), without the test audio.
-  The targets are Psychadelik Pedestrian’s “World of Fantasy” and
-  Redmann’s “You Make Me”, both remixed by Beat Doctor. The surrounding
-  tracks are “Day & Night” by Olenergy and “Water is Bad (bill berry
-  mix)” by William Berry.
-  The source pages list CC BY 4.0 for position 4, CC BY-NC 4.0 for
-  position 2 and CC BY-NC 3.0 for the surrounding tracks. For the
-  second file at position 2, the mix page linking to it states
-  CC BY-NC 3.0 Unported. The file’s `page_licence` records that notice.
-  Its `table_licence` says 4.0.
+- **Figures 1 and 2.** Psychadelik Pedestrian, “World of Fantasy (Beat
+  Doctor remix)”, from [2010 Remixes : Part 3](https://www.toucanmusic.com/releases/tou272),
+  track 1 (5:16), [Toucan Music](https://www.toucanmusic.com/).
+  The release credits Psychadelik Pedestrian under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Figure 1 uses 140–160 s of this remix. See `made.credit` in
+  `fig1-speed/reference.json` for the file digest. Figure 2 uses
+  another passage in `true-play.json`.
+- **Figure 2, shared passage.** We played Redmann’s “You Make Me (Beat
+  Doctor remix)” from [2010 Remixes : Part 1](https://www.toucanmusic.com/releases/tou268),
+  track 1 (7:02), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+  The file credits composer Andrew Amery and names Toucan Music as
+  publisher and copyright holder. We also indexed the 6:05 version
+  on [Best Bytes Volume 2](https://www.toucanmusic.com/albums/toulp6),
+  track 17. Both that album and [Toucan Music presents 2010](https://www.toucanmusic.com/mixes/tou2010)
+  link to the shorter file under [CC BY-NC 3.0 Unported](https://creativecommons.org/licenses/by-nc/3.0/).
+  In `shared-passage.json` its `page_licence` records this notice.
+  The original `table_licence` and its URL refer to the EP.
+- **Before each play.** [Day & Night](https://ccmixter.org/files/qpec/16673)
+  by Olenergy (file credit © 2008 Charlie Bit Me, qpec). The upload credits
+  [Transgenic (Acappella)](https://ccmixter.org/files/trifonic/14569) by
+  Trifonic and [Anji Bee – Crossing The Pond – vocals](https://ccmixter.org/files/CC_Asia_Band/15953)
+  by CC_Asia_Band featuring Anji Bee.
+- **After each play.** [Water is Bad (bill berry mix)](https://ccmixter.org/files/williamberry/11743)
+  by William Berry (© 2007 William Berry). The upload credits
+  [Water Is Bad (A Capella)](https://ccmixter.org/files/clayne/11685)
+  by c.layne. All five ccMixter music pages state
+  [CC BY-NC 3.0 Unported](https://creativecommons.org/licenses/by-nc/3.0/).
+  These are sample credits for the recordings. We did not check which
+  samples occur in the passages.
+- **Figure 2 method.** We placed each 20 s play at 0.97 speed between
+  passages from the two unindexed tracks on *Break the Mixter* volume 1,
+  with hard cuts. We searched 18 Toucan 2010 tracks plus second files
+  for positions 2, 13 and 15.
 - **Figure 3.** We calculated rates and counts from saved searches
   of the private collection in session 138. The file contains no names.
 - **Figure 4.** We searched Stakka & Skynet’s *Knowledge Magazine*
@@ -50,8 +64,8 @@ licences and attributions for the five files used in the examples.
 the file's start (as the index decodes it), both channels, Opus at 64
 kbit/s, 50 ms fades at both ends against clicks (the analysed renders have
 none), 180 KB. Credit as above; `audio/ATTRIBUTION.txt` holds it beside the
-file. Whether the website publishes the audio is the user's decision.
-Recipe:
+file. The Opus file carries artist, title with cut times and CC BY 4.0 tags.
+The following command describes the audio processing only. It omits those tags.
 
     ffmpeg -i "World_Of_Fantasy_(Beat_Doctor_remix).mp3" \
       -af "atrim=start=140:end=160,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=19.95:d=0.05" \
@@ -422,6 +436,7 @@ for figures 1 and 2 is the manifest from experiment 0820.
 | `data/fig1-speed/reference.json` | 1 | 293,605 |
 | `data/fig1-speed/conditions.json` and `conditions/` | 53 | 1,880,228 (renders 18-49 KB each, the list 6 KB) |
 | `data/fig2-grid/` (`index.json`, `true-play.json`, `shared-passage.json`) | 3 | 791,738 (17, 269 and 506 KB) |
+| `data/fig2-grid/credits.json` (maintained separately from the exports) | 1 | 2,776 |
 | `data/fig3-risk.json` | 1 | 80,947 |
 | `audio/fig1-excerpt.opus` | 1 | 180,180 |
 | `audio/fig1-excerpt.m4a` | 1 | 247,458 |

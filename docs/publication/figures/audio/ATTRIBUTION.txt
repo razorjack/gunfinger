@@ -18,3 +18,9 @@ fades at both ends, encoded as Opus at 64 kbit/s and as AAC at
 channel, resampled to 8 kHz, 0.384 s kept before the 20 s and
 0.496 s after to include the final analysis window,
 stored as 16-bit samples at half level, no fades.
+
+Beat Doctor remixed the track. Source: track 1 of tou272, Toucan Music
+(https://www.toucanmusic.com/). The separate 20.88 s analysis input
+covers 139.616 to 160.496 s, signed 16-bit little-endian PCM. The guide
+shows plots in time with playback. Controls can change speed and pitch,
+filter the sound and add noise. No endorsement is implied.
