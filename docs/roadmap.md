@@ -189,8 +189,12 @@ statistics wait for D7.
 
 ## Engineering
 
-- **Before publishing.** Check history for private audio before any
-  repository release. Library names stay in the local record. For the
+- **Before publishing.** Follow the [audit](publication/audit-179.md).
+  The author rewrites the personal page and decides on the PCM margins,
+  derived figures and access to the 0851 input used to build and link
+  Figure 1. Verify a sanitised checkout and review history before any
+  release. Check history for private audio. Library names stay in the
+  local record. For the
   evidence bundle add 0741's tables, 0794's continuous grid start and 0802's
   intervals (0932–0933). Respect D21–22, 0821 and [site
   restrictions](website.md#rules-the-site-keeps).

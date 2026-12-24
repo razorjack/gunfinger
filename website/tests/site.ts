@@ -41,15 +41,16 @@ const PRIVATE: [name: string, pattern: RegExp][] = [
 // Audio files that may be named: the excerpt, the demonstrated mix by its title, the README's
 // example, and the files of the public mixes, which the figure data credits.
 const AUDIO_NAMES =
-  /fig1-excerpt[\w-]*\.(opus|m4a|s16le)|Knowledge Magazine Mix \(2000\)\.m4a|\bmix\.m4a|\*\.m4a|(T10|B1)\/tracks\/\d+\/[^"\s]+\.mp3|World_Of_Fantasy_\(Beat_Doctor_remix\)\.mp3|queries\/[^"\s]*\.wav|\*\.wav/g;
+  /fig1-excerpt[\w-]*\.(opus|m4a|s16le)|Knowledge Magazine Mix \(2000\)\.m4a|\bmix\.m4a|\*\.m4a|World_Of_Fantasy_\(Beat_Doctor_remix\)\.mp3|queries\/[^"\s]*\.wav|\*\.wav/g;
 
-// The files of the public mixes, by the names the manifest of experiment 0820 gives them.
+// Only the five source files credited in the two published grid examples.
 const publicFiles = [
-  ...readFileSync(
-    resolve(dist, "../../docs/experiments/data/0820-public-mixes-manifest.tsv"),
-    "utf8",
-  ).matchAll(/[^\t\/]+\.mp3/g),
-].map(([name]) => name);
+  "B1/tracks/5/qpec_-_Day_Night.mp3",
+  "B1/tracks/9/williamberry_-_Water_is_Bad_(bill_berry_mix).mp3",
+  "T10/tracks/2/You_Make_Me_(Beat_Doctor_remix).mp3",
+  "T10/tracks/2-mixpage/You_Make_Me_(BD_remix_-_BB2).mp3",
+  "T10/tracks/4/World_Of_Fantasy_(Beat_Doctor_remix).mp3",
+];
 
 const results: string[] = [];
 const check = async (name: string, body: () => void | Promise<void>): Promise<void> => {
@@ -65,7 +66,7 @@ const check = async (name: string, body: () => void | Promise<void>): Promise<vo
 await check("the site is served from the root of its own domain", () => {
   assert.equal(readFileSync(join(dist, "CNAME"), "utf8").trim(), SITE);
   for (const path of pages)
-    assert.match(html(path), new RegExp(`rel="canonical" href="https://${SITE}/`));
+    assert.ok(html(path).includes(`rel="canonical" href="https://${SITE}${path}"`), path);
 });
 
 await check("the three files derived from UnmixDB are not in the site", () => {
@@ -74,6 +75,32 @@ await check("the three files derived from UnmixDB are not in the site", () => {
   for (const path of pages)
     for (const name of WITHHELD)
       assert.doesNotMatch(html(path), new RegExp(`href="[^"]*${name.replaceAll(".", "\\.")}"`));
+});
+
+await check("only the credited excerpt ships as audio and no source maps ship", () => {
+  const audio = files
+    .filter((file) => /\.(aac|mp3|flac|m4a|wav|aiff?|ogg|opus|s16le)$/i.test(file))
+    .map((file) => relative(dist, file))
+    .sort();
+  assert.deepEqual(audio, [
+    "audio/fig1-excerpt-8k.s16le",
+    "audio/fig1-excerpt.m4a",
+    "audio/fig1-excerpt.opus",
+  ]);
+  assert.deepEqual(
+    files.filter((file) => file.endsWith(".map")),
+    [],
+  );
+  for (const file of text.filter((file) => /\.(js|css)$/.test(file)))
+    assert.doesNotMatch(readFileSync(file, "utf8"), /sourceMappingURL=/, relative(dist, file));
+});
+
+await check("the examples credit their sources without linking the wider manifest", () => {
+  const page = html("/material/");
+  assert.doesNotMatch(page, /0820-public-mixes-manifest/);
+  for (const example of ["true-play", "shared-passage"]) {
+    assert.ok(page.includes(`href="/material/figures/fig2-grid/${example}.json"`));
+  }
 });
 
 await check("nothing of the private collection is named", () => {
@@ -119,7 +146,7 @@ await check("every link within the site leads to a file", () => {
 await check("a draft says so on its page, in its metadata and in every list", () => {
   const drafts = pages.filter((path) => /^\/research\/.+/.test(path));
   assert.ok(drafts.length >= 2, "the paper and the findings are pages");
-  for (const path of drafts) {
+  for (const path of [...drafts, "/why/"]) {
     const page = html(path);
     assert.match(page, /<title>Draft: /, `${path}: the title`);
     assert.match(page, /<meta name="robots" content="noindex">/, `${path}: robots`);
@@ -148,9 +175,15 @@ await check("both papers link to each other and to the relevant material", () =>
   ] as const) {
     assert.ok(html(from).includes(`href="${to}"`), `${from} -> ${to}`);
   }
-  for (const path of [windows, engines, recipe]) {
-    for (const match of html(path).matchAll(/href="(\/[^"#]*)#([^"]+)"/g)) {
-      assert.ok(html(match[1]!).includes(`id="${match[2]}"`), `${path} -> ${match[0]}`);
+});
+
+await check("links to sections lead to an id on the destination page", () => {
+  for (const path of pages) {
+    for (const match of html(path).matchAll(/href="(\/[^"#]*)?#([^"]+)"/g)) {
+      assert.ok(
+        html(match[1] ?? path).includes(`id="${decodeURIComponent(match[2]!)}"`),
+        `${path} -> ${match[0]}`,
+      );
     }
   }
 });

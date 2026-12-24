@@ -28,6 +28,8 @@ class Tables(unittest.TestCase):
 
     def test_mutations(self):
         for old, new in [("94 | 2 | 6", "94 | 6 | 2"),
+                         ("| 463 | +43 | +24 |", "| 559 | +43 | +24 |"),
+                         ("| 107 | 637 |", "| 105 | 636 |"),
                          ("shifted decision, 198 |", "shifted decision, 240 |"),
                          ("| 6 | 0 | 7 | 1 |", "| 6 | 1 | 7 | 0 |"),
                          ("Original | Search", "Search | Original"),

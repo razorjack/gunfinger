@@ -15,5 +15,6 @@ International License."
 Changes: cut to 20 s. fig1-excerpt.opus and fig1-excerpt.m4a: 50 ms
 fades at both ends, encoded as Opus at 64 kbit/s and as AAC at
 96 kbit/s, metadata replaced. fig1-excerpt-8k.s16le: mixed to one
-channel, resampled to 8 kHz, 0.38 s kept before and after the 20 s,
+channel, resampled to 8 kHz, 0.384 s kept before the 20 s and
+0.496 s after to include the final analysis window,
 stored as 16-bit samples at half level, no fades.

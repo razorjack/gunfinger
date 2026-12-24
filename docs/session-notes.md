@@ -30,6 +30,7 @@ Numbers can be missing and merges can arrive out of order.
 - [176](#session-176), 2026-12-21, public window command, `s176-public-paper-reproduction`.
 - [177](#session-177), 2026-12-22, previously counted entries and pooling, `s177-hit-sufficiency`.
 - [178](#session-178), 2026-12-22, fifth website draft and engine article, `s178-fifth-draft`.
+- [179](#session-179), 2026-12-24, publication audit, `s179-publication-audit`.
 
 ## Session 161
 
@@ -610,3 +611,37 @@ and [primary texts](publication/paper/prior-work.md).
   build, rendered comparisons and plot checks. The first browser run
   ended with status 143. All 17 checks passed on the revised build.
   See `work/s178/master/run.log` and the logs beside it.
+
+## Session 179
+
+2026-12-24, `s179-publication-audit` from local master `f04595d6`.
+[Brief](brief-179.md), [checks](session-179-checklist.md) and
+[publication audit](publication/audit-179.md).
+
+- Keep both studies as website drafts. Corrected the random-passage
+  comparisons, calibration wording, Wang references, kit and recipe
+  instructions, description of saved candidates and PCM margins.
+  No change to detection, labels, workflow, licences or release flags.
+- The first independent Sol high review found no scientific blocker.
+  It prompted explicit exclusions of same-name-only files from Table 5,
+  the union of additions for the five-recording floor and the choice
+  of primary ceilings on development data.
+- The second independent Sol high review confirmed the hold. Figure 1
+  needs 0851 both to build and as a source link. The audit describes
+  the alternative if only bins are approved. Removed the wider
+  manifest and internal brief links from the material page, credited
+  the examples directly and repaired the 0980 summary.
+- The locked build used tracked inputs with cached dependencies.
+  Rechecked saved comparisons, both rendered papers, plots and the
+  browser controls. The final build passed all 20 site checks.
+  No data runs, full Rust suite or bundle checks
+  on actual tables. Scratch, logs and screenshots are under
+  `work/s179/` in the main checkout.
+- The author decides when to publish. Review the longer PCM input,
+  figure data, repository links and sanitised distribution separately.
+  Keep D1, D5–7 and D21–22. No change to stores or scoring snapshots.
+- Integrated `aacb926f` locally. Rechecked the 716 numbers, four
+  paper tests, 34 saved comparisons, site build, four unit tests and
+  20 site checks. Verified 417 local references, download contents and
+  the Figure 1 source link. Logs in `work/s179/master/`. Clarified
+  the existing D22 approval and remaining D21 question in the audit.
