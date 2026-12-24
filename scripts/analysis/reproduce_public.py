@@ -16,6 +16,10 @@ import urllib.request
 import zipfile
 
 TOOLS = Path(__file__).resolve().parent
+# The documented command runs with -I, which omits the script directory.
+sys.path.insert(0, str(TOOLS))
+from space import require_space
+
 ROOT = TOOLS.parents[1]
 REFERENCE = ROOT / 'docs/experiments/data/0854-unmixdb-window-digests.txt'
 ARCHIVES = {
@@ -258,6 +262,7 @@ def main():
     if not 1 <= args.jobs <= 8:
         parser.error('--jobs must be between 1 and 8')
     out = args.out.absolute()
+    require_space(out, 10_000_000_000)
     out.mkdir(mode=0o700, parents=True)
     info = versions()
     print(out, info, flush=True)

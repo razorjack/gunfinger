@@ -3,6 +3,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+command -v python3 >/dev/null 2>&1 || { echo "Python 3 is needed to check free disk space" >&2; exit 1; }
+python3 -B scripts/analysis/space.py 5 "${CARGO_TARGET_DIR:-target}"
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 # The invariant engine's opt-in search profile (`invariant::probe`),
@@ -32,10 +34,5 @@ else
   echo "skipped: the listening page's JavaScript tests, which need Node 22.7 or newer (AGENTS.md, \"The listening tool\")"
 fi
 
-# The analysis scripts' tests (`scripts/analysis/test_*.py`), with Python's
-# own unittest and no packages, when Python 3 is installed.
-if command -v python3 >/dev/null 2>&1; then
-  python3 -B -m unittest discover -s scripts/analysis -p 'test_*.py'
-else
-  echo "skipped: the analysis scripts' tests, which need Python 3"
-fi
+# Standard-library tests, including disposable Git worktrees.
+python3 -B -m unittest discover -s scripts/analysis -p 'test_*.py'

@@ -263,3 +263,11 @@ The [author’s decisions](decisions-queue.md#decided) cover the analysis
 margins, a free project with optional tips still undecided, and preserving
 development history. Assess the remaining uses from Poland, including
 a possible quotation from the mix. No release or audio change.
+
+## 2026-12-24, session 181, disk space
+
+The [storage guide](session-storage.md) covers job budgets, active
+sessions, automatic retirement after integration and retrospective
+cleanup. The [checks](session-181-checklist.md) include a read-only
+plan through session 179. Actual deletion tests used disposable Git
+repositories. See the [handoff](session-notes.md#session-181).

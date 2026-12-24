@@ -12,6 +12,8 @@ import subprocess
 import tarfile
 import tempfile
 
+from analysis.space import require_space
+
 
 TARGETS = (
     "aarch64-apple-darwin",
@@ -65,6 +67,8 @@ def package(target, number, output):
     host = subprocess.check_output(["rustc", "-vV"], text=True).splitlines()
     if f"host: {target}" not in host:
         raise SystemExit(f"run on a native {target} host")
+    require_space(tempfile.gettempdir(), 2 * 2**30)
+    require_space(output, 100 * 2**20)
     with tempfile.TemporaryDirectory() as tmp:
         build = Path(tmp) / "build"
         # Panic locations can contain absolute source paths even after stripping.

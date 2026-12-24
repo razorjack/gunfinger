@@ -407,6 +407,12 @@ impl Padding {
             started.elapsed().as_secs_f64()
         );
         let started = Instant::now();
+        // The atomic write needs room for a second copy, including its source table.
+        let required = index.size_bytes() as u64 + (128 << 20);
+        if let Err(error) = crate::storage::require(path, required) {
+            eprintln!("skipping the saved index: {error}");
+            return Ok(index);
+        }
         let written = path
             .parent()
             .map_or(Ok(()), fs::create_dir_all)

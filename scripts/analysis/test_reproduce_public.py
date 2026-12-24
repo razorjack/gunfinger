@@ -27,6 +27,9 @@ class Repeat(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        capacity = patch.object(rp, 'require_space')
+        capacity.start()
+        self.addCleanup(capacity.stop)
         self.root = Path(tmp.name)
         self.out = self.root / 'new output'
         self.folder = 'mixotic-set044-excerpts'
@@ -100,6 +103,16 @@ class Repeat(unittest.TestCase):
                 rp.main()
             self.assertEqual(failure.exception.code, 2)
             self.assertIn('Python 3.11', err.getvalue())
+        self.assertFalse(self.out.exists())
+
+    def test_low_space_before_creating_output_or_downloading(self):
+        with patch.object(sys, 'argv', ['repeat', '--out', str(self.out), '--fetch']), \
+                patch.object(rp, 'require_space', side_effect=OSError('full')) as check, \
+                patch.object(rp, 'prepare') as prepare:
+            with self.assertRaisesRegex(OSError, 'full'):
+                rp.main()
+            check.assert_called_once_with(self.out, 10_000_000_000)
+            prepare.assert_not_called()
         self.assertFalse(self.out.exists())
 
     def test_existing_directory_untouched(self):

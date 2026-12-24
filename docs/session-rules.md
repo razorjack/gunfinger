@@ -83,12 +83,19 @@ A reading list, path in a report or default argument never grants access.
 
 ## Runs
 
+Follow [session storage](session-storage.md) on startup, resume and
+completion. The integrator creates `work/sN/ACTIVE` in the primary checkout
+before launch. Keep it until the last job and review finish. Check each
+destination's free space before a large job. Record the budget and paths
+in the checklist.
+
 Keep scratch under `work/sNN/`, including logs, derived audio and reports.
 In a separate checkout follow the assignment's paths to shared data
 and use absolute paths. Write long output to logs and read summaries or
 tails. Keep large files out of the conversation. Keep the last two final
-builds in `work/bin/`. Remove per-session builds
-and renders that no saved report needs when finished.
+builds in `work/bin/`. Sign off the final commit for
+automatic cleanup at integration. Remove other per-session builds and
+renders only after checking no saved report or active job needs them.
 
 For jobs likely to exceed about 20 minutes, start detached under tmux.
 Give each a distinct name that is no other job's prefix, a log, resource

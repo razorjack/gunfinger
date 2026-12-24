@@ -7,6 +7,7 @@ generate audio with known transformations and score saved detections.
 The CLI and core know nothing about the answers.
 
 - [Check the harness without a collection](#a-first-check)
+- [Budget disk space and retire finished sessions](session-storage.md)
 - [Choose inputs and protect results](#paths-and-stores)
 - [Test a change to detection](#before-changing-detection)
 - [Read the scores](#what-counts-as-right)

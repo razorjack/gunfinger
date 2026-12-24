@@ -18,7 +18,9 @@ Listening judgments belong to evaluation alone.
    [session rules](docs/session-rules.md). Never edit the brief or
    reconsider a [FIXED] item. Use [Start or resume](docs/session-rules.md#start-or-resume)
    every time, including after compaction and when taking over as master.
-   The assignment names the session and branch.
+   The assignment names the session and branch. Keep the primary
+   `work/sN/ACTIVE` marker until the integration audit finishes. Follow
+   [session storage](docs/session-storage.md) for space checks and cleanup.
 2. Use the [reading guide](docs/reading.md) for the task. For ordinary
    work, follow the relevant path through the code and tests.
    [Using the CLI](docs/cli.md), [running the harness](docs/evaluation.md)

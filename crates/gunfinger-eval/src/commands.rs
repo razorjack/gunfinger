@@ -897,7 +897,25 @@ fn choose_ladder_count(harness: &Harness, command: &Command) -> Result<(), Strin
 }
 
 pub fn run(harness: &Harness, jobs: usize, command: Command) -> Result<(), String> {
+    use crate::storage::{GIB, require};
     check_global_options(harness, &command)?;
+    match &command {
+        Command::VariantStore(args) => require(&args.out, 5 * GIB)?,
+        Command::InvariantStore(args) if !args.list => {
+            require(&harness.paths.invariant_peaks_dir, 5 * GIB)?;
+        }
+        Command::Counterexamples(args) => require(&args.out, GIB)?,
+        Command::Passages(args) => require(&args.out, GIB)?,
+        Command::Versions(args) => require(&args.out, GIB)?,
+        Command::Sweep(_)
+        | Command::Shared(_)
+        | Command::SharedMixes(_)
+        | Command::Robust(_)
+        | Command::Recall(_)
+        | Command::Mixes(_)
+        | Command::Grid(_) => require(&harness.paths.work, GIB)?,
+        _ => {}
+    }
     choose_invariant_variant(harness, &command)?;
     choose_front_end(harness, &command)?;
     choose_refined_records(harness, &command)?;

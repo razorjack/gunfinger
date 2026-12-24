@@ -52,6 +52,7 @@ cd "$(dirname "$0")/.." || exit 1
 E="$B/gunfinger-eval"
 [ -x "$E" ] || { echo "no $E" >&2; exit 2; }
 # A scratch directory strictly below work/, never the regress directory.
+python3 -B scripts/analysis/space.py 10 "$W" || exit 1
 mkdir -p "$W" || exit 1
 REAL=$(realpath "$W")
 ROOT=$(realpath work)

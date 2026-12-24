@@ -31,6 +31,7 @@ Numbers can be missing and merges can arrive out of order.
 - [177](#session-177), 2026-12-22, previously counted entries and pooling, `s177-hit-sufficiency`.
 - [178](#session-178), 2026-12-22, fifth website draft and engine article, `s178-fifth-draft`.
 - [179](#session-179), 2026-12-24, publication audit, `s179-publication-audit`.
+- [181](#session-181), 2026-12-24, session disk space, `master`.
 
 ## Session 161
 
@@ -645,3 +646,20 @@ and [primary texts](publication/paper/prior-work.md).
   20 site checks. Verified 417 local references, download contents and
   the Figure 1 source link. Logs in `work/s179/master/`. Clarified
   the existing D22 approval and remaining D21 question in the audit.
+
+## Session 181
+
+2026-12-24, local master from `9786c5a6`.
+[Brief](brief-181.md), [checks](session-181-checklist.md) and
+[storage guide](session-storage.md).
+
+- Reserve scratch and mark it active before launch. At integration,
+  sign off the audited worker tip before merging. The first sign-off
+  installs local hooks if available. A deferred cleanup leaves the
+  branch and evidence in place.
+- Checked retrospective selection through 179 without applying it.
+  The estimate covers recognised disposable caches only. Review job
+  ownership and exceptional older heads before a live batch.
+- No changes to detection, stored formats, decisions or evaluation
+  baselines. No collection or listening runs. Only disposable
+  repositories exercised the hooks and deletion paths.

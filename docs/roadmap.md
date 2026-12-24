@@ -49,6 +49,8 @@ statistics wait for D7.
 
 ## Library and storage
 
+- **Session disk space.** [Checks and retirement](session-storage.md) implemented in session 181.
+
 - **Search memory at scale.** Outside the queue. Try sorting lines without
   the half-size copy while keeping detections identical (0029, 0063, 0086).
 - **On-disk index.** Built (ADRs 0011, 0014). Compression past 4.29 GB needs

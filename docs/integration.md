@@ -17,6 +17,7 @@ its ancestry to tell what reached local `master`.
   owned files, scratch paths, time and worker budgets. Limit concurrent
   inference-heavy threads to three. State review requirements and
   access in each assignment. Keep private coordination under `work/`.
+  Before launching, [protect the session and budget disk space](session-storage.md#start-and-resume).
 - Recover running jobs from the checklist and logs. In batches using
   markers, `work/sN/REGISTERED` records registration and
   `work/sN/WORK-DONE` holds the final commit. A notification alone
@@ -28,6 +29,11 @@ its ancestry to tell what reached local `master`.
   and applicable task checks. For detection require the full
   [staged comparison](evaluation.md#before-changing-detection).
   Prior comparisons never waive the sweep requirement.
+- After audit and before merging, follow [worker retirement](session-storage.md#integrate-a-worker).
+  Release `ACTIVE` and run `python3 -B scripts/session-storage.py ready "$branch" "$audited_head"`
+  only when the checkout and scratch are idle. Verify the hook result
+  after the merge. Use [scoped cleanup](session-storage.md#review-previous-sessions)
+  for a deferred retirement or existing custom hooks.
 - Integrate locally in the assigned checkout. Resolve common logs by
   preserving both records, checking IDs and links and reconciling
   conflicting decisions with the user. Recheck the combined tree
