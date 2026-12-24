@@ -197,7 +197,9 @@ statistics wait for D7.
   Keep the [repository](publication/audit-180.md) private. Preserve the
   original history. Verify existing access,
   agree on redactions and check the proposed history and distribution
-  before release. The credited PCM margins are approved (D22). For the
+  before release. The credited PCM margins are approved (D22). Check the
+  [source terms](publication/sources-183.md) before sharing guide
+  measurements, research tables or adding tips. For the
   evidence bundle add 0741's tables, 0794's continuous grid start and 0802's
   intervals (0932–0933). Respect D21–22, 0821 and [site
   restrictions](website.md#rules-the-site-keeps).

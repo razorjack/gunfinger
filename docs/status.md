@@ -281,3 +281,12 @@ remote-tracking refs reach 1,869 of 1,872 master commits. Preserve
 the private original and verify access before planning a public copy.
 Integrated `81b18838` locally after session 181. Verified the pinned
 counts, synthetic fixture and [handoff](session-notes.md#session-180).
+
+## 2026-12-25, session 183, recording credits
+
+The [source audit](publication/sources-183.md) distinguishes the two
+Redmann releases and finds 61 of 141 development excerpts without a
+licence field in the attribution list. Keep the release holds. See
+[checks](session-183-checklist.md) for the website and archive checks.
+Integrated `d16ecd81` locally. Rechecked the attribution counts and
+corrected the spacing around credit links in the rendered pages.

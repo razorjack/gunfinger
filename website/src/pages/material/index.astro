@@ -236,7 +236,14 @@ const items = [
         <div>
           <dt>Rights</dt>
           <dd>
-            Computed from UnmixDB's open half, which is listed under CC BY-NC-ND.
+            We used excerpts from sets 044, 222 and 281 of{" "}
+            <a href="https://doi.org/10.5281/zenodo.1422385">UnmixDB v1</a> by Diemo Schwarz and
+            Dominique Fourer, <em>UnmixDB: A Dataset for DJ-Mix Information Retrieval</em> (ISMIR,
+            2018), based on the{" "}
+            <a href="https://www.cp.jku.at/datasets/fingerprinting/">Mixotic collection</a>{" "}
+            described by Sonnleitner, Arzt and Widmer (ISMIR, 2016). Zenodo lists{" "}
+            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> for the
+            deposit. The archives also carry collection and individual track notices.
             {!PUBLISH_UNMIXDB_EVIDENCE &&
               " We provide the manifest while the terms for sharing the tables remain unresolved."}
           </dd>
@@ -345,7 +352,9 @@ const items = [
         The browser computes the spectrogram, peaks and pairs on{" "}
         <a href="/how-it-works/">How it works</a>. The search plots use saved measurements. The
         numbers here refer to the data exports, which have their own numbering separate from the
-        paper. All files are JSON except the tracklist. See{" "}
+        paper. All files are JSON except the tracklist. Keep{" "}
+        <a href="/material/figures/fig2-grid/credits.json">the five source credits</a> with Figure
+        2. The shorter Redmann file has a separate licence notice. See{" "}
         <a href={repositoryLink(figures.readme)}>
           <code>{figures.readme}</code>
         </a>{" "}
@@ -437,11 +446,11 @@ const items = [
       <blockquote class="credit">
         <p>
           "World of Fantasy (Beat Doctor remix)" by Psychadelik Pedestrian, from "2010 Remixes :
-          Part 3" on Toucan Music (
+          Part 3" on <a href="https://www.toucanmusic.com/">Toucan Music</a> (
           <a href="https://www.toucanmusic.com/releases/tou272">
             https://www.toucanmusic.com/releases/tou272
           </a>
-          ), position 4 of "Toucan Music presents 2010".
+          ). We used track 1 of the EP, also listed fourth on "Toucan Music presents 2010".
         </p>
         <p>
           Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),{" "}
@@ -457,7 +466,9 @@ const items = [
           We took 20 seconds and added 50 ms fades at each end for playback. We replaced the
           metadata and encoded Opus at 64 kbit/s and AAC at 96 kbit/s. For analysis we kept 0.384 s
           before the excerpt and 0.496 s after it to include the final window. We mixed to mono
-          without fades, resampled at 8 kHz and stored 16-bit samples at half level.
+          without fades, resampled at 8 kHz and stored 16-bit samples at half level. This 20.88 s
+          file runs from 139.616 to 160.496 s. The guide synchronises plots with playback and lets
+          you change speed and pitch, filter the sound and add noise.
         </p>
       </blockquote>
       <div class="table" tabindex="0" role="group" aria-label="Audio files and attribution">
@@ -488,8 +499,7 @@ const items = [
         <div>
           <dt>Rights</dt>
           <dd>
-            CC BY 4.0. The credit above covers each of the files and is required wherever the
-            excerpt is used.
+            Keep the credit and licence with all three files when sharing them under CC BY 4.0.
           </dd>
         </div>
         <div>

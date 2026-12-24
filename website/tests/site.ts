@@ -98,9 +98,46 @@ await check("only the credited excerpt ships as audio and no source maps ship", 
 await check("the examples credit their sources without linking the wider manifest", () => {
   const page = html("/material/");
   assert.doesNotMatch(page, /0820-public-mixes-manifest/);
-  for (const example of ["true-play", "shared-passage"]) {
+  for (const example of ["true-play", "shared-passage", "credits"]) {
     assert.ok(page.includes(`href="/material/figures/fig2-grid/${example}.json"`));
   }
+});
+
+await check("the guide credits the played versions and distinguishes the alternate", () => {
+  const page = html("/material/");
+  const guide = html("/how-it-works/");
+  const credits = page.replace(/<[^>]+>/g, "");
+  assert.match(credits, /281 of UnmixDB v1/);
+  assert.match(credits, /Retrieval \(ISMIR, 2018\), based on the Mixotic collection described by/);
+  assert.match(credits, /Zenodo lists CC BY-NC-ND 4\.0 for the deposit/);
+  assert.match(credits, /Keep the five source credits/);
+  assert.match(guide.replace(/<[^>]+>/g, ""), /margins\. Changes, credits and downloads/);
+  const read = (file: string) => JSON.parse(readFileSync(join(dist, file), "utf8"));
+  const grid = read("data/grid.json");
+  const base = "material/figures/fig2-grid/";
+  const { sources } = read(base + "credits.json");
+  assert.equal(sources.length, 5);
+  for (const name of ["true-play", "shared-passage"]) {
+    const play = read(base + name + ".json");
+    for (const [file, credit] of Object.entries<{ page_url: string }>(play.credits)) {
+      const source = sources.find((entry: { page: string }) => entry.page === credit.page_url);
+      assert.ok(source, file);
+      assert.ok(page.includes(`href="${source.page}"`));
+      assert.ok(page.includes(`href="${source.licenceUrl}"`));
+      if (name === "true-play")
+        assert.ok(grid.credits.some((c: { page: string }) => c.page === source.page));
+      if (file === play.related_asset) {
+        assert.equal(source.licenceUrl, "https://creativecommons.org/licenses/by-nc/3.0/");
+        assert.equal(source.album, "https://www.toucanmusic.com/albums/toulp6");
+      }
+    }
+  }
+  assert.equal(grid.credits.length, 3);
+  assert.equal(
+    grid.credits[0].attribution,
+    "World of Fantasy (Beat Doctor remix) by Psychadelik Pedestrian",
+  );
+  assert.ok(guide.includes('href="/material/#audio"'));
 });
 
 await check("nothing of the private collection is named", () => {
@@ -397,6 +434,11 @@ const keyboard = async (browser: Browser): Promise<void> => {
   const sound = page.locator("figure.frame", { hasText: "The beat in two pictures" });
   await sound.scrollIntoViewIfNeeded();
   await sound.locator(".credit a").first().waitFor();
+  for (const href of [
+    "https://www.toucanmusic.com/releases/tou272",
+    "https://creativecommons.org/licenses/by/4.0/",
+  ])
+    assert.equal(await sound.locator(`.credit a[href="${href}"]`).count(), 1);
   const position = sound.getByRole("slider", { name: "Position in the excerpt" });
   const frequency = sound.getByRole("slider", { name: "Frequency" });
   const canvas = sound.locator("canvas");

@@ -1,0 +1,55 @@
+{
+  "note": "Source notices checked 2026-12-24 for the two 20 s cut examples at 0.97 speed. The exports preserve the original table fields. In shared-passage.json the table's BY-NC 4.0 applies to the EP file only. The shorter file was indexed, not played. Sample links are uploader credits, not identifications in these passages.",
+  "label": "Toucan Music",
+  "labelUrl": "https://www.toucanmusic.com/",
+  "sources": [
+    {
+      "page": "https://www.toucanmusic.com/releases/tou272",
+      "attribution": "World of Fantasy (Beat Doctor remix) by Psychadelik Pedestrian",
+      "release": "2010 Remixes : Part 3, Toucan Music, track 1 (5:16)",
+      "role": "true-play target",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "page": "https://www.toucanmusic.com/releases/tou268",
+      "attribution": "You Make Me (Beat Doctor remix) by Redmann",
+      "release": "2010 Remixes : Part 1, track 1 (7:02). File tags name Andrew Amery as composer and Toucan Music in the copyright and publisher fields.",
+      "role": "shared-passage target",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+      "page": "https://www.toucanmusic.com/mixes/tou2010",
+      "attribution": "You Make Me (Beat Doctor remix) by Redmann",
+      "release": "Toucan Music presents 2010, position 2. Best Bytes Volume 2, Toucan Music, track 17 (6:05).",
+      "album": "https://www.toucanmusic.com/albums/toulp6",
+      "role": "shared-passage alternate in the index",
+      "licence": "CC BY-NC 3.0 Unported",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/3.0/"
+    },
+    {
+      "page": "https://ccmixter.org/files/qpec/16673",
+      "attribution": "Day & Night by Olenergy",
+      "copyright": "2008 Charlie Bit Me (qpec)",
+      "role": "before both targets",
+      "licence": "CC BY-NC 3.0 Unported",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "samplesUnderSameLicence": {
+        "Transgenic (Acappella) by Trifonic (2008)": "https://ccmixter.org/files/trifonic/14569",
+        "Anji Bee - Crossing The Pond - vocals by CC_Asia_Band featuring Anji Bee (2008)": "https://ccmixter.org/files/CC_Asia_Band/15953"
+      }
+    },
+    {
+      "page": "https://ccmixter.org/files/williamberry/11743",
+      "attribution": "Water is Bad (bill berry mix) by William Berry",
+      "copyright": "2007 William Berry",
+      "role": "after both targets",
+      "licence": "CC BY-NC 3.0 Unported",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "samplesUnderSameLicence": {
+        "Water Is Bad (A Capella) by c.layne (2007)": "https://ccmixter.org/files/clayne/11685"
+      }
+    }
+  ]
+}

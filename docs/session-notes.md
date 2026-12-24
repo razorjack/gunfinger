@@ -33,6 +33,7 @@ Numbers can be missing and merges can arrive out of order.
 - [179](#session-179), 2026-12-24, publication audit, `s179-publication-audit`.
 - [181](#session-181), 2026-12-24, session disk space, `master`.
 - [180](#session-180), 2026-12-24, repository privacy and history, `s180-repository-audit`.
+- [183](#session-183), 2026-12-25, source terms and guide credits, `s183-source-credits`.
 
 ## Session 161
 
@@ -691,3 +692,29 @@ and [primary texts](publication/paper/prior-work.md).
   synthetic tests, checked all four exit lines, verified the counts
   against Git and checked the merged documentation. The audit covers
   the pinned revision. Review subsequent changes before distribution.
+
+## Session 183
+
+2026-12-25, `s183-source-credits` from local master `626c9c38`.
+[Brief](brief-183.md), [checks](session-183-checklist.md) and
+[source audit](publication/sources-183.md).
+
+- The two Redmann files have different page notices. The grid now reads
+  the five-source credit file alongside the unchanged measurement exports.
+  The guide and material page credit the remix, edits and sample sources.
+- All 141 development excerpts match attribution entries. Of these, 61
+  lack a licence field. Check underlying rights, the use of timing data,
+  catalogue joins, Polish remuneration and any tips before release.
+- The first independent Sol high review prompted explicit JKU and Mixotic
+  notices, qualification of the EP tags and review of filenames and
+  sorted identifiers in the digest list. All offline site checks passed
+  with playback APIs stubbed. Scratch and evidence in primary work/s183.
+- D21–22, release holds, private history and scoring remain unchanged.
+  No audio, detection, evaluation or publication changes.
+- The final independent Sol high review found no blocker. Clarified
+  which part of the PCM the mono control plays and which three of
+  the 21 indexed files the rights audit covers.
+- Integration of `d16ecd81` confirmed the five file digests, the 4,
+  11 and 46 missing fields in sets 044, 222 and 281 respectively,
+  and all 65 download comparisons. Astro removed spaces at line breaks
+  next to links. The site test now checks the rendered sentences.

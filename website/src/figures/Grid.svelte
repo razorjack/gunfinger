@@ -257,15 +257,16 @@
     grid at a time. We replayed the count on the original alignment to find the shifted bands, then
     rounded the positions for display. The shifted option accepts a match if either grid passes.
     {#if data}
-      Tracks:
+      Tracks in this example.
       {#each data.credits as credit, index (credit.page)}
         <a href={credit.page}>
-          {credit.attribution.split(" is licensed")[0]!.split(", licensed")[0]}
+          {credit.attribution}
         </a>
         (<a href={credit.licenceUrl}>{credit.licence}</a>){index < data.credits.length - 1
           ? "; "
           : "."}
       {/each}
+      <a href="/material/#figure-licences">Full credits and sample sources</a>.
     {/if}
   {/snippet}
 </Frame>
