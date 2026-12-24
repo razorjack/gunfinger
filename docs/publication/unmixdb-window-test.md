@@ -11,8 +11,9 @@ The [kit](/material/#kit) runs a separate 40 checks on the original scores.
 Gunfinger searches 82 speed settings. Its default rule requires 240
 hits in at least three ten-second windows, starting the first window at
 the beginning of the query. A short play may fit inside two windows.
-We vary where it starts and save the hits for each candidate so we
-can apply the rules of experiment 0790 without searching again.
+We vary where it starts. When at least 40 hits fall within 25 frames
+of the fitted line, we save their times so we can apply the rules
+of experiment 0790 without searching again.
 
 ## Run it with one command
 
@@ -201,7 +202,8 @@ python3 -I "$tools/unmixdb_window_score.py" score.json --plays Q/plays.json \
     R/fold-3/evidence.jsonl R/fold-4/evidence.jsonl
 ```
 
-The scorer checks each first-grid detection against the report, including
+For the index containing all targets, the scorer checks each first-grid
+detection against the report, including
 the order, file, hits and windows. It checks the confident plays and
 requires every replayed detection to reproduce the original count.
 
@@ -245,7 +247,7 @@ them independently, continue at step 3 of the public kit in
 
 These retrospective checks are separate from the kit. The clean repeat
 of the searches used `f2cc8d38` with FFmpeg `9.0.3`. Use a checkout
-with both replay scripts, such as `1cd2acac`, for the complete recipe.
+with both replay scripts, such as `1cd2acac`, for these two commands.
 For the later check below use the runner instead of the manual route.
 The scripts require the exact design and digest list. Keep the outputs
 local. In the directory containing `Q`, `R` and `score.json`, run

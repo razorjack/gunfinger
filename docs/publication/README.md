@@ -16,8 +16,9 @@ a recording belongs to the collection or rebuild part of the index.
 The bundle records what played in each query and which files each search
 found. It identifies recordings by opaque identifiers. For each candidate
 it gives the hit and window counts, speed, span and truth class. Searches
-with `--ladder-evidence` also contribute the timed hits behind each
-candidate. See [the schema](evidence-schema.md) (`gunfinger-evidence/1`).
+with `--ladder-evidence` also contribute timed hits for candidates
+whose fit can be reconstructed and has at least 40 hits within 25
+frames. See [the schema](evidence-schema.md) (`gunfinger-evidence/1`).
 
 Only run the full export with permission to use the private data. It
 reads saved reports in the main checkout’s `work/` and the key in
@@ -84,8 +85,10 @@ What the bundle discloses about the collection is in 0843.
 
 ## The public half as a kit
 
-Follow `unmixdb-window-test.md` through “The scores” for the 702
-generated plays. Stop before the separate threshold transfer test.
+Follow the manual route in `unmixdb-window-test.md` through “The scores”
+for the 702 generated plays. If you ran the one-command repeat instead,
+set `root=$PWD` at the checkout root and `cd work/repeat` (or change to
+your chosen output directory). Both routes produce `Q` and `R`.
 Stay in the same shell and working directory. Keep the checkout that
 `root` points to for the export. The exporter reads the list of allowed
 excerpt names from the digest file in step 2.

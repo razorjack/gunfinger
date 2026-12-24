@@ -105,8 +105,8 @@ const items = [
       <p>
         To check the <a href="/research/">short-play results</a>, start with the{" "}
         <a href="/material/unmixdb-window-test/">UnmixDB recipe</a>. To inspect the{" "}
-        <a href="/how-it-works/">interactive figures</a>, download the measurements and the 20
-        seconds of music we used in the browser. Neither task needs our private collection.
+        <a href="/how-it-works/">interactive figures</a>, download the measurements and the audio
+        files we used in the browser. Neither task needs our private collection.
       </p>
       <nav aria-label="On this page">
         <ol class="items">
@@ -122,10 +122,10 @@ const items = [
     <section class="prose" aria-labelledby="bundle">
       <h2 id="bundle">1. The UnmixDB manifest</h2>
       <p>
-        For each of 702 generated plays we ran two searches. The first index contained all 117
-        targets. For the second search we removed the group containing the target that played. The
-        bundle <code>{bundle.name}</code> records the target, candidates, hit counts, windows and
-        timing for both searches. With those tables you can try another decision rule without
+        We tested each of 702 generated plays with all 117 targets indexed and again with the
+        target’s group omitted. In each case we searched on two window grids. The bundle
+        <code>{bundle.name}</code> records the target, candidates, hit counts, windows and timing
+        for all four searches per play. With those tables you can try another decision rule without
         decoding any audio. The bundle contains no fingerprints, audio or private recordings.
       </p>
       <p>
@@ -189,9 +189,10 @@ const items = [
       </div>
 
       <p>
-        Each run includes two window placements. The floor is the minimum raw hit count retained.
-        The manifest describes the software at the time of the test. The current CLI’s{" "}
-        <code>--window-rule shifted</code> counts again on the first search’s evidence.
+        The floor of three hits applies to the detection count. Saving individual hit times requires
+        at least 40 hits within 25 frames of the fitted line. The manifest describes the software at
+        the time of the test. The current CLI’s <code>--window-rule shifted</code> counts again on
+        the first search’s evidence.
       </p>
       <div
         class="table"
@@ -205,7 +206,7 @@ const items = [
               <th>Run</th>
               <th>Configuration</th>
               <th align="right">Queries</th>
-              <th align="right">Floor (raw hits)</th>
+              <th align="right">Floor (detection hits)</th>
               <th>Description from the manifest</th>
             </tr>
           </thead>
@@ -263,11 +264,12 @@ const items = [
         and how to check the results independently.
       </p>
       <p>
-        We repeated the six searches from a fresh checkout and new downloads of the same three
-        archives. All 843 entries in the <a href={repositoryLink(digestList)}>digest list</a>{" "}
-        matched, and we reproduced the counts and intervals below. The list covers 702 queries and
-        141 excerpts decoded at −3% with FFmpeg 9.0.3 on x86-64 Linux. A different decoder build may
-        change a sample and occasionally a count near a threshold.
+        We repeated the searches on all six indexes from a fresh checkout and new downloads of the
+        same three archives. All 843 entries in the{" "}
+        <a href={repositoryLink(digestList)}>digest list</a> matched, and we reproduced the counts
+        and intervals below. The list covers 702 queries and 141 excerpts decoded at −3% with FFmpeg
+        9.0.3 on x86-64 Linux. A different decoder build may change a sample and occasionally a
+        count near a threshold.
       </p>
       <h3 id="kit-steps">From the archives to the results</h3>
       <Names />
@@ -304,8 +306,8 @@ const items = [
           <code>{bundle.checkProgram}</code>
         </a>{" "}
         uses only Python 3’s standard library. It checks each table against the manifest, replays
-        the timed hits for each candidate on the original grid and recomputes the published results.
-        A mismatch gives a nonzero exit status.
+        each saved hit list on the grid that produced it and recomputes the published results. A
+        mismatch gives a nonzero exit status.
       </p>
       <pre><code>python3 -I "$root/scripts/analysis/evidence_bundle.py" check --public B</code></pre>
       <p>
@@ -453,9 +455,9 @@ const items = [
         </p>
         <p>
           We took 20 seconds and added 50 ms fades at each end for playback. We replaced the
-          metadata and encoded Opus at 64 kbit/s and AAC at 96 kbit/s. For analysis we kept another
-          0.38 s on each side without fades, mixed to mono and resampled at 8 kHz. We stored the
-          samples at half level with 16-bit precision.
+          metadata and encoded Opus at 64 kbit/s and AAC at 96 kbit/s. For analysis we kept 0.384 s
+          before the excerpt and 0.496 s after it to include the final window. We mixed to mono
+          without fades, resampled at 8 kHz and stored 16-bit samples at half level.
         </p>
       </blockquote>
       <div class="table" tabindex="0" role="group" aria-label="Audio files and attribution">

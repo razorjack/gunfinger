@@ -210,9 +210,21 @@ def check_tables(window, engines):
             [[p["rule"], f"{p['plays_found_of_4000']:,}", f"{p['margin']:+d}"] for p in points])
     original = source("0795", "Rule at H (related named, of 419)")
     by_rule = {row[0].split(" (")[0]: row for row in original}
+    brief = source("0761", "Brief plays found (of 150 each)")
+
+    totals = source("0851", "Plays found, any overlap (117 per cell)")[-1][1:]
+    keys = "L@240 L+S@240 L2r@240 V3@200 W2@187 A15@187 S15@187 Z20@114 L@187"
+    public = dict(zip(keys.split(), totals, strict=True))
+    public["L2r@198"] = source_path("0851").read_text().split("at its matched 198, ")[1].split(".")[0]
+    _, _, both, two, pool, _ = source("1072", "Panel")[0]
+    public["W2@240"] = str(int(both) + int(two))
+    public["V3@240"] = str(int(both) + int(pool))
     for point, row in zip(points, operating):
+        compare(point["data_key"] + " public", row[4], public[point["data_key"]])
         key = point["data_key"].replace("@", " ")
-        if key in by_rule:
+        if key == "L 187":
+            compare(key, row[1:3] + row[6:], [brief[-1][2], brief[-2][2], "-"])
+        else:
             label, seen, fresh, margin, older = by_rule[key]
             related = label.split("(")[1].rstrip(")")
             compare(key, row[1:4] + row[5:],

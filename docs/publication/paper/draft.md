@@ -265,7 +265,7 @@ After seeing the counts we amended the test of family membership. The first pane
 
 Two registered tests used new recordings. First, we searched intact 30 s excerpts with the played recording omitted. Second, we drew one random passage from each of 1,400 recordings with an indexed relative by name, then generated plays of 10, 15 and 20 s. We used shared artist and title keys and version words in names. These clues can miss or misclassify shared audio.
 
-**Table 5.** The first two columns of counts concern 3,000 omitted recordings. We flagged documented relatives and unresolved files, which can include unrecognised copies. Added counts recordings where a rule named a flagged file the default didn’t, even if the default named another file. The last two columns concern the random passages, 4,200 plays per index condition. Beside counts plays with a relative alongside the target. Added versions counts plays with a newly named relative over the default when the target was absent.
+**Table 5.** The first two columns of counts concern 3,000 omitted recordings. We flagged documented relatives and unresolved files, which can include unrecognised copies. Added counts recordings where a rule named a flagged file the default didn’t, even if the default named another file. The last two columns concern the random passages, 4,200 plays per index condition. Here we counted documented relatives and files classified as versions by name. A same-name match alone could qualify a recording for the draw but counted in neither column. Beside target counts plays with a relative alongside the target. With the target absent, Added versions counts plays where a rule named a relative and the default named none.
 
 | Rule, hits | Any flagged file | Added | Beside target | Added versions |
 |---|--:|--:|--:|--:|
@@ -280,7 +280,7 @@ Two registered tests used new recordings. First, we searched intact 30 s excerpt
 
 For additions on intact excerpts, one-sided 95% Clopper–Pearson upper limits were 0.26% for pooling at 200, 0.21% for two searches and 0.10% for the recount, assuming independent recordings. Two recordings had additions only from pooling and one only from searching twice. Two of pooling’s additions looked related by name. One lacked a name link and passed by nine hits. These few differences cannot rank the rules reliably.
 
-Across registered rules the random passages produced a version name on just six recordings. With the target indexed, no rule added a substitution over the default. We planned two comparisons with the target indexed and two with it omitted. For each comparison, the two rules together had to add a substitution (target indexed) or a relative (target omitted) on at least five recordings. None qualified. Two windows at 187 was exploratory here and tested only with the target indexed.
+Across registered rules the random passages produced a version name on just six recordings. With the target indexed, no rule added a substitution over the default. We planned two comparisons with the target indexed and two with it omitted. Each comparison needed at least five recordings on which either rule added a substitution (target indexed) or a relative (target omitted) over the default. None qualified. We also tried two windows at 187 on both arms as an exploratory comparison. With the target omitted, it named a relative on ten plays in total.
 
 <!-- src: 0920, 0921, 0940, 0941, 0942 -->
 
@@ -319,7 +319,7 @@ Read the [short account](/research/findings/) <span class="draft-mark">Draft</sp
 
 ## References
 
-- A. L.-C. Wang (2003). [An Industrial-Strength Audio Search Algorithm](https://www.ee.columbia.edu/~dpwe/papers/Wang03-shazam.pdf). ISMIR, §§2.2–2.3.
+- A. L.-C. Wang (2003). [An Industrial-Strength Audio Search Algorithm](https://swh.princeton.edu/~cuff/ele201/files/Wang03-shazam.pdf). ISMIR, §§2.2–2.3.
 - R. Sonnleitner, A. Arzt and G. Widmer (2016). [Landmark-Based Audio Fingerprinting for DJ Mix Monitoring](https://www.jku.at/fileadmin/gruppen/173/Research/187_Paper.pdf). ISMIR, §§5–6, pp. 187–189, Extended Database.
 - D. Schwarz and D. Fourer (2018). [UnmixDB: A Dataset for DJ-Mix Information Retrieval](https://zenodo.org/records/1422385/files/schwarz-fourer-ismir2018late-breaking-unmixdb.pdf?download=1). ISMIR Late Breaking, §2 and Figure 1.
 - C. Quirante Catalán (2009). [Quality Assessment and Enhancement of an Industrial-Strength Audio Fingerprinting System](https://mtg.upf.edu/static/media/Quirante-Cristian-Master-Thesis-2009.pdf). Master’s thesis, Universitat Pompeu Fabra, §4.2, pp. 39–43.

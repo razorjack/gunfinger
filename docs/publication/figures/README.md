@@ -2,7 +2,7 @@
 
 Data behind the website's interactive figures, exported once from real
 runs so that a page can draw what the code computes without running an
-engine. Every file is JSON (UTF-8, no indentation). Sizes, commands and
+engine. The data are JSON except for the plain-text tracklist. Sizes, commands and
 builds are listed at the end. What each figure shows and must not be read
 as is in experiments 0880-0883 (figures 1 to 3), 0980 (figure 1's renders
 exported again, limited) and 0981 (figure 4). The website that draws them
@@ -10,9 +10,9 @@ is `website/` (`docs/website.md`); it reads these files where they are.
 
 ## Material and licences
 
-Figures 1 and 2 use public recordings listed in
-`docs/experiments/data/0820-public-mixes-manifest.tsv`. Figure 3
-summarises saved results. Figure 4 includes measurements from a DJ mix.
+Figures 1 and 2 use public recordings. The two Figure 2 examples
+`true-play.json` and `shared-passage.json` give the source pages,
+licences and attributions for the five files used in the examples.
 
 - **Figure 1’s excerpt** is 140.0-160.0 s of "World of Fantasy (Beat
   Doctor remix)" by Psychadelik Pedestrian, position 4 of "Toucan Music
@@ -21,17 +21,21 @@ summarises saved results. Figure 4 includes measurements from a DJ mix.
   (https://creativecommons.org/licenses/by/4.0/). The release page credits it as follows.
   "2010 Remixes : Part 3 by Psychadelik Pedestrian is licensed under a
   Creative Commons Attribution 4.0 International License." The same
-  credit is inside `fig1-speed/reference.json` (`made.credit`). For the selection criteria see `docs/brief-147.md`, D1.
+  credit is inside `fig1-speed/reference.json` (`made.credit`).
 - **Figure 2.** The index covers 18 tracks from "Toucan Music presents
   2010" and a second file for positions 2, 13 and 15, making 21 files.
   Each test places 20 seconds of a target between passages from two
   unindexed tracks on "Break the Mixter" volume 1. We export the
   measurements and credits (`credits`), without the test audio.
+  The targets are Psychadelik Pedestrian’s “World of Fantasy” and
+  Redmann’s “You Make Me”, both remixed by Beat Doctor. The surrounding
+  tracks are “Day & Night” by Olenergy and “Water is Bad (bill berry
+  mix)” by William Berry.
   The source pages list CC BY 4.0 for position 4, CC BY-NC 4.0 for
   position 2 and CC BY-NC 3.0 for the surrounding tracks. For the
   second file at position 2, the mix page linking to it states
-  CC BY-NC 3.0 Unported. The manifest quotes that notice, though
-  its normalised column says 4.0.
+  CC BY-NC 3.0 Unported. The file’s `page_licence` records that notice.
+  Its `table_licence` says 4.0.
 - **Figure 3.** We calculated rates and counts from saved searches
   of the private collection in session 138. The file contains no names.
 - **Figure 4.** We searched Stakka & Skynet’s *Knowledge Magazine*
@@ -53,7 +57,7 @@ Recipe:
       -af "atrim=start=140:end=160,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=19.95:d=0.05" \
       -c:a libopus -b:a 64k -map_metadata -1 fig1-excerpt.opus
 
-Session 158 added two files of the same 20 s for the website's pages:
+Session 158 added two files for playback and analysis:
 
 - `audio/fig1-excerpt.m4a`: the same cut and fades as AAC at 96 kbit/s,
   for browsers that do not play Opus (247 KB):
@@ -69,7 +73,9 @@ Session 158 added two files of the same 20 s for the website's pages:
   1,283,967 of the file's 8 kHz decode (167,040 samples, 334 KB). That is
   the STFT frames 8,750 to 9,999 (140.0-160.0 s) with 24 frames before
   and after, so that a peak near either end has the neighbours it has in
-  the whole file. The values are at half scale (sample / 16384): the
+  the whole file. The samples start 0.384 s before the excerpt and end
+  0.496 s after it. The final window extends seven hops beyond its
+  first hop. The values are at half scale (sample / 16384): the
   decode peaks at 1.498 and full scale would clip it. Recipe:
 
       ffmpeg -nostdin -v error -threads 1 -i "World_Of_Fantasy_(Beat_Doctor_remix).mp3" \
@@ -264,7 +270,7 @@ play files; each play is in its own file (`true-play.json`,
   `plays` (`{name, file}`), `rules`, `rules_shown`, `population`.
 - `rules`: `{name, rule, threshold}`: `L@240` (today's rule: 240 counted
   hits in 3 windows), `L+S@240` (either grid's search names it at 240 in 3
-  windows: the product's second grid), `W2@240` and `W2@187` (2 windows, at
+  windows: the former two-search option), `W2@240` and `W2@187` (2 windows, at
   today's threshold and at the threshold 0790 matched it at), `V3@200`
   (windows every 5 s on the first search's evidence: at least 3 counted
   windows of both grids and 200 distinct hits in them; 0790's choice).
@@ -408,6 +414,9 @@ the export. The README calls the same recording `mix.m4a`.
 
 ## Sizes, commands, builds
 
+For the selection criteria see `docs/brief-147.md`, D1. The source list
+for figures 1 and 2 is the manifest from experiment 0820.
+
 | Path | Files | Bytes |
 |---|--:|--:|
 | `data/fig1-speed/reference.json` | 1 | 293,605 |
@@ -456,9 +465,9 @@ from `work/s158/` in the main checkout:
       --saved-index off > tracklist.txt
 
 Figure 4 needs the private corpus (the mix and the library's peak
-store) and cannot be exported without it. The figure 1 export of that
-build, run before the renders were limited, equals session 147's files
-in every render (0980).
+store) and cannot be exported without it. Before limiting, all 52 renders
+matched session 147. Limiting changed the 46 speed-only renders.
+The six damaged renders were unchanged (0980).
 
 The previews (`work/s147/preview/`, not tracked) are one HTML file per
 figure with the data inlined and plain canvas drawing, opened from disk

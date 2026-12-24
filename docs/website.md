@@ -58,11 +58,11 @@ What the checks cover:
   in double precision, so 8 peaks differ in their last digits. A change to `Profile::CURRENT` or to the hash design needs
   the figure data exported again and the copy changed with it.
 - **The site test** (`tests/site.ts`): the domain and canonical
-  addresses; the three files withheld from the site are absent; nothing
-  of the private collection is named in any built file; no page asks
-  another host for anything; every link within the site resolves; every
-  draft carries its marks; every page at four widths in both colour
-  modes has no error and no sideways scroll. The home page must show
+  addresses, local files and section links, draft metadata and marks.
+  It checks for the three withheld files, source maps, unexpected audio,
+  known private names and requests to other hosts. Review the actual
+  files before publishing. The browser checks each page at four widths
+  in both colour modes for errors and sideways scroll. The home page must show
   the command and the full text of `fig4-mix/tracklist.txt` before
   the timeline, with long lines wrapping at phone widths. The test
   exercises the theme switch and the states in `tests/states.ts`,
@@ -89,7 +89,7 @@ What the checks cover:
   user's decision of 2026-12-20: the Stakka & Skynet Knowledge Magazine
   mix, with its tracklist and gunfinger's output on it, as the README
   shows them. No audio of it is published. The only audio on the site is
-  20 s of a CC BY 4.0 track, with its credit.
+  a credited 20 s CC BY 4.0 excerpt and its PCM input (20.88 s including margins).
 - **The three files derived from UnmixDB** (`material.jsonl`,
   `opportunity.jsonl.gz`, `evidence.jsonl.gz` of the bundle's public
   part) are not in the site. The material page gives their sizes and

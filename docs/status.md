@@ -245,3 +245,11 @@ both reviews. Keep D1 and D21–22. Verify any public checkout before release.
 Integrated `c9f60330` locally. Rechecked the numbers, rendered tables,
 plots, recipe commands and all 17 browser checks after clarifying the
 replay and the populations in the companion.
+
+## 2026-12-24, session 179, publication audit
+
+The [audit](publication/audit-179.md) supports both draft comparisons.
+Keep the site local pending the personal page, D21–22, the PCM margins
+and a verified distribution. The [checks](session-179-checklist.md)
+include a locked offline build, 95 synthetic Python tests and all 34
+comparisons on saved public results. See the [handoff](session-notes.md#session-179).

@@ -26,7 +26,7 @@ The same ten seconds can occur in an original and a remix. On material we’d us
 
 At the thresholds used for the main recall comparison, pooling at 200 hits produced 258 wrong result-file pairs on the first panel against 179 for the second search at 240. Two windows at 187 produced 281. All three produced zero on the second panel. The families had already contributed to calibration.
 
-Picking recordings by name didn’t give us enough examples. We drew random passages from 1,400 new recordings with relatives by name. Across the planned rules, just 6 recordings produced a version name. For each comparison we needed at least 5 recordings where one or both rules added a name in that condition. None qualified.
+Picking recordings by name didn’t give us enough examples. We drew random passages from 1,400 new recordings with relatives by name. Across the planned rules, just 6 recordings produced a version name. Each comparison needed at least 5 recordings on which either rule added a substitution (target indexed) or a relative (target omitted) over the default. None qualified.
 
 A stronger test would locate shared audio independently of Gunfinger and vary where it falls in a window. Fix the thresholds before testing. Search with and without the played recording in the index. Count a substitute separately from a version named alongside the right one. Give the number of families behind the errors so that many offsets of one cut can’t be mistaken for independent examples.
 

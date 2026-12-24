@@ -88,7 +88,7 @@ For each class we counted queries containing at least one error per hour of quer
 
 We chose the lowest development threshold meeting both ceilings for each engine. We tried integer pair thresholds from 20 to 1,500 and triplet totals for the second clause from 12 to 1,072. Saved reports reached below the tested thresholds. On test audio each constrained rate had to stay within 1.5 times its ceiling and the engines’ gap within half the ceiling before we could interpret recall by the five-point criteria.
 
-**Table 3.** Joint ceilings and observed test rates in queries per hour. Paired values list pairs first, then triplets. All four settings met the test tolerances. The most lenient feasible row was primary.
+**Table 3.** Joint ceilings and observed test rates in queries per hour. Paired values list pairs first, then triplets. The primary row used the most lenient ceilings both engines met on development data. All four settings met the test tolerances.
 
 | Ceilings, related / other | H / k | Related | Other | 30 s difference | 60 s difference |
 |---|---|---|---|---|---|
@@ -131,6 +131,6 @@ The [threshold transfer instructions](/material/unmixdb-window-test/#threshold-t
 
 ## References
 
-- A. L.-C. Wang (2003). [An Industrial-Strength Audio Search Algorithm](https://www.ee.columbia.edu/~dpwe/papers/Wang03-shazam.pdf). ISMIR, §§2.2–2.3.
+- A. L.-C. Wang (2003). [An Industrial-Strength Audio Search Algorithm](https://swh.princeton.edu/~cuff/ele201/files/Wang03-shazam.pdf). ISMIR, §§2.2–2.3.
 - J. Six and M. Leman (2014). [Panako – A Scalable Acoustic Fingerprinting System Handling Time-Scale and Pitch Modification](https://archives.ismir.net/ismir2014/paper/000122.pdf). ISMIR, §§2.2–2.6, pp. 261–262.
 - J. Six (2021). [Panako 2.0 – Updates for an Acoustic Fingerprinting System](https://archives.ismir.net/ismir2021/latebreaking/000039.pdf). ISMIR Late-Breaking/Demo, §2.

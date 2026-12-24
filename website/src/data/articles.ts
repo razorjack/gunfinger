@@ -53,7 +53,7 @@ const entries: ArticleEntry[] = [
     status: "draft",
     date: "2026-12-22",
     summary:
-      "A search using three peaks found more excerpts than one using two. We compare them again after limiting how often each can name a wrong file.",
+      "On one set of 30-second excerpts, triplets found more music at the usual thresholds. We show how the comparison changes with the error limits and the mix of conditions.",
     source: "docs/publication/paper/engines.md",
     contents: true,
     draft: {
