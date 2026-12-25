@@ -172,7 +172,8 @@ The three Rust crates separate [audio matching](crates/gunfinger-core/),
 [the CLI](crates/gunfinger/) and [evaluation](crates/gunfinger-eval/).
 There’s no matching service or third-party fingerprinting library.
 For changes start with [AGENTS.md](AGENTS.md). Run `scripts/check.sh`
-from the root.
+from the root for full verification. Without private inputs run
+[`scripts/check-public.sh`](docs/evaluation.md#a-first-check).
 
 ## Documentation
 

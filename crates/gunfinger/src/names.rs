@@ -79,10 +79,10 @@ mod tests {
 
     #[test]
     fn a_file_without_tags_is_named_by_its_file_name() {
-        let read = TrackName::from_file(Path::new("/nonexistent"), "extra/Kraken - Dominion.opus");
-        let stored = TrackName::named(Some("Kraken"), None, "extra/Kraken - Dominion.opus");
+        let read = TrackName::from_file(Path::new("/nonexistent"), "examples/Alpha - Tune.opus");
+        let stored = TrackName::named(Some("Alpha"), None, "examples/Alpha - Tune.opus");
 
-        assert_eq!(read.full(), "Kraken - Dominion");
-        assert_eq!(stored.full(), "Kraken - Dominion");
+        assert_eq!(read.full(), "Alpha - Tune");
+        assert_eq!(stored.full(), "Alpha - Tune");
     }
 }

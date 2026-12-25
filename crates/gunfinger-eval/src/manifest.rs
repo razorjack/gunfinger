@@ -314,10 +314,10 @@ mod tests {
 
         [[track]]
         position  = 1
-        artist    = "Bad Company"
-        title     = "The Nine"
+        artist    = "Artist A"
+        title     = "First Tune"
         start     = "0:00"
-        reference = ["Bad Company - The Nine.mp3"]
+        reference = ["Artist A - First Tune.mp3"]
 
         [[track]]
         position  = 2
@@ -335,7 +335,7 @@ mod tests {
         let set = load_set(
             &sets,
             "valid",
-            &library_with(&["Bad Company - The Nine.mp3"]),
+            &library_with(&["Artist A - First Tune.mp3"]),
         )
         .unwrap();
 
@@ -368,7 +368,7 @@ mod tests {
             load_set(
                 &sets,
                 "unknown",
-                &library_with(&["Bad Company - The Nine.mp3"])
+                &library_with(&["Artist A - First Tune.mp3"])
             )
             .is_err()
         );
@@ -380,17 +380,17 @@ mod tests {
 
         [[track]]
         position  = 1
-        artist    = "Bad Company"
-        title     = "The Nine"
+        artist    = "Artist A"
+        title     = "First Tune"
         start     = "0:00"
-        reference = ["Bad Company - The Nine.mp3", "second-library/rips/the_nine.mp3"]
+        reference = ["Artist A - First Tune.mp3", "second-library/rips/first_tune.mp3"]
 
         [[track]]
         position  = 2
-        artist    = "Kemal & Rob Data"
-        title     = "Konspiracy"
+        artist    = "Artist B"
+        title     = "Second Tune"
         start     = "4:30"
-        reference = ["second-library/rips/konspiracy.mp3"]
+        reference = ["second-library/rips/second_tune.mp3"]
     "#;
 
     #[test]
@@ -400,14 +400,14 @@ mod tests {
         let set = load_set(
             &sets,
             "set-aside",
-            &library_with(&["Bad Company - The Nine.mp3"]),
+            &library_with(&["Artist A - First Tune.mp3"]),
         )
         .unwrap();
 
-        assert_eq!(set.tracks[0].references, ["Bad Company - The Nine.mp3"]);
+        assert_eq!(set.tracks[0].references, ["Artist A - First Tune.mp3"]);
         assert_eq!(
             set.tracks[0].set_aside,
-            ["second-library/rips/the_nine.mp3"]
+            ["second-library/rips/first_tune.mp3"]
         );
         assert!(
             !set.tracks[1].is_referenced(),
@@ -422,26 +422,26 @@ mod tests {
         let store = Path::new("/peaks");
         let with = |records: &[&str]| {
             let records: Vec<Asset> = records.iter().map(|path| asset(path)).collect();
-            library_with(&["Bad Company - The Nine.mp3"]).with_other(&records, store)
+            library_with(&["Artist A - First Tune.mp3"]).with_other(&records, store)
         };
 
         let set = load_set(
             &sets,
             "other",
-            &with(&["rips/the_nine.mp3", "rips/konspiracy.mp3"]),
+            &with(&["rips/first_tune.mp3", "rips/second_tune.mp3"]),
         )
         .unwrap();
-        let problems = load_set(&sets, "other", &with(&["rips/the_nine.mp3"])).unwrap_err();
+        let problems = load_set(&sets, "other", &with(&["rips/first_tune.mp3"])).unwrap_err();
 
         assert_eq!(
             set.tracks[1].references,
-            ["second-library/rips/konspiracy.mp3"]
+            ["second-library/rips/second_tune.mp3"]
         );
         assert!(set.tracks.iter().all(|track| track.set_aside.is_empty()));
         assert_eq!(
             problems,
             [
-                "track 2: reference second-library/rips/konspiracy.mp3 has no current peak record in /peaks"
+                "track 2: reference second-library/rips/second_tune.mp3 has no current peak record in /peaks"
             ]
         );
     }

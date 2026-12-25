@@ -416,7 +416,7 @@ mod tests {
 
     fn sheet(kind: &str, a: &str, b: &str, related: &[(&str, &str)]) -> String {
         let mut text = format!(
-            "{kind}\n\nA: /Volumes/atlas/Music/dnb/{a}\n   (6:06.1)\nB: /Volumes/atlas/Music/dnb/{b}\n   (6:04.7)\n\n\
+            "{kind}\n\nA: /music/fixtures/{a}\n   (6:06.1)\nB: /music/fixtures/{b}\n   (6:04.7)\n\n\
 Clusters' alignment: coverage 53.7% of the shorter file, 474 hits\n\
 Supported time at the fitted speed: 0.66 of the shorter file\n\n\
 Alignments at the fitted speed (B time = offset + speed x A time):\n  1. A 0:07.6-1:58.6 = B 0:30.2-2:24.9\n\n\
@@ -514,9 +514,9 @@ Clips (8 s each):\n  1-control-a-then-b.mp3\n\n"
             cut.summary,
             [
                 "Cut join",
-                "A: /Volumes/atlas/Music/dnb/x/Sonar (Revision).opus",
+                "A: /music/fixtures/x/Sonar (Revision).opus",
                 "   (6:06.1)",
-                "B: /Volumes/atlas/Music/dnb/y/sonar.mp3",
+                "B: /music/fixtures/y/sonar.mp3",
                 "   (6:04.7)",
                 "Clusters' alignment: coverage 53.7% of the shorter file, 474 hits",
                 "Where the files stop lining up (in A's time; B placed by alignment 1):",

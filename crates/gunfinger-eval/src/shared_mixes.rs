@@ -610,12 +610,65 @@ mod tests {
         assert!(serde_json::from_str::<Plan>(&misspelt).is_err());
         assert!(serde_json::from_str::<Plan>(in_played).is_err());
         assert!(serde_json::from_str::<Plan>(in_query).is_err());
-        for session_plan in [
-            include_str!("../../../docs/panels/shared-mixes-s21.json"),
-            include_str!("../../../docs/panels/shared-mixes-s21-rips.json"),
-        ] {
-            assert!(serde_json::from_str::<Plan>(session_plan).is_ok());
-        }
+    }
+
+    #[test]
+    fn a_minimal_plan_defaults_to_no_extra_recordings_or_queries() {
+        let plan: Plan = serde_json::from_str(
+            r#"{
+            "seeds": [17], "around": 1, "exclude": ["a.wav"],
+            "played": [{"name": "a", "file": "a.wav"}]
+        }"#,
+        )
+        .unwrap();
+        assert_eq!(plan.played[0].file, "a.wav");
+        assert!(plan.played[0].recording.is_empty());
+        assert!(plan.recordings.is_empty());
+        assert!(plan.queries.is_empty());
+        assert!(!plan.leave_out_drawn);
+    }
+
+    #[test]
+    fn a_plan_can_name_another_rip_and_a_separate_query() {
+        let plan: Plan = serde_json::from_str(
+            r#"{
+            "seeds": [17, 19], "around": 2, "exclude": ["a.wav", "b.wav"],
+            "played": [{"name": "a", "file": "a.wav", "recording": ["b.wav"]}],
+            "recordings": [["a.wav", "b.wav"]],
+            "queries": [{"name": "demo", "audio": "demo/mix.wav"}],
+            "leave_out_drawn": true
+        }"#,
+        )
+        .unwrap();
+        assert_eq!(plan.seeds, [17, 19]);
+        assert_eq!(plan.around, 2);
+        assert_eq!(plan.played[0].recording, ["b.wav"]);
+        assert_eq!(plan.recordings[0], plan.exclude);
+        assert_eq!(plan.queries[0].audio, Path::new("demo/mix.wav"));
+        assert!(plan.leave_out_drawn);
+    }
+
+    #[cfg(feature = "private-tests")]
+    fn check_private_plan(name: &str) {
+        let panels = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/panels");
+        let text = fs::read_to_string(panels.join(name)).unwrap_or_else(|error| {
+            panic!(
+                "private plan {name} required ({error}). For fixtures run scripts/check-public.sh"
+            )
+        });
+        serde_json::from_str::<Plan>(&text).unwrap_or_else(|error| panic!("{name}: {error}"));
+    }
+
+    #[cfg(feature = "private-tests")]
+    #[test]
+    fn private_shared_mix_plan_parses() {
+        check_private_plan("shared-mixes-s21.json");
+    }
+
+    #[cfg(feature = "private-tests")]
+    #[test]
+    fn private_shared_mix_rips_plan_parses() {
+        check_private_plan("shared-mixes-s21-rips.json");
     }
 
     #[test]

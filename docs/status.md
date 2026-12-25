@@ -310,3 +310,10 @@ and the references to music collecting described in [Decided](decisions-queue.md
 The remaining [repository review](publication/audit-180.md) concerns
 specific files, personal details and evaluation records. The eight
 unclassified Rust matches were the Base64 alphabet. No release or rewrite.
+
+## 2026-12-25, session 186, testing with public inputs
+
+[Scope](brief-186.md) and [checks](session-186-checklist.md).
+The [fixture suite](evaluation.md#a-first-check) passed in an offline
+export. All four checks that need the original inputs failed there
+as expected. Next run the window recipe in a clean export.

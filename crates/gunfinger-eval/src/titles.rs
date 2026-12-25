@@ -208,8 +208,32 @@ mod tests {
     }
 
     #[test]
-    fn the_committed_file_parses_and_holds_the_china_cup_judgment() {
+    fn loading_a_title_credit_preserves_both_paths_and_orders_the_pair() {
+        use std::io::Write;
+
+        let path =
+            std::env::temp_dir().join(format!("gunfinger-credit-{}.txt", std::process::id()));
+        fs::File::create_new(&path)
+            .unwrap()
+            .write_all("# Fixture\nsame-title\tsecond-library/Écho.opus\tcopy/a b.mp3\n".as_bytes())
+            .unwrap();
+        let titles = SameTitles::load(&path).unwrap();
+        fs::remove_file(&path).unwrap();
+
+        assert_eq!(
+            titles.pairs().collect::<Vec<_>>(),
+            [("copy/a b.mp3", "second-library/Écho.opus")]
+        );
+    }
+
+    #[cfg(feature = "private-tests")]
+    #[test]
+    fn private_same_title_credit_is_present() {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/same-titles.txt");
+        assert!(
+            path.is_file(),
+            "private same-titles.txt required. For fixtures run scripts/check-public.sh"
+        );
         let titles = SameTitles::load(&path).unwrap();
         assert!(titles.pairs.contains_key(&ordered(
             "extra/b-bad_company-china_cup.mp3",

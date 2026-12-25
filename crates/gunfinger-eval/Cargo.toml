@@ -16,6 +16,9 @@ serde_json = "1"
 toml = "0.9"
 
 [features]
+# Only test modules use this feature. The full suite requires the original fixtures.
+default = ["private-tests"]
+private-tests = []
 # The invariant engine's search profile by stage (`invariant-nas cost`).
 search-profile = ["gunfinger-core/search-profile"]
 

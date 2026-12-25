@@ -230,7 +230,7 @@ mod tests {
     fn printed_commands_quote_paths_and_change_the_speed() {
         let clip = Clip {
             label: String::new(),
-            path: PathBuf::from("/library/Skynet & Stakka - Decoy.mp3"),
+            path: PathBuf::from("/library/Alpha & Beta - Tune.mp3"),
             start_seconds: 42.5,
             speed: 1.03,
             playback: Playback::Turntable,
@@ -238,7 +238,7 @@ mod tests {
 
         assert_eq!(
             commands(&[clip], 8.0),
-            "ffplay -hide_banner -loglevel error -nodisp -autoexit -ss 42.50 -t 8.24 -af aresample=48000,asetrate=49440,aresample=48000 '/library/Skynet & Stakka - Decoy.mp3'\n"
+            "ffplay -hide_banner -loglevel error -nodisp -autoexit -ss 42.50 -t 8.24 -af aresample=48000,asetrate=49440,aresample=48000 '/library/Alpha & Beta - Tune.mp3'\n"
         );
     }
 }
