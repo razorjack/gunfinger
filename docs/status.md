@@ -310,3 +310,10 @@ and the references to music collecting described in [Decided](decisions-queue.md
 The remaining [repository review](publication/audit-180.md) concerns
 specific files, personal details and evaluation records. The eight
 unclassified Rust matches were the Base64 alphabet. No release or rewrite.
+
+## 2026-12-25, session 184, window placement in longer blends
+
+[1080](experiments/1080-mixing-conditions.md) registers paired onsets
+and longer fades on the same development recordings after a 1062 control.
+See [commands and checks](session-184-checklist.md). Next, check the
+control and run the three batches. No change to D1 or D21–22.
