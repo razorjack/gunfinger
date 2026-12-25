@@ -178,8 +178,10 @@ statistics wait for D7.
   through 1072. The [engine comparison](publication/paper/engines.md)
   is a separate website draft.
   The [one-command repeat](publication/unmixdb-window-test.md) reproduced
-  the public window results offline (1062).
-  Verify the contents of a public checkout before release.
+  the public window results offline (1062) and in a
+  [reduced test tree](session-notes.md#session-186). Repeat the
+  [fixture checks](evaluation.md#a-first-check) and the study on the
+  proposed distribution before release.
   Seek independent shared passages, real short plays timed by ear and
   prospective comparisons (D1, D6, 0941,
   [questions](publication/paper/open-questions.md), [internal follow-ups](brief-160.md)).

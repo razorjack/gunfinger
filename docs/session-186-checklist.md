@@ -12,9 +12,9 @@ two jobs, umask 077. Allow 35 GiB disk plus 30 GiB headroom and
 - [x] Verify the allowlisted export from empty build directories. Check
   formatting, lints, tests, missing-input failure and CLI operation.
 - [x] Obtain independent review before committing and scoring.
-- [ ] Repeat 1062 with two workers in isolation. Check the digest,
+- [x] Repeat 1062 with two workers in isolation. Check the digest,
   both scores, controls and paired results. Keep outputs local.
-- [ ] Review again, record limits, check diffs and hand off.
+- [x] Review again, record limits, check diffs and hand off.
 
 Can a reduced tree run the tests and recipe without reaching the
 original checkout? Leave the full private suite to authorised integration.
@@ -45,7 +45,7 @@ paths. Replace the private pair assertion in titles.rs with a failure
 after the missing-file check. This removes its literal paths and keeps
 a private run from passing in the export. None of the three replacements
 affects a public test or a recipe operation. Keep the private assertion
-in the original. This is a dependency check, not a disclosure audit.
+in the original. Disclosure still needs a separate audit.
 
 S/locked.py checks cached crate archives against Cargo.lock. S/isolate
 uses Bubblewrap on Linux with a fresh network namespace, only loopback,
@@ -87,7 +87,8 @@ or adding one newline fails even with the right file count.
 S/checked.log records the clean rebuild and repeat after review.
 The same 1,145 Rust, 14 Node and 45 Python tests passed without skips.
 S/absent.log confirms that each of the four default checks now reports
-its own missing input. The two test builds used separate empty targets.
+its own missing input. The initial and revised public runs each
+started with an empty target.
 ShellCheck and the production source comparison also passed.
 
 ## Repeating the recipe
@@ -107,5 +108,40 @@ CARGO_NET_OFFLINE=true python3 -I scripts/analysis/reproduce_public.py \
 
 Check S/repeat.log for the exit line and S/out/recipe.resources for
 the inner run. Preserve S/out/repeat, including summary.json. S/verify.py
-checks all 34 entries, the revision and the three [reference checksums](research/2026-12-21-public-reproduction.md).
+checks all 34 entries, the revision and the three
+[reference checksums](research/2026-12-21-public-reproduction.md).
 No kit, real mixes, private baselines or further comparisons.
+
+Implementation `61032329`. Both post-review exports have manifest SHA-256
+`21dae90177f50623b4dd9e972fddc01c2782443a5f0308d385cd8e6ddae5848c`
+(S/checked.sha256 and S/recipe.sha256). The local scoring fixture is
+`8d12a8efdfb1db587c4f1173bc7e07241c6323ab` (S/recipe-audit.log).
+The first detached launch ended with an empty log before there was
+a build or output directory. Restarted under tmux with a dedicated
+socket (`-L gf186-run`) and S/detach signalling completion. Check
+S/detach.log and S/repeat.log before any restart.
+
+## Result
+
+Both exit lines were zero. Linux x86-64, Rust 1.99.1, Python 3.15.3,
+FFmpeg and FFprobe 9.0.3. The run took 21 min 55 s on the shared machine.
+The three archives, 843 audio digests and design matched. The six
+indexes held 117, 93, 93, 94, 94 and 94 files. The present search
+covered 702 queries. The omitted folds covered 144, 144, 138, 138
+and 138. No report differences, mismatches on 1,390 native replays,
+false events or omitted names. Both overlap scores gave 463, 559, 563 and
+647 for L@240, L+S@240, L2r@240 and V3@200 respectively. Of 96 rescues,
+94 passed in-label and 48 under strict retention. All 34 comparisons
+and the score file's SHA-256 match [1062](experiments/1062-public-repeat-results.md).
+
+S/verify-bytecode.log records the first post-run directory check.
+Python `-I` ignored the bytecode environment setting and cached the
+space module. Verified the 224 digests, removed that sole untracked
+cache file and reran verification with `-IB`. S/verify.log confirms
+the exact path set, source and output digests, fixture revision,
+index sizes and 34 comparisons. No second search run was needed.
+
+The final independent review confirmed the results. The
+[handoff](session-notes.md#session-186) updates the earlier checkout
+requirements. Both verdict diffs were empty. Leave ACTIVE in place
+and keep the full private checks for authorised integration.

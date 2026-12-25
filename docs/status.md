@@ -316,4 +316,6 @@ unclassified Rust matches were the Base64 alphabet. No release or rewrite.
 [Scope](brief-186.md) and [checks](session-186-checklist.md).
 The [fixture suite](evaluation.md#a-first-check) passed in an offline
 export. All four checks that need the original inputs failed there
-as expected. Next run the window recipe in a clean export.
+as expected. The same 224 files reproduced the window study offline
+through both scores and all 34 comparisons. See the [handoff](session-notes.md#session-186).
+Verify the actual distribution separately and keep the repository private.
