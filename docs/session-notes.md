@@ -37,6 +37,7 @@ Numbers can be missing and merges can arrive out of order.
 - [182](#session-182), 2026-12-25, study tables, `s182-study-tables`.
 - [185](#session-185), 2026-12-25, stability near 240, `s185-threshold-stability`.
 - [186](#session-186), 2026-12-25, testing with public inputs, `s186-public-tests`.
+- [184](#session-184), 2026-12-25, longer blends, `s184-mixing-conditions`.
 
 ## Session 161
 
@@ -827,3 +828,36 @@ and [protocol and analysis](research/2026-12-25-threshold-stability.md).
   and 45 Python tests. Rechecked the digests and recomputed all 34
   comparisons from the isolated score and paired reports. Both verdict
   diffs were empty. The private suite remains outside this assignment.
+
+## Session 184
+
+2026-12-25, `s184-mixing-conditions` from local master `3c68abb0`.
+[Scope](brief-184.md), [commands and checks](session-184-checklist.md),
+[registration](experiments/1080-mixing-conditions.md) and
+[results](experiments/1081-mixing-results.md).
+
+- Before `66719982`, independent Sol high review prompted the 40-target
+  support floor, competing-file margins, measurements of both ramps and
+  a regression for separate frozen and full-event credit. 59 scoped
+  tests passed. The offline locked release control reproduced 1062.
+- [Analysis](research/2026-12-25-mixing-conditions.md) on 5,616 paired
+  queries and matched omissions. The 90% test remains unresolved.
+  The recount kept 631 of 691 recoveries overall, 291 of 317 on 7 s
+  fades. Very few 15 s plays survived those fades. No wrong names.
+- A fresh independent Sol high review confirmed the unresolved outcome.
+  Recorded the control score digest check and clarified the scale
+  factor. A direct recount matched all six result rows. Repeated all
+  59 targeted tests. Removed the scratch build after verification.
+- In primary work/s184 keep REGISTERED, run.log (EXIT=0), resources.log,
+  control, control-check.json, study/{0,1,2}, result.json and verification
+  logs local. The control created isolated stores under control/L.
+  No baselines, shared stores, validation, defaults or paper changes.
+- Keep D1 and D21–22. The next distinct question is recovery on real
+  mixes with short plays independently timed by ear, subject to access.
+- Integrated `2dd22919` locally on December 26 after sessions 185 and
+  186. Verified both reviews, registration before scoring, the control
+  digest and all 34 comparisons. The 59 scoped tests passed again.
+  Rescoring the saved searches reproduced the result file byte for
+  byte. A separate recount from the detections matched the four
+  primary interval endpoints for each population. Both verdict diffs
+  were empty. The private suite was outside scope.

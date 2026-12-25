@@ -93,6 +93,10 @@ statistics wait for D7.
   previously scored generated plays. On those plays the in-label recount
   covers 94 of 96 rescues, strict regrouping 48
   ([1031](experiments/1031-fixed-hit-results.md)).
+  Under varied conditions on the same targets, the full recount in
+  [1081](experiments/1081-mixing-results.md) retained 631 of 691
+  rescues, the in-label recount 622 and strict regrouping 366.
+  The 90% test for the full recount is unresolved.
   On the private panel the recount recovered 469 of 476 second-search
   rescues under either credit rule. The matched thresholds increased
   wrong file counts on shared passages ([1042](experiments/1042-scoring-results.md)).

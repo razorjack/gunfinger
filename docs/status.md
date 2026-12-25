@@ -334,3 +334,17 @@ through both scores and all 34 comparisons. See the [handoff](session-notes.md#s
 Verify the actual distribution separately and keep the repository private.
 Integrated `78e0b891` locally. Rechecked the digests and all 34
 comparisons. The recipe works without the original 0854 inventory.
+
+## 2026-12-25, session 184, window placement in longer blends
+
+[1080](experiments/1080-mixing-conditions.md) registers paired onsets
+and longer fades on the same development recordings after a 1062 control.
+The [control](session-184-checklist.md) reproduced 94 of 96 rescues
+and 48 strict. [1081](experiments/1081-mixing-results.md) found 631 of
+691 on the new renders. The 90% criterion remains unresolved. See the
+[analysis](research/2026-12-25-mixing-conditions.md) and
+[handoff](session-notes.md#session-184). No change to D1 or D21–22.
+Integrated `2dd22919` locally on December 26. The verified recount
+retained 631 of 691 recoveries with all hits, 622 with in-label hits
+and 366 with strict retention. For 15 s plays with 7 s fades, each
+extension found just 19 of 936 plays.
