@@ -7,6 +7,26 @@ files in a new commit would leave their earlier versions accessible.
 Keep the complete original. Plan a separate, reviewed history that
 retains the work and its merges. No release or rewriting authorised.
 
+## Follow-up, 25 December 2026
+
+The [author accepts](../decisions-queue.md#decided) references to YouTube
+channel downloads and `-sour` releases, and the linkage of the 702 study
+results to recordings. Preserve these references. The pattern counts
+below identify material to inspect. They do not count required redactions.
+
+All eight Rust matches left unclassified below are the standard Base64
+alphabet. We compared the byte strings in four versions of
+[`figure_data.rs`](../../crates/gunfinger-eval/src/figure_data.rs).
+This resolves that finding only. The original scan excluded entire
+classes of material from content inspection.
+
+At `6c9adae0`, the site and runner no longer need the named 0851 rows
+or 0854 digest list. Both files are still tracked at that revision
+and in the local remote-tracking snapshot `f04595d6`. The author wants
+them omitted from distribution. Preserve the private original and
+identify the specific exclusions before preparing any public copy.
+No live host check was made.
+
 ## What a reader could obtain
 
 The [checks](../session-180-checklist.md) pin local refs before the

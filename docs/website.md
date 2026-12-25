@@ -99,10 +99,10 @@ What the checks cover:
   assets of a GitHub release (9.7 MB, nothing added to the repository);
   serving them from the site would add 9.7 MB to the repository for good.
 - **The window paper's Figure 1** reads and links to [aggregate counts](publication/paper/figures/figure-1-bins.json)
-  for its public panels. Keep the 0851 play rows, 0854 digest list
-  and [study tables](publication/study-tables.md) off the site. The recipe
-  verifies the entire local list with one checksum. Review what the
-  counts and recipe reveal together before distribution.
+  for its public panels. Keep the original named 0851 play rows and
+  0854 digest list off the site. The recipe verifies the entire local
+  list with one checksum. For the planned 702 results and reduced
+  [study tables](publication/study-tables.md) follow [D21](decisions-queue.md#publication).
 - **No other host.** Fonts are installed from npm and served by the
   site. There is no analytics script and no embedded content.
 - **Both colour modes.** Colours are CSS variables in

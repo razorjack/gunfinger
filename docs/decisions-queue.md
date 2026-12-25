@@ -150,19 +150,37 @@ apparently unrelated files up to 230 hits. See 7 and 0803.
 
 ### [21. Releasing the evidence bundle (since 2026-12-20)](history/decisions-queue-161.md#21-releasing-the-evidence-bundle-since-2026-12-20)
 
-Assess UnmixDB aggregates, play rows and timed evidence separately.
-The [audit](publication/audit-179.md) identifies the window paper’s
-Figure 1 dependency on play rows. Aggregate bins are the fallback
-pending review. Keep the three kit files withheld. Show only the recipe,
-manifest and digests until the licence question is resolved. The public
-kit still needs a host and release date. Check the non-commercial terms
-for the guide’s Figure 2 separately.
+The [December 25 decision](#decided) covers the 702 UnmixDB results
+and their exact experimental timings. Figure 1 uses aggregate counts.
+Review the fields in the [reduced tables](publication/study-tables.md)
+and assess what a reader could reconstruct from detailed hit records.
+Keep the original three kit files withheld. Check the actual distribution,
+credits and [source terms](publication/sources-183.md) before release.
+Hosting and timing remain open.
 
 Decide whether to withhold, round or release private timing, which candidates
 to include and how to prevent linkage to published counts (0843,
 0933). Keep the key private in every case.
 
 ## Decided
+
+- **2026-12-25, research publication (D21–22).** Include both papers,
+  the interactive figures and all 702 UnmixDB play results with exact
+  experimental timings in the planned publication. The author accepts
+  that the recipe and source archives can identify the recordings.
+  Include reduced material and opportunity tables after field review.
+  Review detailed hit evidence for reconstruction before deciding on it.
+  Omit the original filename inventory, including the named play rows
+  and per-file digest list. Withhold experimental audio renders and
+  original recordings. The credited guide excerpt remains approved.
+  Private collection evidence is a separate decision. No deployment,
+  push, visibility change or history rewrite is authorised.
+- **2026-12-25, repository history.** The author considers the risk
+  from documenting music collecting in this scene low. Preserve mentions
+  of YouTube channel downloads and `-sour` scene releases. These references
+  alone need no redaction. This applies to repository documentation and
+  history. It does not expand the website's scope or approve sharing
+  recordings, private inventories or access details.
 
 - **2026-12-24, publication planning.** Gunfinger stays free. Optional
   tips are under consideration only if they leave the material and site
@@ -202,6 +220,6 @@ Settled for the site with attribution (0880–0883). On 2026-12-24
 the author approved the 20.88 s analysis input alongside the 20 s
 playback excerpt, including 0.384 s before and 0.496 s after it.
 This covers the credited Beat Doctor remix only.
-The licence question for figure 2 remains open under
-[decision 21](#21-releasing-the-evidence-bundle-since-2026-12-20).
+The author confirmed the interactive figures on 25 December. Keep
+the [source credits and use conditions](publication/sources-183.md).
 Site publication and any additional audio need separate decisions.

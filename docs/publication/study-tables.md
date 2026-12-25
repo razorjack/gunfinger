@@ -1,8 +1,10 @@
 # UnmixDB study tables, version 1
 
-**Local candidate only.** The site uses [20 aggregate bins](paper/figures/figure-1-bins.json)
-for the public panels of Figure 1. Keep the three proposed tables, manifest,
-key, original rows and digest list off the site. Leave the legacy kit withheld.
+**Local candidate.** The site uses [20 aggregate bins](paper/figures/figure-1-bins.json)
+for the public panels of Figure 1. The [publication decision](../decisions-queue.md#decided)
+includes the 702 results with exact timings. Review the reduced material
+and opportunity fields before release. Keep the key, original named rows,
+digest list and legacy kit private.
 
 The [recipe](unmixdb-window-test.md) uses sets 044, 222 and 281 of
 [UnmixDB v1](https://doi.org/10.5281/zenodo.1422385) by Diemo Schwarz
@@ -131,6 +133,6 @@ all 117 target ordinals from either exact onset or six-decimal phase.
 With the source archives a reader can associate them with filenames.
 The key cannot prevent this. Counts, spans and speeds also allow joins
 to other outputs. Review all proposed files together, including history,
-old manifests, source links, archives and caches. Keep distribution on
-hold pending an explicit decision about this linkage, rights, attribution
-and the exact checkout. No anonymity or irreversibility claim follows.
+old manifests, source links, archives and caches. On 25 December the
+author accepted this linkage for the UnmixDB measurements. Check the
+actual release files and credits. Do not describe the rows as anonymous.

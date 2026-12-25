@@ -192,9 +192,10 @@ statistics wait for D7.
 ## Engineering
 
 - **Before publishing.** Follow the [audit](publication/audit-179.md).
-  The author rewrites the personal page. Resolve the derived figures
-  and review [study table linkage](publication/study-tables.md).
-  Figure 1 now uses aggregate public bins. Keep individual rows local.
+  The author rewrites the personal page. Prepare the 702 results with
+  exact timings and review the [reduced tables](publication/study-tables.md)
+  under [D21](decisions-queue.md#publication). Check what can be
+  reconstructed from detailed hits. Keep original filename lists out.
   Keep the [repository](publication/audit-180.md) private. Preserve the
   original history. Verify existing access,
   agree on redactions and check the proposed history and distribution

@@ -7,9 +7,10 @@ one third to the product. The interactive explanation comes first on the
 [website](website.md). The [fifth draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
-publish. The three UnmixDB files remain withheld over
-licensing despite approval in principle. The credited 20.88 s analysis
-input is approved. Keep the mix audio, private evidence and keys local.
+publish. The author approved the 702 UnmixDB results with exact timings.
+Review the reduced tables before release. Keep the original kit withheld.
+The credited 20.88 s analysis input is approved. Keep the mix audio,
+private evidence and keys local.
 See [decisions 21 and 22](decisions-queue.md#publication).
 
 **Product.** The ladder defaults to `--playback both` and one grid.
@@ -301,3 +302,11 @@ See the [checks](session-182-checklist.md) for the saved comparisons.
 Integrated `99e0ddb4` locally after session 183. The recipe and
 unanimous bins reveal at least one outcome for 186 of the 468 plotted
 plays. Review that disclosure before release.
+
+## 2026-12-25, publication scope after sessions 182 and 183
+
+The author accepts the linkage of public study results to recordings
+and the references to music collecting described in [Decided](decisions-queue.md#decided).
+The remaining [repository review](publication/audit-180.md) concerns
+specific files, personal details and evaluation records. The eight
+unclassified Rust matches were the Base64 alphabet. No release or rewrite.
