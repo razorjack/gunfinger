@@ -310,3 +310,16 @@ and the references to music collecting described in [Decided](decisions-queue.md
 The remaining [repository review](publication/audit-180.md) concerns
 specific files, personal details and evaluation records. The eight
 unclassified Rust matches were the Base64 alphabet. No release or rewrite.
+
+## 2026-12-25, session 185, stability near 240
+
+[1090](experiments/1090-threshold-stability.md) registers a public
+development stress test on graded excerpts. See the [protocol](research/2026-12-25-threshold-stability.md)
+and [checks](session-185-checklist.md). At `d686f341`, adding 12
+files gained one answer per selected duration. With the original
+first-pass filter neither changed. [1091](experiments/1091-threshold-stability-results.md)
+reports both rules and the [handoff](session-notes.md#session-185)
+covers verification. D1, D5, D11 and the publication holds stand.
+Integrated `45500e35` locally. A 5 ms delay changed 20 of 69 selected
+answers at 20 s and 23 of 58 at 17 s, against 1 and 2 of 117 random
+controls respectively. Selection near 240 limits the comparison.
