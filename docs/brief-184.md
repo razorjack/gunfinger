@@ -13,3 +13,8 @@ No other audio, panels, judgments, set scans or private evaluations.
 Keep evidence local. No product, paper, decision or release changes.
 Review and register before measurement, then review results independently.
 See the [checklist](session-184-checklist.md).
+
+[1081](experiments/1081-mixing-results.md) completed the planned
+comparison. Both confidence intervals for retention cross 90%.
+See the [analysis](research/2026-12-25-mixing-conditions.md) for what
+the low number of short recoveries under long fades permits us to say.

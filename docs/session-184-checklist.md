@@ -76,3 +76,32 @@ observed, with the floor and any clamps. Also report median context
 relative to target in dB RMS after each ramp, counting silent target
 edges separately. Moving onset changes analysis framing as well as grid
 placement. Frozen-only IoU credit can differ from merged recount credit.
+
+Registration `6671998289419e0167b991371bcc89603370e311` preceded all
+scoring. S/REGISTERED matches the control revision. The offline locked
+build used Rust 1.99.1, Python 3.15.3 and FFmpeg 9.0.3 on x86-64 Linux.
+All archive, design and render checks passed. The 34 comparisons
+matched. Separately, `sha256sum "$S/control/score.json"` (or
+`shasum -a 256 "$S/control/score.json"` on macOS) gave the 1021 digest
+`4ea469580ee6fa51c1bb62ea9c04dd59eac5f4e2fc74004cf90ba4fd74d52c56`
+(S/hash-check.log). Both scorers agree through strict retention.
+The new scorer also reproduced 1071 with losses allowed.
+
+The detached job finished with EXIT=0 after 42:17 on a shared host.
+Maximum reported resident set was 4,879,284 KiB. Scratch occupied
+44 GiB before cleanup. Check S/verified.log for the separate arithmetic
+reconciliation of each row, marginal, duration cell and contrast.
+Result SHA-256 `84b7dae1a36e0708ffad644ba59ef832881825ab923875852ae0a1c250d454ec`.
+All planned cells completed without a rerun or any change to the
+registered design or scoring. S/check-record.py checks the four measured
+tables against result.json, the local links and experiment note lengths.
+
+The final independent Sol high review verified both scores in all
+88 reported cells per score and confirmed the unresolved result.
+Recorded the separate control digest check and clarified the common
+scale factor. S/direct.py reconstructed the positive-overlap counts
+from confident search spans and 5 s hit regrouping without the aggregate
+scorer. All six rows of 1081 agree (S/direct.log). All 59 targeted
+tests passed again (S/tests-final.log). Removed the regenerable
+control/target build. Keep the audio under control/Q and study for
+the scorer's digest and phase-pair checks during integration.

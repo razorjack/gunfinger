@@ -315,5 +315,8 @@ unclassified Rust matches were the Base64 alphabet. No release or rewrite.
 
 [1080](experiments/1080-mixing-conditions.md) registers paired onsets
 and longer fades on the same development recordings after a 1062 control.
-See [commands and checks](session-184-checklist.md). Next, check the
-control and run the three batches. No change to D1 or D21–22.
+The [control](session-184-checklist.md) reproduced 94 of 96 rescues
+and 48 strict. [1081](experiments/1081-mixing-results.md) found 631 of
+691 on the new renders. The 90% criterion remains unresolved. See the
+[analysis](research/2026-12-25-mixing-conditions.md) and
+[handoff](session-notes.md#session-184). No change to D1 or D21–22.
