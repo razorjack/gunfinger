@@ -729,8 +729,8 @@ mod tests {
 
     #[test]
     fn each_store_has_its_own_file_name() {
-        let name = file_name(Path::new("/Users/me/.local/share/gunfinger/nas-dnb-peaks"));
-        let other = file_name(Path::new("/Volumes/copy/nas-dnb-peaks"));
+        let name = file_name(Path::new("/fixtures/original/nas-dnb-peaks"));
+        let other = file_name(Path::new("/fixtures/copy/nas-dnb-peaks"));
 
         assert!(
             name.starts_with("nas-dnb-peaks-") && name.ends_with(".index"),

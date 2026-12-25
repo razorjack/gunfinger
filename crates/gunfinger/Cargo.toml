@@ -17,5 +17,10 @@ clap_complete = "4.6.11"
 clap_mangen = "0.3.3"
 toml = { version = "1.1.6", default-features = false, features = ["parse", "serde"] }
 
+[features]
+# Only test modules use this feature. The full suite requires the original fixtures.
+default = ["private-tests"]
+private-tests = []
+
 [lints]
 workspace = true

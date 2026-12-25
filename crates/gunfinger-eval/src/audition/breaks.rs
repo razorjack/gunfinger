@@ -202,9 +202,9 @@ mod tests {
     use crate::audition::schema::check;
 
     const PICKS: &str = r#"[
-      {"query": "special-branch-250", "file": "second-library/ufo/special_branch.mp3",
+      {"query": "example-250", "file": "second-library/examples/first.mp3",
        "file_seconds": 400.0, "start_seconds": 250.0, "end_seconds": 270.0,
-       "holder": "Ray Keith - Dark Soldier.mp3", "holder_seconds": 420.0,
+       "holder": "Artist B - Second.mp3", "holder_seconds": 420.0,
        "query_start_seconds": 251.0, "query_end_seconds": 269.0,
        "found_start_seconds": 316.0, "found_end_seconds": 334.9,
        "hits": 74, "playback": "turntable", "why": "rank 1 of 204"}
@@ -233,22 +233,19 @@ mod tests {
         );
         assert_eq!(
             question.lanes[0].pieces[0].file,
-            PathBuf::from("/nas/music/ufo/special_branch.mp3")
+            PathBuf::from("/nas/music/examples/first.mp3")
         );
         let b = &question.lanes[1].pieces[0];
         assert_eq!(
             b.file,
-            PathBuf::from("/repo/corpus/library/Ray Keith - Dark Soldier.mp3")
+            PathBuf::from("/repo/corpus/library/Artist B - Second.mp3")
         );
         assert!((b.file_time(251.0) - 316.0).abs() < 1e-9);
         assert!((b.file_time(269.0) - 334.9).abs() < 1e-9);
         assert_eq!(question.kind, "break");
         assert_eq!(
             question.files,
-            [
-                "second-library/ufo/special_branch.mp3",
-                "Ray Keith - Dark Soldier.mp3"
-            ]
+            ["second-library/examples/first.mp3", "Artist B - Second.mp3"]
         );
     }
 

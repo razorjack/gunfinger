@@ -129,9 +129,10 @@ take a `platform::Platform` and return a command so either host tests both.
 Run `scripts/check.sh` from the root. It checks formatting, Clippy
 (including the search profile, warnings denied), Rust tests, listening
 page tests and Python analysis tests. Check the skip messages.
-Compiling harness tests reads committed panels and the full suite reads
-judgments. For restricted assignments check access first and use the
-[fixture](docs/evaluation.md#a-first-check) where appropriate. For
+The full suite reads committed plans, judgments and authored display
+cases at run time. For restricted assignments check access first and use
+[the fixture suite](docs/evaluation.md#a-first-check) with
+`scripts/check-public.sh` where appropriate. For
 platform changes before commit, install the other target's standard
 library for cross-target Clippy. With rustup use `rustup target add
 aarch64-apple-darwin` on Linux or `rustup target add x86_64-unknown-linux-gnu`

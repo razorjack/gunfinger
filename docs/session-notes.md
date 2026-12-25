@@ -36,6 +36,7 @@ Numbers can be missing and merges can arrive out of order.
 - [183](#session-183), 2026-12-25, source terms and guide credits, `s183-source-credits`.
 - [182](#session-182), 2026-12-25, study tables, `s182-study-tables`.
 - [185](#session-185), 2026-12-25, stability near 240, `s185-threshold-stability`.
+- [186](#session-186), 2026-12-25, testing with public inputs, `s186-public-tests`.
 
 ## Session 161
 
@@ -786,3 +787,43 @@ and [protocol and analysis](research/2026-12-25-threshold-stability.md).
   All 356 delayed inputs added exactly 40 zero samples. With exclusions
   fixed, the original target detections matched the baseline in each
   of the three changed libraries. Both verdict diffs were empty.
+
+## Session 186
+
+2026-12-25, `s186-public-tests` from local master `3c68abb0`.
+[Brief](brief-186.md), [checks](session-186-checklist.md) and
+[fixture instructions](evaluation.md#a-first-check).
+
+- At `61032329`, run `scripts/check-public.sh` without any collection,
+  research exports or original plans, judgments or display cases.
+  The default Rust tests still require those four files. They read
+  them at run time. Keep `scripts/check.sh` for full verification.
+- The first independent Sol high review prompted checking every export
+  path and digest, exclusive temporary file creation, separate plan
+  checks and synthetic roots. A fresh export passed both Clippy runs,
+  1,145 Rust tests, 14 Node tests and 45 Python tests without skips.
+  In that tree each private test failed on its own missing input.
+- Main checkout work/s186 holds scripts, input digests, logs and
+  the clean scoring fixture. Keep out/repeat local. The fixture
+  masks two unused path defaults and withholds the private pair
+  expectation. It has its own Git revision and no original history.
+- The same 224 source files reproduced [1062](experiments/1062-public-repeat-results.md)
+  from the three local ZIPs. All 34 comparisons, the generated audio
+  list, design and score digests matched. The two paired replays
+  agreed. The check used Linux and cached host dependencies.
+- Final independent Sol high review confirmed the results and flagged
+  the earlier inventory requirement. The [verified dependency list](session-186-checklist.md#building-the-test-tree)
+  supersedes [session 176](#session-176) for the one-command repeat.
+  The runner checks the generated list against a pinned digest.
+  Omit both the 0854 list and the named 0851 rows from distribution.
+- Run the default suite privately at integration with authorised
+  access. Check the actual distribution separately, including source
+  literals, history, links and the recipe's Git revision. No macOS
+  or download run, kit check or release. D21–22, product defaults,
+  scoring, detection, baselines and both validation panels stand.
+- Integrated `78e0b891` locally after session 185. Verified both reviews,
+  the scope of the Rust changes, both export manifests and the four
+  expected failures. Repeated formatting, ShellCheck, 14 Node tests
+  and 45 Python tests. Rechecked the digests and recomputed all 34
+  comparisons from the isolated score and paired reports. Both verdict
+  diffs were empty. The private suite remains outside this assignment.

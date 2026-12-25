@@ -89,13 +89,32 @@ fn context(mut r: Report, relation: &str) -> Report {
     r
 }
 
+#[test]
+fn synthetic_display_cases() {
+    check_display_cases(
+        r#"["GF001","aligned","join",false,"Alpha & Beta","Tune","Alpha and Beta","Tune"]
+["GF002","family","keep",true,"Alpha","Tune","Alpha","Other"]
+["GF003","disjoint","keep",false,"Alpha","Tune","Beta","Other"]"#,
+        3,
+    );
+}
+
 // Gunfinger-cases.jsonl, supplied metadata study, revision 1. Each row has
 // ID, assumed context, proposed rule or keep, original warning, then two
 // artist/title pairs. Both kinds of keep must remain visible. Verified audio
 // has no separate representation, so use a saved copy. Optional plus and
 // glyph changes stay visible, including any differing title.
+#[cfg(feature = "private-tests")]
 #[test]
-fn authored_display_cases() {
+fn private_authored_display_cases() {
+    let path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/export/credits/cases.jsonl");
+    let cases = std::fs::read_to_string(path)
+        .expect("authored cases.jsonl required. For fixtures run scripts/check-public.sh");
+    check_display_cases(&cases, 310);
+}
+
+fn check_display_cases(cases: &str, count: usize) {
     type Case<'a> = (
         &'a str,
         &'a str,
@@ -106,8 +125,7 @@ fn authored_display_cases() {
         Option<String>,
         Option<String>,
     );
-    let cases = include_str!("cases.jsonl");
-    assert_eq!(cases.lines().count(), 310);
+    assert_eq!(cases.lines().count(), count);
     for (n, line) in cases.lines().enumerate() {
         let (id, relation, rule, warn, a, t, b, u): Case = serde_json::from_str(line).unwrap();
         assert_eq!(id, format!("GF{:03}", n + 1));

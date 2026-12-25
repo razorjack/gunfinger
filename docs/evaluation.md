@@ -16,17 +16,47 @@ The CLI and core know nothing about the answers.
 
 ## A first check
 
-From the repository root, with the [build prerequisites](../README.md#getting-started),
-build the harness and check its help. A normal test checkout also
-supports the scoring and regression tests below. Omit the two test
-commands if access to committed panels is restricted. Even a filtered
-test build embeds them.
+Run `scripts/check-public.sh` from the root to check the workspace with
+fixtures. It needs the [build prerequisites](../README.md#getting-started),
+rustfmt, Clippy, Python 3.11 or later and Node 22.7 or later. Install
+FFmpeg and FFprobe and cache the locked Rust dependencies first. With
+the stable toolchain installed, prepare the host cache while online with
+`cargo fetch --locked --target "$(rustc --print host-tuple)"`.
+The check runs Cargo offline. Allow 5 GiB for builds, a writable
+temporary directory, local loopback for HTTP tests and `work/tests`
+for generated fixtures. It needs no Git history, collection or archives.
+
+- Check formatting, then Clippy with warnings denied for all workspace
+  targets and again for the core and harness with `search-profile`.
+- Run `cargo test --locked --workspace --no-default-features`, including
+  the synthetic CLI, codec, stall and listening tests. The script shows
+  test output and fails on ignored Rust tests or FFmpeg skip messages.
+- Run the listening page's Node tests with simulated playback.
+- Run four synthetic Python modules by name, `test_reproduce_public`,
+  `test_unmixdb_window`, `test_public_rescues` and `test_fixed_hit_replay`.
+  These exercise the runner, generation, scoring and both paired replays.
+  The [actual repeat](publication/unmixdb-window-test.md) needs Git revision
+  metadata and the development archives separately.
+
+**Full verification.** Keep using `scripts/check.sh` where authorised.
+It also checks the other Rust target when installed and discovers the full
+Python suite. The only workspace defaults disabled by the fixture command
+are the CLI and harness `private-tests` features. They affect tests only.
+The default Rust suite reads both session 21 shared-mix plans, checks
+the original pair in `docs/same-titles.txt` and runs all 310 authored
+display cases. Missing inputs fail those tests at run time. Never fill
+in missing originals with generated files. The fixture suite exercises
+minimal and extended plans, a synthetic title credit and three display
+cases through the same parsers and assertions. Keep private expectations
+out of a distribution even when a feature disables the test.
+
+To run just the harness checks without private inputs, use
 
 ```sh
 cargo build --locked -p gunfinger-eval
 target/debug/gunfinger-eval --help
-cargo test -p gunfinger-eval scoring
-cargo test -p gunfinger-eval regress
+cargo test --locked -p gunfinger-eval --no-default-features scoring
+cargo test --locked -p gunfinger-eval --no-default-features regress
 ```
 
 Try a manifest check. This fixture uses two empty files because validation

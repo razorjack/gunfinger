@@ -323,3 +323,14 @@ covers verification. D1, D5, D11 and the publication holds stand.
 Integrated `45500e35` locally. A 5 ms delay changed 20 of 69 selected
 answers at 20 s and 23 of 58 at 17 s, against 1 and 2 of 117 random
 controls respectively. Selection near 240 limits the comparison.
+
+## 2026-12-25, session 186, testing with public inputs
+
+[Scope](brief-186.md) and [checks](session-186-checklist.md).
+The [fixture suite](evaluation.md#a-first-check) passed in an offline
+export. All four checks that need the original inputs failed there
+as expected. The same 224 files reproduced the window study offline
+through both scores and all 34 comparisons. See the [handoff](session-notes.md#session-186).
+Verify the actual distribution separately and keep the repository private.
+Integrated `78e0b891` locally. Rechecked the digests and all 34
+comparisons. The recipe works without the original 0854 inventory.

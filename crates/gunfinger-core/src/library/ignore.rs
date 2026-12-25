@@ -354,14 +354,14 @@ mod tests {
 
     #[test]
     fn square_brackets_are_literal() {
-        let creeps = "/2001 - VRSCD003 - Ed Rush & Optical - The Creeps [Virus]/CD2/";
+        let album = "/2001 - EX001 - Alpha & Beta [Label]/CD2/";
         assert!(leaves_out_folder(
-            creeps,
-            "2001 - VRSCD003 - Ed Rush & Optical - The Creeps [Virus]/CD2"
+            album,
+            "2001 - EX001 - Alpha & Beta [Label]/CD2"
         ));
         assert!(!leaves_out_folder(
-            creeps,
-            "2001 - VRSCD003 - Ed Rush & Optical - The Creeps V/CD2"
+            album,
+            "2001 - EX001 - Alpha & Beta L/CD2"
         ));
         assert!(leaves_out_folder("[TECH012]", "Label/[TECH012]"));
         assert!(!leaves_out_folder("[TECH012]", "Label/T"));
@@ -371,10 +371,10 @@ mod tests {
 
     #[test]
     fn names_with_ampersands_escapes_and_full_width_colons_match_as_written() {
-        let creeps = "/2001 - VRSCD003 - Ed Rush & Optical - The Creeps [Virus]/CD2/cd2%2F10_-_Ed_Rush_%26_Optical_-_Bleep_Bleep.mp3";
+        let album = "/2001 - EX001 - Alpha & Beta [Label]/CD2/cd2%2F10_-_Alpha_%26_Beta_-_Tune.mp3";
         assert!(leaves_out_file(
-            creeps,
-            "2001 - VRSCD003 - Ed Rush & Optical - The Creeps [Virus]/CD2/cd2%2F10_-_Ed_Rush_%26_Optical_-_Bleep_Bleep.mp3"
+            album,
+            "2001 - EX001 - Alpha & Beta [Label]/CD2/cd2%2F10_-_Alpha_%26_Beta_-_Tune.mp3"
         ));
         assert!(leaves_out_file("cd2%2F*", "Album/CD2/cd2%2F01.mp3"));
         assert!(
@@ -404,21 +404,21 @@ mod tests {
     }
 
     #[test]
-    fn the_first_ignore_file_parses() {
+    fn whole_albums_and_individual_discs_can_be_excluded_together() {
         let text = "# Mixed CDs: each track already blends into the next one, so its\n\
-                    # matches join unrelated recordings. Listed by hand, 2026-10-09.\n\
-                    /Underfire UDFRCD003 - Dangerous Drums Volume 2 (2000)/\n\
-                    /2001 - VRSCD003 - Ed Rush & Optical - The Creeps [Virus]/CD2/\n";
+                    # matches join unrelated recordings. List both forms here.\n\
+                    /Label EX002 - Mixed Examples Volume 2 (2000)/\n\
+                    /2001 - EX001 - Alpha & Beta [Label]/CD2/\n";
         let patterns = parse(text).unwrap();
         assert_eq!(patterns.len(), 2);
         assert!(patterns[0].matches(
-            "Underfire UDFRCD003 - Dangerous Drums Volume 2 (2000)",
+            "Label EX002 - Mixed Examples Volume 2 (2000)",
             Entry::Folder
         ));
-        let creeps = "2001 - VRSCD003 - Ed Rush & Optical - The Creeps [Virus]";
-        assert!(!patterns[1].matches(creeps, Entry::Folder));
-        assert!(!patterns[1].matches(&format!("{creeps}/CD1"), Entry::Folder));
-        assert!(patterns[1].matches(&format!("{creeps}/CD2"), Entry::Folder));
+        let album = "2001 - EX001 - Alpha & Beta [Label]";
+        assert!(!patterns[1].matches(album, Entry::Folder));
+        assert!(!patterns[1].matches(&format!("{album}/CD1"), Entry::Folder));
+        assert!(patterns[1].matches(&format!("{album}/CD2"), Entry::Folder));
     }
 
     #[test]
