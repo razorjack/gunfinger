@@ -315,5 +315,8 @@ unclassified Rust matches were the Base64 alphabet. No release or rewrite.
 
 [1090](experiments/1090-threshold-stability.md) registers a public
 development stress test on graded excerpts. See the [protocol](research/2026-12-25-threshold-stability.md)
-and [checks](session-185-checklist.md). Run the frozen comparisons
-after review. D1, D5, D11 and the publication holds stand.
+and [checks](session-185-checklist.md). At `d686f341`, adding 12
+files gained one answer per selected duration. With the original
+first-pass filter neither changed. [1091](experiments/1091-threshold-stability-results.md)
+reports both rules and the [handoff](session-notes.md#session-185)
+covers verification. D1, D5, D11 and the publication holds stand.

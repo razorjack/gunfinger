@@ -85,7 +85,10 @@ statistics wait for D7.
 - **A minimum span instead of 3 windows.** Keep the hit threshold fixed when
   isolating placement. No early span variant passed both tests (0136–0142,
   0146–0148). See D1, ADRs 0027–0028, 0905, 0921, 0941 and 0960–0971. Seek
-  independent shared passages and real missed short plays. The paired
+  independent shared passages and real missed short plays.
+  [1091](experiments/1091-threshold-stability-results.md) found borderline
+  changes through first-pass filtering on generated public plays.
+  Stability at collection scale remains open. The paired
   replay in [1011](experiments/1011-public-rescue-results.md) uses
   previously scored generated plays. On those plays the in-label recount
   covers 94 of 96 rescues, strict regrouping 48

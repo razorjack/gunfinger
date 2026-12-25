@@ -35,6 +35,7 @@ Numbers can be missing and merges can arrive out of order.
 - [180](#session-180), 2026-12-24, repository privacy and history, `s180-repository-audit`.
 - [183](#session-183), 2026-12-25, source terms and guide credits, `s183-source-credits`.
 - [182](#session-182), 2026-12-25, study tables, `s182-study-tables`.
+- [185](#session-185), 2026-12-25, stability near 240, `s185-threshold-stability`.
 
 ## Session 161
 
@@ -749,3 +750,31 @@ and [primary texts](publication/paper/prior-work.md).
   matched all 702 rows without the study key. Keep the candidate local
   and review the [inferences from the plot](publication/study-tables.md#recounts-and-limits)
   along with the remaining source and history questions.
+
+## Session 185
+
+2026-12-25, `s185-threshold-stability` from local master `3c68abb0`.
+[Brief](brief-185.md), [checks](session-185-checklist.md),
+[1090 registration](experiments/1090-threshold-stability.md) at
+`d686f341`, [1091 results](experiments/1091-threshold-stability-results.md)
+and [protocol and analysis](research/2026-12-25-threshold-stability.md).
+
+- The first independent Sol high review prompted paired comparisons
+  with fixed exclusions on the same files, eligibility by rule and
+  checked batch recovery. Nine new synthetic checks and 24 unchanged
+  tests passed. No changes to the CLI, core, harness or shared scripts.
+- Both selected groups reached the minimum. The default had no
+  opportunity at 17 s. Adding files gained one correct answer at
+  each duration. Keeping the original first-pass exclusions removed
+  both changes. No confident wrong file with targets present or absent.
+- Final independent Sol high review confirmed the aggregates and
+  paired intervals. Added the noisy-only redraw medians and documented
+  that recovery assumes batches left in place by the same run. No
+  restart or change to the frozen analysis.
+- S is primary work/s185. S/run holds all renders, digests, membership,
+  filters' posting counts, searches, selection and summary. S/verify.py
+  checked the row-level answers independently. Keep results local.
+  No baseline changes, private inputs, reserved data or full suite.
+- D1, D5, D11 and publication decisions stand. Seek independent
+  shared material and real missed short plays under separate approval.
+  Repeating this stress test at collection scale remains open.
