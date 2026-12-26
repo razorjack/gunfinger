@@ -42,7 +42,7 @@ const entries: ArticleEntry[] = [
       version: "Sixth draft",
       weak: [
         "We measured the gain on generated plays. Its size in real mixes is unknown.",
-        "The shared passages come from families already used for calibration.",
+        "The music in the shared-passage panels came from families already used for calibration.",
         "The counts use the original scoring labels. Later listening found both missed copies and wrong versions.",
       ],
     },
@@ -78,6 +78,23 @@ const entries: ArticleEntry[] = [
       weak: [
         "We generated the short plays. Testing a DJ’s own cuts needs start and end times measured independently.",
         "We don’t know how often shared samples cause a wrong name in practice.",
+      ],
+    },
+  },
+  {
+    slug: "shared-passages",
+    kind: "notes",
+    status: "draft",
+    date: "2026-12-26",
+    summary:
+      "What if the list names the original and a remix? We counted extra files on synthetic cues, checked selected matches by ear and tested two ways to recover faded plays.",
+    source: "docs/publication/paper/shared-passages.md",
+    contents: true,
+    draft: {
+      version: "Research note",
+      weak: [
+        "The synthetic cues tell us exactly what the files share. We don’t know how often real records cause the same errors.",
+        "The listening checks qualify the original counts. The scores still use the original labels.",
       ],
     },
   },

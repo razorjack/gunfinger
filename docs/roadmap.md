@@ -198,7 +198,10 @@ statistics wait for D7.
   and [methods](publication/paper/methods.md) include the
   [paired audit](research/2026-12-26-window-statistics.md) and
   [blend diagnosis](research/2026-12-26-blend-diagnosis.md).
-  The [engine comparison](publication/paper/engines.md) remains separate.
+  The [shared-passage note](publication/paper/shared-passages.md)
+  distinguishes source credit from clean answers (1151, 1181). The
+  [engine comparison](publication/paper/engines.md) keeps the original
+  curves pending complete candidate and partner evidence (1162).
   The [offline recipe](publication/unmixdb-window-test.md) covers the
   original and extended repeats (1062, sessions 186–187). Repeat the
   [fixture checks](evaluation.md#a-first-check) and the study on the

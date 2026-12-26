@@ -476,3 +476,18 @@ also named a full copy on the same query.
 Stop this replacement. See the [handoff](session-notes.md#session-195).
 Integrated `960ba542` locally. The saved traces reproduced the
 registered decision and all five tables. No change to detection.
+
+## 2026-12-26, session 196, tracklist errors in the research drafts
+
+[Scope](brief-196.md) and [checks](session-196-checklist.md).
+The [shared-passage note](publication/paper/shared-passages.md) separates
+105 extra source credits from six net clean answers in the fixed
+synthetic test. Both articles keep the original scores and explain
+[what listening changes](research/2026-12-26-listening-audit.md).
+The [audit](publication/paper/check.md#10-session-196-tracklist-errors)
+covers both reviews and the number and site checks. See the
+[handoff](session-notes.md#session-196) for the retained build and
+review limits. Verify the proposed distribution separately before release.
+Integrated `a0212393` locally. Rechecked the source and clean counts,
+all 1,251 number references, 93 rendered table rows and both new
+tables at 320 px. The draft and release decisions are unchanged.

@@ -206,7 +206,13 @@ await check("both papers link to each other and to the relevant material", () =>
   const engines = "/research/comparing-fingerprints/";
   const methods = "/research/window-study-methods/";
   const recipe = "/material/unmixdb-window-test/";
+  const shared = "/research/shared-passages/";
   for (const [from, to] of [
+    [windows, shared],
+    [engines, shared + "#what-listening-changed"],
+    [methods, shared + "#was-the-source-really-absent"],
+    ["/research/", shared],
+    ["/research/findings/", shared],
     [windows, engines],
     [engines, windows],
     [windows, recipe],
@@ -232,11 +238,16 @@ await check("the sixth draft includes the paired counts and the extended recipe"
   assert.match(recipe, /python3 -I scripts\/analysis\/reproduce_public\.py/);
   for (const [page, count] of [
     [paper, 2],
+    [html("/research/comparing-fingerprints/"), 3],
     [methods, 7],
+    [html("/research/shared-passages/"), 2],
   ] as const) {
     assert.equal(
-      (page.match(/<div class="table" tabindex="0" role="group" aria-label="Table">/g) ?? [])
-        .length,
+      (
+        page.match(
+          /<div class="table" tabindex="0" role="group" aria-labelledby="table-S?\d+">/g,
+        ) ?? []
+      ).length,
       count,
     );
   }
@@ -269,9 +280,36 @@ const eachPage = async (browser: Browser): Promise<void> => {
         const where = `${path} at ${width} px, ${dark ? "dark" : "light"}`;
         assert.deepEqual(errors, [], where);
         assert.deepEqual(foreign, [], where);
-        if (path === "/research/short-plays-and-window-placement/") {
+        if (
+          path === "/research/short-plays-and-window-placement/" ||
+          path === "/research/shared-passages/"
+        ) {
           const tables = page.locator(".md > .table");
           assert.equal(await tables.count(), 2);
+          assert.equal(await tables.locator("thead th").count(), 6, where);
+          assert.ok(
+            await tables.evaluateAll((items) =>
+              items.every((group, i) => {
+                const table = group.querySelector("table")!;
+                const caption = group.previousElementSibling;
+                const id = group.getAttribute("aria-labelledby");
+                return (
+                  caption?.id === id &&
+                  caption.textContent.startsWith(`Table ${i + 1}.`) &&
+                  table.getAttribute("aria-labelledby") === id &&
+                  [...table.tBodies[0]!.rows].every((row) =>
+                    row.cells[0]?.matches('th[scope="row"]'),
+                  )
+                );
+              }),
+            ),
+            where + ": tables and scroll regions have captions and rows have headers",
+          );
+          assert.equal(
+            await tables.locator("tbody tr").count(),
+            path === "/research/shared-passages/" ? 8 : 13,
+            where,
+          );
           assert.ok(
             await tables.evaluateAll((items) => items.every((t) => t.scrollWidth <= t.clientWidth)),
             where + ": paired counts fit without scrolling",
@@ -284,7 +322,7 @@ const eachPage = async (browser: Browser): Promise<void> => {
             await wide.evaluateAll((tables) =>
               tables.every((table) => {
                 table.scrollLeft = table.scrollWidth;
-                const label = table.querySelector("tbody td")!.getBoundingClientRect();
+                const label = table.querySelector("tbody th[scope=row]")!.getBoundingClientRect();
                 const end = table.querySelector("tbody td:last-child")!.getBoundingClientRect();
                 return (
                   table.scrollLeft > 0 &&

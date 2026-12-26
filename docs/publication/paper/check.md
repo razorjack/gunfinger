@@ -502,3 +502,67 @@ changes to make before integration.
   [the generator](../../../scripts/analysis/mixing_conditions.py).
 - The open question now asks how the later judgements would change
   the frozen scores. No scoring labels or counts changed.
+
+## 10. Session 196, tracklist errors
+
+The [new note](shared-passages.md) uses the [aggregate studies](claims.md)
+through 1181. We checked the articles, methods, note, findings and questions
+against the written results. No searches, private evidence or score changes.
+See the [checklist](../../session-196-checklist.md) for commands.
+
+- In 1181, 212 + 204 and 218 + 303 reproduce the 416 and 521
+  source credits in 1151. The five substitutions bring 303 up to
+  308 affected queries. Count the two relatives separately to get
+  202 + 194 and 306 + 292 wrong pairs per index. The partial cues
+  give 218 − 116 = +102 and 0 − 96 = −96 clean answers by duration.
+- In 1162 the same source can recur in several omission tests. Count
+  one of 200 sources across 15 queries separately from one of 3,000
+  controls and four of 1,400 sources across 12 queries. At the engine
+  comparison’s primary settings 25 and 48 queries over 97.90 hours
+  give 0.255 and 0.490 per hour. Substituting the 28 and 82 query-file
+  pairs would change both rates.
+- In 1141 ten extra credits out of 936 give +1.07 points. In 1173
+  the two maxima equal 9/28. The strict comparison admits neither.
+  In 1181 a single play accounts for both rules’ gains on the same
+  240 blends and their additions in both full-copy catalogues.
+
+### First review and corrections
+
+The first review found that the shorter engine account had lost the
+sampling procedure. Restored the maximum relative strength per pair,
+the quarter-threshold floor, unequal selection probabilities and missing
+outcomes.
+The note now states the primary gain result and counts three new
+assertions on indistinguishable cues, including the correct source.
+
+The earlier checker accepted 521 in place of the 576 queries in the
+paper and a swap of the note’s two source totals. We now check the
+headlines in both accounts and the ordered counts in the note against
+the source rows. The new mutation tests also change signs, durations,
+error units and the contrast tie. Numbered tables and their scroll
+regions use the visible caption as their accessible name. Text labels
+in the first column are row headers. The browser checks the associations
+and that both pairs of narrow tables fit at 320 px.
+
+### Final review of the shared-passage note
+
+The independent review of `630eadd2` confirmed the sample definition,
+the comparison by duration and the tie on the complete copy. It found
+two places to improve the record.
+
+- The intact-excerpt score counts seven recording-file pairs across
+  six recordings. It does not report seven distinct library files.
+- The text scan accepted 218 in place of 212 for the default and
+  missed a swap of the two full-copy counts. The checker now compares
+  the default’s 212 clean answers and zero changes with 1181. It checks
+  the two new wrong query-file pairs and three new assertions per rule
+  separately. Tests mutate each of these counts.
+
+The six research documents passed 1,251 numerical checks against source
+text and arithmetic. The rendered pages match the headings and all
+93 table rows including headers. We checked caption associations on
+14 tables, the recipe’s 12 command blocks and the local links. We
+inspected both themes, including the two new tables at 320 px.
+The site checks cover draft status, privacy and the files in the build.
+This verifies the presentation of existing results. We did not repeat
+the experiments or test a distribution.

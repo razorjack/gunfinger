@@ -38,6 +38,11 @@ NOTES = {
     "sufficiency": "hit-sufficiency",
 }
 RESEARCH = {
+    "listening": "2026-12-26-listening-audit",
+    "signals": "2026-12-26-shared-signals",
+    "passage-results": "2026-12-26-gain-passage-results",
+    "gain": "2026-12-26-refinement-gain",
+    "contrast": "2026-12-26-spectral-results",
     "paired": "2026-12-26-window-statistics",
     "blends": "2026-12-26-blend-diagnosis",
     "mixing": "2026-12-25-mixing-conditions",
@@ -56,7 +61,7 @@ IMPLEMENTATION = {
     "grid-example": DOCS.parent / "website/tests/site.ts",
 }
 SOURCE = re.compile(
-    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11[01][01]|adr-[0-9]{4}|lit|design|prior-work|methods|"
+    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|adr-[0-9]{4}|lit|design|prior-work|methods|"
     + "|".join(map(re.escape, [*NOTES, *RESEARCH, *IMPLEMENTATION]))
     + r")(?![\w-]|[.,][0-9])"
 )
@@ -376,12 +381,103 @@ def check_tables(paper, engines, window):
     return errors
 
 
+def check_passages(note, engines, paper, findings):
+    """Check outcomes by rule, including small counts skipped by the text scan."""
+    errors = []
+
+    def compare(label, actual, expected):
+        if actual != expected:
+            errors.append((label, f"got {actual}, expected {expected}"))
+
+    results = source_path("passage-results").read_text()
+    present = table(results, "Index")[:2]
+    compare("Partial rules", [row[:2] for row in present], [["Present", "L"], ["Present", "B"]])
+    outcomes = [list(map(int, row[2:6])) for row in present]
+    totals = [sum(row) for row in outcomes]
+    compare("Queries per rule", totals, [576, 576])
+    compare("Partial cue denominators", re.findall(r"same (\d+) queries with the source", note),
+            [str(totals[0])])
+    compare("Partial headers", [line for line in note.splitlines() if line.startswith("| ")
+                                and "Default" in line], [
+        "| Files named | Default | Shifted |", "| Cue and result | Default | Shifted |"])
+    labels = ["Source alone", "Source and relatives", "Relatives alone", "None"]
+    compare("Partial outcomes", table(note, "Files named"),
+            [[label, str(left), str(right)] for label, left, right in zip(labels, *outcomes, strict=True)])
+
+    durations = table(results, "Condition")[:2]
+    compare("Duration denominators", re.findall(r"Each duration has (\d+) queries", note),
+            list(dict.fromkeys(row[1] for row in durations)))
+    expected, changes = [], []
+    for duration, _, left, right, _ in durations:
+        for index, label in enumerate(["found", "clean"]):
+            a, b = left.split(" / ")[index], right.split(" / ")[index]
+            expected.append([f"{duration} {label}", a, b])
+            if index == 1:
+                changes.append(f"{int(b) - int(a):+d}".replace("-", "−"))
+    compare("Duration breakdown", table(note, "Cue and result"), expected)
+    compare("Clean changes", re.findall(r"\*\*([+−]\d+)\*\*", note), changes)
+    default, shifted = outcomes
+    sources = [sum(row[:2]) for row in outcomes]
+    compare("Source totals", re.findall(
+        r"The source appeared on (\d+) queries by default and (\d+) with the shift", note),
+        [tuple(map(str, sources))])
+    gain = sources[1] - sources[0]
+    headline = [(str(totals[0]), str(gain), "six")]
+    compare("Paper headline", re.findall(
+        r"On (\d+) synthetic queries with the source indexed, Recount gained \*\*(\d+) source credits"
+        r".*?net gain was \*\*(\w+)\*\*", paper), headline)
+    compare("Findings headline", re.findall(
+        r"On (\d+) queries the shift found the source (\d+) more times. It gave us just (\w+) more",
+        findings), headline)
+    compare("Source and clean gains", re.findall(
+        r"(\d+) more source credits but only (\w+) more clean answers", note), [(str(gain), "six")])
+    compare("Net clean gain", shifted[0] - default[0], 6)
+
+    # Count queries with any relative separately from the files they returned.
+    affected = [sum(row[1:3]) for row in outcomes]
+    pairs = [int(row[-1]) for row in present]
+    compare("Additional pairs and queries",
+            re.findall(r"added (\d+) such pairs across (\d+) newly affected queries", note),
+            [(str(pairs[1] - pairs[0]), str(affected[1] - affected[0]))])
+    compare("Affected queries", re.findall(
+        r"A relative appeared on (\d+) queries by default and (\d+) with the shift", note),
+        [tuple(map(str, affected))])
+    compare("Wrong pairs", re.findall(r"gives (\d+) and (\d+) wrong query-file pairs", note),
+            [tuple(map(str, pairs))])
+    other = table(source_path("listening").read_text(), "Rule | d2 recording-file pairs")
+    compare("Other files and affected queries",
+            re.findall(r"([0-9]+) “other” query-file pairs on (\d+) queries and triplets had (\d+) on (\d+)",
+                       engines), [tuple(other[2][2:4] + other[3][2:4])])
+    contrast = table(source_path("1173").read_text(), "Addition to B")[0]
+    compare("Contrast tie", contrast[1], contrast[2])
+    compare("Contrast pilot", re.findall(r"score, \*\*([0-9/]+)\*\*.*?gained \*\*zero of (\d+)", note),
+            [(contrast[1], "240")])
+    mixed = table(source_path("1141").read_text(), "15 s play")[-1]
+    compare("Gain on mixed plays", re.findall(
+        r"batch of (\d+) blends lasting 15 seconds, two searches went from (\d+) to (\d+) credits", note),
+        [tuple(mixed[1:4])])
+
+    replay = source_path("1181").read_text()
+    primary = table(replay, "Rule | Source | Clean")[0]
+    compare("Default gain replay", [primary[0], primary[-1]], ["Default L", "0 / 0"])
+    compare("Default clean answers with gain", re.findall(
+        r"gain clean answers on the (\d+) partial cues with the source indexed\. It stayed at (\d+)", note),
+        [(str(totals[0]), primary[2])])
+    counts = re.findall(r"(\w+) new wrong query-file pairs across two catalogues,\s+"
+                        r"(\w+) new ambiguous assertions", replay)
+    compare("Full-copy source counts", len(counts), 1)
+    compare("Full-copy errors and assertions per rule", re.findall(
+        r"(\w+) new wrong query-file pairs per rule across the two catalogues\. "
+        r"Counting the source too gives (\w+) new assertions per rule", note), counts)
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle-check")
     parser.add_argument("--list", action="store_true", help="list the numbers checked against text only")
     args = parser.parse_args()
-    papers = ["draft.md", "engines.md", "methods.md", "../findings.md", "open-questions.md"]
+    papers = ["draft.md", "engines.md", "methods.md", "../findings.md", "open-questions.md", "shared-passages.md"]
     covered = bundle_values(args.bundle_check)
     cache, missing, checked, confirmed, text_only_covered = {}, [], 0, 0, []
     for paper in papers:
@@ -419,6 +515,10 @@ def main():
                 if number not in pool:
                     missing.append((text.strip()[:60], f"{number} not in {sorted(names) or 'no source'}"))
     missing.extend(check_tables(*[(HERE / name).read_text() for name in papers[:3]]))
+    missing.extend(check_passages((HERE / "shared-passages.md").read_text(),
+                                  (HERE / "engines.md").read_text(),
+                                  (HERE / "draft.md").read_text(),
+                                  (HERE / "../findings.md").read_text()))
     for where, what in missing:
         print(f"MISSING  {what}  [{where!r}]")
     if args.list:
