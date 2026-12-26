@@ -531,3 +531,12 @@ Keep D1 and D7 open. The spectral origin remains unknown.
 Integrated `bbea59fa` locally. The replay matched all 3,456 reports.
 Each of the nine exceptions per index lost the third window on
 exclusion and retained 261–406 hits on the same fit.
+
+## 2026-12-26, session 200, moving silence before a cue
+
+[Scope](brief-200.md) and [checks](session-200-checklist.md).
+The [shared-passage note](publication/paper/shared-passages.md)
+shows how moving the same cue later cleared 47 affected queries on
+one side and added 53 on the other (1212). The [audit](publication/paper/check.md#11-session-200-moving-silence-before-a-cue)
+checks both states and the 1221 replay. Review the rendered result
+before sign-off. The default and release decisions stand.

@@ -205,7 +205,8 @@ statistics wait for D7.
   [paired audit](research/2026-12-26-window-statistics.md) and
   [blend diagnosis](research/2026-12-26-blend-diagnosis.md).
   The [shared-passage note](publication/paper/shared-passages.md)
-  distinguishes source credit from clean answers (1151, 1181). The
+  distinguishes source credit from clean answers (1151, 1181) and shows
+  how cue placement changes extra names (1201, 1212, 1221). The
   [engine comparison](publication/paper/engines.md) keeps the original
   curves pending complete candidate and partner evidence (1162).
   The [offline recipe](publication/unmixdb-window-test.md) covers the

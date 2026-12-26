@@ -1,0 +1,12 @@
+{
+  "querySeconds": 32,
+  "cueSeconds": 24,
+  "copySeconds": 12,
+  "original": [10, 20, 30],
+  "additional": [5, 15, 25],
+  "queriesPerSide": 72,
+  "placements": [
+    { "onset": 2, "last": 47, "first": 0 },
+    { "onset": 4, "last": 0, "first": 53 }
+  ]
+}

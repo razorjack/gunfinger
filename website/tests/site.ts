@@ -8,6 +8,7 @@ import { join, relative, resolve } from "node:path";
 import type { Browser } from "playwright";
 import { launch, open } from "./browser.ts";
 import { PAGE, figures, take } from "./states.ts";
+import { cuePlacement, cueWithoutScript } from "./cue.ts";
 
 const dist = resolve(import.meta.dirname, "..", "dist");
 const SITE = "gunfinger.razorjack.net";
@@ -618,6 +619,12 @@ try {
     figureStates(browser, false),
   );
   await check("the same with reduced motion", () => figureStates(browser, true));
+  await check("cue placements, grid boundaries and extra names by keyboard and touch", () =>
+    cuePlacement(browser),
+  );
+  await check("both measured outcomes are readable without scripts", () =>
+    cueWithoutScript(browser),
+  );
   await check("window controls by touch with reduced motion", () => touchWindows(browser));
   await check("moving the windows turns two windows into three", () => windows(browser));
   await check("the skip link comes first and every control has a name", () => keyboard(browser));

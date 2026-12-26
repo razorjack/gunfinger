@@ -2,15 +2,51 @@
 
 # When the right record comes with a wrong name
 
-Suppose a DJ plays the original mix. Your library also has a remix with the same drum break. If the tracklist names both, you’ve found the record you wanted. You’ve also been told the DJ played a remix you never heard.
+Suppose a DJ plays the original mix. Your library also has a remix with the same drum break. Gunfinger names both. You’ve found the right record, but the tracklist now says the DJ played a remix you never heard.
 
-We can ask three separate questions. Did the source file appear? Did an unplayed file appear **instead of** the source, or **beside** it? Could the sound we heard tell the files apart? We tested this with signals we made ourselves, then checked what we could learn from listening to selected matches on music.
+In a controlled test we could make the extra name disappear just by moving two seconds of silence from the end of the recording to the start. On a different cue the same move **added** wrong names.
 
-## One play, two unplayed files
+## What changes when the cue starts later?
 
-We generated 24 families of pulsed tones. In each family we copied 30 seconds from one file into two others at different offsets. We took short excerpts, or *cues*, from the source. Each included some sound unique to that file, either at the start or at the end. We varied the start time and tried cuts, fades and blends. Substituting either of the other files changed the samples in every one of these 576 queries.
+We made 24 families of pulsed tones. Each library held the source, two files with a passage copied from it at different offsets, and an unrelated file. We call the two files with copies *relatives*. A query is the recording we search. It includes a short play of the source, or *cue*, and silence on either side.
 
-We searched the three files and an unrelated fourth. The default needs 240 hits across at least three ten-second windows. The shifted rule also accepts a match that passes the same test five seconds later on the first search’s evidence. We counted each confident file once per query, even if Gunfinger grouped files together for display. Only the source earned credit. A **clean answer** named the source alone.
+To isolate copy length, we kept the same 288 queries with 24-second cues and changed only the two relatives. We shortened the part they shared with each cue from 18 to 12 seconds. With the source indexed, Gunfinger’s shifted rule went from naming a relative on all 288 queries to **93 of 288**. At the two starts we tried (2 and 6.992 seconds), all 93 had the shared part at the end. Was it the end of the cue that mattered, or where it fell on the clock?
+
+<!-- src: 1150, 1200, 1201, length-study -->
+
+Gunfinger divides the query into 10-second windows. A confident match needs at least 240 matching fingerprints, or *hits*, across at least three qualifying windows on one alignment. The default counts from zero. The optional `--window-rule shifted` accepts a pass on **either** the original grid or a second grid with boundaries five seconds later. It never adds the two counts together.
+
+We kept the 12-second copies and tried two starts in a 32-second recording. Each strip below represents a different 24-second cue. For each of the same 24 families we tried a cut, a fade and a blend, giving 72 queries per strip at each start. Compare each strip with itself. Moving the silence leaves the cue samples intact. We searched each placement afresh, so the alignments and hits could change.
+
+<!-- src: adr-0028, 1210, 1212, placement -->
+
+![Two starts for each cue, with the shared half striped](figures/cue-placement.svg)
+
+**Figure 1.** Under the shifted rule, move the start from 2 to 4 seconds. With the copy last, the number of queries with an extra name falls from **47 to 0**. With the copy first, it rises from **0 to 53**. Each count is out of 72. The source appeared every time. The original grid alone never named a relative at either start.
+
+<!-- src: 1210, 1212, placement -->
+
+The shared ending moved from 14–26 s to 16–28 s. It no longer crossed the 15 s boundary. The shared opening moved from 2–14 s to 4–16 s and crossed that boundary for the first time. In each case the extra names came when the copy reached into three windows on the second grid.
+
+We saw **100 changed answers**. On 47 queries the extra names disappeared. On 53 others a relative appeared. The net increase was only **six affected queries**. A query can name both relatives. Counting each extra file once per query, we dropped 75 wrong names with the copy last and added 83 with the copy first.
+
+<!-- src: 1212, placement -->
+<!-- derived: 47+53 = 100 -->
+<!-- derived: 4+24 = 28 -->
+
+### Can the boundaries predict every extra name?
+
+We thought a copy had to cross two boundaries on one grid. Another placement in the same study contradicted that prediction. In a 36-second recording the cue started at 3.008 s. With the copy last, the splice in each relative lined up with **15.008 s**, just past the boundary. The source played straight through. Yet six queries in two families produced nine wrong query-file pairs, the same nine with and without the source indexed.
+
+We replayed those cases to trace the hits on all nine alignments. A hit matches a pair of peaks in the cue to a pair in a file. It counts at the time of the first peak in the cue. Two peaks just before 15 s each paired with the same two later peaks. Those **four hits** formed a qualifying group in the 5–15 s window, which needs at least three. Both early peaks came from one 128 ms analysis frame in the continuous cue. The frame began before 15.008 s and ended after it.
+
+We removed hits whose first peak came from any frame crossing that time and selected the groups again on the same alignments. All nine still had at least 240 hits, but only two windows qualified. The frame’s timing can’t tell us which samples produced the peaks.
+
+<!-- src: 1212, 1220, 1221, boundary-study, adr-0028 -->
+
+## How often was the source the only answer?
+
+In the original test we copied 30 seconds from the source into each relative. We tried 15- and 24-second cues with unique sound at one end. Substituting either relative changed the samples in every one of these 576 queries. We counted each confident file once per query, even if Gunfinger grouped files together for display. Only the source earned credit. A **clean answer** named the source alone.
 
 <!-- src: 1150, 1151, signals, adr-0028 -->
 
@@ -29,7 +65,7 @@ Removing the source from the index left the same relatives on exactly the same p
 
 <!-- src: 1151, passage-results -->
 
-## Why the totals are so close
+### Why did clean answers change so little?
 
 **Table 2.** Each duration has 288 queries with the source indexed. “Found” includes answers with extra files.
 
@@ -42,7 +78,7 @@ Removing the source from the index left the same relatives on exactly the same p
 
 All the additional source credits came on the shorter cues. The change in clean answers was **+102** on those cues and **−96** on the longer ones. At 24 seconds the shift named both unplayed files on every query. Even perfect source recall left us without a single clean answer.
 
-The shorter cues shared 12 seconds and the longer ones shared 18. The unique part grew from three to six seconds too. We changed the passage and its duration together. Cues overlap within a family, and we reused each cut across conditions. This fixed synthetic challenge shows how a count can go wrong. How often it happens in DJ sets remains unknown.
+The shorter cues shared 12 seconds and the longer ones shared 18. The unique part grew from three to six seconds too. Here the cue and the shared part grew together. We reused families and overlapping cues throughout. These tests establish neither a minimum copy length nor an error rate for DJ sets.
 
 <!-- src: 1150, 1151, signals, passage-results -->
 <!-- derived: 218-116 = 102 -->

@@ -8,7 +8,7 @@ import { mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Browser, Page } from "playwright";
 import { launch, open } from "./browser.ts";
-import { PAGE, figures, take } from "./states.ts";
+import { PAGE, figures, take, cue, cuePage } from "./states.ts";
 
 const out = resolve(process.argv[2] ?? "test-results/screens");
 const dist = resolve(import.meta.dirname, "..", "dist");
@@ -123,12 +123,35 @@ const shootFigures = async (browser: Browser): Promise<void> => {
     }
 };
 
+const shootCues = async (browser: Browser): Promise<void> => {
+  for (const mode of MODES)
+    for (const width of [320, WIDTHS.phone, WIDTHS.desktop]) {
+      const { page, errors, foreign } = await open(browser, cuePage, {
+        width,
+        height: TALL,
+        dark: mode === "dark",
+      });
+      await settle(page);
+      const frame = page.locator("figure.frame", { hasText: cue.title });
+      for (const state of cue.states) {
+        for (const step of state.steps) await take(frame, step);
+        await frame.screenshot({
+          path: join(out, "figures", `cue.${state.name}.${width}.${mode}.png`),
+        });
+      }
+      if (errors.length || foreign.length) throw new Error([...errors, ...foreign].join(", "));
+      await page.context().close();
+    }
+};
+
 mkdirSync(join(out, "pages"), { recursive: true });
 mkdirSync(join(out, "figures"), { recursive: true });
 const browser = await launch();
 try {
+  if (process.env["FIGURES"] !== "0") await shootCues(browser);
   if (process.env["PAGES"] !== "0") await shootPages(browser);
-  if (process.env["FIGURES"] !== "0") await shootFigures(browser);
+  if (process.env["FIGURES"] !== "0" && process.env["FIGURES"] !== "cues")
+    await shootFigures(browser);
 } finally {
   await browser.close();
 }

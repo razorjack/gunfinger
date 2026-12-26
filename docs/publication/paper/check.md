@@ -566,3 +566,44 @@ inspected both themes, including the two new tables at 320 px.
 The site checks cover draft status, privacy and the files in the build.
 This verifies the presentation of existing results. We did not repeat
 the experiments or test a distribution.
+
+## 11. Session 200, moving silence before a cue
+
+The [note](shared-passages.md) uses the source-present comparison in
+[1212](../../experiments/1212-cue-placement-results.md). Run
+`python3 -B docs/publication/paper/check_numbers.py --list` from the root.
+The [checklist](../../session-200-checklist.md) gives the offline checks.
+We used only written aggregate results. No searches or private evidence.
+
+- With 12 s copied in [1201](../../experiments/1201-shared-length-results.md),
+  the two rows with unique sound first give 47 + 46 of 144. The reverse
+  order gives 0 + 0 of 144. That makes 93 of 288 at those placements.
+- The [placement table](../../research/2026-12-26-cue-placement.md)
+  gives each plotted cell by duration, onset and side. The checker
+  compares them to the [figure data](figures/cue-placement.json)
+  and checks the paired rows against 1212. At 2 and 4 s each side
+  has 24 families × 3 joins. Moving later clears 47 queries and adds
+  53 on the other side. That gives 47 + 53 = 100 changes and 53 − 47 = +6
+  affected queries. Count each file and the changes are −75 and +83.
+  The paper’s six additional clean answers compare different rules
+  on 576 queries in 1151.
+- The 10 s grids divide the 32 s recording at 10, 20, 30 and at 5,
+  15, 25 respectively. The two copies move from [14,26) to [16,28)
+  and from [2,14) to [4,16). The drawing counts windows touched by
+  those intervals. It takes the outcomes directly from the measurements.
+- At 3.008 + 12 = 15.008 s the splice misses 15 s by 8 ms.
+  [1221](../../experiments/1221-boundary-results.md) and the
+  [window breakdown](../../research/2026-12-26-boundary-hits.md)
+  give 2 × 2 = 4 winning hits in [5,15) on each of nine fits per
+  index. Excluding crossing frames left 261–406 hits in two windows.
+  No refit or attribution of peaks to samples.
+
+### First review of the cue figure
+
+The independent review confirmed the order, units and counts and
+identified two ambiguities. The strips now say how many windows the
+copy touches, and the caption names the shifted rule. The browser
+test reads those visible labels. The note describes the boundary case
+as a replay of another placement in the same study. The 128 ms frame
+belongs to the continuous query and crosses the time to which the
+splice in the unplayed reference maps.

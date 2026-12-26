@@ -87,7 +87,7 @@ const entries: ArticleEntry[] = [
     status: "draft",
     date: "2026-12-26",
     summary:
-      "What if the list names the original and a remix? We counted extra files on synthetic cues, checked selected matches by ear and tested two ways to recover faded plays.",
+      "Move two seconds of silence from after a cue to before it. See why the tracklist can gain or lose an unplayed file while keeping the right one.",
     source: "docs/publication/paper/shared-passages.md",
     contents: true,
     draft: {
