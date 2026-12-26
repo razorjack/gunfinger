@@ -11,3 +11,7 @@ Research only on the two phases of the [1260](experiments/1260-short-timing.md)
 33 s calibration design. No other material, listening, reserve, tuning,
 product, policy or baseline changes. Keep the 1253 assignment issue
 separate. See the [checks](session-206-checklist.md) for staging.
+
+[1281](experiments/1281-compatible-results.md) passed the clean recovery
+criteria. [1282](experiments/1282-compatible-errors.md) failed the
+zero-harm criterion in every partial comparison. Stop this candidate.

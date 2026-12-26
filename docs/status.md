@@ -203,4 +203,14 @@ Test whether retaining a legal link can recover clean answers without
 naming new unplayed files on the reused synthetic cues from 1260.
 [1280](experiments/1280-compatible-speeds.md) registers the comparison
 after independent review, six release fixtures and 88 targeted tests.
-One public locking fixture failed and passed alone. Repeat the suite.
+One public locking fixture failed, passed alone and passed again in
+the unchanged public suite.
+The archived 1260 score matched byte for byte. All 11,520 fresh baseline
+reports and traces reproduced the unchanged searches.
+[1281](experiments/1281-compatible-results.md) found 44 more clean
+answers net in the primary comparison. [1282](experiments/1282-compatible-errors.md)
+rejects the rule for seven newly affected queries, also on omission.
+[1283](experiments/1283-compatible-chains.md) and [1284](experiments/1284-compatible-timing.md)
+trace the recoveries. Stop the candidate. No product changes.
+Both reviews, the public repeat and post-cleanup replay passed.
+See the [handoff](session-notes.md#session-206) for retained evidence.

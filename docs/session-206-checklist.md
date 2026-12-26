@@ -7,8 +7,9 @@
   0–31 checked, at most 16 jobs together, 24 GiB RAM, 60 GiB additional
   storage and 30 GiB headroom. No network or private tests.
 - [x] Check isolated release probe and fixtures. Review before freezing.
-- [ ] Record registration SHA, replay 1260, verify the unchanged searches.
-- [ ] Run one alternative, score, check tables, review and replay.
+- [x] Record registration SHA and replay 1260.
+- [x] Verify the unchanged searches.
+- [x] Run one alternative, score, check tables, review and replay.
 
 ## Preparation
 
@@ -34,7 +35,7 @@ ties in ladder and cluster order. Enumerate earlier index first then
 later index, keep the first maximum summed hits. Use the actual fitted
 matcher predicate, including the 0.006 speed limit and stronger gap
 requirement. Append missing endpoints after winners in their windows,
-once each. No legal pair leaves the output unchanged.
+once each. If no pair links, keep only the winners.
 
 One extra raw copy and stable sort in the probe. Pair comparisons are
 at most quadratic within a file and block, stopping beyond three
@@ -157,3 +158,74 @@ S/tests2.log passed 88 tests. S/sources.log passed, both pins matched.
 After commit start S/job under the wrapper on S/sock, tmux session
 gf206pair26. Verify the last line of S/job.log and each component log.
 Run S/timed public2 S/public separately, retaining the link guard.
+
+## Observation
+
+S/REGISTERED contains `094273e65b14f6b8c0ff70f887bf4c6006a63a45`.
+Launched gf206pair26 on S/sock. S/prior.log ended EXIT=0 in 34.41 s
+(maximum RSS 141,760 KiB). The full archived score matched byte for byte.
+S/baseline.log ended EXIT=0 in 10:47.43 (74,288 KiB).
+S/identity.log verified all 11,520 reports and traces and ended
+EXIT=0 in 22.36 s (77,124 KiB). Started the pair run only after
+both checks passed. Maximum RSS figures are per timed command,
+not sums over concurrent workers.
+S/pair.log ended EXIT=0 in 11:28.30 (73,996 KiB). S/score.log verified
+both selections and ended EXIT=0 in 47.98 s (103,972 KiB). S/job.log
+ended EXIT=0 in 24:00.59. The detached job finished. No integrity
+failures, exclusions, retries or tuning in the registered comparison.
+See [1281](experiments/1281-compatible-results.md) through
+[1286](experiments/1286-compatible-work.md). The harm test failed.
+
+## Cross-checks after scoring
+
+S/recount.log passed 1,808 aggregate and family comparisons directly
+from the plays of all 23,040 reports. S/tables.log failed in a display
+helper looking for a selected count. Use proposals minus first
+suppressions. S/tables2.log and S/extra.log read the registered tables.
+S/diagnose.log checks additional details on partial cues only. Check
+all proposals against selected and fitted chains by ordered line fields,
+match previous chains and reported segments for each file that had a
+proposal and compare added wrong files by query across catalogues.
+Read the grids directly for every gained file and remaining cohort miss.
+These checks, including identifying the passing grid, are descriptive.
+All corrected checks ended EXIT=0. Repeat inside the wrapper.
+
+```sh
+for check in recount tables extra diagnose; do
+    python3 -IB "$S/$check.py"
+done
+```
+
+## Final verification
+
+A fresh independent read-only Sol high review checked every report
+digest and confident play, wrong additions across catalogues and the
+67 recovered fits in the partial traces. Clarified the fit counts
+per affected file and common trace overhead in 1286. No change to
+the registered helpers, criteria or score. As in the first review,
+some historical references survived startup filtering.
+
+S/public2.log ended EXIT=0 in 12:34.02 (466,316 KiB). Formatting,
+both Clippy checks, 1,151 Rust tests, 14 page tests and 45 Python
+tests passed without skips. The isolated fixture and both public
+runs redirected work/tests and removed their link. No private suite.
+
+S/cleanup.log ended EXIT=0 after verifying all inputs and outputs,
+removing 8,112 generated inputs, 672 temporary stores, the disposable
+build and fixture directories. Retain the 3.8 GiB audit directory.
+S/results.sha256 includes registration, build pins, both manifests
+and logs and the score. The baseline and pair frozen manifest digests
+and result.json digest respectively are
+
+```text
+e3c5c79a5f72fe2c9da41a5661f5b62123da9a81a519b3dee34920c68baba3b8
+4e3723f907077a6b29ed7724700bb1d025fe295463534bee76ece6c0b343d700
+461d7fd8b9325ed9681296311195dff6da0ea2751ed87e1aea9cc626dae12d1c
+```
+
+S/tests-final.log passed 88 tests. S/replay.log verified both runs
+after cleanup in 43.56 s (103,540 KiB). S/compare.log confirmed byte
+equality. S/recount-final.log, S/tables-final.log and S/diagnose-final.log
+repeated the checks. All ended EXIT=0. Verified all 12 pins, exit
+lines, note lengths, links and index. Both protected files had empty
+working and staged diffs before both commits. Keep ACTIVE for integration.
