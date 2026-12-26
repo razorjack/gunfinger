@@ -59,6 +59,7 @@ Numbers can be missing and merges can arrive out of order.
 - [204](#session-204), 2026-12-26, short-play discovery, `s204-chain-discovery`.
 - [205](#session-205), 2026-12-26, search timing on the website, `s205-search-timing-note`.
 - [206](#session-206), 2026-12-26, compatible speeds on short cues, `s206-compatible-speeds`.
+- [207](#session-207), 2026-12-26, crossing frames on short cues, `s207-splice-evidence`.
 
 ## Session 161
 
@@ -284,3 +285,32 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   The trace check confirmed the same wrong additions with and without
   the source in each comparison. See work/s206/master-replay.log,
   master-recount.log and master-diagnose.log. Research only.
+
+## Session 207
+
+2026-12-26, `s207-splice-evidence` from local master `5281e780`.
+[Brief](brief-207.md) and [checks and commands](session-207-checklist.md).
+
+- Before [1290](experiments/1290-splice-evidence.md) at `e8b9d118`,
+  independent read-only Sol high review prompted a three-window
+  requirement in the motif table, paired support checks and renewed
+  digest verification. All 32 fabricated tests passed.
+- Replayed the archived 1280 score byte for byte. On 24 reused
+  synthetic families [1291](experiments/1291-splice-results.md) found
+  that all seven new shifted errors at zero needed one crossing frame.
+  None reproduced 1221 exactly. The same calls failed on omission.
+  See [comparisons](experiments/1292-splice-comparisons.md),
+  [older errors](experiments/1293-splice-survivors.md) and
+  [source losses](experiments/1294-splice-source.md). Across the
+  59 gains one clean recovery fell below 240. One prior A did too.
+- Stop 1280. No new searches, detection, baseline, decision or reserve
+  changes. Keep the 1253 assignment question separate.
+- Keep primary work/s207/ACTIVE through integration. Retain REGISTERED,
+  replay.py, tests, timed, result.json, detail.py, check.py, pairs.py,
+  logs and resource files. The audit needs the retained 1280 evidence
+  in work/s206 and its 1260 and 1150 provenance. No builds or stores.
+- Fresh independent read-only Sol high review confirmed all 1,872
+  passing segment observations and suggested the phase overlap in
+  1293. All 32 fixtures passed again. Replayed the recount byte for
+  byte and repeated the aggregate checks. Retain phase.py, records.py
+  and results.sha256 with the evidence. Both reviews finished.

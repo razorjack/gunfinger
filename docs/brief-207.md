@@ -10,3 +10,7 @@ selections on the reused partial calibration queries, with and without A.
 Retained evidence only. No synthesis, searches, new material, reserve,
 listening, tuning, detector changes or separate 1253 investigation.
 Keep 1280 rejected. See the [checks](session-207-checklist.md).
+
+[1291](experiments/1291-splice-results.md) confirms the third-window
+dependence in all seven cases. The exact four-hit prediction and
+[both source predictions](experiments/1294-splice-source.md) failed.
