@@ -431,3 +431,9 @@ ten of 936 mixed plays on five targets without losing credit.
 for an independent related-version test. Leave the product unchanged.
 Integrated `3ce7e8bc` locally. The saved searches reproduced the
 paired intervals and all seven tables. Both validation panels remain closed.
+
+## 2026-12-26, session 193, historical listening audit
+
+[1160](experiments/1160-listening-protocol.md) specifies the retrospective
+checks on the two completed packs and four saved summaries. Preserve
+the original scores. See [commands and access deviation](session-193-checklist.md).
