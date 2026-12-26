@@ -461,3 +461,11 @@ branch. See [checks](session-194-checklist.md) and the
 [handoff](session-notes.md#session-194).
 Integrated `e38562b3` locally. Replaying all 2,400 exposures confirmed
 the tie and the failed development screen. No change to detection.
+
+## 2026-12-26, session 195, gain on shared passages
+
+[1180](experiments/1180-gain-passages.md) tests the fixed 1140
+replacement on 1150 calibration and the existing 1173 pilot.
+Verify both native searches, the recount and paired exact-file
+outcomes. [Protocol](research/2026-12-26-gain-passages.md) and
+[checks](session-195-checklist.md).
