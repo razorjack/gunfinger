@@ -174,3 +174,14 @@ class Pairs(unittest.TestCase):
         positions, counts = score.signatures(moved, b, 'shifted')
         self.assertEqual(original[0], positions)
         self.assertNotEqual(original[1], counts)
+
+    def test_default_report_has_no_second_grid(self):
+        r = row('ab')
+        r['groups'] = {'default': []}
+        r['original'] = deepcopy(r['files'])
+        for segments in r['original'].values():
+            del segments[0]['overlapping']
+        m = score.diagnose(r, 'before', (36, 437), 'default')
+        self.assertEqual(m['grid0_in_pass'], 1)
+        self.assertEqual(m['grid0_in_unreported'], 1)
+        self.assertNotIn('grid1_out_pass', m)

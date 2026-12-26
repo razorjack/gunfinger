@@ -91,3 +91,19 @@ S/public.log ended EXIT=0. Formatting, both Clippy runs, 1,151 Rust,
 14 page and 45 Python tests passed without skips. Redirected work/tests
 to S/fixtures before launch and removed the link and empty work
 directory afterwards. No private suite.
+
+## Registered search and correction
+
+S/REGISTERED contains `b886dd1888cba06d37e352f66840b3af127d5ca9`.
+S/search.log ended EXIT=0 after 336 groups. S/job.log and S/score.log
+ended EXIT=1 in the summary after collection. S/regression.log
+reproduced the missing field. S/test4.log passed 26 tests after
+[1211](experiments/1211-original-grid-reader.md). Keep all logs.
+For full reproduction run the search at registration, then run the
+scorer from 1211 or the final checkout on those same reports.
+
+```sh
+pin=$(awk '/^Frozen reports / {print $3}' "$S/search.log")
+python3 -IB scripts/analysis/cue_placement_score.py "$S/run" "$pin" "$S/result.json"
+sha256sum "$S/run/inputs.json" "$S/run/frozen.json" "$S/result.json" >"$S/results.sha256"
+```

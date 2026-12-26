@@ -513,3 +513,5 @@ Test whether the 12 s asymmetry in 1201 reverses when only the
 placement of each fixed cue changes. After review,
 [1210](experiments/1210-cue-placement.md) separates the paired
 predictions from the check on nominal window coverage.
+The search finished. [1211](experiments/1211-original-grid-reader.md)
+corrects how the scorer reads default reports. Reuse the frozen run.

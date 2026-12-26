@@ -128,7 +128,8 @@ def collect(work, dest, pin):
 
 
 def grid_status(segments, i):
-    counts = [list(length.grids(s, 'shifted'))[i] for s in segments]
+    rule = 'default' if i == 0 else 'shifted'
+    counts = [list(length.grids(s, rule))[i] for s in segments]
     if not counts:
         return 'unreported'
     if any(h >= 240 and w >= 3 for h, w in counts):
