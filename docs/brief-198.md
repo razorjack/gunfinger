@@ -14,3 +14,7 @@ onsets. Check the original and additional grids separately. Use only
 and public fixtures. No other draws or data, tuning, changes to the
 product, decisions, validation or publication. See the
 [checks](session-198-checklist.md) for staging and recovery.
+
+[1210](experiments/1210-cue-placement.md) fixes the two crossover
+predictions. Test nominal opportunity separately across the full
+design, including placements eight milliseconds either side of an edge.

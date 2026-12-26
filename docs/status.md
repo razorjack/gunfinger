@@ -510,4 +510,6 @@ At 12 s all 93 shifted co-reports had the shared part at the end.
 
 [Scope](brief-198.md) and [checks](session-198-checklist.md).
 Test whether the 12 s asymmetry in 1201 reverses when only the
-placement of each fixed cue changes. Review before registration.
+placement of each fixed cue changes. After review,
+[1210](experiments/1210-cue-placement.md) separates the paired
+predictions from the check on nominal window coverage.
