@@ -1,4 +1,4 @@
-<!-- First standalone draft. Sources follow each group. See claims.md and check.md. -->
+<!-- Revised standalone draft. Sources follow each group. See claims.md and check.md. -->
 
 # Which fingerprint finds more music when we limit wrong names?
 
@@ -117,7 +117,9 @@ The pooled result depends on how often we generated each condition. Removing the
 
 <!-- src: 0802, 0803 -->
 
-A fresh comparison needs independent families, agreed error definitions and a mix of conditions fixed before search. The 58 listening questions prepared for this study combine deliberate selections and a sample with unequal inclusion probabilities. They cannot establish how common each kind of error is across all matches. Later judgements are outside these results.
+A fresh comparison needs independent families, agreed error definitions and a mix of conditions fixed before search. The 58 listening questions for this comparison combined deliberate selections with a sample drawn with unequal probabilities. The answers alone cannot establish how common each kind of error is across all matches.
+
+In subsequent targeted listening we heard both previously missed copies and genuine wrong versions. A match with no artist or title in common could still reflect shared audio. The “other” category above uses the evidence available when we froze the labels. We haven’t rescored either engine here.
 
 <!-- src: 0801, 0804, 0805 -->
 
@@ -125,9 +127,9 @@ A fresh comparison needs independent families, agreed error definitions and a mi
 
 The comparison of single counts used `equal_cost.py` (plan `0740`, results `0741–0743`). The separate ceilings used `risk_curves.py` (`0800–0805`). Our local evidence check covered selected error counts and budget results. It did not repeat retrieval, verify the labels or reconstruct the first recall table. The private evidence is withheld.
 
-The [threshold transfer instructions](/material/unmixdb-window-test/#threshold-transfer-on-unmixdbs-own-mixes) describe rescoring the original UnmixDB reports (`0705`, `0853`). That requires separate reports, chains, labels and silence information. The public short-play recipe produces different queries and cannot reproduce Table 2.
+The [threshold transfer instructions](/material/unmixdb-window-test/#threshold-transfer-on-unmixdbs-own-mixes) describe rescoring the original UnmixDB reports (`0705`, `0853`). That requires separate reports, chains, labels and silence information. Both [short-play recipes](/material/unmixdb-window-test/) produce different queries and cannot reproduce Table 2. They test a change to the pair engine’s confidence decision. Neither compares that recount with triplets. The longer blends reuse the same development recordings and add no independent evidence for an engine ranking.
 
-<!-- src: 0740, 0801, 0841, 0931, 0932, 0853 -->
+<!-- src: 0740, 0801, 0841, 0931, 0932, 0853, 1080, 1101 -->
 
 ## References
 

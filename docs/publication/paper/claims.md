@@ -1,5 +1,24 @@
 # Claims in the two website drafts
 
+## Sixth revision, 2026-12-26
+
+This map supersedes the fifth revision for the [article](draft.md),
+[methods](methods.md), [findings](../findings.md) and [questions](open-questions.md).
+The [engine comparison](engines.md) still uses one grid. Its Table 2
+requires separate searches on UnmixDB mixes.
+
+| Claim | Evidence and scope |
+|---|---|
+| Confidence on a fixed fit | ADRs 0027–0028, 0790, 0882 and the website’s grid test. The interactive example is separate from both UnmixDB studies. The slider changes renders. See [the CLI example](../../cli.md#explaining-a-short-play) for the distinction between first-pass lines and fitted counts. |
+| Table 1 and S1–S2 | 0850–0851 registered Search minus Original and placement. 1010–1011 paired the original gains later. 1080–1081 registered retention and the signed gap on the whole extension and the two long fades together. [Paired checks](../../research/2026-12-26-window-statistics.md) in 1100–1101 were retrospective on the same recordings. Keep both unresolved intervals and the original seeded estimates. |
+| Table 2 | 1030–1031, 1070–1071 and 1101. On the first fit, B restricts A to in-label hits. Independently regroup original in-label winners alone, permitting losses. Strict C requires A and B and all frozen IDs. Equality compares A’s actual selection to that set. Count missing fits as failures. No claim about the origin of a pair from one timestamp. |
+| Feasibility and uncertainty | 0851, 1031, 1101. The raw in-label count and two-window credit coincide on 166 here, 164 feasible. Exact empirical target and context quantiles describe sensitivity. The extension crosses contexts. Neither calculation gives exact population coverage. |
+| Long fades on short plays and S3 | 1110–1111 and [diagnosis](../../research/2026-12-26-blend-diagnosis.md). Joint misses condition on failure. Separate searches on altered audio from the supplied-map counts. Removing overlap and removing ramps have different baselines and overlapping gains. |
+| Near 240 | 1090–1091. Selected excerpts with noise and random controls. The 5 ms delay changed 11 + 9 and 9 + 14 answers. No estimate for ordinary mixes. |
+| Private comparisons, figures and S4–S7 | The fifth revision’s Tables 2–5 and Figures 1–2 below still apply. The private paired test covers 5,600 plays. Pooling’s primary comparison uses 4,000. See 1101 on the per-panel limit and on 0921’s separate bounds for additions and any flag. |
+| Listening after scoring | December 26 follow-up, qualitative only. Targeted listening found missed copies and genuine wrong versions. Lack of name overlap did not imply chance. Keep the original labels and units in both articles. Any retrospective counts need a separate provenance check. |
+| Offline checks | 1062, sessions 186–187, 1101 and [repeat](../../research/2026-12-26-repeat-mixing.md). The extended command excludes 1091, 1111 and the engine comparison. Keep the release and distribution limits in [D21–22](../../decisions-queue.md#publication). |
+
 ## Fifth revision, 2026-12-22
 
 This map and the comments following each passage supersede earlier

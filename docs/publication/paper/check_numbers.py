@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the numbers in both papers against the sources their comments cite.
+"""Check the numbers in both papers and their companion pages against the sources their comments cite.
 
 Each run of text between two source comments is a group. Its numbers must
 appear in one of the files named by the group's "src:" comments, or equal a
@@ -37,9 +37,27 @@ NOTES = {
     "scoring": "scoring-audit",
     "sufficiency": "hit-sufficiency",
 }
+RESEARCH = {
+    "paired": "2026-12-26-window-statistics",
+    "blends": "2026-12-26-blend-diagnosis",
+    "mixing": "2026-12-25-mixing-conditions",
+    "stability": "2026-12-25-threshold-stability",
+    "repeat": "2026-12-26-repeat-mixing",
+}
+CORE = DOCS.parent / "crates/gunfinger-core/src"
+IMPLEMENTATION = {
+    "profile": CORE / "profile.rs",
+    "peaks": CORE / "peaks.rs",
+    "hashes": CORE / "hash.rs",
+    "speeds": CORE / "speed.rs",
+    "chains": CORE / "search/chains.rs",
+    "refine": CORE / "search/refine.rs",
+    "counting": DOCS.parent / "scripts/analysis/window_rules.py",
+    "grid-example": DOCS.parent / "website/tests/site.ts",
+}
 SOURCE = re.compile(
-    r"(?<![\w.,-])(0[0-9]{3}|10(?:[123][01]|[467][012])|adr-[0-9]{4}|lit|design|prior-work|methods|"
-    + "|".join(map(re.escape, NOTES))
+    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11[01][01]|adr-[0-9]{4}|lit|design|prior-work|methods|"
+    + "|".join(map(re.escape, [*NOTES, *RESEARCH, *IMPLEMENTATION]))
     + r")(?![\w-]|[.,][0-9])"
 )
 BUNDLE_COVERED = {"0712", "0742", "0760", "0761", "0802", "0803", "0793", "0794", "0851", "0906"}
@@ -65,6 +83,10 @@ def numbers_in(text):
 
 
 def source_path(name):
+    if name in RESEARCH:
+        return DOCS / f"research/{RESEARCH[name]}.md"
+    if name in IMPLEMENTATION:
+        return IMPLEMENTATION[name]
     if name == "methods":
         return HERE / "methods.md"
     if name == "sufficiency":
@@ -157,7 +179,7 @@ def table(markdown, heading):
     return rows
 
 
-def check_tables(window, engines):
+def check_tables(paper, engines, window):
     """Compare whole rows so a swap of two supported counts still fails."""
     errors = []
 
@@ -173,19 +195,71 @@ def check_tables(window, engines):
         return [line for line, following in zip(lines, lines[1:])
                 if line.startswith("|") and following.startswith("|--")]
 
-    compare("Window columns", headers(window), [
+    compare("Study columns", headers(paper), [
+        "| Plays | First study | Extension |",
+        "| Hits available or selected | First study | Extension |",
+    ])
+    compare("Methods columns", headers(window), [
         "| Play | Original | Search | Recount | Misses | Both | Search only | Recount only | Neither | Strict |",
-        "| Plays | Hits | Both | Two only | Pool only | Neither |",
+        "| Join | Original | Search | Recount | Both | Search only | Recount only | Neither |",
+        "| Signal | Of 916 | Of 936 |",
+        "| Plays, hits | Both | Two only | Pool only | Neither |",
         "| Rule, threshold | Related | Seen | New | Public | Margin, new | Margin, 3,000 |",
         "| Rule, hits | Pairs | Affected | Correct / 660 | Second panel correct / 470 |",
         "| Rule, hits | Any flagged file | Added | Beside target | Added versions |",
-        "| Evidence | Question | Program |",
     ])
     compare("Engine columns", headers(engines), [
         "| Pair H | Triplet k | Related queries, pair / triplet | Pair | Triplet | Difference |",
         "| Pair H | Triplet k | Pair | Triplet | Difference |",
         "| Ceilings, related / other | H / k | Related | Other | 30 s difference | 60 s difference |",
     ])
+
+    def transpose(records, labels):
+        counts = [[f"{int(n):,}" for n in row[1:]] for row in records]
+        return [list(row) for row in zip(labels, *counts, strict=True)]
+
+    designs = source("paired", "Design")
+    compare("Paired plays", table(paper, "Plays"), transpose(designs[:2], [
+        "Generated", "Original found", "Search found", "Recount found",
+        "Both recovered", "Search only", "Recount only", "Neither",
+    ]))
+    # A source also contains unsigned magnitudes. Recompute the signed gaps
+    # and keep the two registered populations in the order of the article.
+    gaps = []
+    for _, total, _, search, recount, *_ in designs:
+        difference = 100 * (int(recount) - int(search)) / int(total)
+        gaps.append(f"{difference:+.2f}".replace("-", "−"))
+    compare("Recount minus Search",
+            re.findall(r"(?:Recount minus Search came to|The recall difference was) (\S+) points", paper),
+            gaps)
+
+    absolute = re.search(r"(\d+) heavy 15 s plays, L found (\d+), L\+S and L2r (\d+) each, (\d+) in union",
+                         source_path("1111").read_text())
+    total, original, each, union = absolute.groups()
+    compare("Long fades in the opening", re.findall(r"each method found just \*\*(.*?)\*\*", paper),
+            [f"{each} of {total}"])
+    compare("Long fades at 15 s",
+            re.findall(r"original rule found (\d+) of (\d+) plays\. Search and Recount found "
+                       r"(\d+) each, \*\*(\d+) between them", paper),
+            [(original, total, each, union)])
+
+    stages = source("1101", "Population")[:2]
+    compare("Recovery denominators", [row[1] for row in stages], ["96", "691"])
+    compare("Replay", table(paper, "Hits available or selected"),
+            transpose([row[1:] for row in stages], [
+                "All available hits", "Only hits inside the play", "Earlier winners alone suffice",
+                "All earlier winners survive", "Recount chose exactly those winners",
+            ]))
+    compare("Extension", table(window, "Join"),
+            [[label, *[f"{int(n):,}" for n in counts]]
+             for label, *counts in source("1081", "Join")])
+    controls = source("blends", "Input or change")
+    expected = []
+    for label, index in [("Mixture", 0), ("Remove overlap inside play", 3),
+                         ("Faded target alone", 5), ("Flat target alone", 6)]:
+        row = controls[index]
+        expected.append([label, row[1].split()[0], row[2].split()[0]])
+    compare("Blend controls", table(window, "Signal"), expected)
 
     paired = source("1011", "Play")
     strict = source("1031", "Play")
@@ -200,8 +274,8 @@ def check_tables(window, engines):
     for label, hits, *counts in source("1072", "Panel")[:4]:
         if label:
             panel = label.split(",")[0].replace("4000", "4,000")
-        expected.append([panel, hits.replace("/", " / "), *[f"{int(n):,}" for n in counts]])
-    compare("Two windows and pooling", sorted(table(window, "Plays")), sorted(expected))
+        expected.append([panel + ", " + hits.replace("/", " / "), *[f"{int(n):,}" for n in counts]])
+    compare("Two windows and pooling", sorted(table(window, "Plays, hits")), sorted(expected))
 
     points = json.loads((HERE / "figures/figure-2-points.json").read_text())["points"]
     operating = table(window, "Rule, threshold")
@@ -301,7 +375,7 @@ def main():
     parser.add_argument("--bundle-check")
     parser.add_argument("--list", action="store_true", help="list the numbers checked against text only")
     args = parser.parse_args()
-    papers = ["draft.md", "engines.md"]
+    papers = ["draft.md", "engines.md", "methods.md", "../findings.md", "open-questions.md"]
     covered = bundle_values(args.bundle_check)
     cache, missing, checked, confirmed, text_only_covered = {}, [], 0, 0, []
     for paper in papers:
@@ -338,7 +412,7 @@ def main():
                     text_only_covered.append((number, sorted(cited), text.strip()[:50]))
                 if number not in pool:
                     missing.append((text.strip()[:60], f"{number} not in {sorted(names) or 'no source'}"))
-    missing.extend(check_tables(*[(HERE / name).read_text() for name in papers]))
+    missing.extend(check_tables(*[(HERE / name).read_text() for name in papers[:3]]))
     for where, what in missing:
         print(f"MISSING  {what}  [{where!r}]")
     if args.list:

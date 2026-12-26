@@ -4,7 +4,7 @@
 
 **Priority.** About two thirds of the effort goes to sharing the research,
 one third to the product. The interactive explanation comes first on the
-[website](website.md). The [fifth draft](publication/paper/draft.md) and
+[website](website.md). The [sixth draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The author approved the 702 UnmixDB results with exact timings.
@@ -386,3 +386,12 @@ found 619 sufficient subsets and 272 exact selections in 691 extension
 rescues. Preserve 1080's unresolved result for the next draft.
 Integrated `5dc8ea54` locally. The saved evidence reproduced every
 statistic and all seven tables.
+
+## 2026-12-26, session 190, window study and website
+
+[Scope](brief-190.md) and [checks](session-190-checklist.md). The
+[sixth draft](publication/paper/draft.md) pairs the original 94 of 96
+recoveries with 631 of 691 on new renders of the same recordings.
+The [methods](publication/paper/methods.md) separate sufficient hits
+from identical selections. Both registered retention intervals cross
+90%. Keep the publication holds and the default rule.

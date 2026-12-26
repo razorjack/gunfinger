@@ -416,3 +416,41 @@ intervals, passage settings and disclosure checks. Four corrections follow.
   now locates the 46 additional successes among the 96 rescues.
 
 The final number and rendering checks above still pass.
+
+## 9. Session 190, sixth website draft and methods
+
+See the [claim map](claims.md) and [commands](../../session-190-checklist.md).
+This is a check against the written results and the rendered site. We
+did not rerun searches, open the private bundle or reclassify any match.
+
+- The original checker matched 716 numerical tokens in the two papers.
+  The new check includes the methods, findings and open questions.
+  It matches 1,168 tokens against their cited sources or stated
+  arithmetic. A token can occur in more than one place. We also checked
+  the meaning and order of the rows against the original tables.
+- Reading down Table 1, the counts in the last four rows sum to 239
+  and 3,214 original misses. Subtracting Search only from Recount only
+  gives +4 and −31 plays. The registered long-fade comparison gives
+  −6 of 2,808. Both retention intervals still include 90%.
+- Table 2 uses the gains from Search as denominators throughout.
+  On the extension, 622 pass with in-label hits, 619 with the earlier
+  winners alone, 366 retaining all those winners and 272 with exactly
+  that selection. None of these replay conditions changes the fit.
+- Of 936 short plays with long fades, 18 passed both ways, one only
+  by Search and one only by Recount. The controls in S3 start with
+  the other 916. The two gains of 224 and 346 measure changes to
+  different signals. The stress test near 240 uses selected queries.
+- For the private comparisons, a file newly named can affect a result
+  already wrong. A rule adding no flagged file can still flag recordings.
+  The name comparison used at scoring does not establish a relationship
+  by ear. The later listening conclusion is qualitative throughout.
+
+### First review
+
+The review confirmed the paired counts, the four replay conditions,
+placement counts and units for errors. Changing the sign of a recall
+difference or the union of the two blend results could pass the old
+check. We now derive the signed gaps and check the absolute counts
+and union against 1111. Mutation tests cover both errors. We clarified
+the two baselines for S3, the selected and control queries in 1091
+and the distinction between equal counts and shared plays in Findings.

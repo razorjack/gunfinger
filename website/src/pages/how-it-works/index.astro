@@ -58,7 +58,7 @@ const sections = [
   ["simplified", "How we made the figures"],
 ] as const;
 const paper = articles.find((article) => article.slug === "short-plays-and-window-placement")!;
-const findings = articles.find((article) => article.kind === "notes")!;
+const findings = articles.find((article) => article.slug === "findings")!;
 ---
 
 <Base
@@ -315,20 +315,32 @@ const findings = articles.find((article) => article.kind === "notes")!;
     <Grid client:visible />
     <p>
       At the original start time, 15 hits join the count and four drop out. That’s how 633 becomes
-      644 without a single dot moving. Now try sliding the play. Each step loads another render of
+      644 without a single dot moving. The same fitted match has gone from possible to confident
+      because a third window now counts. Now try sliding the play. Each step loads another render of
       the example, so the hits themselves can change.
     </p>
     <Starts />
     <p>
       Those charts use recordings we’d already studied. On a separate test of 5,600 short plays from
-      400 fresh recordings, Gunfinger missed 1,582. Of those misses, 1,225 already had at least 240
-      hits in fewer than three windows.
+      400 recordings new to our query log, Gunfinger missed 1,582. Of those misses, 1,225 already
+      had at least 240 hits in fewer than three windows.
     </p>
     <p>
       A complete second search with the windows moved found 476 of the misses. For 469 of those, we
-      could get the same answer simply by counting again on the alignments we’d kept. You can try
-      that with <code>--window-rule shifted</code>. Gunfinger accepts a match if either count passes
-      and keeps the original time span. The default uses only the original windows.
+      could get the same answer by counting again on the alignments we’d kept. Seven plays passed
+      only with the second search and ten only with the recount.
+    </p>
+    <p>
+      What if the beginning and end are too quiet to leave many hits? On public recordings we gave a
+      15-second play seven seconds to fade in and seven to fade out. Searching twice found 19 of 936
+      plays. Counting twice also found 19. Together they found just 20. Moving a boundary can’t
+      supply missing hits.
+    </p>
+    <p>
+      Try the recount with <code>--window-rule shifted</code>. Gunfinger accepts a match if either
+      count passes and keeps the original time span. The default uses only the original windows. To
+      see both counts for a candidate, run <code>explain</code> with the same option. It searches
+      the excerpt again, so changing the excerpt can change the fit.
     </p>
     <p>
       We made these tests by cutting music into other tracks. How often do the edges matter in a

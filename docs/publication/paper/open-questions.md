@@ -1,8 +1,8 @@
 # What would change a DJ’s tracklist?
 
-A five-second shift let Gunfinger find 94 of 96 generated plays that a second search recovered on public recordings. The recount kept the fitted alignments and chose which hits to count again in each window. On private recordings it found 469 of 476, even under exact recording credit. What evidence would tell us whether to use that extra count in ordinary mixes?
+A five-second shift let Gunfinger find 94 of 96 generated plays that a second search recovered on public recordings. On 5,616 further plays of the same recordings it kept 631 of 691 gains, losing 60 and adding 29. The recount kept the fitted alignments and chose which hits to count again in each window. On private recordings it found 469 of 476, even under exact recording credit. What evidence would tell us whether to use that extra count in ordinary mixes?
 
-<!-- src: 0790, 0794, 1011, 1031, 1042, adr-0028 -->
+<!-- src: 0790, 0794, 1011, 1031, 1042, adr-0028, 1081, 1101 -->
 
 ## How many opportunities are there in real mixes?
 
@@ -12,13 +12,23 @@ We need to listen before we search. Mark the entry and exit of each deck, includ
 
 <!-- src: 0870, 0871, 0872, 0874 -->
 
-## Does placement still matter in a long blend?
+## Can we keep more evidence through a fade?
 
-On generated plays, 874 of the 878 net extra detections from pooling at 200 hits over searching twice at 240 came at 11 and 15 seconds. All plays ran 3% slow, with cuts or three-second fades. In four early 15-second successes the default needed hits in a window entirely outside the label. Timestamps alone cannot establish what was audible.
+With seven-second fades on 15-second plays, the recount and second search each found 19 of 936 plays, 20 in union. On 795 of the 916 joint misses, even with the true alignment, the measured hits inside the play were too few or too close together for any placement. A different analysis might find different hits.
 
-Vary the start time independently of the surrounding music, and include longer fades and changes in speed. Compare the same plays with full and in-play hits. Move the counting grid separately on each recording. Report how many pass when all previously counted in-play hits must survive. On the public recordings that stricter condition held for 48 of 96 rescues, leaving a majority unresolved. Allowing losses without adding any hits gave 94 credited plays. Would those hits still suffice under a longer fade?
+Removing competing music during the play recovered 224 misses. Removing the fades from an isolated target gained 346. These effects overlap. Which peaks disappear as the level falls, and which disappear only when another track competes? Check whether more peaks survive on new blends, then count wrong versions as well as recoveries.
 
-<!-- src: 0850, 1031, 1071, fixed-hits, 1042, scoring -->
+Across the extension, enough of the original in-play winners survived to recover 619 of 691 gains without substitutes. All survived on 366 and the unrestricted decision chose exactly that set on 272. Both registered retention intervals for the full recount cross 90%. Repeat on independent recordings with speed varied separately from duration. Moving silence around a play can change analysis frames. Recounting on a fixed fit isolates the window decision.
+
+<!-- src: 1080, 1081, 1101, 1110, 1111, blends -->
+
+## How often does a small change alter the answer?
+
+In a stress test we selected examples close to 240 hits. Delaying the audio by 5 ms changed 20 of 69 answers at 20 s and 23 of 58 at 17 s. At random noise levels it changed one and two of 117 respectively. Adding 12 files gained one answer in each selected group. Both changes disappeared when we held the first search’s excluded hashes fixed. To estimate everyday sensitivity we need unselected queries and realistic changes to a larger library.
+
+<!-- src: 1090, 1091, stability -->
+<!-- derived: 11+9 = 20 -->
+<!-- derived: 9+14 = 23 -->
 
 ## Does a shared passage make the wrong version easier to name?
 
@@ -42,9 +52,9 @@ On the 1,400 random passages with the target indexed, the cost is clear at 10 se
 
 ## Which apparent mistakes are different recordings?
 
-Two files can carry different titles and contain the same recording. Two edits can also share a title. The reported counts include earlier judgements by ear and keep those labels fixed. Later listening decisions haven’t been applied. How many unresolved pairs are copies, related versions, recordings sharing just a sample or unrelated tracks?
+Two files can carry different titles and contain the same recording. Two edits can also share a title. The reported counts include earlier judgements by ear and keep those labels fixed. Later targeted listening identified both missed copies and genuine version errors. Lack of a name link didn’t establish that a match happened by chance. How much would the error counts change if we applied the later judgements to the same results?
 
-For the [engine comparison](/research/comparing-fingerprints/) <span class="draft-mark">Draft</span>, the 58 blind listening questions combine deliberately chosen cases and a random sample. To interpret that sample, start with the strongest candidate classed as wrong for each query and identifier, even below the acceptance threshold. We grouped unresolved pairs across identifiers and kept each pair’s highest strength relative to its identifier’s threshold. A pair was eligible for the draw only if it reached at least a quarter of that threshold.
+For the [engine comparison](/research/comparing-fingerprints/) <span class="draft-mark">Draft</span>, the 58 blind listening questions combined deliberately chosen cases and a random sample. To interpret the answers, start with the strongest candidate classed as wrong for each query and identifier, even below the acceptance threshold. We grouped unresolved pairs across identifiers and kept each pair’s highest strength relative to its identifier’s threshold. A pair was eligible for the draw only if it reached at least a quarter of that threshold.
 
 To estimate proportions among eligible pairs, separate the deliberate selections, account for the sampling probabilities and report any pairs that couldn’t be aligned or judged. Then score both identifiers with the same labels. An estimate for all unresolved matches needs a wider sample.
 
@@ -52,7 +62,7 @@ To estimate proportions among eligible pairs, separate the deliberate selections
 
 ## Would the rules still compare the same way in another collection?
 
-Pooling at 200 and searching twice at 240 each named a related version on 108 of 419 calibration queries. Two families supplied 199 queries. On 3,000 new recordings omitted from the index, pooling added a file on 3 recordings and the second search on 2. Only three cases distinguished them. The shifted decision added none, with a one-sided 95% upper bound of 0.10% in this test.
+Pooling at 200 and searching twice at 240 each named a related version on 108 of 419 calibration queries. Two families supplied 199 queries. On 3,000 new recordings omitted from the index, pooling added a file on 3 recordings and the second search on 2. Only three cases distinguished them. The shifted decision and default each flagged six recordings. The shifted decision added none. Assuming independent comparable recordings, the one-sided 95% upper bound is 0.10% for additions and 0.39% for any flag in this test.
 
 A prospective comparison could set separate limits for related and other errors. Select thresholds on development families and measure both rates on new families. Keep related material together across datasets because Mixotic and UnmixDB share recordings.
 
@@ -62,7 +72,7 @@ Choose the weight of each condition before comparing the engines. Report real se
 
 ## How much of the evidence can readers check?
 
-The [public recipe](/material/unmixdb-window-test/) generates 702 plays from UnmixDB. The local-archive command includes 34 checks. The later replay allowing losses needs the full output directory. The separate kit runs 40 checks on the original scores. Compare the archives and generated audio with the recorded digests. Check your locally generated evidence against its own manifest, then compare the [results](/material/#kit) with ours. The site withholds the three evidence files. The public test gives us a way to check the placement effect but offers few chances to confuse versions.
+The [public recipe](/material/unmixdb-window-test/) generates 702 plays from UnmixDB. The local-archive command includes 34 checks. The [extended command](/material/unmixdb-window-test/#repeat-both-studies-offline) repeats the original and the extension, including the later replay allowing losses. The distribution still needs a complete test. The separate kit runs 40 checks on the original scores. Compare the archives and generated audio with the recorded digests. Check your locally generated evidence against its own manifest, then compare the [results](/material/#kit) with ours. The site withholds the three evidence files. The public test gives us a way to check the placement effect but offers few chances to confuse versions.
 
 For private recordings the data we need to replay a decision may also reveal which recording matched. Even with names removed, different renders of a passage produce similar patterns of hit times. We haven’t tested whether someone with a copy could recognise it. Reducing the precision could move hits across the boundaries we’re studying. We need to know how much precision replay requires and what it discloses. Private release remains undecided.
 

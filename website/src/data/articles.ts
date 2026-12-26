@@ -21,7 +21,7 @@ interface ArticleEntry {
   contents: boolean;
   /** Required while the status is "draft": what the draft marks on the page say. */
   draft?: {
-    /** Which draft this is, for example "Fifth draft". */
+    /** Which draft this is, for example "Sixth draft". */
     version: string;
     /** What is still weak, one sentence each. */
     weak: string[];
@@ -33,17 +33,17 @@ const entries: ArticleEntry[] = [
     slug: "short-plays-and-window-placement",
     kind: "paper",
     status: "draft",
-    date: "2026-12-22",
+    date: "2026-12-26",
     summary:
-      "A five-second recount recovered 94 of the 96 plays gained by searching again on public recordings. We trace which hits counted and test when looser rules also name the wrong version.",
+      "A five-second recount recovered 94 of 96 gains from searching again, then 631 of 691 on new mixes of the same recordings. We trace which hits counted and why short blends still failed.",
     source: "docs/publication/paper/draft.md",
     contents: true,
     draft: {
-      version: "Fifth draft",
+      version: "Sixth draft",
       weak: [
         "We measured the gain on generated plays. Its size in real mixes is unknown.",
         "The shared passages come from families already used for calibration.",
-        "Two files with different names can still share audio. We haven’t classified every match by ear.",
+        "The counts use the original scoring labels. Later listening found both missed copies and wrong versions.",
       ],
     },
   },
@@ -51,13 +51,13 @@ const entries: ArticleEntry[] = [
     slug: "comparing-fingerprints",
     kind: "paper",
     status: "draft",
-    date: "2026-12-22",
+    date: "2026-12-26",
     summary:
       "On one set of 30-second excerpts, triplets found more music at the usual thresholds. We show how the comparison changes with the error limits and the mix of conditions.",
     source: "docs/publication/paper/engines.md",
     contents: true,
     draft: {
-      version: "First standalone draft",
+      version: "Revised standalone draft",
       weak: [
         "Both comparisons reuse recordings we had scored before.",
         "The result depends on how we classify related versions and how often each test condition occurs.",
@@ -68,16 +68,33 @@ const entries: ArticleEntry[] = [
     slug: "findings",
     kind: "notes",
     status: "draft",
-    date: "2026-12-22",
+    date: "2026-12-26",
     summary:
       "Why can a track with hundreds of matching hits be missing from the list? Move the windows, follow the count and try the test on public recordings.",
     source: "docs/publication/findings.md",
     contents: false,
     draft: {
-      version: "Written from the paper’s fifth draft",
+      version: "Written from the paper’s sixth draft",
       weak: [
         "We generated the short plays. Testing a DJ’s own cuts needs start and end times measured independently.",
         "We don’t know how often shared samples cause a wrong name in practice.",
+      ],
+    },
+  },
+  {
+    slug: "window-study-methods",
+    kind: "notes",
+    status: "draft",
+    date: "2026-12-26",
+    summary:
+      "Follow a match from peaks to a confidence decision. Check the paired counts, uncertainty, blend controls and errors on shared passages.",
+    source: "docs/publication/paper/methods.md",
+    contents: true,
+    draft: {
+      version: "Supplement to the sixth draft",
+      weak: [
+        "Both public studies use the same recordings. Each target appears in several queries.",
+        "The public recipe needs a compatible checkout. The private evidence remains withheld.",
       ],
     },
   },
@@ -122,7 +139,7 @@ export function article(slug: string): Article {
   return found;
 }
 
-/** "2026-12-22" as "22 December 2026". */
+/** "2026-12-26" as "26 December 2026". */
 export function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
     day: "numeric",

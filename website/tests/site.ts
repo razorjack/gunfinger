@@ -204,13 +204,41 @@ await check("a draft says so on its page, in its metadata and in every list", ()
 await check("both papers link to each other and to the relevant material", () => {
   const windows = "/research/short-plays-and-window-placement/";
   const engines = "/research/comparing-fingerprints/";
+  const methods = "/research/window-study-methods/";
   const recipe = "/material/unmixdb-window-test/";
   for (const [from, to] of [
     [windows, engines],
     [engines, windows],
     [windows, recipe],
+    [windows, methods],
+    [methods, windows],
+    [methods, recipe],
   ] as const) {
     assert.ok(html(from).includes(`href="${to}"`), `${from} -> ${to}`);
+  }
+});
+
+await check("the sixth draft includes the paired counts and the extended recipe", () => {
+  const paper = html("/research/short-plays-and-window-placement/");
+  const methods = html("/research/window-study-methods/");
+  const recipe = html("/material/unmixdb-window-test/");
+  assert.match(paper, /Sixth draft/);
+  assert.match(paper, /id="figure-1"/);
+  assert.match(methods, /id="figure-2"/);
+  assert.match(
+    recipe,
+    /python3 -IB scripts\/analysis\/reproduce_mixing\.py --archives-dir work\/archives --out work\/repeat --jobs 5/,
+  );
+  assert.match(recipe, /python3 -I scripts\/analysis\/reproduce_public\.py/);
+  for (const [page, count] of [
+    [paper, 2],
+    [methods, 7],
+  ] as const) {
+    assert.equal(
+      (page.match(/<div class="table" tabindex="0" role="group" aria-label="Table">/g) ?? [])
+        .length,
+      count,
+    );
   }
 });
 
@@ -241,6 +269,33 @@ const eachPage = async (browser: Browser): Promise<void> => {
         const where = `${path} at ${width} px, ${dark ? "dark" : "light"}`;
         assert.deepEqual(errors, [], where);
         assert.deepEqual(foreign, [], where);
+        if (path === "/research/short-plays-and-window-placement/") {
+          const tables = page.locator(".md > .table");
+          assert.equal(await tables.count(), 2);
+          assert.ok(
+            await tables.evaluateAll((items) => items.every((t) => t.scrollWidth <= t.clientWidth)),
+            where + ": paired counts fit without scrolling",
+          );
+        }
+        if (path === "/research/window-study-methods/" && width <= 390) {
+          const wide = page.locator(".md > .table:has(th:nth-child(4))");
+          assert.equal(await wide.count(), 6);
+          assert.ok(
+            await wide.evaluateAll((tables) =>
+              tables.every((table) => {
+                table.scrollLeft = table.scrollWidth;
+                const label = table.querySelector("tbody td")!.getBoundingClientRect();
+                const end = table.querySelector("tbody td:last-child")!.getBoundingClientRect();
+                return (
+                  table.scrollLeft > 0 &&
+                  label.left >= table.getBoundingClientRect().left - 1 &&
+                  end.left >= label.right
+                );
+              }),
+            ),
+            where + ": keep row labels visible beside the last column",
+          );
+        }
         assert.equal(await page.locator("h1").count(), 1, `${where}: one h1`);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

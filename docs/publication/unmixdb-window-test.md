@@ -2,8 +2,11 @@
 
 The [window study](/research/short-plays-and-window-placement/) <span class="draft-mark">Draft</span>
 compares two searches with a recount on the first search’s hits.
-The tested route uses local archives and runs 34 checks. Keep the
-output directory for the [later check](#can-the-original-entries-suffice).
+Choose one route. The [original command](#run-it-with-one-command)
+uses local archives and runs 34 checks on 702 plays. The
+[extended command](#repeat-both-studies-offline) includes that run
+and 5,616 more plays of the same recordings. Keep the
+original command’s output directory for the [later check](#can-the-original-entries-suffice).
 The [kit](/material/#kit) runs a separate 40 checks on the original scores.
 
 ## What the test asks
@@ -76,6 +79,50 @@ kit checks the original comparisons only. To export it, set
 `root=$PWD` at the checkout root, change to `work/repeat` and follow
 step 3 in `docs/publication/README.md`. The two paired analyses need
 the checkout and saved evidence, and require no kit or key.
+
+## Repeat both studies offline
+
+Use the same [three development ZIPs](#data), tools and cached Cargo
+dependencies as above. Start at the root of a clean Git checkout
+containing `scripts/analysis/reproduce_mixing.py` and its dependencies.
+Use a new output directory on a filesystem with hard links. Allow
+**80 GiB free** at launch. Each batch checks for 45 GiB free.
+The runner sets `CARGO_NET_OFFLINE=true` and takes one to eight jobs
+(two by default). Keep generated audio, detailed results and names local.
+
+```sh
+python3 -IB scripts/analysis/reproduce_mixing.py --archives-dir work/archives --out work/repeat --jobs 5
+```
+
+1. Check `control/summary.json` for the 34 original comparisons.
+   The command verifies the original score digest, then checks the
+   extension scorer on those same 702 plays. For the later standalone
+   check of the control, use `work/repeat/control` in place of
+   `work/repeat`.
+2. The extension generates three batches of 39 targets under `study`.
+   It checks the three designs including render hashes and reuses the
+   same six indexes. The original, second-search and recount totals
+   should be 2,402, 3,093 and 3,062 of 5,616. Check `result.json`
+   against SHA-256
+   `84b7dae1a36e0708ffad644ba59ef832881825ab923875852ae0a1c250d454ec`.
+3. Look for `Both studies and the retrospective checks passed.` and
+   `statistics.json`. Of 691 plays gained by searching again, the
+   recount recovered 631 and missed 60. It added 29 others. Compare
+   the hit selections with Table 2 of the
+   [paper](/research/short-plays-and-window-placement/) <span class="draft-mark">Draft</span>.
+
+On a nonzero exit inspect `control/versions.json`, `control/run.log`
+and the last batch log if available. Check space, cached dependencies,
+archives and decoder versions. Arithmetic or encoding differences can
+change digests even when totals agree. Preserve the failed output and
+expected digests. Retry in a new directory.
+
+We tested this run offline on x86-64 Linux with Python 3.15.3, Rust
+1.99.1 and FFmpeg and FFprobe 9.0.3, using a reduced checkout from
+local revision `fdc117ce`. It reproduced both scores on the same
+recordings without the original inventory. The complete distribution
+still needs verification. Neither command runs the separate tests of
+borderline matches, the causes of blend failures or the two engines.
 
 ## Manual route
 
