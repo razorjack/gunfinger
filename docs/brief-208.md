@@ -9,3 +9,8 @@ revisit the partial synthetic cases in 1290 that suggested the test.
 Keep the detector, decisions, defaults and baselines unchanged. No new
 material, private evaluations, reserves, listening, network or release.
 See the [checklist](session-208-checklist.md) for staging and limits.
+
+[1303](experiments/1303-frame-music.md) rejects the filter alone and
+with pair selection. It lost correct music answers under both rules.
+[1307](experiments/1307-frame-errors.md) also finds new synthetic
+errors after filtering. No variant continues.

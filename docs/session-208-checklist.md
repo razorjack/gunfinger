@@ -9,9 +9,9 @@
   umask 077, affinity 0-11 verified, 12 cores total, 32 GiB RAM.
 - [x] Verify fixtures and freeze after independent method review.
 - [x] Commit and write REGISTERED before scoring or reading cases.
-- [ ] Check membership and prior scores, collect blind paired evidence,
+- [x] Check membership and prior scores, collect blind paired evidence,
   check native parity and score the entire matrix. Stop on discrepancies.
-- [ ] Replay and check results, independent final review, retest,
+- [x] Replay and check results, independent final review, retest,
   sign off in WORK-DONE and send for local integration.
 
 ## Registered comparison
@@ -79,8 +79,11 @@ additions on already affected reports, co-reports, substitutions,
 blanks, omissions, and all assertions on indistinguishable controls.
 Count 1081 rescues shared with the historical second search and losses
 of 1280 gains separately. In 1290 score expanded files once, A alone
-clean, B/C unplayed, no credit on omission. Count distinct targets or
-families alongside exposures. No new detector grouping, suppression,
+clean, B/C unplayed, no credit on omission. The synthetic scorer gives
+each reported file the same placeholder interval. Its `add_events`
+duplicates `add_pairs`. This veto concerns query-file pairs only and
+carries no timing information. Count distinct targets or families
+alongside exposures. No new detector grouping, suppression,
 span estimation or discovery after a confidence loss.
 
 ## Commands
@@ -212,3 +215,48 @@ sha256sum -c "$S/results.sha256"
 (cd scripts/frame_support && "$S/timed" replay python3 -ESB -m score "$pin" replay.json)
 cmp "$S/result.json" "$S/replay.json"
 ```
+
+## Results and verification
+
+S/score2.log ended EXIT=0 after 47.62 s, 493,392 KiB peak RSS.
+The manifest and result SHA-256 values in S/results.sha256 are
+`5b0d4943d4a8ef3682ef6d17aaf99ba89f462ff11b4e0d5c7beb1ec3b2a9d33c`
+and `a971afe156fb9d28c0069c62fad4594b024658695e990a9abad78cd671926c32`.
+S/replay.log ended EXIT=0 and the result matched byte for byte.
+See [music](experiments/1303-frame-music.md), [windows](experiments/1304-frame-windows.md),
+[copies](experiments/1305-frame-copies.md), [synthetic](experiments/1306-frame-synthetic.md)
+and [errors](experiments/1307-frame-errors.md).
+
+The private audit counts files directly, using a right-end traversal
+and integer frame from sample distance divided by fitted hop. The
+absence of timing errors and extra events per file allows this check
+of the event totals. S/audit.log verifies 1,440 counts in 32 strata
+and the associated target counts. S/losses.log verifies the paired
+losses, dropped and retained entries, grid and error identities.
+S/detail.log gives the aggregate cells. Use fresh logs for repeats.
+
+```sh
+source "$S/env"
+"$S/timed" audit python3 -IB "$S/audit.py" result.json
+"$S/timed" losses python3 -IB "$S/losses.py"
+python3 -IB "$S/detail.py" > "$S/detail.log"
+```
+
+## Final review
+
+A fresh independent read-only Sol high review verified all 96 trace
+digests, reproduced 296 score rows and four decisions and repeated
+the 1,440 file checks. Clarified the synthetic event counter above.
+The final targeted run (S/tests-final.log) passed 80 Python tests,
+with the two historical probe skips. S/records.py checks all 30
+result rows in the notes, eight note lengths and the new links.
+
+Some historical examples survived the local output filter during
+method reading. No restricted inputs were opened. Keep further
+review output scoped to the new records and aggregates.
+
+Removed the temporary references and fixtures, debug build and
+release intermediates. Kept the pinned binary under S/target/release.
+Both checksum lists passed. The score replay with log name
+`post-cleanup` and output `post-cleanup.json` matched byte for byte.
+S occupies 573 MiB. Keep ACTIVE for the integration audit.
