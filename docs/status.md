@@ -157,3 +157,12 @@ Both reviews and the post-cleanup replay passed. Check the first-pass
 window assignment separately. No changes to detection or defaults.
 Integrated `8d66f5d4` locally. Checked all 17,280 reports
 and the 10 recoveries on fixed fits. Trace the missing chains next.
+
+## 2026-12-26, session 204, discovery of short plays
+
+[Scope](brief-204.md) and [checks](session-204-checklist.md).
+Trace the missing chains in 1262 through line selection and linking.
+[1270](experiments/1270-chain-discovery.md) registers the paired
+analysis after independent review and 77 targeted tests. One public
+fixture failed to launch a temporary decoder and passed in isolation.
+Repeat the suite. Verify the archived observations before replay.
