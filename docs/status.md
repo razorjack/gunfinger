@@ -141,3 +141,11 @@ phase on those fits recovered every winning hit. See [1251](experiments/1251-per
 Check first-pass assignment separately. No product or decision changes.
 Integrated `5c9cb5e3` locally. Replayed all 6,912 report comparisons
 and verified all 140 source hit losses and recoveries on fixed fits.
+
+## 2026-12-26, session 203, confident names on short cues
+
+[Scope](brief-203.md) and [checks](session-203-checklist.md).
+Test a one-window delay on the 15 s synthetic calibration cues.
+Check alignment with the reference separately on each side.
+[1260](experiments/1260-short-timing.md) registers the paired study
+and fit checks after review, public fixtures and 66 targeted tests.
