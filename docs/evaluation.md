@@ -238,10 +238,13 @@ development scans only. Read the separate sweep verdict.
 
 The check pins both frozen directories and their provenance independently
 of either build. It checks store revisions, clusters, labels, panels,
-map, index, renders and receipts. The parent must reproduce the frozen
-sweep byte for byte. All 720 ordered questions, including exact starts,
-speeds and omissions, must match. Recompute the summaries and require
-at least 57 of 60 at each speed within ±5%. Small requires zero errors.
+map, index, renders and receipts. The parent must reproduce either
+the original sweep or the [corrected sweep](experiments/1340-window-adoption.md)
+from session 211 byte for byte at that scale. The original reports
+still define the allowed errors and credits. All 720 ordered questions,
+including exact starts, speeds and omissions, must match. Recompute
+the summaries and require at least 57 of 60 at each speed within ±5%.
+Small requires zero errors.
 On NAS every confident error must match a frozen error on the same
 question and file, at most once. Count each one as wrong. Report lost
 errors separately and compare fitted evidence on retained errors.
@@ -281,6 +284,15 @@ an existing name. If a valid baseline already exists, compare against
 it. A start comparison may be skipped only with byte-identical binaries
 to the previous final build and unchanged store revisions. Record the
 digests. The final comparisons are still required.
+
+With first-pass window assignment v3, expect the strict comparison
+against the December 15 baseline to report the changes in
+[1332](experiments/1332-development-small.md) and
+[1333](experiments/1333-development-nas.md)–[1334](experiments/1334-development-scans.md).
+Check the actual differences. A matching number of changed reports
+is insufficient. Once verified, save the parent under a fresh name
+in scratch. Compare the candidate against that parent as well as
+the original baseline. Keep the original reports intact.
 
 ### Compare before committing
 

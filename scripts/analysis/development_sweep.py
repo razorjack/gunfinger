@@ -15,6 +15,12 @@ BASELINES = {
     "small": "cc6252eb02e8bde0970b67cef368c5ddd9780c908e40c6269a19c1b584290f7e",
     "nas": "23927e4e2f13e5bda2d64f77c6906a93849b897dd852f02e7052eb5d80e8fd4e",
 }
+# Session 211 measured these exact parent sweeps before adoption. The
+# December reference still defines every allowed error and credit.
+WINDOW_SWEEPS = {
+    "small": "605416ee350958b6758d6f27f58aecbf86d2b0f7e3e561fa844fa213e58aab51",
+    "nas": "7125aa5c26f16ef96e7bcb2a5118c1b56a3082980ef05ddee48ea6c612c97150",
+}
 SMALL_CLUSTERS = "2500e14c9cda4569137486849ef0d6ed0b9382218af34cb57c53963cf1c2d948"
 MAP = "b556ddb32575c31dbb795f9697caf09913519e87fe368a708e92275742aa6be4"
 INDEX = "1c69f5d5c1b3ee79b10c1d45c9dc712a9a195f935508161535505acff12ac82c"
@@ -166,8 +172,13 @@ def summarize(report, frozen):
     return wrong
 
 
+def check_parent(scale, reference, parent):
+    require(digest(parent) in (digest(reference), WINDOW_SWEEPS[scale]),
+            "parent did not reproduce the original or corrected sweep")
+
+
 def compare(scale, reference, current, parent):
-    require(digest(parent) == digest(reference), "parent did not reproduce frozen sweep")
+    check_parent(scale, reference, parent)
     frozen = read(reference)
     known = summarize(frozen, frozen)
     require(known.total() == (7 if scale == "nas" else 0), "unexpected reference errors")
@@ -239,7 +250,7 @@ def main():
         ref, parent, receipt, record = run(args, "base")
         current = parent
         if args.build == "candidate":
-            require(digest(parent) == digest(ref), "parent did not reproduce frozen sweep")
+            check_parent(args.scale, ref, parent)
             ref, current, receipt, record = run(args, "candidate")
         if args.action == "run":
             with receipt.open("x") as stream:

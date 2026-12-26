@@ -137,8 +137,8 @@ statistics wait for D7.
   shifted music calls](experiments/1303-frame-music.md). With compatible
   pairs it [left three new synthetic errors](experiments/1307-frame-errors.md).
   Stop both variants.
-  The first pass [misassigns pairs](experiments/1311-anchor-order.md)
-  when peaks in one frame straddle a boundary. Direct assignment changed
+  The first pass [misassigned pairs](experiments/1311-anchor-order.md)
+  when peaks in one frame straddled a boundary. Direct assignment changed
   [music intervals](experiments/1316-anchor-intervals.md) but no confident
   names and [restored no missing chain](experiments/1312-anchor-cues.md)
   from 1271. The [bounded correction](experiments/1321-anchor-correction.md)
@@ -147,8 +147,8 @@ statistics wait for D7.
   at both scales. Both strict comparisons failed at each scale.
   [Decision 5](decisions-queue.md#decided) allowed only the checked
   development comparison. All [seven NAS errors](experiments/1333-development-nas.md)
-  remain. Decide whether to adopt the saved correction for window
-  assignment. Keep 240 hits in at least three windows.
+  remain. [Adopted the correction](experiments/1340-window-adoption.md)
+  with 240 hits in at least three windows.
   Keep the second seed range for a separately registered comparison
   of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test

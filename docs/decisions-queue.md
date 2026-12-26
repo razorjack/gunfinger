@@ -256,4 +256,8 @@ queries and wrong files. An equal count alone proves nothing.
 Any new wrong identification or unverifiable comparison stops the run.
 Report a failed sweep even when the comparison can continue.
 This decision leaves the scoring snapshot and strict comparison
-unchanged. It does not authorise adopting the window correction.
+unchanged.
+
+On 2026-12-26 the author separately approved the [window correction](experiments/1340-window-adoption.md)
+after reviewing both comparisons. The seven errors still count.
+The original frozen reports remain the reference for decision 5.

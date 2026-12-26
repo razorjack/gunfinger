@@ -146,6 +146,24 @@ class DevelopmentSweep(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "parent"):
             sweep.compare("nas", self.reference, self.reference, self.current)
 
+    def test_corrected_parent_still_uses_frozen_errors(self):
+        parent = self.root / "parent"
+        self.report["queries"][60]["detections"][0]["speed_percent"] = 1.0
+        parent.write_text(json.dumps(self.report))
+        with patch.dict(sweep.WINDOW_SWEEPS, nas=sweep.digest(parent)):
+            with redirect_stdout(io.StringIO()) as output:
+                sweep.compare("nas", self.reference, parent, parent)
+            self.assertIn("FAILED - 7", output.getvalue())
+            self.assertIn("speed_percent 0.0 -> 1.0", output.getvalue())
+            with self.assertRaisesRegex(ValueError, "parent"):
+                sweep.check_parent("small", self.reference, parent)
+            self.report["queries"][60]["detections"][0]["asset"] = "substitute"
+            self.current.write_text(json.dumps(self.report))
+            with self.assertRaisesRegex(ValueError, "substituted"):
+                sweep.compare("nas", self.reference, self.current, parent)
+            with self.assertRaisesRegex(ValueError, "parent"):
+                sweep.check_parent("nas", self.reference, self.current)
+
     def test_scope_and_exit(self):
         args = ["check", "audit", "base", "small", str(self.root), "corpus", "store",
                 "--jobs", "1"]

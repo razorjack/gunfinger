@@ -48,7 +48,7 @@ pub struct Detection {
 /// changes in a way these numbers do not show.
 pub fn design(matcher: Matcher) -> String {
     format!(
-        "lines-chains-v2 {} {} {} {}",
+        "lines-chains-v3 {} {} {} {}",
         matcher.name(),
         lines::design(),
         chains::design(),

@@ -64,6 +64,7 @@ Numbers can be missing and merges can arrive out of order.
 - [209](#session-209), 2026-12-26, first-pass anchor assignment, `s209-anchor-windows`.
 - [210](#session-210), 2026-12-26, bounded first-pass correction, `s210-window-fix`.
 - [211](#session-211), 2026-12-26, known errors in development regression, `s211-regression`.
+- [212](#session-212), 2026-12-26, first-pass window correction, `master`.
 
 ## Session 161
 
@@ -495,3 +496,25 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   against frozen reports and confirmed that only speed changed in
   19 of 207 confident detections. See S/log/master-scans and
   S/log/master-{base,candidate}-{small,nas}. Released ACTIVE.
+
+## Session 212
+
+[Brief](brief-212.md), [checks](session-212-checklist.md) and
+[adoption](experiments/1340-window-adoption.md) on local master.
+
+- The author approved the first-pass fix. Applied the exact Rust
+  patch tested in sessions 210 and 211. Old saved reports remain
+  readable. Their matching settings differ on the next search.
+  No peak or posting changes. Keep 240 hits in at least three windows.
+- Replayed both stages from 211. Store revisions remain
+  `526a3b978eb3e411` (265) and `0bd3f0c23fabc698` (40,666).
+  Keep work/s211 for the original builds, receipts and detailed
+  comparison. Rebuilt Linux executables in work/bin/s212 have
+  digests in work/s212/release.sha. The new evaluator reproduced the
+  strict verdicts on the saved results. No new audio measurements.
+- The [checker](evaluation.md#check-the-frozen-development-sweep)
+  accepts the two corrected sweep digests as parent outputs. It
+  still checks against the frozen December 15 inputs and errors.
+  When changing detection, account for the differences from those
+  reports and also compare with a fresh parent in scratch. The
+  seven known errors still fail the NAS sweep.

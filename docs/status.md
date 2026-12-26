@@ -14,6 +14,8 @@ private evidence and keys local.
 See [decisions 21 and 22](decisions-queue.md#publication).
 
 **Product.** The ladder defaults to `--playback both` and one grid.
+[First-pass search](experiments/1340-window-adoption.md) assigns
+each pair to its anchor's window (`lines-chains-v3`).
 Confidence requires at least 240 hits in at least three 10 s windows.
 Possible starts at 60. The options
 `--window-rule shifted` (one search, ADR 0028), `--playback gaps`
@@ -328,3 +330,14 @@ records the final check and retained evidence.
 Integrated `2f46199b` locally. Replayed all four sweep audits.
 Of 207 confident detections across the ten paired scans, 19 changed
 only in speed. No play span changed. The detector remains unchanged.
+
+## 2026-12-26, session 212, adopting first-pass window assignment
+
+The author approved the [correction](experiments/1321-anchor-correction.md)
+after the [two-scale comparison](experiments/1334-development-scans.md).
+Both parent strict comparisons reproduced. See [scope](brief-212.md)
+and [checks](session-212-checklist.md).
+[Adopted the exact patch](experiments/1340-window-adoption.md).
+The checker recognises the corrected parent at each scale. Strict
+differences from the original reports and the seven NAS errors
+remain visible. No baseline, index or confidence changes.

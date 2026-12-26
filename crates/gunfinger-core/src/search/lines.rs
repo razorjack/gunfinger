@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use super::{KeyLockPeaks, Query};
-use crate::hash::{MAX_DELTA_FRAMES, Point, for_each_pair};
+use crate::hash::{self, MAX_DELTA_FRAMES, PairHash, Point};
 use crate::index::{AssetId, Index, MAX_FRAMES, Posting};
 use crate::parallel::map_in_order_with;
 use crate::profile::Profile;
@@ -479,26 +479,64 @@ fn in_windows<'i>(
     );
     hits.phases.find(&points);
     let mut lines = Vec::new();
-    let mut window = 0;
-    for_each_pair(&points, |hash, anchor| {
-        let anchor_window = ((points[anchor].frame / speed.0 + shift) / window_frames) as u32;
-        // Anchors are ordered by frame to within a frame, so a window only
-        // ever moves forward. Anchors of earlier STFT frames lie earlier, so
-        // the points before `points` cannot move it.
-        if anchor_window > window {
-            if windows.contains(&window) {
+    let mut window = windows.start;
+    window_pairs(
+        &points,
+        speed.0,
+        shift,
+        window_frames,
+        windows,
+        |bucket, hash, anchor| {
+            if bucket != window {
                 lines.extend(hits.lines(window, rung, &points));
+                window = bucket;
             }
-            window = anchor_window;
-        }
-        if windows.contains(&window) {
             hits.find(index.scanned_postings(hash), anchor as u32);
-        }
-    });
-    if windows.contains(&window) {
+        },
+    );
+    if !hits.lists.is_empty() {
         lines.extend(hits.lines(window, rung, &points));
     }
     lines
+}
+
+/// Interpolation can reverse time within one STFT frame. Visit each
+/// window's anchors in point order, leaving the full target slice intact.
+/// Rechecking window numbers within a block needs no second hit buffer.
+fn window_pairs(
+    points: &[Point],
+    speed: f64,
+    shift: f64,
+    window_frames: f64,
+    windows: Range<u32>,
+    mut emit: impl FnMut(u32, PairHash, usize),
+) {
+    let mut window = windows.start;
+    let mut first = 0;
+    while window < windows.end {
+        // The first skipped anchor need not have the smallest later
+        // window. Track both to skip empty windows, even in the open
+        // range of the last block.
+        let mut next = windows.end;
+        let mut resume = points.len();
+        for anchor in first..points.len() {
+            let bucket = ((points[anchor].frame / speed + shift) / window_frames) as u32;
+            if bucket == window {
+                for target in hash::targets(points, anchor).take(hash::FAN_OUT) {
+                    emit(
+                        window,
+                        hash::pair_hash(points[anchor], points[target]),
+                        anchor,
+                    );
+                }
+            } else if bucket > window && bucket < windows.end {
+                next = next.min(bucket);
+                resume = resume.min(anchor);
+            }
+        }
+        first = resume;
+        window = next;
+    }
 }
 
 /// The line of one asset's hits in a cluster.
@@ -686,6 +724,7 @@ fn distinct(mut lines: Vec<Line>) -> Vec<Line> {
 #[cfg(test)]
 pub(super) mod tests {
     use super::*;
+    use crate::peaks::Peak;
     use crate::search::test_audio;
     use crate::spectrogram::Signal;
     use crate::speed::SpeedRatio;
@@ -1292,6 +1331,298 @@ pub(super) mod tests {
         let kept = distinct(vec![neighbour, strong.clone(), elsewhere.clone()]);
 
         assert_eq!(kept, [strong, elsewhere]);
+    }
+
+    fn boundary_peaks(frame: f64) -> Vec<Peak> {
+        [
+            (0.125, 100.),
+            (-0.125, 130.),
+            (-0.125, 150.),
+            (22., 115.),
+            (22., 140.),
+        ]
+        .into_iter()
+        .map(|(offset, bin)| Peak {
+            frame: frame + offset,
+            bin,
+            magnitude: 0.,
+        })
+        .collect()
+    }
+
+    fn index_of(peaks: &[Peak]) -> Index {
+        let mut record = test_audio::record("fixture", &[0.; 1024]);
+        record.header.duration_seconds = 160.;
+        record.peaks = peaks.to_vec();
+        Index::build(&[record]).unwrap()
+    }
+
+    #[test]
+    fn empty_postings_cannot_advance_other_anchors() {
+        let peaks = boundary_peaks(625.);
+        // Only the two earlier anchors have postings, two targets each.
+        let index = index_of(&peaks[1..]);
+        let lines = in_windows(
+            &index,
+            Query::Peaks(&peaks),
+            &Profile::CURRENT,
+            Rung::Turntable(SpeedRatio(1.)),
+            0..2,
+            0.,
+            &mut WindowHits::new(1),
+            &mut KeyLockPeaks::default(),
+        );
+        assert_eq!(lines.len(), 1);
+        assert_eq!((lines[0].window, lines[0].hits), (0, 4));
+    }
+
+    type WindowPair = (u32, PairHash, usize);
+
+    fn check_pairs(
+        points: &[Point],
+        rung: Rung,
+        shift: f64,
+        windows: Range<u32>,
+    ) -> Vec<WindowPair> {
+        let width = Profile::CURRENT.frames(WINDOW_SECONDS);
+        let speed = rung.speed().0;
+        let mut direct = Vec::new();
+        hash::for_each_pair(points, |hash, anchor| {
+            let time = points[anchor].frame / speed + shift;
+            let window = (time / width).floor() as u32;
+            if windows.contains(&window) {
+                direct.push((window, hash, anchor));
+            }
+        });
+        direct.sort_by_key(|pair| pair.0);
+
+        let mut actual = Vec::new();
+        window_pairs(
+            points,
+            speed,
+            shift,
+            width,
+            windows,
+            |window, hash, anchor| {
+                actual.push((window, hash, anchor));
+            },
+        );
+        assert_eq!(actual, direct);
+        direct
+    }
+
+    #[test]
+    fn skipping_an_empty_window_keeps_the_first_deferred_anchor() {
+        let points = [
+            Point {
+                frame: 1250.125,
+                bin: 100.,
+            },
+            Point {
+                frame: 1249.875,
+                bin: 130.,
+            },
+            Point {
+                frame: 1272.,
+                bin: 115.,
+            },
+        ];
+        let pairs = check_pairs(&points, Rung::Turntable(SpeedRatio(1.)), 0., 0..u32::MAX);
+        assert_eq!(
+            pairs,
+            [
+                (1, hash::pair_hash(points[1], points[2]), 1),
+                (2, hash::pair_hash(points[0], points[2]), 0),
+            ]
+        );
+    }
+
+    #[test]
+    fn reversed_anchors_keep_their_own_windows_and_targets() {
+        let unit = Rung::Turntable(SpeedRatio(1.));
+        let mut peaks = boundary_peaks(625.);
+        peaks.remove(2);
+        peaks.pop();
+        let points: Vec<_> = peaks.iter().map(Point::from).collect();
+        let pairs = check_pairs(&points, unit, 0., 0..2);
+        assert_eq!(
+            pairs,
+            [
+                (0, hash::pair_hash(points[1], points[2]), 1),
+                (1, hash::pair_hash(points[0], points[2]), 0),
+            ]
+        );
+
+        // Exact edge, ties, alternating windows and identical emissions.
+        let mut points = vec![
+            Point {
+                frame: 625.,
+                bin: 100.
+            };
+            1024
+        ];
+        for point in points.iter_mut().skip(1).step_by(2) {
+            point.frame -= 0.125;
+        }
+        points.extend(
+            [Point {
+                frame: 688.,
+                bin: 115.,
+            }; 2],
+        );
+        for windows in [0..1, 1..2] {
+            let pairs = check_pairs(&points, unit, 0., windows);
+            assert_eq!(pairs.len(), 1024);
+            assert!(pairs.as_chunks::<2>().0.iter().all(|[a, b]| a == b));
+        }
+        assert!(check_pairs(&points, unit, 0., 2..u32::MAX).is_empty());
+        assert_eq!(check_pairs(&points, unit, 312.5, 1..2).len(), 2048);
+    }
+
+    fn direct_lines(index: &Index, points: &[Point], rung: Rung, shift: f64) -> Vec<Line> {
+        let pairs = check_pairs(points, rung, shift, 0..u32::MAX);
+        let mut lines = Vec::new();
+        for group in pairs.chunk_by(|a, b| a.0 == b.0) {
+            let mut found = Vec::new();
+            for &(_, hash, anchor) in group {
+                for &posting in index.scanned_postings(hash) {
+                    found.push(Found {
+                        posting,
+                        anchor: anchor as u32,
+                    });
+                }
+            }
+            lines.extend(lines_by_comparison_sort(&found, points, group[0].0, rung));
+        }
+        lines
+    }
+
+    #[test]
+    fn clipped_windows_match_direct_assignment_across_blocks() {
+        let profile = Profile::CURRENT;
+        let peaks: Vec<_> = (1..=13)
+            .flat_map(|w| {
+                let frame = 625. * f64::from(w);
+                let mut peaks = boundary_peaks(frame);
+                for target in &mut peaks[3..] {
+                    target.frame = frame + MAX_DELTA_FRAMES;
+                }
+                peaks
+            })
+            .collect();
+        let index = index_of(&peaks);
+        let query = Query::Peaks(&peaks);
+        let ladder = [
+            Rung::Turntable(SpeedRatio(1.004)),
+            Rung::KeyLocked(SpeedRatio(1.004)),
+            Rung::Turntable(SpeedRatio(1.)),
+        ];
+        for shift in [0., 312.5] {
+            let mut whole = Vec::new();
+            for rung in ladder {
+                let points = query.points_near(
+                    rung,
+                    &profile,
+                    0.0..f64::INFINITY,
+                    &mut KeyLockPeaks::default(),
+                );
+                let expected = direct_lines(&index, &points, rung, shift);
+                assert!(!expected.is_empty(), "{rung:?}, shift {shift}");
+                let mut hits = WindowHits::new(1);
+                let mut joined = Vec::new();
+                for range in [0..11, 11..12, 12..13, 13..u32::MAX] {
+                    joined.extend(in_windows(
+                        &index,
+                        query,
+                        &profile,
+                        rung,
+                        range,
+                        shift,
+                        &mut hits,
+                        &mut KeyLockPeaks::default(),
+                    ));
+                }
+                assert_eq!(joined, expected);
+                whole.extend(expected);
+            }
+            let expected = distinct(whole);
+            for jobs in [1, 3] {
+                assert_eq!(
+                    on_ladder(&index, query, &profile, &ladder, jobs, shift, |_, _| {}),
+                    expected
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn sample_peaks_reverse_at_the_edge_and_cached_rungs_match_direct_assignment() {
+        let profile = Profile::CURRENT;
+        let mut samples = vec![0f32; 12 * 8000];
+        for (frame, bin, offset) in [
+            (625, 100, 16),
+            (625, 130, -16),
+            (625, 150, -16),
+            (647, 115, 0),
+            (647, 140, 0),
+        ] {
+            let at = (frame * 128 + 512 + offset) as usize;
+            for (i, sample) in samples[at - 512..at + 512].iter_mut().enumerate() {
+                let x = i as f64 - 512.;
+                let phase = std::f64::consts::TAU * f64::from(bin) * x / 1024.;
+                *sample += (0.4 * phase.cos() * (-0.5 * (x / 110.).powi(2)).exp()) as f32;
+            }
+        }
+        let peaks = crate::peaks::extract_peaks(&samples, &profile);
+        assert!(
+            peaks
+                .windows(2)
+                .any(|p| p[0].frame > 625. && p[1].frame < 625.)
+        );
+        let query = Query::Samples(Signal::Mono(&samples));
+        let ladder = [
+            Rung::Turntable(SpeedRatio(1.)),
+            Rung::Turntable(SpeedRatio(0.996)),
+            Rung::KeyLocked(SpeedRatio(1.004)),
+            Rung::KeyLocked(SpeedRatio(1.008)),
+        ];
+        assert_eq!(ladder[2].hop(&profile), ladder[3].hop(&profile));
+        let mut cached = KeyLockPeaks::default();
+        for rung in ladder {
+            // A reference at this rung's coordinates guarantees matching
+            // hashes even when the analysis hop or pitch changes.
+            let points = rung.points(&samples, &profile);
+            let reference: Vec<_> = points
+                .iter()
+                .map(|p| Peak {
+                    frame: p.frame,
+                    bin: p.bin,
+                    magnitude: 0.,
+                })
+                .collect();
+            let index = index_of(&reference);
+            let mut hits = WindowHits::new(1);
+            let expected = direct_lines(&index, &points, rung, 0.);
+            assert!(!expected.is_empty(), "{rung:?}");
+            if rung == ladder[0] {
+                assert!(
+                    expected
+                        .iter()
+                        .any(|line| line.window == 0 && line.hits >= 4)
+                );
+            }
+            let actual = in_windows(
+                &index,
+                query,
+                &profile,
+                rung,
+                0..2,
+                0.,
+                &mut hits,
+                &mut cached,
+            );
+            assert_eq!(actual, expected);
+        }
     }
 
     #[test]
