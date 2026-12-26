@@ -41,8 +41,8 @@ Verify provenance before use. Seven known NAS sweep errors still
 **Listening.** [December 17's 13 verdict and seven same-title lines](history/decisions-queue-161.md#decided) were
 approved on December 20, including **no** same-title credit for Morning
 Light and its bootleg. They are unapplied. The [pack 13 and 14 audit](research/2026-12-26-listening-audit.md)
-found copies in omission trials. Decide [how to handle chance](decisions-queue.md#listening) before
-applying new judgements. New verdict lines, a cluster
+found copies in omission trials. [Decision 23](decisions-queue.md#23-chance-matches-in-listening-decisions)
+awaits implementation. New verdict lines, a cluster
 rebuild and replacement baselines still need the author’s approval.
 Keep the registered scores frozen. Further study requires a separate
 assignment. The shared validation halves still wait for the user’s
@@ -188,3 +188,10 @@ are complete. See the [handoff](session-notes.md#session-205) before
 integration. Check the planned distribution separately before release.
 Integrated `e2f07d3c` locally. Rechecked the article, example and
 retained draft site. Publication still awaits the author.
+
+## 2026-12-26, listening decision after session 205
+
+The author approved [decision 23](decisions-queue.md#23-chance-matches-in-listening-decisions).
+A chance match rules out a duplicate join without establishing a
+relationship for evaluation. Both answers remain in the listening log.
+No verdicts, clusters or scores changed.

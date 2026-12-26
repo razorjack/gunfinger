@@ -181,8 +181,10 @@ statistics wait for D7.
 ## Evaluation
 
 - **The verdicts by ear on borderline pairs.** [1162](experiments/1162-listening-results.md)
-  found indexed copies on omission trials. Decide how to keep chance
-  separate from documented relations before applying new judgements.
+  found indexed copies on omission trials. Implement
+  [decision 23](decisions-queue.md#23-chance-matches-in-listening-decisions)
+  before applying new judgements. Chance must block a duplicate join
+  without creating a relationship for evaluation.
   Wait for more judged pairs before testing the 10 s drift variant
   (0187, 0220–0221). Keep D5 errors visible.
 - **Clustering precision.** Inspect sparse joins and mixed-CD chains, sample

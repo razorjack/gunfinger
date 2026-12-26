@@ -148,15 +148,8 @@ apparently unrelated files up to 230 hits. See 7 and 0803.
 
 ## Listening
 
-### 23. Chance matches in listening decisions
-
-Should a chance match rule out a duplicate join without establishing a
-relationship between recordings? The [listening audit](research/2026-12-26-listening-audit.md#decisions-and-further-work)
-recommends that distinction. The current harness treats a generic
-`different` verdict as evidence of a relationship. That can change which
-recordings are grouped together for evaluation. Keep the two chance
-answers in the log pending a decision. Applying verdicts and rebuilding
-clusters or baselines still require separate approval.
+[Decision 23](#23-chance-matches-in-listening-decisions) settles how to
+interpret chance matches. Applying the listening answers remains open.
 
 ## Publication
 
@@ -239,3 +232,16 @@ This covers the credited Beat Doctor remix only.
 The author confirmed the interactive figures on 25 December. Keep
 the [source credits and use conditions](publication/sources-183.md).
 Site publication and any additional audio need separate decisions.
+
+### 23. Chance matches in listening decisions
+
+On 2026-12-26 the author agreed that a chance match rules out joining
+the two files as duplicates. The verdict alone establishes no relationship
+between the recordings. It must not group them into a family or change
+partner exclusions on that basis.
+
+The [listening audit](research/2026-12-26-listening-audit.md#decisions-and-further-work)
+found that the harness treats a generic `different` verdict as evidence
+of a relationship. Keep both chance answers in the listening log until
+the harness can preserve the distinction. Applying verdicts, rebuilding
+clusters and replacing baselines still require separate approval.
