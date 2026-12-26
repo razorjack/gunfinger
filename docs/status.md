@@ -518,3 +518,11 @@ opportunity. See the [analysis](research/2026-12-26-cue-placement.md),
 Keep D1 and D7 open. Independent real passages remain unresolved.
 Integrated `474e1c86` locally. The corrected scorer reproduced both
 crossovers and the nine exceptions per arm from 24,192 frozen reports.
+
+## 2026-12-26, session 199, hits at the copied edge
+
+[1220](experiments/1220-boundary-hits.md) traces the fitted lines at
+the two adjacent onsets in 1212. Check whether anchors whose frames
+straddle the splice supplied the additional window. See the
+[method](research/2026-12-26-boundary-hits.md) and
+[commands](session-199-checklist.md).
