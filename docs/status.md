@@ -476,3 +476,10 @@ also named a full copy on the same query.
 Stop this replacement. See the [handoff](session-notes.md#session-195).
 Integrated `960ba542` locally. The saved traces reproduced the
 registered decision and all five tables. No change to detection.
+
+## 2026-12-26, session 196, tracklist errors in the research drafts
+
+[Scope](brief-196.md) and [checks](session-196-checklist.md).
+The sixth draft passed the starting number check. Compare the historical
+scoring units with [1162](experiments/1162-listening-results.md) and
+the two recovery proposals with [1181](experiments/1181-gain-passage-results.md).
