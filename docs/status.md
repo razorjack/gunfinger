@@ -195,3 +195,12 @@ The author approved [decision 23](decisions-queue.md#23-chance-matches-in-listen
 A chance match rules out a duplicate join without establishing a
 relationship for evaluation. Both answers remain in the listening log.
 No verdicts, clusters or scores changed.
+
+## 2026-12-26, session 206, compatible speeds on short cues
+
+[Scope](brief-206.md) and [checks](session-206-checklist.md).
+Test whether retaining a legal link can recover clean answers without
+naming new unplayed files on the reused synthetic cues from 1260.
+[1280](experiments/1280-compatible-speeds.md) registers the comparison
+after independent review, six release fixtures and 88 targeted tests.
+One public locking fixture failed and passed alone. Repeat the suite.
