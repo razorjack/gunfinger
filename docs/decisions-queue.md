@@ -164,6 +164,10 @@ to include and how to prevent linkage to published counts (0843,
 
 ## Decided
 
+- **2026-12-26, listening packs 13 and 14.** The author completed
+  both packs and requested analysis of the answers. Compare them with
+  the saved evidence in a separate audit. Keep the original scores,
+  verdict files, clusters and baselines unchanged.
 - **2026-12-25, research publication (D21–22).** Include both papers,
   the interactive figures and all 702 UnmixDB play results with exact
   experimental timings in the planned publication. The author accepts

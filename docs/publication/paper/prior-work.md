@@ -1,8 +1,8 @@
 # Primary texts for the two website drafts
 
 See the references for [window placement](draft.md#references) and
-[the engines](engines.md#references). The fifth revision cites these
-specific comparisons. The earlier reading list below is historical.
+[the engines](engines.md#references). The sixth revision retains these
+comparisons in the paper and [methods](methods.md). The earlier reading list below is historical.
 
 - Schwarz and Fourer (2018), §2, p. 1, describe joining the beginning
   and end at a measure boundary. The earlier note incorrectly pointed

@@ -85,6 +85,29 @@ const drawn = parts.map((part) => {
   .md .table > table:has(th:nth-child(6)) {
     min-width: 760px;
   }
+  /* Keep the row label beside the counts at the far end of a wide table. */
+  @media (max-width: 760px) {
+    .with-contents .md > .table > table:has(th:nth-child(4)):not(:has(th:nth-child(6))) {
+      min-width: 500px;
+    }
+    .with-contents .md > .table > table:has(th:nth-child(4)) tr > :first-child:not([align]) {
+      position: sticky;
+      left: 0;
+      max-width: 34vw;
+      background: var(--background);
+      box-shadow: inset -1px 0 var(--border);
+    }
+  }
+  /* Keep the paired counts visible together on narrow screens. */
+  .md .table > table:has(th:nth-child(3)):not(:has(th:nth-child(4))) {
+    max-width: 100%;
+  }
+  @media (max-width: 520px) {
+    .md table:has(th:nth-child(3)):not(:has(th:nth-child(4))) :is(th, td) {
+      padding-inline: 4px;
+      font-size: 0.94em;
+    }
+  }
   .md td code,
   .md th code {
     white-space: nowrap;

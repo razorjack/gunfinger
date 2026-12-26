@@ -416,3 +416,89 @@ intervals, passage settings and disclosure checks. Four corrections follow.
   now locates the 46 additional successes among the 96 rescues.
 
 The final number and rendering checks above still pass.
+
+## 9. Session 190, sixth website draft and methods
+
+See the [claim map](claims.md) and [commands](../../session-190-checklist.md).
+This is a check against the written results and the rendered site. We
+did not rerun searches, open the private bundle or reclassify any match.
+
+- The original checker matched 716 numerical tokens in the two papers.
+  The new check includes the methods, findings and open questions.
+  It matches 1,168 tokens against their cited sources or stated
+  arithmetic. A token can occur in more than one place. We also checked
+  the meaning and order of the rows against the original tables.
+- Reading down Table 1, the counts in the last four rows sum to 239
+  and 3,214 original misses. Subtracting Search only from Recount only
+  gives +4 and −31 plays. The registered long-fade comparison gives
+  −6 of 2,808. Both retention intervals still include 90%.
+- Table 2 uses the gains from Search as denominators throughout.
+  On the extension, 622 pass with in-label hits, 619 with the earlier
+  winners alone, 366 retaining all those winners and 272 with exactly
+  that selection. None of these replay conditions changes the fit.
+- Of 936 short plays with long fades, 18 passed both ways, one only
+  by Search and one only by Recount. The controls in S3 start with
+  the other 916. The two gains of 224 and 346 measure changes to
+  different signals. The stress test near 240 uses selected queries.
+- For the private comparisons, a file newly named can affect a result
+  already wrong. A rule adding no flagged file can still flag recordings.
+  The name comparison used at scoring does not establish a relationship
+  by ear. The later listening conclusion is qualitative throughout.
+
+### First review
+
+The review confirmed the paired counts, the four replay conditions,
+placement counts and units for errors. Changing the sign of a recall
+difference or the union of the two blend results could pass the old
+check. We now derive the signed gaps and check the absolute counts
+and union against 1111. Mutation tests cover both errors. We clarified
+the two baselines for S3, the selected and control queries in 1091
+and the distinction between equal counts and shared plays in Findings.
+
+### Rendered checks
+
+- The locked offline build produced 12 pages. All five website unit
+  tests and 23 site checks passed. These include the draft marks,
+  metadata, links and fragments, credited audio, withheld material,
+  controls and reduced motion. Chromium checked 320, 390, 768 and
+  1,280 px in both themes with external requests blocked.
+- The paper, methods, engine comparison and recipe reproduce 96 table
+  rows including headers, and the recipe keeps all 12 command blocks.
+  Figure 1 matches all 160 counts, 40 denominators and line positions.
+  Regenerating its SVG gave identical bytes. Figure 2 matches all 12
+  saved points, including the direction and length of each bar.
+- Compared 61 figure files and four audio or credit files byte for byte
+  with the tracked inputs. Checked all 29 repository destinations
+  locally. The ten external source links in these documents are unchanged
+  and present in the build. We did not contact external hosts.
+- Inspected the main tables, supplement, figures, guide and instructions
+  at phone and desktop widths in both themes. The paper’s tables fit
+  at 320 px. The wider methods tables keep their row labels while
+  scrolling. A browser check caught a covered final column at 320 px.
+  We reduced the minimum width of the smaller tables on phones and
+  verified the last column again.
+- We also opened the count tables in the figures. At 320 px the
+  expanded Figure 2 made the page 669 px wide. The card now allows
+  the table to scroll within its available width. The site test opens
+  the counts before measuring the page. Both figures passed at all
+  four widths in both themes.
+
+### Second review of the sixth draft
+
+A fresh review confirmed the paired results, four hit comparisons,
+error units and both unresolved retention tests. It checked the
+distinction between name overlap and subsequent judgements by ear,
+the built links, tables and phone and desktop figures. It found three
+changes to make before integration.
+
+- A sign change on the upper endpoint of the overall recall interval
+  could pass the text check and make the interval include zero. The
+  checker now compares both signed intervals with 1081. The tests
+  reverse each of the four signs in turn.
+- The extension pools the first and last seven seconds of the surrounding
+  track within the play. It matches their combined root mean square
+  level to that of the whole target passage before applying the ramps.
+  We checked the description against `mix_block` in
+  [the generator](../../../scripts/analysis/mixing_conditions.py).
+- The open question now asks how the later judgements would change
+  the frozen scores. No scoring labels or counts changed.

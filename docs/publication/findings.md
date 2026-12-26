@@ -1,4 +1,4 @@
-<!-- Fifth draft. The source comments refer to the experiments and research notes mapped in paper/claims.md. -->
+<!-- Sixth draft. The source comments refer to the experiments and research notes mapped in paper/claims.md. -->
 
 # Why a short play can miss the tracklist
 
@@ -7,6 +7,7 @@ A DJ cuts to another record for 15 seconds, then cuts back. You recognise the tu
 Try counting in tens. If the record comes in at second 2 and leaves at second 17, you hear it in two ten-second windows. Keep the music exactly where it is and put boundaries at seconds 5 and 15. Now the record plays across three windows. That third window can decide whether Gunfinger prints the name.
 
 <!-- src: 0790, adr-0028 -->
+<!-- derived: 2+15 = 17 -->
 
 ## Can we count again instead of searching again?
 
@@ -26,7 +27,7 @@ A hit means a pair of peaks in the mix has the same fingerprint as a pair in a r
 
 [Move the windows on a measured example](/how-it-works/#windows). This example uses different music we’d studied earlier. With the play starting at 10 seconds, 633 of 648 hits count. After the shift, 15 join the count and four leave. Neighbouring groups now compete in the same window. That gives 644. Moving the windows leaves the available hits in place. Sliding the play loads a fresh render of the example, so the hits can change too.
 
-<!-- src: adr-0001, adr-0008, adr-0028, 0882, true-play.json (first evidence at phase 5) -->
+<!-- src: adr-0001, adr-0008, adr-0028, 0882, grid-example -->
 
 We checked the public rescues again using only hits timed inside the play. Choosing the groups afresh still recovered 94 of 96. Then we kept just the entries that had counted inside the play originally. If every one had to survive, only 48 of 96 passed. We later allowed hits to drop out without letting any new ones in. Another 46 plays earned credit, bringing the total to 94 of 96. The unrestricted recount picked exactly the original in-play hits on just 33 of those 94 plays.
 
@@ -34,9 +35,19 @@ The first test of placement was planned before the searches. We paired the rescu
 
 <!-- src: 0850, 0851, 1011, 1021, 1030, 1031, 1071, fixed-hits -->
 
+## What happens when two records overlap for longer?
+
+We generated 5,616 further plays of the same 117 recordings. We varied the surroundings, start, speed and fades. Searching twice found 3,093 plays and the recount found 3,062. Of the 691 gains from searching again, the recount kept **631**, lost 60 and added 29 others. Our test of whether it kept more than 90% remained unresolved, both overall and on the seven-second fades.
+
+Earlier winners inside the play could still supply enough hits on 619 of those 691 plays if some could drop out. They all survived on 366. The unrestricted recount chose exactly that earlier set on 272.
+
+Now give a 15-second play seven seconds to fade in and seven to fade out. That leaves only one second at full level. Each method found **19 of 936** plays. Between them they found **20**. On the 916 misses, removing the other music during the play let the two searches find 224. Starting with the faded track alone and removing the fades raised the count from 222 to 568. The two changes start from different sounds and can help the same play.
+
+<!-- src: 1080, 1081, 1101, 1111, blends -->
+
 ## Would two windows do?
 
-In a much larger private collection the recount recovered 469 of 476 plays gained by searching again, even when we required the exact recording. That comparison covered 5,600 generated plays. You can try the recount with `identify --window-rule shifted`. It’s off by default. The command keeps the original time span. The public test timed each new match from the hits that counted. A match must pass the full rule in at least one of the two arrangements.
+In a much larger private collection the recount recovered 469 of 476 plays gained by searching again, even when we required the exact recording. Seven passed only with the second search and ten only on recount. That comparison covered 5,600 generated plays. You can try the recount with `identify --window-rule shifted`. It’s off by default. The command keeps the original time span. The public test timed each new match from the hits that counted. A match must pass the full rule in at least one of the two arrangements.
 
 For the 4,000 private plays lasting 11 to 25 seconds we also tried two other ways to get enough windows. We could require just two, or pool windows from both arrangements, counting each hit only once. At 240 hits the two-window rule found 3,643 plays and pooling added four without losing any. On the 702 public plays the counts were 629 and 630, also with no losses.
 
@@ -56,13 +67,17 @@ On the first group of passages, across 1,120 results, the default made 169 such 
 
 <!-- src: 0830, 0832, 0905, 1040, 1041, 1042, scoring -->
 
-On 3,000 new recordings left out of the index, pooling at 200 added files beyond the default on three recordings, searching twice on two and the recount at 240 on none. We also tried random passages from 1,400 new recordings with relatives by name. Across the planned rules, only six recordings produced a version name. None of the comparisons had enough added cases. Neither test gave us enough mistakes to rank the rules reliably.
+On 3,000 new recordings left out of the index, pooling at 200 added files beyond the default on three recordings, searching twice on two and the recount at 240 on none. The default and the recount still flagged six recordings apiece. We also tried random passages from 1,400 new recordings with relatives by name. Across the planned rules, only six recordings produced a version name. None of the comparisons had enough added cases. Neither test gave us enough mistakes to rank the rules reliably.
 
 <!-- src: 0920, 0921, 0940, 0941 -->
 
+We kept the labels used when we scored these tests. Later listening turned up both missed copies of the right recording and genuine wrong versions. Even when the names had nothing in common, the recordings could share music. These were selected examples, so we can’t use them to estimate how often a listener would see a wrong name.
+
+<!-- Source: subsequent targeted listening, qualitative only. See paper/claims.md. -->
+
 ## What you can check
 
-The [recipe](/material/unmixdb-window-test/) takes you from the public audio through the search, then shows how to pair the recoveries and check which hits suffice. The tested local-archive command ran 34 checks. The separate [offline check](/material/#kit) repeats 40 comparisons on saved evidence. The three data files are withheld, so you need a checkout to rebuild them. The private counts depend on evidence we haven’t released. Even without names, the timing of hits could identify a recording.
+The [recipe](/material/unmixdb-window-test/) takes you from the public audio through the search, then shows how to pair the recoveries and check which hits suffice. The original command ran 34 checks. The [extended command](/material/unmixdb-window-test/#repeat-both-studies-offline) repeats both studies offline. Both need a compatible checkout, which we still have to verify for distribution. The separate [offline check](/material/#kit) repeats 40 comparisons on saved evidence. The three data files are withheld, so you need a checkout to rebuild them. The private counts depend on evidence we haven’t released. Even without names, the timing of hits could identify a recording.
 
 <!-- src: 0931, 0933, 0934, 1021, 1031, 1062, 1071 -->
 

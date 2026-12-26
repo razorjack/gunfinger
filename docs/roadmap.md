@@ -187,16 +187,13 @@ statistics wait for D7.
   the proposed times and two misses by ear (0871–0874). Before final tests
   resolve missing files, independent annotation, roles and registration
   (0820–0822). For ablation test block 3 and a large absent arm. The
-  set-aside and masking need separate material (0893). The [fifth draft](publication/paper/draft.md)
-  includes the [paired checks](research/2026-12-22-hit-sufficiency.md)
-  through 1072. The [engine comparison](publication/paper/engines.md)
-  is a separate website draft.
-  The [one-command repeat](publication/unmixdb-window-test.md) reproduced
-  the public window results offline (1062) and in a
-  [reduced test tree](session-notes.md#session-186). The
-  [extended repeat](research/2026-12-26-repeat-mixing.md) also matched
-  1081. Use the [paired audit](research/2026-12-26-window-statistics.md)
-  for hit identity and uncertainty in the next draft. Repeat the
+  set-aside and masking need separate material (0893). The [sixth draft](publication/paper/draft.md)
+  and [methods](publication/paper/methods.md) include the
+  [paired audit](research/2026-12-26-window-statistics.md) and
+  [blend diagnosis](research/2026-12-26-blend-diagnosis.md).
+  The [engine comparison](publication/paper/engines.md) remains separate.
+  The [offline recipe](publication/unmixdb-window-test.md) covers the
+  original and extended repeats (1062, sessions 186–187). Repeat the
   [fixture checks](evaluation.md#a-first-check) and the study on the
   proposed distribution before release.
   Seek independent shared passages, real short plays timed by ear and

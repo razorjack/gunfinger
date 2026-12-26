@@ -4,7 +4,7 @@
 
 **Priority.** About two thirds of the effort goes to sharing the research,
 one third to the product. The interactive explanation comes first on the
-[website](website.md). The [fifth draft](publication/paper/draft.md) and
+[website](website.md). The [sixth draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The author approved the 702 UnmixDB results with exact timings.
@@ -40,9 +40,10 @@ Verify provenance before use. Seven known NAS sweep errors still
 
 **Listening.** [December 17's 13 verdict and seven same-title lines](history/decisions-queue-161.md#decided) were
 approved on December 20, including **no** same-title credit for Morning
-Light and its bootleg. They are unapplied. Wait for the user to confirm
-completion of packs 13 and 14, approve further lines and authorise the
-cluster rebuild and new baselines together. Keep trial answers separate.
+Light and its bootleg. They are unapplied. The author completed packs 13
+and 14. [Review the answers](decisions-queue.md#decided) against the
+saved results before proposing changes. New verdict lines, a cluster
+rebuild and replacement baselines still need the author’s approval.
 Revisit 0794, 0921 and 0941 only under an assignment. The shared
 validation halves still wait for the user's two-window decision and
 one registered test of a frozen rule. No new live sets have roles.
@@ -399,3 +400,19 @@ and [handoff](session-notes.md#session-192). Seek independent real
 passages separately. D1 and D7 stand.
 Integrated `692e6a0b` locally. Replaying all 5,760 saved reports
 confirmed 104 newly affected partial queries per index.
+
+## 2026-12-26, session 190, window study and website
+
+[Scope](brief-190.md) and [checks](session-190-checklist.md). The
+[sixth draft](publication/paper/draft.md) pairs the original 94 of 96
+recoveries with 631 of 691 on new renders of the same recordings.
+The [methods](publication/paper/methods.md) separate sufficient hits
+from identical selections. Both registered retention intervals cross
+90%. Keep the publication holds and the default rule.
+The [audit](publication/paper/check.md#9-session-190-sixth-website-draft-and-methods)
+covers both articles, the offline instructions and the companion
+pages. All 23 site checks passed. See the [handoff](session-notes.md#session-190).
+Verify the distribution separately before release.
+Integrated `f8748170` locally. The paired counts match the saved
+aggregates. The author completed both listening packs. Keep the
+observations qualitative pending a separate audit of the scoring units.
