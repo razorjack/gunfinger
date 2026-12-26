@@ -97,6 +97,10 @@ statistics wait for D7.
   [1081](experiments/1081-mixing-results.md) retained 631 of 691
   rescues, the in-label recount 622 and strict regrouping 366.
   The 90% test for the full recount is unresolved.
+  On the 916 short heavy misses, [1111](experiments/1111-blend-results.md)
+  found that removing the ramps in isolation gained 346 plays and
+  removing overlapping music gained 224. Test the absolute peak floor
+  in refinement with the confidence rule fixed.
   On the private panel the recount recovered 469 of 476 second-search
   rescues under either credit rule. The matched thresholds increased
   wrong file counts on shared passages ([1042](experiments/1042-scoring-results.md)).

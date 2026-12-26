@@ -59,3 +59,29 @@ S/compile, S/tests and S/tests2.log cover the release helper, the
 reversed-time Rust fixture and 68 Python tests including both off-grid
 speeds, deliberately wrong maps, flank tapers and incompatible fits.
 No skips. Linux only.
+
+## Run and verification
+
+S/REGISTERED contains `d0956597449d4def23c83d971b81f8d571d888c6`.
+The detached job ran once, exit 0 in 42:57 on a shared host.
+S/binaries.sha256 matched before and after the job. Linux x86-64,
+Rust 1.99.1 and Python 3.15.3. Peak reported RSS 416,148 KiB.
+The first temporary batch used about 13 GiB. S/run occupies 234 MiB
+after removing temporary audio. No change to scoring or registration.
+
+All three batches passed, 3,900 traces per batch. These cover 5,616
+mixtures, 4,212 isolated probes and 1,872 boundary controls.
+S/run/tables.json SHA-256
+`2b5da79210a8505a865d9918871da2a5b883b5665888d2cf00abd0fb63bd1773`.
+S/verify.py independently counted true-map bands and recomputed
+the paired endpoints from S/run. See S/verify2.log, S/detail.log
+and S/margins.log for checks and overlapping counts. The additional
+cross-tabulations describe the registered measures. No new searches.
+
+The fresh independent Sol high review confirmed the primary counts,
+intervals and agreement across flank treatments. S/review-notes.py
+verified the requested context ranges, fit modes and placement overlaps
+on the saved traces (S/review-notes.log). S/check-record.py checked
+all six analysis tables. S/links.py checked links and experiment note
+lengths. The Rust fixture and all 68 Python tests passed again.
+Both verdict diffs were empty.

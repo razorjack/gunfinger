@@ -12,3 +12,8 @@ Use only the 184 control, study and summaries, the three permitted
 development archives if needed, ordinary sources and synthetic tests.
 Keep all evidence local. Review the method and code before registration
 and scoring. Obtain a fresh review before the final commit.
+
+[1111](experiments/1111-blend-results.md) contradicts the registered
+ordering. The isolated ramps cost more plays than the overlapping
+music. See the [analysis](research/2026-12-26-blend-diagnosis.md)
+for overlapping shortfalls and a proposed refinement experiment.

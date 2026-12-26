@@ -38,6 +38,7 @@ Numbers can be missing and merges can arrive out of order.
 - [185](#session-185), 2026-12-25, stability near 240, `s185-threshold-stability`.
 - [186](#session-186), 2026-12-25, testing with public inputs, `s186-public-tests`.
 - [184](#session-184), 2026-12-25, longer blends, `s184-mixing-conditions`.
+- [188](#session-188), 2026-12-26, short blended plays, `s188-blend-diagnosis`.
 
 ## Session 161
 
@@ -861,3 +862,31 @@ and [protocol and analysis](research/2026-12-25-threshold-stability.md).
   byte. A separate recount from the detections matched the four
   primary interval endpoints for each population. Both verdict diffs
   were empty. The private suite was outside scope.
+
+## Session 188
+
+2026-12-26, `s188-blend-diagnosis` from local master `031569aa`.
+[Scope](brief-188.md), [checks](session-188-checklist.md),
+[registration](experiments/1110-blend-diagnosis.md) at `d0956597`,
+[result](experiments/1111-blend-results.md) and
+[analysis](research/2026-12-26-blend-diagnosis.md).
+
+- Before registration, independent Sol high review prompted checking
+  refined peak order, native overlap credit, compatibility of counted
+  fits, additional placement witnesses and sensitivity to the edges.
+  One Rust fixture and 68 scoped Python tests passed.
+- Both 1081 scores reproduced. The 916 misses include 661 with
+  compatible fits. Removing the overlap recovered fewer plays than
+  undoing the ramps in isolation. Keep the 240 and three-window rule.
+- The final independent Sol high review confirmed both primary
+  comparisons. Added the context sensitivity ranges, separate time-scale
+  errors by fit selection and the overlap of the two placement checks.
+  Verified all six tables and repeated the scoped tests.
+- In primary work/s188 keep REGISTERED, run.log (EXIT=0), resources.log,
+  run/{0,1,2} with designs and traces, run/diagnosis.json, run/tables.json
+  and verification logs. The 184 development inputs stayed read-only.
+  Removed temporary audio. No set scans or validation. Shared stores,
+  baselines, detection, publication holds and decisions are unchanged.
+- A separate registration could test the absolute peak floor during
+  refinement. Require a gain in actual mixtures with no new wrong names.
+  Related versions and the sweep restriction still apply.

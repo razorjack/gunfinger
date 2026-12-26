@@ -356,3 +356,8 @@ for the 916 heavy 15 s misses in 1081. Compare removal of competing
 music to supplying the true alignment and to undoing the ramps.
 See the [protocol](research/2026-12-26-blend-protocol.md) and
 [checks](session-188-checklist.md).
+At `d0956597`, [1111](experiments/1111-blend-results.md) contradicts
+the hypothesis. Removing overlap recovered 224 and undoing isolated
+ramps gained 346. See the [analysis](research/2026-12-26-blend-diagnosis.md)
+and [handoff](session-notes.md#session-188). Test whether more faded
+peaks survive refinement without promoting related versions.
