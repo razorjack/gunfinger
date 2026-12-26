@@ -491,3 +491,17 @@ review limits. Verify the proposed distribution separately before release.
 Integrated `a0212393` locally. Rechecked the source and clean counts,
 all 1,251 number references, 93 rendered table rows and both new
 tables at 320 px. The draft and release decisions are unchanged.
+
+## 2026-12-26, session 197, length of the shared passage
+
+[Scope](brief-197.md) and [checks](session-197-checklist.md).
+[1200](experiments/1200-shared-length.md) pairs the same 24 s queries
+of 1150 across changes to the unplayed files. The original evidence
+reproduced. Shortening both copies from 18 to 12 s reduced shifted
+co-reports from 288 to 93 with no lost source credits
+([1201](experiments/1201-shared-length-results.md)). See the
+[analysis](research/2026-12-26-shared-length.md) and
+[handoff](session-notes.md#session-197). D1 and D7 remain open.
+Integrated `8a74d769` locally. Verified the same query bytes across
+all four copy lengths and reproduced the score from 13,824 reports.
+At 12 s all 93 shifted co-reports had the shared part at the end.
