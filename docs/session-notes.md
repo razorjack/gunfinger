@@ -45,6 +45,7 @@ Numbers can be missing and merges can arrive out of order.
 - [190](#session-190), 2026-12-26, sixth website draft, `s190-sixth-draft`.
 - [191](#session-191), 2026-12-26, gain in refinement, `s191-refinement-gain`.
 - [193](#session-193), 2026-12-26, listening and historical scores, `s193-listening-audit`.
+- [194](#session-194), 2026-12-26, spectral verification, `s194-spectral-verification`.
 
 ## Session 161
 
@@ -1121,3 +1122,38 @@ and [worked example](cli.md#explaining-a-short-play).
   checks and the read-only replay. The audit and private answer list
   matched byte for byte. Both label files remain unchanged.
   [D23](decisions-queue.md#listening) records the open question.
+
+## Session 194
+
+2026-12-26, `s194-spectral-verification` from local master `c353e1e6`.
+[Scope](brief-194.md), [checks](session-194-checklist.md),
+[protocol](research/2026-12-26-spectral-protocol.md) and
+[analysis](research/2026-12-26-spectral-results.md).
+
+- Before [1170](experiments/1170-spectral-protocol.md) at `00c8d0e7`,
+  independent Sol high review prompted reconstruction of joint misses,
+  a partial-copy exposure requirement and native PCM checks. Public
+  fixtures passed. The scratch core adds fit observations only.
+- [1171](experiments/1171-spectral-reach.md) at `44aa962e` reproduced
+  385 opportunities on the old 936 placements. Each retained detection
+  agreed with native search. One development batch, 60 targets from 184
+  with reuse checked against the earlier draws including 191.
+- After all searches, [1172](experiments/1172-spectral-counter.md) at
+  `04eca655` repaired a counter and added a full synthetic matrix.
+  Scored the same blind results. Independent recount and byte replay
+  passed. See primary work/s194 for REGISTERED, pinned digests, build,
+  reach and pilot evidence, resource logs and verification scripts.
+- [1173](experiments/1173-spectral-results.md) fails. The best primary
+  score tied a complete synthetic copy on the same query. No additional
+  clean plays against the required 12. The strict control gained one.
+  Keep the negative result and stop. No selection, calibration or
+  confirmation. Nearly all passage time was reused. No inference
+  about actual relatives. Keep the gain study and product separate.
+- A fresh independent Sol high review confirmed the stop. Counts
+  refer to files. All 12 study tests passed again. Keep ACTIVE and
+  check WORK-DONE against the branch before integration.
+- Integrated `e38562b3` on `c353e1e6`. Verified both reviews, the
+  registered probe and 30 trace digests. Both summaries and the
+  pilot ledger reproduced byte for byte. Repeated the 12 tests
+  and checked all 70 catalogue and rule combinations. The tie
+  occurred on the same query with the original and the 15 s copy.

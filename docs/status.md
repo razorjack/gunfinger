@@ -449,3 +449,15 @@ a duplicate join without creating a documented relation. See the
 Integrated `b36f0261` locally. The replay matched the saved audit and
 the private answer list. [Startup](session-rules.md#start-or-resume)
 now selects numbered notes explicitly to avoid the closed ledger.
+
+## 2026-12-26, session 194, spectral verification
+
+[1170](experiments/1170-spectral-protocol.md) and
+[1171](experiments/1171-spectral-reach.md) verified 385 reachable
+placements in 936 old blends. After a [counter repair](experiments/1172-spectral-counter.md),
+[1173](experiments/1173-spectral-results.md) found no additional clean
+plays in 240. The highest contrast tied a synthetic copy. Stop this
+branch. See [checks](session-194-checklist.md) and the
+[handoff](session-notes.md#session-194).
+Integrated `e38562b3` locally. Replaying all 2,400 exposures confirmed
+the tie and the failed development screen. No change to detection.
