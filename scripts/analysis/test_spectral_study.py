@@ -8,6 +8,7 @@ import random
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import spectral_study as study
 import spectral_score as score
@@ -54,6 +55,30 @@ class Spectral(unittest.TestCase):
             self.assertEqual(len(set(files)), 57)
             self.assertEqual('t41.wav' in files, arm in ['source', 'both8', 'both10', 'both12', 'both15'])
             self.assertEqual(files[21].startswith('c41-'), arm not in ('source', 'absent'))
+
+    def test_full_matrix_counts_zero_and_unsafe_maxima(self):
+        def fixture(folder):
+            for arm in study.ARMS:
+                for i in range(240):
+                    q = dict(query=str(i), arm=arm, block=i//4, file=0, copy=1,
+                             ambiguous=arm.endswith('15'), onset=5, join='long', speed=100,
+                             target=i//4, bed=i//4, donor=i//4, pos=0, reuse=0, bed_reuse=0,
+                             placement={})
+                    props = []
+                    if arm == 'only8' and i == 0:
+                        q['file'] = None
+                        props.append(([1, 5, 20], 1, dict(T=Fraction(1, 4), strict=0, hits=80,
+                                                           joint=0, outer=0)))
+                    yield q, dict(L=[], B=[]), props, {}
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(score, 'diagnostic', fixture):
+            result = score.pilot(Path(tmp))
+            study.write(Path(tmp) / 'result.json', result)
+            self.assertEqual(result['cuts'], dict(T='1/4', strict='0', hits='80'))
+            self.assertEqual(result['maxima']['source']['T'], '0')
+            self.assertTrue(result['conditions']['exposed'])
+            self.assertEqual(result['results']['only8']['T']['blank'], 240)
+            self.assertFalse(result['passed'])
 
     def test_both_off_grid_copies_reproduce_every_sample(self):
         with tempfile.TemporaryDirectory() as tmp:

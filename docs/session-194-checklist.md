@@ -72,3 +72,14 @@ S/reach holds the manifests, blind traces, truth and result.json
 S/recount.py reach independently replayed the stored 188 vectors
 and reproduced every total (verify-reach.log, exit 0).
 [1171](experiments/1171-spectral-reach.md) permits the one pilot.
+
+## Pilot and scoring repair
+
+gf194-pilot-a completed the blind batch, then stopped at the first
+per-arm maximum ([1172](experiments/1172-spectral-counter.md)).
+S/pilot.log ends EXIT=1. S/pilot.time records 247.41 s wall,
+3,053.22 s user, 184.80 s system, reported peak RSS 160,348 KiB.
+Preserved S/pilot, S/traces.sha256 and both logs. All nine study
+fixtures passed including the new synthetic matrix (S/test3.log).
+Check S/pinned and S/traces.sha256 before and after the last scoring
+command above. No second batch.

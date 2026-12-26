@@ -253,7 +253,7 @@ def pilot(folder):
     require(len(data) == 2400, 'incomplete matrix')
     cuts = {k: 0 for k in RULES}
     counts = defaultdict(Counter)
-    maxima = {}
+    maxima = defaultdict(Counter)
     blocks = defaultdict(set)
     ledger = []
     for q, calls, props, _ in data:
@@ -268,7 +268,7 @@ def pilot(folder):
         worst = {k: max((s[k] for _, s in bad), default=0) for k in RULES}
         for k in RULES:
             cuts[k] = max(cuts[k], worst[k])
-            maxima.setdefault(arm, Counter())[k] = max(maxima[arm][k], worst[k])
+            maxima[arm][k] = max(maxima[arm][k], worst[k])
         ledger.append(dict(query=q['query'], arm=arm, eligible=len(props), unsafe=[u for _, u, _ in props],
                            worst={k: str(v) for k, v in worst.items()}))
     results = defaultdict(lambda: defaultdict(Counter))

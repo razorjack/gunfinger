@@ -456,4 +456,5 @@ now selects numbered notes explicitly to avoid the closed ledger.
 replay of the 936 difficult placements and a conditional development
 screen for fixed-map power contrast. [Checks](session-194-checklist.md).
 [1171](experiments/1171-spectral-reach.md) reproduced 385 reachable
-placements. Proceed to the registered pilot only.
+placements. The blind batch completed. [1172](experiments/1172-spectral-counter.md)
+repairs a counter before scoring the saved traces.
