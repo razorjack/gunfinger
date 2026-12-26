@@ -13,7 +13,7 @@ Use one process at a time. No build or long job is planned.
 - [x] Move records and verify against the base, including negative tests.
 - [x] Measure both startup changes, including navigation.
 - [x] Review the rotation, resolve findings and commit locally.
-- [ ] Review final changes, retest and inspect both diffs and protected paths.
+- [x] Review final changes, retest and inspect both diffs and protected paths.
 
 ## Verification
 
@@ -69,3 +69,10 @@ could escape the reusable check. It now checks session numbers in live
 rows and headings and counts each old pointer across the whole file.
 Four added mutations cover changed descriptions and titles and an
 extra anchor outside the index. All 17 were rejected.
+
+The independent final review passed at `6d70215f`. The reusable check
+expects literal anchor markup. Following review, the supplementary
+audit also counts rendered targets in each document. All 78 occur
+once in the live indexes and once in their respective archives.
+Two synthetic duplicates using alternative HTML spellings failed
+that check. See `precommit.log` and `final.log` in the session scratch.
