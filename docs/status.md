@@ -149,3 +149,9 @@ Test a one-window delay on the 15 s synthetic calibration cues.
 Check alignment with the reference separately on each side.
 [1260](experiments/1260-short-timing.md) registers the paired study
 and fit checks after review, public fixtures and 66 targeted tests.
+Under shifted with A, [44 of 288 answers changed](experiments/1261-short-results.md)
+at the original phase. [1262](experiments/1262-short-fits.md) rejects
+majority recovery. Of 40 source changes, 28 lacked a chain at one end.
+[1263](experiments/1263-short-phase.md) separates alignment effects.
+Both reviews and the post-cleanup replay passed. Check the first-pass
+window assignment separately. No changes to detection or defaults.

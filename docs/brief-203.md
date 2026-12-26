@@ -14,3 +14,8 @@ records, tracked methods and public fixtures. No new signals, recordings,
 reserve, tuning, changes to detection, product or decisions. Leave
 first-pass window assignment separate. Keep all evidence local.
 See the [checks](session-203-checklist.md) for staging and recovery.
+
+[1261](experiments/1261-short-results.md) found changes under both rules.
+[1262](experiments/1262-short-fits.md) rejected majority recovery.
+[1263](experiments/1263-short-phase.md) shows how a favourable starting
+phase can hide source gains. See the [breakdowns](research/2026-12-26-short-timing.md).
