@@ -49,6 +49,7 @@ Numbers can be missing and merges can arrive out of order.
 - [195](#session-195), 2026-12-26, refinement gain on shared passages, `s195-gain-shared-passages`.
 - [196](#session-196), 2026-12-26, tracklist errors in the research drafts, `s196-research-revision`.
 - [197](#session-197), 2026-12-26, shared length on fixed cues, `s197-shared-length`.
+- [198](#session-198), 2026-12-26, silence before a cue, `s198-cue-placement`.
 
 ## Session 161
 
@@ -1260,3 +1261,39 @@ and [paired results](research/2026-12-26-shared-length.md).
   registration. Rechecked query and reference digests across 192
   groups. The 14 tests, 14,756 recount checks, diagnostic summaries,
   tables and byte replay passed. See S/master-audit.log.
+
+## Session 198
+
+2026-12-26, `s198-cue-placement` from local master `d85e2332`.
+[Brief](brief-198.md), [checks and commands](session-198-checklist.md)
+and [paired results](research/2026-12-26-cue-placement.md).
+
+- Before [1210](experiments/1210-cue-placement.md), independent
+  Sol high review prompted cue-relative position checks, separate
+  count comparisons and explicit treatment of grouped evidence.
+  Public fixtures and 25 targeted tests passed.
+- Registered `b886dd18`. The search completed once. The summary
+  stopped on a missing shifted field in an original-grid report.
+  [1211](experiments/1211-original-grid-reader.md) at `71f6ba44`
+  fixed the reader. All 26 tests passed. Reused the frozen reports.
+- [1212](experiments/1212-cue-placement-results.md) found both
+  crossovers and nine shifted exceptions per arm to the prediction
+  from the nominal interval. The first-grid and additional-grid
+  counts agree with the reported decisions. No claim about hidden
+  hits, field rates or minimum duration. Keep the product, D1, D7,
+  the reserve, validation and release decisions unchanged.
+- Keep primary work/s198/ACTIVE through integration, REGISTERED,
+  job.log and score.log (EXIT=1), search.log and score2.log (EXIT=0),
+  timings, pinned, results.sha256, run, result.json and local audits.
+  No shared store or baseline changes. Independent real passages
+  would require a separate assignment.
+- Final independent Sol high review found no issues in the code,
+  conclusions or 505 aggregate checks. The score reproduced byte for
+  byte before and after cleanup. The 26 tests, independent recount
+  and grid checks passed again. See S/after-cleanup.log. Leave ACTIVE
+  for integration.
+- Integrated `474e1c86` on `d85e2332`. Verified both reviews, registration,
+  the default-grid reader correction and the original search digest.
+  Repeated 26 tests, 60,192 recount checks, diagnostics and byte replay.
+  Checked both paired transitions and the nominal exceptions by arm.
+  See S/master-audit.log.

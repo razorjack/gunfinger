@@ -112,9 +112,10 @@ statistics wait for D7.
   detector-selected families with no independent verification. Keep
   validation for D1 and seek a separate catalogue screen for a version study.
   [1151](experiments/1151-shared-signal-results.md) provides a synthetic
-  check for unplayed files. With 12 s shared in the same 24 s cues,
-  all remaining errors had unique audio first
-  ([1201](experiments/1201-shared-length-results.md)).
+  check for unplayed files. Moving the same 24 s cues reversed the
+  12 s asymmetry in [1201](experiments/1201-shared-length-results.md).
+  The nominal copy interval missed nine shifted errors per arm
+  ([1212](experiments/1212-cue-placement-results.md)).
   Keep the second seed range for a separately registered comparison
   of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test

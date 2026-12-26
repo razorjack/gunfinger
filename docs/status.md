@@ -505,3 +505,16 @@ co-reports from 288 to 93 with no lost source credits
 Integrated `8a74d769` locally. Verified the same query bytes across
 all four copy lengths and reproduced the score from 13,824 reports.
 At 12 s all 93 shifted co-reports had the shared part at the end.
+
+## 2026-12-26, session 198, silence before a cue
+
+[1210](experiments/1210-cue-placement.md) and the
+[reader correction](experiments/1211-original-grid-reader.md) led to
+[1212](experiments/1212-cue-placement-results.md). Moving each fixed
+cue two seconds later cleared 47 shifted co-reports on one side and
+added 53 on the other. Nine pairs per arm passed outside the nominal
+opportunity. See the [analysis](research/2026-12-26-cue-placement.md),
+[checks](session-198-checklist.md) and [handoff](session-notes.md#session-198).
+Keep D1 and D7 open. Independent real passages remain unresolved.
+Integrated `474e1c86` locally. The corrected scorer reproduced both
+crossovers and the nine exceptions per arm from 24,192 frozen reports.
