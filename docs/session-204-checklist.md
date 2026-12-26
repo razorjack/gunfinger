@@ -6,10 +6,10 @@
   Use umask 077 and the serial wrapper throughout. CPUs 0–31 checked.
   At most 16 workers total, 24 GiB RAM and 60 GiB additional storage
   with 30 GiB headroom. All scratch under S.
-- [ ] Public fixtures, fabricated tests and release probe.
+- [x] Public fixtures, fabricated tests and release probe.
 - [x] Independent review before registration, then record REGISTERED.
-- [ ] Replay 1260 first, freeze observations and verify reconstruction.
-- [ ] Score, check findings, review, clean and replay.
+- [x] Replay 1260 first, freeze observations and verify reconstruction.
+- [x] Score, check findings, review, clean and replay.
 
 ## Preparation
 
@@ -113,8 +113,8 @@ manifests, reports and cli.log files. Use a new output name.
 
 ```sh
 sha256sum -c "$S/results.sha256"
-"$S/timed" audit "$S/score" "$S/search.log" "$S/run" "$S/audit.json"
-cmp "$S/result.json" "$S/audit.json"
+"$S/timed" audit-again "$S/score" "$S/search.log" "$S/run" "$S/audit-again.json"
+cmp "$S/result.json" "$S/audit-again.json"
 ```
 
 Original preparation only. Inspect the insertions in S/src/probe.diff.
@@ -177,3 +177,64 @@ S/stall-run.log passed the exact test in isolation, EXIT=0. Repeat
 the full public suite separately from observation. After committing
 write the full registration ID alone to S/REGISTERED. Require prior
 replay before S/timed search and verified observation before scoring.
+
+## Observation
+
+S/REGISTERED contains `fde78293808f79678c1fb6cdc2e3aa132b78ff36`.
+S/prior.log ended EXIT=0 (32.81 s, maximum RSS 145,528 KiB).
+The 1260 score matched byte for byte. S/search.log ended EXIT=0
+(1:34.58, maximum RSS 71,212 KiB). Timings and resource figures
+are per command. S/score checks the exit line and frozen digest.
+S/public2-run.log records the unchanged public suite with 14 workers
+during the single-process graph checks.
+
+S/score.log ended EXIT=0 (6:19.65, maximum RSS 3,103,964 KiB).
+See [1271](experiments/1271-chain-results.md), [1272](experiments/1272-chain-winners.md),
+[1273](experiments/1273-chain-exchange.md) and [1274](experiments/1274-chain-controls.md).
+S/results.sha256 records run/inputs.json, run/frozen.json and
+result.json respectively.
+
+```text
+58d0be86aa3750aa2b004b19f5a70b125177708d27b1cc506318293d4c61fa94
+43801cf75c4c8778a3d599a20c21a465f6bda1419ab0411c0e2d83df392b1cf2
+4d89a2b4a7ab329b93b82f517e054492e78a68e65d65b3439a6727b85a1b68a8
+```
+
+S/recount.log passed 28 independent checks from the replay traces
+and play levels. S/stats.log reads the registered tables. S/winners.log
+adds the descriptive check in 1272. For each successful chain window
+take the maximum by hits in raw ladder order, then compare the winning
+line on the missing member to the highest count on the successful
+rung in that window. Count ties and displacements per line. Test
+consecutive winners in those windows with the fitted link predicate.
+All three ended EXIT=0. Reproduce in the checkout with retained S.
+
+```sh
+for check in recount stats winners; do
+    python3 -IB "$S/$check.py"
+done
+```
+
+## Final verification
+
+The second independent read-only Sol high review verified the frozen
+evidence and independently reproduced both exchange counts and all
+67 losses of unit links through selection. Clarified in 1271 that
+each A proposal reached refinement. Confidence is a separate test.
+
+S/public2-run.log ended EXIT=0 in 12:15.56, maximum RSS 449,456 KiB.
+Formatting, both Clippy checks, 1,151 Rust tests, 14 page tests and
+45 Python tests passed without skips. Both public runs and the
+isolated test redirected work/tests to S and removed their own
+link. No private suite. S/cleanup.log ended EXIT=0 after verifying
+all input and output digests and removing 1,440 generated inputs,
+72 stores, the disposable build and temporary fixture directories.
+S/tests-final.log passed 77 tests after cleanup.
+
+S/audit.log ended EXIT=0 after cleanup (3:32.08, maximum RSS
+3,104,656 KiB). S/compare.log confirmed byte equality with result.json.
+S/recount-final.log and S/winners-final.log reproduced the independent
+counts and line comparisons. All ended EXIT=0. Verified links, index,
+note lengths, registration, digests and exit lines. Working and staged
+diffs of both protected files were empty before each commit. Keep
+the 635 MiB audit directory and ACTIVE for integration.

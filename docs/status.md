@@ -165,4 +165,10 @@ Trace the missing chains in 1262 through line selection and linking.
 [1270](experiments/1270-chain-discovery.md) registers the paired
 analysis after independent review and 77 targeted tests. One public
 fixture failed to launch a temporary decoder and passed in isolation.
-Repeat the suite. Verify the archived observations before replay.
+The unchanged public suite passed on repeat.
+The archived score matched byte for byte. On 28 original and 39
+half-hop shifted changes, [distinct selection](experiments/1271-chain-results.md)
+removed all usable links at one placement. [Exchanging four rungs](experiments/1273-chain-exchange.md)
+reversed chain presence on 61 of 67. No changed report or product rule.
+Both reviews and the post-cleanup replay passed. Check first-pass
+window assignment separately.
