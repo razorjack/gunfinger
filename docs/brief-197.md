@@ -13,3 +13,8 @@ methods, offline builds and public fixtures. No other draws or data,
 product changes, tuning, title decisions, validation or publication.
 See [checks](session-197-checklist.md). Can report evidence distinguish
 a missing third window from a shortage of hits?
+
+[1200](experiments/1200-shared-length.md) fixes the comparison after
+method review. Check files that change under both rules on the same
+cue. Distinguish two passing counts on one segment from counts on
+different segments.
