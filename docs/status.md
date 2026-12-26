@@ -234,3 +234,12 @@ are complete.
 Integrated `f328fc4b` locally. Rechecked the support in each window
 against all 1,872 passing segment observations. The boundary positions
 were known from the synthetic design.
+
+## 2026-12-26, session 208, distinct anchor frames
+
+[Scope](brief-208.md) and [checks](session-208-checklist.md).
+Test a two-frame minimum on fixed fits from controlled music blends.
+Keep the retrospective synthetic diagnostic separate.
+[1300](experiments/1300-frame-support.md) registers both selections
+and the scoring matrix after independent method review, public
+fixtures, six release tests and 79 targeted Python tests.
