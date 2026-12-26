@@ -11,7 +11,15 @@ the parallel guide. Keep §3's reading and recording obligations here.
    branch, access limits and named exceptions to standing rules. Before any
    command check the restrictions below. Read all of [status](status.md)
    and the newest numbered [experiment](experiments/) in this checkout
-   (the note alone). Check local status, branch and recent commits for
+   (the note alone). Select the filename first, then read that file.
+   A four-character wildcard also matches the closed test ledger.
+   From the root, use
+
+   ```sh
+   git ls-files 'docs/experiments/[0-9][0-9][0-9][0-9]-*.md' | LC_ALL=C sort | tail -1
+   ```
+
+   Check local status, branch and recent commits for
    changes since the handoff, including later decisions and merges.
 2. **Fresh session.** Use the assigned number N. Create `docs/brief-N.md`
    and `docs/session-N-checklist.md` with base revision, scope, plan,
@@ -77,6 +85,8 @@ A reading list, path in a report or default argument never grants access.
   pending application to the scoring snapshot.
 - **Disclosure.** Keep private material, keys and derived data local,
   even where names are obscured. Follow the [website release rules](website.md).
+  When reading historical records or checking private inputs, filter
+  identifying details locally before printing output for agents or reviewers.
   Never send material to an external service or deploy the site.
 - **Other work.** Leave every process you did not start and the untracked
   root file `yafc20261031.log` alone. A clean checkout may contain that file.

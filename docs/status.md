@@ -40,13 +40,14 @@ Verify provenance before use. Seven known NAS sweep errors still
 
 **Listening.** [December 17's 13 verdict and seven same-title lines](history/decisions-queue-161.md#decided) were
 approved on December 20, including **no** same-title credit for Morning
-Light and its bootleg. They are unapplied. The author completed packs 13
-and 14. [Review the answers](decisions-queue.md#decided) against the
-saved results before proposing changes. New verdict lines, a cluster
+Light and its bootleg. They are unapplied. The [pack 13 and 14 audit](research/2026-12-26-listening-audit.md)
+found copies in omission trials. Decide [how to handle chance](decisions-queue.md#listening) before
+applying new judgements. New verdict lines, a cluster
 rebuild and replacement baselines still need the author’s approval.
-Revisit 0794, 0921 and 0941 only under an assignment. The shared
-validation halves still wait for the user's two-window decision and
-one registered test of a frozen rule. No new live sets have roles.
+Keep the registered scores frozen. Further study requires a separate
+assignment. The shared validation halves still wait for the user’s
+two-window decision and one registered test of a frozen rule. No new live
+sets have roles.
 
 **Research.** The invariant engine is harness-only (ADR 0026).
 Version 1 is its default. Research starts from quota 40 under A40 or
@@ -431,3 +432,20 @@ ten of 936 mixed plays on five targets without losing credit.
 for an independent related-version test. Leave the product unchanged.
 Integrated `3ce7e8bc` locally. The saved searches reproduced the
 paired intervals and all seven tables. Both validation panels remain closed.
+
+## 2026-12-26, session 193, historical listening audit
+
+[1160](experiments/1160-listening-protocol.md) specifies the retrospective
+checks on the two completed packs and four saved summaries. Preserve
+the original scores. See [commands and access incidents](session-193-checklist.md).
+[1161](experiments/1161-listening-reader.md) corrects a producer text
+reader before the first score read. The protocol is unchanged.
+[1162](experiments/1162-listening-results.md) verifies 87 answers and
+checks direct links to the saved evidence. At least four sources in 0941 had indexed copies.
+Keep the historical scores and decide whether chance should prevent
+a duplicate join without creating a documented relation. See the
+[analysis](research/2026-12-26-listening-audit.md) and
+[handoff](session-notes.md#session-193).
+Integrated `b36f0261` locally. The replay matched the saved audit and
+the private answer list. [Startup](session-rules.md#start-or-resume)
+now selects numbered notes explicitly to avoid the closed ledger.

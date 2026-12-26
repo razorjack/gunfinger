@@ -146,6 +146,18 @@ A lower level for 30 s plays needs a label, a margin and fresh absent,
 relatives and present tests. No change recommended. 0771 found
 apparently unrelated files up to 230 hits. See 7 and 0803.
 
+## Listening
+
+### 23. Chance matches in listening decisions
+
+Should a chance match rule out a duplicate join without establishing a
+relationship between recordings? The [listening audit](research/2026-12-26-listening-audit.md#decisions-and-further-work)
+recommends that distinction. The current harness treats a generic
+`different` verdict as evidence of a relationship. That can change which
+recordings are grouped together for evaluation. Keep the two chance
+answers in the log pending a decision. Applying verdicts and rebuilding
+clusters or baselines still require separate approval.
+
 ## Publication
 
 ### [21. Releasing the evidence bundle (since 2026-12-20)](history/decisions-queue-161.md#21-releasing-the-evidence-bundle-since-2026-12-20)
