@@ -680,3 +680,14 @@ before per-window selection and leaves the other lines in place.
 Alignment in the half-hop comparison refers to the first pass at normal
 speed. Refinement can start at a different sample. The number tests
 also check these distinctions.
+
+### Final review of the timing note
+
+A fresh review of `b06a4fb1` found no further issues in the text or
+rendered output. The reviewer checked the distinction between the
+26 descriptive cases and the 25 two-way reversals, the limits of
+the replay, table headers, links, draft metadata and the narrow,
+desktop and script-free captures. All 1,337 numerical references and
+seven checker tests passed again. The retained build matched the
+145-file inventory after cleanup. The 26 browser and static site
+checks cover the local draft. Distribution still needs a separate audit.

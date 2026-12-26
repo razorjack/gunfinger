@@ -183,4 +183,6 @@ search from a recount. Its example illustrates why the strongest lines
 can fail to link (1272). After review we clarified the padding control,
 line exchange and frame alignment. Checked 1,337 number references
 against written sources and arithmetic. All 26 site checks passed.
-Obtain the final review on the retained build.
+Both reviews and the [retained build checks](session-205-checklist.md#final-review-and-cleanup)
+are complete. See the [handoff](session-notes.md#session-205) before
+integration. Check the planned distribution separately before release.

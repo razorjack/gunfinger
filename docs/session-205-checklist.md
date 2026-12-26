@@ -13,9 +13,9 @@
 - [x] Check the built site offline, including narrow and script-free views.
 - [x] Independent read-only scientific and presentation review. Resolve
   findings, repeat checks and commit the content.
-- [ ] Fresh read-only review of the final text and build. Resolve findings,
+- [x] Fresh read-only review of the final text and build. Resolve findings,
   verify again, retain build, record handoff and commit.
-- [ ] Check protected diffs, clean checkout and sign off for integration.
+- [x] Check protected diffs, clean checkout and sign off for integration.
 
 ## Repeating the checks
 
@@ -75,3 +75,18 @@ and 26 site checks passed. Inspected the research index, the two cue
 states and the timing example at phone and desktop widths. The 145
 files in S/dist match the local build. Use `"$S/recheck" audit`
 under the same wrapper for verification from S/dist.
+
+## Final review and cleanup
+
+A fresh read-only Sol high review of `b06a4fb1` and S/dist confirmed
+the claims and presentation. One excerpt in that review also showed
+a track name in local output. No change to the article or site was
+needed. See the [audit](publication/paper/check.md#final-review-of-the-timing-note).
+
+`"$S/recheck" reviewed` passed. Compared S/dist byte for byte with
+website/dist. Removed only this checkout’s generated website/dist,
+website/node_modules and website/.astro. `"$S/recheck" clean` passed
+without them. See S/recheck-clean.log, numbers-clean.log,
+unit-clean.log and verify-clean.log. The last includes checksums for
+all 145 files. Both working and staged diffs of both protected files
+were empty. Leave ACTIVE in place for integration.
