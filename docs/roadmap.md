@@ -112,8 +112,11 @@ statistics wait for D7.
   detector-selected families with no independent verification. Keep
   validation for D1 and seek a separate catalogue screen for a version study.
   [1151](experiments/1151-shared-signal-results.md) provides a synthetic
-  check for unplayed files. Keep the second seed range for a separately
-  registered comparison of a frozen candidate.
+  check for unplayed files. With 12 s shared in the same 24 s cues,
+  all remaining errors had unique audio first
+  ([1201](experiments/1201-shared-length-results.md)).
+  Keep the second seed range for a separately registered comparison
+  of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test
   per-stretch speed only for a real marginal play. Short rides depend on the
   window rule (0180). Fitted alternatives failed (0251–0253, 0286).

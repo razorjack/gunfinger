@@ -496,5 +496,9 @@ tables at 320 px. The draft and release decisions are unchanged.
 
 [Scope](brief-197.md) and [checks](session-197-checklist.md).
 [1200](experiments/1200-shared-length.md) pairs the same 24 s queries
-of 1150 across changes to the unplayed files. Verify the original
-reports before comparing outcomes.
+of 1150 across changes to the unplayed files. The original evidence
+reproduced. Shortening both copies from 18 to 12 s reduced shifted
+co-reports from 288 to 93 with no lost source credits
+([1201](experiments/1201-shared-length-results.md)). See the
+[analysis](research/2026-12-26-shared-length.md) and
+[handoff](session-notes.md#session-197). D1 and D7 remain open.

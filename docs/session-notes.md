@@ -48,6 +48,7 @@ Numbers can be missing and merges can arrive out of order.
 - [194](#session-194), 2026-12-26, spectral verification, `s194-spectral-verification`.
 - [195](#session-195), 2026-12-26, refinement gain on shared passages, `s195-gain-shared-passages`.
 - [196](#session-196), 2026-12-26, tracklist errors in the research drafts, `s196-research-revision`.
+- [197](#session-197), 2026-12-26, shared length on fixed cues, `s197-shared-length`.
 
 ## Session 161
 
@@ -1225,3 +1226,33 @@ and [audit](publication/paper/check.md#10-session-196-tracklist-errors).
   corrections. Repeated the stored build audit, number checks and six
   Python tests. Compared the note with 1151, 1162, 1173 and 1181 and
   checked both new tables at 320 px. See S/verification-master.log.
+
+## Session 197
+
+2026-12-26, `s197-shared-length` from local master `089a6d80`.
+[Brief](brief-197.md), [checks and commands](session-197-checklist.md)
+and [paired results](research/2026-12-26-shared-length.md).
+
+- Before [1200](experiments/1200-shared-length.md), independent
+  Sol high review prompted explicit swap counts, paired changes across
+  rules, same-segment grid checks and restricted roots. Public fixtures
+  and 14 synthetic tests passed. The first public fixtures briefly used
+  the checkout's hard-coded work/tests before redirection to scratch.
+- Registered `1560b79d`. One run with the unchanged release CLI.
+  Both scores from 1150 and the repeated 18 s evidence matched.
+  [1201](experiments/1201-shared-length-results.md) found 195 fewer
+  affected queries under shifted with 12 copied seconds. Both rules
+  identified A on all 288 queries. Placement matters at fixed length.
+  The short copies do not establish a minimum or a field rate.
+- Keep primary work/s197/ACTIVE for audit, REGISTERED, S/job.log,
+  search.log, score.log (EXIT=0), timings, pinned, results.sha256,
+  run and result.json. The scorer regenerates input digests from
+  calibration and replays the saved reports. No private suite, set
+  scan, product, baseline, shared store, validation or release change.
+  Keep D1 and D7 open. Seek independent real passages separately.
+- Final independent Sol high review confirmed the aggregates. Clarified
+  the checkout for full reproduction. See the checklist for filtering
+  and fixture-path caveats. Repeated the 14 tests, byte replay,
+  independent recount and diagnostic checks after removing generated
+  audio, scratch stores and build files. S/after-cleanup.log ended
+  EXIT=0. Leave ACTIVE for integration.

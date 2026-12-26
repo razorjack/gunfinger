@@ -18,3 +18,8 @@ a missing third window from a shortage of hits?
 method review. Check files that change under both rules on the same
 cue. Distinguish two passing counts on one segment from counts on
 different segments.
+
+[1201](experiments/1201-shared-length-results.md) found fewer
+co-reports at 12 s with no source losses. Most dropped pairs still had
+enough hits on a grid with too few windows. The same duration gave
+different results at the two ends of the cue.
