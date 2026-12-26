@@ -491,3 +491,9 @@ review limits. Verify the proposed distribution separately before release.
 Integrated `a0212393` locally. Rechecked the source and clean counts,
 all 1,251 number references, 93 rendered table rows and both new
 tables at 320 px. The draft and release decisions are unchanged.
+
+## 2026-12-26, session 197, length of the shared passage
+
+[Scope](brief-197.md) and [checks](session-197-checklist.md).
+Pair the same 24 s queries of 1150 across changes to the unplayed
+files. Verify the original reports before comparing outcomes.
