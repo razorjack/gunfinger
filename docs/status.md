@@ -416,3 +416,18 @@ Verify the distribution separately before release.
 Integrated `f8748170` locally. The paired counts match the saved
 aggregates. The author completed both listening packs. Keep the
 observations qualitative pending a separate audit of the scoring units.
+
+## 2026-12-26, session 191, gain at refinement
+
+[1140](experiments/1140-refinement-gain.md) registers +6 dB for the
+second pass alone on generated 15 s plays. Check endpoint recovery
+and paired long-fade credit, with cut and omitted controls.
+[Protocol](research/2026-12-26-refinement-protocol.md) and
+[commands](session-191-checklist.md).
+At `3ad52c20`, [1141](experiments/1141-refinement-results.md) gained
+ten of 936 mixed plays on five targets without losing credit.
+[Analysis](research/2026-12-26-refinement-gain.md) and
+[handoff](session-notes.md#session-191). Seek separate authorisation
+for an independent related-version test. Leave the product unchanged.
+Integrated `3ce7e8bc` locally. The saved searches reproduced the
+paired intervals and all seven tables. Both validation panels remain closed.

@@ -43,6 +43,7 @@ Numbers can be missing and merges can arrive out of order.
 - [187](#session-187), 2026-12-26, two window studies, `s187-window-statistics`.
 - [192](#session-192), 2026-12-26, synthetic shared passages, `s192-shared-fixtures`.
 - [190](#session-190), 2026-12-26, sixth website draft, `s190-sixth-draft`.
+- [191](#session-191), 2026-12-26, gain in refinement, `s191-refinement-gain`.
 
 ## Session 161
 
@@ -1050,3 +1051,37 @@ and [worked example](cli.md#explaining-a-short-play).
   text, five Python tests, 96 rendered table rows, both plots and 12
   recipe blocks. Checked the site logs and narrow tables. The paper
   and website sources match the tested branch.
+
+## Session 191
+
+2026-12-26, `s191-refinement-gain` from local master `05f649bd`.
+[Scope](brief-191.md), [commands](session-191-checklist.md),
+[protocol](research/2026-12-26-refinement-protocol.md) and
+[analysis](research/2026-12-26-refinement-gain.md).
+
+- Before [1140](experiments/1140-refinement-gain.md), independent
+  Sol high review prompted counting actual pair endpoints, measuring
+  replay cost and context reuse and checking negative maxima before
+  suppression. The public fixture suite passed. Three Rust probe tests
+  and 68 scoped Python tests passed on the revised comparison.
+- Registered `3ad52c20`. Both 1081 scores reproduced. All 117 historical
+  controls and all 1,872 new paired plays with omissions passed replay.
+  [1141](experiments/1141-refinement-results.md) meets the development
+  criteria on the same recordings. Gain recovered ten mixed plays
+  on five targets with no loss or wrong name. Most still failed.
+- The fresh independent Sol high review confirmed the decision and
+  the seven window and three hit shortfalls. Rescoring reproduced the
+  summary byte for byte. Verified all seven tables and repeated the
+  three probe tests and 68 scoped Python tests without skips.
+- Keep primary work/s191/REGISTERED, run.log (EXIT=0), resources.log,
+  build/probe.diff, run with all plans and traces, summary and
+  verification logs local. The scratch build alone exposes the fits.
+  No product, shared store, baseline, decision or release change.
+- A separate assignment could apply the frozen test across offsets
+  on independent related versions. Keep both validation halves closed
+  and the staged regression requirements in force.
+- Integrated `3ce7e8bc` on `f5dc008f`. Verified both reviews and the
+  registered probe digest. Repeated three Rust and 68 Python tests.
+  Rescoring all 1,872 saved plays reproduced the summary byte for
+  byte. A separate recount confirmed the paired intervals and the
+  seven window and three hit shortfalls. All seven tables matched.

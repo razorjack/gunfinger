@@ -99,8 +99,11 @@ statistics wait for D7.
   The 90% test for the full recount is unresolved.
   On the 916 short heavy misses, [1111](experiments/1111-blend-results.md)
   found that removing the ramps in isolation gained 346 plays and
-  removing overlapping music gained 224. Test the absolute peak floor
-  in refinement with the confidence rule fixed.
+  removing overlapping music gained 224. On new offsets in the same
+  recordings [1141](experiments/1141-refinement-results.md) gained
+  ten of 936 mixed plays at +6 dB in refinement. Seek separate
+  authorisation to test the frozen comparison on independent related
+  versions across offsets.
   On the private panel the recount recovered 469 of 476 second-search
   rescues under either credit rule. The matched thresholds increased
   wrong file counts on shared passages ([1042](experiments/1042-scoring-results.md)).
