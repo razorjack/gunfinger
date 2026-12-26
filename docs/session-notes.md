@@ -61,6 +61,7 @@ Numbers can be missing and merges can arrive out of order.
 - [206](#session-206), 2026-12-26, compatible speeds on short cues, `s206-compatible-speeds`.
 - [207](#session-207), 2026-12-26, crossing frames on short cues, `s207-splice-evidence`.
 - [208](#session-208), 2026-12-26, two anchor frames per window, `s208-frame-support`.
+- [209](#session-209), 2026-12-26, first-pass anchor assignment, `s209-anchor-windows`.
 
 ## Session 161
 
@@ -368,3 +369,38 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   surviving new errors on omission. Rechecked 30 table rows, links
   and 13 frame tests. See work/s208/master-replay.log and
   work/s208/master-losses.log. Released ACTIVE after the audit.
+
+## Session 209
+
+[Brief](brief-209.md) and [checks and commands](session-209-checklist.md).
+
+- Registration [1310](experiments/1310-anchor-windows.md) at `00b68c1d`
+  followed independent Sol high review, public checks and release
+  fixtures. Checked the original proposal cohort, both suppressions,
+  pre-hash membership and registration of the build. The same peak
+  stream supplied the running and direct window assignments.
+- [1311](experiments/1311-anchor-order.md) confirms the reversal
+  through peak extraction and checks the six historical flags.
+  [1312](experiments/1312-anchor-cues.md) and [1313](experiments/1313-anchor-answers.md)
+  found no recovery of the missing source chains or change in names.
+  [1314](experiments/1314-anchor-controls.md) checks the controls.
+- [1315](experiments/1315-anchor-music.md) found changed selected
+  chains on 207/5,616 blends. [1316](experiments/1316-anchor-intervals.md)
+  traces event changes up to 1.86 s despite unchanged credit. No
+  selected chain changed on the [challenge](experiments/1317-anchor-copies.md).
+  Reused controlled inputs only. A separate bounded correction and
+  regression study is warranted. No change to product, decisions,
+  shared stores, baselines, D1 or D7.
+- Retain primary work/s209 with ACTIVE through integration, REGISTERED,
+  registered-probe, registered-src, build.json, pinned, probe, src,
+  previous.json, short.json, period.json, run, result.json, results.sha256,
+  checks, audit scripts and logs. Verify both checksum lists. Use
+  search.log for the frozen manifest pin. The scoring replay needs
+  no build, extraction, search or audio read. It checks the registered
+  scripts, historical metadata and original traces. Use this checkout
+  before integration. No earlier experimental music arm was read.
+- The independent final Sol high review verified all 384 traces.
+  Added target counts in 1315 and specified what the delay comparison
+  measured in 1316. Six release tests and 80 targeted Python tests
+  passed again. Two optional older probes skipped. The post-cleanup
+  replay matched byte for byte. S/records.py checks the 34 table rows.

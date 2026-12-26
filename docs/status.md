@@ -268,3 +268,12 @@ cues and controlled music. Keep the product unchanged.
 [1310](experiments/1310-anchor-windows.md) registers the comparison
 after independent method review, public checks, six release fixtures
 and 80 targeted Python tests. Verify the archived results before search.
+The archived scores reproduced. The [six flags](experiments/1311-anchor-order.md)
+came from three cues in one family. Both placements had the same errors.
+Direct assignment [restored none](experiments/1312-anchor-cues.md)
+of 1271's missing source chains. It changed [selected chains](experiments/1315-anchor-music.md)
+on 207 of 5,616 blends and [event times](experiments/1316-anchor-intervals.md)
+by up to 1.86 s. No confident file or credit changed on either command.
+Consider a separate correction and regression study.
+Both reviews, the final retest and byte-identical scoring replay are
+complete. See the [handoff](session-notes.md#session-209) for evidence.

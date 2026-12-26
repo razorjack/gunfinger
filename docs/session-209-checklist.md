@@ -7,9 +7,9 @@
   disk with 30 GiB headroom. Keep ACTIVE for integration.
 - [x] Verify fixtures and implementation, independent method review,
   commit registration and write REGISTERED.
-- [ ] Check earlier pins, collect and freeze paired traces, verify
-  baseline parity and score. Do the six flags predict any changes?
-- [ ] Check conclusions, final independent review, retest and replay,
+- [x] Check earlier pins, collect and freeze paired traces, verify
+  baseline parity and score. The six flags translated unchanged.
+- [x] Check conclusions, final independent review, retest and replay,
   clean regenerable outputs and write WORK-DONE.
 
 ## Comparison
@@ -119,7 +119,8 @@ pin=$(awk '/^Frozen /{print $2}' "$S/search.log")
 cmp "$S/result.json" "$S/replay.json"
 ```
 
-The last two commands and pin extraction suffice for scoring replay.
+For integration repeat the pin extraction, replay and cmp commands
+with fresh names such as master-replay and master-replay.json.
 Use 208's scoped 1080/1173 inventory, plan and same-name ZIP checks.
 Verify the 1080 score and 1260 score byte for byte before collecting.
 Only 1300's base traces are opened. No shared store or release change.
@@ -152,9 +153,9 @@ overlap and relative speed within .006. Distinguish dropped candidates,
 empty fits and survivors. Separate early and delayed stage totals,
 compatible transitions and all-file co-reports and substitutions.
 
-Check membership and links before hashing music and use only manifests
-for scoring. In S/job immediately before previous run the following
-from scripts/anchor_windows with the same wrapper.
+Check membership and links before hashing music. Use the manifests
+for the scoring schedule. S/job runs the following before the historical
+replay from scripts/anchor_windows under the same wrapper.
 
 ```sh
 "$S/timed" registered-build python3 -ESB -m collect build
@@ -166,3 +167,58 @@ S/registered-target and retain S/registered-probe. Freeze the registration,
 all source digests and binary digest with the observations. S/tests3.log
 passed all ten local Python tests and 70 earlier tests with the same
 two skips. A separate generated source tree matched S/src byte for byte.
+
+## Observation
+
+The registered build ended EXIT=0 in 10.81 s. S/previous.log ended
+EXIT=0 in 2:57.78 (287,356 KiB peak RSS). The 1080 and 1260 scores
+matched byte for byte. See S/period.json and [1311](experiments/1311-anchor-order.md).
+S/search.log ended EXIT=0 in 31:26.50 (174,448 KiB peak RSS).
+Frozen 384 paired traces from 5,760 synthetic, 11,232 main music and
+2,400 challenge searches. These counts include catalogues. S/score.log
+ended EXIT=0 in 2:35.91 (147,820 KiB peak RSS). S/job.log ended
+EXIT=0 in 37:11.07. Times include observation work and are unrelated
+to product performance. The 236 rows in S/result.json separate
+commands, catalogues, phases and placements. The counts in the notes
+use queries unless marked as files, postings or distinct targets.
+
+## Descriptive checks
+
+After scoring, from the checkout root under run-209, use
+
+```sh
+"$S/timed" audit python3 -IB "$S/audit.py"
+"$S/timed" details python3 -IB "$S/details.py"
+"$S/timed" large2 python3 -IB "$S/large.py"
+```
+
+All ended EXIT=0. The first rechecked file sets on both commands
+and rebuilt music event endpoints with a separate moving interval
+over sorted deviations. The second checked the missing members of
+1271's two cohorts and examined endpoint changes over 1 ms. The
+last checked the middle-window contenders on default endpoint moves
+over 100 ms. Its first run, large, lacked the distinct target count.
+The two cutoffs describe magnitudes only. All decisions use exact
+comparisons. The results are in [1312](experiments/1312-anchor-cues.md)
+through [1317](experiments/1317-anchor-copies.md).
+
+## Final review and replay
+
+A fresh independent read-only Sol high review checked both checksum
+lists, the registered build, all 384 frozen traces, the two cohorts
+and the three large default endpoint changes. Added the target counts
+for refined candidates and full survivor records in 1315. Clarified
+the delay comparison in 1316. It covers file sets and source credit.
+The endpoint audit compares assignments within a placement.
+
+S/rust-final.log and S/tests-final.log ended EXIT=0. All six release
+tests and 80 targeted Python tests passed with the same two optional
+skips. Removed only session-generated build caches, duplicate preflight
+trees, temporary fixtures, synthetic inputs and extracted references.
+S/replay.log ended EXIT=0 in 2:38.63 (147,820 KiB peak RSS). The score
+matched byte for byte. Both checksum lists passed again. Retained
+1.6 GiB in S. See the [handoff](session-notes.md#session-209).
+
+From the checkout root under run-209, run python3 -IB "$S/records.py"
+to compare the 34 table rows with the score and check local links.
+S/records2.log corrected the printed row count in S/records.log.
