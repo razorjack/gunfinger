@@ -386,3 +386,11 @@ found 619 sufficient subsets and 272 exact selections in 691 extension
 rescues. Preserve 1080's unresolved result for the next draft.
 Integrated `5dc8ea54` locally. The saved evidence reproduced every
 statistic and all seven tables.
+
+## 2026-12-26, session 191, gain at refinement
+
+[1140](experiments/1140-refinement-gain.md) registers +6 dB for the
+second pass alone on generated 15 s plays. Check endpoint recovery
+and paired long-fade credit, with cut and omitted controls.
+[Protocol](research/2026-12-26-refinement-protocol.md) and
+[commands](session-191-checklist.md).
