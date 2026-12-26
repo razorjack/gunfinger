@@ -60,6 +60,7 @@ Numbers can be missing and merges can arrive out of order.
 - [205](#session-205), 2026-12-26, search timing on the website, `s205-search-timing-note`.
 - [206](#session-206), 2026-12-26, compatible speeds on short cues, `s206-compatible-speeds`.
 - [207](#session-207), 2026-12-26, crossing frames on short cues, `s207-splice-evidence`.
+- [208](#session-208), 2026-12-26, two anchor frames per window, `s208-frame-support`.
 
 ## Session 161
 
@@ -325,3 +326,45 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   at +64, and for none of the 511 and 518 confident A calls.
   See S/master-summary.py on S/result.json. The two phases reuse
   the same cues. This comparison tests no new decision rule.
+
+## Session 208
+
+[Brief](brief-208.md), [checks and commands](session-208-checklist.md).
+
+- Before [1300](experiments/1300-frame-support.md) at `c151d25d`,
+  independent read-only Sol high review prompted separate passing
+  grid and file checks, event retention and bounded trace writes.
+  Public fixtures, six release tests and 79 targeted Python tests
+  passed. Two optional checks of earlier probes skipped.
+- The 1080 result matched byte for byte and the 1290 summary agreed.
+  [1301](experiments/1301-frame-input.md) at `768020c0` allowed the
+  three pinned archive links, with one more test. The search froze
+  96 traces. [1302](experiments/1302-frame-command.md) at `3a18f3d7`
+  fixed the module invocation. Both stops are retained.
+- [1303](experiments/1303-frame-music.md) and [1304](experiments/1304-frame-windows.md)
+  reject both variants on reused music. Requiring two anchor frames
+  lost seven shifted and ten default calls despite enough hits.
+  [1305](experiments/1305-frame-copies.md) found no change on controlled
+  alternatives. [1306](experiments/1306-frame-synthetic.md) and
+  [1307](experiments/1307-frame-errors.md) show that the combination
+  still named new unplayed copies at +64. Stop. No release, product,
+  shared store, baseline or decision changes. Keep the separate first
+  pass assignment question open.
+- In primary work/s208 retain ACTIVE through integration, REGISTERED,
+  inputs.json, pinned, src/probe.diff, release probe, job and stage logs
+  with timings, run, result.json, results.sha256 and verification scripts.
+  Use search2.log for the manifest digest. Score2 and replay matched
+  byte for byte. The independent file audit passed all 1,440 checks.
+- Final independent read-only Sol high review verified all 296 score
+  rows and four decisions. The synthetic veto counts files only.
+  Retested, removed temporary reference copies and build intermediates
+  and replayed the score byte for byte. S occupies 573 MiB. Check the
+  [preparation notes](session-208-checklist.md#preparation) on nested
+  fixture workers. Some historical examples survived local filtering
+  during method reading. No restricted inputs were opened.
+- Integrated `0e6a6b3a` after both reviews. Verified the pinned inputs
+  to scoring and reproduced all 296 rows and four decisions. The
+  separate loss check matched for both commands, including the three
+  surviving new errors on omission. Rechecked 30 table rows, links
+  and 13 frame tests. See work/s208/master-replay.log and
+  work/s208/master-losses.log. Released ACTIVE after the audit.

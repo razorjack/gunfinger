@@ -133,6 +133,10 @@ statistics wait for D7.
   All seven new shifted errors at phase zero needed one crossing frame
   ([1291](experiments/1291-splice-results.md)). Excluding those anchors
   also [lost correct calls](experiments/1294-splice-source.md).
+  Requiring two anchor frames in each counted window [lost seven
+  shifted music calls](experiments/1303-frame-music.md). With compatible
+  pairs it [left three new synthetic errors](experiments/1307-frame-errors.md).
+  Stop both variants.
   Check first-pass assignment when interpolated peaks in one frame straddle
   a window boundary ([1253](experiments/1253-period-timing.md)).
   Keep the second seed range for a separately registered comparison

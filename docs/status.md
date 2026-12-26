@@ -234,3 +234,28 @@ are complete.
 Integrated `f328fc4b` locally. Rechecked the support in each window
 against all 1,872 passing segment observations. The boundary positions
 were known from the synthetic design.
+
+## 2026-12-26, session 208, distinct anchor frames
+
+[Scope](brief-208.md) and [checks](session-208-checklist.md).
+Test a two-frame minimum on fixed fits from controlled music blends.
+Keep the retrospective synthetic diagnostic separate.
+[1300](experiments/1300-frame-support.md) registers both selections
+and the scoring matrix after independent method review, public
+fixtures, six release tests and 79 targeted Python tests.
+The earlier scores reproduced. The [archive check](experiments/1301-frame-input.md)
+stopped before the first search because the assigned ZIPs are links.
+Verify their pinned bytes through the three assigned names.
+Both music runs finished. [1302](experiments/1302-frame-command.md)
+corrects the Python module path before scoring the frozen evidence.
+[1303](experiments/1303-frame-music.md) rejects the filter alone
+and with compatible pairs. Shifted gained eight clean music answers
+with both changes but lost seven. [1304](experiments/1304-frame-windows.md)
+traces the lost windows. [1305](experiments/1305-frame-copies.md)
+found no change on the challenge. Three new synthetic errors
+[remained at +64](experiments/1307-frame-errors.md). Keep the
+product and baselines unchanged.
+Both reviews and the post-cleanup replay passed. See the
+[handoff](session-notes.md#session-208) for retained evidence.
+Integrated `0e6a6b3a` locally. The score and loss audit reproduced
+byte for byte. All 13 frame tests passed. Keep the current rule.
