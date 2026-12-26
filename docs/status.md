@@ -508,10 +508,11 @@ At 12 s all 93 shifted co-reports had the shared part at the end.
 
 ## 2026-12-26, session 198, silence before a cue
 
-[Scope](brief-198.md) and [checks](session-198-checklist.md).
-Test whether the 12 s asymmetry in 1201 reverses when only the
-placement of each fixed cue changes. After review,
-[1210](experiments/1210-cue-placement.md) separates the paired
-predictions from the check on nominal window coverage.
-The search finished. [1211](experiments/1211-original-grid-reader.md)
-corrects how the scorer reads default reports. Reuse the frozen run.
+[1210](experiments/1210-cue-placement.md) and the
+[reader correction](experiments/1211-original-grid-reader.md) led to
+[1212](experiments/1212-cue-placement-results.md). Moving each fixed
+cue two seconds later cleared 47 shifted co-reports on one side and
+added 53 on the other. Nine pairs per arm passed outside the nominal
+opportunity. See the [analysis](research/2026-12-26-cue-placement.md),
+[checks](session-198-checklist.md) and [handoff](session-notes.md#session-198).
+Keep D1 and D7 open. Independent real passages remain unresolved.

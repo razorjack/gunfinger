@@ -12,8 +12,8 @@ and tmp in S. S/timed writes NAME.log with EXIT and NAME.time from
 - [x] Verify access, branch, startup records and historical method.
 - [x] Build offline, check public fixtures and test edits and scoring.
 - [x] Review, correct, commit protocol and write REGISTERED.
-- [ ] Search once, freeze, replay the 12 s historical evidence and score.
-- [ ] Audit, obtain fresh review and verify after cleanup.
+- [x] Search once, freeze, replay the 12 s historical evidence and score.
+- [x] Audit, obtain fresh review and verify after cleanup.
 
 Can the same cue lose a co-report on one side and the other cue gain
 one on the opposite side? Check tail padding separately. Leave D1 and
@@ -65,6 +65,11 @@ unlink work/tests
 (cd scripts/analysis && python3 -ESB -m unittest -v test_cue_placement test_shared_length)
 python3 -IB scripts/analysis/space.py 90 "$S"
 python3 -IB scripts/analysis/cue_placement.py "$S/run-repeat" >"$S/search-repeat.log" 2>&1
+```
+
+Continue in the final checkout for the corrected scorer (1211).
+
+```sh
 pin=$(awk '/^Frozen reports / {print $3}' "$S/search-repeat.log")
 python3 -IB scripts/analysis/cue_placement_score.py "$S/run-repeat" "$pin" "$S/result-repeat.json"
 ```
@@ -107,3 +112,36 @@ pin=$(awk '/^Frozen reports / {print $3}' "$S/search.log")
 python3 -IB scripts/analysis/cue_placement_score.py "$S/run" "$pin" "$S/result.json"
 sha256sum "$S/run/inputs.json" "$S/run/frozen.json" "$S/result.json" >"$S/results.sha256"
 ```
+
+## Results and independent checks
+
+S/score2.log ended EXIT=0 using `71f6ba44` on the original reports.
+Search took 17:06.83 with 63,500 KiB maximum RSS. The first score
+took 14.40 s with 87,788 KiB and the corrected score 15.23 s with
+104,792 KiB. These are command readings, not sums across workers.
+S/run occupied 6.3 GiB and S/target 3.2 GiB. S/results.sha256 records
+the input list, report list and result in that order.
+
+```text
+699b330b12037a645fa5961d3587c4bd38a8bc8664c8fe6eac4b435b6bc697ee
+4243e527c4fe05d32c4afb638bdf9b9c2428a6f683236550186b0af2024ed395
+5f26468f97674dc3b949fd5072055a3f60f218de3f3560514631d3a8f79338c1
+```
+
+S/pcm.py checked the 6,048 WAVs, references and unchanged samples.
+S/recount.py compared confident play names on 24,192 reports against
+60,192 aggregate fields. S/edge.py independently verified the grid
+exceptions and reported spans. See pcm.log, recount.log, edge.log,
+view.log and detail2.log. Only the PCM check needs the generated WAVs.
+
+## Final verification
+
+The second independent Sol high review verified the result digest
+and made 505 aggregate comparisons. No findings. S/replay.log and
+S/after-cleanup.log ended EXIT=0. Both ran the 26 tests, reproduced
+the score byte for byte and repeated the independent recount, grid
+and summary checks. S/cleanup.log records removal of 8,400 verified
+WAVs, 672 scratch peak stores, 55 temporary fixture directories and
+the build. Keep S/run, all reports, result.json, scripts, digests and
+logs (109 MiB in S at this check). S/pinned records the binary digest.
+The working and staged diffs for both protected files were empty.

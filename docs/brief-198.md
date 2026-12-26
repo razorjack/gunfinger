@@ -18,3 +18,8 @@ product, decisions, validation or publication. See the
 [1210](experiments/1210-cue-placement.md) fixes the two crossover
 predictions. Test nominal opportunity separately across the full
 design, including placements eight milliseconds either side of an edge.
+
+[1211](experiments/1211-original-grid-reader.md) corrected the default
+report reader. [1212](experiments/1212-cue-placement-results.md)
+confirmed both crossovers and contradicted the prediction that
+nominal boundaries account for every confident relative.
