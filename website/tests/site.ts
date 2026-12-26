@@ -208,7 +208,13 @@ await check("both papers link to each other and to the relevant material", () =>
   const methods = "/research/window-study-methods/";
   const recipe = "/material/unmixdb-window-test/";
   const shared = "/research/shared-passages/";
+  const timing = "/research/search-timing/";
   for (const [from, to] of [
+    ["/research/", timing],
+    [shared, timing],
+    [methods, timing],
+    [timing, shared],
+    [timing, recipe],
     [windows, shared],
     [engines, shared + "#what-listening-changed"],
     [methods, shared + "#was-the-source-really-absent"],
@@ -242,6 +248,7 @@ await check("the sixth draft includes the paired counts and the extended recipe"
     [html("/research/comparing-fingerprints/"), 3],
     [methods, 7],
     [html("/research/shared-passages/"), 2],
+    [html("/research/search-timing/"), 1],
   ] as const) {
     assert.equal(
       (
@@ -283,11 +290,13 @@ const eachPage = async (browser: Browser): Promise<void> => {
         assert.deepEqual(foreign, [], where);
         if (
           path === "/research/short-plays-and-window-placement/" ||
-          path === "/research/shared-passages/"
+          path === "/research/shared-passages/" ||
+          path === "/research/search-timing/"
         ) {
+          const timing = path === "/research/search-timing/";
           const tables = page.locator(".md > .table");
-          assert.equal(await tables.count(), 2);
-          assert.equal(await tables.locator("thead th").count(), 6, where);
+          assert.equal(await tables.count(), timing ? 1 : 2);
+          assert.equal(await tables.locator("thead th").count(), timing ? 3 : 6, where);
           assert.ok(
             await tables.evaluateAll((items) =>
               items.every((group, i) => {
@@ -308,7 +317,7 @@ const eachPage = async (browser: Browser): Promise<void> => {
           );
           assert.equal(
             await tables.locator("tbody tr").count(),
-            path === "/research/shared-passages/" ? 8 : 13,
+            timing ? 2 : path === "/research/shared-passages/" ? 8 : 13,
             where,
           );
           assert.ok(
@@ -624,6 +633,33 @@ try {
   );
   await check("both measured outcomes are readable without scripts", () =>
     cueWithoutScript(browser),
+  );
+  await check(
+    "the two window winners and the discarded pair are readable without scripts",
+    async () => {
+      const { page, errors, foreign } = await open(browser, "/research/search-timing/", {
+        width: 320,
+        javaScriptEnabled: false,
+      });
+      const table = page.getByRole("table", { name: /Illustrative example/ });
+      assert.deepEqual(await table.getByRole("columnheader").allInnerTexts(), [
+        "Lines",
+        "First window",
+        "Next window",
+      ]);
+      assert.deepEqual(await table.getByRole("rowheader").allInnerTexts(), [
+        "Dropped\nWould link",
+        "Kept\nCannot link",
+      ]);
+      assert.deepEqual(await table.getByRole("cell").allInnerTexts(), [
+        "1.000\n10 hits",
+        "1.000\n10 hits",
+        "0.996\n11 hits",
+        "1.004\n11 hits",
+      ]);
+      assert.deepEqual([...errors, ...foreign], []);
+      await page.context().close();
+    },
   );
   await check("window controls by touch with reduced motion", () => touchWindows(browser));
   await check("moving the windows turns two windows into three", () => windows(browser));

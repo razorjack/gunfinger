@@ -174,3 +174,13 @@ Both reviews and the post-cleanup replay passed. Check first-pass
 window assignment separately.
 Integrated `589277c4` locally. Verified the link losses and both
 directions of the exchange. No altered chain entered a report.
+
+## 2026-12-26, session 205, search timing on the website
+
+[Scope](brief-205.md) and [checks](session-205-checklist.md).
+The [draft](publication/paper/search-timing.md) distinguishes a fresh
+search from a recount. Its example illustrates why the strongest lines
+can fail to link (1272). After review we clarified the padding control,
+line exchange and frame alignment. Checked 1,337 number references
+against written sources and arithmetic. All 26 site checks passed.
+Obtain the final review on the retained build.

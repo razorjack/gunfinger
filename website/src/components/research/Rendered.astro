@@ -115,6 +115,40 @@ const drawn = parts.map((part) => {
       font-size: 0.94em;
     }
   }
+  /* The row headers also describe each link without the connectors. */
+  .md table:has(.would-link) {
+    width: min(100%, 30rem);
+    background: var(--surface);
+  }
+  .md table:has(.would-link) :is(td, th) {
+    padding: 0.6em 0.3em;
+    text-align: center;
+    width: 33.33%;
+    vertical-align: middle;
+  }
+  .md tr:has(.cannot-link) {
+    background: var(--accent-wash);
+  }
+  .md tr:has(.would-link, .cannot-link) td:last-child {
+    position: relative;
+  }
+  .md tr:has(.would-link, .cannot-link) td:last-child::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -18%;
+    width: 36%;
+    height: 3px;
+    background: var(--agree);
+  }
+  .md tr:has(.cannot-link) td:last-child::before {
+    background: linear-gradient(
+      to right,
+      var(--critical) 35%,
+      transparent 35% 65%,
+      var(--critical) 65%
+    );
+  }
   .md td code,
   .md th code {
     white-space: nowrap;

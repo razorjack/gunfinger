@@ -99,6 +99,22 @@ const entries: ArticleEntry[] = [
     },
   },
   {
+    slug: "search-timing",
+    kind: "notes",
+    status: "draft",
+    date: "2026-12-26",
+    summary:
+      "Start the same cue one window later and the record can disappear. See how two stronger matches can disagree on speed.",
+    source: "docs/publication/paper/search-timing.md",
+    contents: true,
+    draft: {
+      version: "Research note",
+      weak: [
+        "We reused synthetic sounds. These tests can’t tell us how often a delay changes a real tracklist.",
+      ],
+    },
+  },
+  {
     slug: "window-study-methods",
     kind: "notes",
     status: "draft",
