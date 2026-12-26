@@ -348,3 +348,11 @@ Integrated `2dd22919` locally on December 26. The verified recount
 retained 631 of 691 recoveries with all hits, 622 with in-label hits
 and 366 with strict retention. For 15 s plays with 7 s fades, each
 extension found just 19 of 936 plays.
+
+## 2026-12-26, session 188, evidence in short blends
+
+[1110](experiments/1110-blend-diagnosis.md) registers paired controls
+for the 916 heavy 15 s misses in 1081. Compare removal of competing
+music to supplying the true alignment and to undoing the ramps.
+See the [protocol](research/2026-12-26-blend-protocol.md) and
+[checks](session-188-checklist.md).
