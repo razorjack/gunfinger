@@ -8,6 +8,8 @@ import random
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
+import study
 import wave
 
 from recount import assess, events, frame, lines, passes, retain, verify
@@ -98,6 +100,21 @@ class Recount(unittest.TestCase):
             before, after = events(rows, 'L', False, counts)
             self.assertEqual((counts['file_other_segment'], counts['event_other_segment']), (1, n))
             self.assertEqual((len(before), len(after)), (2-n, 1))
+
+    def test_archive_link_is_limited_to_the_assigned_name(self):
+        with tempfile.TemporaryDirectory(dir=S) as directory, patch.object(study, 'W', Path(directory)):
+            root = Path(directory)
+            path = root / 's176/input/mixotic-set044-excerpts.zip'
+            path.parent.mkdir(parents=True)
+            data = root / 'datasets' / path.name
+            data.parent.mkdir()
+            data.write_bytes(b'fixture')
+            path.symlink_to(data)
+            self.assertEqual(study.archive_digest(path), study.digest(data))
+            path.unlink()
+            path.symlink_to(data.with_name('other.zip'))
+            with self.assertRaises(ValueError):
+                study.archive_digest(path)
 
     def test_trace_limit(self):
         self.assertEqual(copy_trace(BytesIO(b'abc'), BytesIO(), 3), 3)

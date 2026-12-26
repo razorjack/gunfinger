@@ -178,3 +178,16 @@ tests for both cases and for bounded trace writes. Check 60 GiB before
 each catalogue and 35 before each trace, limit each to 1 GiB and all
 traces to 25 GiB. Stated the full rerun limitation in 1300. S/tests2.log
 passed all 12 new tests and 67 earlier tests with the same two skips.
+
+## Archive preflight
+
+Registered `c151d25d52c77ef2e09d4997800b34f8d3d6e6dd` in S/REGISTERED.
+S/previous.log ended EXIT=0 after 131.56 s, 286,752 KiB peak RSS.
+S/job.log and S/search.log ended EXIT=1 on the ZIP link check before
+any search output. [1301](experiments/1301-frame-input.md) permits
+same-name links for the three exact archives only. S/tests3.log passed
+13 new and 67 earlier fixtures, same two skips. Resume with S/launch2,
+gf208-frames-b, S/job2 comparing HEAD^ to REGISTERED, S/job2.log
+and S/search2.log, same commands starting with the space and pin
+checks before search. Obtain the pin for score and replay from
+S/search2.log. Keep registration and both attempts.

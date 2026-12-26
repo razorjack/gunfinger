@@ -68,6 +68,21 @@ def verify_inputs(metadata=False):
             'changed historical input')
 
 
+def archive_digest(path):
+    # The three authorised ZIPs have same-name links into local dataset
+    # storage. Only the pinned bytes at the assigned names are inputs.
+    require(path.parent == W / 's176/input' and path.parent.resolve(strict=True) == path.parent
+            and path.name in {f'mixotic-set{n}-excerpts.zip' for n in ('044', '222', '281')},
+            'unassigned archive')
+    if path.is_symlink():
+        target = path.readlink()
+        require(target.name == path.name and target.is_relative_to(W / 'datasets')
+                and '..' not in target.parts and target.resolve(strict=True) == target,
+                'unexpected archive link')
+    with path.open('rb') as src:
+        return mixing.mc.recipe.digest(src)
+
+
 def references(dest):
     design = mixing.mc.control(CONTROL)
     members = mixing.mc.gp.library_members(design)
@@ -76,7 +91,7 @@ def references(dest):
     for number, (size, pin) in mixing.mc.recipe.ARCHIVES.items():
         folder = f'mixotic-set{number}-excerpts'
         path = W / 's176/input' / (folder + '.zip')
-        require(digest(path) == pin and path.stat().st_size == size, 'archive changed')
+        require(archive_digest(path) == pin and path.stat().st_size == size, 'archive changed')
         with ZipFile(path) as archive:
             for info in archive.infolist():
                 name = info.filename

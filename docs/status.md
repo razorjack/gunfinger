@@ -243,3 +243,6 @@ Keep the retrospective synthetic diagnostic separate.
 [1300](experiments/1300-frame-support.md) registers both selections
 and the scoring matrix after independent method review, public
 fixtures, six release tests and 79 targeted Python tests.
+The earlier scores reproduced. The [archive check](experiments/1301-frame-input.md)
+stopped before the first search because the assigned ZIPs are links.
+Verify their pinned bytes through the three assigned names.
