@@ -20,3 +20,7 @@ Use only the frozen Linux inputs, small library and three development
 mixes at the authorised stages. No other audio, listening, new draws,
 validation, shared writes, publication or integration. See the
 [checks](session-210-checklist.md).
+
+[Outcome](experiments/1323-anchor-nas.md). The small comparison
+changed evidence and the NAS sweep still failed. Keep the correction
+in the checked local patch pending decision 5 and a new assignment.

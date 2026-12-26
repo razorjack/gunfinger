@@ -141,7 +141,11 @@ statistics wait for D7.
   when peaks in one frame straddle a boundary. Direct assignment changed
   [music intervals](experiments/1316-anchor-intervals.md) but no confident
   names and [restored no missing chain](experiments/1312-anchor-cues.md)
-  from 1271. Study a bounded correction separately with both regressions.
+  from 1271. The [bounded correction](experiments/1321-anchor-correction.md)
+  kept confident files on the [small comparison](experiments/1322-anchor-small.md)
+  but changed evidence. The [seven NAS sweep errors](experiments/1323-anchor-nas.md)
+  still stop scans. Keep the patch unapplied. Resolve D5 before a
+  separately authorised repeat of both staged comparisons.
   Keep the second seed range for a separately registered comparison
   of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test

@@ -289,4 +289,11 @@ The parent reproduced all six small reports apart from timing.
 errors. Stop NAS scans. After independent method review,
 63 release search tests and the full suite passed with five optional
 Python skips. [1321](experiments/1321-anchor-correction.md) registers
-the patch. Compare it with the parent and both frozen sweeps.
+the patch.
+The [small comparison](experiments/1322-anchor-small.md) changed
+evidence in five reports without changing a confident file. Strict
+regression exited 1. The [candidate NAS sweep](experiments/1323-anchor-nas.md)
+kept the same seven errors. No NAS scans. Both reviews, the recount
+and patch checks are complete. The [handoff](session-notes.md#session-210)
+retains the patch outside Git. Resolve decision 5 before further scans
+at this scale.
