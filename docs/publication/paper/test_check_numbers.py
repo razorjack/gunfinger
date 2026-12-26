@@ -2,12 +2,12 @@ import copy
 import json
 import unittest
 
-from check_numbers import HERE, check_passages, check_placement, check_tables, NOTES, SOURCE, source_path
+from check_numbers import HERE, check_passages, check_placement, check_tables, check_timing, NOTES, SOURCE, source_path
 
 
 class Sources(unittest.TestCase):
     def test_records(self):
-        names = "0794 0851 1010 1011 1020 1021 1030 1031 1040 1041 1042 1060 1061 1062 1070 1071 1072 1080 1081 1090 1091 1100 1101 1110 1111 1140 1141 1150 1151 1160 1161 1162 1170 1171 1172 1173 1180 1181 1200 1201 1210 1211 1212 1220 1221 length-study placement boundary-study methods adr-0028 lit design prior-work".split()
+        names = "0794 0851 1010 1011 1020 1021 1030 1031 1040 1041 1042 1060 1061 1062 1070 1071 1072 1080 1081 1090 1091 1100 1101 1110 1111 1140 1141 1150 1151 1160 1161 1162 1170 1171 1172 1173 1180 1181 1200 1201 1210 1211 1212 1220 1221 1250 1251 1252 1253 1260 1261 1262 1263 1270 1271 1272 1273 1274 short-timing length-study placement boundary-study methods adr-0028 lit design prior-work".split()
         self.assertEqual(SOURCE.findall(", ".join(names) + "."), names)
         for name in names + list(NOTES):
             with self.subTest(name=name):
@@ -84,6 +84,28 @@ class Tables(unittest.TestCase):
                     changed = copy.deepcopy(study)
                     changed["placements"][index][key] += 1
                     self.assertTrue(check_placement(note, changed))
+
+    def test_search_timing(self):
+        note = (HERE / "search-timing.md").read_text()
+        self.assertEqual(check_timing(note), [])
+        for old, new in [
+            ("23-second recording", "33-second recording"),
+            ("before selecting lines", "after selecting lines"),
+            ("first pass at normal speed", "second pass at normal speed"),
+            ("44 of 288", "40 of 288"), ("44 of 288", "44 of 144"),
+            ("appeared 13 times and disappeared 27", "appeared 27 times and disappeared 13"),
+            ("233 answers to 219", "219 answers to 233"), ("17 answers", "44 answers"),
+            ("140 of 144", "140 of 288"), ("28 of the 40", "28 of the 44"),
+            ("remaining 12, ten", "remaining 12, two"),
+            ("0.996**<br>11", "1.004**<br>11"), ("1.000<br>10", "1.000<br>11"),
+            ("0.4% slow", "0.4% fast"), ("**0.008**", "**0.006**"),
+            ("129 and 127", "127 and 129"), ("26 of 28", "25 of 28"),
+            ("25 of 28", "26 of 28"), ("25 of 28", "25 of 40"),
+            ("55 source changes", "63 source changes"), ("39 lacked", "28 lacked"),
+        ]:
+            with self.subTest(old=old):
+                self.assertIn(old, note)
+                self.assertTrue(check_timing(note.replace(old, new)))
 
     def test_papers(self):
         self.assertEqual(check_tables(self.window, self.engines, self.methods), [])

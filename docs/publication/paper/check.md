@@ -619,3 +619,75 @@ source and arithmetic checks. All 25 site checks passed offline.
 The [handoff](../../session-notes.md#session-200) points to the
 retained build. These checks cover the presentation of prior studies.
 They do not test the planned distribution.
+
+## 12. Session 205, search timing
+
+The [draft](search-timing.md) follows the [claim map](claims.md).
+Run `python3 -B docs/publication/paper/check_numbers.py --list` and
+`python3 -B docs/publication/paper/test_check_numbers.py` from the root.
+See the [checklist](../../session-205-checklist.md) for the offline site
+checks. We used the written aggregate results only. The public recipe
+does not reproduce these synthetic tests.
+
+- [1260](../../experiments/1260-short-timing.md) repeats the short cues
+  from [1150](../../experiments/1150-shared-signals.md). With the source
+  indexed, 24 families × 2 ends × 3 joins × 2 starts = 288 pairs per
+  phase. Adding 10 s of tail alone changed no segment in 2,880 short
+  comparisons across controls, rules and catalogues. Delay within 33 s
+  preserves both grids relative to the cue (ADR 0028).
+- [1261](../../experiments/1261-short-results.md), original shifted row.
+  35 source-only changes + 5 changing both + 4 copy-only = 44.
+  Source presence changed 13 + 27 = 40 times. The [paired counts](../../research/2026-12-26-short-timing.md)
+  give 218 + 15 = 233 early and 207 + 12 = 219 late, also 233 + 13 − 27.
+  Default gives 116 + 12 = 128 and 113 + 10 = 123, also 128 + 4 − 9.
+  Its 17 changed sets include changes in copies.
+- [1251](../../experiments/1251-period-results.md) recorded 140 hit
+  losses on 144 longer pairs, with full recovery on fixed alignments.
+  In [1262](../../experiments/1262-short-fits.md), 11 late-only and
+  17 early-only chains leave 12 of 40 with both fits. Ten recoveries
+  (one gain and nine losses) fall short of a majority of 40. Two fits
+  differed across placements. No chain was lost to suppression.
+- [1272](../../experiments/1272-chain-winners.md) illustrates
+  `lines::distinct` and `chains::links` under `Matcher::Fitted`. At
+  centres 300 and 900 frames the two normal lines predict the centre.
+  So do 0.996 × 300 + 1.2 and 1.004 × 900 − 3.6. Each 11 beats 10
+  within the four-frame tolerance. Adjacent windows need no gap check.
+  At 900 the first winner predicts 897.6, off by 2.4, within
+  4 + 0.004 × 600 = 6.4. The 0.008 speed difference exceeds
+  1.5 × 0.004 = 0.006. The normal pair alone could link, with
+  20 first-pass hits in two windows, enough for refinement only.
+- [1271](../../experiments/1271-chain-results.md) counts only 28 of
+  38 one-sided chains for the primary test. The other ten never
+  earned shifted credit. [1272](../../experiments/1272-chain-winners.md)
+  compares window maxima after scoring. [1273](../../experiments/1273-chain-exchange.md)
+  exchanges lines before selection. Round 128 divided by each speed.
+  At 8 kHz, 80,000 samples give 625 normal steps and leave 20 and
+  117 samples at steps 129 and 127. The joint exchange reversed chain
+  presence both ways in 9 + 16 = 25 pairs. The 26 cases with both
+  neighbouring speeds winning need not be the same cases.
+- At +64 samples (8 ms), 20 + 35 = 55 shifted source changes include
+  20 + 19 = 39 with only one chain. All 28 and 39 were offset from
+  the reference by half a hop. [1263](../../experiments/1263-short-phase.md)
+  compares the two sides separately. Neither comparison isolates
+  alignment across phases.
+
+### First review of the timing note
+
+The independent review confirmed the paired results and illustration.
+We clarified three points. The tail control extends 15 + 8 = 23 s
+to 33 s at the same onset. The exchange moves four sets of source lines
+before per-window selection and leaves the other lines in place.
+Alignment in the half-hop comparison refers to the first pass at normal
+speed. Refinement can start at a different sample. The number tests
+also check these distinctions.
+
+### Final review of the timing note
+
+A fresh review of `b06a4fb1` found no further issues in the text or
+rendered output. The reviewer checked the distinction between the
+26 descriptive cases and the 25 two-way reversals, the limits of
+the replay, table headers, links, draft metadata and the narrow,
+desktop and script-free captures. All 1,337 numerical references and
+seven checker tests passed again. The retained build matched the
+145-file inventory after cleanup. The 26 browser and static site
+checks cover the local draft. Distribution still needs a separate audit.

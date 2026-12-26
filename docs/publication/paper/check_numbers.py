@@ -38,6 +38,7 @@ NOTES = {
     "sufficiency": "hit-sufficiency",
 }
 RESEARCH = {
+    "short-timing": "2026-12-26-short-timing",
     "length-study": "2026-12-26-shared-length",
     "placement": "2026-12-26-cue-placement",
     "boundary-study": "2026-12-26-boundary-hits",
@@ -64,7 +65,7 @@ IMPLEMENTATION = {
     "grid-example": DOCS.parent / "website/tests/site.ts",
 }
 SOURCE = re.compile(
-    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|12(?:[02][01]|1[012])|adr-[0-9]{4}|lit|design|prior-work|methods|"
+    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|12(?:[02][01]|1[012]|[56][0-3]|7[0-4])|adr-[0-9]{4}|lit|design|prior-work|methods|"
     + "|".join(map(re.escape, [*NOTES, *RESEARCH, *IMPLEMENTATION]))
     + r")(?![\w-]|[.,][0-9])"
 )
@@ -552,12 +553,96 @@ def check_placement(note, study):
     return errors
 
 
+def check_timing(note):
+    """Check directions and denominators, including counts shared by several studies."""
+    errors = []
+
+    def require(text):
+        if text not in note:
+            errors.append(("Timing", f"missing {text!r}"))
+
+    def rows(name, heading):
+        return table(source_path(name).read_text(), heading)
+
+    pairs = 24 * 2 * 3 * 2
+    require("24 families of pulsed tones")
+    require("15-second play, or *cue*, shared 12 seconds")
+    require(f"2 or 6.992 seconds. That gave us **{pairs} pairs**")
+    require("extended each 23-second recording to 33 seconds")
+    require("within the 33-second recording")
+    require("only at the end changed no reported segment")
+    require("lost hits on 140 of 144 pairs")
+    require("stayed confident throughout")
+
+    answers = rows("1261", "A indexed")
+    fits = rows("1262", "File")
+    exchange = rows("1273", "Phase")
+    outcomes = rows("short-timing", "Index | Rule | Phase | A alone")
+    winners = source_path("1272").read_text()
+    neighbouring, = re.findall(r"In (\d+)/28 and 33/39 misses", winners)
+    for rule, phase, changed, _, early, late, gains, losses, _ in answers:
+        early, late, gains, losses = map(int, (early, late, gains, losses))
+        outcome, = [r for r in outcomes if r[:3] == ["With A", rule, phase]]
+        counts = [list(map(int, cell.split(" → "))) for cell in outcome[3:7]]
+        if [sum(column) for column in zip(*counts)] != [pairs, pairs]:
+            errors.append(("Timing", f"{rule} {phase} answers do not cover the paired cues"))
+        if [sum(column) for column in zip(*counts[:2])] != [early, late] or outcome[9] != changed:
+            errors.append(("Timing", f"{rule} {phase} disagrees with the answer breakdown"))
+        if early + gains - losses != late:
+            errors.append(("Timing", f"{rule} {phase} source credits do not reconcile"))
+        if rule == "Default":
+            if phase == "0":
+                require(f"default changed {changed} answers and went from {early} source credits to {late}")
+            continue
+
+        source = gains + losses
+        fit, = [r for r in fits if r[:3] == ["A", rule, phase]]
+        one_chain = int(fit[3]) + int(fit[4])
+        if phase == "64":
+            require(f"{source} source changes under shifted in the repeat, {one_chain} lacked a chain")
+            require(f"All {one_chain}, like the original 28")
+            continue
+
+        require(f"With shifted, the set of confident files changed in **{changed} of {pairs} pairs**")
+        require(f"In four, only the unplayed files changed. In the other **{source}**")
+        require(f"appeared {gains} times and disappeared {losses} times")
+        require(f"from {early} answers to {late}")
+        require(f"**{one_chain} of the {source}** had a source chain at only one placement")
+        require(f"Of the remaining {source - one_chain}, ten had equivalent alignments")
+        require("The other two had different alignments")
+        if int(changed) != source + 4 or int(fit[-1]) != source - one_chain - 2:
+            errors.append(("Timing", "copy-only changes or recoveries do not reconcile"))
+
+        # Only the one-sided chains with a shifted source gain or loss enter this test.
+        selected = [r for r in exchange if r[0] == phase and r[1] in ("Gain", "Loss")]
+        if [r[2] for r in selected] != fit[3:5]:
+            errors.append(("Timing", "exchange disagrees with late-only and early-only chains"))
+        both = sum(int(r[5]) for r in selected)
+        require(f"won successive windows in **{neighbouring} of {one_chain} cases**")
+        require(f"In **{both} of {one_chain} pairs** the chain appeared where it had been missing")
+        require("and disappeared where it had formed")
+
+    require("before selecting lines in each window. All other lines stayed in place")
+    require("half a normal frame step (64 samples)")
+    require("source frames on the first pass at normal speed")
+    require("every 128 samples. Ten seconds is 80,000 samples, exactly 625 steps")
+    slow, fast = 0.996, 1.004
+    require(f"At speeds of {slow} and {fast} the steps are {round(128/slow)} and {round(128/fast)}")
+    require("| Lines | First window | Next window |")
+    require("Would link</span> | 1.000<br>10 hits | 1.000<br>10 hits |")
+    require(f"Cannot link</span> | **{slow}**<br>11 hits | **{fast}**<br>11 hits |")
+    require("0.4% slow and the other 0.4% fast")
+    require(f"differ by **{fast - slow:.3f}**. The limit is **{1.5 * 0.004:.3f}**")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle-check")
     parser.add_argument("--list", action="store_true", help="list the numbers checked against text only")
     args = parser.parse_args()
-    papers = ["draft.md", "engines.md", "methods.md", "../findings.md", "open-questions.md", "shared-passages.md"]
+    papers = ["draft.md", "engines.md", "methods.md", "../findings.md", "open-questions.md",
+              "shared-passages.md", "search-timing.md"]
     covered = bundle_values(args.bundle_check)
     cache, missing, checked, confirmed, text_only_covered = {}, [], 0, 0, []
     for paper in papers:
@@ -601,6 +686,7 @@ def main():
                                   (HERE / "../findings.md").read_text()))
     missing.extend(check_placement((HERE / "shared-passages.md").read_text(),
                                    json.loads((HERE / "figures/cue-placement.json").read_text())))
+    missing.extend(check_timing((HERE / "search-timing.md").read_text()))
     for where, what in missing:
         print(f"MISSING  {what}  [{where!r}]")
     if args.list:

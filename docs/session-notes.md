@@ -57,6 +57,7 @@ Numbers can be missing and merges can arrive out of order.
 - [202](#session-202), 2026-12-26, full-period translation, `s202-period-translation`.
 - [203](#session-203), 2026-12-26, short-play timing, `s203-short-play-timing`.
 - [204](#session-204), 2026-12-26, short-play discovery, `s204-chain-discovery`.
+- [205](#session-205), 2026-12-26, search timing on the website, `s205-search-timing-note`.
 
 ## Session 161
 
@@ -212,3 +213,35 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   The exchange reversed chain presence in both directions for 25 of
   28 primary pairs and 36 of 39 controls. See work/s204/master.log.
   This tests discovery before refinement.
+
+## Session 205
+
+2026-12-26, `s205-search-timing-note` from local master `33d2aafe`.
+[Brief](brief-205.md) and [checks](session-205-checklist.md).
+
+- `b06a4fb1` adds [Why ten seconds of silence can change a tracklist](publication/paper/search-timing.md)
+  to the research index, shared-passage note and methods. Table 1
+  illustrates 1272. The [audit](publication/paper/check.md#12-session-205-search-timing)
+  checks the paired counts, the unsuccessful prediction about refinement
+  and the difference between window winners and the exchange of four sets of lines.
+  The exchange stops before refinement. No field estimates or change
+  to the sixth draft, detector, defaults, stores, scores or release plans.
+- Two sequential read-only Sol high reviews. Before the content commit
+  we clarified the tail control, selection order and first-pass frame
+  alignment. The fresh review of that commit and its build found no
+  further issues. Some local source excerpts during work and review
+  included identifying text despite the filtering requirement. No private
+  inputs or individual evidence used. No new identifiers in the draft.
+- Against written aggregates, 1,337 number references and seven tests
+  passed. Offline check and build, five site unit tests and all 26 site
+  checks passed. Inspected both themes, 320 px and script-free output.
+  The retained build passed verification again after cleanup.
+- Primary `work/s205` (S) retains dist, screens-final, scripts and logs.
+  From the branch root set M, D and S as in the checklist, then run
+  `"$D/run-serial" "$S/recheck" audit`. Keep ACTIVE until integration.
+  Check the actual distribution separately before release. The public
+  recipe excludes these synthetic timing tests.
+- Integrated `e2f07d3c` on `33d2aafe` after both reviews. Rechecked
+  the paired counts, illustration, local links, 1,337 numerical
+  references, seven tests and retained inventory. See S/recheck-audit.log
+  and S/verify-audit.log. The source checks use written results.

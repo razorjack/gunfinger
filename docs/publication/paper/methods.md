@@ -68,6 +68,8 @@ The writer in `crates/gunfinger-eval/src/ladder_evidence.rs` reconstructs the fi
 
 <!-- src: adr-0001, adr-0008, adr-0029, 0850, 1031, 1072, scoring, design -->
 
+The first pass chooses between nearby lines for the same file within each window before linking windows. See [how a delay can change which lines survive](/research/search-timing/) <span class="draft-mark">Draft</span> even when the cue falls in the same part of each window.
+
 ### Which hits count?
 
 1. For each fit the writer saves a list if at least 40 hits lie within ±25 reference frames. Count only those within ±24. A hit’s ID is its position in that list. Identical coordinates can represent different entries. IDs have no meaning across fits.

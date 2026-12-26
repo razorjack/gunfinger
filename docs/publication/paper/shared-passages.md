@@ -34,6 +34,8 @@ We saw **100 changed answers**. On 47 queries the extra names disappeared. On 53
 <!-- derived: 47+53 = 100 -->
 <!-- derived: 4+24 = 28 -->
 
+What if we move the cue by a whole window so the boundaries cut it at the same places? On shorter cues [ten seconds of silence could even cost us the source](/research/search-timing/) <span class="draft-mark">Draft</span>.
+
 ### Can the boundaries predict every extra name?
 
 We thought a copy had to cross two boundaries on one grid. Another placement in the same study contradicted that prediction. In a 36-second recording the cue started at 3.008 s. With the copy last, the splice in each relative lined up with **15.008 s**, just past the boundary. The source played straight through. Yet six queries in two families produced nine wrong query-file pairs, the same nine with and without the source indexed.
