@@ -232,6 +232,12 @@ def check_tables(paper, engines, window):
     compare("Recount minus Search",
             re.findall(r"(?:Recount minus Search came to|The recall difference was) (\S+) points", paper),
             gaps)
+    recorded = source_path("1081").read_text()
+    intervals = re.findall(r"[−+]\d+\.\d+ (\[[−+]\d+\.\d+, [−+]\d+\.\d+\])", recorded)
+    compare("Registered recall intervals", len(intervals), 2)
+    compare("Recount minus Search intervals",
+            re.findall(r"The recall difference was \S+ points (\[[^\]]+\])", paper),
+            intervals)
 
     absolute = re.search(r"(\d+) heavy 15 s plays, L found (\d+), L\+S and L2r (\d+) each, (\d+) in union",
                          source_path("1111").read_text())

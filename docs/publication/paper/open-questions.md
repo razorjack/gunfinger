@@ -50,9 +50,9 @@ On the 1,400 random passages with the target indexed, the cost is clear at 10 se
 
 <!-- src: 0961, 0962, adr-0028 -->
 
-## Which apparent mistakes are different recordings?
+## How would the later listening change the frozen scores?
 
-Two files can carry different titles and contain the same recording. Two edits can also share a title. The reported counts include earlier judgements by ear and keep those labels fixed. Later targeted listening identified both missed copies and genuine version errors. Lack of a name link didn’t establish that a match happened by chance. How much would the error counts change if we applied the later judgements to the same results?
+Two files can carry different titles and contain the same recording. Two edits can also share a title. The reported counts include earlier judgements by ear and keep those labels fixed. Later targeted listening identified both missed copies and genuine version errors. Lack of a name link didn’t establish that a match happened by chance.
 
 For the [engine comparison](/research/comparing-fingerprints/) <span class="draft-mark">Draft</span>, the 58 blind listening questions combined deliberately chosen cases and a random sample. To interpret the answers, start with the strongest candidate classed as wrong for each query and identifier, even below the acceptance threshold. We grouped unresolved pairs across identifiers and kept each pair’s highest strength relative to its identifier’s threshold. A pair was eligible for the draw only if it reached at least a quarter of that threshold.
 

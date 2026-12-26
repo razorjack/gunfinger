@@ -118,6 +118,10 @@ const { id, caption, sources } = Astro.props;
   .rfig-series-overlapping-window .rfig-line {
     stroke-dasharray: 8 4 0.5 4;
   }
+  /* Let the counts scroll inside the card when the reader opens them. */
+  .rfig-values {
+    min-width: 0;
+  }
   .rfig-values summary {
     width: fit-content;
     color: var(--muted-foreground);

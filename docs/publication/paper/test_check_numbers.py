@@ -29,6 +29,8 @@ class Tables(unittest.TestCase):
 
     def test_mutations(self):
         for old, new in [("−0.55", "+0.55"), ("−0.21", "−0.55"), ("+0.57", "−0.57"),
+                         ("−0.96", "+0.96"), ("−0.16", "+0.16"),
+                         ("−0.71", "+0.71"), ("+0.28", "−0.28"),
                          ("20 between them", "19 between them"), ("19 of 936", "20 of 936"),
                          ("10 of 936", "19 of 936"), ("94 | 619", "94 | 622"), ("33 | 272", "33 | 366"),
                          ("First study | Extension", "Extension | First study"),

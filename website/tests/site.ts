@@ -297,6 +297,9 @@ const eachPage = async (browser: Browser): Promise<void> => {
           );
         }
         assert.equal(await page.locator("h1").count(), 1, `${where}: one h1`);
+        for (const summary of await page.locator(".rfig-values summary").all()) {
+          await summary.click();
+        }
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );

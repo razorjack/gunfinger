@@ -8,9 +8,9 @@
 - [x] Revise the paper, methods, guide, linked pages and claim checks.
   How far can the paired evidence support a generalisation?
 - [x] Review the science and proposed changes before committing content.
-- [ ] Check the locked build offline, browser and unit tests, links, draft
+- [x] Check the locked build offline, browser and unit tests, links, draft
   and privacy checks, rendered tables, screenshots and number audit.
-- [ ] Obtain independent final review, resolve findings, retest and record
+- [x] Obtain independent final review, resolve findings, retest and record
   the handoff. Inspect both diffs and verify verdict diffs are empty.
   Leave ACTIVE in place and sign off locally in primary work/s190.
 
@@ -60,3 +60,42 @@ run `"$S/web" npm run screenshots -- "$S/screens-narrow"` against a
 completed build. An initial capture overlapped a rebuild and logged
 missing resources for one state. Discard that render and keep the
 fresh run in `screens-narrow/` with `screenshots-narrow.log`.
+
+## Final site checks
+
+After `eab57fcd`, opening Figure 2’s data revealed a separate width
+problem. See `disclosures.log` and `disclosures-final.log`. Kept overflow
+within the table and added a regression check. Also clarified that the
+label restriction comes after fitting. Repeated the number and Python
+checks, `"$S/web" npm run check`, build and site tests (`"$S/final"`),
+then checked the output with `"$S/details-final"` from the root after
+the build. Logs use the suffix `-final.log`. The latter script runs the
+arithmetic and HTML checks, `boundaries.py`, `disclosures.mjs` and
+`capture.mjs`. External source links were compared locally with the base.
+No release, network request, test on real data or private suite.
+
+The full screenshot run produced 216 captures in `screens-narrow/`.
+After the figure fix recaptured all pages with
+`FIGURES=0 "$S/web" npm run screenshots -- "$S/screens-final"`.
+For final review use `screens-final/pages/`, `screens-narrow/figures/`
+and `details/` (184 focused captures at 320, 390 and 1,280 px in
+both themes). Run `python3 -IB "$S/verify-pages.py"` for counts,
+dimensions and logs. Inspect the figures, expanded values, article,
+mobile table edges, guide and recipe.
+
+From this checkout before integration, `"$S/verify"` repeats the number,
+link, rendering and log checks, using `website/dist` or the retained
+`$S/dist` if the build has been removed. See `verification.log`.
+Use the branch from this session for the comparison with the original
+base. It checks that the detector, scripts, records and input files
+are unchanged. The HTML checks use Beautiful Soup. The project tests
+and source checker do not depend on it.
+
+The second review led to four endpoint mutations and clarifications in
+the methods and questions. Repeated the Python checks, `"$S/test" final`,
+`"$S/details-final"` and the page screenshots. For the two changed
+sections run `"$S/web" node "$S/edits.mjs"` to reproduce the 12
+captures in `review-edits/`. See `edits.log`. The current `-final.log`
+files cover these changes. The guide figures did not change.
+A page recapture stopped after five images (exit 143). The complete
+repeat ended normally with all 48 pages and no browser errors.

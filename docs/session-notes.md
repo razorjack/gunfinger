@@ -41,6 +41,7 @@ Numbers can be missing and merges can arrive out of order.
 - [189](#session-189), 2026-12-26, explaining shifted confidence, `s189-explain-shifted`.
 - [188](#session-188), 2026-12-26, short blended plays, `s188-blend-diagnosis`.
 - [187](#session-187), 2026-12-26, two window studies, `s187-window-statistics`.
+- [190](#session-190), 2026-12-26, sixth website draft, `s190-sixth-draft`.
 
 ## Session 161
 
@@ -972,3 +973,40 @@ and [worked example](cli.md#explaining-a-short-play).
   232-file export and the matches against 184. Replayed all statistics
   from the retained evidence, checked all seven tables and repeated
   the 82 targeted tests. No new audio run during integration.
+
+## Session 190
+
+2026-12-26, `s190-sixth-draft` from local master `05f649bd`.
+[Brief](brief-190.md), [checks](session-190-checklist.md) and
+[publication audit](publication/paper/check.md#9-session-190-sixth-website-draft-and-methods).
+
+- The [sixth draft](publication/paper/draft.md) at `eab57fcd` follows a
+  single fit through two confidence decisions. The recount retained
+  94 of 96 gains from searching again, missed two and added six. On
+  5,616 new plays of the same recordings it retained 631 of 691,
+  missed 60 and added 29. Both registered retention intervals cross
+  90%. Each method found 19 of 936 short plays with long fades,
+  20 between them.
+- [Methods](publication/paper/methods.md) cover the hit selections,
+  uncertainty, controls and version errors. Updated the guide, findings,
+  questions and [engine comparison](publication/paper/engines.md).
+  The later listening conclusion concerns selected examples. We kept
+  all counts and the original scoring units. Check provenance separately
+  before using any later judgements quantitatively.
+- The [recipe](publication/unmixdb-window-test.md) keeps the original
+  route and adds the extended offline repeat from 1101. We checked
+  instructions against the source and recorded results. We ran no
+  searches and opened no private evidence or listening records.
+- Primary `work/s190` holds the local audit, logs and phone and desktop
+  captures. No changes to the detector, baselines, stores or audio.
+  The first independent review led to checks for signed differences
+  and absolute blend counts, clearer baselines and a narrower claim
+  for the selected stress test.
+- The second review confirmed the interpretation and exhibits. Added
+  checks on all four signed interval endpoints, specified the level
+  matching before the fades and made the remaining listening analysis
+  explicit. Both reviews used independent read-only Sol sessions at
+  high effort. See the [audit](publication/paper/check.md#second-review-of-the-sixth-draft).
+- Keep D1 and D21–22. Before release, check the actual distribution,
+  source terms and reduced tables. The personal page awaits the author.
+  Independent timings and versions in real mixes remain open.

@@ -65,7 +65,7 @@ Both recall differences stayed within the planned limits. **Both retention inter
 
 A new window can bring together two groups that each won before. Their timing errors may spread too far apart to count together. One group can lose entries even when the fit still passes.
 
-In a retrospective audit we went back to the first search for every gain from Search. We marked hits by the time of their first peak. Then we froze the **earlier winners** – hits that counted on the original grid and fell inside the labelled play. We tested the same fit after the shift. The search itself never saw the labels. A first peak inside the play can still belong to a pair that extends beyond it. The fit itself used the full query.
+In a retrospective audit we went back to the first search for every gain from Search. We marked hits by the time of their first peak. Then we froze the **earlier winners** – hits that counted on the original grid and fell inside the labelled play. We tested the same fit after the shift. The search itself never saw the labels. A first peak inside the play can still belong to a pair that extends beyond it. We applied the time restriction only after the search had fitted the alignment.
 
 **Table 2.** Each row counts recoveries out of 96 and 691. The last row compares what the unrestricted recount actually chose with the frozen set. Nine extension gains had no measured first fit and count as failures throughout.
 

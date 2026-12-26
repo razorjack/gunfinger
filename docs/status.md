@@ -395,3 +395,7 @@ recoveries with 631 of 691 on new renders of the same recordings.
 The [methods](publication/paper/methods.md) separate sufficient hits
 from identical selections. Both registered retention intervals cross
 90%. Keep the publication holds and the default rule.
+The [audit](publication/paper/check.md#9-session-190-sixth-website-draft-and-methods)
+covers both articles, the offline instructions and the companion
+pages. All 23 site checks passed. See the [handoff](session-notes.md#session-190).
+Verify the distribution separately before release.
