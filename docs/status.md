@@ -129,3 +129,15 @@ Integrated `11e2f1e4` locally. The two measured states agree with
 Moved sessions 162–199 and intervening decisions in recorded order.
 See the [checks and word counts](session-201-checklist.md) and
 [handoff](session-notes.md#session-201). Integrated `9c6a815d` after verification.
+
+## 2026-12-26, session 202, translating a cue by one window
+
+[Scope](brief-202.md) and [checks](session-202-checklist.md).
+[1250](experiments/1250-period-translation.md) tests whether the start
+of refinement accounts for changed counts in 1212. On 140 of 144
+partial query pairs A lost hits but stayed confident. Restoring frame
+phase on those fits recovered every winning hit. See [1251](experiments/1251-period-results.md),
+[copies](experiments/1252-period-copies.md) and [timing](experiments/1253-period-timing.md).
+Check first-pass assignment separately. No product or decision changes.
+Integrated `5c9cb5e3` locally. Replayed all 6,912 report comparisons
+and verified all 140 source hit losses and recoveries on fixed fits.
