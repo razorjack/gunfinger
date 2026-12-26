@@ -75,3 +75,37 @@ Linux x86-64. The final scratch build in S/build passed all three Rust
 tests including an unpaired gain and a lost endpoint. All 68 scoped
 tests passed without skips (S/tests2.log), including within-draw reuse.
 Repeated the synthetic matrix. No study scoring before registration.
+
+## Registered run
+
+S/REGISTERED contains `3ad52c2049cad879614df11e98abbeb5b26be1a1`.
+S/launch ran S/job and S/batch with the registered commands. The
+first run exited 0 (S/run.log), 21:06.27 on a shared machine,
+419,244 KiB reported peak RSS (S/resources.log). No deviations.
+The probe and scratch diff digests matched before and after the job.
+The original 184 control, study and summaries stayed read-only.
+
+S/run holds folds.json and the historical plan and traces, then
+0, 1 and 2 with 624 generated queries each, plans and traces. Temporary
+WAVs removed after each batch. The registered summary.json SHA-256 is
+`8b3828be29554ba0ad1054b0926f81cdbdf56c4febca374a023a204f99070250`.
+S/verify.log confirms the independent paired recount. S/detail.py
+and S/detail.log give the descriptive check of gains and remaining
+misses from the same saved detections. No new searches.
+
+## Final verification
+
+A fresh independent Sol high review confirmed the isolation of gain,
+the paired interval, the ten additional credits on five targets and
+the split between window and hit shortfalls. No blockers. Replaying
+the scorer from the saved evidence reproduced summary.json byte for
+byte. S/check_tables.py caught two rows where the draft used shared
+matches as the ordinary total. Corrected both totals and verified
+all six analysis tables and the result table. The decision, gains,
+losses and intervals were unchanged.
+
+S/tests-final.log records the repeat of all 68 scoped tests with no
+skips. All three Rust fixtures, rustfmt, links, note lengths and both
+empty verdict diffs passed again. Removed the Cargo build directories,
+generated source copies, intermediate binaries and duplicate recount.
+Retained the registered probe, its diff, plans, traces and checks.

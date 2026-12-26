@@ -394,3 +394,8 @@ second pass alone on generated 15 s plays. Check endpoint recovery
 and paired long-fade credit, with cut and omitted controls.
 [Protocol](research/2026-12-26-refinement-protocol.md) and
 [commands](session-191-checklist.md).
+At `3ad52c20`, [1141](experiments/1141-refinement-results.md) gained
+ten of 936 mixed plays on five targets without losing credit.
+[Analysis](research/2026-12-26-refinement-gain.md) and
+[handoff](session-notes.md#session-191). Seek separate authorisation
+for an independent related-version test. Leave the product unchanged.

@@ -11,3 +11,8 @@ permitted development archives from 176 (044, 222, 281), read-only.
 Offline research helpers and synthetic tests only. No product edits,
 set scans, private data, validation, publication or change of decisions.
 [Checks and recovery](session-191-checklist.md).
+
+[1140](experiments/1140-refinement-gain.md) froze the comparison.
+[1141](experiments/1141-refinement-results.md) met the development
+criteria. The ten additional mixed plays came from five targets.
+The risk of newly naming a related version remains open.
