@@ -280,3 +280,13 @@ complete. See the [handoff](session-notes.md#session-209) for evidence.
 Integrated `7ea784d4` locally. Scoring reproduced byte for byte.
 A separate count confirmed the same confident files in all 19,392
 paired searches and the largest default endpoint change of 1.86 s.
+
+## 2026-12-26, session 210, first-pass window assignment
+
+[Scope](brief-210.md) and [checks](session-210-checklist.md).
+The parent reproduced all six small reports apart from timing.
+[1320](experiments/1320-anchor-start.md) confirms the seven NAS sweep
+errors. Stop NAS scans. After independent method review,
+63 release search tests and the full suite passed with five optional
+Python skips. [1321](experiments/1321-anchor-correction.md) registers
+the patch. Compare it with the parent and both frozen sweeps.
