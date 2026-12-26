@@ -1,0 +1,98 @@
+# Session 207 checks
+
+- [x] Clean branch at the [brief](brief-207.md) base. Latest note 1286.
+  Read filtered startup and assigned methods. Keep primary work/s207
+  (S) and ACTIVE through integration. Initial space.py checks passed
+  50 GiB on S and checkout, 319 GiB available. Use umask 077, affinity
+  0–11 verified, at most 12 cores total, 16 GiB RAM and 20 GiB extra
+  storage with 30 GiB headroom. Offline fabricated tests only.
+- [x] Verify reconstruction on fixtures. Review independently before
+  registration. Record the full commit in S/REGISTERED.
+- [ ] Verify 1280 provenance and reproduce the score. Match new files
+  by query on omission. Check all partial placements and controls.
+- [ ] Report third windows, exact four-hit patterns and collateral losses.
+  Independent final review, retest, replay, sign off.
+
+## Protocol
+
+[1290](experiments/1290-splice-evidence.md) follows the
+[1220 method](research/2026-12-26-boundary-hits.md#coordinates).
+Use the retained 1280 release evidence. No signal generation.
+Verify the fixed checksum list, registration, source reconstruction,
+archived binary and patch pins, logs, 1260 provenance, input selection,
+1150 settings and outcomes. Compare the saved catalogue names, stats
+and revisions, query paths, hashes, raw lines, selection, chain IDs,
+fits and controls. Require exact baseline replay against retained 1260
+reports and traces under the [1280 checks](session-206-checklist.md#design-and-scoring).
+Reproduce the full 1280 result byte for byte including nonpartial
+controls. Stop if any wrong addition differs by family, side, join,
+onset, placement or file on omission within rule and phase.
+
+For the 15 s cues A starts at 33 s (unique first) or 54 s (unique
+last). The cue onset in query samples is 16000 or 55936 plus 0
+or 64 plus 0 or 80000. The 12 s shared interval starts 24000 or
+zero samples later. Its internal boundary with the unique part is
+onset plus 24000 or 96000 respectively. Use this same time on A,
+which plays continuously across it. No estimate from segment edges.
+Retain the actual analysis span, clipped to 33 s, and fitted speed.
+Undo the frame scale and check interpolation in 1/64 steps. A central
+frame crosses only for start < boundary < exclusive end.
+
+Check all reported segments including grouped files. Keep every
+posting entry. Verify both query point indices and coordinates, frame
+support, residuals, winning IDs where logged, counts and segment
+levels. Assign interpolated query frames to 625-frame windows with
+offset zero or 312.5. Retain the first longest run within two frames
+inclusive, at least three hits. Cross-check two traversal orders.
+Drop every crossing anchor entry in the fit, then repeat selection
+including previously losing runs. Targets are descriptive only.
+An internal pair has both central frames wholly within the copy.
+The window towards the unique part is the earliest qualifying window
+for unique first and the latest for unique last. Check the four
+distinct pair combinations independently of the necessity test.
+
+Each grid needs at least 240 hits and three windows on one segment.
+Default uses the first alone. Shifted allows either. Count losses per
+previously passing grid by failed minimum or both, and per file only
+if no reported segment passes on any applicable grid. Preserve mixed
+reasons and any alternative passes. Compare both selections for every
+previously confident file. Count expanded query-file pairs, reports,
+cue pairs ignoring placement and families separately. Match repeated
+arms and commands by the full key and compare phases by the same
+design coordinates. No pooling. Compare all A gains, the A-only subset,
+A on the affected queries and previously confident A, B and C.
+
+## Commands
+
+From the checkout root let M be the primary checkout, D its
+work/day-2026-12-26 and S its work/s207. Run each block inside
+`"$D/run-207" bash` with umask 077. Keep S/timed for unique logs
+with EXIT and /usr/bin/time -v resources, S/tests for fabricated
+fixtures and S/replay.py for the scoped replacement of the 16-worker
+pool in compatible_evidence.verify with ten workers. The subsequent
+recount uses eight. Sequential, no builds or detached jobs planned.
+The helpers live outside scripts/analysis to preserve the original
+registration check over that whole directory.
+
+```sh
+set -euC
+"$S/timed" fixtures "$S/tests"
+# After independent review and registration commit only
+git rev-parse HEAD >"$S/REGISTERED"
+python3 -IB scripts/analysis/space.py 50 "$S"
+"$S/timed" score python3 -IB "$S/replay.py" result.json
+"$S/timed" tables python3 -IB scripts/splice/tables.py "$S/result.json"
+```
+
+S/tests.log passed ten new fixtures. S/fixtures.log also includes
+the targeted 1220 and 1280 suites. Keep all records under S.
+
+## First review
+
+Independent read-only Sol high review prompted three changes before
+registration. Require exactly three qualifying windows in the motif
+table and count files satisfying it on every passing grid and segment.
+Report before and after support by window and pair the losses with
+A and across catalogues. Recheck the manifest digest from the pinned
+list at the point of use. S/reviewed.log passed 32 fabricated tests,
+including the four-window counterexample. No study outcomes inspected.

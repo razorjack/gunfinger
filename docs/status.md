@@ -216,3 +216,11 @@ Both reviews, the public repeat and post-cleanup replay passed.
 See the [handoff](session-notes.md#session-206) for retained evidence.
 Integrated `9f6523b5` locally. The replay confirmed all seven new
 wrong names on the same queries with and without the source.
+
+## 2026-12-26, session 207, crossing frames on short cues
+
+[Scope](brief-207.md) and [checks](session-207-checklist.md).
+[1290](experiments/1290-splice-evidence.md) tests the four-hit pattern
+from 1221 against the new errors and correct recoveries in 1280.
+Verify the retained score before recounting on the same fits.
+Independent review and 32 offline fixtures passed before registration.
