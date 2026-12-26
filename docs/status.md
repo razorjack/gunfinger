@@ -386,3 +386,9 @@ found 619 sufficient subsets and 272 exact selections in 691 extension
 rescues. Preserve 1080's unresolved result for the next draft.
 Integrated `5dc8ea54` locally. The saved evidence reproduced every
 statistic and all seven tables.
+
+## 2026-12-26, session 192, controlled shared passages
+
+[1150](experiments/1150-shared-signals.md) registers paired default
+and shifted searches on synthetic signals. [Commands and checks](session-192-checklist.md).
+Keep the second seed range unused. Both validation panels remain closed.
