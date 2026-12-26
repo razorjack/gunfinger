@@ -46,6 +46,7 @@ Numbers can be missing and merges can arrive out of order.
 - [191](#session-191), 2026-12-26, gain in refinement, `s191-refinement-gain`.
 - [193](#session-193), 2026-12-26, listening and historical scores, `s193-listening-audit`.
 - [194](#session-194), 2026-12-26, spectral verification, `s194-spectral-verification`.
+- [195](#session-195), 2026-12-26, refinement gain on shared passages, `s195-gain-shared-passages`.
 
 ## Session 161
 
@@ -1157,3 +1158,35 @@ and [worked example](cli.md#explaining-a-short-play).
   pilot ledger reproduced byte for byte. Repeated the 12 tests
   and checked all 70 catalogue and rule combinations. The tie
   occurred on the same query with the original and the 15 s copy.
+
+## Session 195
+
+2026-12-26, `s195-gain-shared-passages` from local master `6a3bb645`.
+[Scope](brief-195.md), [checks](session-195-checklist.md),
+[protocol](research/2026-12-26-gain-passages.md) and
+[results](research/2026-12-26-gain-passage-results.md).
+
+- Before [1180](experiments/1180-gain-passages.md), independent
+  Sol high review prompted input link checks, complete overlap
+  comparisons and event-specific attribution. Public fixtures,
+  three original probe tests and 14 study tests passed.
+- Registered `da7bd3f0`. One run, all 5,280 exposures. Both native
+  grids and the first-search recount matched. All historical L and
+  B comparisons passed. No change to either calibration index's
+  confident files under any rule. On the pilot the only new clean
+  blend under B and L+S also led to a new co-report and substitution
+  on the full copy. L gained nothing. [1181](experiments/1181-gain-passage-results.md)
+  fails. Stop this replacement. No test on natural relatives.
+- Keep primary work/s195/ACTIVE for audit, REGISTERED, pinned,
+  run.log (EXIT=0), run.time, score.time, build195 probe and diff,
+  run traces and frozen digests, result.json and verification scripts.
+  Independent recount and byte replay passed. No product, shared
+  store, decision, release or validation change.
+- Final independent Sol high review confirmed the stop. Clarified
+  which two challenges used partial copies. Repeated all study
+  checks and byte replay after cleanup. Keep ACTIVE for integration.
+- Integrated `960ba542` on `6a3bb645`. Verified both reviews, the
+  pinned probe and all 78 trace digests. Repeated 14 study tests,
+  three probe tests, 1,184 recount checks and the five table checks.
+  The score matched byte for byte. All changed pilot decisions
+  came from one query across different catalogues.

@@ -461,3 +461,18 @@ branch. See [checks](session-194-checklist.md) and the
 [handoff](session-notes.md#session-194).
 Integrated `e38562b3` locally. Replaying all 2,400 exposures confirmed
 the tie and the failed development screen. No change to detection.
+
+## 2026-12-26, session 195, gain on shared passages
+
+[1180](experiments/1180-gain-passages.md) tests the fixed 1140
+replacement on 1150 calibration and the existing 1173 pilot.
+Both native searches and the recount passed the replay checks.
+[Protocol](research/2026-12-26-gain-passages.md) and
+[checks](session-195-checklist.md).
+[1181](experiments/1181-gain-passage-results.md) found no change in
+confident files on 576 partial cues per index. The shifted rule and
+the two-search comparator each gained one clean heavy blend but
+also named a full copy on the same query.
+Stop this replacement. See the [handoff](session-notes.md#session-195).
+Integrated `960ba542` locally. The saved traces reproduced the
+registered decision and all five tables. No change to detection.
