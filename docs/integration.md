@@ -71,3 +71,19 @@ keep both dated entries even if their order differs from their numbers.
   for incoming links, quoted headings and script references, update
   live callers and leave a pointer at any cited old anchor. Verify
   each moved section and index row exactly once and test the links.
+
+For a contiguous batch like sessions 162–199, replay the comparison
+from the repository root at the rotation, before further edits to the
+live summaries.
+
+```sh
+python3 -B docs/history/check-rotation.py 16f81b3c5a0097d2eb08c60803ac9eacece437aa 162 199
+```
+
+Use the pre-move commit and inclusive session numbers. The check expects
+the same two archive names with the new range, simple inline links,
+comma-separated dated headings and a later live record. It compares
+the moved text in file order, including intervening decisions, and
+checks the range links and old anchor names. Check incoming references,
+rendered links and the records left live separately. See the
+[rotation checklist](session-201-checklist.md).
