@@ -386,3 +386,16 @@ found 619 sufficient subsets and 272 exact selections in 691 extension
 rescues. Preserve 1080's unresolved result for the next draft.
 Integrated `5dc8ea54` locally. The saved evidence reproduced every
 statistic and all seven tables.
+
+## 2026-12-26, session 192, controlled shared passages
+
+[1150](experiments/1150-shared-signals.md) registers paired default
+and shifted searches on synthetic signals. [Commands and checks](session-192-checklist.md).
+Keep the second seed range unused. Both validation panels remain closed.
+On 576 partial cues in 24 synthetic families, shifted identified the
+source on 105 more queries and added 202 wrong query-file pairs per index
+([1151](experiments/1151-shared-signal-results.md)). See the [analysis](research/2026-12-26-shared-signals.md)
+and [handoff](session-notes.md#session-192). Seek independent real
+passages separately. D1 and D7 stand.
+Integrated `692e6a0b` locally. Replaying all 5,760 saved reports
+confirmed 104 newly affected partial queries per index.
