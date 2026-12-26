@@ -54,6 +54,7 @@ Numbers can be missing and merges can arrive out of order.
   [Sessions 162–199, December 20–26](history/session-notes-162-199.md#index)
 - [200](#session-200), 2026-12-26, shared-passage figure, `s200-shared-passage-figure`.
 - [201](#session-201), 2026-12-26, session archives, `s201-session-archives`
+- [202](#session-202), 2026-12-26, full-period translation, `s202-period-translation`.
 
 ## Session 161
 
@@ -106,3 +107,30 @@ Only documentation changed. No builds, data runs, decisions or changes
 to pending work. Integrated `9c6a815d` on `16f81b3c` after verifying both reviews.
 Repeated both archive checks, including the 397 moved links, all 78
 rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
+
+## Session 202
+
+2026-12-26, `s202-period-translation` from local master `1e5019fb`.
+[Brief](brief-202.md) and [checks and commands](session-202-checklist.md).
+
+- Before [1250](experiments/1250-period-translation.md) at `664afb30`,
+  independent read-only Sol high review caught the shadowed report
+  comparison and required checking phase separately from totals.
+  Public fixtures and all 46 targeted tests passed.
+- One instrumented release run on groups 4 and 5. All reports
+  and historical comparisons matched. [1251](experiments/1251-period-results.md)
+  found that restoring refinement frame phase restored A's lost
+  hits on every affected pair. [1252](experiments/1252-period-copies.md)
+  distinguishes missing chains and changed fits on B and C.
+  No confident file changed. See [1253](experiments/1253-period-timing.md)
+  for a separate first-pass window assignment check to pursue.
+- Keep primary work/s202/ACTIVE through integration, REGISTERED,
+  run with reports and cli.log traces, src and probe.diff, result.json,
+  pinned, results.sha256, checks and logs. No changes to the product,
+  shared stores, baselines, earlier results, D1, D7 or the reserve.
+- A fresh read-only Sol high review prompted the before and after
+  winner counts on different alignments and a check of agreement
+  within each translated window. See S/windows.log. The registered
+  scorer compares winner identities across each grid as a whole.
+- After cleanup the 46 tests, scorer replay, independent recount
+  and margin checks passed. Retain the 949 MiB audit directory.

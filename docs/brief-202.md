@@ -12,3 +12,10 @@ tracked methods, public fixtures and isolated synthetic tests. Keep all
 observations local. No new conditions, recordings, reserve, tuning,
 field inference, rule, product or decision changes. See the
 [checks](session-202-checklist.md) for staging and recovery.
+
+[1250](experiments/1250-period-translation.md) predicted recovery
+when the refinement frames align again. [1251](experiments/1251-period-results.md)
+confirmed it on A. [1252](experiments/1252-period-copies.md) separates
+the copies' missing chains and changed alignments. Check the separate
+[window assignment issue](experiments/1253-period-timing.md) before
+attributing any effect to it.

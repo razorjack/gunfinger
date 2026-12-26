@@ -134,5 +134,8 @@ See the [checks and word counts](session-201-checklist.md) and
 
 [Scope](brief-202.md) and [checks](session-202-checklist.md).
 [1250](experiments/1250-period-translation.md) tests whether the start
-of refinement accounts for changed counts in 1212. The public fixtures,
-46 synthetic tests and protocol review passed. Next, verify the replay.
+of refinement accounts for changed counts in 1212. On 140 of 144
+partial query pairs A lost hits but stayed confident. Restoring frame
+phase on those fits recovered every winning hit. See [1251](experiments/1251-period-results.md),
+[copies](experiments/1252-period-copies.md) and [timing](experiments/1253-period-timing.md).
+Check first-pass assignment separately. No product or decision changes.

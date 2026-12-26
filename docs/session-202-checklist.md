@@ -7,8 +7,8 @@
   up to 16 workers total, umask 077. Limit 24 GiB RAM and 60 GiB
   additional storage with 30 GiB headroom. All scratch under S.
 - [x] Verify public fixtures, synthetic tests and release probes.
-- [ ] Review, register, freeze and check the numbered observations.
-- [ ] Score, review, clean regenerable outputs and verify replay.
+- [x] Review, register, freeze and check the numbered observations.
+- [x] Score, review, clean regenerable outputs and verify replay.
 
 ## Comparisons
 
@@ -54,7 +54,9 @@ placements. On singles also count common winners with multiplicity
 by both peaks' frame bounds, interpolated sample times and bin bits,
 pair hash and reference posting frame. The index omits reference
 target identity. Compare the full nearby collection before selection
-and check per-window winners. Separate changed alignments, equivalent
+and verify the winners per window within each observation. Across
+placements the scorer compares counts by translated window and
+winner identities over the whole grid. Separate changed alignments, equivalent
 alignments with changed phase and equivalent alignments with unchanged
 phase. The controlled replay extends the left edge by less than one
 hop. It can change context there. It cannot measure a new report.
@@ -144,3 +146,59 @@ and removed the link and empty work afterwards. No private suite.
 After committing write the full registration ID alone to S/REGISTERED.
 Use S/timed search with S/run, then S/timed score using the evidence
 digest from search.log. Check exit lines before continuing.
+
+## Observation
+
+S/REGISTERED contains `664afb30d75d346ce60439a1051835bf671cc376`.
+S/search.log ended EXIT=0 (6:07.67, maximum RSS 64,828 KiB).
+S/score.log ended EXIT=0 (1:03.43, 165,016 KiB). Figures are per
+command, not sums across workers. All 96 groups and 660 summary
+cells passed. S/recount.py checked 936 aggregates from the reports
+(S/recount.log, EXIT=0). S/results.sha256 records the digests of
+run/inputs.json, run/frozen.json and result.json respectively.
+
+```text
+bc1e64c62fa17b9c30bb7f4fd5efc04ebc480e81f7bbf89824fdb2b4bb525dae
+ae263f1383ee87baec08c5d20ba248dbdbf0b6389e79b1685fc3359103103bda
+cabb4af9b5d221a40801fe0d4bf0075d3712c2aedb62e2e31c026853ee9530d6
+```
+
+S/detail.log stopped printing the aggregate breakdown because zero
+events have no family key. Read an absent family count as zero in
+the display helper only. Keep the score unchanged.
+
+S/detail2.log and S/summary.log checked the rule comparisons, file
+breakdowns and confident files. S/verify-trace.log and S/margins.log
+independently checked A's original counts, phase, count recovery by
+window and the missing chains from cli.log, including silence beyond
+the peak neighbourhoods. S/replay.log reproduced the score byte for
+byte. All ended EXIT=0. Keep these private checks for audit.
+
+```sh
+for check in recount detail2 summary verify_trace margins; do
+    python3 -IB "$S/$check.py"
+done
+```
+
+## Final verification
+
+The second independent read-only Sol high review supported the
+source result. We clarified the changes in winning hits on different
+alignments and the scope of the registered grid comparison. A separate
+audit on the same frozen traces compares winner identities and
+multiplicities within corresponding windows for both measurements.
+Run `python3 -IB "$S/windows.py"` at the checkout root. Across 2,487
+paired grid comparisons, including repeated commands and controls,
+every agreement over the grid also held in each translated window
+(S/windows.log, EXIT=0). This check does not change the score.
+
+S/cleanup.log records removal of 2,400 verified inputs, 192 scratch
+stores, 55 temporary fixture directories and the build. Retain the
+numbered reports and traces, both source diffs, audit scripts, pins,
+results and logs in S. Leave ACTIVE for integration.
+
+S/tests-final.log passed 46 tests after cleanup. S/after-cleanup.log
+reproduced result.json byte for byte. S/final.log repeated the digests,
+936 aggregate checks, grid comparisons and margin checks. All three
+ended EXIT=0. S occupies 949 MiB. Both working and staged diffs of
+both protected files were empty before each commit.
