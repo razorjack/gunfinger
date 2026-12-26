@@ -79,7 +79,7 @@ class Listening(unittest.TestCase):
 
     def test_selection_as_text(self):
         source = "L='a'\nCANDIDATES=[('1',L+'b','c'),('2','x','y')]\nraise Exception()"
-        audit.selection(source, '1\topen\n2\tdropped', "WHY=[('b','c','fixture')]",
+        audit.selection(source, '1\topen\n2\tdropped', "obj.attribute=True\nWHY=[('b','c','fixture')]",
                         [dict(files=['ab', 'c'])])
 
     def test_multiple_sources_do_not_identify_a_query(self):

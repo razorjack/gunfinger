@@ -437,3 +437,5 @@ paired intervals and all seven tables. Both validation panels remain closed.
 [1160](experiments/1160-listening-protocol.md) specifies the retrospective
 checks on the two completed packs and four saved summaries. Preserve
 the original scores. See [commands and access deviation](session-193-checklist.md).
+[1161](experiments/1161-listening-reader.md) corrects a producer text
+reader before the first score read. The protocol is unchanged.

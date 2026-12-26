@@ -139,7 +139,7 @@ def selection(source, coverage, maker, rows):
         return ast.literal_eval(node)
 
     for node in ast.parse(source).body:
-        if isinstance(node, ast.Assign):
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
             name = node.targets[0].id
             if name in ('L', 'Y', 'S', 'P1', 'P2', 'P3'):
                 strings[name] = literal(node.value)
@@ -153,7 +153,8 @@ def selection(source, coverage, maker, rows):
             kept.append([a, b])
     check(kept == [q['files'] for q in rows], 'pack selection')
     why = next(n.value for n in ast.parse(maker).body
-               if isinstance(n, ast.Assign) and n.targets[0].id == 'WHY')
+               if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)
+               and n.targets[0].id == 'WHY')
     for (a, b), item in zip(kept, why.elts, strict=True):
         check(literal(item.elts[0]) in a and literal(item.elts[1]) in b, 'producer order')
 
