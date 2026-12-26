@@ -190,7 +190,10 @@ statistics wait for D7.
   is a separate website draft.
   The [one-command repeat](publication/unmixdb-window-test.md) reproduced
   the public window results offline (1062) and in a
-  [reduced test tree](session-notes.md#session-186). Repeat the
+  [reduced test tree](session-notes.md#session-186). The
+  [extended repeat](research/2026-12-26-repeat-mixing.md) also matched
+  1081. Use the [paired audit](research/2026-12-26-window-statistics.md)
+  for hit identity and uncertainty in the next draft. Repeat the
   [fixture checks](evaluation.md#a-first-check) and the study on the
   proposed distribution before release.
   Seek independent shared passages, real short plays timed by ear and

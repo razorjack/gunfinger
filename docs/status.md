@@ -375,3 +375,14 @@ and [handoff](session-notes.md#session-188). Test whether more faded
 peaks survive refinement without promoting related versions.
 Integrated `5a95a4d6` locally. The saved traces reproduced both paired
 intervals and all six tables. The confidence rule is unchanged.
+
+## 2026-12-26, session 187, auditing the window studies
+
+[1100](experiments/1100-window-audit.md) registers a retrospective
+check of both public window studies. [Scope](brief-187.md) and
+[offline command](session-187-checklist.md). The [repeat](experiments/1101-window-audit-results.md)
+matched both studies from reduced sources. The [paired audit](research/2026-12-26-window-statistics.md)
+found 619 sufficient subsets and 272 exact selections in 691 extension
+rescues. Preserve 1080's unresolved result for the next draft.
+Integrated `5dc8ea54` locally. The saved evidence reproduced every
+statistic and all seven tables.
