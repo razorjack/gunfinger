@@ -12,3 +12,7 @@ Verify inputs and native outcomes. Keep blind traces in primary
 work/s195. No other draws, reserved or private material, listening,
 set scans, product edits, verifier, publication or adoption.
 [Plan and checks](session-195-checklist.md).
+
+[1180](experiments/1180-gain-passages.md) froze the comparison.
+[1181](experiments/1181-gain-passage-results.md) failed. Stop this
+replacement. Real relatives remain untested.

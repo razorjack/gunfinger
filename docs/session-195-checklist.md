@@ -63,3 +63,32 @@ to the scored event. Added three regression tests. S/build195.log and
 S/test.log record the optimised build, rustfmt and 14 passing tests
 including a blind search on generated noise, no skips. The first
 unit-only runs omitted the release case until the probe was built.
+
+## Registered run
+
+S/REGISTERED contains `da7bd3f03b0762db980eb18e88427e00a4b1f559`.
+S/launch ran S/job, gf195-paired-a, S/run.log EXIT=0. All 78
+catalogues verified. S/run.time reports 17:50.90 wall, 15,038.61 s
+user, 274.43 s system and peak RSS 102,892 KiB. S/score.time reports
+2.16 s wall and 56,780 KiB. Indicative. The search froze the traces
+before scoring. No repairs, exclusions or retries.
+
+S/result.json SHA-256
+`c3b212f5fea0dc2cfb8b473f8311e2cba9e60d332730e408948e49646d54a41f`.
+S/recount.py checked the 78 digests and independently recomputed
+1,184 counts across 54 groups. S/detail.py and S/diagnose.py verify
+the breakdowns and that the pilot transitions all involved the same
+query. A separate score replay matched byte for byte. See
+[1181](experiments/1181-gain-passage-results.md).
+
+## Final verification
+
+A fresh independent Sol high review verified all 78 trace digests
+and recomputed 3,432 aggregate counts. No blockers. Clarified that
+the partial-copy comparisons were the 1150 cues and 1173 pilot.
+S/final.log and S/after-cleanup.log ended EXIT=0. Rustfmt, three
+original probe tests, 14 study tests, 1,184 recount checks, five
+tables and byte replay passed again after removing the generated
+WAVs, build caches and intermediate source copies. S/links.py
+checked links and note lengths. Both verdict files have empty
+working and staged diffs. Keep S/ACTIVE until integration.
