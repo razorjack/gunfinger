@@ -83,3 +83,31 @@ Preserved S/pilot, S/traces.sha256 and both logs. All nine study
 fixtures passed including the new synthetic matrix (S/test3.log).
 Check S/pinned and S/traces.sha256 before and after the last scoring
 command above. No second batch.
+
+## Results and checks
+
+At `04eca655` scoring alone exited 0 (S/score.log, 1.10 s wall,
+48,408 KiB reported peak RSS). Both digest checks passed.
+S/pilot/result.json SHA-256
+`97b142d3e37505d7cc2244763797286d4dad816166b0c0a3ad3fbb7d934d0d0e`.
+S/recount.py pilot independently verified scores, cuts and 70
+arm/rule summaries (verify-pilot.log). S/verify.py checked the actual
+index links and digests, exposed copy count and same-query tie
+(audit.log). S/summary.py and S/detail.py give the aggregate breakdown.
+Both scoring commands reproduced the result files and pilot ledger
+byte for byte under S/replay from saved evidence (replay-reach.log
+and replay-pilot.log). [1173](experiments/1173-spectral-results.md)
+ends the study. No fallback or further draw.
+
+## Final verification
+
+The fresh independent Sol high review confirmed the stop, the
+partial-copy exposure and the scoring repair. Clarified that input
+counts refer to files. Recording independence remains unverified.
+Rustfmt and the three Rust and nine Python study tests passed again
+(S/final-rust.log and S/final-python.log, exit 0). S/links.py checked
+new links and note lengths. Both protected files have empty staged
+and working diffs. Removed the Cargo build directories, temporary test
+fixtures, instrumented source copy and intermediate library. Retained
+the executable, patch, manifests, audio and traces for local audit.
+No jobs or reviews remain. Keep ACTIVE for the integration audit.

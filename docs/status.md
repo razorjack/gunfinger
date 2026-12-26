@@ -452,9 +452,10 @@ now selects numbered notes explicitly to avoid the closed ledger.
 
 ## 2026-12-26, session 194, spectral verification
 
-[1170](experiments/1170-spectral-protocol.md) specifies an independent
-replay of the 936 difficult placements and a conditional development
-screen for fixed-map power contrast. [Checks](session-194-checklist.md).
-[1171](experiments/1171-spectral-reach.md) reproduced 385 reachable
-placements. The blind batch completed. [1172](experiments/1172-spectral-counter.md)
-repairs a counter before scoring the saved traces.
+[1170](experiments/1170-spectral-protocol.md) and
+[1171](experiments/1171-spectral-reach.md) verified 385 reachable
+placements in 936 old blends. After a [counter repair](experiments/1172-spectral-counter.md),
+[1173](experiments/1173-spectral-results.md) found no additional clean
+plays in 240. The highest contrast tied a synthetic copy. Stop this
+branch. See [checks](session-194-checklist.md) and the
+[handoff](session-notes.md#session-194).

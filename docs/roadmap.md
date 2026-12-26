@@ -141,10 +141,11 @@ statistics wait for D7.
   change requires the shared development halves. Containment, session 21's
   frozen exploratory rule and another verifier need independent real mixes
   with checked versions (0091, 0116, 0133–0135, 0294).
-- **Evidence beyond exact pair hashes.** Next test denser query peaks around
-  candidates in the verifier without changing references. Measure EQ, blends,
-  accidental agreement, weak copies and CPU together (0054–0059, 0149,
-  0206–0208).
+- **Evidence beyond exact pair hashes.** Fixed-map contrast added no
+  clean plays in 240 at zero additional errors against synthetic copies
+  ([1173](experiments/1173-spectral-results.md)). Stop this verifier.
+  Include related-version controls in any separate proposal for
+  testing denser query peaks (0054–0059, 0149, 0206–0208).
 - **Longer hashes.** Defer ladder triplets until profiling shows lookups
   dominate. A companion selector needs grouping to dominate (0014, matching
   proposals).
