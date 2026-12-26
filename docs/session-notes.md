@@ -39,6 +39,7 @@ Numbers can be missing and merges can arrive out of order.
 - [186](#session-186), 2026-12-25, testing with public inputs, `s186-public-tests`.
 - [184](#session-184), 2026-12-25, longer blends, `s184-mixing-conditions`.
 - [189](#session-189), 2026-12-26, explaining shifted confidence, `s189-explain-shifted`.
+- [188](#session-188), 2026-12-26, short blended plays, `s188-blend-diagnosis`.
 
 ## Session 161
 
@@ -901,3 +902,36 @@ and [worked example](cli.md#explaining-a-short-play).
   and the fixture run. All six diagnostic unit tests and both end-to-end
   checks passed on a fresh offline build. The three synthetic transcripts,
   help, manual and five completion scripts matched the reviewed versions.
+
+## Session 188
+
+2026-12-26, `s188-blend-diagnosis` from local master `031569aa`.
+[Scope](brief-188.md), [checks](session-188-checklist.md),
+[registration](experiments/1110-blend-diagnosis.md) at `d0956597`,
+[result](experiments/1111-blend-results.md) and
+[analysis](research/2026-12-26-blend-diagnosis.md).
+
+- Before registration, independent Sol high review prompted checking
+  refined peak order, native overlap credit, compatibility of counted
+  fits, additional placement witnesses and sensitivity to the edges.
+  One Rust fixture and 68 scoped Python tests passed.
+- Both 1081 scores reproduced. The 916 misses include 661 with
+  compatible fits. Removing the overlap recovered fewer plays than
+  undoing the ramps in isolation. Keep the 240 and three-window rule.
+- The final independent Sol high review confirmed both primary
+  comparisons. Added the context sensitivity ranges, separate time-scale
+  errors by fit selection and the overlap of the two placement checks.
+  Verified all six tables and repeated the scoped tests.
+- In primary work/s188 keep REGISTERED, run.log (EXIT=0), resources.log,
+  run/{0,1,2} with designs and traces, run/diagnosis.json, run/tables.json
+  and verification logs. The 184 development inputs stayed read-only.
+  Removed temporary audio. No set scans or validation. Shared stores,
+  baselines, detection, publication holds and decisions are unchanged.
+- A separate registration could test the absolute peak floor during
+  refinement. Require a gain in actual mixtures with no new wrong names.
+  Related versions and the sweep restriction still apply.
+- Integrated `5a95a4d6` on `6cd2ae7e`. Rechecked both reviews, the
+  Rust fixture and 68 Python tests. Replaying all three batches from
+  saved traces reproduced both JSON outputs byte for byte. A separate
+  recount matched both paired intervals. The raw counts or time span
+  ruled out every window placement on 795 of the 916 true-map vectors.

@@ -360,3 +360,18 @@ confirmed the fitted comparison. See the [handoff](session-notes.md#session-189)
 for the scope of excerpt and playback comparisons. D1 remains open.
 Integrated `46ad6ded` locally. A fresh offline build reproduced the
 three synthetic examples and the matching segment in the JSON report.
+
+## 2026-12-26, session 188, evidence in short blends
+
+[1110](experiments/1110-blend-diagnosis.md) registers paired controls
+for the 916 heavy 15 s misses in 1081. Compare removal of competing
+music to supplying the true alignment and to undoing the ramps.
+See the [protocol](research/2026-12-26-blend-protocol.md) and
+[checks](session-188-checklist.md).
+At `d0956597`, [1111](experiments/1111-blend-results.md) contradicts
+the hypothesis. Removing overlap recovered 224 and undoing isolated
+ramps gained 346. See the [analysis](research/2026-12-26-blend-diagnosis.md)
+and [handoff](session-notes.md#session-188). Test whether more faded
+peaks survive refinement without promoting related versions.
+Integrated `5a95a4d6` locally. The saved traces reproduced both paired
+intervals and all six tables. The confidence rule is unchanged.
