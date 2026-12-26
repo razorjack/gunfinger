@@ -137,8 +137,11 @@ statistics wait for D7.
   shifted music calls](experiments/1303-frame-music.md). With compatible
   pairs it [left three new synthetic errors](experiments/1307-frame-errors.md).
   Stop both variants.
-  Check first-pass assignment when interpolated peaks in one frame straddle
-  a window boundary ([1253](experiments/1253-period-timing.md)).
+  The first pass [misassigns pairs](experiments/1311-anchor-order.md)
+  when peaks in one frame straddle a boundary. Direct assignment changed
+  [music intervals](experiments/1316-anchor-intervals.md) but no confident
+  names and [restored no missing chain](experiments/1312-anchor-cues.md)
+  from 1271. Study a bounded correction separately with both regressions.
   Keep the second seed range for a separately registered comparison
   of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test

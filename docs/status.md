@@ -259,3 +259,24 @@ Both reviews and the post-cleanup replay passed. See the
 [handoff](session-notes.md#session-208) for retained evidence.
 Integrated `0e6a6b3a` locally. The score and loss audit reproduced
 byte for byte. All 13 frame tests passed. Keep the current rule.
+
+## 2026-12-26, session 209, assigning pairs to windows
+
+[Scope](brief-209.md) and [checks](session-209-checklist.md).
+Trace first-pass assignment through confidence on the earlier synthetic
+cues and controlled music. Keep the product unchanged.
+[1310](experiments/1310-anchor-windows.md) registers the comparison
+after independent method review, public checks, six release fixtures
+and 80 targeted Python tests. Verify the archived results before search.
+The archived scores reproduced. The [six flags](experiments/1311-anchor-order.md)
+came from three cues in one family. Both placements had the same errors.
+Direct assignment [restored none](experiments/1312-anchor-cues.md)
+of 1271's missing source chains. It changed [selected chains](experiments/1315-anchor-music.md)
+on 207 of 5,616 blends and [event times](experiments/1316-anchor-intervals.md)
+by up to 1.86 s. No confident file or credit changed on either command.
+Consider a separate correction and regression study.
+Both reviews, the final retest and byte-identical scoring replay are
+complete. See the [handoff](session-notes.md#session-209) for evidence.
+Integrated `7ea784d4` locally. Scoring reproduced byte for byte.
+A separate count confirmed the same confident files in all 19,392
+paired searches and the largest default endpoint change of 1.86 s.
