@@ -72,3 +72,34 @@ its log, available space, local archives, cached dependencies and
 tool versions. Decoder or arithmetic differences may change the
 digests even if counts agree. Keep the failed output for diagnosis
 and use a new directory on retry. Do not adjust the expected hashes.
+
+## What matched
+
+[1101](../experiments/1101-window-audit-results.md) repeated the command
+on the reference environment with five jobs and a local Cargo cache.
+The reduced fixture had its own Git revision and 232 source and test
+files. Take the [186 list](../session-186-checklist.md#building-the-test-tree)
+and add the following modules under `scripts/analysis` with suffix `.py`
+
+```text
+mixing_conditions mixing_score hit_sufficiency reproduce_mixing
+window_statistics test_mixing_conditions test_hit_sufficiency test_window_statistics
+```
+
+The runner reads the transitive Python imports as code. The reduced
+checkout has no original research data or private tests' inputs.
+No network or original checkout was available inside the run.
+The [checklist](../session-187-checklist.md) records the source manifest,
+tools, checks and limits. Verify the actual distribution separately.
+The full repeat has only been tested on Linux.
+
+Look for 463, 559 and 563 control plays and 2,402, 3,093 and 3,062
+extension plays under L, L+S and L2r respectively. Both scores agree.
+The [paired tables](2026-12-26-window-statistics.md) distinguish
+credited plays from exact hit selections. Reference SHA-256 values
+for the original score and the extension result, respectively, are
+
+```text
+4ea469580ee6fa51c1bb62ea9c04dd59eac5f4e2fc74004cf90ba4fd74d52c56
+84b7dae1a36e0708ffad644ba59ef832881825ab923875852ae0a1c250d454ec
+```

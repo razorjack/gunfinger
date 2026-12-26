@@ -15,3 +15,8 @@ the permitted development outputs from 184, ordinary sources, published
 aggregate records, assigned review advice and synthetic tests.
 No other recordings, private evaluations, panels, listening records,
 changes to detection, earlier analyses, drafts, decisions or release.
+
+[1101](experiments/1101-window-audit-results.md) matched both studies
+from reduced sources. The [paired analysis](research/2026-12-26-window-statistics.md)
+distinguishes retained subsets and exact selection. Leave the 1080
+criterion unresolved and preserve D1 and D21–22.

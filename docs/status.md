@@ -353,5 +353,7 @@ extension found just 19 of 936 plays.
 
 [1100](experiments/1100-window-audit.md) registers a retrospective
 check of both public window studies. [Scope](brief-187.md) and
-[offline command](session-187-checklist.md). Repeat from reduced
-sources before interpreting the paired changes.
+[offline command](session-187-checklist.md). The [repeat](experiments/1101-window-audit-results.md)
+matched both studies from reduced sources. The [paired audit](research/2026-12-26-window-statistics.md)
+found 619 sufficient subsets and 272 exact selections in 691 extension
+rescues. Preserve 1080's unresolved result for the next draft.

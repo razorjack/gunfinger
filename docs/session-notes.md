@@ -38,6 +38,7 @@ Numbers can be missing and merges can arrive out of order.
 - [185](#session-185), 2026-12-25, stability near 240, `s185-threshold-stability`.
 - [186](#session-186), 2026-12-25, testing with public inputs, `s186-public-tests`.
 - [184](#session-184), 2026-12-25, longer blends, `s184-mixing-conditions`.
+- [187](#session-187), 2026-12-26, two window studies, `s187-window-statistics`.
 
 ## Session 161
 
@@ -861,3 +862,35 @@ and [protocol and analysis](research/2026-12-25-threshold-stability.md).
   byte. A separate recount from the detections matched the four
   primary interval endpoints for each population. Both verdict diffs
   were empty. The private suite was outside scope.
+
+## Session 187
+
+2026-12-26, `s187-window-statistics` from local master `031569aa`.
+[Brief](brief-187.md), [checks](session-187-checklist.md),
+[offline recipe](research/2026-12-26-repeat-mixing.md) and
+[paired analysis](research/2026-12-26-window-statistics.md).
+
+- Registered [1100](experiments/1100-window-audit.md) at `fdc117ce`.
+  Independent Sol high review prompted checks of both A and B against
+  survivors and discarded entries, separate hit and window counts,
+  an interval check on pooled 7 s fades and reference tool versions.
+- [1101](experiments/1101-window-audit-results.md) reproduced 1062 and
+  1081 in a reduced offline checkout without the original inventories.
+  The extension's 90% criterion remains unresolved. Of 691 rescues
+  the frozen winners sufficed on 619, survived intact on 366 and
+  matched the unrestricted selection on 272. Both score definitions
+  agree throughout. The original raw and two-window counts cover
+  the same 166 misses, of which 164 were feasible on in-label hits.
+- Primary work/s187 holds the registration, fixture source manifest,
+  detached run log, checks and out/repeat. Preserve both studies'
+  reports, evidence, scores and detailed distributions locally.
+  The other sessions' inputs remain untouched.
+- No changes to the earlier analyses, drafts, products, defaults or
+  baselines. Preserve D1, D5, D21–22 and the validation halves.
+  Carry the aggregate distinctions into the next paper revision.
+  Check the actual distribution separately before any release.
+- The final independent Sol high review confirmed the comparisons,
+  context deletions, fixed-denominator intervals and historical error
+  units. Both verdict diffs were empty. The reduced fixture suite
+  passed along with 82 targeted Python tests. The command was verified
+  on Linux only. Retained the evidence after removing regenerable copies.
