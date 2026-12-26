@@ -449,3 +449,10 @@ a duplicate join without creating a documented relation. See the
 Integrated `b36f0261` locally. The replay matched the saved audit and
 the private answer list. [Startup](session-rules.md#start-or-resume)
 now selects numbered notes explicitly to avoid the closed ledger.
+
+## 2026-12-26, session 194, spectral verification
+
+[1170](experiments/1170-spectral-protocol.md) specifies an independent
+replay of the 936 difficult placements and a conditional development
+screen for fixed-map power contrast. [Checks](session-194-checklist.md).
+Keep the existing rules, gain comparison and publication holds separate.
