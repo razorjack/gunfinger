@@ -56,6 +56,7 @@ Numbers can be missing and merges can arrive out of order.
 - [201](#session-201), 2026-12-26, session archives, `s201-session-archives`
 - [202](#session-202), 2026-12-26, full-period translation, `s202-period-translation`.
 - [203](#session-203), 2026-12-26, short-play timing, `s203-short-play-timing`.
+- [204](#session-204), 2026-12-26, short-play discovery, `s204-chain-discovery`.
 
 ## Session 161
 
@@ -173,3 +174,41 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   research tables matched byte for byte. Verified 13,302 play counts
   and both shifted source comparisons from the retained reports and
   traces. Keep the 28 missing chains separate from the 12 paired fits.
+
+## Session 204
+
+2026-12-26, `s204-chain-discovery` from local master `21946fba`.
+[Brief](brief-204.md) and [checks and commands](session-204-checklist.md).
+
+- Before [1270](experiments/1270-chain-discovery.md) at `fde78293`,
+  independent read-only Sol high review prompted full graph checks,
+  fit and direction checks, verified exit and digest, and a distinction
+  between missing raw lines and missing posting support. Passed all
+  77 targeted tests.
+- Reproduced 1260 byte for byte. One release replay of 1,152 partial
+  queries with A. All existing reports and trace events matched after
+  checking paths and revisions. [1271](experiments/1271-chain-results.md)
+  locates the missing links before chaining. [1272](experiments/1272-chain-winners.md)
+  identifies the speed disagreement. [1273](experiments/1273-chain-exchange.md)
+  shows the effect of exchanging just four rungs. See [1274](experiments/1274-chain-controls.md)
+  for controls. The 24 synthetic families are reused. No altered
+  evidence entered a report.
+- Retain primary work/s204/ACTIVE through integration, REGISTERED,
+  src and probe.diff, pins, numbered reports, cli.log traces, manifests,
+  prior.json, result.json, results.sha256, checks and logs. No changes
+  to detection, product, shared stores, baselines, earlier studies,
+  D1, D7 or the reserve. Keep the 1253 assignment question separate.
+- A fresh independent read-only Sol high review verified all 67
+  absences and both exchange counts. Clarified the distinction
+  between reaching refinement and earning confidence. A temporary
+  decoder initially failed to launch. The exact test in isolation
+  and the full unchanged public suite passed. No skips.
+- After cleanup the scorer matched byte for byte, and both follow-up
+  checks repeated. Retain the 635 MiB audit directory. Check window
+  assignment separately before attributing any losses to it.
+- Integrated `589277c4` on `21946fba` after both reviews. Rechecked
+  the probe, 77 tests, 28 independent counts, the strongest lines and
+  the two-window illustration. The scorer matched byte for byte.
+  The exchange reversed chain presence in both directions for 25 of
+  28 primary pairs and 36 of 39 controls. See work/s204/master.log.
+  This tests discovery before refinement.

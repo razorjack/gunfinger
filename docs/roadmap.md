@@ -123,8 +123,11 @@ statistics wait for D7.
   On 15 s cues [1261](experiments/1261-short-results.md) found changes
   in confident names. Most source changes lacked a chain at one end
   ([1262](experiments/1262-short-fits.md)). Separate aligned and offset
-  starts ([1263](experiments/1263-short-phase.md)). Check
-  first-pass assignment when interpolated peaks in one frame straddle
+  starts ([1263](experiments/1263-short-phase.md)). In all 67 one-sided
+  shifted source changes, distinct selection removed every usable link
+  ([1271](experiments/1271-chain-results.md)). Exchanging four rungs
+  reversed chain presence on 61 ([1273](experiments/1273-chain-exchange.md)).
+  Check first-pass assignment when interpolated peaks in one frame straddle
   a window boundary ([1253](experiments/1253-period-timing.md)).
   Keep the second seed range for a separately registered comparison
   of a frozen candidate.
