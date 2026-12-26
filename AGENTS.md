@@ -165,6 +165,9 @@ The three development sets are `stakka-skynet-knowledge`,
 `razorjack-2003-03-29` and `nocny-trans-vertical-2002-08-23`.
 Only confident matches count. Keep the same frozen rule for every input.
 The sweep must reach at least 95% recall within ±5% and zero wrong
-answers before any set scan. Derive clusters from library audio alone.
+answers. Stop before set scans on failure. Only the
+[checked development comparison](docs/evaluation.md#check-the-frozen-development-sweep)
+may continue after reproducing known NAS errors under decision 5.
+The sweep still fails. Derive clusters from library audio alone.
 Keep same-title credits separate from duplicates (ADR 0022).
 Never substitute a real data run for fixture tests without authorization.

@@ -17,6 +17,25 @@ library snapshot matter (0152–0153). See [evaluation](evaluation.md)
 for the current protocol and [the harness guide](harness.md) for the
 invariant research base R, the later refined variants and window rules.
 
+## Frozen Linux development comparison
+
+On seed 2026 with the December 15 snapshot, the 240-hit rule in
+at least three windows accepted all 559 identifying detections per
+scale. The [parent](experiments/1331-development-parent.md) and
+saved correction had the same margins.
+
+| Scale | Weakest identifying | Strongest false | Threshold minus strongest false | False accepted, parent | Correction |
+|---|---:|---:|---:|---:|---:|
+| [Small](experiments/1332-development-small.md) | 690 | 100 | +140 | 0/406 | 0/406 |
+| [NAS](experiments/1334-development-scans.md) | 704 | 282 | −42 | 7/31,489 | 7/31,483 |
+
+These are hit counts on the sweep, first development scan and both
+leave-outs. The NAS threshold admits the [seven known errors](experiments/1333-development-nas.md)
+on one pair. The 2.50 ratio of weakest identifying to strongest false
+does not put the threshold between them. The NAS sweep fails.
+[Decision 5](decisions-queue.md#decided) leaves the rule unchanged.
+Earlier rows below describe other measurements and library states.
+
 ## Library-dependent choices
 
 | Choice | Value | Code | Rests on (at 262 tracks) | If it moves |

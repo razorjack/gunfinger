@@ -63,6 +63,7 @@ Numbers can be missing and merges can arrive out of order.
 - [208](#session-208), 2026-12-26, two anchor frames per window, `s208-frame-support`.
 - [209](#session-209), 2026-12-26, first-pass anchor assignment, `s209-anchor-windows`.
 - [210](#session-210), 2026-12-26, bounded first-pass correction, `s210-window-fix`.
+- [211](#session-211), 2026-12-26, known errors in development regression, `s211-regression`.
 
 ## Session 161
 
@@ -452,3 +453,45 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   the parent in scratch. All 63 release search tests passed again
   (work/s210/master-tests.log). Released ACTIVE after audit. Keep
   work/s210/candidate.patch for the pending comparison.
+
+## Session 211
+
+[Brief](brief-211.md), [commands and checks](session-211-checklist.md).
+
+- [1330](experiments/1330-development-regression.md) at `5c17798c`
+  registers the repeat of 1321. [Decision 5](decisions-queue.md#decided)
+  applies only to [frozen development regression](evaluation.md#check-the-frozen-development-sweep).
+  The checker runs or audits a fixed sweep. It cannot start a scan.
+  The independent Sol high method review prompted explicit failure
+  handling, seals on the fresh reports and retained-error deltas.
+- [1331](experiments/1331-development-parent.md) reproduced the
+  December 15 Linux baselines apart from wall time. Small store 265
+  at `526a3b978eb3e411`, NAS 40,666 at `0bd3f0c23fabc698`. Both
+  candidate strict comparisons per scale exited 1. Five reports
+  changed on [small](experiments/1332-development-small.md) and
+  six on [NAS](experiments/1334-development-scans.md). Both NAS
+  sweeps failed with [the same seven errors](experiments/1333-development-nas.md).
+  No confident file or credit changed. Keep 240 hits in at least
+  three windows. The user decides on the correction.
+- Keep primary work/s211 (S) with ACTIVE through integration,
+  REGISTERED, candidate.patch, bin, method.sha, registered.sha,
+  base.sha, candidate.sha, evidence.sha, scripts, logs, receipts,
+  input copies, reports and differences by build and scale. The
+  patch matches primary work/s210 and was removed from the checkout.
+  One decision heading exposed a private title in local tool output.
+  The evidence uses aggregates. No publication or shared data change.
+- All 63 search and 11 regression release tests passed. The full
+  suite passed with five optional Python skips. S/replay verified
+  all 200 JSON checksums after reversing the correction.
+- The independent Sol high final review prompted a positive playback
+  ratio check and verification of the full Rust tally. The final
+  checker passed 12 targeted fixtures and reproduced all four audit
+  outputs. Keep S/registered-tool for the original replay and use
+  S/post-review from the checkout for the final checker.
+- Integrated `2f46199b` after both reviews. Verified the registration,
+  patch, binaries, all 200 JSON checksums and strict comparison exits.
+  All 12 checker tests passed again. The four audits matched the
+  registered replay. S/master-scans.py checked the ten scan pairs
+  against frozen reports and confirmed that only speed changed in
+  19 of 207 confident detections. See S/log/master-scans and
+  S/log/master-{base,candidate}-{small,nas}. Released ACTIVE.
