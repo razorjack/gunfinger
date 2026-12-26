@@ -35,8 +35,9 @@ records the ladder revisions. The small store `work/peaks` held
 The NAS store held 40,666 (`0bd3f0c23fabc698`).
 The [December 15 update](history/status-2026-11-02-to-12-20.md#2026-12-15-the-listening-of-the-invariant-engines-unresolved-pairs)
 increased the count from 284 to 286 clusters and replaced the baselines.
-Verify provenance before use. Seven known NAS sweep errors still
-**stop scans** (decision 5). A strict comparison cannot waive the bar.
+Verify provenance before use. The seven known NAS errors still fail
+the sweep. [Decision 5](decisions-queue.md#decided) permits a checked
+development comparison. Session 211 will implement the check.
 
 **Listening.** [December 17's 13 verdict and seven same-title lines](history/decisions-queue-161.md#decided) were
 approved on December 20, including **no** same-title credit for Morning
@@ -300,3 +301,11 @@ at this scale.
 Integrated the evidence at `158c93bf` locally. Reapplied the saved
 patch in scratch and confirmed all 63 release search tests. The
 correction remains outside the product.
+
+## 2026-12-26, regression decision after session 210
+
+Keep the 240-hit threshold and count all seven NAS errors.
+[Decision 5](decisions-queue.md#decided) permits completing the
+development comparison after verifying the known failures against
+the frozen inputs. Stop on any new error. Session 211 will check
+the saved correction on both scales. No change to detection or scores.

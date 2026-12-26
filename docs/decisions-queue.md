@@ -36,12 +36,6 @@ Decide whether to offer break search. Precision needs the user's
 32 judgments from session 86 and rescoring (0296). Replacing the NAS
 clusters with the library-wide trial (0295) needs separate approval.
 
-### [5. The bar of zero wrong answers and the seven Cool Rock detections](history/decisions-queue-161.md#5-the-bar-of-zero-wrong-answers-and-the-seven-cool-rock-detections)
-
-How should calibration record the seven Cool Rock errors and the
-margin at scale (0239, 0278)? Retaining 240 is recommended. The
-[sweep requirement](evaluation.md#establish-the-baseline) still applies.
-
 ### [6. Real mixes for development and a new held-out set](history/decisions-queue-161.md#6-real-mixes-for-development-and-a-new-held-out-set)
 
 Assign roles before search. The proposal is four to six development
@@ -245,3 +239,21 @@ found that the harness treats a generic `different` verdict as evidence
 of a relationship. Keep both chance answers in the listening log until
 the harness can preserve the distinction. Applying verdicts, rebuilding
 clusters and replacing baselines still require separate approval.
+
+### [5. The bar of zero wrong answers and the seven Cool Rock detections](history/decisions-queue-161.md#5-the-bar-of-zero-wrong-answers-and-the-seven-cool-rock-detections)
+
+On 2026-12-26 the author approved keeping 240 hits in at least
+three windows and requested the narrower regression procedure in
+session 211. The accuracy requirement stays at zero wrong answers.
+The [seven NAS errors](experiments/1323-anchor-nas.md) involve
+one related pair at seven speeds. The strongest has 282 hits.
+Count them as errors in every comparison.
+
+For development regression only, allow the remaining scans when
+the sweep meets the recall requirement and the only errors reproduce
+the documented failures on the same frozen inputs. Check the actual
+queries and wrong files. An equal count alone proves nothing.
+Any new wrong identification or unverifiable comparison stops the run.
+Report a failed sweep even when the comparison can continue.
+This decision leaves the scoring snapshot and strict comparison
+unchanged. It does not authorise adopting the window correction.

@@ -144,8 +144,9 @@ statistics wait for D7.
   from 1271. The [bounded correction](experiments/1321-anchor-correction.md)
   kept confident files on the [small comparison](experiments/1322-anchor-small.md)
   but changed evidence. The [seven NAS sweep errors](experiments/1323-anchor-nas.md)
-  still stop scans. Keep the patch unapplied. Resolve D5 before a
-  separately authorised repeat of both staged comparisons.
+  still count as failures. Under [decision 5](decisions-queue.md#decided),
+  verify those errors before completing the development comparisons
+  on both scales in session 211. Keep the patch pending review.
   Keep the second seed range for a separately registered comparison
   of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test
