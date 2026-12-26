@@ -130,6 +130,9 @@ statistics wait for D7.
   Restoring one compatible pair [recovered clean answers](experiments/1281-compatible-results.md)
   but [added wrong files](experiments/1282-compatible-errors.md) under both
   rules even on omission. Stop that candidate.
+  All seven new shifted errors at phase zero needed one crossing frame
+  ([1291](experiments/1291-splice-results.md)). Excluding those anchors
+  also [lost correct calls](experiments/1294-splice-source.md).
   Check first-pass assignment when interpolated peaks in one frame straddle
   a window boundary ([1253](experiments/1253-period-timing.md)).
   Keep the second seed range for a separately registered comparison

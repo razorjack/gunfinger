@@ -216,3 +216,21 @@ Both reviews, the public repeat and post-cleanup replay passed.
 See the [handoff](session-notes.md#session-206) for retained evidence.
 Integrated `9f6523b5` locally. The replay confirmed all seven new
 wrong names on the same queries with and without the source.
+
+## 2026-12-26, session 207, crossing frames on short cues
+
+[Scope](brief-207.md) and [checks](session-207-checklist.md).
+[1290](experiments/1290-splice-evidence.md) tests the four-hit pattern
+from 1221 against the new errors and correct recoveries in 1280.
+Independent review and 32 offline fixtures passed before registration.
+The archived score matched byte for byte. All seven new errors needed
+a crossing frame. None repeated the [four-hit pattern](experiments/1291-splice-results.md).
+[1292](experiments/1292-splice-comparisons.md) checks both commands and
+phases. Exclusion [left older errors](experiments/1293-splice-survivors.md)
+and [lost correct names](experiments/1294-splice-source.md). Stop the
+candidate. No detector, decision or baseline change.
+Both reviews, the byte-identical replay and the [handoff](session-notes.md#session-207)
+are complete.
+Integrated `f328fc4b` locally. Rechecked the support in each window
+against all 1,872 passing segment observations. The boundary positions
+were known from the synthetic design.
