@@ -246,3 +246,5 @@ fixtures, six release tests and 79 targeted Python tests.
 The earlier scores reproduced. The [archive check](experiments/1301-frame-input.md)
 stopped before the first search because the assigned ZIPs are links.
 Verify their pinned bytes through the three assigned names.
+Both music runs finished. [1302](experiments/1302-frame-command.md)
+corrects the Python module path before scoring the frozen evidence.

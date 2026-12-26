@@ -191,3 +191,24 @@ gf208-frames-b, S/job2 comparing HEAD^ to REGISTERED, S/job2.log
 and S/search2.log, same commands starting with the space and pin
 checks before search. Obtain the pin for score and replay from
 S/search2.log. Keep registration and both attempts.
+
+## Score command
+
+S/search2.log ended EXIT=0 after 39:26.53, 120,572 KiB maximum
+reported RSS. S/job2.log and S/score.log ended EXIT=1 on import
+([1302](experiments/1302-frame-command.md)). Use the following in
+place of the isolated score and replay invocations above. No change
+to the software or frozen traces. Skip the first two commands in
+parentheses and the manifest creation on an audit-only replay.
+
+```sh
+set -euC
+source "$S/env"
+pin=$(awk '/^Frozen /{print $2}' "$S/search2.log")
+(test "$pin" = "$(sha256sum "$S/run/frozen.json" | cut -d' ' -f1)")
+(cd scripts/frame_support && "$S/timed" score2 python3 -ESB -m score "$pin" result.json)
+sha256sum "$S/run/frozen.json" "$S/result.json" >"$S/results.sha256"
+sha256sum -c "$S/results.sha256"
+(cd scripts/frame_support && "$S/timed" replay python3 -ESB -m score "$pin" replay.json)
+cmp "$S/result.json" "$S/replay.json"
+```
