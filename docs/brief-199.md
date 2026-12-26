@@ -18,3 +18,7 @@ See [checks](session-199-checklist.md) for staging and recovery.
 frames of at least three winning hits cross the splice, and whether
 any line replaces them after removal on the same fit. Check the
 window and total-hit requirements separately.
+
+[1221](experiments/1221-boundary-results.md) found four crossing hits
+from two anchors in every exception. On the fixed fits the exclusion
+removed the third window while preserving at least 240 hits.

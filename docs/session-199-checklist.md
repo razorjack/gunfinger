@@ -10,8 +10,8 @@ S and checkout (320 GiB available). Keep temporary files under S.
 - [x] Verify startup and access.
 - [x] Determine how to recover the exact hits and verify the reports.
 - [x] Test, review and register before observation.
-- [ ] Freeze evidence, score and check the boundary explanation.
-- [ ] Obtain independent final review, retest, clean and sign off.
+- [x] Freeze evidence, score and check the boundary explanation.
+- [x] Obtain independent final review, retest, clean and sign off.
 
 ## Reproduction
 
@@ -96,3 +96,48 @@ records the release binary and probe digests. After registration write
 the full commit ID alone to S/REGISTERED. Run the observation once
 as S/timed search with S/run, then score as S/timed score using the
 pin in S/search.log. Check both exit lines before continuing.
+
+## Registered observation and score
+
+S/REGISTERED contains `b88ddf13ac2f5da339219bbef99ba0b32a911027`.
+S/search.log ended EXIT=0 (2:48.50, 59,020 KiB maximum RSS).
+All 48 groups passed, including 864 query WAVs and 336 reference
+files with repetitions. S/score.log ended EXIT=0 (15.86 s, 704,484
+KiB maximum RSS). These readings are per command, not sums across
+workers. Space checks passed before both. S/results.sha256 lists
+run/inputs.json, run/frozen.json and result.json in that order.
+
+```text
+1f422d20e75b8e587cdb6fec0ba9fd731e3b090594df237b4c000f33e0ff55c2
+f4ff855501a548508651a4302f4463acc1e62e9a753660ef51accc01d0ed9482
+a1ce98ec393bec2be085145a34c7eeb13bc71ce774fe7b3a9abbc9c5b890ef5b
+```
+
+All 3,456 reports and 660 summary rows matched. S/aggregate.py
+reads result.json as its argument. S/geometry.py checks the
+per-fit line sizes, pair counts and timestamp ranges. S/audit.py
+independently checks the reported pairs against direct winning
+IDs on the additional grid and the maximum remaining run in each
+window by exhaustive comparison. See aggregate.log, geometry.log
+and independent.log, all EXIT=0. The independent pass found no
+difference in passing pairs between indexes.
+
+## Final verification
+
+S/tests4.log and S/replay.log passed the 36 tests and a byte-identical
+score. The second independent Sol high review supported the fixed-fit
+result and identified two reporting issues. We now state the priority
+of window shortages at file level and report every changed category
+across phases. S/tables.log checked eight score rows and six paired
+transition rows. Both reviews were static and read-only.
+
+S/cleanup.log records removal of 1,200 digest-verified WAVs, 96 scratch
+stores, 55 public fixture directories, the empty fixture destination
+and the build. Retain the 175 MiB session directory with the source
+copy, exact probe, reports, traces, checksums, scripts and logs.
+
+S/tests-final.log passed 36 tests. S/after-cleanup.log ended EXIT=0
+and the score matched result.json byte for byte. S/recount-final.log,
+S/geometry-final.log and S/tables-final.log repeated the independent
+counts, frame checks and table checks, all EXIT=0. Both working and
+staged diffs of both protected files were empty.

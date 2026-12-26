@@ -522,7 +522,9 @@ crossovers and the nine exceptions per arm from 24,192 frozen reports.
 ## 2026-12-26, session 199, hits at the copied edge
 
 [1220](experiments/1220-boundary-hits.md) traces the fitted lines at
-the two adjacent onsets in 1212. Check whether anchors whose frames
-straddle the splice supplied the additional window. See the
-[method](research/2026-12-26-boundary-hits.md) and
-[commands](session-199-checklist.md).
+the two adjacent onsets in 1212. [1221](experiments/1221-boundary-results.md)
+found four hits from one crossing frame in every extra window.
+Removing crossing hits left enough hits but only two windows.
+See the [analysis](research/2026-12-26-boundary-hits.md),
+[checks](session-199-checklist.md) and [handoff](session-notes.md#session-199).
+Keep D1 and D7 open. The spectral origin remains unknown.

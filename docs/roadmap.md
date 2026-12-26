@@ -115,7 +115,9 @@ statistics wait for D7.
   check for unplayed files. Moving the same 24 s cues reversed the
   12 s asymmetry in [1201](experiments/1201-shared-length-results.md).
   The nominal copy interval missed nine shifted errors per arm
-  ([1212](experiments/1212-cue-placement-results.md)).
+  ([1212](experiments/1212-cue-placement-results.md)). In each,
+  four hits from one frame crossing the splice supplied the extra
+  window ([1221](experiments/1221-boundary-results.md)).
   Keep the second seed range for a separately registered comparison
   of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test

@@ -75,3 +75,103 @@ windows next to 15 s. Check the three-window and 240-hit minima
 separately. Frame support refers to the central STFT frame. Picking
 a peak also compares neighbouring frames up to 12 hops away, and
 interpolation uses neighbouring powers.
+
+## The extra window
+
+**Four hits from two peaks in one frame supplied the third window
+in every exception.** The nine query-file pairs came from six
+queries in two synthetic families. Both indexes repeated the same
+pairs. Three pairs named B and six named C. Each join contributed
+three pairs. Repetition across joins, files and indexes does not
+give independent examples.
+
+At 3.008 s onset the nominal last half spans [15.008,27.008) s.
+Each of the nine pairs had one passing fit, at turntable speed 1.
+Analysis started at sample 39,786–39,808 and ended at 283,768–288,000
+(exclusive). The 128-sample hop and 1,024-sample frame thus ran
+from the fit's own origin. In the deciding window the central frame
+started 32–34.75 ms before the splice and ended 93.25–96 ms after it.
+Interpolation moved the timestamps by at most 1.5 ms either way.
+They fell at 14.97175–14.9775 s, all before the 15 s boundary.
+Using the integer frame start would put every one in the same window.
+
+Each anchor paired with both of two target peaks timestamped inside
+the copy. The four winning entries in [5,15) were four distinct
+query pairs. The run minimum is three **hits**, so two peaks suffice
+here. The original grid also selected all four entries but put them
+in [10,20). The additional grid separated them from the later hits.
+Each fit had equal total hits on the two grids. That equality alone
+would not establish which entries both selected.
+
+| Window on additional grid | Winning hits | After excluding crossing frames |
+|---|---:|---:|
+| [5,15) | 4 | No qualifying line |
+| [15,25) | 256–348 | 256–348 |
+| [25,35) | 5–58 | 5–58 |
+| Total on each fit | 265–410 | 261–406 |
+
+Ranges are across fits. The two later counts stayed unchanged on
+each fit. Reselecting from all remaining hits failed the three-window
+requirement on all nine while retaining the 240-hit minimum on all
+nine. This establishes necessity on those fits. The exclusion did
+not rerun discovery, fitting or suppression.
+
+## One hop earlier and the opposite side
+
+Each row represents 72 partial queries and 144 possible B/C pairs.
+The last four columns partition the misses on the additional grid.
+No pair fell in the hits-only category. A segment with at least
+240 hits takes precedence over another segment with three windows
+on the same missed file. No relative passed on the original grid.
+
+| A | Copy | Onset (s) | Affected | Pairs | Windows short | Hits short | Both short | Unreported |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Present | Last | 2.992 | 9 | 14 | 89 | 0 | 26 | 15 |
+| Present | Last | 3.008 | 6 | 9 | 89 | 0 | 24 | 22 |
+| Omitted | Last | 2.992 | 9 | 14 | 91 | 0 | 27 | 12 |
+| Omitted | Last | 3.008 | 6 | 9 | 89 | 0 | 26 | 20 |
+| Present | First | 2.992 | 0 | 0 | 120 | 0 | 9 | 15 |
+| Present | First | 3.008 | 0 | 0 | 119 | 0 | 9 | 16 |
+| Omitted | First | 2.992 | 0 | 0 | 122 | 0 | 8 | 14 |
+| Omitted | First | 3.008 | 0 | 0 | 121 | 0 | 9 | 14 |
+
+At 2.992 s the last half begins 8 ms before the boundary. All 14
+passes in three families again had four hits from two anchors in
+one crossing frame in [5,15). The timestamps preceded the splice
+by 3.5–36.25 ms. Removing crossing hits left 261–501 hits and two
+windows in every case. The later onset retained nine pairs and lost
+five to window shortage on both indexes. We pair file outcomes,
+without assuming identical fits across searches.
+
+On the other cue the shared half ends at 15.008 s at the later
+onset. Even with this nominal opportunity no relative passed.
+Unreported means no reported alignment for that file. We cannot
+infer zero hits from a missing report segment.
+
+The unchanged count of 89 window shortages with A and the copy last
+hides six pairs entering that category and six leaving it. The table
+lists every change from 2.992 to 3.008 s. Windows denotes a window
+shortage and both denotes a shortage of both windows and hits.
+
+| Earlier → later | Last with A | Last without A | First with A | First without A |
+|---|---:|---:|---:|---:|
+| Pass → windows | 5 | 5 | 0 | 0 |
+| Windows → both | 1 | 2 | 0 | 0 |
+| Windows → unreported | 5 | 6 | 2 | 2 |
+| Both → unreported | 3 | 3 | 0 | 0 |
+| Unreported → windows | 1 | 1 | 1 | 1 |
+| Unreported → both | 0 | 0 | 0 | 1 |
+
+## Verification and limits
+
+[Commands](../session-199-checklist.md) and [result](../experiments/1221-boundary-results.md).
+All 3,456 reports matched, including controls. Each rule traced
+842,173 hit entries across 1,600 fits, all reported. No fitted
+candidate was empty, suppressed or below report level. A separate
+recount read the winning IDs directly and checked the maxima after
+exclusion. The earlier failed prediction about nominal boundaries
+stands. The frame covers both sides, but neither a timestamp nor
+frame overlap shows which samples contributed the decisive spectral
+energy. Neighbouring frames, pair targets and hash collisions also
+limit attribution. This diagnostic gives no minimum copy length or
+field rate. Leave detection, D1, D7 and validation unchanged.

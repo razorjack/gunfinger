@@ -50,6 +50,7 @@ Numbers can be missing and merges can arrive out of order.
 - [196](#session-196), 2026-12-26, tracklist errors in the research drafts, `s196-research-revision`.
 - [197](#session-197), 2026-12-26, shared length on fixed cues, `s197-shared-length`.
 - [198](#session-198), 2026-12-26, silence before a cue, `s198-cue-placement`.
+- [199](#session-199), 2026-12-26, hits at the copied edge, `s199-boundary-hits`.
 
 ## Session 161
 
@@ -1297,3 +1298,33 @@ and [paired results](research/2026-12-26-cue-placement.md).
   Repeated 26 tests, 60,192 recount checks, diagnostics and byte replay.
   Checked both paired transitions and the nominal exceptions by arm.
   See S/master-audit.log.
+
+## Session 199
+
+2026-12-26, `s199-boundary-hits` from local master `6a1660d7`.
+[Brief](brief-199.md), [checks and commands](session-199-checklist.md)
+and [analysis](research/2026-12-26-boundary-hits.md).
+
+- Before [1220](experiments/1220-boundary-hits.md), independent
+  Sol high review prompted per-window checks, additional-grid
+  denominators and verification of registered helper bytes. The
+  public fixtures and 36 targeted tests passed.
+- Registered `b88ddf13`. One instrumented release run on group 6.
+  [1221](experiments/1221-boundary-results.md) matched all 3,456
+  reports. In all nine exceptions per index, two peaks in one
+  frame supplied the four hits in [5,15) s. Excluding crossing
+  hits on each fit cost a window and left at least 240 hits.
+  The same two families account for both indexes.
+- The failed 1212 prediction stands. Frame overlap cannot establish
+  spectral origin. Use the measured geometry if illustrating this
+  example. Keep the product, D1, D7, reserve, validation and release
+  decisions unchanged. Independent real passages remain open.
+- Keep primary work/s199/ACTIVE through integration, REGISTERED,
+  run with all cli.log traces, src with probe.diff, result.json,
+  digests, scripts and logs. No shared store or baseline changes.
+- Final independent Sol high review confirmed the fixed-fit account.
+  We clarified file-level shortage counts and added all changes
+  among misses. The saved score matched all 14 table rows.
+- After cleanup the 36 tests, byte replay, direct recount, geometry
+  and table checks passed. See S/after-cleanup.log and the checklist.
+  Leave ACTIVE for integration.
