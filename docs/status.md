@@ -280,3 +280,23 @@ complete. See the [handoff](session-notes.md#session-209) for evidence.
 Integrated `7ea784d4` locally. Scoring reproduced byte for byte.
 A separate count confirmed the same confident files in all 19,392
 paired searches and the largest default endpoint change of 1.86 s.
+
+## 2026-12-26, session 210, first-pass window assignment
+
+[Scope](brief-210.md) and [checks](session-210-checklist.md).
+The parent reproduced all six small reports apart from timing.
+[1320](experiments/1320-anchor-start.md) confirms the seven NAS sweep
+errors. Stop NAS scans. After independent method review,
+63 release search tests and the full suite passed with five optional
+Python skips. [1321](experiments/1321-anchor-correction.md) registers
+the patch.
+The [small comparison](experiments/1322-anchor-small.md) changed
+evidence in five reports without changing a confident file. Strict
+regression exited 1. The [candidate NAS sweep](experiments/1323-anchor-nas.md)
+kept the same seven errors. No NAS scans. Both reviews, the recount
+and patch checks are complete. The [handoff](session-notes.md#session-210)
+retains the patch outside Git. Resolve decision 5 before further scans
+at this scale.
+Integrated the evidence at `158c93bf` locally. Reapplied the saved
+patch in scratch and confirmed all 63 release search tests. The
+correction remains outside the product.

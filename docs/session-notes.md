@@ -62,6 +62,7 @@ Numbers can be missing and merges can arrive out of order.
 - [207](#session-207), 2026-12-26, crossing frames on short cues, `s207-splice-evidence`.
 - [208](#session-208), 2026-12-26, two anchor frames per window, `s208-frame-support`.
 - [209](#session-209), 2026-12-26, first-pass anchor assignment, `s209-anchor-windows`.
+- [210](#session-210), 2026-12-26, bounded first-pass correction, `s210-window-fix`.
 
 ## Session 161
 
@@ -411,3 +412,43 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   Comparing the strongest line per speed confirmed all three default
   endpoint moves over 100 ms. See work/s209/master-replay.log and
   work/s209/master-check2.log. Released ACTIVE after the audit.
+
+## Session 210
+
+[Brief](brief-210.md) and [checks and commands](session-210-checklist.md).
+
+- [1320](experiments/1320-anchor-start.md) reproduced the frozen
+  Linux small reports apart from timing and the exact NAS sweep.
+  Small store 265 at `526a3b978eb3e411`, NAS 40,666 at
+  `0bd3f0c23fabc698`. Both NAS sweeps failed. Neither ran scans.
+- [1321](experiments/1321-anchor-correction.md) at `ca9ee931` pins
+  the correction and tests. The extra traversal state is scalar.
+  Keep all original targets and change the matching version for
+  saved reports. No posting or index change. Independent Sol high
+  method review prompted a test separating the two minima and a
+  clarification of strict comparison. All 63 release search tests
+  and the full suite passed with five optional Python skips.
+- [1322](experiments/1322-anchor-small.md) accounts for five changed
+  small reports. Strict exit 1, same confident files and calibration
+  margin. [1323](experiments/1323-anchor-nas.md) found the same seven
+  NAS errors, one with changed speed. [1324](experiments/1324-anchor-speeds.md)
+  gives speed errors and indicative resources. No adoption, threshold,
+  verdict or baseline change. Resolve decision 5 before a separately
+  authorised two-scale repeat. The NAS comparison is incomplete.
+- Keep primary work/s210 (S) and ACTIVE through integration. Retain
+  S/REGISTERED, registered.sha, candidate.patch, bin, base.sha,
+  candidate.sha, scripts, logs, receipts, reports and differences
+  under base and candidate by scale. Use S/apply-check on the assigned
+  base and the checklist for the audit. The patch is outside Git.
+- Independent final Sol high review checked the patch and aggregates.
+  Clarified the final audit exits. Recounted all sweep detections,
+  rechecked the 63 release tests and verified the retained reports
+  and derived field changes after replay. S/log/apply-reviewed and
+  the clean checkout both passed the patch application check.
+  See the checklist for the local output filtering lapse.
+- Integrated the records from `158c93bf` after both reviews. Checked
+  patch and binary digests, replayed the sweep recount and checked
+  the saved report differences. Applied the patch to an archive of
+  the parent in scratch. All 63 release search tests passed again
+  (work/s210/master-tests.log). Released ACTIVE after audit. Keep
+  work/s210/candidate.patch for the pending comparison.
