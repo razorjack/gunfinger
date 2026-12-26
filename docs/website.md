@@ -117,6 +117,21 @@ What the checks cover:
   set. Canvases read the variables and draw again on the `themechange`
   event (`src/lib/theme.ts`, `src/lib/figure.ts`).
 
+## The shared-passage figure
+
+The [note](publication/paper/shared-passages.md) uses the same Markdown
+image and caption convention as the paper. [CuePlacement.svelte](../website/src/figures/CuePlacement.svelte)
+reads [the measured states](publication/paper/figures/cue-placement.json).
+The initial view and both results in the caption work without scripting.
+Run `python3 -B docs/publication/paper/figures/cues.py` from the root to
+redraw the Markdown image. The [number check](publication/paper/check.md#11-session-200-moving-silence-before-a-cue)
+compares both states with the aggregate tables.
+
+From `website/`, `PAGES=0 FIGURES=cues npm run screenshots -- /path/to/directory`
+captures both starts in both themes at 320, 390 and 1280 px. The
+[site tests](../website/tests/cue.ts) check the positions, counts,
+keyboard, focus, touch, reduced motion and script-free view.
+
 ## Figures of "How it works"
 
 The opening plot (`src/components/mix/MatchPreview.astro`) shows a

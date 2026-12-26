@@ -1,4 +1,4 @@
-// The states of each interactive figure of "How it works", as steps a reader can take: the
+// The states of each interactive figure on the site, as steps a reader can take: the
 // screenshots draw every one in both colour modes, and the site test takes every step.
 import type { Locator } from "playwright";
 
@@ -150,4 +150,13 @@ export const take = async (figure: Locator, step: Step): Promise<void> => {
     const value = await list.locator("option").nth(step.choose).getAttribute("value");
     await list.selectOption(value);
   }
+};
+
+export const cuePage = "/research/shared-passages/";
+export const cue: FigureStates = {
+  title: "Move the silence",
+  states: [
+    { name: "2s", steps: [] },
+    { name: "4s", steps: [{ press: "4 s before" }] },
+  ],
 };

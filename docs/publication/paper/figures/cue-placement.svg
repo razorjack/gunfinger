@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="sans-serif" font-size="16" fill="#1a1b19">
+<title>Extra names under the shifted rule</title>
+<desc>The striped part of each cue is shared. Lines mark the second grid.</desc>
+<rect width="100%" height="100%" fill="#fffef9"/>
+<pattern id="copy" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#e1e9fa"/><path d="M0 6L6 0" stroke="#3166cd" stroke-width="2"/></pattern>
+<text x="12" y="24">Shared half (striped) · second grid in seconds</text>
+<text x="680" y="24" text-anchor="middle">With extras</text>
+<text x="80" y="51" text-anchor="middle">0</text>
+<text x="160" y="51" text-anchor="middle">5</text>
+<text x="320" y="51" text-anchor="middle">15</text>
+<text x="480" y="51" text-anchor="middle">25</text>
+<text x="592" y="51" text-anchor="middle">32</text>
+<text x="12" y="78" font-weight="bold">2 s before, 6 s after</text>
+<text x="12" y="120">Last</text>
+<rect x="80" y="100" width="512" height="28" fill="#efece1"/>
+<rect x="112" y="100" width="384" height="28" fill="#fbe9df" stroke="#b53609"/>
+<rect x="304" y="100" width="192" height="28" fill="url(#copy)" stroke="#3166cd"/>
+<text x="680" y="120" text-anchor="middle">47 of 72 queries</text>
+<path d="M160 96v36" stroke="#1a1b19" stroke-width="2"/>
+<path d="M320 96v36" stroke="#1a1b19" stroke-width="2"/>
+<path d="M480 96v36" stroke="#1a1b19" stroke-width="2"/>
+<text x="12" y="162">First</text>
+<rect x="80" y="142" width="512" height="28" fill="#efece1"/>
+<rect x="112" y="142" width="384" height="28" fill="#fbe9df" stroke="#b53609"/>
+<rect x="112" y="142" width="192" height="28" fill="url(#copy)" stroke="#3166cd"/>
+<text x="680" y="162" text-anchor="middle">0 of 72 queries</text>
+<path d="M160 138v36" stroke="#1a1b19" stroke-width="2"/>
+<path d="M320 138v36" stroke="#1a1b19" stroke-width="2"/>
+<path d="M480 138v36" stroke="#1a1b19" stroke-width="2"/>
+<text x="12" y="216" font-weight="bold">4 s before, 4 s after</text>
+<text x="12" y="258">Last</text>
+<rect x="80" y="238" width="512" height="28" fill="#efece1"/>
+<rect x="144" y="238" width="384" height="28" fill="#fbe9df" stroke="#b53609"/>
+<rect x="336" y="238" width="192" height="28" fill="url(#copy)" stroke="#3166cd"/>
+<text x="680" y="258" text-anchor="middle">0 of 72 queries</text>
+<path d="M160 234v36" stroke="#1a1b19" stroke-width="2"/>
+<path d="M320 234v36" stroke="#1a1b19" stroke-width="2"/>
+<path d="M480 234v36" stroke="#1a1b19" stroke-width="2"/>
+<text x="12" y="300">First</text>
+<rect x="80" y="280" width="512" height="28" fill="#efece1"/>
+<rect x="144" y="280" width="384" height="28" fill="#fbe9df" stroke="#b53609"/>
+<rect x="144" y="280" width="192" height="28" fill="url(#copy)" stroke="#3166cd"/>
+<text x="680" y="300" text-anchor="middle">53 of 72 queries</text>
+<path d="M160 276v36" stroke="#1a1b19" stroke-width="2"/>
+<path d="M320 276v36" stroke="#1a1b19" stroke-width="2"/>
+<path d="M480 276v36" stroke="#1a1b19" stroke-width="2"/>
+</svg>

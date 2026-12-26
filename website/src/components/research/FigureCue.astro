@@ -1,0 +1,9 @@
+---
+import CuePlacement from "../../figures/CuePlacement.svelte";
+
+interface Props {
+  caption: string;
+}
+---
+
+<CuePlacement client:visible caption={Astro.props.caption} />

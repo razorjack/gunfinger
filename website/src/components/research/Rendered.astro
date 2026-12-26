@@ -2,6 +2,7 @@
 // A rendered Markdown document: its HTML, with each figure slot drawn from the figure's data.
 // The styles are global because the HTML comes from the document, not from this template.
 import type { Part } from "../../lib/markdown.ts";
+import FigureCue from "./FigureCue.astro";
 import FigurePhase from "./FigurePhase.astro";
 import FigureRisk from "./FigureRisk.astro";
 
@@ -12,6 +13,7 @@ const { parts } = Astro.props;
 
 // The documents' image paths and the components that draw those figures from data.
 const figures = {
+  "figures/cue-placement.svg": FigureCue,
   "figures/figure-1-phase.svg": FigurePhase,
   "figures/figure-2-risk.svg": FigureRisk,
 } as const;

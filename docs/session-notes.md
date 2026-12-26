@@ -51,6 +51,7 @@ Numbers can be missing and merges can arrive out of order.
 - [197](#session-197), 2026-12-26, shared length on fixed cues, `s197-shared-length`.
 - [198](#session-198), 2026-12-26, silence before a cue, `s198-cue-placement`.
 - [199](#session-199), 2026-12-26, hits at the copied edge, `s199-boundary-hits`.
+- [200](#session-200), 2026-12-26, shared-passage figure, `s200-shared-passage-figure`.
 
 ## Session 161
 
@@ -1332,3 +1333,35 @@ and [analysis](research/2026-12-26-boundary-hits.md).
   probe and report digests. Repeated the 36 tests, byte replay, direct
   hit recount, frame checks and all 14 table rows. Both indexes gave
   the same nine exceptions. See S/master-audit.log.
+
+## Session 200
+
+2026-12-26, `s200-shared-passage-figure` from local master `2bd7d8ae`.
+[Brief](brief-200.md), [checks and replay](session-200-checklist.md)
+and [audit](publication/paper/check.md#11-session-200-moving-silence-before-a-cue).
+
+- At `e9038a72` the [draft](publication/paper/shared-passages.md)
+  shows the measured 2 and 4 s starts in 1212. With the copy last,
+  moving the cue later cleared 47 of 72 queries. With the copy first,
+  it added a relative on 53 of 72. All source credits held. The net
+  increase of six affected queries hides 100 changes. Keep the 93 of
+  288 in the length study separate.
+- The first independent Sol high review prompted visible wording
+  for the windows touched by the copy and a clearer account of 1221.
+  The replay explains why the third window counted on those fits.
+  Frame timing cannot establish which samples produced the peaks.
+  The final independent Sol high review found no further issues.
+- The locked offline build passed 1,288 number checks, eight Python
+  tests, five site unit tests and 25 browser checks. See the checklist
+  for the startup filtering issue and the interrupted run and repeats.
+  Primary work/s200 holds dist, dist.sha256, screens-final, scripts
+  and logs. Run S/verify final after checkout cleanup. Leave ACTIVE
+  for the integrator.
+- No new searches or changes to detection, stores, scores, decisions
+  or release. The reused synthetic families give no field rate or
+  minimum copy length. Independent real passages remain open.
+  Verify the proposed distribution separately before release.
+- Integrated `11e2f1e4` on `2bd7d8ae`. Verified both reviews, repeated
+  the number checks and eight Python tests and checked the retained
+  build and 527 local links and resources. Inspected both settings at
+  320, 390 and 1280 px and both fallbacks. See S/master-audit.log.

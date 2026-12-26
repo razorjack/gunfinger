@@ -38,6 +38,9 @@ NOTES = {
     "sufficiency": "hit-sufficiency",
 }
 RESEARCH = {
+    "length-study": "2026-12-26-shared-length",
+    "placement": "2026-12-26-cue-placement",
+    "boundary-study": "2026-12-26-boundary-hits",
     "listening": "2026-12-26-listening-audit",
     "signals": "2026-12-26-shared-signals",
     "passage-results": "2026-12-26-gain-passage-results",
@@ -61,7 +64,7 @@ IMPLEMENTATION = {
     "grid-example": DOCS.parent / "website/tests/site.ts",
 }
 SOURCE = re.compile(
-    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|adr-[0-9]{4}|lit|design|prior-work|methods|"
+    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|12(?:[02][01]|1[012])|adr-[0-9]{4}|lit|design|prior-work|methods|"
     + "|".join(map(re.escape, [*NOTES, *RESEARCH, *IMPLEMENTATION]))
     + r")(?![\w-]|[.,][0-9])"
 )
@@ -472,6 +475,83 @@ def check_passages(note, engines, paper, findings):
     return errors
 
 
+def check_placement(note, study):
+    """Match both states to the source-present rows, including the zero cells."""
+    errors = []
+
+    def compare(label, actual, expected):
+        if actual != expected:
+            errors.append((label, f"got {actual}, expected {expected}"))
+
+    def claim(label, pattern, *expected):
+        compare(label, re.findall(pattern, note), [tuple(map(str, expected))])
+
+    lengths = table(source_path("1201").read_text(), "Copied")
+    affected = {length: int(count) for length, rule, _, count, *_ in lengths if rule == "Shifted"}
+    sides = table(source_path("length-study").read_text(), "Condition")[:4]
+    total = sum(int(row[1]) for row in sides)
+    compare("Unique before, then unique after", [row[0] for row in sides],
+            ["Before, 2 s", "Before, 6.992 s", "After, 2 s", "After, 6.992 s"])
+    counts = [int(row[-1].split()[0]) for row in sides]
+    compare("Shared last only", [sum(counts[:2]), sum(counts[2:])], [affected["12 s"], 0])
+    claim("Length comparison", r"same (\d+) queries with (\d+)-second cues and changed only the two relatives"
+          r".*?from (\d+) to (\d+) seconds.*?all (\d+) queries to \*\*(\d+) of (\d+)\*\*"
+          r".*?\(2 and 6.992 seconds\), all (\d+) had the shared part at the end",
+          total, 24, 18, 12, affected["18 s"], affected["12 s"], total, affected["12 s"])
+
+    placement = source_path("placement").read_text()
+    paired = [row for row in table(placement, "Rule with A") if row[0] == "Shifted"]
+    compare("Paired changes with source", [r[:3] + r[4:8] for r in paired],
+            table(source_path("1212").read_text(), "Rule")[:2])
+    n = int(re.findall(r"Each row below follows (\d+) queries", placement)[0])
+    compare("Queries per side", n, 24 * 3)
+    claim("Design", r"kept the (\d+)-second copies.*?in a (\d+)-second recording.*?different (\d+)-second cue"
+          r".*?same (\d+) families.*?giving (\d+) queries per strip", 12, 32, 24, 24, n)
+
+    # Read the two cells per side independently of the paired change totals.
+    rows = table(placement, "Duration (s)")
+    states = []
+    for durations, onset, last, first, grid in rows:
+        if "32" in durations.split(", ") and onset in ("2", "4"):
+            states.append(dict(onset=int(onset), last=int(last.split()[0]), first=int(first.split()[0])))
+            compare("Grid with two interior boundaries", grid, "Additional, " + ("last" if onset == "2" else "first"))
+    compare("Figure data", study, dict(querySeconds=32, cueSeconds=24, copySeconds=12,
+            original=list(range(10, 32, 10)), additional=list(range(5, 32, 10)),
+            queriesPerSide=n, placements=states))
+    before, after = states
+    for row, side in zip(paired, ["last", "first"], strict=True):
+        compare("Order and direction", row[1:4],
+                ["2 → 4", side.title(), f"{before[side]} → {after[side]}"])
+    claim("Figure caption", r"Under the shifted rule, move the start from (\d+) to (\d+) seconds. With the copy last,"
+          r".*?falls from \*\*(\d+) to (\d+)\*\*. With the copy first, it rises from \*\*(\d+) to (\d+)\*\*."
+          r" Each count is out of (\d+)",
+          before["onset"], after["onset"], before["last"], after["last"], before["first"], after["first"], n)
+    claim("Shared intervals", r"ending moved from (\d+)–(\d+) s to (\d+)–(\d+) s.*?"
+          r"opening moved from (\d+)–(\d+) s to (\d+)–(\d+) s", 14, 26, 16, 28, 2, 14, 4, 16)
+    cleared, added = int(paired[0][4]), int(paired[1][5])
+    compare("Net increase", added - cleared, 6)
+    claim("Paired effects", r"We saw \*\*(\d+) changed answers\*\*. On (\d+) queries the extra names disappeared."
+          r" On (\d+) others a relative appeared. The net increase was only \*\*(\w+) affected queries",
+          cleared + added, cleared, added, "six")
+    claim("File effects", r"dropped (\d+) wrong names with the copy last and added (\d+) with the copy first",
+          paired[0][6], paired[1][7])
+
+    edge = table(source_path("1221").read_text(), "Copy")[1]
+    compare("Exceptions per index", edge[:5], ["Last", "3.008", "6", "9", "2"])
+    claim("Mapped splice", r"In a (\d+)-second recording the cue started at ([\d.]+) s. With the copy last,"
+          r".*?lined up with \*\*([\d.]+) s", 36, edge[1], 15.008)
+    claim("Boundary exceptions", r"Yet (\w+) queries in (\w+) families produced (\w+) wrong query-file pairs",
+          "six", "two", "nine")
+    hits = table(source_path("boundary-study").read_text(), "Window on additional grid")
+    compare("Crossing hits", hits[0], ["[5,15)", "4", "No qualifying line"])
+    claim("Frame and window", r"Two peaks just before (\d+) s each paired with the same two later peaks."
+          r" Those \*\*(\w+) hits\*\*.*?in the (\d+)–(\d+) s window.*?one (\d+) ms analysis frame",
+          15, "four", 5, 15, 128)
+    claim("Fixed fits", r"All (\w+) still had at least (\d+) hits, but only (\w+) windows qualified",
+          "nine", 240, "two")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle-check")
@@ -519,6 +599,8 @@ def main():
                                   (HERE / "engines.md").read_text(),
                                   (HERE / "draft.md").read_text(),
                                   (HERE / "../findings.md").read_text()))
+    missing.extend(check_placement((HERE / "shared-passages.md").read_text(),
+                                   json.loads((HERE / "figures/cue-placement.json").read_text())))
     for where, what in missing:
         print(f"MISSING  {what}  [{where!r}]")
     if args.list:

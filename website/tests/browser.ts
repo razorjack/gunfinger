@@ -25,6 +25,7 @@ export const open = async (
     dark?: boolean;
     reducedMotion?: boolean;
     touch?: boolean;
+    javaScriptEnabled?: boolean;
   } = {},
 ): Promise<Opened> => {
   const context = await browser.newContext({
@@ -33,6 +34,7 @@ export const open = async (
     reducedMotion: options.reducedMotion ? "reduce" : "no-preference",
     deviceScaleFactor: 1,
     hasTouch: options.touch ?? false,
+    javaScriptEnabled: options.javaScriptEnabled ?? true,
   });
   const page = await context.newPage();
   const errors: string[] = [];

@@ -1,11 +1,13 @@
+import copy
+import json
 import unittest
 
-from check_numbers import HERE, check_passages, check_tables, NOTES, SOURCE, source_path
+from check_numbers import HERE, check_passages, check_placement, check_tables, NOTES, SOURCE, source_path
 
 
 class Sources(unittest.TestCase):
     def test_records(self):
-        names = "0794 0851 1010 1011 1020 1021 1030 1031 1040 1041 1042 1060 1061 1062 1070 1071 1072 1080 1081 1090 1091 1100 1101 1110 1111 1140 1141 1150 1151 1160 1161 1162 1170 1171 1172 1173 1180 1181 methods adr-0028 lit design prior-work".split()
+        names = "0794 0851 1010 1011 1020 1021 1030 1031 1040 1041 1042 1060 1061 1062 1070 1071 1072 1080 1081 1090 1091 1100 1101 1110 1111 1140 1141 1150 1151 1160 1161 1162 1170 1171 1172 1173 1180 1181 1200 1201 1210 1211 1212 1220 1221 length-study placement boundary-study methods adr-0028 lit design prior-work".split()
         self.assertEqual(SOURCE.findall(", ".join(names) + "."), names)
         for name in names + list(NOTES):
             with self.subTest(name=name):
@@ -51,6 +53,37 @@ class Tables(unittest.TestCase):
             with self.subTest(old=old):
                 self.assertTrue(check_passages(note.replace(old, new), self.engines.replace(old, new),
                                                self.window.replace(old, new), findings.replace(old, new)))
+
+    def test_placement(self):
+        note = (HERE / "shared-passages.md").read_text()
+        study = json.loads((HERE / "figures/cue-placement.json").read_text())
+        self.assertEqual(check_placement(note, study), [])
+        for old, new in [
+            ("93 of 288", "93 of 72"), ("all 93 had", "all 47 had"),
+            ("part at the end", "part at the start"), ("32-second recording", "36-second recording"),
+            ("72 queries per strip", "144 queries per strip"), ("2 to 4 seconds", "4 to 2 seconds"),
+            ("Under the shifted rule", "Under the default rule"),
+            ("47 to 0", "0 to 47"), ("0 to 53", "0 to 47"), ("out of 72", "out of 288"),
+            ("14–26", "16–28"), ("copy first, it rises", "copy last, it rises"),
+            ("100 changed", "six changed"), ("net increase", "net decrease"),
+            ("dropped 75", "added 75"), ("added 83", "added 53"),
+            ("3.008 s", "2.992 s"), ("15.008 s", "14.992 s"),
+            ("six queries in two families", "nine queries in six families"),
+            ("four hits", "two hits"), ("5–15 s", "15–25 s"), ("128 ms", "16 ms"),
+            ("only two windows", "only three windows"),
+        ]:
+            with self.subTest(old=old):
+                self.assertTrue(check_placement(note.replace(old, new), study))
+        for key in ("cueSeconds", "copySeconds", "querySeconds", "queriesPerSide",
+                    "original", "additional", "placements"):
+            with self.subTest(key=key):
+                self.assertTrue(check_placement(note, {**study, key: None}))
+        for index in (0, 1):
+            for key in ("onset", "last", "first"):
+                with self.subTest(index=index, key=key):
+                    changed = copy.deepcopy(study)
+                    changed["placements"][index][key] += 1
+                    self.assertTrue(check_placement(note, changed))
 
     def test_papers(self):
         self.assertEqual(check_tables(self.window, self.engines, self.methods), [])

@@ -1,6 +1,7 @@
 import json
 import unittest
 
+import cues
 import draw
 
 
@@ -13,3 +14,9 @@ class PhaseBins(unittest.TestCase):
             with self.assertRaises(ValueError):
                 draw.public_bins(data)
             del obj["inventory"]
+
+
+class CuePlacement(unittest.TestCase):
+    def test_markdown_figure(self):
+        data = json.loads((cues.HERE / "cue-placement.json").read_text())
+        self.assertEqual((cues.HERE / "cue-placement.svg").read_text(), cues.draw(data))
