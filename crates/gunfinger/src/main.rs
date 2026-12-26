@@ -177,8 +177,8 @@ enum Command {
         #[arg(long, value_enum, conflicts_with = "single_pass")]
         window_rule: Option<WindowRuleChoice>,
     },
-    /// List every candidate around a moment of a recording, weak ones
-    /// included, with what each lacks for the next level.
+    /// Explain retained candidates in a fresh excerpt, including weak ones.
+    /// Use --window-rule shifted to check both window placements.
     Explain {
         /// The recording, typically a DJ mix.
         audio: PathBuf,
@@ -194,12 +194,14 @@ enum Command {
         /// The moment to explain (seconds, M:SS or H:MM:SS).
         #[arg(long, value_parser = parse_timecode)]
         at: Duration,
-        /// How much to search on either side of the moment.
+        /// Time on each side. The start rounds down to a 10 s boundary.
+        /// An excerpt can give different matches from a whole recording.
         #[arg(long, value_parser = parse_timecode, default_value = "60")]
         around: Duration,
-        /// How the records were played; `gaps` searches both ladders here
-        /// [default: `playback` in the configuration file, else both].
-        #[arg(long, value_enum)]
+        /// Search with pitch following tempo (turntable), fixed pitch
+        /// (key-lock) or both. Here gaps searches both throughout.
+        /// Defaults to the playback setting or both.
+        #[arg(long, value_parser = explain_playback())]
         playback: Option<PlaybackChoice>,
         /// Search with the single-pass matcher, the default before
         /// session 6: every posting list on the speed ladder, confident at
@@ -208,16 +210,20 @@ enum Command {
         /// again at its fitted speed (240 hits in 3 windows; ADR 0008).
         #[arg(long)]
         single_pass: bool,
+        /// Recount hits on the same fit in 10 s windows offset by 5 s.
+        /// At least 240 hits in 3 or more windows on either grid pass.
+        /// Possible still needs 60 hits on the original grid.
+        #[arg(long, value_enum, conflicts_with = "single_pass")]
+        window_rule: Option<WindowRuleChoice>,
         /// Only assets whose path contains this text (ignoring case).
         #[arg(long)]
         asset: Option<String>,
         /// Candidates to list.
         #[arg(long, default_value_t = 12)]
         limit: usize,
-        /// Also list the evidence of each 10 s window for the candidates'
-        /// assets (or every asset matching --asset): its lines of hits, the
-        /// rung, the place in the track and the candidate whose chain took
-        /// them. Windows lie on the grid of a search of the whole recording.
+        /// Show original first-pass lines for the listed files. If no
+        /// candidate survives, show lines matching --asset. These lines
+        /// precede fitting and any shifted count.
         #[arg(long)]
         windows: bool,
         /// File listing library paths to leave out of the index, one per line.
@@ -408,6 +414,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             around,
             playback,
             single_pass,
+            window_rule,
             asset,
             limit,
             windows,
@@ -426,6 +433,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             around,
             playback: playback.unwrap_or(settings.playback),
             matcher: matcher(single_pass),
+            window_rule: window_rule.map(WindowRuleChoice::rule),
             asset: asset.as_deref(),
             limit,
             windows,
@@ -553,7 +561,19 @@ fn color_error_reports(color: ColorChoice) {
     }));
 }
 
-/// `identify --window-rule`'s values (ADR 0028). The harness's
+// The shared value descriptions describe identify's gaps search.
+fn explain_playback() -> impl clap::builder::TypedValueParser<Value = PlaybackChoice> {
+    use clap::builder::{PossibleValuesParser, TypedValueParser};
+
+    PossibleValuesParser::new(
+        PlaybackChoice::value_variants()
+            .iter()
+            .map(|value| value.name()),
+    )
+    .try_map(|value| PlaybackChoice::from_str(&value, false))
+}
+
+/// Product `--window-rule` values (ADR 0028). The harness's
 /// `--window-rule` keeps the rules the product does not offer, for the
 /// experiments that measured them.
 #[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]

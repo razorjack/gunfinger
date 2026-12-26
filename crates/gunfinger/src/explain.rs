@@ -1,19 +1,18 @@
-//! `gunfinger explain`: every candidate around a moment of a recording,
-//! weak ones included, with its evidence and what it lacks for the next
-//! level. Answers "why was nothing found here?" and "why only possible?".
-//! `--windows` adds the evidence of each 10 s window: the lines of hits
-//! that chains join into detections.
+//! Evidence for the candidates retained in a fresh excerpt. The trace
+//! keeps original ladder lines even when fitted counts decide confidence.
 
 use std::path::Path;
 use std::time::Duration;
 
-use gunfinger_core::confidence::{Confidence, Evidence};
+use gunfinger_core::confidence::{Confidence, Evidence, Pass, Rule, WindowRule};
 use gunfinger_core::decode::{Excerpt, decode};
 use gunfinger_core::index::{AssetId, Index};
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{Detection, Matcher, Trace, WINDOW_SECONDS, WindowLine, trace_with};
+use gunfinger_core::search::{
+    Detection, MIN_HITS_TO_REFINE, Matcher, Options, Trace, WINDOW_SECONDS, WindowLine, trace_with,
+};
 use gunfinger_core::speed::Playback;
-use gunfinger_core::timecode::format_seconds;
+use gunfinger_core::timecode::{format_seconds, format_timecode};
 use miette::{IntoDiagnostic, WrapErr};
 
 use crate::catalog::{Catalog, Indexable, Source};
@@ -21,7 +20,7 @@ use crate::console::Console;
 use crate::playback::PlaybackChoice;
 use crate::report::Level;
 use crate::style::Style;
-use crate::table::{named, span};
+use crate::table::span;
 
 pub struct Request<'a> {
     pub audio: &'a Path,
@@ -30,6 +29,7 @@ pub struct Request<'a> {
     pub around: Duration,
     pub playback: PlaybackChoice,
     pub matcher: Matcher,
+    pub window_rule: Option<WindowRule>,
     /// Only assets whose path contains this, ignoring case.
     pub asset: Option<&'a str>,
     pub limit: usize,
@@ -52,7 +52,11 @@ pub fn run(request: &Request) -> miette::Result<()> {
     let start = on_window_grid(request.at.saturating_sub(request.around));
     let excerpt = Excerpt {
         start: Some(start),
-        duration: Some(request.at - start + request.around),
+        duration: Some(
+            (request.at - start)
+                .checked_add(request.around)
+                .ok_or_else(|| miette::miette!("excerpt too long, reduce --around"))?,
+        ),
     };
     let profile = Profile::CURRENT;
     let audio = decode(request.audio, profile.sample_rate, excerpt).into_diagnostic()?;
@@ -63,7 +67,10 @@ pub fn run(request: &Request) -> miette::Result<()> {
         &profile,
         &ladder,
         request.jobs,
-        request.matcher.options(),
+        Options {
+            window_rule: request.window_rule,
+            ..catalog.matcher.options()
+        },
         |done, parts| {
             request
                 .console
@@ -72,35 +79,76 @@ pub fn run(request: &Request) -> miette::Result<()> {
     );
     request.console.progress_done();
 
-    let offset = start.as_secs_f64();
-    println!(
-        "searched {} around {}; hits count only this stretch",
-        span(offset, offset + audio.duration().as_secs_f64()),
-        format_seconds(request.at.as_secs_f64())
-    );
-    let rule = request.matcher.pass().rule();
-    println!(
-        "confident: {} hits or more in {} windows or more; possible: {} hits or more",
-        rule.min_hits, rule.min_windows, rule.min_possible_hits
-    );
-    println!();
+    let end = start.saturating_add(audio.duration());
+    print_scope(request, start, end);
     let candidates = candidates(&trace.detections, &catalog.index, request.asset);
     if candidates.is_empty() {
         println!("{}", nothing_found(&catalog.index, request.asset));
     } else {
-        print_candidates(request, &catalog.index, &trace, &candidates, offset);
+        print_candidates(
+            request,
+            &catalog.index,
+            &trace,
+            &candidates,
+            start.as_secs_f64(),
+        );
     }
     if request.windows {
-        print_windows(request, &catalog.index, &trace, &candidates, offset);
+        print_windows(request, &catalog.index, &trace, &candidates, start, end);
     }
     Ok(())
 }
 
-/// Searches of a whole recording cut it into windows from its start; an
-/// excerpt that starts on that grid has the same windows.
 fn on_window_grid(start: Duration) -> Duration {
-    let windows = (start.as_secs_f64() / WINDOW_SECONDS).floor();
-    Duration::from_secs_f64(windows * WINDOW_SECONDS)
+    let seconds = start.as_secs();
+    Duration::from_secs(seconds - seconds % WINDOW_SECONDS as u64)
+}
+
+fn clock(time: Duration) -> String {
+    let mut clock = format_timecode(time);
+    if time.subsec_nanos() != 0 {
+        let fraction = format!(".{:09}", time.subsec_nanos());
+        clock.push_str(fraction.trim_end_matches('0'));
+    }
+    clock
+}
+
+fn print_scope(request: &Request, start: Duration, end: Duration) {
+    let playback = request.playback.name();
+    println!(
+        "excerpt {}-{}   --at {}   playback {playback}",
+        clock(start),
+        clock(end),
+        clock(request.at)
+    );
+    if request.playback == PlaybackChoice::Gaps {
+        println!("For gaps, explain searches both ladders throughout the excerpt.");
+    }
+    if request.at >= end {
+        println!("The requested time falls outside the decoded excerpt.");
+    }
+    println!("Candidates before grouping. A whole recording can give different matches.");
+    let rule = request.matcher.pass().rule();
+    if request.window_rule.is_some() {
+        println!(
+            "Each fit uses two grids of {WINDOW_SECONDS} s windows offset by {} s. Counts stay separate.",
+            WINDOW_SECONDS / 2.0
+        );
+        println!(
+            "Confident with at least {} hits in {} or more windows on either grid.",
+            rule.min_hits, rule.min_windows
+        );
+        println!(
+            "Possible from {} hits on the original grid.",
+            rule.min_possible_hits
+        );
+    } else {
+        println!(
+            "Confident from {} hits in {} or more windows. Possible from {} hits.",
+            rule.min_hits, rule.min_windows, rule.min_possible_hits
+        );
+    }
+    println!();
 }
 
 fn print_candidates(
@@ -110,59 +158,56 @@ fn print_candidates(
     candidates: &[usize],
     offset: f64,
 ) {
-    println!(
-        "{}",
-        request.style.bold(&format!(
-            "{:>3}  {:<19} {:<13} {:>7} {:>6} {:>7}  {:<10} {:<38} asset",
-            "#", "time", "in track", "speed", "hits", "windows", "level", "short of"
-        ))
-    );
     for (rank, &candidate) in candidates.iter().enumerate().take(request.limit) {
         let detection = &trace.detections[candidate];
         let level = Level::from(detection.evidence.confidence());
-        let cell = format!("{:<10}", level.label());
-        let cell = match level {
-            Level::Confident => request.style.green(&cell),
-            Level::Possible => request.style.yellow(&cell),
-            Level::Weak => request.style.dim(&cell),
+        let label = match level {
+            Level::Confident => request.style.green(level.label()),
+            Level::Possible => request.style.yellow(level.label()),
+            Level::Weak => request.style.dim(level.label()),
         };
         println!(
-            "{:>3}  {:<19} {:<13} {:>+6.2}% {:>6} {:>7}  {cell} {:<38} {}",
+            "#{}  {label}  {}",
             rank + 1,
+            index.asset(detection.asset).path
+        );
+        println!(
+            "    mix {}   in track {}   {:+.2}% {}",
             span(
                 offset + detection.start_seconds,
                 offset + detection.end_seconds
             ),
             span(detection.track_start_seconds, detection.track_end_seconds),
             (detection.speed.0 - 1.0) * 100.0,
-            detection.evidence.hits,
-            detection.evidence.windows,
-            short_of(detection.evidence),
-            named(
-                &index.asset(detection.asset).path,
-                detection.playback.into()
-            )
+            playback_name(detection.playback)
+        );
+        println!(
+            "{}",
+            counts(detection.evidence, request.matcher, request.window_rule)
         );
     }
     if candidates.len() > request.limit {
         println!(
-            "... and {} weaker (--limit shows more)",
+            "... and {} more (increase --limit to show them)",
             candidates.len() - request.limit
         );
     }
 }
 
-/// Each window's lines for the assets of the candidates shown (or, when
-/// there is no candidate, of every asset matching `--asset`), with the
-/// number of the candidate whose chain took each line. A line in no candidate's chain stayed alone in its
-/// window, or its chain overlapped a stronger one of the same asset.
-/// Chained lines come first, then the strongest others.
+fn playback_name(playback: Playback) -> &'static str {
+    match playback {
+        Playback::Turntable => "turntable",
+        Playback::KeyLocked => "key lock",
+    }
+}
+
 fn print_windows(
     request: &Request,
     index: &Index,
     trace: &Trace,
     candidates: &[usize],
-    offset: f64,
+    start: Duration,
+    end: Duration,
 ) {
     let mut taken_by = vec![None; trace.lines.len()];
     for (rank, &candidate) in candidates.iter().enumerate() {
@@ -193,7 +238,9 @@ fn print_windows(
         println!();
         println!(
             "{}",
-            request.style.bold(&format!("{path}: lines per window"))
+            request.style.bold(&format!(
+                "{path}: lines per window (first pass, original grid only)"
+            ))
         );
         println!(
             "{}",
@@ -206,21 +253,22 @@ fn print_windows(
             same_asset.chunk_by(|&a, &b| trace.lines[a].window == trace.lines[b].window)
         {
             let mut ordered = same_window.to_vec();
-            // Lines arrive strongest first; chained ones move ahead.
-            ordered.sort_by_key(|&line| taken_by[line].is_none());
-            for &line in ordered.iter().take(LINES_PER_WINDOW) {
-                println!(
-                    "{}",
-                    window_line(&trace.lines[line], taken_by[line], offset)
-                );
+            let shown = order_lines(&mut ordered, &taken_by, request.limit);
+            for &line in ordered.iter().take(shown) {
+                let chain = match taken_by[line] {
+                    Some(rank) if rank > request.limit => format!("#{rank} (hidden)"),
+                    Some(rank) => format!("#{rank}"),
+                    None => String::from("-"),
+                };
+                println!("{}", window_line(&trace.lines[line], &chain, start, end));
             }
-            if ordered.len() > LINES_PER_WINDOW {
+            if ordered.len() > shown {
                 println!(
                     "{}",
                     request.style.dim(&format!(
-                        "  {:<27} {} weaker lines",
+                        "  {:<27} {} more lines",
                         "",
-                        ordered.len() - LINES_PER_WINDOW
+                        ordered.len() - shown
                     ))
                 );
             }
@@ -228,25 +276,29 @@ fn print_windows(
     }
 }
 
-/// Lines shown per window: a played record's line, a few alternatives at
-/// other offsets or rungs, and repeats of its own sections.
-const LINES_PER_WINDOW: usize = 4;
+/// Keep every listed candidate's line. Fill up to four rows with
+/// other chains, then unchained lines in descending hit order.
+fn order_lines(lines: &mut [usize], taken_by: &[Option<usize>], limit: usize) -> usize {
+    lines.sort_by_key(|&line| taken_by[line].unwrap_or(usize::MAX));
+    let listed = lines.partition_point(|&line| taken_by[line].is_some_and(|rank| rank <= limit));
+    listed.max(4).min(lines.len())
+}
 
-fn window_line(line: &WindowLine, taken_by: Option<usize>, offset: f64) -> String {
-    let window_start = offset + f64::from(line.window) * WINDOW_SECONDS;
-    let playback = match line.playback {
-        Playback::Turntable => "turntable",
-        Playback::KeyLocked => "key lock",
-    };
+fn window_line(line: &WindowLine, chain: &str, start: Duration, end: Duration) -> String {
+    let offset = start.as_secs_f64();
+    let width = Duration::from_secs_f64(WINDOW_SECONDS);
+    let window_start = start + width * line.window;
+    let window_end = (window_start + width).min(end);
+    let playback = playback_name(line.playback);
     format!(
         "  {:<13} {:<13} {:>5} {:>+6.2}%  {:<9} {:<9} {}",
-        span(window_start, window_start + WINDOW_SECONDS),
+        format!("{}-{}", clock(window_start), clock(window_end)),
         span(offset + line.start_seconds, offset + line.end_seconds),
         line.hits,
         (line.speed.0 - 1.0) * 100.0,
         playback,
         format_seconds(line.track_seconds),
-        taken_by.map_or_else(|| String::from("-"), |rank| format!("#{rank}"))
+        chain
     )
 }
 
@@ -271,9 +323,7 @@ fn candidates(detections: &[Detection], index: &Index, asset: Option<&str>) -> V
 
 fn nothing_found(index: &Index, asset: Option<&str>) -> String {
     let Some(asset) = asset else {
-        return String::from(
-            "no candidate at all: no asset has hits on one line in two windows or more",
-        );
+        return String::from("no candidate retained in this excerpt");
     };
     let wanted = asset.to_lowercase();
     let matching = index
@@ -284,67 +334,163 @@ fn nothing_found(index: &Index, asset: Option<&str>) -> String {
     if matching == 0 {
         format!("no asset in the index has \"{asset}\" in its path")
     } else {
-        format!(
-            "{matching} assets match \"{asset}\", and none has hits on one line in two windows or more here"
-        )
+        let files = amount(matching as u32, "indexed file");
+        format!("no candidate retained in this excerpt for {files} matching \"{asset}\"")
     }
 }
 
-/// What the evidence lacks for the next level.
-/// What `evidence` lacks for the next level, under the rule of the pass
-/// that counted it.
-fn short_of(evidence: Evidence) -> String {
+fn counts(evidence: Evidence, matcher: Matcher, window_rule: Option<WindowRule>) -> String {
     let rule = evidence.pass.rule();
-    match evidence.confidence() {
-        Confidence::Confident => String::new(),
-        Confidence::Possible => {
-            let mut missing = Vec::new();
-            if evidence.hits < rule.min_hits {
-                missing.push(format!("{} more hits", rule.min_hits - evidence.hits));
-            }
-            let windows = rule.min_windows.saturating_sub(evidence.windows);
-            if windows > 0 {
-                let plural = if windows == 1 { "" } else { "s" };
-                missing.push(format!("{windows} more window{plural}"));
-            }
-            format!("confident: {}", missing.join(", "))
-        }
-        Confidence::Weak => format!(
-            "possible: {} more hits",
-            rule.min_possible_hits - evidence.hits
-        ),
+    let mut lines = Vec::new();
+    let unrefined = matcher == Matcher::Fitted && evidence.pass == Pass::Ladder;
+    if unrefined {
+        // Ladder hits can't be subtracted from a fitted threshold.
+        lines.push(format!(
+            "    ladder    {} in {}   below {MIN_HITS_TO_REFINE} hits, no fit",
+            amount(evidence.hits, "hit"),
+            amount(evidence.windows, "window")
+        ));
+    } else {
+        lines.push(grid_count(
+            "original",
+            evidence.hits,
+            evidence.windows,
+            rule,
+        ));
     }
+    if window_rule.is_some() {
+        lines.push(match evidence.overlapping {
+            Some(other) => grid_count("shifted", other.shifted_hits, other.shifted_windows, rule),
+            None => String::from("    shifted   unavailable (no shifted counts in the trace)"),
+        });
+    }
+    if !unrefined && evidence.confidence() == Confidence::Weak {
+        let missing = rule.min_possible_hits - evidence.hits;
+        lines.push(format!(
+            "    needs {} on the original grid for possible",
+            amount(missing, "more hit")
+        ));
+    }
+    lines.join("\n")
+}
+
+fn grid_count(name: &str, hits: u32, windows: u32, rule: Rule) -> String {
+    let mut missing = Vec::new();
+    if hits < rule.min_hits {
+        missing.push(amount(rule.min_hits - hits, "hit"));
+    }
+    if windows < rule.min_windows {
+        missing.push(amount(rule.min_windows - windows, "window"));
+    }
+    let outcome = if missing.is_empty() {
+        String::from("passes")
+    } else {
+        format!("short by {}", missing.join(", "))
+    };
+    format!(
+        "    {name:<9} {} in {}   {outcome}",
+        amount(hits, "hit"),
+        amount(windows, "window")
+    )
+}
+
+fn amount(n: u32, unit: &str) -> String {
+    let plural = if n == 1 { "" } else { "s" };
+    format!("{n} {unit}{plural}")
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    use gunfinger_core::confidence::{MIN_HITS, MIN_WINDOWS, Pass};
+    use gunfinger_core::confidence::Overlapping;
 
-    #[test]
-    fn each_level_names_what_it_lacks() {
-        let evidence = |hits, windows| Evidence::new(windows, hits);
-
-        assert_eq!(short_of(evidence(MIN_HITS, MIN_WINDOWS)), "");
-        assert_eq!(
-            short_of(evidence(91, 2)),
-            "confident: 109 more hits, 1 more window"
-        );
-        assert_eq!(short_of(evidence(450, 1)), "confident: 2 more windows");
-        assert_eq!(short_of(evidence(45, 4)), "possible: 15 more hits");
+    fn shifted(hits: u32, windows: u32, shifted_hits: u32, shifted_windows: u32) -> Evidence {
+        Evidence {
+            pass: Pass::Fitted,
+            overlapping: Some(Overlapping {
+                rule: WindowRule::Shifted,
+                hits: hits + shifted_hits,
+                windows: windows + shifted_windows,
+                shifted_hits,
+                shifted_windows,
+            }),
+            ..Evidence::new(windows, hits)
+        }
     }
 
     #[test]
-    fn fitted_evidence_is_measured_against_its_own_rule() {
-        let fitted = Evidence {
-            windows: 4,
-            hits: 220,
-            pass: Pass::Fitted,
-            counted: None,
-            overlapping: None,
-        };
+    fn displayed_chains_take_priority_over_other_window_lines() {
+        let ranks = [None, Some(6), Some(5), Some(4), Some(3), Some(2), Some(1)];
+        let mut lines = [0, 1, 2, 3, 4, 5, 6];
+        assert_eq!(order_lines(&mut lines, &ranks, 1), 4);
+        assert_eq!(lines, [6, 5, 4, 3, 2, 1, 0]);
+        assert_eq!(order_lines(&mut lines, &ranks, 5), 5);
+    }
 
-        assert_eq!(short_of(fitted), "confident: 20 more hits");
+    #[test]
+    fn each_grid_must_pass_on_its_own() {
+        let evidence = shifted(240, 2, 239, 3);
+        assert_eq!(evidence.confidence(), Confidence::Possible);
+        assert_eq!(
+            counts(evidence, Matcher::Fitted, Some(WindowRule::Shifted)),
+            "    original  240 hits in 2 windows   short by 1 window\n    shifted   239 hits in 3 windows   short by 1 hit"
+        );
+        for (original, other, passes) in [(240, 239, 1), (239, 240, 1), (240, 240, 2)] {
+            let evidence = shifted(original, 3, other, 3);
+            assert_eq!(evidence.confidence(), Confidence::Confident);
+            assert_eq!(
+                counts(evidence, Matcher::Fitted, Some(WindowRule::Shifted))
+                    .matches("passes")
+                    .count(),
+                passes
+            );
+        }
+    }
+
+    #[test]
+    fn possible_uses_only_original_hits() {
+        let evidence = shifted(59, 1, 150, 2);
+        let text = counts(evidence, Matcher::Fitted, Some(WindowRule::Shifted));
+        assert!(text.contains("59 hits in 1 window   short by 181 hits, 2 windows"));
+        assert!(text.contains("needs 1 more hit on the original grid for possible"));
+        assert!(
+            !counts(
+                shifted(60, 1, 59, 2),
+                Matcher::Fitted,
+                Some(WindowRule::Shifted)
+            )
+            .contains("needs")
+        );
+    }
+
+    #[test]
+    fn missing_counts_are_not_zeroes() {
+        let ladder = Evidence::new(2, 9);
+        let fitted = Evidence {
+            pass: Pass::Fitted,
+            ..ladder
+        };
+        let text = counts(ladder, Matcher::Fitted, Some(WindowRule::Shifted));
+        assert!(text.contains("no fit") && text.contains("shifted   unavailable"));
+        assert!(!text.contains("needs"));
+        assert!(
+            counts(fitted, Matcher::Fitted, Some(WindowRule::Shifted))
+                .contains("no shifted counts")
+        );
+        assert!(!counts(fitted, Matcher::Fitted, None).contains("shifted"));
+    }
+
+    #[test]
+    fn each_matcher_uses_its_own_threshold() {
+        let fitted = Evidence {
+            pass: Pass::Fitted,
+            ..Evidence::new(4, 220)
+        };
+        assert!(counts(fitted, Matcher::Fitted, None).contains("short by 20 hits"));
+        assert!(
+            counts(Evidence::new(3, 199), Matcher::SinglePass, None).contains("short by 1 hit")
+        );
+        assert!(counts(Evidence::new(3, 200), Matcher::SinglePass, None).contains("passes"));
     }
 }

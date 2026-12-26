@@ -218,8 +218,8 @@ gunfinger explain mix.m4a --at 20:30
 `show` renders the saved report. `listen` plays the mix at that moment
 and then the matching files at the corresponding places and speeds.
 `review` lets you choose plays to hear. Both need `ffplay` and the
-audio. `explain` searches around the requested time and shows even
-weak candidates and what each lacks for the next level.
+audio. [`explain`](#explaining-a-short-play) shows retained candidates,
+including weak ones, and the counts behind their levels.
 
 **Segments, plays and entries.** A jump or change of speed can split a
 match into segments. Segments of the same file up to 90 seconds apart
@@ -290,6 +290,55 @@ the estimate by the mix's typical spacing. Shared breaks can join
 different tracks and changing speed can hide repeats. Without a long
 enough repeat there's no estimate. [ADR 0024](adr/0024-an-estimate-of-a-gaps-tracks.md)
 gives the calculation and tests.
+
+### Explaining a short play
+
+`explain` runs a fresh search around `--at`. Use `--asset` with part
+of a file path to filter the output. The search still uses the full
+selected index. Here are the candidate lines for a synthetic 18-second
+play, first with the default rule and then with shifted windows.
+
+```console
+$ gunfinger explain mix.wav --playback turntable --at 21.25 --around 10.25
+#1  possible  signal.wav
+    mix 0:11-0:28   in track 0:06-0:23   +3.02% turntable
+    original  547 hits in 2 windows   short by 1 window
+
+$ gunfinger explain mix.wav --playback turntable --at 21.25 --around 10.25 \
+    --window-rule shifted
+#1  confident  signal.wav
+    mix 0:11-0:28   in track 0:06-0:23   +3.02% turntable
+    original  547 hits in 2 windows   short by 1 window
+    shifted   547 hits in 3 windows   passes
+```
+
+The requested interval starts at 11 s. Gunfinger rounds the start down
+to 10 s and requests audio through 31.5 s. This clip ends at 29.5 s,
+so the header shows `0:10-0:29.5`. The original windows meet at 20 s.
+The shifted boundaries at 15 and 25 s divide the play across three
+windows. Each placement counts hits near the same fitted alignment.
+The hits that count can differ. Either grid must meet both thresholds
+on its own. Only original hits count towards possible. The spans, speed
+and ranking by hits stay with the original grid.
+
+With `--windows`, the lines below the candidates come from the first
+pass on the original grid. The chain number links a line to a candidate.
+A hidden number is beyond `--limit`. Listed candidates take priority.
+In this example two lines of 202 and 242 hits led to the fit. The
+second pass counted again at the fitted speed. A chain with fewer than
+ten hits stays weak without a fit or shifted counts. Even when no
+candidate survives, `--asset` with `--windows` can show individual
+lines. An empty candidate list alone cannot tell you why a file
+dropped out.
+
+To compare with `identify`, match the start, duration, library, exclusions,
+playback and rule. Here use `--start 10 --duration 21.5` and compare
+the [segment counts in JSON](#exporting-results). Changing the excerpt
+can change the alignment and which chains survive. A tracklist groups
+segments and can omit possible matches. For `explain --playback gaps`,
+compare with `identify --playback both`. Only `identify --playback gaps`
+uses turntable coverage to decide where to search with key lock.
+`explain` never searches the audio left by `--under`.
 
 ### Exporting results
 

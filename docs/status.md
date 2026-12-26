@@ -348,3 +348,12 @@ Integrated `2dd22919` locally on December 26. The verified recount
 retained 631 of 691 recoveries with all hits, 622 with in-label hits
 and 366 with strict retention. For 15 s plays with 7 s fades, each
 extension found just 19 of 936 plays.
+
+## 2026-12-26, session 189, explaining shifted confidence
+
+[Scope](brief-189.md) and [checks](session-189-checklist.md).
+The trace retains first-pass lines even when fitted counts decide
+confidence. On a synthetic 18 s play, both commands count 547 hits in two
+original windows and three shifted windows. The [CLI example](cli.md#explaining-a-short-play)
+shows the resulting change from possible to confident. The fixture suite
+passed after the first review. Check the final diff independently.
