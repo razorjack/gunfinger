@@ -127,6 +127,9 @@ statistics wait for D7.
   shifted source changes, distinct selection removed every usable link
   ([1271](experiments/1271-chain-results.md)). Exchanging four rungs
   reversed chain presence on 61 ([1273](experiments/1273-chain-exchange.md)).
+  Restoring one compatible pair [recovered clean answers](experiments/1281-compatible-results.md)
+  but [added wrong files](experiments/1282-compatible-errors.md) under both
+  rules even on omission. Stop that candidate.
   Check first-pass assignment when interpolated peaks in one frame straddle
   a window boundary ([1253](experiments/1253-period-timing.md)).
   Keep the second seed range for a separately registered comparison

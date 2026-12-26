@@ -58,6 +58,7 @@ Numbers can be missing and merges can arrive out of order.
 - [203](#session-203), 2026-12-26, short-play timing, `s203-short-play-timing`.
 - [204](#session-204), 2026-12-26, short-play discovery, `s204-chain-discovery`.
 - [205](#session-205), 2026-12-26, search timing on the website, `s205-search-timing-note`.
+- [206](#session-206), 2026-12-26, compatible speeds on short cues, `s206-compatible-speeds`.
 
 ## Session 161
 
@@ -245,3 +246,41 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   the paired counts, illustration, local links, 1,337 numerical
   references, seven tests and retained inventory. See S/recheck-audit.log
   and S/verify-audit.log. The source checks use written results.
+
+## Session 206
+
+2026-12-26, `s206-compatible-speeds` from local master `802f5cf3`.
+[Brief](brief-206.md) and [checks and commands](session-206-checklist.md).
+
+- Before [1280](experiments/1280-compatible-speeds.md) at `094273e6`,
+  independent read-only Sol high review prompted checks of each lost
+  link, first-grid measurements before suppression and compatible swaps.
+  Six release fixtures and 88 targeted tests passed.
+- Reproduced 1260 byte for byte and verified 11,520 unchanged reports
+  and traces before the alternative. On the 24 reused synthetic families
+  [1281](experiments/1281-compatible-results.md) found more clean answers.
+  [1282](experiments/1282-compatible-errors.md) rejects the rule for
+  added wrong files even on omission. See [the missing members](experiments/1283-compatible-chains.md),
+  [timing](experiments/1284-compatible-timing.md), [controls](experiments/1285-compatible-controls.md)
+  and [work](experiments/1286-compatible-work.md). Stop the candidate.
+- Retain primary work/s206/ACTIVE through integration, REGISTERED,
+  src and probe.diff, pinned, run-base and run-pair manifests, reports,
+  cli.log traces, prior.json, result.json, results.sha256, checks and
+  logs. No product, shared store, baseline, decision or reserve change.
+  Keep the 1253 assignment question separate.
+- A fresh independent read-only Sol high review checked all 23,040
+  reports and the 67 recovered fits. We clarified fit counts and timing
+  overhead. Some historical references survived output filtering in
+  method and startup readings, including in review. No restricted
+  inputs were opened.
+- One public lock fixture failed, passed in isolation and passed in
+  the full unchanged public suite. No skips. Post-cleanup scorer replay
+  matched byte for byte. Retain the 3.8 GiB audit directory. If studying
+  the new wrong files separately, check the third window's winning hits
+  against splice positions on both grids (1286).
+- Integrated `9f6523b5` on `802f5cf3` after both reviews. Rechecked
+  registration, pins, 88 tests and the byte-identical score. The
+  independent recount matched 1,808 counts across 23,040 reports.
+  The trace check confirmed the same wrong additions with and without
+  the source in each comparison. See work/s206/master-replay.log,
+  master-recount.log and master-diagnose.log. Research only.
