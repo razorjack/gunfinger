@@ -44,6 +44,7 @@ Numbers can be missing and merges can arrive out of order.
 - [192](#session-192), 2026-12-26, synthetic shared passages, `s192-shared-fixtures`.
 - [190](#session-190), 2026-12-26, sixth website draft, `s190-sixth-draft`.
 - [191](#session-191), 2026-12-26, gain in refinement, `s191-refinement-gain`.
+- [193](#session-193), 2026-12-26, listening and historical scores, `s193-listening-audit`.
 
 ## Session 161
 
@@ -1085,3 +1086,34 @@ and [worked example](cli.md#explaining-a-short-play).
   Rescoring all 1,872 saved plays reproduced the summary byte for
   byte. A separate recount confirmed the paired intervals and the
   seven window and three hit shortfalls. All seven tables matched.
+
+## Session 193
+
+2026-12-26, `s193-listening-audit` from local master `544b6d70`.
+[Brief](brief-193.md), [checks and access incidents](session-193-checklist.md),
+[analysis](research/2026-12-26-listening-audit.md).
+
+- [1160](experiments/1160-listening-protocol.md) at `1f24f136` froze
+  the retrospective checks. The first read-only review led to separate
+  file and query additions, checks of the sample order, post-cut undos
+  and earlier decisions, and bounds on changes in d2 events. The first
+  run stopped on an attribute assignment in the producer text.
+  [1161](experiments/1161-listening-reader.md) at `596be4b2` fixed
+  that reader before opening the scores.
+- [1162](experiments/1162-listening-results.md) verifies 87 answers.
+  One omitted source in 0794, one in 0921 and four in 0941 had indexed
+  copies. These counts overlap across studies. In 0921 the second
+  search's two additions include a pending title credit. All four
+  0941 readings remain untested. At the companion's own rules each
+  engine has one title credit among the other false names.
+- Preserve registered comparisons, labels, baselines, clusters, stores,
+  product and publication decisions. No builds, audio or live evaluation.
+  The private scratch holds the approval summary by pack and number,
+  registration, argument map, input digests, comparisons and logs.
+  Keep the two unsure answers open. Decide how to separate chance
+  from evidence of a documented relation before applying any decisions.
+  Obtain separate authorisation for the missing per-query evidence.
+- Both independent reviews used the assigned Sol model at high effort.
+  The second reproduced the aggregate counts. We removed a case locator
+  and clarified the 0921 file comparison. All 18 synthetic tests and the
+  byte comparison passed. The full suite was outside the assignment.

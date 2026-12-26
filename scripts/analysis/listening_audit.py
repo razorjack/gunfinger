@@ -106,7 +106,7 @@ def decisions(paths):
     return rows
 
 
-def conflicts(prior, answers):
+def conflicts(prior, answers, no_credit=None):
     """Collapse explicit copies only for contradiction checks, never for a score join."""
     parent = {}
 
@@ -123,8 +123,10 @@ def conflicts(prior, answers):
     for (a, b), v in rows:
         if v not in ('same', 'unsure'):
             labels[tuple(sorted((root(a), root(b))))].add(v)
+    excluded = tuple(sorted(map(root, no_credit))) if no_credit else None
     return [(pair, sorted(v)) for pair, v in labels.items()
-            if pair[0] == pair[1] or len(v - {'different'}) > 1]
+            if pair[0] == pair[1] or len(v - {'different'}) > 1
+            or (pair == excluded and 'same-title' in v)]
 
 
 def selection(source, coverage, maker, rows):
@@ -312,6 +314,64 @@ def control_errors(score, answers):
     return out
 
 
+def control_links(rows, answers, pending):
+    """Check links absent from the pack-only target table, keeping the listener source."""
+    titles = {p for p, label in pending if label == 'same-title'}
+    earlier = Counter()
+    blends = {}
+    for r in rows:
+        if r['condition'] == 'control':
+            if edge(r['played'], r['file']) in titles:
+                earlier.update(r['rules'])
+        else:
+            chunk, n = r['query'].rsplit('#', 1)
+            blends[chunk, int(n)] = r['played']
+    linked = Counter()
+    for r in rows:
+        if r['condition'] == 'control':
+            continue
+        chunk, n = r['query'].rsplit('#', 1)
+        # 0920 uses the next blend excerpt within each 166-query chunk.
+        partner = blends.get((chunk, (int(n) + 1) % 166))
+        target = response(answers, r['played'], r['file'])
+        other = response(answers, partner, r['file']) if partner else 'unavailable'
+        linked[f'{target} / {other}'] += 1
+    return dict(pending_titles=earlier, target_and_partner=linked)
+
+
+def placement_links(score, maker, questions14, answers, markers):
+    """Cross-check the case described in 0941 and count distinct source keys."""
+    why = next(n.value for n in ast.parse(maker).body
+               if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)
+               and n.targets[0].id == 'WHY')
+    # Keep the link between the historical account and the producer text private.
+    cases = [edge(*q['files']) for q, item in zip(questions14, why.elts, strict=True)
+             if all(word in ast.unparse(item.elts[2]) for word in markers)]
+    present = score['tables']['present']
+    check(len(cases) == 1 and present['today']['wrong']['plays'] == 1
+          and sum(edge(a, b) == cases[0] for a, b, g in present['today']['pairs']
+                  if g == 'r-version') == 1, '0941 account and question')
+    out = {}
+    for rule, row in present.items():
+        check(row['pairs'] == score['tables']['absent'][rule]['pairs'], '0941 paired file sets')
+        sources = defaultdict(set)
+        copies = set()
+        for a, b, g in row['pairs']:
+            sources[g].add(a)
+            if response(answers, a, b) == 'same':
+                copies.add(a)
+        check(sources['r-version'].isdisjoint(sources['r-same-name'])
+              and len(sources['r-version']) == row['relative']['recordings']
+              and len(sources['r-same-name']) == row['same_name']['recordings'], '0941 sources')
+        for table in score['tables'].values():
+            t = table[rule]
+            check(sorted(q for q, _ in t['added_relative_pairs']) == sorted(t['added_relative']['labels']),
+                  '0941 play and file additions')
+        out[rule] = dict(copies=len(copies), version_sources=len(sources['r-version']),
+                         same_name_sources=len(sources['r-same-name']))
+    return dict(alone=answers[cases[0]], counts=out)
+
+
 def placement_errors(score, answers):
     out = {}
     for reading in score['readings']:
@@ -344,7 +404,8 @@ def placement_errors(score, answers):
     return out
 
 
-def risk_errors(score, answers):
+def risk_errors(score, answers, pending=()):
+    titles = {p for p, label in pending if label == 'same-title'}
     strict = next(e for e in score['budgets'] if e['reading'] == 'strict' and e['budget'] == [4, .5])
     check(strict['rule'] == {'L': 75, 'R': 17}, '0802 primary rules')
     out = {}
@@ -357,15 +418,22 @@ def risk_errors(score, answers):
             check(len(named) == p['recording_file'].get('d2', 0)
                   and all(r['level'] >= h for r in named), '0802 d2 pairs')
             classes = defaultdict(Counter)
+            links = set()
+            earlier = 0
             for r in score['strongest_wrong']:
                 if r['side'] == 'test' and r['engine'] == engine and r['level'] >= h:
-                    classes[r['cls']][response(answers, r['played'], r['named'])] += 1
+                    pair = edge(r['played'], r['named'])
+                    classes[r['cls']][answers.get(pair, 'unlinked')] += 1
+                    if pair in answers:
+                        links.add(pair)
+                    earlier += pair in titles
             check(classes['d2'].total() <= events[engine]['other_events'], '0802 events')
             # Each surplus query-file pair can preserve at most one affected query.
             excess = p['query_file'].get('d2', 0) - events[engine]['other_events']
             check(excess >= 0, '0802 query files')
             chance = classes['d2']['chance']
             out[label + engine] = dict(strongest=classes, other=events[engine]['other_events'],
+                                       distinct_links=len(links), pending_titles=earlier,
                                        chance_loss=[max(0, chance - excess), chance],
                                        d2=by_pair([(r['played'], r['named']) for r in named], answers),
                                        d2_query_files=p['query_file'].get('d2', 0))
@@ -382,6 +450,7 @@ def main():
                  'pending_pairs', 'pending_titles', 'producer', 'coverage', 'maker',
                  'windows', 'risk', 'controls', 'placement'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--case-markers', nargs=2, required=True)
     parser.add_argument('--no-credit-row', type=int, required=True)
     args = parser.parse_args()
     packs = {13: read(args.pack13)['questions'], 14: read(args.pack14)['questions']}
@@ -398,7 +467,7 @@ def main():
     check(label == 'different' and (exception, 'same-title') not in prior + pending,
           'explicit no-credit decision')
     overlaps = [p for p, _ in prior + pending if p in answers]
-    check(not conflicts(prior + pending + [(exception, 'different-version')], answers)
+    check(not conflicts(prior + pending, answers, no_credit=exception)
           and not overlaps, 'review earlier edges')
     inputs = {k: hashlib.sha256(path.read_bytes()).hexdigest() for k, path in vars(args).items()
               if isinstance(path, Path) and k != 'answers'}
@@ -410,13 +479,17 @@ def main():
           '0794 panel')
     risk = read(args.risk)
     check(risk['reading_files'] == 'snapshot' and risk['sides']['test']['queries'] == 9777, '0802 comparison side')
+    controls, placement = read(args.controls), read(args.placement)
     out = dict(inputs=inputs, approval=approval, amendments=later, overlaps=len(overlaps),
                packs={p: Counter(v for k, _, v, _ in approval if k == p) for p in packs},
                sample=sample_audit(read(args.sample), risk['strongest_wrong'], packs[13], answers),
                windows=window_errors(windows['errors'], answers),
-               controls=control_errors(read(args.controls), answers),
-               placement=placement_errors(read(args.placement), answers),
-               risk=risk_errors(risk, answers))
+               controls=control_errors(controls, answers),
+               control_links=control_links(controls['named'], answers, pending),
+               placement=placement_errors(placement, answers),
+               placement_links=placement_links(placement, args.maker.read_text(), packs[14], answers,
+                                               args.case_markers),
+               risk=risk_errors(risk, answers, pending))
     print(json.dumps(out, indent=2, sort_keys=True))
 
 

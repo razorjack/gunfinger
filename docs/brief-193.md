@@ -15,3 +15,7 @@ and [checks](session-193-checklist.md). The first review precedes the
 registration and reading scores. The second covers the full audit.
 Leave application, the meaning of chance for relation counts, and any
 further evidence request to the author.
+
+[1162](experiments/1162-listening-results.md) records the result.
+The [analysis](research/2026-12-26-listening-audit.md) separates
+direct joins, bounds and questions that require another assignment.

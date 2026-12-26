@@ -172,3 +172,31 @@ class Listening(unittest.TestCase):
         tables = {'absent': {k: dict(added_relative=added) for k in ('one', 'two')}}
         with self.assertRaisesRegex(ValueError, 'floor'):
             audit.placement_errors(dict(readings=[reading], tables=tables), {})
+
+    def test_blend_partner_requires_exact_next_source_in_chunk(self):
+        rows = [dict(played='A', file='X', query='a#165', condition='blend'),
+                dict(played='B', file='X', query='a#0', condition='blend'),
+                dict(played='C', file='X', query='b#1', condition='blend'),
+                dict(played='D', file='Y', rules=['grid'], condition='control')]
+        links = audit.control_links(rows, {('B', 'X'): 'same-title'}, [(('D', 'Y'), 'same-title')])
+        self.assertEqual(links['pending_titles'], {'grid': 1})
+        self.assertEqual(links['target_and_partner'], {'unlinked / same-title': 1,
+                                                       'same-title / unavailable': 1,
+                                                       'unlinked / unavailable': 1})
+
+    def test_case_description_requires_an_exact_scored_pair(self):
+        row = dict(pairs=[('A', 'B', 'r-version')], wrong=dict(plays=1), relative=dict(recordings=1),
+                   same_name=dict(recordings=0), added_relative_pairs=[], added_relative=dict(labels=[]))
+        score = dict(tables={arm: {'today': row} for arm in ('present', 'absent')})
+        text = "WHY=[('a','b','synthetic example')]"
+        markers = ('synthetic', 'example')
+        result = audit.placement_links(score, text, [dict(files=['B', 'A'])],
+                                       {('A', 'B'): 'shared'}, markers)
+        self.assertEqual(result['alone'], 'shared')
+        with self.assertRaises(ValueError):
+            audit.placement_links(score, text, [dict(files=['B', 'C'])], {}, markers)
+
+    def test_no_credit_excludes_titles_without_assigning_a_reason(self):
+        prior = [(('A', 'B'), 'same'), (('A', 'C'), 'different')]
+        self.assertTrue(audit.conflicts(prior, {('B', 'C'): 'same-title'}, no_credit=('A', 'C')))
+        self.assertFalse(audit.conflicts(prior, {('B', 'C'): 'shared'}, no_credit=('A', 'C')))

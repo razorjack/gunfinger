@@ -161,9 +161,11 @@ statistics wait for D7.
 
 ## Evaluation
 
-- **The verdicts by ear on borderline pairs.** Wait for more judged pairs
-  before testing the 10 s drift variant (0187, 0220–0221). Keep D5 errors
-  visible.
+- **The verdicts by ear on borderline pairs.** [1162](experiments/1162-listening-results.md)
+  found indexed copies on omission trials. Decide how to keep chance
+  separate from documented relations before applying new judgements.
+  Wait for more judged pairs before testing the 10 s drift variant
+  (0187, 0220–0221). Keep D5 errors visible.
 - **Clustering precision.** Inspect sparse joins and mixed-CD chains, sample
   by ear and resolve five joins and six cuts from 0295. A new join rule needs
   an ADR (0186–0187, D4).
