@@ -142,11 +142,13 @@ statistics wait for D7.
   [music intervals](experiments/1316-anchor-intervals.md) but no confident
   names and [restored no missing chain](experiments/1312-anchor-cues.md)
   from 1271. The [bounded correction](experiments/1321-anchor-correction.md)
-  kept confident files on the [small comparison](experiments/1322-anchor-small.md)
-  but changed evidence. The [seven NAS sweep errors](experiments/1323-anchor-nas.md)
-  still count as failures. Under [decision 5](decisions-queue.md#decided),
-  verify those errors before completing the development comparisons
-  on both scales in session 211. Keep the patch pending review.
+  preserved confident files and credits on [small](experiments/1332-development-small.md)
+  and [NAS](experiments/1334-development-scans.md) but changed evidence
+  at both scales. Both strict comparisons failed at each scale.
+  [Decision 5](decisions-queue.md#decided) allowed only the checked
+  development comparison. All [seven NAS errors](experiments/1333-development-nas.md)
+  remain. Decide whether to adopt the saved correction for window
+  assignment. Keep 240 hits in at least three windows.
   Keep the second seed range for a separately registered comparison
   of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test

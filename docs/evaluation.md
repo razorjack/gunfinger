@@ -204,13 +204,59 @@ Draw on the small library first. Check query counts, recall and speed
 error per speed and every confident error, including on excluded sources.
 Require at least 95% recall within ±5% and zero wrong answers.
 
-At NAS scale seven confident errors on one related pair in the 2026
-sweep remain in the calibration (0188, 0239). [Decision 5](decisions-queue.md#5-the-bar-of-zero-wrong-answers-and-the-seven-cool-rock-detections) remains open.
-An unchanged baseline can reproduce that failure. It does not waive
-the sweep requirement. If the bar fails, report it and stop before scans.
+The seven errors in the frozen NAS sweep still fail that bar.
+Stop before scans on a failure except for the checked development
+comparison below. [Decision 5](decisions-queue.md#5-the-bar-of-zero-wrong-answers-and-the-seven-cool-rock-detections) changes
+only when that comparison can continue.
 
-After a passing sweep, the remaining five reports for the standard
-comparison come from these commands.
+### Check the frozen development sweep
+
+For this comparison use the following command **in place of** the
+plain sweep above. Never run both. Under the primary regression lock
+use separate fresh work directories at `$session/$build/$scale`,
+where `build` is `base` or `candidate` and `scale` is `small` or `nas`.
+Use the reviewed, digest-checked Linux release executables at
+`$session/bin/$build/gunfinger-eval`. Put the corresponding unmodified
+December 15 Linux baseline under `baselines/` in each work directory,
+including all six reports and provenance. Stage the inputs above,
+`panels/`, `pair-verdicts.txt` and `same-titles.txt` there. Use the
+original NAS saved index in scratch. See [1330](experiments/1330-development-regression.md)
+and [session 211](session-211-checklist.md) for seals and commands.
+
+```sh
+python3 -B scripts/analysis/development_sweep.py run "$build" "$scale" \
+  "$session" "$root" "$peaks" --jobs "$jobs"
+# For nas append --other "$other" to both run and audit.
+```
+
+Complete small then NAS on the parent before changing detection.
+Repeat on the candidate. Inspect the result before each scan batch.
+Run the same command with `audit` in place of `run` after inspection
+and immediately before scans. It checks the receipts without searching.
+Stop on any nonzero exit. Exit zero means eligibility for these five
+development scans only. Read the separate sweep verdict.
+
+The check pins both frozen directories and their provenance independently
+of either build. It checks store revisions, clusters, labels, panels,
+map, index, renders and receipts. The parent must reproduce the frozen
+sweep byte for byte. All 720 ordered questions, including exact starts,
+speeds and omissions, must match. Recompute the summaries and require
+at least 57 of 60 at each speed within ±5%. Small requires zero errors.
+On NAS every confident error must match a frozen error on the same
+question and file, at most once. Count each one as wrong. Report lost
+errors separately and compare fitted evidence on retained errors.
+
+This check assumes reviewed binaries, exclusive scratch and the
+registered settings. A local receipt detects accidental changes but
+cannot authenticate a binary. Store revisions cover source metadata,
+not peak contents. Unseen positive credits, new schemas and other
+snapshots require separate review. The command never scans a set,
+changes scoring or grants access to other data.
+
+### Run the development scans
+
+After a passing sweep or the verified exception above, run these
+commands to produce the remaining five reports and calibration.
 
 ```sh
 ev scan stakka-skynet-knowledge
@@ -239,8 +285,8 @@ digests. The final comparisons are still required.
 ### Compare before committing
 
 At each scale run the candidate build’s sweep, check the result, then
-run the five scans only if the sweep passes. Compare those six reports
-with the baseline using `ev regress "$name" --no-rerun --strict`.
+run the five scans only when eligible as described above. Compare
+those six reports with the baseline using `ev regress "$name" --no-rerun --strict`.
 Keep both flags. Without `--no-rerun` the command starts over and goes
 straight from a new sweep to scans. Without `--strict` the command can
 exit successfully with differences. Read the output.

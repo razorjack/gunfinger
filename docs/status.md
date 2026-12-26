@@ -37,7 +37,8 @@ The [December 15 update](history/status-2026-11-02-to-12-20.md#2026-12-15-the-li
 increased the count from 284 to 286 clusters and replaced the baselines.
 Verify provenance before use. The seven known NAS errors still fail
 the sweep. [Decision 5](decisions-queue.md#decided) permits a checked
-development comparison. Session 211 will implement the check.
+development comparison. Use the [frozen sweep check](evaluation.md#check-the-frozen-development-sweep)
+before the five scans.
 
 **Listening.** [December 17's 13 verdict and seven same-title lines](history/decisions-queue-161.md#decided) were
 approved on December 20, including **no** same-title credit for Morning
@@ -313,7 +314,14 @@ the saved correction on both scales. No change to detection or scores.
 ## 2026-12-26, session 211, known errors in development regression
 
 [Scope](brief-211.md) and [checks](session-211-checklist.md).
-Verified the saved 1321 patch and both frozen report sets.
-Check each error before continuing under decision 5.
 [1330](experiments/1330-development-regression.md) registers the
-two-scale comparison after independent review and 11 fixture tests.
+two-scale comparison. [1331](experiments/1331-development-parent.md)
+reproduced both Linux baselines apart from timing. The saved 1321
+correction changed five [small reports](experiments/1332-development-small.md)
+and all six [NAS reports](experiments/1334-development-scans.md).
+All four candidate strict comparisons exited 1. No confident file or
+credit changed. Both NAS sweeps [failed on the same seven errors](experiments/1333-development-nas.md).
+Keep the correction outside the product pending the user's decision.
+Both independent reviews, release tests, full suite with five optional
+skips and post-cleanup replay are complete. The [handoff](session-notes.md#session-211)
+records the final check and retained evidence.

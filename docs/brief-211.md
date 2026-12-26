@@ -9,3 +9,8 @@ patch on both scales. Record strict differences and calibration.
 Leave the correction outside Git. No other scans, listening, new draws,
 shared writes, replacement snapshot, adoption or publication.
 See [checks](session-211-checklist.md) for staging and review.
+
+[Outcome](experiments/1334-development-scans.md). Complete at both
+scales. The parent reproduced the frozen reports. The correction
+changed evidence and failed strict comparison. The same seven NAS
+errors remain. Keep the patch outside the product.
