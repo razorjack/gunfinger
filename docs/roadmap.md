@@ -119,7 +119,11 @@ statistics wait for D7.
   four hits from one frame crossing the splice supplied the extra
   window ([1221](experiments/1221-boundary-results.md)).
   Even a full-period delay changed source hits through the refinement
-  frame origin ([1251](experiments/1251-period-results.md)). Check
+  frame origin ([1251](experiments/1251-period-results.md)).
+  On 15 s cues [1261](experiments/1261-short-results.md) found changes
+  in confident names. Most source changes lacked a chain at one end
+  ([1262](experiments/1262-short-fits.md)). Separate aligned and offset
+  starts ([1263](experiments/1263-short-phase.md)). Check
   first-pass assignment when interpolated peaks in one frame straddle
   a window boundary ([1253](experiments/1253-period-timing.md)).
   Keep the second seed range for a separately registered comparison

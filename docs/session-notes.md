@@ -55,6 +55,7 @@ Numbers can be missing and merges can arrive out of order.
 - [200](#session-200), 2026-12-26, shared-passage figure, `s200-shared-passage-figure`.
 - [201](#session-201), 2026-12-26, session archives, `s201-session-archives`
 - [202](#session-202), 2026-12-26, full-period translation, `s202-period-translation`.
+- [203](#session-203), 2026-12-26, short-play timing, `s203-short-play-timing`.
 
 ## Session 161
 
@@ -139,3 +140,36 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   comparisons and the frame margins. The scorer reproduced the saved
   result byte for byte. Test whether shorter plays change confidence
   and separate the effect of alignment with the reference frames.
+
+## Session 203
+
+2026-12-26, `s203-short-play-timing` from local master `18e6dd16`.
+[Brief](brief-203.md) and [checks and commands](session-203-checklist.md).
+
+- Before [1260](experiments/1260-short-timing.md) at `1eb8d44f`, the
+  independent read-only Sol high review prompted separate stage and
+  shortfall counts, compatible controls and independent regeneration
+  of placement digests. Public fixtures and 66 targeted tests passed.
+- One instrumented release run with the 1250 probe. All historical
+  reports and controls passed. [1261](experiments/1261-short-results.md)
+  found 44 changed answers in the original shifted comparison with A.
+  [1262](experiments/1262-short-fits.md) rejected majority recovery.
+  [1263](experiments/1263-short-phase.md) explains the favourable starts.
+  See [paired counts](research/2026-12-26-short-timing.md) for joins,
+  blanks, extra copies, omission and controls. These are calibration
+  observations in the same 24 families.
+- Retain primary work/s203/ACTIVE through integration, REGISTERED,
+  run with numbered reports and cli.log traces, src and probe.diff,
+  result.json, pinned, results.sha256, checks and logs. No changes to
+  the product, shared stores, baselines, earlier studies, D1, D7 or
+  the reserve. Keep the 1253 window assignment question separate.
+- The second independent read-only Sol high review confirmed the
+  findings. We clarified repeat paths, byte comparison and cue timing.
+  The scorer replay matched byte for byte. Keep the 2.7 GiB audit
+  directory. For a separate study of missing chains, compare discovery
+  before refinement on both phases.
+- Integrated `8d66f5d4` on `18e6dd16` after both reviews. Rechecked
+  the probe, 66 tests and 5,760 historical replays. The score and
+  research tables matched byte for byte. Verified 13,302 play counts
+  and both shifted source comparisons from the retained reports and
+  traces. Keep the 28 missing chains separate from the 12 paired fits.
