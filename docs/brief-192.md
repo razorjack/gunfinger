@@ -11,3 +11,8 @@ records and locked dependencies are in scope. No other inputs, panel,
 collection, listening, set scan, product change, tuning or publication.
 Follow the [checklist](session-192-checklist.md). Can the controls support
 a useful challenge on partial overlap? Real versions and D7 remain open.
+
+[1150](experiments/1150-shared-signals.md) fixed the design and stopping
+criteria before the run. [1151](experiments/1151-shared-signal-results.md)
+passed the controls and reached the family floor. See the [analysis](research/2026-12-26-shared-signals.md)
+for paired source credit, losses, additional names and limitations.

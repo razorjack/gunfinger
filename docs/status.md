@@ -392,3 +392,8 @@ statistic and all seven tables.
 [1150](experiments/1150-shared-signals.md) registers paired default
 and shifted searches on synthetic signals. [Commands and checks](session-192-checklist.md).
 Keep the second seed range unused. Both validation panels remain closed.
+On 576 partial cues in 24 synthetic families, shifted identified the
+source on 105 more queries and added 202 wrong query-file pairs per index
+([1151](experiments/1151-shared-signal-results.md)). See the [analysis](research/2026-12-26-shared-signals.md)
+and [handoff](session-notes.md#session-192). Seek independent real
+passages separately. D1 and D7 stand.

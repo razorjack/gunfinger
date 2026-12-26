@@ -41,6 +41,7 @@ Numbers can be missing and merges can arrive out of order.
 - [189](#session-189), 2026-12-26, explaining shifted confidence, `s189-explain-shifted`.
 - [188](#session-188), 2026-12-26, short blended plays, `s188-blend-diagnosis`.
 - [187](#session-187), 2026-12-26, two window studies, `s187-window-statistics`.
+- [192](#session-192), 2026-12-26, synthetic shared passages, `s192-shared-fixtures`.
 
 ## Session 161
 
@@ -972,3 +973,33 @@ and [worked example](cli.md#explaining-a-short-play).
   232-file export and the matches against 184. Replayed all statistics
   from the retained evidence, checked all seven tables and repeated
   the 82 targeted tests. No new audio run during integration.
+
+## Session 192
+
+2026-12-26, `s192-shared-fixtures` from local master `05f649bd`.
+[Brief](brief-192.md), [checks and replay](session-192-checklist.md),
+[design and analysis](research/2026-12-26-shared-signals.md).
+
+- Before [1150](experiments/1150-shared-signals.md) at `78299e9d`,
+  independent Sol high review caught the missing seed for additions
+  in paired comparisons. Separated compatible alternatives, saved
+  both grid counts for strong relatives and checked the stopping rules.
+  The public fixture suite and 18 targeted tests passed.
+- [1151](experiments/1151-shared-signal-results.md) reached the
+  informativeness floor in both indexes. On 576 partial cues in 24
+  synthetic families shifted gained 105 source credits and added 202
+  wrong query-file pairs on either arm. It lost no source credit.
+  Adding the source to the index changed no confident relative there.
+  Keep the 288 identical cues separate.
+- Keep primary work/s192/ACTIVE for audit, REGISTERED, run.log (EXIT=0),
+  run.resources, score.resources, run, score, checksum lists and local
+  verification scripts. The scorer replays saved reports without WAVs.
+  See the checklist for details. Keep everything local.
+- No changes to the product, stores, historical scores, decisions,
+  publication holds or validation. No collection or private suite.
+  Leave the unused seed range for a separately authorised frozen
+  comparison. Independent real passages remain open.
+- Final independent Sol high review reproduced the report counts and
+  sensitivity comparisons with no findings. Repeated the tests and
+  replayed both score files byte for byte after removing generated
+  audio. S/signoff.log records the checks. The build was disposable.

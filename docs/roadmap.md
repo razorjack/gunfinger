@@ -107,6 +107,9 @@ statistics wait for D7.
   [1052](experiments/1052-passage-inventory-results.md) leaves ten
   detector-selected families with no independent verification. Keep
   validation for D1 and seek a separate catalogue screen for a version study.
+  [1151](experiments/1151-shared-signal-results.md) provides a synthetic
+  check for unplayed files. Keep the second seed range for a separately
+  registered comparison of a frozen candidate.
 - **Speed that wanders within a play.** ADR 0021 covers pitch rides. Test
   per-stretch speed only for a real marginal play. Short rides depend on the
   window rule (0180). Fitted alternatives failed (0251–0253, 0286).

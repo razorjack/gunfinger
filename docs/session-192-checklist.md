@@ -8,8 +8,8 @@ plus 30 GiB headroom before builds and runs. Stay within 15 GiB RAM.
 - [x] Check affinity, assignment, startup rules, local history and storage.
 - [x] Read prior evidence. Design synthetic controls, tests and scoring.
 - [x] First independent review, corrections and registration. Write REGISTERED.
-- [ ] Run only calibration. Check controls, provenance and paired counts.
-- [ ] Final independent review, repeat checks, update records and WORK-DONE.
+- [x] Run only calibration. Check controls, provenance and paired counts.
+- [x] Final independent review, repeat checks, update records and WORK-DONE.
 
 No tuning or real data. Stop if the registered checks fail.
 
@@ -78,3 +78,42 @@ identical cues. Save both grids and the fitted position for the strongest
 partial errors, including additions. The commands now stop on failure.
 S/tests2.log records all 18 passing tests. Four constructed checks in
 S/control-tests covered the two stopping boundaries and a false positive.
+
+## Calibration and replay
+
+S/REGISTERED contains `78299e9d643e2be4d89fcb3cceee2ab36886051b`.
+S/run.log ended with EXIT=0. Python 3.15.3, FFmpeg and FFprobe 9.0.3,
+Linux. Generation and searches took 9 min 57 s on a shared machine.
+S/results.sha256 records the two manifests, tool versions, rows and
+tables. The calibration input list has SHA-256
+`252cf8856f0a20ea712660101beee41e692bd9471d713485a7875a8a20b6d795`.
+All six checks passed. S/replay matched S/score byte for byte.
+
+S/audit.log records the independent agreement on 64 groups, 32 paired
+rule comparisons, 14 sensitivities and the strongest segments. S/detail.py
+and S/detail.log give the additional cross-tabulation. S/verify_pcm.py
+checked the paired samples, shared spans, cuts and fades. S/regenerate.py
+regenerated all 1,608 WAV digests in memory before cleanup. Replay
+without audio from the original directory using the commands below.
+
+```sh
+set -eu
+sha256sum -c "$S/results.sha256"
+python3 -B scripts/analysis/shared_score.py "$S/run" "$S/recheck" --split calibration
+cmp "$S/score/rows.json" "$S/recheck/rows.json"
+cmp "$S/score/tables.json" "$S/recheck/tables.json"
+python3 -B "$S/audit.py" "$S"
+python3 -B "$S/verify_changes.py" "$S"
+```
+
+## Final verification
+
+A fresh independent Sol high review recounted all 5,760 reports,
+checked the manifests, subgroup totals, 14 paired comparisons and
+strongest addition, and found no further issues. No change to the
+registered code or analysis. S/signoff.log records the repeated 18
+tests, four boundary checks, digests and independent recounts. Removed
+the verified WAVs and reproduced both score files byte for byte without
+them in S/post-cleanup. Removed the scratch build and temporary source
+tree. S/registered.sha256 retains the build digest. Both verdict diffs
+were empty. Keep ACTIVE for the integrator.
