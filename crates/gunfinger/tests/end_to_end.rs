@@ -251,6 +251,179 @@ fn a_synthetic_mix_is_identified_end_to_end() {
 }
 
 #[test]
+fn explain_uses_the_same_fit_as_identify_for_a_shifted_rescue() {
+    if !ffmpeg_available() {
+        return;
+    }
+    let dir = scratch_dir("explain-shifted");
+    let track = Track::random(3, 40.0);
+    write_wav(
+        &dir.join("library/signal.wav"),
+        &track.play(0.0, track.seconds, 1.0),
+    );
+    let mut mix = Mix::new(29.5);
+    mix.add(11.0, &track.play(6.0, 18.0, 1.03), 0.1);
+    let path = dir.join("mix.wav");
+    write_wav(&path, mix.samples());
+    let audio = path.to_str().unwrap();
+    let library = dir.join("library");
+    gunfinger(&dir, &["index", library.to_str().unwrap()]);
+
+    let identify = |extra: &[&str]| {
+        let mut args = vec![
+            "identify",
+            audio,
+            "--store-only",
+            "--playback",
+            "turntable",
+            "--start",
+            "10",
+            "--duration",
+            "21.5",
+            "-f",
+            "json",
+        ];
+        args.extend(extra);
+        let report: Value = serde_json::from_slice(&gunfinger(&dir, &args).stdout).unwrap();
+        assert_eq!(report["plays"][0]["asset"], "signal.wav");
+        report["plays"][0]["segments"][0].clone()
+    };
+    let explain = |at, around, playback, extra: &[&str]| {
+        let mut args = vec![
+            "explain",
+            audio,
+            "--store-only",
+            "--at",
+            at,
+            "--around",
+            around,
+            "--playback",
+            playback,
+            "--color",
+            "never",
+        ];
+        args.extend(extra);
+        String::from_utf8(gunfinger(&dir, &args).stdout).unwrap()
+    };
+
+    let plain = identify(&[]);
+    let shifted = identify(&["--window-rule", "shifted"]);
+    assert_eq!(plain["confidence"], "possible", "{plain}");
+    assert_eq!(shifted["confidence"], "confident", "{shifted}");
+    for key in [
+        "hits",
+        "windows",
+        "speed",
+        "start_seconds",
+        "end_seconds",
+        "track_start_seconds",
+        "track_end_seconds",
+    ] {
+        assert_eq!(plain[key], shifted[key], "{key}");
+    }
+    let other = &shifted["overlapping"];
+    assert_eq!(plain["windows"], 2);
+    assert_eq!(other["shifted_windows"], 3);
+    assert!(other["shifted_hits"].as_u64().unwrap() >= 240);
+
+    let before = explain("21.25", "10.25", "turntable", &["--windows"]);
+    let after = explain(
+        "21.25",
+        "10.25",
+        "turntable",
+        &["--window-rule", "shifted", "--windows"],
+    );
+    let original = format!(
+        "original  {} hits in 2 windows   short by 1 window",
+        plain["hits"]
+    );
+    assert!(before.contains("#1  possible  signal.wav"), "{before}");
+    assert!(
+        before.contains(&original) && !before.contains("shifted"),
+        "{before}"
+    );
+    assert!(
+        after.contains("excerpt 0:10-0:29.5   --at 0:21.25"),
+        "{after}"
+    );
+    assert!(after.contains("#1  confident  signal.wav"), "{after}");
+    assert!(after.contains(&original), "{after}");
+    let speed = shifted["speed"].as_f64().unwrap();
+    let alignment = format!(
+        "mix 0:11-0:28   in track 0:06-0:23   {:+.2}% turntable",
+        (speed - 1.0) * 100.0
+    );
+    assert!(
+        before.contains(&alignment) && after.contains(&alignment),
+        "{after}"
+    );
+    assert!(
+        after.contains(&format!(
+            "shifted   {} hits in 3 windows   passes",
+            other["shifted_hits"]
+        )),
+        "{after}"
+    );
+    let heading = "signal.wav: lines per window (first pass, original grid only)";
+    let (_, original_lines) = before.split_once(heading).unwrap();
+    let (_, shifted_lines) = after.split_once(heading).unwrap();
+    assert_eq!(original_lines, shifted_lines);
+    assert!(
+        after
+            .lines()
+            .any(|line| line.starts_with("  0:20-0:29.5") && line.ends_with("#1"))
+    );
+    assert!(!after.contains("0:20-0:30"));
+    assert!(
+        after
+            .lines()
+            .all(|line| line.len() <= 80 && !line.contains('\x1b')),
+        "{after}"
+    );
+
+    // One window can have lines without a candidate to fit.
+    let short = explain(
+        "14",
+        "3",
+        "gaps",
+        &["--asset", "SIGNAL", "--window-rule", "shifted", "--windows"],
+    );
+    assert!(short.contains("both ladders throughout"), "{short}");
+    assert!(short.contains("no candidate retained"), "{short}");
+    assert!(
+        short.contains("0:10-0:17") && short.contains("first pass, original grid only"),
+        "{short}"
+    );
+    assert!(!short.contains("shifted   ") && !short.contains("#1"));
+    let absent = explain("30", "5", "key-lock", &["--asset", "missing"]);
+    assert!(absent.contains("outside the decoded excerpt") && absent.contains("playback key-lock"));
+    assert!(absent.contains("no asset in the index"), "{absent}");
+}
+
+#[test]
+fn explain_rejects_shifted_windows_with_the_single_pass_matcher() {
+    let output = Command::new(env!("CARGO_BIN_EXE_gunfinger"))
+        .args([
+            "explain",
+            "mix.wav",
+            "--at",
+            "10",
+            "--window-rule",
+            "shifted",
+            "--single-pass",
+        ])
+        .env("NO_COLOR", "1")
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(2));
+    let message = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        message.contains("cannot be used with") && message.contains("--single-pass"),
+        "{message}"
+    );
+}
+
+#[test]
 fn a_damaged_file_is_passed_over_until_it_changes() {
     if !ffmpeg_available() {
         return;
@@ -1294,6 +1467,23 @@ fn the_removed_window_options_are_refused_by_the_parser() {
         &["identify", "mix.wav", "--shifted-windows"][..],
         &["identify", "mix.wav", "--window-rule", "two-windows"],
         &["identify", "mix.wav", "--window-rule", "overlapping"],
+        &["explain", "mix.wav", "--at", "10", "--shifted-windows"],
+        &[
+            "explain",
+            "mix.wav",
+            "--at",
+            "10",
+            "--window-rule",
+            "two-windows",
+        ],
+        &[
+            "explain",
+            "mix.wav",
+            "--at",
+            "10",
+            "--window-rule",
+            "overlapping",
+        ],
     ] {
         let refused = Command::new(env!("CARGO_BIN_EXE_gunfinger"))
             .args(args)

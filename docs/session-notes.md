@@ -38,6 +38,7 @@ Numbers can be missing and merges can arrive out of order.
 - [185](#session-185), 2026-12-25, stability near 240, `s185-threshold-stability`.
 - [186](#session-186), 2026-12-25, testing with public inputs, `s186-public-tests`.
 - [184](#session-184), 2026-12-25, longer blends, `s184-mixing-conditions`.
+- [189](#session-189), 2026-12-26, explaining shifted confidence, `s189-explain-shifted`.
 
 ## Session 161
 
@@ -861,3 +862,42 @@ and [protocol and analysis](research/2026-12-25-threshold-stability.md).
   byte. A separate recount from the detections matched the four
   primary interval endpoints for each population. Both verdict diffs
   were empty. The private suite was outside scope.
+
+## Session 189
+
+2026-12-26, `s189-explain-shifted` from local master `031569aa`.
+[Brief](brief-189.md), [checks and commands](session-189-checklist.md)
+and [worked example](cli.md#explaining-a-short-play).
+
+- At `ab3f295a`, `explain --window-rule shifted` traces a search
+  with the same window rule as `identify`. One synthetic 18 s play
+  goes from possible to confident with 547 hits in two original
+  windows and 547 in three shifted windows. The first-pass trace has
+  202 and 242 hits. Its lines stay on the original grid. The trace
+  has no fitted per-window breakdown. A shorter excerpt has one
+  line and no retained candidate.
+- Match the decoded excerpt, matcher, index and playback when comparing
+  individual segments. For `explain --playback gaps`, compare with
+  `identify --playback both`. Grouping, masking and gap selection
+  cannot be inferred from this diagnostic.
+- The first independent Sol high review prompted the check for
+  identical first-pass rows, explicit playback comparison and
+  priority for displayed chains when other candidates are hidden.
+  All five completion scripts, help and the manual include the option.
+- A fresh Sol high review confirmed the rescue and prompted a width
+  check for hour-long timestamps and the list of settings to match
+  when comparing with `identify`. The table now wraps long chain
+  labels. The final [checks](session-189-checklist.md#final-review)
+  passed on Linux with 1,151 Rust, 14 Node and 45 Python tests and
+  no skips. Both verdict diffs were empty.
+- Primary `work/s189` holds the synthetic examples (`old`, `verified`,
+  `verified-shifted`, `verified-short`, `verified-report.json`) and logs.
+  See `signoff.log`, `postreview.log` and `postreview.resources`.
+  We used synthetic fixtures only. Detection, report formats, baselines,
+  shared stores, defaults and publication decisions remain unchanged.
+  D1 and both validation holds stand. Keep the full private suite
+  for separate authorised verification.
+- Integrated `46ad6ded` locally on `031569aa`. Verified both reviews
+  and the fixture run. All six diagnostic unit tests and both end-to-end
+  checks passed on a fresh offline build. The three synthetic transcripts,
+  help, manual and five completion scripts matched the reviewed versions.
