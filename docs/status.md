@@ -505,3 +505,9 @@ co-reports from 288 to 93 with no lost source credits
 Integrated `8a74d769` locally. Verified the same query bytes across
 all four copy lengths and reproduced the score from 13,824 reports.
 At 12 s all 93 shifted co-reports had the shared part at the end.
+
+## 2026-12-26, session 198, silence before a cue
+
+[Scope](brief-198.md) and [checks](session-198-checklist.md).
+Test whether the 12 s asymmetry in 1201 reverses when only the
+placement of each fixed cue changes. Review before registration.
