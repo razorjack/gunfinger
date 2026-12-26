@@ -519,8 +519,8 @@ See the [checklist](../../session-196-checklist.md) for commands.
   one of 200 sources across 15 queries separately from one of 3,000
   controls and four of 1,400 sources across 12 queries. At the engine
   comparison’s primary settings 25 and 48 queries over 97.90 hours
-  give 0.255 and 0.490 per hour. Counting 28 and 82 files on queries
-  in their place would change both rates.
+  give 0.255 and 0.490 per hour. Substituting the 28 and 82 query-file
+  pairs would change both rates.
 - In 1141 ten extra credits out of 936 give +1.07 points. In 1173
   the two maxima equal 9/28. The strict comparison admits neither.
   In 1181 a single play accounts for both rules’ gains on the same
@@ -530,7 +530,8 @@ See the [checklist](../../session-196-checklist.md) for commands.
 
 The first review found that the shorter engine account had lost the
 sampling procedure. Restored the maximum relative strength per pair,
-the quarter-threshold floor, the unequal draws and missing outcomes.
+the quarter-threshold floor, unequal selection probabilities and missing
+outcomes.
 The note now states the primary gain result and counts three new
 assertions on indistinguishable cues, including the correct source.
 
@@ -542,3 +543,26 @@ error units and the contrast tie. Numbered tables and their scroll
 regions use the visible caption as their accessible name. Text labels
 in the first column are row headers. The browser checks the associations
 and that both pairs of narrow tables fit at 320 px.
+
+### Final review of the shared-passage note
+
+The independent review of `630eadd2` confirmed the sample definition,
+the comparison by duration and the tie on the complete copy. It found
+two places to improve the record.
+
+- The intact-excerpt score counts seven recording-file pairs across
+  six recordings. It does not report seven distinct library files.
+- The text scan accepted 218 in place of 212 for the default and
+  missed a swap of the two full-copy counts. The checker now compares
+  the default’s 212 clean answers and zero changes with 1181. It checks
+  the two new wrong query-file pairs and three new assertions per rule
+  separately. Tests mutate each of these counts.
+
+The six research documents passed 1,251 numerical checks against source
+text and arithmetic. The rendered pages match the headings and all
+93 table rows including headers. We checked caption associations on
+14 tables, the recipe’s 12 command blocks and the local links. We
+inspected both themes, including the two new tables at 320 px.
+The site checks cover draft status, privacy and the files in the build.
+This verifies the presentation of existing results. We did not repeat
+the experiments or test a distribution.

@@ -456,6 +456,19 @@ def check_passages(note, engines, paper, findings):
     compare("Gain on mixed plays", re.findall(
         r"batch of (\d+) blends lasting 15 seconds, two searches went from (\d+) to (\d+) credits", note),
         [tuple(mixed[1:4])])
+
+    replay = source_path("1181").read_text()
+    primary = table(replay, "Rule | Source | Clean")[0]
+    compare("Default gain replay", [primary[0], primary[-1]], ["Default L", "0 / 0"])
+    compare("Default clean answers with gain", re.findall(
+        r"gain clean answers on the (\d+) partial cues with the source indexed\. It stayed at (\d+)", note),
+        [(str(totals[0]), primary[2])])
+    counts = re.findall(r"(\w+) new wrong query-file pairs across two catalogues,\s+"
+                        r"(\w+) new ambiguous assertions", replay)
+    compare("Full-copy source counts", len(counts), 1)
+    compare("Full-copy errors and assertions per rule", re.findall(
+        r"(\w+) new wrong query-file pairs per rule across the two catalogues\. "
+        r"Counting the source too gives (\w+) new assertions per rule", note), counts)
     return errors
 
 

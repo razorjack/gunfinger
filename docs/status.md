@@ -485,4 +485,6 @@ The [shared-passage note](publication/paper/shared-passages.md) separates
 synthetic test. Both articles keep the original scores and explain
 [what listening changes](research/2026-12-26-listening-audit.md).
 The [audit](publication/paper/check.md#10-session-196-tracklist-errors)
-records the first review. Verify the final text and renders independently.
+covers both reviews and the number and site checks. See the
+[handoff](session-notes.md#session-196) for the retained build and
+review limits. Verify the proposed distribution separately before release.

@@ -44,6 +44,9 @@ class Tables(unittest.TestCase):
                          ("105 more source", "104 more source"), ("six more clean", "five more clean"),
                          ("202 such pairs across 104", "104 such pairs across 202"),
                          ("82 on 48", "48 on 82"), ("9/28", "5/12"),
+                         ("stayed at 212", "stayed at 218"),
+                         ("two new wrong query-file pairs", "three new wrong query-file pairs"),
+                         ("three new assertions", "two new assertions"),
                          ("zero of 240", "zero of 936"), ("18 to 28 credits", "28 to 18 credits")]:
             with self.subTest(old=old):
                 self.assertTrue(check_passages(note.replace(old, new), self.engines.replace(old, new),

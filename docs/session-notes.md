@@ -47,6 +47,7 @@ Numbers can be missing and merges can arrive out of order.
 - [193](#session-193), 2026-12-26, listening and historical scores, `s193-listening-audit`.
 - [194](#session-194), 2026-12-26, spectral verification, `s194-spectral-verification`.
 - [195](#session-195), 2026-12-26, refinement gain on shared passages, `s195-gain-shared-passages`.
+- [196](#session-196), 2026-12-26, tracklist errors in the research drafts, `s196-research-revision`.
 
 ## Session 161
 
@@ -1190,3 +1191,33 @@ and [worked example](cli.md#explaining-a-short-play).
   three probe tests, 1,184 recount checks and the five table checks.
   The score matched byte for byte. All changed pilot decisions
   came from one query across different catalogues.
+
+## Session 196
+
+2026-12-26, `s196-research-revision` from local master `83658273`.
+[Brief](brief-196.md), [checks and replay](session-196-checklist.md)
+and [audit](publication/paper/check.md#10-session-196-tracklist-errors).
+
+- At `630eadd2` the [sixth draft](publication/paper/draft.md) retains
+  the paired comparison on fixed fits and both unresolved retention
+  tests. The [note](publication/paper/shared-passages.md) separates
+  source credit from clean answers, distinguishes partial and complete
+  copies and reports why the two recovery proposals stopped. On 576
+  partial cues the shifted rule gained 105 source credits and six clean
+  answers on balance. Duration and shared length changed together.
+- The [engine comparison](publication/paper/engines.md) and methods
+  use 1162 to explain the original counts. Strongest candidates alone
+  cannot establish corrected curves. No changes to scores, labels,
+  decisions, detection, stores, distribution or release.
+- The first independent Sol high review led to the sample procedure,
+  separate counts for ambiguous assertions, stronger number checks
+  and accessible table names and row headers. The second corrected
+  the unit for intact excerpts and prompted checks on the gain replay.
+  See the checklist for the two review transcript filtering incidents.
+- The locked build and checks ran offline on Node 24.18.0. The six
+  Python tests, five site unit tests and 23 site checks passed. Primary
+  work/s196 holds dist, scripts, logs and captures. Run S/verify final
+  from this checkout. Only the integrator releases ACTIVE.
+- Keep D1 and D21–23 open where applicable. Independent evidence on
+  real versions and short plays is still missing. Check the actual
+  distribution and source terms separately before release.
