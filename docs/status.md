@@ -455,4 +455,5 @@ now selects numbered notes explicitly to avoid the closed ledger.
 [1170](experiments/1170-spectral-protocol.md) specifies an independent
 replay of the 936 difficult placements and a conditional development
 screen for fixed-map power contrast. [Checks](session-194-checklist.md).
-Keep the existing rules, gain comparison and publication holds separate.
+[1171](experiments/1171-spectral-reach.md) reproduced 385 reachable
+placements. Proceed to the registered pilot only.

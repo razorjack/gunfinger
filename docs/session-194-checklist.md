@@ -60,3 +60,15 @@ Check S/pinned against the probe and diff, S/REGISTERED, stage.log
 and stage.time (replace stage with reach or pilot). Keep ACTIVE.
 After review rustfmt, all three Rust and all eight Python fixtures passed
 without skips (S/rust-tests.log and S/test2.log, exit 0).
+
+## Reach
+
+S/REGISTERED contains `00c8d0e7a010fec81fe4790fa048463348163199`.
+The first run gf194-reach-a exited 0 (reach.log), 85.24 s wall,
+1,094.13 s user, 42.21 s system, reported peak RSS 107,864 KiB
+(reach.time). Timings indicative. The probe and diff digests matched.
+S/reach holds the manifests, blind traces, truth and result.json
+(`6038ec0ed636c0ac04282492f36c0c4a81c79ec4463dcdd4bfa0dcc79bfd9704`).
+S/recount.py reach independently replayed the stored 188 vectors
+and reproduced every total (verify-reach.log, exit 0).
+[1171](experiments/1171-spectral-reach.md) permits the one pilot.
