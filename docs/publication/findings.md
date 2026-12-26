@@ -67,13 +67,15 @@ On the first group of passages, across 1,120 results, the default made 169 such 
 
 <!-- src: 0830, 0832, 0905, 1040, 1041, 1042, scoring -->
 
-On 3,000 new recordings left out of the index, pooling at 200 added files beyond the default on three recordings, searching twice on two and the recount at 240 on none. The default and the recount still flagged six recordings apiece. We also tried random passages from 1,400 new recordings with relatives by name. Across the planned rules, only six recordings produced a version name. None of the comparisons had enough added cases. Neither test gave us enough mistakes to rank the rules reliably.
+On intact excerpts from 3,000 recordings we meant to leave out, pooling at 200 added files beyond the default on three recordings, searching twice on two and the recount at 240 on none. The default and the recount still flagged six recordings apiece. We also tried random passages from 1,400 new recordings with relatives by name. Across the planned rules, only six recordings produced a version name. None of the comparisons had enough added cases. Neither test gave us enough mistakes to rank the rules reliably.
 
 <!-- src: 0920, 0921, 0940, 0941 -->
 
-We kept the labels used when we scored these tests. Later listening turned up both missed copies of the right recording and genuine wrong versions. Even when the names had nothing in common, the recordings could share music. These were selected examples, so we can’t use them to estimate how often a listener would see a wrong name.
+When we listened later, we found that a copy of one of those 3,000 recordings was still in the index. And a file with the same name as the source could be the wrong version. The counts above keep the original labels.
 
-<!-- Source: subsequent targeted listening, qualitative only. See paper/claims.md. -->
+Imagine a DJ plays a tune and the list gives you both the original and a remix. The right file is there, but which did the DJ play? In a [test with synthetic sounds](/research/shared-passages/) <span class="draft-mark">Draft</span> we copied part of each cue into two other files. On 576 queries the shift found the source 105 more times. It gave us just six more answers with the source alone, because it also picked up the unplayed files. We don’t know how often that happens in real sets.
+
+<!-- src: 1151, 1162, listening, passage-results -->
 
 ## What you can check
 

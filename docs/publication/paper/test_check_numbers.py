@@ -1,11 +1,11 @@
 import unittest
 
-from check_numbers import HERE, check_tables, NOTES, SOURCE, source_path
+from check_numbers import HERE, check_passages, check_tables, NOTES, SOURCE, source_path
 
 
 class Sources(unittest.TestCase):
     def test_records(self):
-        names = "0794 0851 1010 1011 1020 1021 1030 1031 1040 1041 1042 1060 1061 1062 1070 1071 1072 1080 1081 1090 1091 1100 1101 1110 1111 methods adr-0028 lit design prior-work".split()
+        names = "0794 0851 1010 1011 1020 1021 1030 1031 1040 1041 1042 1060 1061 1062 1070 1071 1072 1080 1081 1090 1091 1100 1101 1110 1111 1140 1141 1150 1151 1160 1161 1162 1170 1171 1172 1173 1180 1181 methods adr-0028 lit design prior-work".split()
         self.assertEqual(SOURCE.findall(", ".join(names) + "."), names)
         for name in names + list(NOTES):
             with self.subTest(name=name):
@@ -23,6 +23,31 @@ class Tables(unittest.TestCase):
     window = (HERE / "draft.md").read_text()
     methods = (HERE / "methods.md").read_text()
     engines = (HERE / "engines.md").read_text()
+
+    def test_shared_passages(self):
+        note = (HERE / "shared-passages.md").read_text()
+        findings = (HERE / "../findings.md").read_text()
+        self.assertEqual(check_passages(note, self.engines, self.window, findings), [])
+        for old, new in [("Default | Shifted", "Shifted | Default"),
+                         ("576 synthetic queries", "521 synthetic queries"),
+                         ("576 queries the shift", "521 queries the shift"),
+                         ("105 source credits", "104 source credits"),
+                         ("net gain was **six**", "net gain was **five**"),
+                         ("416 queries by default and 521", "521 queries by default and 416"),
+                         ("204 queries by default and 308", "308 queries by default and 204"),
+                         ("396 and 598", "598 and 396"),
+                         ("212 | 218", "218 | 212"), ("0 | 5", "5 | 0"),
+                         ("same 576 queries", "same 288 queries"),
+                         ("duration has 288", "duration has 576"),
+                         ("116 | 218", "128 | 233"), ("96 | 0", "0 | 96"),
+                         ("+102", "−102"), ("−96", "+96"),
+                         ("105 more source", "104 more source"), ("six more clean", "five more clean"),
+                         ("202 such pairs across 104", "104 such pairs across 202"),
+                         ("82 on 48", "48 on 82"), ("9/28", "5/12"),
+                         ("zero of 240", "zero of 936"), ("18 to 28 credits", "28 to 18 credits")]:
+            with self.subTest(old=old):
+                self.assertTrue(check_passages(note.replace(old, new), self.engines.replace(old, new),
+                                               self.window.replace(old, new), findings.replace(old, new)))
 
     def test_papers(self):
         self.assertEqual(check_tables(self.window, self.engines, self.methods), [])

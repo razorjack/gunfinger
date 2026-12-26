@@ -27,7 +27,8 @@ Read `docs/publication/paper/claims.md` before editing the paper. Keep
 the source comments, evidence and registered distinctions intact. Run
 the number check in `docs/publication/paper/check.md` before and after.
 The check covers both articles, the [methods](publication/paper/methods.md),
-findings and open questions. Keep the kit and licence section headings
+[shared-passage note](publication/paper/shared-passages.md), findings and
+open questions. Keep the kit and licence section headings
 stable in the publication and figure READMEs. The material page extracts them by name.
 
 ## Build and check
@@ -66,7 +67,11 @@ What the checks cover:
   in both colour modes for errors and sideways scroll. The home page must show
   the command and the full text of `fig4-mix/tracklist.txt` before
   the timeline, with long lines wrapping at phone widths. The test
-  checks that the two main paper tables fit without scrolling and
+  checks that the two main paper tables and both shared-passage tables fit without
+  scrolling. For a numbered table keep its caption (for example
+  `**Table 1.**`) immediately above the table and leave the text label
+  column unaligned. The renderer links the caption to the table and marks
+  the labels as row headers. The test also
   exercises the theme switch and the states in `tests/states.ts`,
   including playback and animations, with and without reduced motion.
   On the sound picture, the arrow keys move the time and frequency

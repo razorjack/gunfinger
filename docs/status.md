@@ -480,6 +480,9 @@ registered decision and all five tables. No change to detection.
 ## 2026-12-26, session 196, tracklist errors in the research drafts
 
 [Scope](brief-196.md) and [checks](session-196-checklist.md).
-The sixth draft passed the starting number check. Compare the historical
-scoring units with [1162](experiments/1162-listening-results.md) and
-the two recovery proposals with [1181](experiments/1181-gain-passage-results.md).
+The [shared-passage note](publication/paper/shared-passages.md) separates
+105 extra source credits from six net clean answers in the fixed
+synthetic test. Both articles keep the original scores and explain
+[what listening changes](research/2026-12-26-listening-audit.md).
+The [audit](publication/paper/check.md#10-session-196-tracklist-errors)
+records the first review. Verify the final text and renders independently.

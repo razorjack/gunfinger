@@ -214,6 +214,8 @@ We required removing overlap to beat both alternatives with positive lower limit
 
 <!-- src: 1081, 1110, 1111, blends -->
 
+We also tried raising the level during refinement and checking spectral power at the fitted times and frequencies. The [shared-passage tests](/research/shared-passages/#can-we-recover-more-faded-plays-safely) <span class="draft-mark">Draft</span> explain why neither proposal passed.
+
 ### How easily can the fit change?
 
 In a separate registered stress test we added noise at different levels without competing music. We selected the closest eligible counts to 240 in the range 210 to 270, requiring three windows. The default selected 69 targets at 20 s and the shifted rule selected 58 at 17 s. The sets overlap. Adding 12 files gained one answer in each group and lost none. Keeping the original first-pass list of excluded hashes removed both changes.
@@ -371,6 +373,14 @@ Across registered rules the random passages produced a version name on just six 
 
 <!-- src: 0920, 0921, 0940, 0941, 0942 -->
 
+### Reading the counts after listening
+
+The [listening audit](/research/shared-passages/#was-the-source-really-absent) <span class="draft-mark">Draft</span> links selected file pairs to the original counts. For the 200 recordings behind Figure 2, one source still had an indexed copy. Table S7 concerns two different samples. A copy remained for one source in the intact excerpts and at least four in the random passages. We’ve left the denominators and intervals with the tests as run.
+
+In S7, one of the second search’s two additions on intact excerpts qualifies for an earlier title credit that hasn’t been applied. The other adds a wrong version to an already affected recording. On the random passages, the shifted rule’s one added version with the source absent was a wrong version by ear. With the source present it appeared beside the correct recording. Counting substitutions alone misses that cost.
+
+<!-- src: 1160, 1162, listening -->
+
 ## How to repeat the comparisons
 
 Start with the [local-archive recipe](/material/unmixdb-window-test/). It needs a compatible Git checkout, Python 3.11 or later and three UnmixDB archives. The local plans distinguish what we specified before each search from later checks on saved results.
@@ -387,7 +397,7 @@ The [separate kit](/material/#kit) passed 40 checks on locally exported evidence
 
 <!-- src: 0931, 0933, 0934, 1021, 1042, scoring -->
 
-The [extended offline run](/material/unmixdb-window-test/#repeat-both-studies-offline) reproduced the control, all three extension designs and the extension score, then checked the hit sets and intervals. These are local repeats on the same recordings. The runner does not include the separate borderline or blend diagnostics.
+The [extended offline run](/material/unmixdb-window-test/#repeat-both-studies-offline) reproduced the control, all three extension designs and the extension score, then checked the hit sets and intervals. These are local repeats on the same recordings. The runner does not include the separate borderline or blend diagnostics, shared-passage experiments, recovery proposals or listening audit.
 
 <!-- src: 1100, 1101, repeat -->
 

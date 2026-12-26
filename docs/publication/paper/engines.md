@@ -117,11 +117,23 @@ The pooled result depends on how often we generated each condition. Removing the
 
 <!-- src: 0802, 0803 -->
 
-A fresh comparison needs independent families, agreed error definitions and a mix of conditions fixed before search. The 58 listening questions for this comparison combined deliberate selections with a sample drawn with unequal probabilities. The answers alone cannot establish how common each kind of error is across all matches.
+## What did the listener hear?
 
-In subsequent targeted listening we heard both previously missed copies and genuine wrong versions. A match with no artist or title in common could still reflect shared audio. The “other” category above uses the evidence available when we froze the labels. We haven’t rescored either engine here.
+For each engine and query we took the strongest candidate classed as wrong, even below the acceptance threshold. Across both engines we kept each unresolved file pair once, at its greatest strength relative to the engine’s usual threshold. We included development queries and queries excluded from the test. Of 4,284 pairs, 3,950 fell below a quarter of the threshold and had no chance of selection.
 
-<!-- src: 0801, 0804, 0805 -->
+We divided the remaining 334 pairs into four bands by strength and sampled 13 per band. Four draws couldn’t be aligned for listening. The other 48 and ten deliberately chosen pairs made up the 58 questions. When estimating shares among eligible pairs we weighted each band by its size, kept missing and uncertain answers separate and excluded the deliberate choices. These estimates don’t describe all matches or errors per hour.
+
+For the comparison below we linked the listener’s judgements directly to the strongest wrong file on each test query where it passed the stated rule. A pair could recur across queries. The [listening audit](/research/shared-passages/#what-listening-changed) <span class="draft-mark">Draft</span> explains how a different recording could still earn title credit.
+
+At the engines’ **usual settings**, pairs had one test query with an “other” error and triplets had two. Each affected query had just one file in that class. Both engines named the same file that earned title credit on later listening. Applying that credit alone would leave zero such queries for pairs and one for triplets. The remaining file shared audio with the source. Lack of a name link didn’t establish a chance match.
+
+<!-- src: 0801, 0804, 0805, 1162, listening -->
+
+At the **primary joint ceilings** in Table 3, pairs had 28 “other” query-file pairs on 25 queries and triplets had 82 on 48. A second file can keep a query in the count after the strongest file earns credit. Even for that one title credit the decrease could be zero or one query per engine.
+
+The strongest rows omit the remaining candidates, correct-answer flags and audible partners. New judgements could also change which recordings belong to the same family and therefore which side of the comparison they enter. We can’t reconstruct the curves, recalibrate thresholds or rank the engines from these rows. Table 3 and its intervals retain the original labels. A fresh comparison needs independent families, agreed error definitions and a mix of conditions fixed before search.
+
+<!-- src: 0801, 0802, 1162, listening -->
 
 ## What can be checked?
 

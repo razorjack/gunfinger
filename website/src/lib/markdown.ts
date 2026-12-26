@@ -115,10 +115,19 @@ function stripTags(html: string): string {
 
 /** Tables scroll inside their own box, and cells take the alignment the shared styles read. */
 function wrapTables(html: string): string {
-  return html
-    .replace(/<(t[dh]) style="text-align: ?(right|center)">/g, '<$1 align="$2">')
-    .replace(/<table>/g, '<div class="table" tabindex="0" role="group" aria-label="Table"><table>')
-    .replace(/<\/table>/g, "</table></div>");
+  const aligned = html.replace(/<(t[dh]) style="text-align: ?(right|center)">/g, '<$1 align="$2">');
+  return aligned.replace(
+    /(?:<p>(<strong>Table (S?\d+)\.<\/strong>.*?)<\/p>\s*)?<table>([\s\S]*?)<\/table>/g,
+    (_all, caption: string | undefined, number: string | undefined, cells: string) => {
+      if (!caption) {
+        return `<div class="table" tabindex="0" role="group" aria-label="Table"><table>${cells}</table></div>`;
+      }
+      const id = `table-${number}`;
+      // Numbered tables use an unaligned first column for row labels.
+      const rows = cells.replace(/<tr>\s*<td>(.*?)<\/td>/g, '<tr><th scope="row">$1</th>');
+      return `<p id="${id}">${caption}</p><div class="table" tabindex="0" role="group" aria-labelledby="${id}"><table aria-labelledby="${id}">${rows}</table></div>`;
+    },
+  );
 }
 
 function anchorHeadings(html: string, prefix: string): string {

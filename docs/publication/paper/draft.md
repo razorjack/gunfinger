@@ -121,13 +121,13 @@ Lowering the requirement to two windows or pooling across grids recovered still 
 
 We then varied the placement of known shared passages from the nine families used for calibration and changed which copies were indexed. On the first panel of 1,120 results, those three rules produced 179, 258 and 281 wrong result-file pairs respectively. One result can name several wrong files. On the second panel of 760 results all three counts were zero. Matching one calibration count didn’t settle the comparison.
 
-In a separate test on 3,000 omitted recordings, Recount added no flagged file beyond the default. **Both flagged six recordings.** We counted documented relatives and files whose identity was unresolved at scoring. The [error comparisons](/research/window-study-methods/#what-matching-one-error-count-leaves-out) <span class="draft-mark">Draft</span> distinguish new files, affected results and recordings.
+On intact excerpts from 3,000 recordings we intended to leave out, Recount added no flagged file beyond the default. **Both flagged six recordings.** Later listening showed that one recording still had a copy in the index. We kept the original labels and counts. The [methods](/research/window-study-methods/#what-matching-one-error-count-leaves-out) <span class="draft-mark">Draft</span> explain what counted as a flag.
 
-<!-- src: 0790, 0792, 0794, 0905, 0921, 1042, scoring, paired -->
+<!-- src: 0790, 0792, 0794, 0905, 0921, 1042, scoring, paired, 1162, listening -->
 
-Later, we listened to selected pairs. Some apparent errors were copies we had missed. Others were genuine cases of naming the wrong version. Even when artist and title didn’t overlap, the recordings could share music. We kept the original labels for every count above. The listening examples can’t tell us how often each kind of error occurs.
+Finding the source can still leave a DJ with a wrong name. In a [controlled test of shared passages](/research/shared-passages/) <span class="draft-mark">Draft</span> we knew exactly which files shared part of each cue. On 576 synthetic queries with the source indexed, Recount gained **105 source credits** over the default. But it often named an unplayed file too. Counting only answers that named the source alone, the net gain was **six**.
 
-<!-- Source: subsequent targeted listening, qualitative only. See claims.md. -->
+<!-- src: 1151, passage-results -->
 
 ## What this means for a tracklist
 
@@ -143,7 +143,7 @@ Gunfinger offers the recount with `identify --window-rule shifted`. It keeps the
 
 ## How to check the results
 
-The [offline recipe](/material/unmixdb-window-test/) covers the original study and the extension. It needs the local archives and a compatible checkout. We repeated both on the same recordings. The private evidence remains withheld. See the [methods and additional results](/research/window-study-methods/) <span class="draft-mark">Draft</span> for scoring, uncertainty, related work and the limits of that repeat.
+The [offline recipe](/material/unmixdb-window-test/) covers the original study and the extension. It excludes the shared-passage tests and listening audit. It needs the local archives and a compatible checkout. We repeated both on the same recordings. The private evidence remains withheld. See the [methods and additional results](/research/window-study-methods/) <span class="draft-mark">Draft</span> for scoring, uncertainty, related work and the limits of that repeat.
 
 <!-- src: 1062, 1101 -->
 
