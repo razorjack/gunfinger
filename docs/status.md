@@ -129,3 +129,10 @@ Integrated `11e2f1e4` locally. The two measured states agree with
 Moved sessions 162–199 and intervening decisions in recorded order.
 See the [checks and word counts](session-201-checklist.md) and
 [handoff](session-notes.md#session-201). Integrated `9c6a815d` after verification.
+
+## 2026-12-26, session 202, translating a cue by one window
+
+[Scope](brief-202.md) and [checks](session-202-checklist.md).
+[1250](experiments/1250-period-translation.md) tests whether the start
+of refinement accounts for changed counts in 1212. The public fixtures,
+46 synthetic tests and protocol review passed. Next, verify the replay.
