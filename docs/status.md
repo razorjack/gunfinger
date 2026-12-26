@@ -309,3 +309,11 @@ Keep the 240-hit threshold and count all seven NAS errors.
 development comparison after verifying the known failures against
 the frozen inputs. Stop on any new error. Session 211 will check
 the saved correction on both scales. No change to detection or scores.
+
+## 2026-12-26, session 211, known errors in development regression
+
+[Scope](brief-211.md) and [checks](session-211-checklist.md).
+Verified the saved 1321 patch and both frozen report sets.
+Check each error before continuing under decision 5.
+[1330](experiments/1330-development-regression.md) registers the
+two-scale comparison after independent review and 11 fixture tests.
