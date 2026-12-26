@@ -607,3 +607,15 @@ test reads those visible labels. The note describes the boundary case
 as a replay of another placement in the same study. The 128 ms frame
 belongs to the continuous query and crosses the time to which the
 splice in the unplayed reference maps.
+
+### Final review of the cue figure
+
+A fresh review of `e9038a72` found no further issues. The reviewer
+checked the paired counts, the explanation of the third window,
+the two states at three widths in both themes and the script-free
+and Markdown versions. The rendered note retained its draft marks,
+captions and row headers. The 1,288 number references passed the
+source and arithmetic checks. All 25 site checks passed offline.
+The [handoff](../../session-notes.md#session-200) points to the
+retained build. These checks cover the presentation of prior studies.
+They do not test the planned distribution.

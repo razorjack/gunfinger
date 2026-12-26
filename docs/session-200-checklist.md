@@ -10,7 +10,7 @@
   signs, geometry, controls and fallback.
 - [x] Check offline build, links, draft marks, privacy, tables and captures.
 - [x] Review the science, presentation and tests, correct and commit.
-- [ ] Review final text and renders independently. Retest, retain the
+- [x] Review final text and renders independently. Retest, retain the
   build and evidence, finish the handoff and sign off.
 
 ## Replay
@@ -76,3 +76,20 @@ Only the two summaries in the rendered research index and note changed.
 The 18 captures in S/screens-final are byte-identical to the inspected
 S/screens-reviewed captures. The numbered tables retain their captions
 and row headers. The figure fits at 320, 390 and 1280 px in both themes.
+
+## Final review and integration audit
+
+The second independent read-only Sol high review of `e9038a72`
+found no further issues. The reviews ran sequentially. The final
+browser log ends with 25 passing checks and exit zero. The retained
+build matches the checkout build byte for byte. We removed only
+`website/dist`, `website/node_modules` and `website/.astro` here.
+
+From this checkout, with M, D and S exported as above, run
+`"$D/run-serial" "$S/verify" final` with Python and Beautiful Soup.
+It repeats the number and drawing checks, verifies S/dist against
+S/dist.sha256 and checks links, headings, tables, draft marks, the
+figure caption, screenshot inventory, logs and unchanged protected
+paths. See S/after-cleanup.log. S/inspect records working and staged
+diffs and checks both protected files before each commit. Keep
+S/ACTIVE through integration.

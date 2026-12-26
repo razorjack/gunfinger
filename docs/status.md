@@ -538,5 +538,7 @@ exclusion and retained 261–406 hits on the same fit.
 The [shared-passage note](publication/paper/shared-passages.md)
 shows how moving the same cue later cleared 47 affected queries on
 one side and added 53 on the other (1212). The [audit](publication/paper/check.md#11-session-200-moving-silence-before-a-cue)
-checks both states and the 1221 replay. Review the rendered result
-before sign-off. The default and release decisions stand.
+checks both states and the 1221 replay. Both reviews and all 25 site
+checks are complete. See the [handoff](session-notes.md#session-200)
+for the retained build. Verify the distribution separately before
+release. The default and release decisions stand.
