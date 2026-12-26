@@ -15,7 +15,7 @@
 - [x] Review the implementation before committing. Check synthetic
   examples against `identify`, run `scripts/check-public.sh` and inspect
   help, manual and completions.
-- [ ] Obtain a fresh final review, resolve findings, recheck both
+- [x] Obtain a fresh final review, resolve findings, recheck both
   verdict diffs, record the handoff and sign off the local head.
 
 ## Synthetic examples
@@ -87,3 +87,22 @@ the entire fixture suite see session `gf189-final-26`, S/final.log
 and S/final.resources.
 The repeat ended with exit 0. Both Clippy runs, 1,150 Rust tests,
 14 Node tests and 45 Python tests passed on Linux without skips.
+S/bash-smoke.log verifies that Bash suggests only `shifted` after
+`explain mix.wav --at 15 --window-rule sh` and offers all four
+playback choices. The other shells' scripts were inspected as text.
+
+## Final review
+
+The second independent Sol high review checked `ab3f295a` and the
+saved outputs. It identified two corrections. The window heading and
+data rows now use the same time widths, with the chain label on a
+separate line when necessary. A test checks a fractional final window
+at one and ten hours, including a hidden chain. The guide now specifies
+the same matcher and effective index, including offline use, exclusions
+and length limits. S/revised.log records the focused checks.
+The final fixture run uses `gf189-postreview-26`, S/postreview.log
+and S/postreview.resources.
+It ended with exit 0. Both Clippy runs, 1,151 Rust tests, 14 Node
+tests and 45 Python tests passed without skips. S/signoff.log
+records the final transcript, CLI, link and diff checks. Both verdict
+diffs were empty. Removed the scratch builds after verification.

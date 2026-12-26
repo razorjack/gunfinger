@@ -331,11 +331,15 @@ candidate survives, `--asset` with `--windows` can show individual
 lines. An empty candidate list alone cannot tell you why a file
 dropped out.
 
-To compare with `identify`, match the start, duration, library, exclusions,
-playback and rule. Here use `--start 10 --duration 21.5` and compare
-the [segment counts in JSON](#exporting-results). Changing the excerpt
-can change the alignment and which chains survive. A tracklist groups
-segments and can omit possible matches. For `explain --playback gaps`,
+To compare with `identify`, use the same matcher (including
+`--single-pass` if selected), window rule, playback and effective index.
+Check the library, peak store, `--store-only`, track-length limits and
+exclusions. Match the excerpt too. Here use `--start 10 --duration 21.5`
+and compare the [segment counts in JSON](#exporting-results).
+
+Changing the excerpt can change the alignment and which chains
+survive. A tracklist groups segments and can omit possible matches.
+For `explain --playback gaps`,
 compare with `identify --playback both`. Only `identify --playback gaps`
 uses turntable coverage to decide where to search with key lock.
 `explain` never searches the audio left by `--under`.

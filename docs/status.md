@@ -355,5 +355,6 @@ extension found just 19 of 936 plays.
 The trace retains first-pass lines even when fitted counts decide
 confidence. On a synthetic 18 s play, both commands count 547 hits in two
 original windows and three shifted windows. The [CLI example](cli.md#explaining-a-short-play)
-shows the resulting change from possible to confident. The fixture suite
-passed after the first review. Check the final diff independently.
+shows the resulting change from possible to confident. Both reviews
+confirmed the fitted comparison. See the [handoff](session-notes.md#session-189)
+for the scope of excerpt and playback comparisons. D1 remains open.

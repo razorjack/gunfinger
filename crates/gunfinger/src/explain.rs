@@ -242,13 +242,7 @@ fn print_windows(
                 "{path}: lines per window (first pass, original grid only)"
             ))
         );
-        println!(
-            "{}",
-            request.style.dim(&format!(
-                "  {:<13} {:<13} {:>5} {:>7}  {:<9} {:<9} chain",
-                "window", "hits from-to", "hits", "rung", "playback", "in track"
-            ))
-        );
+        println!("{}", request.style.dim(&window_heading(end)));
         for same_window in
             same_asset.chunk_by(|&a, &b| trace.lines[a].window == trace.lines[b].window)
         {
@@ -263,14 +257,8 @@ fn print_windows(
                 println!("{}", window_line(&trace.lines[line], &chain, start, end));
             }
             if ordered.len() > shown {
-                println!(
-                    "{}",
-                    request.style.dim(&format!(
-                        "  {:<27} {} more lines",
-                        "",
-                        ordered.len() - shown
-                    ))
-                );
+                let more = amount((ordered.len() - shown) as u32, "more line");
+                println!("{}", request.style.dim(&format!("    {more}")));
             }
         }
     }
@@ -284,21 +272,53 @@ fn order_lines(lines: &mut [usize], taken_by: &[Option<usize>], limit: usize) ->
     listed.max(4).min(lines.len())
 }
 
+fn window_heading(end: Duration) -> String {
+    window_row(
+        end,
+        [
+            "window",
+            "hits from-to",
+            "hits",
+            "rung",
+            "playback",
+            "in track",
+            "chain",
+        ],
+    )
+}
+
+fn window_row(end: Duration, fields: [&str; 7]) -> String {
+    let [window, span, hits, rung, playback, track, chain] = fields;
+    // Only the last window's end can carry a fraction.
+    let stamp = format_timecode(end).len();
+    let window_width = (stamp + 1 + clock(end).len()).max(13);
+    let span_width = (2 * stamp + 1).max(13);
+    let row = format!(
+        "  {window:<window_width$} {span:<span_width$} {hits:>5} {rung:>7} {playback:<9} {track:<8}"
+    );
+    if row.len() + 1 + chain.len().max("chain".len()) > 80 {
+        format!("{}\n    {chain}", row.trim_end())
+    } else {
+        format!("{row} {chain}")
+    }
+}
+
 fn window_line(line: &WindowLine, chain: &str, start: Duration, end: Duration) -> String {
     let offset = start.as_secs_f64();
     let width = Duration::from_secs_f64(WINDOW_SECONDS);
     let window_start = start + width * line.window;
     let window_end = (window_start + width).min(end);
-    let playback = playback_name(line.playback);
-    format!(
-        "  {:<13} {:<13} {:>5} {:>+6.2}%  {:<9} {:<9} {}",
-        format!("{}-{}", clock(window_start), clock(window_end)),
-        span(offset + line.start_seconds, offset + line.end_seconds),
-        line.hits,
-        (line.speed.0 - 1.0) * 100.0,
-        playback,
-        format_seconds(line.track_seconds),
-        chain
+    window_row(
+        end,
+        [
+            &format!("{}-{}", clock(window_start), clock(window_end)),
+            &span(offset + line.start_seconds, offset + line.end_seconds),
+            &line.hits.to_string(),
+            &format!("{:+.2}%", (line.speed.0 - 1.0) * 100.0),
+            playback_name(line.playback),
+            &format_seconds(line.track_seconds),
+            chain,
+        ],
     )
 }
 
@@ -416,6 +436,43 @@ mod tests {
                 shifted_windows,
             }),
             ..Evidence::new(windows, hits)
+        }
+    }
+
+    #[test]
+    fn hour_long_clocks_align_with_the_heading_and_wrap_hidden_chains() {
+        let start = Duration::from_secs(3600);
+        let end = start + Duration::from_micros(9_000_125);
+        let line = WindowLine {
+            asset: AssetId(0),
+            window: 0,
+            start_seconds: 1.0,
+            end_seconds: 8.0,
+            track_seconds: 120.0,
+            speed: gunfinger_core::speed::SpeedRatio(1.03),
+            playback: Playback::Turntable,
+            hits: 125,
+        };
+        let heading = window_heading(end);
+        let row = window_line(&line, "#1", start, end);
+        let hidden = window_line(&line, "#15 (hidden)", start, end);
+        assert!(row.starts_with("  1:00:00-1:00:09.000125"));
+        for (label, value) in [
+            ("hits from-to", "1:00:01-1:00:08"),
+            ("playback", "turntable"),
+            ("in track", "2:00"),
+            ("chain", "#1"),
+        ] {
+            assert_eq!(heading.find(label).unwrap(), row.find(value).unwrap());
+        }
+        assert!(hidden.ends_with("\n    #15 (hidden)"));
+        let late = Duration::from_secs(36_000);
+        let late_end = late + (end - start);
+        let late_row = window_line(&line, "#1", late, late_end);
+        let late_heading = window_heading(late_end);
+        assert!(late_heading.ends_with("\n    chain") && late_row.ends_with("\n    #1"));
+        for text in [heading, row, hidden, late_heading, late_row] {
+            assert!(text.lines().all(|line| line.len() <= 80), "{text}");
         }
     }
 
