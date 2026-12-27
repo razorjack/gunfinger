@@ -385,3 +385,11 @@ retained evidence and figure counts for the next draft.
 Integrated `c90c25df` locally. Replayed both versions and confirmed
 every transition independently. Of 660 extra recount credits, 611
 completed a pair and 49 reached a previously missed blend.
+
+## 2026-12-27, session 215, support within a window
+
+[Scope](brief-215.md) and [checks](session-215-checklist.md).
+[1370](experiments/1370-window-diversity.md) registers the historical
+v2 comparison after method review, public fixtures, six release tests
+and 106 targeted tests. Check the synthetic replay and music vectors
+before interpreting diversity.
