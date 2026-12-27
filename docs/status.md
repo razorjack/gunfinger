@@ -367,3 +367,11 @@ Check stability before updating the articles.
 Integrated `2a3ae2d3` locally. The paired files reproduced byte for
 byte. A separate count confirmed the one lost control recount and
 unchanged extension credits under all three principal rules.
+
+## 2026-12-27, session 214, moving the same blend five seconds
+
+[Scope](brief-214.md) and [checks](session-214-checklist.md).
+[1360](experiments/1360-placement-stability.md) registers a retrospective
+comparison of the two extension starts after independent method review,
+public fixtures and 108 targeted tests. Replay the pinned evidence
+before comparing actual transitions with exact grid exchange.
