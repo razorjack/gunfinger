@@ -460,3 +460,22 @@ separately before release.
 Integrated `7c435d9a` locally. Rechecked the paired totals, the
 crossover, both figures in the retained site and the draft markers.
 The release bundle still needs separate verification.
+
+## 2026-12-27, session 218, embedding the matcher
+
+[Scope](brief-218.md) and [checks](session-218-checklist.md).
+[1400](experiments/1400-library-client.md) registers an independent
+Rust client comparison after method review, three tests and offline
+release builds. Check grouped plays against the CLI on generated noise.
+[1401](experiments/1401-library-results.md) found identical grouped
+plays in all ten pairs and the repeat. Single pass changed the evidence.
+Review [proposed ADR 0031](adr/0031-embedding-gunfinger.md).
+The [design](research/2026-12-27-libgunfinger.md) keeps app-facing
+resource controls separate from the first extraction. The gap cases
+cannot distinguish turntable alone. Portable checks passed.
+All three reviews and the [post-cleanup replay](session-notes.md#session-218)
+are complete. Check the confident-first gap join in the next fixtures.
+No product change.
+Integrated `3f9f6cbf` locally. Rechecked both sets of saved reports
+and confirmed that the gap and turntable plays coincide on the positive.
+ADR 0031 remains proposed.

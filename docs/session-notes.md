@@ -70,6 +70,7 @@ Numbers can be missing and merges can arrive out of order.
 - [215](#session-215), 2026-12-27, decisive windows, `s215-evidence-diversity`.
 - [216](#session-216), 2026-12-27, engine rankings by condition, `s216-engine-weighting`.
 - [217](#session-217), 2026-12-27, window studies and interactive comparisons, `s217-article-revision`.
+- [218](#session-218), 2026-12-27, embedding the matcher, `s218-library-design`.
 
 ## Session 161
 
@@ -714,3 +715,35 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   and eight checker tests. Verified the retained build and 42 captures
   against the inventory and inspected both figures at phone widths.
   The source checks do not rerun the studies.
+
+## Session 218
+
+[Brief](brief-218.md) and [checks](session-218-checklist.md).
+From `8f188aa0`, [proposed ADR 0031](adr/0031-embedding-gunfinger.md)
+recommends sharing identification through grouped plays in the core.
+The [design](research/2026-12-27-libgunfinger.md) traces the CLI
+and shows the separate steps needed for an app.
+
+[1400](experiments/1400-library-client.md) registered at `0a3ed749`.
+The [standalone package](research/libgunfinger-probe/README.md)
+matched the CLI on [ten generated pairs](experiments/1401-library-results.md)
+and a repeat. These inputs cannot distinguish the gap search from
+turntable alone. Register distinguishing fixtures and require direct
+CLI parity alongside full regression before adopting an extraction.
+No production, store format, decision, threshold or baseline changes.
+
+Primary `work/s218/` holds `REGISTERED`, review notes, commands,
+resource logs and `first/` and `repeat/` with rows and CLI JSON.
+Use the recipe's check command on each. Keep `ACTIVE` through audit.
+No collection access, detection experiment or public release.
+Review the ADR before implementing. Test the watcher shortcuts
+before choosing how an app would retain indexes.
+
+Integrated `3f9f6cbf` locally. Replayed both comparisons, checked the
+single-pass difference independently and repeated the three probe tests.
+For replay after retirement, the checker requires scratch outside its
+source tree. With S set to the absolute primary scratch directory,
+extract `git archive 0a3ed749 docs/research/libgunfinger-probe` into
+a fresh directory under `$S/tmp`. Use that copy of `compare.py` with
+`PROBE_SCRATCH="$S"` and `check "$S/first"`, then `check "$S/repeat"`.
+Both passed from the archived scripts.
