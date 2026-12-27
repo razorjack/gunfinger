@@ -655,3 +655,5 @@ Keep the public revision mapping open.
 After independent review and 88 fixture tests,
 [1500](experiments/1500-research-packages.md) registers the local
 packages and comparisons. Check the original runner first.
+[1501](experiments/1501-reader-sources.md) removes internal article
+notes from the reader export. Repeat the checks with the new manifest.

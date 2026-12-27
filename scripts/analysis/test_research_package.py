@@ -87,6 +87,14 @@ class Transformations(unittest.TestCase):
         self.assertIn(b'contents.json', line)
         self.assertTrue(line.endswith(b', host=host)'))
 
+    def test_article_includes_only_visible_text(self):
+        article = 'docs/publication/paper/draft.md'
+        text = b'A<!-- one --> B<!-- second\nline -->.'
+        self.assertEqual(package.prepare(article, text), b'A B.')
+        for fragment in (b'<!-- start', b'end -->'):
+            with self.assertRaises(ValueError):
+                package.prepare(article, fragment)
+
     def test_table_only(self):
         table = b'| Check | Original v2 | Corrected v3 |\n| a | b | c |'
         result = package.prepare(package.RECIPE, b'before\n' + table + b'\n\nafter')

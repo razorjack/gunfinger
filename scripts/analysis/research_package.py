@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -17,7 +18,7 @@ PINS = {
     'v2': 'a803dfc9d9d794a2cd635f954c65d8f944cab628b797f37a0598f52ca9a5eaed',
     'v3': '08fa979c4126c8e2af7b2c55b0a1dea94912d4b77b789d18157fff8c3da9d417',
     'current': 'a68409f585058a42ceef353283b917a5be768ad5bf8bf9c23951b51ecb740998',
-    'reader': '55e4c908c17b38d7844b24e03b447940f4840c6c3d39fba87945bda64a124659',
+    'reader': '9d7394e904fec237ebe0ff3096d7b9316f6437d07bdc7f708f021deb45326439',
 }
 CONTENTS = 'contents.json'
 AGGREGATE = 'docs/experiments/data/0803-risk-curves.json'
@@ -66,6 +67,12 @@ def prepare(name, data):
             raise ValueError('unexpected reader fixture revision')
         new = f'revision={module}.PACKAGE_REVISIONS[{module}.VERSIONS[{version}]][0]'
         return data.replace(old, new.encode())
+    if name.startswith('docs/publication/paper/') and name.endswith('.md'):
+        # Match the site renderer. Internal source notes are outside the reader checks.
+        article = re.sub(rb'<!--.*?-->', b'', data, flags=re.DOTALL)
+        if b'<!--' in article or b'-->' in article:
+            raise ValueError('incomplete article comment')
+        return article
     if name == RECIPE:
         # The checker needs only the version table. Leave checkout instructions behind.
         header = b'| Check | Original v2 | Corrected v3 |'

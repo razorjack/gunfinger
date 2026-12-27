@@ -50,3 +50,15 @@ without owner execute permission, including 0610. S/tests3.log covers
 The all-target Cargo probe lacked a Windows crate. Host-only metadata
 passed. FFmpeg needed the system library paths and cargo fmt required
 `--version`. S/sandbox through sandbox4 record the attempts.
+
+## Reader repair
+
+S/pre.log compared the runner exports with 223. S/controls.log checked
+six expected failures. The historical repeat started in gf228-v2-repeat
+with S/launch v2, S/v2-launch.log and S/v2-study.log. Verify the last
+exit in each. S/engine1.log could not mount into a read-only directory.
+S/engine2.log passed with an independent reader copy and separate
+verified input. Site builds 1 and 2 lacked the home illustrations and
+linked checker files. Build 3 passed. The reader still included internal
+article comments. [1501](experiments/1501-reader-sources.md) records
+the repair. S/tests4.log passed 19 package and 70 reader tests.
