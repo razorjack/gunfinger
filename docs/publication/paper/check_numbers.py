@@ -674,6 +674,11 @@ def check_recipe(recipe):
         if step not in lines:
             errors.append(("Recipe", f"missing or out of order: {step}"))
             break
+    section = recipe.partition("## Check the paper against the results")[2].split("\n## ")[0]
+    tool = "python3 -IB docs/publication/paper/check_results.py "
+    expected = [tool + flags for flags in ('--v2 "$run"', '--v3 "$run"', '--v2 "$v2" --v3 "$v3"')]
+    if [line for line in section.splitlines() if line.startswith("python3 ")] != expected:
+        errors.append(("Recipe", "paper check commands or order differ"))
     return errors
 
 

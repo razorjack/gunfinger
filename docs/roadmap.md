@@ -290,7 +290,10 @@ statistics wait for D7.
   The [local packages](publication/unmixdb-window-test.md#run-from-a-local-source-package)
   reproduced the [corrected](experiments/1451-package-current.md)
   and [historical](experiments/1452-package-history.md) results.
-  Map the source revisions before repeating the [fixture checks](evaluation.md#a-first-check)
+  The [paper check](publication/unmixdb-window-test.md#check-the-paper-against-the-results)
+  uses a full checkout to replay the first two tables and compare the
+  two versions by play. The [extension test](experiments/1463-article-results.md)
+  remains unresolved. Map the source revisions before repeating the [fixture checks](evaluation.md#a-first-check)
   and both studies on the proposed public distribution.
   Seek independent shared passages, real short plays timed by ear and
   prospective comparisons (D1, D6, 0941,

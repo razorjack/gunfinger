@@ -587,12 +587,12 @@ the reference for index updates.
 ## 2026-12-27, session 224, checking the window paper
 
 [Scope](brief-224.md) and [checks](session-224-checklist.md).
-Connect the original tables and corrected repeat to the saved runs.
-After method review, 19 paper tests and 93 analysis fixtures passed.
-[1460](experiments/1460-article-check.md) registers the two isolated
-checks and the separate comparison by play.
-The first replay stopped at [interval formatting](experiments/1461-interval-format.md).
-Reproduce the error in isolation and repeat after repair.
-The two isolated runs passed. The paired comparison needed the
+After method review, [1460](experiments/1460-article-check.md)
+registered separate replays and a comparison by play. We fixed
+[interval formatting](experiments/1461-interval-format.md) and kept
 [failed bands](experiments/1462-missing-bands.md) on the lost credit.
-The independent band count agreed with 1354. Repeat all checks.
+[1463](experiments/1463-article-results.md) confirms the control loss
+and unchanged extension credits. Both retention intervals cross 90%.
+Both reviews and the [final replay](session-224-checklist.md#final-review-and-retention)
+are complete. The recipe separates allowing losses from observing them.
+Verify the source mapping and proposed distribution before release.

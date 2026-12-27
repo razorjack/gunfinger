@@ -31,6 +31,8 @@ class Tables(unittest.TestCase):
         self.assertEqual(check_recipe(recipe), [])
         for old, new in [("fdc117ce", "35ba5311"), ("lines-chains-v3", "lines-chains-v2"),
                          ('attach "$package"', 'check "$package"'),
+                         ('--v2 "$v2" --v3 "$v3"', '--v2 "$v3" --v3 "$v2"'),
+                         ('check_results.py --v3', 'check_results.py --v2'),
                          ('"$run/control"', '"$run"'), ("export current", "export v2")]:
             with self.subTest(old=old):
                 self.assertTrue(check_recipe(recipe.replace(old, new)))

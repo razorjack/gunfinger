@@ -69,7 +69,7 @@ A new window can bring together two groups that each won before. Their timing er
 
 In a retrospective audit we went back to the first search for every gain from Search. We marked hits by the time of their first peak. Then we froze the **earlier winners** – hits that counted on the original grid and fell inside the labelled play. We tested the same fit after the shift. The search itself never saw the labels. A first peak inside the play can still belong to a pair that extends beyond it. We applied the time restriction only after the search had fitted the alignment.
 
-**Table 2.** Search gained 96 plays in the first study and 691 in the extension (v2). We count a gain in the first two rows if the fit passes with the full list and then, for the second row, with only in-play hits. Nine extension gains had no measured first fit and count as failures throughout.
+**Table 2.** Search gained 96 plays in the first study and 691 in the extension (v2). The first row tests the full list. The second requires the same fit to pass again with only in-play hits. Nine extension gains had no measured first fit and count as failures throughout.
 
 | Hits available or selected | First study | Extension |
 |---|--:|--:|

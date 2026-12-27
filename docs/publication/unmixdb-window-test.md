@@ -33,7 +33,8 @@ change a fitted alignment and which hits pass on recount.
 | Recount on 702 plays | 563 | 562 |
 | Both / search only / recount only / neither on 239 misses | 94 / 2 / 6 / 137 | 94 / 2 / 5 / 138 |
 | Strict retention on 96 rescues | 48 | 49 |
-| Frozen hits suffice with losses on those 96 | 94 | 94 |
+| Earlier winners alone suffice, allowing losses on those 96 | 94 | 94 |
+| Of those 94 successes, plays that lost earlier winners | 46 | 45 |
 | Unrestricted selection equals the frozen set on those 96 | 33 | 33 |
 | Strict retention on 691 extension rescues | 366 | 365 |
 | Unrestricted selection equals the frozen set on those 691 | 272 | 271 |

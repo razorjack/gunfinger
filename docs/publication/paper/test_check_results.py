@@ -112,14 +112,26 @@ class Draft(unittest.TestCase):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 verify(self.paper.replace(old, new))
 
+    def test_table_populations(self):
+        for number, column, old, new in [
+                ('1', 'Plays', 'the original misses', 'all generated plays'),
+                ('1', 'Plays', 'a second search', 'a second decision'),
+                ('2', 'Hits available or selected', 'only in-play hits', 'only out-of-play hits')]:
+            header = column + ' | First study | Extension'
+            check.table(self.paper, number, header)
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                check.table(self.paper.replace(old, new), number, header)
+
     def test_version_columns(self):
         for version, total, extra, strict in [('v2', 563, 6, 48), ('v3', 562, 5, 49)]:
             c = dict(n=702, miss=239, both=94, second=2, recount=extra, neither=143-extra,
-                     rescued=96, C=strict, frozen=94, identical=33, L2r=total)
+                     rescued=96, C=strict, frozen=94, lost=94-strict, identical=33, L2r=total)
             x = dict(rescued=691, C=414-strict, identical=320-strict)
             check.version_cells(self.recipe, version, c, x)
-            with self.assertRaises(ValueError):
-                check.version_cells(self.recipe.replace('563 | 562', '562 | 563'), version, c, x)
+            for old, new in [('563 | 562', '562 | 563'), ('46 | 45', '45 | 46'),
+                             ('allowing losses on those', 'with observed losses on those')]:
+                with self.subTest(old=old), self.assertRaises(ValueError):
+                    check.version_cells(self.recipe.replace(old, new), version, c, x)
 
     def test_percentage_points_and_retention_are_different_scales(self):
         def cell(both, gains, share, difference, limits, targets, kept, n):

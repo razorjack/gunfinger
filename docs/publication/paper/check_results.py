@@ -23,7 +23,16 @@ def claims(text, *phrases):
 
 def table(text, caption, header):
     _, block = text.split('**Table ' + caption + '.** ')
-    _, rows = block.split('\n\n', 1)
+    definition, rows = block.split('\n\n', 1)
+    if caption == '1':
+        claims(definition, 'Both studies use matcher v2. Search adds a second search. '
+               'Recount adds a second decision on the first search’s fits. '
+               'The last four rows divide the original misses. '
+               'A play counts if the right file overlaps the labelled interval.')
+    if caption == '2':
+        claims(definition, 'The first row tests the full list. The second requires the same fit '
+               'to pass again with only in-play hits. Nine extension gains had no measured '
+               'first fit and count as failures throughout.')
     lines = rows.split('\n\n')[0].splitlines()
     require(lines[0] == '| ' + header + ' |' and re.fullmatch(r'\|[-:|]+', lines[1]),
             'column labels differ')
@@ -95,8 +104,7 @@ def headline(paper, c, x, short, targets):
 def control_text(paper, gain, retained, difference):
     low, high = retained['percentile95']
     one = section(paper, 'Which plays came back?')
-    claims(one, 'Both studies use matcher v2.',
-           'In the first study we specified Search minus Original before searching. '
+    claims(one, 'In the first study we specified Search minus Original before searching. '
            f"Search gained **{gain['points']:.2f} percentage points** "
            f"[95% interval {gain['low']:.2f} to {gain['high']:.2f}].",
            f"Recount minus Search came to {signed(difference)} points across all {gain['queries']} plays.",
@@ -113,7 +121,6 @@ def original(paper, methods, run):
     control_text(paper, gain, retained, run['first']['difference'])
     claims(section(paper, 'Did the same hits suffice?'),
            f"Search gained {c['rescued']} plays in the first study and {x['rescued']} in the extension (v2).",
-           'Nine extension gains had no measured first fit and count as failures throughout.',
            f"On {c['frozen']} of the first study’s {c['rescued']} gains, the earlier winners alone",
            f"only {c['C']} gains passed the stricter test",
            f"exactly the frozen set on {c['identical']}.",
@@ -173,7 +180,8 @@ def version_cells(recipe, version, c, x):
         (f"Both / search only / recount only / neither on {c['miss']} misses",
          ' / '.join(str(c[k]) for k in ('both', 'second', 'recount', 'neither'))),
         (f"Strict retention on {c['rescued']} rescues", str(c['C'])),
-        (f"Frozen hits suffice with losses on those {c['rescued']}", str(c['frozen'])),
+        (f"Earlier winners alone suffice, allowing losses on those {c['rescued']}", str(c['frozen'])),
+        (f"Of those {c['frozen']} successes, plays that lost earlier winners", str(c['lost'])),
         (f"Unrestricted selection equals the frozen set on those {c['rescued']}", str(c['identical'])),
         (f"Strict retention on {x['rescued']} extension rescues", str(x['C'])),
         (f"Unrestricted selection equals the frozen set on those {x['rescued']}", str(x['identical'])),
