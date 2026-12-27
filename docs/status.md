@@ -385,3 +385,30 @@ retained evidence and figure counts for the next draft.
 Integrated `c90c25df` locally. Replayed both versions and confirmed
 every transition independently. Of 660 extra recount credits, 611
 completed a pair and 49 reached a previously missed blend.
+
+## 2026-12-27, session 215, support within a window
+
+[Scope](brief-215.md) and [checks](session-215-checklist.md).
+[1370](experiments/1370-window-diversity.md) registers the historical
+v2 comparison after method review, public fixtures, six release tests
+and 106 targeted tests. Check the synthetic replay and music vectors
+before interpreting diversity.
+The synthetic replay and all 3,070 music captures matched. A
+[reporting collision](experiments/1371-diversity-count.md) hid the
+number of comparisons. Repeat the independent check after repair.
+The corrected count and independent replay agreed. The
+[synthetic first windows](experiments/1372-diversity-errors.md)
+had no controls at equal hit counts. Of the 660 extra historical
+[music credits](experiments/1373-diversity-music.md), three used
+a single frame in a decisive window. Keep the 1080 result unresolved.
+The final review prompted [separate comparison rows and stronger
+observer checks](experiments/1374-diversity-verification.md).
+The regenerated probe matched all 46 files. Check the comparison
+table against the retained calls.
+Both reviews and the post-cleanup replay passed. All 16
+[comparison rows](research/2026-12-27-first-windows.csv) agreed
+with the retained calls. See the [handoff](session-notes.md#session-215)
+for the evidence to use in the drafts.
+Integrated `c2ed30bd` locally. Both figure tables and both score
+files reproduced byte for byte. The two-frame check still loses
+correct music calls and leaves three new synthetic errors at +64.

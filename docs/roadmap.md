@@ -136,7 +136,10 @@ statistics wait for D7.
   Requiring two anchor frames in each counted window [lost seven
   shifted music calls](experiments/1303-frame-music.md). With compatible
   pairs it [left three new synthetic errors](experiments/1307-frame-errors.md).
-  Stop both variants.
+  Stop both variants. The [v2 support audit](research/2026-12-27-window-diversity.md)
+  found no comparable first windows at equal hit counts. Three of
+  660 extra music credits depended on one frame. Use these limits
+  when revising the shared passage and timing articles.
   The first pass [misassigned pairs](experiments/1311-anchor-order.md)
   when peaks in one frame straddled a boundary. Direct assignment changed
   [music intervals](experiments/1316-anchor-intervals.md) but no confident
