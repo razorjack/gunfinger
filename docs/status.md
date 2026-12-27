@@ -583,3 +583,11 @@ before testing incremental index updates against a clean rebuild.
 Integrated `7cc735c4` locally. Replayed the score and tables and
 checked the groups independently. Keep the whole-mix rebuild as
 the reference for index updates.
+
+## 2026-12-27, session 224, checking the window paper
+
+[Scope](brief-224.md) and [checks](session-224-checklist.md).
+Connect the original tables and corrected repeat to the saved runs.
+After method review, 19 paper tests and 93 analysis fixtures passed.
+[1460](experiments/1460-article-check.md) registers the two isolated
+checks and the separate comparison by play.

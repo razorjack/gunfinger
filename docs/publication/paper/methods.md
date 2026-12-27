@@ -189,7 +189,7 @@ We generated 48 plays per target on the same recordings as the control. We used 
 | All 5,616 | 2,402 | 3,093 | 3,062 | 631 | 60 | 29 | 2,494 |
 | Both 7 s | 700 | 1,017 | 1,011 | 291 | 26 | 20 | 1,771 |
 
-In each population the registered comparison required at least 40 targets with Search gains, a lower 95% retention limit above 90% and a 95% interval for Recount minus Search strictly inside ±2 percentage points. A wrong file or an interval wholly on the failing side would fail the test. Otherwise a missed criterion left the result unresolved. We used positive overlap. Both scores agreed on every play. No other file, false event or omitted-fold name appeared. Search helped on 111 targets overall and 100 on seven-second fades. Recount kept every gain on 69 and 78 respectively. The 60 losses overall involved 42 targets and the 29 gains involved 25. The intervals for retention crossed 90% in both populations, leaving the comparison unresolved.
+We tested two populations, all extension plays and both seven-second fades together. In each population the registered comparison required at least 40 targets with Search gains, a lower 95% retention limit above 90% and a 95% interval for Recount minus Search strictly inside ±2 percentage points. A wrong file or an interval wholly on the failing side would fail the test. Otherwise a missed criterion left the result unresolved. We used positive overlap. Both scores agreed on every play. No other file, false event or omitted-fold name appeared. Search helped on 111 targets overall and 100 on seven-second fades. Recount kept every gain on 69 and 78 respectively. The 60 losses overall involved 42 targets and the 29 gains involved 25. The intervals for retention crossed 90% in both populations, leaving the comparison unresolved.
 
 <!-- src: 1080, 1081, mixing, paired -->
 
@@ -197,7 +197,7 @@ We drew 117 whole targets 10,000 times with replacement, keeping both surroundin
 
 Pairing the two studies retrospectively, we drew the same target multiplicities in both. Retention changed by −6.60 points [−10.44, −2.66] from control to extension. Several conditions changed together. The difference cannot isolate the effect of longer fades.
 
-Of 691 Search gains, 682 had one measured first fit for the target. We kept the other nine in the denominator. The full recount passed on 631. Requiring in-label hits lost nine, and allowing only earlier in-label winners lost another three. With those winners alone 619 passed, including 253 with losses, again in the middle window. The unrestricted recount included every surviving hit on 242 of those 253 and chose exactly the survivors on 57. Among 366 strict successes, it chose exactly the frozen set on 272. On the combined seven-second fades, the corresponding full, in-label, frozen, strict and identical counts were 291, 286, 284, 162 and 111 out of 317 gains.
+Of 691 Search gains, 682 had one measured first fit for the target. We kept the other nine in the denominator. The full recount passed on 631. Restricting the anchors to the label left 622. We tested the frozen winners independently, without requiring the in-label test to pass. Here every success on frozen winners also passed the in-label test. With those winners alone 619 passed, including 253 with losses, again in the middle window. The unrestricted recount included every surviving hit on 242 of those 253 and chose exactly the survivors on 57. Among 366 strict successes, it chose exactly the frozen set on 272. On the combined seven-second fades, the corresponding full, in-label, frozen, strict and identical counts were 291, 286, 284, 162 and 111 out of 317 gains.
 
 <!-- src: 1080, 1081, 1100, 1101, paired -->
 
@@ -430,7 +430,7 @@ The [separate kit](/material/#kit) passed 40 checks on locally exported evidence
 
 <!-- src: 0931, 0933, 0934, 1021, 1042, scoring -->
 
-The [extended offline run](/material/unmixdb-window-test/#repeat-both-studies-offline) reproduced the control, all three extension designs and the extension score, then checked the hit sets and intervals. These are local repeats on the same recordings. The [paired-start checker](/material/unmixdb-window-test/#check-paired-starts-from-one-run) uses current sources to reconstruct the table and transitions from either run. It excludes the cross-version comparison and sensitivity checks. The runner also omits the window-support audit, separate borderline or blend diagnostics, shared-passage experiments, recovery proposals and listening audit.
+The [extended offline run](/material/unmixdb-window-test/#repeat-both-studies-offline) reproduced the control, all three extension designs and the extension score, then checked the hit sets and intervals. These are local repeats on the same recordings. Use the [results check](/material/unmixdb-window-test/#check-the-paper-against-the-results) to replay the first two tables, the target intervals and the correction. The [paired-start checker](/material/unmixdb-window-test/#check-paired-starts-from-one-run) uses current sources to reconstruct the table and transitions from either run. It excludes the cross-version comparison and sensitivity checks. The runner also omits the window-support audit, separate borderline or blend diagnostics, shared-passage experiments, recovery proposals and listening audit.
 
 <!-- src: 1100, 1101, repeat -->
 
