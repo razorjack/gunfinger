@@ -1093,3 +1093,10 @@ Temporary audio and the copied peak record were removed. Keep ACTIVE
 for the integration audit. The study gives two listening ranges.
 An independent test would need separately authorised families with
 controlled additions, mastering differences and masking.
+
+Both independent reviews are complete. [1515](experiments/1515-version-seconds.md)
+clarifies agreement within each second. [1516](experiments/1516-version-projection.md)
+corrects a failure path unused by the seven queries. At `c80f5003`
+the eight release tests passed. After a link checker repair the final
+replay reproduced the original measurements byte for byte. Use the
+[replay command](session-229-checklist.md#replay) with the same access.

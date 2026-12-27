@@ -12,3 +12,9 @@ passed eight tests. Repeat the same pair with the revised executable,
 checking that only its digest changes. Require exact agreement on
 the evidence, all rendered byte digests, tables and aggregates.
 See the [checklist](../session-229-checklist.md#final-review).
+
+At `c80f5003` the first repeat stopped at the scratch link check after
+all measurements and table checks passed. Fixed the anchor comparison.
+The full repeat passed. Both revised runs matched the original private
+links, render digests, measurements and aggregates byte for byte.
+Only the executable digest changed in the input record.

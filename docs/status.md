@@ -667,3 +667,7 @@ outside comparison for a failed projection before repeating the run.
 [1516](experiments/1516-version-projection.md) keeps outside blocks
 independent of query projection. Eight release fixtures passed.
 Compare the revised build against the registered results.
+Both reviews and the [final repeat](session-229-checklist.md#completion)
+passed after correcting the scratch link check. All measurements
+reproduced byte for byte. See the [handoff](session-notes.md#session-229).
+Keep the seven errors. Any independent test needs new authorisation.

@@ -18,18 +18,19 @@ Shared host, four build jobs and one search job. No speed comparison.
   check flagged three constant chunks. After using array slices,
   `bash "$S/tests"` passed formatting, release Clippy, six invented
   release tests and the build (test2.log). Use locked offline mode.
-- Pending private comparison, independent
-  final review, retest, replay and clean handoff.
+- Both reviews, the private comparison, retest and replay are complete.
 
 ## Replay
 
 From the assigned root set S to the absolute primary scratch directory.
-`bash "$S/job" tests-final bash "$S/tests"` checks the standalone crate.
-Use fresh job and result names. After registration only, run
-`bash "$S/job" first-run bash "$S/run" first`. Repeat with
-`repeat-run` and `repeat`. Check the last exit line in each job log.
-Compare `first/checksums` and `repeat/checksums` in S, including
-the private links, rendered byte digests, results and aggregate tables.
+Use a fresh name, for example `bash "$S/job" replay-audit bash "$S/replay" audit`.
+The script runs the standalone tests and build, the seven private
+renders and measurements, the arithmetic and table audits, and the
+link check. Check the last exit line of each log. It compares all
+outputs to the first run except the revised build digest and all
+checksums to the revised repeat. The original command was
+`bash "$S/job" first-run bash "$S/run" first`. The original driver
+is retained as execute-registered.py.
 The Python driver uses the pinned session 220 NAS candidate report,
 receipt and map. It verifies source and reference against the exact
 records, copies the single reference record into temporary scratch
@@ -45,13 +46,14 @@ one-second block and results restricted to complete blocks inside the
 trace span. The driver supplies the millisecond seek actually rendered.
 Use the seven exact integer turntable rates for the source projections.
 The outside check excludes through the longest render (+3%).
-The native comparison bypasses the whole render path. Only the pair
-comparison and trace can use just a query and a candidate, and both
-need access to the corresponding audio for the spectral comparison.
+The native comparison bypasses the whole render path. The trace requires only
+the query and the candidate peaks. The spectral comparison also
+requires candidate audio.
 
 Sum counts over active cells before dividing. Show agreement beside
 anchored excess within seconds. A zero denominator has no percentage.
-Report median absolute lag, average absolute derivative cosine, the
+The private summary includes median absolute lag, mean absolute
+derivative cosine, the
 median offset of the highest eight bands minus that of the lowest eight
 and, descriptively, the anchored subset in bands 3–26 (zero-based).
 Passage medians can absorb a sustained additional layer. Interpret
@@ -80,6 +82,18 @@ The reviewer also found that failed projection of a whole query would
 skip otherwise valid outside blocks. No projection failed here.
 Moved the outside comparison before whole-query projection. Eight
 release fixtures passed with formatting, Clippy and the release build
-(tests-review.log). Record the revised SHA in S/REVISED and keep
-S/REGISTERED unchanged. The replay driver checks the revised code
+(tests-review.log). S/REVISED holds the revised SHA. S/REGISTERED
+remains unchanged. The replay driver checks the revised code
 and allows only the executable digest to change in the input record.
+
+## Completion
+
+At `c80f5003`, replay-repeat.log exited 1 after the tests, render,
+recount and table checks passed. The scratch link checker compared
+a hyphenated anchor directly with a spaced heading. Updated it to
+derive anchors from headings. links-repeat-fixed.log passed.
+`bash "$S/job" replay-final bash "$S/replay" final` exited 0.
+The eight tests, offline build and Clippy, recount, five tables plus
+30 blocks and 34 links passed. The revised runs agree byte for byte
+including their binary digest. See 1516. Protected diffs are empty.
+Keep S/ACTIVE and the retained evidence until integration.
