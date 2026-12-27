@@ -544,3 +544,19 @@ are complete. Study the watcher before choosing how to reuse an index.
 Integrated `c1bd29e7` locally. Verified the tested Rust patch and
 replayed the CLI checks and regression comparisons. The public
 interface remains open.
+
+## 2026-12-27, session 223, local research packages
+
+[Scope](brief-223.md) and [checks](session-223-checklist.md).
+After method review, [1450](experiments/1450-window-packages.md)
+registered the versioned checks. The [current](experiments/1451-package-current.md)
+and [historical v2](experiments/1452-package-history.md) packages
+reproduced both studies end to end on the same recordings. Historical
+v3 built and replayed the saved statistics. All four fresh and saved
+outputs reproduced Table 3. The [recipe](publication/unmixdb-window-test.md#run-from-a-local-source-package)
+separates the source revision from the local fixture commit.
+Both reviews, public fixtures, 1,506 number checks, the offline draft
+build and post-cleanup replay passed. See the [handoff](session-notes.md#session-223)
+before mapping the revisions and testing an eventual public distribution.
+Integrated `b7ceef1c` locally. Rechecked all three packages, both
+fresh results, the wrong-matcher controls and the draft links.
