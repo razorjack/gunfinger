@@ -57,3 +57,24 @@ and, descriptively, the anchored subset in bands 3–26 (zero-based).
 Passage medians can absorb a sustained additional layer. Interpret
 adjusted differences as departures from those medians.
 The revised release checks passed (seven tests, prereg.log, exit 0).
+
+## Registered comparison
+
+Registered `6639a775` in S/REGISTERED. first-run.log and audit-first.log
+exited 0. Check the private arithmetic independently with
+`bash "$S/job" audit-first python3 -B "$S/audit.py" first`, substituting
+fresh names on repeat. All seven queries have one fitted result, 28
+whole blocks and two partial blocks. The direction changed within
+each query. The 500 ms displacement retained some anchored differences.
+Maximising waveform agreement lowered spectral agreement at 0%.
+See 1511–1514. No changes to the registered procedure.
+
+## Final review
+
+A fresh independent Sol high review checked the completed comparison.
+Attribute hit spans to the one-record traces. The 17 seconds with
+candidate anchored excess necessarily include some agreement, so 1515
+reports how much. The tables in 1511–1515 and 32 study links passed
+separate checks (table-review.log and links-review.log).
+The reviewer also found that failed projection of a whole query would
+skip otherwise valid outside blocks. No projection failed here.

@@ -655,3 +655,12 @@ and controlled differences. Review the method before measurement.
 After independent review and seven release tests,
 [1510](experiments/1510-version-layers.md) registers the comparison.
 Check agreement and selective differences within the fitted span.
+[The one-record traces](experiments/1511-version-trace.md) pass at all
+seven speeds with at most one hit difference from the saved errors.
+[Selective excess](experiments/1512-version-differences.md) changes
+direction within the passage. [Controls](experiments/1513-version-controls.md)
+and [later audio](experiments/1514-version-context.md) limit attribution.
+Review the [study](research/2026-12-28-version-layers.md) and repeat.
+After final review [1515](experiments/1515-version-seconds.md) gives
+agreement beside anchored differences for each second. Correct the
+outside comparison for a failed projection before repeating the run.
