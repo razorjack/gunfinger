@@ -8,10 +8,41 @@ For the evidence and caveats search the same bold name in the
 [earlier record](roadmap-history.md). Numbers like 0279 identify
 [experiments](experiments/).
 
+## libgunfinger
+
+Research publication still takes about two thirds of our time. For
+the product, the first priority is an embeddable Rust matcher
+([decision 24](decisions-queue.md#24-embedding-gunfinger)).
+
+**Next, design and test the interface.** In session 218, try a small
+independent Rust client with synthetic samples. Compare its results
+with the CLI, including refinement, playback modes and file grouping.
+Find the smallest interface we can support over `gunfinger-core`.
+Document the input profile and what happens to file identifiers
+when the index changes. Propose an ADR before moving product code.
+
+The later steps depend on that design and the evidence at each step.
+
+1. Give the CLI and an app one identification path. Test parity on
+   identical inputs. Add cancellation, progress and limits on memory
+   and workers across concurrent calls.
+2. **ID watcher.** When an app adds a file, can it find that record in
+   an old mix? Compare searching saved gaps with searching whole mixes.
+   Measure misses at gap boundaries and wrong answers when searching
+   only a few new files. Keep the confidence rule fixed. Start from
+   [0267](experiments/0267-recurring-passages-retrieval.md) and
+   [0268](experiments/0268-recurring-passages-cost-and-speed-range.md).
+3. Check that incremental index updates agree with a clean rebuild
+   after additions, removals and replacements.
+4. Return evidence for copies and shared passages separately from
+   confident identifications. Evaluate retrieval (0295–0296) before
+   considering two-way time maps for recordings with drift or skips.
+
 ## The active queue (2026-11-05)
 
-Keep this order from the [review](research/2026-11-05-external-review.md)
-within the later publication priority. Skip finished and blocked steps.
+For other work keep the order from the
+[review](research/2026-11-05-external-review.md).
+Skip finished and blocked steps.
 A next step grants no data access. For publication see **Public DJ-mix
 datasets and per-second scoring** and **Before publishing** below.
 

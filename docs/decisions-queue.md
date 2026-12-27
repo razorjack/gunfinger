@@ -261,3 +261,28 @@ unchanged.
 On 2026-12-26 the author separately approved the [window correction](experiments/1340-window-adoption.md)
 after reviewing both comparisons. The seven errors still count.
 The original frozen reports remain the reference for decision 5.
+
+### 24. Embedding Gunfinger
+
+On 2026-12-27 the author approved the following scope for
+[libgunfinger](roadmap.md#libgunfinger).
+
+- **L1.** Make embedding the matcher a project goal independent of
+  any particular app. Use the CLI as the first client.
+- **L2.** Separate identification from finding audio shared by files.
+  A matching passage can occur in an unplayed version. Report where
+  the audio matches, at what speed and with what evidence.
+- **L3.** An app owns its catalogue, tag changes and any decisions
+  carried between runs. Gunfinger neither assigns a permanent track
+  identity to files nor chooses a title for the user.
+- **L4.** Support Rust first. Defer foreign-language bindings.
+- **L5.** Investigate an ID watcher first. An app remembers unidentified
+  passages and asks Gunfinger to check them when files arrive.
+- **L6.** Give the library first priority within the product work.
+  Keep about two thirds of the overall effort on research publication.
+- **L7.** Keep the restrictions on SIMD, GPU and `unsafe`.
+
+This sets direction. Session 218 will propose the design. The CLI
+still follows [ADR 0017](adr/0017-fire-and-forget.md), as amended
+by 0019 and 0030. Decisions 3, 4 and 7 remain open. The confidence
+rule, regression procedure and access to evaluation data are unchanged.

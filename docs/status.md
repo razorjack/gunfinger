@@ -3,7 +3,8 @@
 ## Working state
 
 **Priority.** About two thirds of the effort goes to sharing the research,
-one third to the product. The interactive explanation comes first on the
+one third to the product. [libgunfinger](roadmap.md#libgunfinger) comes
+first in product work. The interactive explanation comes first on the
 [website](website.md). The [sixth draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
@@ -433,3 +434,10 @@ the [handoff](session-notes.md#session-216) for the next draft.
 Integrated `90eb8052` locally. Both figure tables reproduced byte for
 byte. The paired counts confirm the crossover at 67/1835 under
 the historical B4 joint settings.
+
+## 2026-12-27, embedding the matcher
+
+The author approved [decision 24](decisions-queue.md#24-embedding-gunfinger).
+After the article revision, session 218 will test the proposed Rust
+interface with a small client. The first research application will ask
+whether new files identify previously missed passages in old mixes.
