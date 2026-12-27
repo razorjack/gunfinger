@@ -506,3 +506,20 @@ Both reviews, 66 focused tests and the final replay passed. See the
 Verify the rendered site and proposed distribution before release.
 Integrated `60325f1a` locally. Replayed both versions separately.
 Each reproduced the table and rejected the other matcher selection.
+
+## 2026-12-27, session 219, testing the CLI before extraction
+
+[Scope](brief-219.md) and [checks](session-219-checklist.md).
+Compare the unchanged release CLI on synthetic inputs. Check searched
+intervals and suppression separately in the core.
+[1410](experiments/1410-cli-parity.md) registers the comparison
+after independent method review, release builds and 11 checker tests.
+[1411](experiments/1411-cli-results.md) passed 19 command pairs
+and the fresh repeat. Gap search recovered a key-locked passage
+missed by turntable and skipped it under coverage. Compare the
+extraction with the parent and test the join before grouping.
+Both reviews are complete. All 13 checker tests passed and the stricter
+replay reproduced both runs. See the [handoff](session-notes.md#session-219).
+Integrated `845e9be8` locally. Both captures replayed and the checker
+rejected all three deliberate changes. The extracted operation and
+its comparison with the parent remain ahead.

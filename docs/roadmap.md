@@ -14,12 +14,12 @@ Research publication still takes about two thirds of our time. For
 the product, the first priority is an embeddable Rust matcher
 ([decision 24](decisions-queue.md#24-embedding-gunfinger)).
 
-**Next, test the CLI before extracting identification.**
-[ADR 0031](adr/0031-embedding-gunfinger.md) was accepted on 2026-12-27.
-The [independent Rust client](experiments/1401-library-results.md)
-matched the CLI on generated noise, but turntable search alone could
-pass both gap cases. Include a key-locked recovery in a gap and an
-overlap where confidence and hit count favour different detections.
+**Next, extract identification under [ADR 0031](adr/0031-embedding-gunfinger.md).**
+The [parent checks](experiments/1411-cli-results.md) distinguish
+key-lock recovery from turntable alone and unrestricted playback.
+Use the [direct comparison](research/cli-parity/README.md) again.
+Test exact ranges and confident-first suppression in the new operation
+before grouping. CLI totals and final plays cannot establish either.
 
 1. Move [search and grouping](research/2026-12-27-libgunfinger.md#order-of-work-and-rejection-tests)
    into the core with the CLI as the first client. Compare the CLI

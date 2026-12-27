@@ -72,6 +72,7 @@ Numbers can be missing and merges can arrive out of order.
 - [217](#session-217), 2026-12-27, window studies and interactive comparisons, `s217-article-revision`.
 - [218](#session-218), 2026-12-27, embedding the matcher, `s218-library-design`.
 - [222](#session-222), 2026-12-27, checking paired starts from one run, `s222-paired-reproduction`.
+- [219](#session-219), 2026-12-27, direct CLI comparisons, `s219-cli-parity`.
 
 ## Session 161
 
@@ -773,3 +774,40 @@ and [reader recipe](publication/unmixdb-window-test.md#check-paired-starts-from-
 - Integrated `60325f1a` locally. Both isolated replays, the two
   rejection checks, 66 focused tests, eight paper tests, 1,506 source
   references and 44 added links passed again. See the audit logs in S.
+
+## Session 219
+
+[Brief](brief-219.md) and [checks](session-219-checklist.md).
+From `c767f6f8` on `s219-cli-parity`, [1410](experiments/1410-cli-parity.md)
+registered at `8d7c2571`. On the unchanged release CLI all 19 pairs
+[passed twice](experiments/1411-cli-results.md). Neither turntable
+alone nor unrestricted key lock can pass the two gap controls.
+No product, probe, threshold, baseline, data or decision change.
+
+Primary `work/s219` holds markers, resource logs, the parent and
+fixture executables, `audit.py`, and `first/evidence.json` and
+`repeat/evidence.json`. Set `S` to that absolute directory and run
+the [recipe's check](research/cli-parity/README.md) on each from
+the repository root. The audit needs both binaries and captures.
+Keep `ACTIVE` through integration.
+
+For session 220, pin the current parent and compare its release CLI
+with the candidate on the same fixtures. Keep the 1400 client intact.
+Compare a separate client of the new operation with the explicit
+calls, including effective settings, progress, all grouped fields
+and exact searched intervals. Inject the 1410 conflicting detections
+at the join and assert stable order before grouping. The CLI only
+reports totals and time-ordered plays. Follow the [staged procedure](evaluation.md#before-changing-detection)
+with separate authorization before any edits that could change
+detection. No adoption on unexplained differences.
+
+Both independent reviews are complete. The final checker restricts
+timing exclusions and requires the complete inventory. Verify
+`SHA256SUMS` from primary scratch. From the repository root,
+`S="$S" python3 -EsB "$S/audit.py"` repeats the independent checks
+and three rejection cases without regenerating the signals.
+
+Integrated `845e9be8` locally. Rechecked the digests, 13 checker tests,
+both captures and all three rejections. Neither comparison used a
+candidate build. Keep the two-scale regression and candidate checks
+in the next session.
