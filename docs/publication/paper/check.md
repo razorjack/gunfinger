@@ -851,3 +851,63 @@ on unseen recordings or verifies a public distribution.
 
 See the [replay results](../../experiments/1463-article-results.md) for
 the two matcher versions and the separate comparison by query.
+
+## 17. Checking the engine comparison
+
+From the repository root with Python 3.11 or later, offline, run
+
+```sh
+python3 -B docs/publication/paper/check_engines.py
+python3 -B docs/publication/paper/test_check_engines.py --article
+python3 -B scripts/analysis/check_engine_weights.py docs/research/2026-12-27-engine-counts.csv docs/research/2026-12-27-engine-weights.csv
+python3 -B docs/publication/paper/check_numbers.py
+```
+
+The first command checks the [article](engines.md) and Figure 1 data.
+The second changes samples, signs, units and other claims in memory
+and requires rejection. The third checks all weighting scenarios.
+The last compares written sources, including table transcription,
+and redraws the Markdown figure in memory. A number appearing in a
+source can still describe a different sample or rule. The new check
+binds selected sentences and captions to their roles. Read the rest
+as prose. See [1482](../../experiments/1482-engine-results.md) for counts.
+
+- **Table 1.** At H = 131 and k = 0 the difference is
+  (739 − 763) / 1,080, also (163 − 187) / 1,080. The reported interval
+  crosses zero and extends below −5 points. Matching 181 positives
+  out of 419 says nothing about the rate of other errors. The two
+  sets of counts, the calibration plateau and the leave-one-family
+  ranges come from 0740–43. The 0803 pool cannot reproduce them.
+- **Table 2.** Sum the four effect rows of 0853. Distortion and bass
+  account for (272 − 132) + (789 − 682) of the last row’s 304 extra
+  plays. This checks threshold transfer arithmetic. It cannot verify
+  the play exclusions, detections, absence of wrong entries or intervals.
+- **Table 3.** Use the [aggregate](../../experiments/data/0803-risk-curves.json)
+  pinned in [1480](../../experiments/1480-engine-check.md). Each rate
+  allows half a unit in the fourth decimal place, each side’s hours
+  half a unit in the second. Require a unique integer event count in
+  the product of those ranges. Intersect the hours consistent with
+  every count. Test each ceiling and gap across the remaining range.
+  Even 0.52 can pass a test tolerance at a development ceiling of 0.5.
+  Related events per eligible query and wrong query-file pairs have
+  different denominators or counting units.
+- **Thresholds.** The printed ranges alternate joint and other-only
+  within each budget, pair H then triplet level 72 + k. They bound
+  the lowest feasible integer using sampled failures and the reported
+  feasible rule. Intermediate levels may be missing. The usual pair
+  and research triplet settings on the same test split give 1,587 and
+  1,381 answers at 30 s. Those are different queries from Table 1.
+- **Uncertainty.** Recover integer recall counts from percentages and
+  calculate differences from discordant counts before rounding. For
+  instance, −210 / 2,200 gives −9.5 points at one decimal and −9.55
+  at two. Rounding the latter again would change Table 3. A saved
+  interval endpoint such as −16.05 can support either neighbouring
+  tenth. The written source specifies which was printed. The aggregate
+  supports checking the decision against the reported interval. It
+  cannot establish the draws, family membership, recording overlap,
+  exact exposure, listening outcomes or completeness of the searches.
+- **Figure 1.** Use the original B4 joint rules. Reweighting changes
+  recall only. Removing interruptions leaves a gain of 28. Removing
+  the speed-change condition too subtracts 54 from that gain. Keeping
+  the continuous change of speed matters. Neither operation repeats
+  calibration or supplies an interval for the changed comparison.

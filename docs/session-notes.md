@@ -77,6 +77,7 @@ Numbers can be missing and merges can arrive out of order.
 - [223](#session-223), 2026-12-27, local research packages, `s223-paper-distribution`.
 - [221](#session-221), 2026-12-27, checking old mixes after additions, `s221-id-watcher`.
 - [224](#session-224), 2026-12-27, checking the window paper, `s224-article-evidence`.
+- [227](#session-227), 2026-12-27, checking the engine comparison, `s227-engine-claims`.
 
 ## Session 161
 
@@ -992,3 +993,37 @@ All 22 paper and 93 analysis tests passed again, as did the source,
 rendered page and Markdown checks. See `work/s224/audit-run1.log`
 and the `audit1` logs. Use a new suffix on replay. Keep the two 223
 runs and the 224 inventory. No new search or release.
+
+## Session 227
+
+[Brief](brief-227.md), [checklist and commands](session-227-checklist.md),
+[registration](experiments/1480-engine-check.md) and
+[results](experiments/1482-engine-results.md). Branch `s227-engine-claims`
+from `c7afa13e`. Sol 6.2 high reviewed the method before `0f272989`.
+The [first comparison](experiments/1481-engine-curves.md) failed on a
+difference in the available columns. The repeat passed.
+
+The [article](publication/paper/engines.md) separates historical
+settings, target-present recall and rates over all queries. The
+[reader route](publication/paper/check.md#17-checking-the-engine-comparison)
+checks the arithmetic in Tables 1 and 2, the joint comparisons from
+0803, the other-only failures and the fixed-rule crossing in Figure 1.
+The sampled curves leave gaps. No bootstrap replay, judgement check,
+private data run or new evidence on current accuracy.
+
+The two engine CSVs reproduced exactly. The Python suites, source
+checks, offline draft build and static audit passed. Retain the logs,
+commands, resource records and CSVs in primary `work/s227`. Leave
+ACTIVE for integration. Recheck the proposed distribution and source
+mapping before release. Product, baselines and decisions unchanged.
+
+The independent final review (Sol 6.2 high) prompted three more prose
+controls. All 32 mutations were rejected. The offline site checks
+and post-cleanup Python repeat passed. See the [retention record](session-227-checklist.md#final-review-and-retention).
+
+Integrated `ee886193` on local master after repeating all 44 Python
+tests and the article and source checks (`work/s227/mastercheck.log`).
+The regenerated CSVs in `work/s227/master-audit` match both tracked
+tables. Counting the 30 s outcomes separately by interruption status
+confirmed the tie at 67/1835 with fixed thresholds and proportions
+within groups. The historical draws and labels remain unverified.

@@ -599,3 +599,25 @@ Verify the source mapping and proposed distribution before release.
 Integrated `f6bc0735` locally. The independent replay confirmed one
 lost Recount credit in the control. The three methods kept the same
 extension credits play by play despite 201 changed first-search lists.
+
+## 2026-12-27, session 227, checking the engine comparison
+
+[Scope](brief-227.md) and [checks](session-227-checklist.md).
+Separate the published counts from calculations on the historical
+aggregate. Review the method before the comparison.
+After method review and seven invented tests,
+[1480](experiments/1480-engine-check.md) registers the historical
+checks. Repeat the published weighting calculations separately.
+The [first comparison](experiments/1481-engine-curves.md) stopped on
+a missing union column. After repair both engine CSVs reproduced byte
+for byte. Check the revised explanation and rendered table cells.
+[1482](experiments/1482-engine-results.md) confirms all four joint
+rows on the saved aggregate. The [reader check](publication/paper/check.md#17-checking-the-engine-comparison)
+distinguishes the first two tables’ arithmetic from that comparison.
+The offline build and static audit passed. Review the final draft.
+Both reviews and the [post-cleanup check](session-227-checklist.md#final-review-and-retention)
+are complete. See the [handoff](session-notes.md#session-227) before
+checking a proposed distribution.
+Integrated `ee886193` locally. Both CSVs reproduced byte for byte.
+An independent count confirmed the pair lead of 210 on all 2,200
+queries and the triplet lead of 28 after excluding interruptions.
