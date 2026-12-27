@@ -560,3 +560,13 @@ build and post-cleanup replay passed. See the [handoff](session-notes.md#session
 before mapping the revisions and testing an eventual public distribution.
 Integrated `b7ceef1c` locally. Rechecked all three packages, both
 fresh results, the wrong-matcher controls and the draft links.
+
+## 2026-12-27, session 221, checking old mixes after additions
+
+[Scope](brief-221.md) and [checks](session-221-checklist.md).
+Compare whole mixes with gaps on fresh synthetic inputs. Check the
+effect of the library on candidate selection before deciding how an
+app could reuse an index.
+[1430](experiments/1430-id-watcher.md) registers eleven updates
+per family after independent method review and 16 fixture tests.
+Check the full skip list separately from retaining old detections.
