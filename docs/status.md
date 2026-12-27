@@ -6,7 +6,8 @@
 one third to the product. [libgunfinger](roadmap.md#libgunfinger) comes
 first in product work. The CLI now uses the core through grouped plays
 ([ADR 0031](adr/0031-embedding-gunfinger.md)).
-The [watcher study](roadmap.md#libgunfinger) comes next. The interactive explanation
+The [watcher study](research/2026-12-27-id-watcher.md) points to
+[testing index updates](roadmap.md#libgunfinger) next. The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
@@ -570,3 +571,12 @@ app could reuse an index.
 [1430](experiments/1430-id-watcher.md) registers eleven updates
 per family after independent method review and 16 fixture tests.
 Check the full skip list separately from retaining old detections.
+[1431](experiments/1431-watcher-results.md) found 26 correct additions
+on whole mixes and 14 on gaps, even with padding. The unplayed version
+was named in eight updates.
+[1432](experiments/1432-watcher-index.md) reproduced every new
+detection with the full skip list. Keeping old evidence split six
+copy groups. Both runs matched byte for byte.
+Both independent reviews are complete. All 19 fixture tests and the
+post-cleanup replay passed. See the [handoff](session-notes.md#session-221)
+before testing incremental index updates against a clean rebuild.

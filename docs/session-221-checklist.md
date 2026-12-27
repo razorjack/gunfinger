@@ -10,8 +10,8 @@
   retrieval aggregates, evaluation rules and current core. A local
   shell expanded an ADR selector before its filter and printed historical
   examples. Keep identifiers out of further output and evidence.
-- Next check the probe and verifier, obtain independent method review,
-  register, run, replay and get independent final review. Keep ACTIVE.
+- Keep ACTIVE through integration. Both reviews and registered runs
+  are recorded below.
 
 ## Before registration
 
@@ -34,3 +34,50 @@ Use the [registered commands](research/id-watcher/README.md) under the
 runner with S exported. The local `$S/job` helper takes a fresh log stem
 and command, checks 40 GiB free and times it. Run the probe and verifier
 twice and compare both outputs. Stop and record a failure before retry.
+
+## Registered runs
+
+Registration `e107582bcb32b2218e622c0039034502d892b95e` matched
+`S/REGISTERED` before measurement. An invalid shell option stopped
+a command before the commit. No probe had run. The corrected command
+committed the registration and wrote the marker first.
+The `capture` and `verify` jobs exited 0 and wrote `capture.jsonl`
+and `score.json`. `recount` checked groups, IDs, parity, names and
+totals separately. `tables` tabulated the registered score fields.
+The `repeat` job used the same release executable. Checked exits
+for it, `reverify` and `compare` before removing duplicate outputs.
+
+The repeat, second verification and two byte comparisons exited 0.
+[1432](experiments/1432-watcher-index.md) gives both hashes and run
+resources. `detail` checked individual fields and cutoff counts from
+the retained run. The two verifiers took 1.19 and 1.32 s and peaked at
+51,988 and 50,608 KiB. See the [report](research/2026-12-27-id-watcher.md)
+and [tabulation](research/id-watcher/tables.py).
+
+`mutations` rejected a missing update, swapped IDs, a missing skipped
+hash, a missing copy and a changed control hit count propagated through
+both groups and retained raw results. Run `python3 -B "$S/mutations.py"`
+with P exported. All mutations are in memory.
+
+## Independent final review and replay
+
+The second independent review requested a reproducible update table,
+added-file completeness counts for each index, and a narrower claim
+about old evidence. It also reported historical references in a local
+source excerpt. The skip-list control applies only to additions. The
+cause of changes to old files remains open.
+
+The tabulator now checks the saved score against each captured trial
+and reapplies the registered endpoint rule to old and added subsets.
+The registered scorer and probe are unchanged. `review-tables` and
+`post-review` passed. Checked all 44 rows across both indexes and
+families against the report. Formatting, release Clippy, two Rust,
+14 verifier and three table tests passed without skips. All five
+negative controls failed as intended. Both tabulations matched.
+
+`cleanup` removed the build and redundant outputs after comparison.
+`retained` verified both hashes, reproduced the score and final tables
+byte for byte and repeated the independent recount, links, report
+and mutation checks. All exited 0. Keep the 30 MiB scratch including
+`capture.jsonl`, `score.json`, `final-tables`, logs and replay scripts.
+No jobs remain. Leave ACTIVE to the integrator.

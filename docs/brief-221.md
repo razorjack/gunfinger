@@ -19,3 +19,7 @@ and tests after independent method review. Run offline in release mode.
 Verify independently, review again and record which work an app must
 repeat and what these synthetic cases leave open. See the
 [checklist](session-221-checklist.md).
+
+The [study](research/2026-12-27-id-watcher.md) records the paired
+results. Retain the whole-query rebuild as the reference for a future
+index implementation.

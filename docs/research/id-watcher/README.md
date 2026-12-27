@@ -14,6 +14,7 @@ cargo fmt --manifest-path "$P/Cargo.toml" --check
 cargo clippy --manifest-path "$P/Cargo.toml" --offline --locked --release --all-targets -- -D warnings
 cargo test --manifest-path "$P/Cargo.toml" --offline --locked --release
 python3 -B "$P/test_verify.py"
+python3 -B "$P/test_tables.py"
 cargo build --manifest-path "$P/Cargo.toml" --offline --locked --release
 "$S/target/release/watcher-probe" > "$S/capture.jsonl"
 python3 -B "$P/verify.py" "$S/capture.jsonl" > "$S/score.json"
@@ -23,7 +24,8 @@ Check each exit. For the measured runs prefix the probe command with
 `/usr/bin/time -v` on Linux or `/usr/bin/time -l` on macOS, redirect
 stderr to a separate log and record the exit with `echo "exit=$?"`
 immediately. Each normal logical call executes two searches and the
-control executes one. Count samples both ways. Regrouping does no search. For replay run the last command to a fresh file and
+control executes one. Count samples both ways. Regrouping does no search.
+For replay run the last command to a fresh file and
 compare with `cmp`. For repeatability repeat both final commands with
 fresh names. Never append a partial run. JSON lines contain keys,
 nonempty hash lengths and skipped IDs, actual grouped calls and raw
@@ -50,9 +52,9 @@ is independent. The loop cases replace one file with 20 repetitions of
 These cases challenge the cutoff without changing the product rule.
 
 Seconds below are half-open. Parentheses give the source start, zero
-when omitted. Source end follows from duration at unity. In covered and edges alternate
-one-second bursts where old and new overlap, beginning with a in
-covered and with the old file on both edges in edges. Fill unused
+when omitted. Source end follows from duration at unity. In covered and
+edges, alternate one-second bursts where old and new overlap. Begin
+with a in covered and the old file at each edge in edges. Fill unused
 time with independent noise.
 
 | Trial | Length | Planted passages | Add |
@@ -131,3 +133,24 @@ time with independent noise.
    Record sample totals, search counts, workers, elapsed time and peak
    memory for the probe, including observations and verification work
    where applicable. These are resource checks only.
+
+## Reading the results
+
+After successful verification run
+`python3 -B "$P/tables.py" "$S/score.json" "$S/capture.jsonl"`.
+This checks each saved score against the capture, then prints one
+row per update for each index, followed by family and combined totals.
+The first two blocks per family reproduce the report's update table.
+For `complete` in the old and new blocks, the helper reapplies the
+registered four-endpoint check separately to each subset of raw
+detections. The two counts must sum to the saved total. On each row
+`changed` counts file checks with a raw difference from full whole
+on the selected keys. `failed_updates` and `affected_mixes` count at
+least one lost correct file or extra wrong name. Multiple occurrences
+count separately in the grade columns. An unsearched occurrence had
+zero overlap with the queried ranges. The regroup row inherits whole
+coverage and requires no search. The final block holds either the index
+or the excerpt fixed. See the [report](../2026-12-27-id-watcher.md)
+for interpretation. The verifier checks the design and comparisons,
+not the provenance of a capture. Regenerate it with the registered
+source to verify that too.
