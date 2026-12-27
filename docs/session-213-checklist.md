@@ -11,9 +11,9 @@ umask 077. Keep 30 GiB free. Check with
   the full revision alone to S/REGISTERED before scoring.
 - [x] Run the historical command on the corrected checkout. Diagnose
   any failure separately. Recheck all applicable commands end to end.
-- [ ] Compare both studies, both searches and both index conditions
+- [x] Compare both studies, both searches and both index conditions
   by play, independently check the differences and verify retention.
-- [ ] Obtain an independent final review and recheck before handoff.
+- [x] Obtain an independent final review and recheck before handoff.
 
 ## Commands and recovery
 
@@ -72,3 +72,61 @@ separately, window_repeat.py on 187 and the diagnostic output, and
 S/independent.py on those results and 184. S/audit.log, S/pairs.log
 and S/independent.log ended EXIT=0. S/mechanism.log and S/mechanism2.log
 trace the changed decisions. S/tests4.log records 95 passing tests.
+
+## Corrected command
+
+At `35ba5311` S/export.py wrote 234 files to S/export.
+S/export.sha256 has SHA-256
+`fb63e5013efb0bb9b6441d8046b4f0099bff7a5a2f1590fe14599db5adc5cf10`.
+The reduced Git revision is `9122297f17940cf3ddbe15b9a1322116a27571a3`.
+S/isolated3.log records 95 tests without archives. In gf213-final
+repeat the registered command with `--out /out/final`. S/final.log
+ended EXIT=0. S/final.time recorded 42:59.93 on a shared host.
+Scratch reached 88 GiB during the repeat. No performance inference.
+
+S/verify ran the following checks serially. S/verification.log and
+each step's log ended EXIT=0.
+
+- S/pairs-final.log ran the paired tool on 187 and S/out/final.
+  Both files match the diagnostic analysis exactly. S/independent-final.log
+  checked all decisions, event spans, unique detection fields, native
+  bands and the fixed-fit results. S/compare-final.log compares files and
+  S/other.log counts changes by phase and gives interval endpoints.
+- S/sufficiency.log and S/historical-sufficiency.log ran
+  `python3 -IB scripts/analysis/hit_sufficiency.py public CONTROL`
+  for S/out/final/control and the 187 control respectively.
+  S/intervals.py from 187 verified 26 exact empirical laws by their
+  tail masses. S/recheck.py repeated summary and statistics checks
+  for both matchers, including rejection of exchanged expectations.
+- S/public.log ran scripts/check-public.sh on the isolated export.
+  Formatting, both Clippy checks, 1,156 Rust, 14 Node and 46 Python
+  tests passed without skips. The 95 targeted tests include those 46.
+  No full suite, site build or access to the other inputs.
+
+## Retention
+
+S/retain.py copied the 187 designs, truth, reports, vectors and
+aggregates under S/before. S/retained.sha256 covers both runs and
+the two paired files. S/cleanup.py removed the session's extracted
+and rendered audio, libraries, builds, scratch crate cache, temporary
+fixtures, redundant export sources and duplicate comparison files.
+Keep the failed output, diagnostic logs, export, original registration
+and final comparison. Use S/replay from the checkout to check all
+174 hashes and regenerate both paired files without audio.
+S/replay-log.log ended EXIT=0 after cleanup. The 12,636 paired rows
+and aggregate summary matched byte for byte. S occupied 812 MiB.
+
+## Final review
+
+The second independent Sol high review identified two verification
+gaps. The comparison now requires the original and corrected control
+score digests in that order before creating output. The recipe now
+distinguishes the standalone aggregate checks from the sufficiency
+and extended commands that check exact score bytes. The offline
+runner and scorers tested at `35ba5311` are unchanged.
+
+S/tests5.log records 96 targeted tests without skips. S/reject-runs.log
+records rejection of reversed and repeated inputs on the retained
+runs. S/post-review.log records a second successful S/replay after
+the new input checks. Export S as the absolute primary work/s213
+path before invoking S/replay from the repository root.

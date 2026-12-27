@@ -1,4 +1,4 @@
-"""1350. Compare two complete local sets of window reports. Keep the output private."""
+"""1350. Compare original (v2) and corrected (v3) window reports, in that order. Keep output private."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -169,6 +169,10 @@ def compare(rows, old, new, arm, control, totals, output):
 
 
 def audit(before, after, out):
+    # The design digests are identical under both matchers.
+    recipe = runner.recipe
+    for root, version in ((before, recipe.ORIGINAL), (after, recipe.CURRENT)):
+        runner.verify(root / 'control/score.json', recipe.REFERENCES[version].score)
     out.mkdir(mode=0o700)
     summary = defaultdict(lambda: defaultdict(Counter))
     with (out / 'pairs.jsonl').open('x') as stream:

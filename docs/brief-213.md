@@ -14,3 +14,8 @@ No other recordings, labels, downloads, real mixes, changes to
 detection or defaults, tuning, release or paper edits.
 Preserve the historical checks and paired evidence for session 214.
 See [checks](session-213-checklist.md) and [protocol](experiments/1350-window-repeat.md).
+
+[Result](experiments/1354-window-verification.md). One control
+recount changed. Keep the extension totals with the revised
+strict counts. The [comparison](research/2026-12-27-window-repeat.md)
+separates membership, timing and selection changes.

@@ -245,7 +245,10 @@ statistics wait for D7.
   [engine comparison](publication/paper/engines.md) keeps the original
   curves pending complete candidate and partner evidence (1162).
   The [offline recipe](publication/unmixdb-window-test.md) covers the
-  original and extended repeats (1062, sessions 186–187). Repeat the
+  original and extended repeats (1062, sessions 186–187) and the
+  [corrected matcher](research/2026-12-27-window-repeat.md).
+  Keep both references. Use the paired evidence to check stability
+  before revising the website drafts. Repeat the
   [fixture checks](evaluation.md#a-first-check) and the study on the
   proposed distribution before release.
   Seek independent shared passages, real short plays timed by ear and

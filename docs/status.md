@@ -357,3 +357,10 @@ found one more strict success. The interval still includes half.
 The [diagnostic extension](experiments/1353-window-extension.md)
 kept all three main decisions. One strict success was lost. Test
 the versioned checks on both records and a fresh offline run.
+The [fresh offline command](experiments/1354-window-verification.md)
+and public fixtures passed. Both historical and corrected checks
+reproduced from saved evidence. The [comparison](research/2026-12-27-window-repeat.md)
+records the changed hit selections and intervals.
+Both reviews, 96 targeted tests and the post-cleanup replay passed.
+See the [handoff](session-notes.md#session-213) for paired evidence.
+Check stability before updating the articles.

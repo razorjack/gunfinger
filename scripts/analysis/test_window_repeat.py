@@ -1,6 +1,9 @@
-import unittest
+from dataclasses import replace
+import hashlib
 from pathlib import Path
 import tempfile
+import unittest
+from unittest.mock import patch
 
 import window_repeat as repeat
 
@@ -79,6 +82,23 @@ class References(unittest.TestCase):
             info.write_text('{"matching":"future"}')
             with self.assertRaisesRegex(ValueError, 'No window study reference'):
                 recipe.matching(root)
+
+    def test_reversed_or_repeated_runs_fail_before_output(self):
+        recipe = repeat.runner.recipe
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new, out = [Path(tmp) / name for name in ('old', 'new', 'out')]
+            refs = {}
+            for root, version in ((old, recipe.ORIGINAL), (new, recipe.CURRENT)):
+                score = root / 'control/score.json'
+                score.parent.mkdir(parents=True)
+                score.write_bytes(version.encode())
+                digest = hashlib.sha256(score.read_bytes()).hexdigest()
+                refs[version] = replace(recipe.REFERENCES[version], score=digest)
+            with patch.dict(recipe.REFERENCES, refs):
+                for left, right in ((new, old), (old, old), (new, new)):
+                    with self.assertRaisesRegex(ValueError, 'score.json SHA-256'):
+                        repeat.audit(left, right, out)
+                    self.assertFalse(out.exists())
 
     def test_pins_cannot_be_exchanged(self):
         runner = repeat.runner

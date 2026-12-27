@@ -9,6 +9,36 @@ and 5,616 more plays of the same recordings. Keep the
 original command’s output directory for the [later check](#can-the-original-entries-suffice).
 The [kit](/material/#kit) runs a separate 40 checks on the original scores.
 
+## Which matcher produced the numbers?
+
+The draft and kit use `lines-chains-v2`. To repeat those results
+use the original sources at local revision `fdc117ce` and the same
+commands below. For the corrected first-pass window assignment use
+`35ba5311` or a checkout with the same `lines-chains-v3` recipe.
+Use one checkout throughout. The corrected runner writes `matching`
+and `revision` to `versions.json`. The historical runner recorded
+only the revision to identify the code. These are local revisions.
+Check the source distribution separately.
+
+The input digests, confidence rule and scoring definitions stay the same.
+A pair now goes into the window containing its own anchor, even
+when interpolation puts the previous anchor later in time. That can
+change a fitted alignment and which hits pass on recount.
+
+| Check | Original v2 | Corrected v3 |
+|---|---:|---:|
+| Recount on 702 plays | 563 | 562 |
+| Both / search only / recount only / neither on 239 misses | 94 / 2 / 6 / 137 | 94 / 2 / 5 / 138 |
+| Strict retention on 96 rescues | 48 | 49 |
+| Strict retention on 691 extension rescues | 366 | 365 |
+| Unrestricted selection equals the frozen set on those 691 | 272 | 271 |
+
+In the tables below, v2 is the historical matcher. The capitalised
+rule name V3 means pooling, independent of the matcher version.
+The corrected runner checks v3 separately. Mixing the old checks with the new
+search can stop at `paired margins differ`. Keep that output and
+check the revision before retrying.
+
 ## What the test asks
 
 Gunfinger searches 82 speed settings. Its default rule requires 240
@@ -62,10 +92,17 @@ The runner reads unmarked ZIP filenames as UTF-8 to preserve the names
 in set 222. It builds six indexes, searches the generated queries, scores
 both overlap rules and runs both paired analyses below. It prints the
 counts and 95% intervals. On success, `work/repeat/summary.json` records
-observed and expected aggregates. Look for 463, 559 and 563 of 702,
+observed and expected aggregates. Look for 463, 559 and 562 of 702 with v3,
 zero names on 702 omitted controls, and 165 possible placements among
-239 misses. The study’s first table splits the misses into 94, 2, 6 and 137. Of the 96
-second-search rescues, 94 pass the in-label test and 48 the strict test.
+239 misses. Of the 96 second-search rescues, 94 pass the in-label
+test with either matcher. See the [version table](#which-matcher-produced-the-numbers)
+for the strict test and the split of the misses.
+
+A standalone success confirms the aggregate checks, including intervals
+at the printed precision. For an exact check of the `score.json` bytes,
+run the [sufficiency command](#can-the-original-entries-suffice) on that
+output. The [extended command](#repeat-both-studies-offline) also
+checks this digest before generating its batches.
 
 On failure, check the named stage, `versions.json` and, from the build
 onward, `run.log`. Replace a damaged ZIP from Zenodo. For an audio
@@ -75,7 +112,7 @@ under “The 702 queries”. Keep the original digests. Retry with a new
 
 Keep the outputs local. This repeats the same generated plays. It skips
 the separate threshold transfer test on UnmixDB mixes. The optional
-kit checks the original comparisons only. To export it, set
+kit checks the original v2 results only. For that version, set
 `root=$PWD` at the checkout root, change to `work/repeat` and follow
 step 3 in `docs/publication/README.md`. The two paired analyses need
 the checkout and saved evidence, and require no kit or key.
@@ -94,8 +131,8 @@ The runner sets `CARGO_NET_OFFLINE=true` and takes one to eight jobs
 python3 -IB scripts/analysis/reproduce_mixing.py --archives-dir work/archives --out work/repeat --jobs 5
 ```
 
-1. Check `control/summary.json` for the 34 original comparisons.
-   The command verifies the original score digest, then checks the
+1. Check `control/summary.json` for the 34 comparisons.
+   The command verifies the score digest for its matcher, then checks the
    extension scorer on those same 702 plays. For the later standalone
    check of the control, use `work/repeat/control` in place of
    `work/repeat`.
@@ -104,11 +141,13 @@ python3 -IB scripts/analysis/reproduce_mixing.py --archives-dir work/archives --
    same six indexes. The original, second-search and recount totals
    should be 2,402, 3,093 and 3,062 of 5,616. Check `result.json`
    against SHA-256
+   `0c7b26c76728bcf02ee3c1eb12f37ad6e5142446b8619819ebf90a820b5a887d`
+   for v3. The original v2 digest is
    `84b7dae1a36e0708ffad644ba59ef832881825ab923875852ae0a1c250d454ec`.
 3. Look for `Both studies and the retrospective checks passed.` and
    `statistics.json`. Of 691 plays gained by searching again, the
    recount recovered 631 and missed 60. It added 29 others. Compare
-   the hit selections with Table 2 of the
+   the v2 hit selections with Table 2 of the
    [paper](/research/short-plays-and-window-placement/) <span class="draft-mark">Draft</span>.
 
 On a nonzero exit inspect `control/versions.json`, `control/run.log`
@@ -120,8 +159,12 @@ expected digests. Retry in a new directory.
 We tested this run offline on x86-64 Linux with Python 3.15.3, Rust
 1.99.1 and FFmpeg and FFprobe 9.0.3, using a reduced checkout from
 local revision `fdc117ce`. It reproduced both scores on the same
-recordings without the original inventory. The complete distribution
-still needs verification. Neither command runs the separate tests of
+recordings without the original inventory. We also tested the corrected runner
+with eight jobs on a fresh reduced checkout from `35ba5311`.
+The v3 command checks the resulting `statistics.json` against SHA-256
+`c7d034ff4b3f1597fcc085c9dda42233a2515ced1e248d6f6227da836dca28c4`.
+The complete distribution still needs verification. Neither command
+runs the separate tests of
 borderline matches, the causes of blend failures or the two engines.
 
 ## Manual route
@@ -279,6 +322,10 @@ each out of 117.
 | Two windows (W2), 187 | 650 | 106 / 99 | 109 / 107 | 116 / 113 |
 | Gridless (Z20), 114 | 672 | 112 / 107 | 112 / 112 | 116 / 113 |
 
+With v3 only the shifted row in this table changes. The 15 s fade
+count falls from 37 to 36. At 198 hits the separate shifted total
+in the score file falls from 575 to 574.
+
 For the two differences in recall, we resampled all 117 recordings
 with six plays each to get 95% intervals. L+S gained 13.68 percentage
 points over L [+11.11, +16.24]. L+S minus V3 was −12.54 points
@@ -290,15 +337,16 @@ was 0.690 [0.589, 0.796]. For this interval we resampled the 97 recordings
 with misses and counted only their missed plays. No rule named a file
 in the omitted-fold control.
 
-This completes the 702-query test. To export your results and check
+This completes the 702-query test. To export v2 results and check
 them independently, continue at step 3 of the public kit in
 `docs/publication/README.md`.
 
 ## Which missed plays did both methods recover?
 
 These retrospective checks are separate from the kit. The clean repeat
-of the searches used `f2cc8d38` with FFmpeg `9.0.3`. Use a checkout
-with both replay scripts, such as `1cd2acac`, for these two commands.
+of the searches used `f2cc8d38` with FFmpeg `9.0.3`. For the historical
+results use a checkout with both replay scripts, such as `1cd2acac`.
+For v3 stay in the corrected checkout.
 For the later check below use the runner instead of the manual route.
 The scripts require the exact design and digest list. Keep the outputs
 local. In the directory containing `Q`, `R` and `score.json`, run
@@ -308,12 +356,16 @@ python3 -IB "$tools/public_rescues.py" Q R > rescues.json
 python3 -IB "$tools/fixed_hit_replay.py" . rescues.json > aggregate.json
 ```
 
-The first command pairs the rescues. Of the 239 misses, 94 passed
+For a manual v3 run add `--matching lines-chains-v3` after
+`rescues.json` in the second command, before the redirection.
+A complete runner directory supplies the version automatically.
+
+The first command pairs the rescues. Of the 239 v2 misses, 94 passed
 both ways, two only with a second search, six only on recount and
 137 with neither. The second command takes the 96 second-search
 rescues as its denominator. On the same first-search fit, 94 pass
-with new bands selected inside the label and 48 when every previously
-counted in-label entry must survive. Both overlap scores agree.
+with new bands selected inside the label. Requiring every previously
+counted in-label entry to survive leaves 48 in v2 and 49 in v3. Both overlap scores agree.
 To compare runs, sort each evidence file by line before comparing it.
 New kit keys change anonymised identifiers even when the scores agree.
 
@@ -321,7 +373,7 @@ New kit keys change anonymised identifiers even when the scores agree.
 
 We ran this additional retrospective check at
 `ddaed4f2a942b016940b858a233436bec289f4d8` on the saved local-archive
-run. Start in the checkout root with that script and its imports.
+run. Start at the root of the checkout used for your run.
 Use the complete runner directory, including `summary.json` and
 `versions.json`. The manual steps alone do not produce those files.
 
@@ -329,11 +381,15 @@ Use the complete runner directory, including `summary.json` and
 python3 -IB scripts/analysis/hit_sufficiency.py public work/repeat > work/sufficiency.json
 ```
 
-The check requires the recorded `score.json` SHA-256
+Use the script from the matching checkout. The v3 check requires
+`score.json` SHA-256
+`a3b3c93c2ae12ee91445d0be1556d8dd5b3f0010788b1ab83e0eb684bce9bce0`.
+The v2 check requires
 `4ea469580ee6fa51c1bb62ea9c04dd59eac5f4e2fc74004cf90ba4fd74d52c56`.
 It checks both scores through merged events on the original in-play
 entries, now allowing losses. Expect 94 successes, including 46 with
-losses. It also checks the paired two-window and pooled decisions.
+losses in v2 and 45 in v3. It also checks the paired two-window and
+pooled decisions.
 At 240 hits both find 629 plays and pooling alone finds one more.
 The original scorer’s `score.json` includes further diagnostics, among
 them four pooled windows, whole-second starts and the continuous
