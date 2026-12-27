@@ -21,14 +21,15 @@ The [direct checks](experiments/1424-shared-cli.md) and
 no changed answer. The internal interface assumes a raw index for the
 current profile and canonical samples. Keep the public API open.
 
-1. **Next, ID watcher.** When an app adds a file, can it find that record in
-   an old mix? Compare searching saved gaps with searching whole mixes.
-   Measure misses at gap boundaries and wrong answers when searching
-   only a few new files. Keep the confidence rule fixed. Start from
-   [0267](experiments/0267-recurring-passages-retrieval.md) and
-   [0268](experiments/0268-recurring-passages-cost-and-speed-range.md).
-2. Use the watcher results to design index reuse. Compare incremental
-   updates with a clean rebuild after additions, removals and replacements.
+1. **ID watcher studied on synthetic inputs.** [1431](experiments/1431-watcher-results.md)
+   lost 12 of 26 correct additions on saved gaps, even with padding.
+   The [whole-mix control](research/2026-12-27-id-watcher.md)
+   recovered exact new-file detections using the rebuilt skip list.
+   Keeping old detections split six copy groups. Rerun on the full
+   library for parity. Accuracy on music remains open.
+2. **Next, index reuse.** Compare incremental updates with a clean
+   rebuild after additions, removals and replacements. Check the
+   global skip decisions and their effect on old files and groups.
    Test cancellation, progress and shared memory and worker limits
    before supporting an app.
 3. Return evidence for copies and shared passages separately from

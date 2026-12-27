@@ -6,7 +6,8 @@
 one third to the product. [libgunfinger](roadmap.md#libgunfinger) comes
 first in product work. The CLI now uses the core through grouped plays
 ([ADR 0031](adr/0031-embedding-gunfinger.md)).
-The [watcher study](roadmap.md#libgunfinger) comes next. The interactive explanation
+The [watcher study](research/2026-12-27-id-watcher.md) points to
+[testing index updates](roadmap.md#libgunfinger) next. The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
@@ -560,3 +561,25 @@ build and post-cleanup replay passed. See the [handoff](session-notes.md#session
 before mapping the revisions and testing an eventual public distribution.
 Integrated `b7ceef1c` locally. Rechecked all three packages, both
 fresh results, the wrong-matcher controls and the draft links.
+
+## 2026-12-27, session 221, checking old mixes after additions
+
+[Scope](brief-221.md) and [checks](session-221-checklist.md).
+Compare whole mixes with gaps on fresh synthetic inputs. Check the
+effect of the library on candidate selection before deciding how an
+app could reuse an index.
+[1430](experiments/1430-id-watcher.md) registers eleven updates
+per family after independent method review and 16 fixture tests.
+Check the full skip list separately from retaining old detections.
+[1431](experiments/1431-watcher-results.md) found 26 correct additions
+on whole mixes and 14 on gaps, even with padding. The unplayed version
+was named in eight updates.
+[1432](experiments/1432-watcher-index.md) reproduced every new
+detection with the full skip list. Keeping old evidence split six
+copy groups. Both runs matched byte for byte.
+Both independent reviews are complete. All 19 fixture tests and the
+post-cleanup replay passed. See the [handoff](session-notes.md#session-221)
+before testing incremental index updates against a clean rebuild.
+Integrated `7cc735c4` locally. Replayed the score and tables and
+checked the groups independently. Keep the whole-mix rebuild as
+the reference for index updates.

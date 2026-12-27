@@ -75,6 +75,7 @@ Numbers can be missing and merges can arrive out of order.
 - [219](#session-219), 2026-12-27, direct CLI comparisons, `s219-cli-parity`.
 - [220](#session-220), 2026-12-27, shared identification, `s220-shared-identification`.
 - [223](#session-223), 2026-12-27, local research packages, `s223-paper-distribution`.
+- [221](#session-221), 2026-12-27, checking old mixes after additions, `s221-id-watcher`.
 
 ## Session 161
 
@@ -905,3 +906,48 @@ and the two expected rejections. All 613 local links and 20 package
 and paper tests passed. Use a fresh suffix for another replay.
 The 1,506 source checks locate numbers in cited text. Check the
 central claims separately against the results.
+
+## Session 221
+
+[Scope](brief-221.md), [checklist](session-221-checklist.md),
+[study](research/2026-12-27-id-watcher.md), branch `s221-id-watcher`
+from `712259a9`. [1430](experiments/1430-id-watcher.md) at
+`e107582b` registered the matrix after an independent method review.
+Only newly generated noise in memory. No product, workspace, user
+state, baseline, confidence or decision changes.
+
+[1431](experiments/1431-watcher-results.md) found 26 of 30 planted
+additions on whole mixes and 14 on saved gaps with either index
+and either padding. Eight wrong names on six mixes were shared
+passages in unplayed versions. The whole-query control reproduced
+the added files exactly using the full skip list. Reusing old
+detections split six copy groups. Check incremental index updates
+against a clean rebuild next, including every old file.
+
+Keep primary `work/s221/ACTIVE` through integration. The logs, marker,
+JSON lines and scores live there. From the checkout under the runner
+set S to that directory, P to `docs/research/id-watcher` and use
+`python3 -B "$P/verify.py" "$S/capture.jsonl" > "$S/audit.json"`
+with a fresh output name. Compare to `$S/score.json` with `cmp`.
+Run `python3 -B "$S/recount.py"` for the separate group and ID
+check. See the [recipe](research/id-watcher/README.md) to regenerate.
+An ADR inspection printed historical examples before filtering.
+The first review saw historical references in filtered startup
+copies. The registered inputs and committed results use no such data.
+
+Both independent reviews finished. The second reviewer saw historical
+references in a local source excerpt. The final review prompted
+per-update tabulation and separate old and added completeness counts.
+We did not isolate the effect of skipping on old files. All 19 fixture
+tests passed. The [repeat](experiments/1432-watcher-index.md) and
+post-cleanup replay matched. Use
+`python3 -B "$P/tables.py" "$S/score.json" "$S/capture.jsonl"`
+to reproduce `$S/final-tables`. No open jobs.
+
+Integrated `7cc735c4` on December 27. The master replay reproduced
+the registered score and both families' tables byte for byte.
+The independent recount verified the 40 new-file detections and
+30 changed old-file checks. All five deliberate errors were rejected.
+Use a fresh output name in place of the retained `S/audit.json`.
+Before reusing old results, isolate what changes their evidence
+and test the effect on exact copies. Accuracy on music remains open.
