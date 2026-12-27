@@ -607,3 +607,15 @@ Exchange first-pass scan decisions in both directions on the
 synthetic watcher updates. Check old files and copies separately.
 [1470](experiments/1470-old-evidence.md) registers the paired study
 after independent method review and 32 scoped tests.
+[1471](experiments/1471-watcher-replay.md) reproduced the original
+capture and score byte for byte. Check the policy exchanges next.
+[1472](experiments/1472-scan-exchange.md) reproduced all 30 old
+changes in both directions. Check the repeat and the separate fixtures.
+The [fresh checks](experiments/1473-retaining-evidence.md) retained
+one positive and one absence on a constructed update. All historical
+old files were marked. Both captures and scores repeated exactly.
+Both reviews and [the acceptance checks](experiments/1474-replay-acceptance.md)
+are complete. The [study](research/2026-12-27-old-evidence.md)
+sets out the next comparison against a clean rebuild.
+All 34 scoped tests passed and the [retained replay](session-225-checklist.md#final-review)
+matched. No product changes.

@@ -58,3 +58,53 @@ Use the two [1432](experiments/1432-watcher-index.md) SHA-256 values
 for the baseline file. Repeat run and score with fresh names and
 compare both with `cmp`. Count all updates, old keys, additions, field
 changes, skipped lists, holders and copy groups independently.
+
+## Registered work
+
+Registration `6587821a471c12b64de0ff449dd05cf099fe15c2` matched
+`S/REGISTERED` before scoring. The five measured jobs in the recipe
+exited 0. [1471](experiments/1471-watcher-replay.md) records the
+digests and [1472](experiments/1472-scan-exchange.md) the first
+exchange and resource figures. The independent recount took 0.69 s
+and 166,360 KiB. Its field counts include the 18 source start changes.
+`summary` printed the first tables. Added a descriptive reconstruction
+of the representative fit and the hit-count difference to the
+tabulation after scoring. It does not enter the comparisons.
+
+`repeat`, `rescore` and `compare` exited 0 with byte equality.
+[1473](experiments/1473-retaining-evidence.md) records both fresh
+fixtures and the repeat resources. `figures` exited 0. Reproduce
+the retained tables and witness with
+`python3 -B "$P/summary.py" "$S/score.json" "$S/run.jsonl"`.
+The two digest lists are `baseline.sha256` and `interventions.sha256`
+in S. Keep this day's runner across midnight.
+
+## Final review
+
+On December 28 the second independent review requested a failing
+exit for a failed comparison and precise limits on trace parity.
+The reviewer reported adjacent pre-existing test code and numeric
+fixtures in two excerpts. No reviewer accessed captures or audio.
+[1474](experiments/1474-replay-acceptance.md) checks the separate
+acceptance command. The registered clients and scorer are unchanged.
+
+```sh
+"$S/job" final-tests bash "$S/tests"
+"$S/job" post-review bash -ec 'python3 -B "$P/accept.py" "$S/score.json"; python3 -B "$P/accept.py" "$S/rescore.json"; cmp "$S/run.jsonl" "$S/repeat.jsonl"; cmp "$S/score.json" "$S/rescore.json"'
+"$S/job" check-fault bash "$S/check-fault"
+"$S/job" post-review-replay bash "$S/replay"
+```
+
+All four jobs exited 0. Both release builds, format, Clippy, four
+Rust tests and 30 Python tests passed without skips. The fault
+script checks for exit 1 and retains the changed diagnostic score
+and error separately. `copies` confirmed that all six stale pairs
+were the new-file pairs. To replay from the retained evidence run
+`"$S/job" audit bash "$S/replay"` with a fresh log stem, from the
+checkout root under the same runner. The helper checks all four
+digests and compares both scores, the recount and tables.
+
+`cleanup` verified both repeats before removing the redundant
+capture, score and session build. `retained` replayed from the
+remaining 47 MiB and exited 0 with byte equality. Leave ACTIVE
+and all primary evidence for the integration audit.

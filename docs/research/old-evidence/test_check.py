@@ -2,6 +2,7 @@ import copy
 import math
 import unittest
 
+from accept import accept_trial
 import check as c
 
 
@@ -125,6 +126,35 @@ class Check(unittest.TestCase):
         b["result"]["raw"].pop()
         self.assertEqual(c.retention(a,b,"mn",["n"])["violations"], ["m"])
         self.assertTrue(c.retention(a,b,"mn","mn")["vacuous"])
+
+    def test_reject_valid_but_different_weak_endpoint(self):
+        left, right = cell(), cell()
+        same = c.changes(left, right, "mn")
+        comparisons = dict.fromkeys(("forward", "reverse", "open", "new", "novel_old"), same)
+        row = dict(seed=22551, case="shorter", comparisons=comparisons,
+                   retention=dict(violations=[]), groups=dict(updated=dict(exact=True), hybrid=True))
+        accept_trial(row)
+        weak = right["result"]["raw"][-1]
+        weak[4] = math.nextafter(weak[4], math.inf)
+        c.check_cell(right, list("mn"), {1}, 70)
+        self.assertEqual(left["result"]["groups"], right["result"]["groups"])
+        comparisons["forward"] = c.changes(left, right, "mn")
+        with self.assertRaisesRegex(ValueError, "forward detections"):
+            accept_trial(row)
+
+    def test_reject_failed_controls(self):
+        same = c.changes(cell(), cell(), "mn")
+        row = dict(seed=22501, case="isolated",
+                   comparisons=dict.fromkeys(("forward", "reverse", "open", "new", "novel_old"), same),
+                   retention=dict(violations=[], discriminates=True),
+                   groups=dict(updated=dict(exact=True), hybrid=True))
+        accept_trial(row)
+        for key, bad in (("retention", dict(violations=["n"], discriminates=True)),
+                         ("retention", dict(violations=[], discriminates=False)),
+                         ("groups", dict(updated=dict(exact=False), hybrid=True)),
+                         ("groups", dict(updated=dict(exact=True), hybrid=False))):
+            with self.assertRaises(ValueError):
+                accept_trial(dict(row, **{key: bad}))
 
     def test_missing_case(self):
         with self.assertRaises(ValueError):

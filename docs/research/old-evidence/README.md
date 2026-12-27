@@ -103,6 +103,7 @@ empty private directory S. Check free space first. Use the same
 locked release flags for both packages. Check every exit.
 
 ```sh
+set -e
 umask 077
 export CARGO_TARGET_DIR="$S/target" CARGO_NET_OFFLINE=true RUST_TEST_THREADS=1
 P=docs/research/old-evidence
@@ -120,10 +121,11 @@ python3 -B "$P/test_check.py"
 python3 -B "$W/verify.py" "$S/base.jsonl" > "$S/base.json"
 "$S/target/release/old-evidence" > "$S/run.jsonl"
 python3 -B "$P/check.py" "$S/base.jsonl" "$S/run.jsonl" > "$S/score.json"
+python3 -B "$P/accept.py" "$S/score.json"
 ```
 
 Check the base hashes before running the interventions. Repeat the
-last two commands with fresh output names and the second capture
+last three commands with fresh output names and the second capture
 as input. Require identical bytes on this host. Recount from the raw
 files separately. Record calls, samples, wall time and maximum RSS
 with `/usr/bin/time -v` on Linux or `/usr/bin/time -l` on macOS.
@@ -145,3 +147,22 @@ Use `python3 -B "$P/recount.py" "$S/run.jsonl"` to check the 44 old
 and 50 added comparisons and expand all copies independently in the
 22 historical updates. The last two rows count separately. Fields
 1–10 follow the raw row after ID, with pass before grade.
+
+## Checking the saved score
+
+After final review we added `accept.py` as a separate exit check.
+The registered `check.py` validates the capture and writes all
+differences even on a failed contrast. Run both commands on each
+capture. Keep the score on failure. The exit check requires historical
+counts, ordered raw and trace agreement for the exchanges and new
+files, per-file agreement under permutation, exact updated and hybrid
+groups, no retained violations and a discriminating isolated fixture.
+It allows global tie changes under permutation and does not require
+the diagnostic single flip or stale union to recover the rebuild.
+Inspect missing grades or a missing witness separately.
+
+The [tabulation](summary.py) reads the score and corresponding capture.
+Run `python3 -B "$P/summary.py" "$S/score.json" "$S/run.jsonl"`.
+It reconstructs the representative slopes from public line summaries
+in seconds for explanation only. The trace clamps negative source
+starts to zero and includes chains only for surviving detections.

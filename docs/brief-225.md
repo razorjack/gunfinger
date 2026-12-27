@@ -15,3 +15,6 @@ No real inputs, previous scratch, private suites or index prototype.
 Review the method, commit the protocol before scoring, repeat controls,
 recount independently and review the conclusions. See the
 [checklist](session-225-checklist.md).
+
+The [result](research/2026-12-27-old-evidence.md) gives the measured
+contrasts, the limits on retention and the next index checks.
