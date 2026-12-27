@@ -6,8 +6,10 @@
 one third to the product. [libgunfinger](roadmap.md#libgunfinger) comes
 first in product work. The CLI now uses the core through grouped plays
 ([ADR 0031](adr/0031-embedding-gunfinger.md)).
-The [watcher study](research/2026-12-27-id-watcher.md) points to
-[testing index updates](roadmap.md#libgunfinger) next. The interactive explanation
+The [scan exchange](research/2026-12-27-old-evidence.md) explains why adding
+files changed the earlier results in the watcher study. Compare
+[index updates](roadmap.md#libgunfinger) with a clean rebuild next.
+The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
@@ -621,3 +623,26 @@ checking a proposed distribution.
 Integrated `ee886193` locally. Both CSVs reproduced byte for byte.
 An independent count confirmed the pair lead of 210 on all 2,200
 queries and the triplet lead of 28 after excluding interruptions.
+
+## 2026-12-27, session 225, old evidence after additions
+
+[Scope](brief-225.md) and [checks](session-225-checklist.md).
+Exchange first-pass scan decisions in both directions on the
+synthetic watcher updates. Check old files and copies separately.
+[1470](experiments/1470-old-evidence.md) registers the paired study
+after independent method review and 32 scoped tests.
+[1471](experiments/1471-watcher-replay.md) reproduced the original
+capture and score byte for byte. Check the policy exchanges next.
+[1472](experiments/1472-scan-exchange.md) reproduced all 30 old
+changes in both directions. Check the repeat and the separate fixtures.
+The [fresh checks](experiments/1473-retaining-evidence.md) retained
+one positive and one absence on a constructed update. All historical
+old files were marked. Both captures and scores repeated exactly.
+Both reviews and [the acceptance checks](experiments/1474-replay-acceptance.md)
+are complete. The [study](research/2026-12-27-old-evidence.md)
+sets out the next comparison against a clean rebuild.
+All 34 scoped tests passed and the [retained replay](session-225-checklist.md#final-review)
+matched. No product changes.
+Integrated `f0913839` locally on December 28. The replay matched
+both scores. A separate count confirmed that using stale detections
+split all six old and new copy pairs. All six pairs of additions held.

@@ -27,9 +27,11 @@ current profile and canonical samples. Keep the public API open.
    recovered exact new-file detections using the rebuilt skip list.
    Keeping old detections split six copy groups. Rerun on the full
    library for parity. Accuracy on music remains open.
-2. **Next, index reuse.** Compare incremental updates with a clean
-   rebuild after additions, removals and replacements. Check the
-   global skip decisions and their effect on old files and groups.
+2. **Next, index reuse.** The [scan exchange](research/2026-12-27-old-evidence.md)
+   reproduced all 30 changes to old detections. The conservative
+   rule marked all 44 old files. Compare additions, removals and
+   replacements with a clean whole-query rebuild, including posting
+   order, cutoff ties, every retained key and ordered copy groups.
    Test cancellation, progress and shared memory and worker limits
    before supporting an app.
 3. Return evidence for copies and shared passages separately from

@@ -78,6 +78,7 @@ Numbers can be missing and merges can arrive out of order.
 - [221](#session-221), 2026-12-27, checking old mixes after additions, `s221-id-watcher`.
 - [224](#session-224), 2026-12-27, checking the window paper, `s224-article-evidence`.
 - [227](#session-227), 2026-12-27, checking the engine comparison, `s227-engine-claims`.
+- [225](#session-225), 2026-12-27, old evidence after additions, `s225-old-evidence`.
 
 ## Session 161
 
@@ -1027,3 +1028,43 @@ The regenerated CSVs in `work/s227/master-audit` match both tracked
 tables. Counting the 30 s outcomes separately by interruption status
 confirmed the tie at 67/1835 with fixed thresholds and proportions
 within groups. The historical draws and labels remain unverified.
+
+## Session 225
+
+[Scope](brief-225.md), [checks](session-225-checklist.md) and
+[study](research/2026-12-27-old-evidence.md). Branch
+`s225-old-evidence` from `c7afa13e`. Independent method review
+before [1470](experiments/1470-old-evidence.md) at `6587821a`.
+The [221 replay](experiments/1471-watcher-replay.md) reproduced
+both digests from source. Only generated noise and constructed
+records. No product, workspace, threshold or decision changes.
+
+[1472](experiments/1472-scan-exchange.md) recovered every old
+result in both directions. Recomputing both sides restored all
+copy groups. Every old key was marked in the historical matrix.
+[1473](experiments/1473-retaining-evidence.md) retained one positive
+and one absence under a single-list change and verified weaker
+results separately. Check additions, replacements and removals
+against the full rebuild next.
+
+Keep primary `work/s225/ACTIVE` through integration. Retain the
+registration, commands, logs, digest lists, `base.jsonl`, `base.json`,
+`run.jsonl`, `score.json`, `recount` and `figures` there. Follow the
+[recipe](research/old-evidence/README.md) with fresh output names
+to replay. The first reviewer reported a historical comment in
+a source excerpt. Restrict excerpts to the relevant code.
+
+Both independent reviews finished. The second reviewer reported
+adjacent test code and numeric fixtures in two excerpts. The new
+[exit check](experiments/1474-replay-acceptance.md) rejected a
+changed weak row despite identical groups. All 34 scoped tests
+passed. Broader suites were outside the assignment. The registered
+scorer remains unchanged. See [final checks](session-225-checklist.md#final-review).
+The post-cleanup replay matched byte for byte. No jobs remain.
+
+Integrated `f0913839` locally on December 28 after session 227.
+The replay, Python tests and independent copy count passed
+(`work/s225/audit.log`, `audit-python.log` and `audit-groups.log`).
+The raw results agreed with both directions of the exchange.
+Reusing old evidence split all six pairs containing an old file.
+Keep the clean rebuild as the reference. No new baseline.
