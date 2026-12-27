@@ -341,3 +341,11 @@ and [checks](session-212-checklist.md).
 The checker recognises the corrected parent at each scale. Strict
 differences from the original reports and the seven NAS errors
 remain visible. No baseline, index or confidence changes.
+
+## 2026-12-27, session 213, repeating the window studies
+
+[Scope](brief-213.md) and [checks](session-213-checklist.md).
+Repeat the public control and extension after 1340. Separate exact
+file comparisons from changes in search evidence and credited plays.
+[1350](experiments/1350-window-repeat.md) registers the paired checks
+after method review and 89 synthetic tests.
