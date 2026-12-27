@@ -664,3 +664,9 @@ Check repeatability and account for the surviving postings.
 The [comparison](experiments/1491-index-parity.md) repeated exactly.
 Reusing postings still required [moving most of them](experiments/1492-index-work.md).
 Review the evidence and replay before integration.
+The final review requested pinned Python tests and a reproducible
+count by field. The [recipe](research/index-updates/README.md#replay)
+now includes both. Recheck from a clean build.
+Both independent reviews and the [clean replay](experiments/1493-index-replay.md)
+are complete. All 47 tests passed. See the [handoff](session-notes.md#session-226)
+before testing cancellation and resource limits.

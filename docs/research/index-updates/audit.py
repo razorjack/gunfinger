@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "old-evidence"))
-from check import check_cell, named, policy, require
+from check import FIELDS, check_cell, named, policy, require
 
 PAIRS = [f"a{i:02}" for i in range(64)]
 MATRIX = {
@@ -54,7 +54,21 @@ def accounting(work, before, now, step):
     return retained
 
 
-def audit(source):
+def changed_fields(before, after, retained, counts):
+    for key in retained:
+        left, right = named(before, [key]), named(after, [key])
+        counts["with_detection"] += bool(right)
+        if left == right:
+            continue
+        counts["changed_files"] += 1
+        if len(left) != len(right):
+            counts["different_row_count"] += 1
+            continue
+        for i, field in enumerate(FIELDS, start=1):
+            counts[field] += any(a[i] != b[i] for a, b in zip(left, right, strict=True))
+
+
+def audit(source, changes=None):
     stats = Counter()
     details = []
     for case, steps in MATRIX.items():
@@ -120,6 +134,8 @@ def audit(source):
                 changed = (omitted ^ old_omitted) & lengths.keys() & old_lengths.keys()
                 stats["switches"] += len(changed)
                 stats["stale"] += sum(named(previous, [k]) != named(cell, [k]) for k in retained)
+                if changes is not None:
+                    changed_fields(previous, cell, retained, changes)
                 if case == "isolated":
                     diff = [h for h in lengths if lengths[h] != old_lengths[h]]
                     require(lengths.keys() == old_lengths.keys() and diff == [h]
@@ -147,5 +163,11 @@ def audit(source):
 
 
 if __name__ == "__main__":
+    if sys.argv[2:] not in ([], ["--changes"]):
+        raise SystemExit("usage: audit.py CAPTURE [--changes]")
+    changes = Counter(dict.fromkeys([*FIELDS, "different_row_count"], 0)) if len(sys.argv) == 3 else None
     with open(sys.argv[1]) as source:
-        print(json.dumps(audit(source), sort_keys=True))
+        score = audit(source, changes)
+    if changes is not None:
+        require(changes["changed_files"] == score["stats"]["stale"], "changed files")
+    print(json.dumps(score if changes is None else changes, sort_keys=True))

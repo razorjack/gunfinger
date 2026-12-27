@@ -68,3 +68,39 @@ Both capture and audit pairs matched with exit 0. Check
 `(cd "$S" && sha256sum -c first.sha256 repeat.sha256)`.
 See [parity](experiments/1491-index-parity.md) and
 [work](experiments/1492-index-work.md).
+
+## Final review and replay
+
+The second independent Sol high review found no blocker for 1491
+or 1492. It requested running the Python tests with the same pinned
+oracles as the audit and making the per-field count reproducible
+from tracked code. The [recipe](research/index-updates/README.md#replay)
+now does both. Two added tests cover a changed endpoint and count
+across ID changes, and a lost row. The `--changes` option emits a
+separate summary. The registered comparison and its output format
+are unchanged.
+
+Removed the disposable target after both runs. Removed only the five
+earlier scratch source copies after checking their complete file lists
+and digests. Kept `src6` and the original scripts as `check-registered`
+and `execute-registered`. The one-time command `$S/final` rebuilt and
+checked the final source in `src7` from the assigned checkout. Of the 51 original
+files, only the Python audit changed. Six test files and dependencies
+were added to the scratch tree. The script checks the new capture
+with both audits and the new summary on all three captures.
+Formatting, release Clippy and all 47 tests passed (ten Rust, seven
+audit, 17 watcher and 13 exchange). No skips. The tracked breakdown
+on the first capture matched the separate recount, including zero
+changes to row counts and grades.
+
+[1493](experiments/1493-index-replay.md) passed. The third capture,
+registered and current scores, altered capture and field reports
+matched byte for byte. `final-reject.log` records the required
+`ordered search` failure with exit 1. The separate fault check
+confirmed exactly one changed endpoint. The original and revised
+audits both passed on the unaltered capture. Removed the disposable
+target again. The post-cleanup `$S/accept final 7` passed. This helper
+uses fresh log names on each invocation. Recheck the retained files
+with `(cd "$S" && sha256sum -c first.sha256 repeat.sha256 final.sha256 controls.sha256)`.
+Keep `src6`, `src7`, scripts, logs, manifests and captures in S.
+No jobs or reviews remain. Leave ACTIVE for the integration audit.

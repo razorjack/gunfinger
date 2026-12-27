@@ -79,6 +79,7 @@ Numbers can be missing and merges can arrive out of order.
 - [224](#session-224), 2026-12-27, checking the window paper, `s224-article-evidence`.
 - [227](#session-227), 2026-12-27, checking the engine comparison, `s227-engine-claims`.
 - [225](#session-225), 2026-12-27, old evidence after additions, `s225-old-evidence`.
+- [226](#session-226), 2026-12-28, updating an index, `s226-index-updates`.
 
 ## Session 161
 
@@ -1068,3 +1069,34 @@ The replay, Python tests and independent copy count passed
 The raw results agreed with both directions of the exchange.
 Reusing old evidence split all six pairs containing an old file.
 Keep the clean rebuild as the reference. No new baseline.
+
+## Session 226
+
+[Scope](brief-226.md), [checks](session-226-checklist.md) and
+[study](research/2026-12-28-index-updates.md). Branch
+`s226-index-updates` from `ab21f06d`. Registered at `bb18b6c8`,
+results at `9c5efca8`. The client edits a packed index in a disposable
+copy of the pinned core. No production, workspace, profile, format,
+decision, baseline or store changed. Only generated inputs.
+
+All 15 edits matched fresh whole-query builds
+([1491](experiments/1491-index-parity.md)). The client retained
+695,592 postings but still wrote survivors over a million times
+([1492](experiments/1492-index-work.md)). Earlier detections differed
+in 23 of 171 retained file checks. Keep searching and grouping again.
+Test cancellation, progress and memory and worker limits next.
+
+Use S for primary `work/s226`. The [registered commands](session-226-checklist.md#registered-comparison)
+retain timed logs, source inventories, altered and original captures
+and SHA-256 files. From the checkout, `$S/accept repeat 6` rechecks
+the saved repeat against the first run, both earlier Python oracles,
+the source audit and two independent counts. Use the
+[recipe](research/index-updates/README.md#replay) in fresh scratch
+to rebuild. Keep the primary ACTIVE marker for integration.
+
+Both independent reviews are complete. [1493](experiments/1493-index-replay.md)
+pins the Python controls and reproduces the per-field count. All
+47 scoped checks and the post-cleanup replay passed. For the final
+capture use `$S/accept final 7` and the [digest checks](session-226-checklist.md#final-review-and-replay).
+No jobs or builds remain. The only expected comparison failures are
+the two altered captures. Both failed at the weak detection.

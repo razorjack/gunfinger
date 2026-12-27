@@ -19,7 +19,10 @@ def sources():
     yield "Cargo.toml", manifest.replace(b', "crates/gunfinger", "crates/gunfinger-eval"', b"")
     names = git("ls-tree", "-r", "--name-only", BASE, CORE + "/src", CORE + "/Cargo.toml",
                 "docs/research/id-watcher/src/fixtures.rs", "docs/research/old-evidence/src/main.rs",
-                "docs/research/id-watcher/verify.py", "docs/research/old-evidence/check.py")
+                "docs/research/id-watcher/verify.py", "docs/research/id-watcher/tables.py",
+                "docs/research/id-watcher/test_verify.py", "docs/research/id-watcher/test_tables.py",
+                "docs/research/old-evidence/check.py", "docs/research/old-evidence/accept.py",
+                "docs/research/old-evidence/test_check.py")
     for path in names.decode().splitlines():
         content = git("show", BASE + ":" + path)
         if path == CORE + "/src/index.rs":
@@ -31,7 +34,8 @@ def sources():
                 content = content[:at] + f"        visits::count(hash, {i});\n".encode() + content[at:]
             content += (HERE / "adapter.rs").read_bytes()
         yield path, content
-    for path in [HERE / "Cargo.toml", HERE / "Cargo.lock", HERE / "audit.py", *sorted((HERE / "src").glob("*.rs"))]:
+    for path in [HERE / "Cargo.toml", HERE / "Cargo.lock", HERE / "audit.py",
+                 HERE / "test_audit.py", *sorted((HERE / "src").glob("*.rs"))]:
         yield str(path.relative_to(ROOT)), path.read_bytes()
 
 

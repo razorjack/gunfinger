@@ -77,6 +77,10 @@ edit recovery or persisted update.
 From the checkout use cached stable Rust, Python 3.11+ and a private
 scratch directory S on a volume with checked space. Keep stderr and
 each exit status. Use OS resource timing for the two runs.
+The Python controls and audits use the same verified scratch modules.
+The separate `--changes` report counts each differing field once per
+retained file per edit, comparing ordered rows by stable key. It reports
+unequal row counts separately and leaves the registered score unchanged.
 
 ```sh
 set -eu
@@ -89,9 +93,9 @@ cargo fmt --manifest-path "$manifest" --check
 cargo clippy --locked --offline --release --all-targets --manifest-path "$manifest" -- -D warnings
 cargo test --locked --offline --release --manifest-path "$manifest" -- --test-threads=2
 cargo build --locked --offline --release --manifest-path "$manifest"
-python3 -B "$P/test_audit.py"
-python3 -B -m unittest discover -s docs/research/id-watcher -p 'test_*.py'
-python3 -B docs/research/old-evidence/test_check.py
+python3 -B "$S/src/$P/test_audit.py"
+python3 -B -m unittest discover -s "$S/src/docs/research/id-watcher" -p 'test_*.py'
+python3 -B "$S/src/docs/research/old-evidence/test_check.py"
 python3 -B "$P/prepare.py" "$S/src" --verify > "$S/after"
 cmp "$S/before" "$S/after"
 record() {
@@ -106,9 +110,11 @@ audit=$S/src/$P/audit.py
 for run in first repeat; do
   record "$run" "$S/target/release/index-updates"
   record "$run-score" python3 -B "$audit" "$S/$run.out"
+  record "$run-changes" python3 -B "$audit" "$S/$run.out" --changes
 done
 cmp "$S/first.out" "$S/repeat.out"
 cmp "$S/first-score.out" "$S/repeat-score.out"
+cmp "$S/first-changes.out" "$S/repeat-changes.out"
 record fault python3 -B "$P/fault.py" "$S/first.out"
 status=0
 record reject python3 -B "$audit" "$S/fault.out" || status=$?
