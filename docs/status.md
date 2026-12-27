@@ -646,3 +646,9 @@ matched. No product changes.
 Integrated `f0913839` locally on December 28. The replay matched
 both scores. A separate count confirmed that using stale detections
 split all six old and new copy pairs. All six pairs of additions held.
+
+## 2026-12-28, session 228, rehearsing the research distribution
+
+[Scope](brief-228.md) and [checks](session-228-checklist.md).
+Test source selection and both reader routes in local exports without Git.
+Keep the public revision mapping open.
