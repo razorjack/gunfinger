@@ -27,13 +27,12 @@ current profile and canonical samples. Keep the public API open.
    recovered exact new-file detections using the rebuilt skip list.
    Keeping old detections split six copy groups. Rerun on the full
    library for parity. Accuracy on music remains open.
-2. **Next, index reuse.** The [scan exchange](research/2026-12-27-old-evidence.md)
-   reproduced all 30 changes to old detections. The conservative
-   rule marked all 44 old files. Compare additions, removals and
-   replacements with a clean whole-query rebuild, including posting
-   order, cutoff ties, every retained key and ordered copy groups.
-   Test cancellation, progress and shared memory and worker limits
-   before supporting an app.
+2. **Index updates tested on synthetic inputs.** The [scan exchange](research/2026-12-27-old-evidence.md)
+   reproduced all 30 changes to old detections. The [packed update](research/2026-12-28-index-updates.md)
+   matched clean searches on all 15 edits. It retained pairs but still
+   moved most postings. Rerun the whole query and regroup. Next test
+   cancellation, progress and shared memory and worker limits, including
+   whether a cancelled edit leaves the previous index usable.
 3. Return evidence for copies and shared passages separately from
    confident identifications. Evaluate retrieval (0295–0296) before
    considering two-way time maps for recordings with drift or skips.

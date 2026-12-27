@@ -6,10 +6,10 @@
 one third to the product. [libgunfinger](roadmap.md#libgunfinger) comes
 first in product work. The CLI now uses the core through grouped plays
 ([ADR 0031](adr/0031-embedding-gunfinger.md)).
-The [scan exchange](research/2026-12-27-old-evidence.md) explains why adding
-files changed the earlier results in the watcher study. Compare
-[index updates](roadmap.md#libgunfinger) with a clean rebuild next.
-The interactive explanation
+The [index prototype](research/2026-12-28-index-updates.md) matched
+clean rebuilds on three synthetic queries. Rerun search and grouping
+after edits. Next test cancellation, progress and resource limits
+before choosing an interface. The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
@@ -674,3 +674,31 @@ Keep the seven errors. Any independent test needs new authorisation.
 Integrated `5669806a` locally. A separate count confirmed that the
 direction of the difference reversed in the final ten seconds at all
 seven speeds. The largest later difference lay outside every query.
+
+## 2026-12-28, session 226, updating an index
+
+[Scope](brief-226.md) and [checks](session-226-checklist.md).
+Compare incremental updates with clean rebuilds on generated inputs.
+Check every posting and rerun the whole query after each edit.
+The [standalone client](research/index-updates/README.md) compacts
+and merges packed postings in a disposable copy. All 44 scoped tests
+passed. Review the method and implementation before registration.
+After independent review, [1490](experiments/1490-index-updates.md)
+registers the comparison including query-level checks of the long
+list. All 45 scoped tests passed. Run both captures and the fault.
+The first run matched the clean search at all 18 states. A one-step
+change to a weak source endpoint failed the ordered comparison.
+Check repeatability and account for the surviving postings.
+The [comparison](experiments/1491-index-parity.md) repeated exactly.
+Reusing postings still required [moving most of them](experiments/1492-index-work.md).
+Review the evidence and replay before integration.
+The final review requested pinned Python tests and a reproducible
+count by field. The [recipe](research/index-updates/README.md#replay)
+now includes both. Recheck from a clean build.
+Both independent reviews and the [clean replay](experiments/1493-index-replay.md)
+are complete. All 47 tests passed. See the [handoff](session-notes.md#session-226)
+before testing cancellation and resource limits.
+Integrated `20113347` locally. Of 171 checks on retained files, 34
+had detections after the edit. The independent count confirmed that
+23 of those 34 changed evidence. No grade changed. Keep the prototype
+in research.
