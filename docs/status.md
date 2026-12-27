@@ -460,3 +460,10 @@ separately before release.
 Integrated `7c435d9a` locally. Rechecked the paired totals, the
 crossover, both figures in the retained site and the draft markers.
 The release bundle still needs separate verification.
+
+## 2026-12-27, session 218, embedding the matcher
+
+[Scope](brief-218.md) and [checks](session-218-checklist.md).
+[1400](experiments/1400-library-client.md) registers an independent
+Rust client comparison after method review, three tests and offline
+release builds. Check grouped plays against the CLI on generated noise.
