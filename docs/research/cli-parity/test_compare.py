@@ -5,7 +5,8 @@ import tempfile
 import unittest
 
 from checks import intervals, play, report, SHORT
-from compare import CASES, COMMANDS, check, comparable, compare, environment, fresh, snapshot
+from compare import (CASES, COMMANDS, FIXTURES, check, comparable, compare, environment,
+                     fresh, provenance, snapshot)
 
 
 class Tests(unittest.TestCase):
@@ -26,10 +27,28 @@ class Tests(unittest.TestCase):
 
     def test_times(self):
         def row(elapsed, searched):
-            return comparable(dict(err=f"searched in {elapsed} s (decoding {elapsed} s)\n"
+            return comparable(dict(err=f"searched 2:08 of audio in {elapsed} s (decoding {elapsed} s)\n"
                                    f"searched key lock over 1 stretches, {searched} s of 128.0 s"))
         self.assertEqual(row("2.0", "43.1"), row("0.1", "43.1"))
         self.assertNotEqual(row("2.0", "43.1"), row("2.0", "43.2"))
+
+    def test_keep_non_timing_diagnostics(self):
+        for message in ("warning: retry in 1.0 s", "decoding 1.0 s", "other in 1.0 s",
+                        "loaded the saved index /in 1.0 s/cache.index in 2.0 s"):
+            self.assertIn("1.0 s", comparable(dict(err=message))["err"])
+
+    def test_provenance(self):
+        inputs = {name: dict(size=int(name != "empty.toml"), modified_nanos=0, digest="f" * 64)
+                  for name in FIXTURES}
+        inputs["tools"] = {"ffmpeg": "/ffmpeg", "ffprobe": "/ffprobe"}
+        binaries = dict.fromkeys(("baseline", "candidate", "fixture"), "a" * 64)
+        evidence = dict(inputs=inputs, binaries=binaries, core={"err": ""})
+        provenance(evidence)
+        for key, field in (("inputs", "files/b.wav"), ("core", "err"), ("binaries", "fixture")):
+            partial = copy.deepcopy(evidence)
+            del partial[key][field]
+            with self.assertRaises(ValueError):
+                provenance(partial)
 
     def test_wrong_clocks_or_missing_copy_on_both_sides(self):
         segment = dict(start_seconds=4, end_seconds=22, track_start_seconds=9,

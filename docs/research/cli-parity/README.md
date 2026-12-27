@@ -44,18 +44,20 @@ The runner checks input digests, sizes, timestamps and unexpected files
 after each side. It records binary digests and checkpoints the command
 and output as it runs. An incomplete capture fails replay.
 Keep `evidence.json` for offline replay. It contains paths and raw
-diagnostics and stays local. The checker reads only that JSON.
+diagnostics and stays local. The checker reads only that JSON. It
+requires the complete fixture inventory, decoder paths, digests and core
+diagnostics. Replay cannot authenticate the recorded hashes by itself.
 
 ## What must agree
 
 [Commands](compare.py) compare stdout and saved JSON byte for byte,
 including every gap, segment, ordered copy, tag, setting, time,
 revision and source stamp. No JSON exception. We compare exit codes,
-atomic replacement vs skip (old file held open), and stderr including
-cache, invalidation and gap messages. Only wall durations in stderr
-after `in` and `decoding` vary with scheduling. Indexing uses one job
-to keep progress ordered. Compare within each pair. A fresh run has a
-new root, file timestamps and library revision.
+replacement vs skip (old file held open), and stderr including
+cache, invalidation and gap messages. We ignore only elapsed times in
+known progress messages because they vary with scheduling. Indexing
+uses one job to keep progress ordered. Compare within each pair.
+A fresh run has a new root, file timestamps and library revision.
 
 [Independent expectations](checks.py) also reject matching mistakes.
 The [generator](fixture.rs) draws irregular decaying bursts of three

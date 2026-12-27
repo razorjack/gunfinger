@@ -163,9 +163,22 @@ def side(root, command, label, evidence):
     require(snapshot(root) == evidence["inputs"], "changed inputs")
 
 
+# Match only the elapsed fields of known progress lines, even in a path
+# containing text like "in 1.0 s". Keep durations of searched audio intact.
+ELAPSED = re.compile(
+    r"^(built the index|(?:loaded the saved index|saved the index to) .+\.index|"
+    r"index: \d+ assets \(\d+ excluded\), \d+ postings, \d+\.\d MB, ready|"
+    r"matched the gaps against themselves|searched under \d+ confident tracks) in \d+\.\d s$",
+    re.MULTILINE,
+)
+SEARCH = re.compile(r"^(searched [\d:]+ of audio) in \d+\.\d s \(decoding \d+\.\d s\)$", re.MULTILINE)
+INDEX = re.compile(r"^done in \d+\.\d s(?=: \d+ extracted,)", re.MULTILINE)
+
+
 def comparable(row):
-    # Keep search durations in audio seconds. Only elapsed time varies here.
-    return dict(row, err=re.sub(r"\b(in|decoding) [0-9]+\.[0-9] s\b", r"\1 TIME", row["err"]))
+    err = ELAPSED.sub(r"\1 in TIME", row["err"])
+    err = SEARCH.sub(r"\1 in TIME (decoding TIME)", err)
+    return dict(row, err=INDEX.sub("done in TIME", err))
 
 
 def compare(left, right):
@@ -174,8 +187,33 @@ def compare(left, right):
         require(comparable(left[name]) == comparable(right[name]), f"{name}: CLI difference")
 
 
+FIXTURES = {"mix.wav", "short.wav", "blend.wav", "absent.wav", "omit", "empty.toml",
+            "files/a.wav", "files/b.wav", "files/cover.wav", "files/locked.wav",
+            "files/loud.wav", "files/quiet.wav"}
+
+
+def provenance(evidence):
+    binaries = evidence.get("binaries", {})
+    require(set(binaries) == {"fixture", "baseline", "candidate"}, "binary inventory")
+    inputs = evidence.get("inputs", {})
+    require(set(inputs) == FIXTURES | {"tools"}, "input inventory")
+    require(set(inputs["tools"]) == {"ffmpeg", "ffprobe"} and
+            all(Path(path).is_absolute() for path in inputs["tools"].values()), "decoder paths")
+    hashes = list(binaries.values())
+    for name in FIXTURES:
+        stamp = inputs[name]
+        require(isinstance(stamp.get("modified_nanos"), int) and
+                isinstance(stamp.get("size"), int) and
+                (stamp["size"] == 0 if name == "empty.toml" else stamp["size"] > 0),
+                "input stamp")
+        hashes.append(stamp.get("digest", ""))
+    require(all(re.fullmatch("[0-9a-f]{64}", h) for h in hashes), "invalid digest")
+    require(evidence["core"].get("err") == "", "missing or unexpected core diagnostics")
+
+
 def check(evidence):
     require(evidence.get("phase") == "complete", "incomplete capture")
+    provenance(evidence)
     left, right = evidence["baseline"], evidence["candidate"]
     compare(left, right)
     require(evidence["core"]["code"] == 0, "core observation failed")
