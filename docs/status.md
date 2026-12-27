@@ -646,3 +646,12 @@ matched. No product changes.
 Integrated `f0913839` locally on December 28. The replay matched
 both scores. A separate count confirmed that using stale detections
 split all six old and new copy pairs. All six pairs of additions held.
+
+## 2026-12-28, session 229, differences inside a shared passage
+
+[Scope](brief-229.md) and [checks](session-229-checklist.md).
+Compare the seven known errors on one pair with one-record traces
+and controlled differences. Review the method before measurement.
+After independent review and seven release tests,
+[1510](experiments/1510-version-layers.md) registers the comparison.
+Check agreement and selective differences within the fitted span.
