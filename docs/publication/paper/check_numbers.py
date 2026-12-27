@@ -645,6 +645,38 @@ def check_timing(note):
     return errors
 
 
+def check_recipe(recipe):
+    expected = [
+        ["`v2`", "`fdc117ce`", "`lines-chains-v2`", "No"],
+        ["`v3`", "`35ba5311`", "`lines-chains-v3`", "No"],
+        ["`current`", "Pinned after the shared identification change", "`lines-chains-v3`",
+         "Yes, for either matcher"],
+    ]
+    errors = []
+    if table(recipe, "Package") != expected:
+        errors.append(("Recipe", "package revisions, matchers or checker availability differ"))
+    steps = [
+        'tool="$PWD/scripts/analysis/window_package.py"',
+        'package=current', 'src="$scratch/$package"', 'run="$scratch/$package-run"',
+        *[f'python3 -IB "$tool" {action} "$package" "$src"'
+          for action in ("export", "verify", "attach", "check")],
+        'cd "$src"', 'export CARGO_NET_OFFLINE=true',
+        'python3 -IB scripts/analysis/reproduce_mixing.py --archives-dir "$archives" --out "$run" --jobs 8',
+        'python3 -IB scripts/analysis/hit_sufficiency.py public "$run/control" > "$scratch/$package-sufficiency.json"',
+        'python3 -IB "$tool" check "$package" "$src"',
+        'python3 -IB "$tool" export current "$scratch/current"',
+        'python3 -IB "$tool" verify current "$scratch/current"',
+        'cd "$scratch/current"',
+    ]
+    section = recipe.partition("## Run from a local source package")[2].split("\n## ")[0]
+    lines = iter(section.splitlines())
+    for step in steps:
+        if step not in lines:
+            errors.append(("Recipe", f"missing or out of order: {step}"))
+            break
+    return errors
+
+
 def check_revision(paper, methods, timing, shared, engines, links, weights):
     """Check the selected cohorts, paired margins and both figure inputs."""
     errors = []
@@ -695,6 +727,7 @@ def check_revision(paper, methods, timing, shared, engines, links, weights):
     require(paper, f"the {complete + reached} extra credits split")
     compare("Reader replay", table(source_path("1441").read_text(), "Method"), paired)
     recipe = (HERE / "../unmixdb-window-test.md").read_text()
+    errors.extend(check_recipe(recipe))
     require(" ".join(recipe.split()), f"Of {complete + reached} extra Recount credits, {complete} complete a pair "
             f"and {reached} reach a double miss once.", "No double miss gains both starts.")
     for version in ("v2", "v3"):

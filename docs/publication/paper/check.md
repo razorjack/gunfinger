@@ -770,3 +770,27 @@ not read saved runs. Equal tables across versions do not check
 individual agreement. Keep the two-run audit and its archive checks.
 The [session checklist](../../session-222-checklist.md) records
 the remaining site and distribution checks.
+
+## 15. Session 223, local research packages
+
+Follow the [package procedure](../unmixdb-window-test.md#run-from-a-local-source-package).
+The [exporter](../../../scripts/analysis/window_package.py) pins each
+manifest including the original source revision and three fixture
+substitutions. The runner records a different commit made locally from
+the reduced files. Check both identities. A matching manifest does not
+establish who supplied the tool or whether we may share the sources.
+
+The [registration](../../experiments/1450-window-packages.md) separates
+the [fresh current study](../../experiments/1451-package-current.md)
+and [historical checks](../../experiments/1452-package-history.md).
+Check the two combined result hashes and both statistics hashes.
+The original runner writes the statistics file without checking its
+digest. Reuse the saved run with the current checker for Table 3.
+Check all four transitions from each state, including empty cells.
+
+Run the two source checks in §13, then
+`python3 -B -m unittest discover -s scripts/analysis -p test_window_package.py`
+from the repository root. They check the package table, command order
+and digest order as well as the invented fixtures. The [checklist](../../session-223-checklist.md)
+records the separate rendered link and draft checks. Rehearsing these
+commands locally does not verify a public checkout.

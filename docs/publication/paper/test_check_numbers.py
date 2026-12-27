@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from check_numbers import HERE, check_revision, check_passages, check_placement, check_tables, check_timing, NOTES, SOURCE, source_path
+from check_numbers import HERE, check_recipe, check_revision, check_passages, check_placement, check_tables, check_timing, NOTES, SOURCE, source_path
 
 
 class Sources(unittest.TestCase):
@@ -25,6 +25,15 @@ class Tables(unittest.TestCase):
     window = (HERE / "draft.md").read_text()
     methods = (HERE / "methods.md").read_text()
     engines = (HERE / "engines.md").read_text()
+
+    def test_package_recipe(self):
+        recipe = (HERE / "../unmixdb-window-test.md").read_text()
+        self.assertEqual(check_recipe(recipe), [])
+        for old, new in [("fdc117ce", "35ba5311"), ("lines-chains-v3", "lines-chains-v2"),
+                         ('attach "$package"', 'check "$package"'),
+                         ('"$run/control"', '"$run"'), ("export current", "export v2")]:
+            with self.subTest(old=old):
+                self.assertTrue(check_recipe(recipe.replace(old, new)))
 
     def test_shared_passages(self):
         note = (HERE / "shared-passages.md").read_text()

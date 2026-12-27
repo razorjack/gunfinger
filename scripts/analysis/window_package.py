@@ -133,7 +133,8 @@ def substitute(name, content):
 def git(root, *args):
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
     env.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull, GIT_NO_REPLACE_OBJECTS='1',
-               GIT_CEILING_DIRECTORIES=str(root.parent), GIT_TEMPLATE_DIR='')
+               GIT_CEILING_DIRECTORIES=str(root.parent), GIT_TEMPLATE_DIR='',
+               GIT_NO_LAZY_FETCH='1', GIT_ALLOW_PROTOCOL='')
     return subprocess.check_output(['git', '-C', root, *args], env=env)
 
 
@@ -168,6 +169,13 @@ def export(version, root):
     verify(version, root)
 
 
+def regular_file(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ValueError('expected regular, unlinked files')
+    return info
+
+
 def inventory(root, fixture=False):
     if root.is_symlink() or not root.is_dir():
         raise ValueError('expected a package directory')
@@ -183,9 +191,7 @@ def inventory(root, fixture=False):
             raise ValueError('empty directory')
         for name in names:
             path = base / name
-            info = path.lstat()
-            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-                raise ValueError('expected regular, unlinked files')
+            info = regular_file(path)
             result[path.relative_to(root).as_posix()] = '100755' if info.st_mode & 0o111 else '100644'
     return result
 
@@ -199,9 +205,11 @@ def standalone(root):
     if not metadata.is_dir() or metadata.is_symlink():
         raise ValueError('expected a local fixture')
     for folder, dirs, names in os.walk(metadata, onerror=raise_error):
-        for name in dirs + names:
+        for name in dirs:
             if (Path(folder) / name).is_symlink():
                 raise ValueError('linked fixture metadata')
+        for name in names:
+            regular_file(Path(folder) / name)
     if (metadata / 'commondir').exists() or (metadata / 'objects/info/alternates').exists():
         raise ValueError('external fixture metadata')
     if Path(git(root, 'rev-parse', '--show-toplevel').decode().strip()) != root.resolve():

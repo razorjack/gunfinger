@@ -12,7 +12,7 @@ Overlapping windows have a long history. Quirante Catalán [2009, §4.2] links p
 
 <!-- src: prior-work -->
 
-The source paths below refer to a compatible local checkout. We checked the original replay at `ddaed4f2`. The [offline recipe](/material/unmixdb-window-test/) identifies the later sources for the extension. The distribution still needs verification.
+The source paths below refer to a compatible local checkout. We checked the original replay at `ddaed4f2`. The [offline recipe](/material/unmixdb-window-test/) identifies the later sources for the extension. The [local package procedure](/material/unmixdb-window-test/#run-from-a-local-source-package) records the source separately from the temporary Git commit. The public distribution still needs verification.
 
 Tables S1–S3 report the original matcher (`lines-chains-v2`). Keep three operations separate. Move the counting grid and the hits on each fit stay fixed. Move the search grid and the candidate lines, chains and fits can change. Move the music and even the samples under each analysis frame can change. The optional shifted command does the first of these.
 

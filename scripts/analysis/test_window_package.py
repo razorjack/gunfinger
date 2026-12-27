@@ -1,11 +1,34 @@
 from hashlib import sha256
 import os
+import re
 from pathlib import Path
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 
+import reproduce_mixing as reference
 import window_package as package
+
+
+class Recipe(unittest.TestCase):
+    def test_offline_toolchain(self):
+        repo = Path(__file__).resolve().parents[2]
+        toolchain = tomllib.loads((repo / 'rust-toolchain.toml').read_text())['toolchain']
+        recipe = (repo / 'docs/publication/unmixdb-window-test.md').read_text()
+        command = f"rustup component add --toolchain {toolchain['channel']} " + ' '.join(toolchain['components'])
+        self.assertIn(command, re.findall(r'`(rustup component add [^`]+)`', recipe))
+
+    def test_digest_order(self):
+        recipe = (Path(__file__).resolve().parents[2] / 'docs/publication/unmixdb-window-test.md').read_text()
+        extension = recipe.split('## Repeat both studies offline')[1].split('## Check paired starts')[0]
+        control = recipe.split('## Can the original entries suffice?')[1].split('## Threshold transfer')[0]
+        corrected, original = reference.recipe.CURRENT, reference.recipe.ORIGINAL
+        versions = (corrected, original)
+        self.assertEqual(re.findall(r'`([0-9a-f]{64})`', extension),
+                         [reference.PINS[v][index] for index in (1, 2) for v in versions])
+        self.assertEqual(re.findall(r'`([0-9a-f]{64})`', control),
+                         [reference.recipe.REFERENCES[v].score for v in versions])
 
 
 class Packages(unittest.TestCase):
@@ -73,6 +96,11 @@ class Packages(unittest.TestCase):
             self.assertEqual(package.git(parent, 'ls-files'), b'')
             package.git(self.root, 'remote', 'add', 'unexpected', str(parent))
             self.reject(fixture=True)
+
+    def test_hard_linked_metadata(self):
+        package.attach('v2', self.root)
+        (self.root.parent / 'shared').hardlink_to(self.root / '.git' / 'HEAD')
+        self.reject(fixture=True)
 
     def test_external_metadata(self):
         package.attach('v2', self.root)

@@ -74,6 +74,7 @@ Numbers can be missing and merges can arrive out of order.
 - [222](#session-222), 2026-12-27, checking paired starts from one run, `s222-paired-reproduction`.
 - [219](#session-219), 2026-12-27, direct CLI comparisons, `s219-cli-parity`.
 - [220](#session-220), 2026-12-27, shared identification, `s220-shared-identification`.
+- [223](#session-223), 2026-12-27, local research packages, `s223-paper-distribution`.
 
 ## Session 161
 
@@ -862,3 +863,37 @@ expected failures against December 15. Use a new log name for any
 further replay. The CLI and the independent Rust client exercise
 the new operation directly. The harness tests the underlying searches.
 Next test the ID watcher before settling index lifetime and reuse.
+
+## Session 223
+
+[Brief](brief-223.md), [checklist](session-223-checklist.md) and
+[local package instructions](publication/unmixdb-window-test.md#run-from-a-local-source-package).
+From `4306e1ad`, registered [1450](experiments/1450-window-packages.md)
+at `ff014873` after independent Sol high review.
+
+- The [tool](../scripts/analysis/window_package.py) exports 232 source
+  files for each historical revision and 239 for current. Keep the
+  pinned source manifest and the disposable fixture HEAD separate.
+  All three runners failed to identify a revision without Git.
+  The paired checker also passed without Git.
+- [1451](experiments/1451-package-current.md) and
+  [1452](experiments/1452-package-history.md) repeat current and v2
+  end to end. Historical v3 is a locked build and statistics replay.
+  Current and v2 each verified the control, extension and sufficiency.
+  The current checker passed on all four runs and rejected the other
+  matcher each time. This adds no unseen recordings.
+- Primary work/s223 holds the packages, scripts, logs, source and
+  result digests, non-audio evidence and local draft build. Keep
+  ACTIVE for integration. See the [audit](publication/paper/check.md#15-session-223-local-research-packages).
+  The public fixture suite passed. No full private suite or detector
+  change. No new data, baseline, product or decision changes.
+- A public mapping, rights and privacy checks, review of source literals,
+  dependencies, embedded resources and the eventual distribution remain
+  open. No macOS run, download mode, transfer, kit or publication.
+  Keep the original kit withheld. The author decides when to release.
+- The independent Sol high final review prompted rejection of hard
+  links in Git metadata and explicit offline component instructions.
+  Both negative tests caught the omissions before repair. All 11
+  package tests, nine paper tests, five site tests and 613 local links
+  passed. See [retention](session-223-checklist.md#final-review-and-retention)
+  for the post-cleanup check and replay without the archives.

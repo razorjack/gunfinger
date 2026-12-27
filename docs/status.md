@@ -548,7 +548,13 @@ interface remains open.
 ## 2026-12-27, session 223, local research packages
 
 [Scope](brief-223.md) and [checks](session-223-checklist.md).
-Check both historical recipes and the current paired-start command
-without access to the enclosing checkout. Keep the release decision open.
-The three exports passed their synthetic tests. After method review
-[1450](experiments/1450-window-packages.md) registers the versioned checks.
+After method review, [1450](experiments/1450-window-packages.md)
+registered the versioned checks. The [current](experiments/1451-package-current.md)
+and [historical v2](experiments/1452-package-history.md) packages
+reproduced both studies end to end on the same recordings. Historical
+v3 built and replayed the saved statistics. All four fresh and saved
+outputs reproduced Table 3. The [recipe](publication/unmixdb-window-test.md#run-from-a-local-source-package)
+separates the source revision from the local fixture commit.
+Both reviews, public fixtures, 1,506 number checks, the offline draft
+build and post-cleanup replay passed. See the [handoff](session-notes.md#session-223)
+before mapping the revisions and testing an eventual public distribution.

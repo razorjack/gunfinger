@@ -19,7 +19,8 @@ commands below. For the corrected first-pass window assignment use
 Use one checkout throughout each run. The corrected runner writes `matching`
 and `revision` to `versions.json`. The historical runner recorded
 only the revision to identify the code. These are local revisions.
-Check the source distribution separately.
+For a reduced checkout follow the [local package procedure](#run-from-a-local-source-package).
+Check any eventual public distribution separately.
 
 The input digests, confidence rule and scoring definitions stay the same.
 A pair now goes into the window containing its own anchor, even
@@ -41,6 +42,88 @@ rule name V3 means pooling, independent of the matcher version.
 The corrected runner checks v3 separately. Mixing the old checks with the new
 search can stop at `paired margins differ`. Keep that output and
 check the revision before retrying.
+
+## Run from a local source package
+
+This route requires a trusted local checkout with the selected source
+commits and `scripts/analysis/window_package.py`. The revisions have
+no public mapping yet. The packages are local research fixtures.
+Keep them private. With a full checkout skip to [the control](#run-it-with-one-command)
+or [both studies](#repeat-both-studies-offline).
+
+| Package | Local source | Matcher | Can check Table 3 |
+|---|---|---|---|
+| `v2` | `fdc117ce` | `lines-chains-v2` | No |
+| `v3` | `35ba5311` | `lines-chains-v3` | No |
+| `current` | Pinned after the shared identification change | `lines-chains-v3` | Yes, for either matcher |
+
+Use the [tools and cached dependencies](#run-it-with-one-command)
+and [space for both studies](#repeat-both-studies-offline). Start
+at the checkout root in a clean shell without Git overrides. Set
+`scratch` to an existing, empty directory outside any repository and
+`archives` to the directory containing the [three local ZIPs](#data).
+Use absolute paths. Choose one package for the whole run. The example
+uses `current`. Change it to `v2` or `v3` for the historical sources.
+Run each step only if the previous one succeeded.
+
+```sh
+umask 077
+tool="$PWD/scripts/analysis/window_package.py"
+scratch=/absolute/path/to/scratch
+archives=/absolute/path/to/archives
+package=current
+src="$scratch/$package"
+run="$scratch/$package-run"
+python3 -IB "$tool" export "$package" "$src"
+python3 -IB "$tool" verify "$package" "$src"
+```
+
+Stop on any error. The exporter reads only selected Git objects.
+It substitutes two unused paths and replaces a private test assertion
+with a failure. The verifier checks the file list, executable bits and
+SHA-256 values against a pinned manifest. Save the printed source ID
+and manifest digest. In `source.json`, `source` is the full local
+revision. The package name `current` selects a fixed snapshot even
+if the branch moves. A match checks these bytes against this tool’s
+pins. It cannot authenticate the tool or establish distribution rights.
+
+The runners ask Git for HEAD. An unpacked directory can fail that
+lookup or silently record a surrounding repository. Create a new Git
+fixture from the verified files. Use `attach` once on a fresh export
+and `check` only on the local fixture you created. Never accept Git
+metadata supplied with an archive.
+
+```sh
+python3 -IB "$tool" attach "$package" "$src"
+python3 -IB "$tool" check "$package" "$src"
+cd "$src"
+export CARGO_NET_OFFLINE=true
+python3 -IB scripts/analysis/reproduce_mixing.py --archives-dir "$archives" --out "$run" --jobs 8
+python3 -IB scripts/analysis/hit_sufficiency.py public "$run/control" > "$scratch/$package-sufficiency.json"
+python3 -IB "$tool" check "$package" "$src"
+```
+
+Compare `revision` in `$run/control/versions.json` with the printed
+**fixture** commit. The fixture has no remote and its commit can
+differ on every export. Keep the source ID separately. For v3 require
+`matching` to be `lines-chains-v3`. The original v2 runner omits
+that field. Check the [extended results](#repeat-both-studies-offline)
+and [control digest](#can-the-original-entries-suffice) for that version.
+
+Keep the output outside the source directory. Use a fresh export if
+verification fails. Preserve partial runs and choose a new output
+directory before retrying. For [paired starts](#check-paired-starts-from-one-run)
+keep `run` set as above. If you used `v2` or `v3`, switch to a fresh copy
+of the current checker with these commands.
+
+```sh
+python3 -IB "$tool" export current "$scratch/current"
+python3 -IB "$tool" verify current "$scratch/current"
+cd "$scratch/current"
+```
+
+The checker needs no Git metadata or audio. These packages omit the
+kit, the site and the separate threshold transfer test.
 
 ## What the test asks
 
@@ -79,9 +162,14 @@ resources and analysis scripts. We have not tested the
 whole run on macOS or with the runner’s download option.
 
 With local ZIPs the script never contacts Zenodo. Cargo may need to
-download locked dependencies. To prepare for a disconnected run, install
-the tools and run `cargo fetch --locked --target "$(rustc --print host-tuple)"`
-while online. Then set `export CARGO_NET_OFFLINE=true` before the command.
+download locked dependencies. Before disconnecting, install the tools.
+If you use rustup, run `rustup component add --toolchain stable rustfmt clippy`
+to install the two components declared in `rust-toolchain.toml`.
+From the selected source root, run
+`cargo fetch --locked --target "$(rustc --print host-tuple)"` while
+online. Then set `export CARGO_NET_OFFLINE=true` before the study.
+This tells Cargo to use its local cache. Rustup can still try to
+install missing toolchain components.
 Alternatively, to download just the three development ZIPs from Zenodo
 record 1422385 into the new output directory, run
 
@@ -126,7 +214,9 @@ Use the same [three development ZIPs](#data), tools and cached Cargo
 dependencies as above. Start at the root of a clean Git checkout
 containing `scripts/analysis/reproduce_mixing.py` and its dependencies.
 Use a new output directory on a filesystem with hard links. Allow
-**80 GiB free** at launch. Each batch checks for 45 GiB free.
+at least **80 GiB free** at launch. Each of the three batches requires
+45 GiB still free when it starts. Allow extra room for the build
+and previous batches if the launch minimum leaves too little.
 The runner sets `CARGO_NET_OFFLINE=true` and takes one to eight jobs
 (two by default). Keep generated audio, detailed results and names local.
 
@@ -166,8 +256,18 @@ recordings without the original inventory. We also tested the corrected runner
 with eight jobs on a fresh reduced checkout from `35ba5311`.
 The v3 command checks the resulting `statistics.json` against SHA-256
 `c7d034ff4b3f1597fcc085c9dda42233a2515ced1e248d6f6227da836dca28c4`.
-The complete distribution still needs verification. Neither command
-runs the later audits of paired starts or frame support, or the separate
+The v2 runner writes the statistics without checking their digest.
+For v2 compare that file with SHA-256
+`90f70b189bc4e6afaa8845fc5ad651eca5c2e896d1156e985a91fae81cd34b91`.
+From the output directory run `sha256sum statistics.json` on Linux
+or `shasum -a 256 statistics.json` on macOS.
+
+In the local packages we repeated v2 and `current` end to end with
+eight workers. We built the historical v3 package and reproduced its
+statistics from saved evidence. The two corrected packages share the
+study code and locked dependencies. Their CLI and core differ outside
+the operations used here. The complete distribution still needs
+verification. Neither command runs the later audits of paired starts or frame support, or the separate
 tests of borderline matches, the causes of blend failures or the two engines.
 
 ## Check paired starts from one run
@@ -176,13 +276,13 @@ Use the output of one **successful extended command** above. The
 702-play run alone lacks the paired starts. Keep the whole directory,
 including the per-query reports and hit records. From the checkout
 where you ran the extension, save the absolute path to its `--out`
-directory. For the example above, run
+directory. For the full checkout example, run
 
 ```sh
 run="$PWD/work/repeat"
 ```
 
-Now use the root of a **current checkout** containing
+Now use the root of the **current package or checkout** containing
 `scripts/analysis/check_paired_starts.py` and its sibling modules.
 The two earlier revisions above predate this checker. In the same
 shell, for corrected v3 run
