@@ -9,9 +9,9 @@ Use umask 077 and `python3 scripts/analysis/space.py 90 "$S"`.
 - [x] Clean branch, master, ACTIVE, affinity and space (312 GiB free).
 - [x] Verify the evidence inventory and study design.
 - [x] Review the protocol and implementation with invented tests.
-- [ ] Commit registration and record its full revision in S/REGISTERED.
-- [ ] Replay and score both versions. Verify aggregates independently.
-- [ ] Review the results, rerun checks and retain evidence for 217.
+- [x] Commit registration and record its full revision in S/REGISTERED.
+- [x] Replay and score both versions. Verify aggregates independently.
+- [x] Review the results, rerun checks and retain evidence for 217.
 
 ## Registered comparisons
 
@@ -103,3 +103,54 @@ The first independent Sol high review prompted the deterministic
 exchange comparison, mandatory per-version decision check, paired IoU
 transitions and explicit geometry and resampling limits above.
 S/tests2.log passed all 108 tests after review without skips.
+
+## Replay
+
+S/REGISTERED contains `94c3c3a9fcec858c1220f6e52495ec9f3984aa5f`.
+S/reproduce checked HEAD, manifest and hashes and ran the paired replay
+and both comparisons above. S/reproduce.log, S/v2.log and S/v3.log
+ended EXIT=0. Maximum RSS 320,876 KiB across these jobs. No timing
+claim. S/independent.py regrouped the verified pair rows by target,
+actual context and position, duration, join and speed. It recomputed
+overlap and union membership, all 59 tables per version, reference
+expectations with rational arithmetic, target sign distributions
+and both deletion checks. S/independent.log ended EXIT=0.
+
+[Results](experiments/1361-placement-results.md) and
+[figure file](research/2026-12-27-placement-stability.csv). The
+versioned JSON contains aggregate cells, policy matrices, alternative
+endpoints, exchange comparisons, target histograms and uncertainty.
+The CSV files agree except for the version field. Keep both versions
+local with these SHA-256 digests.
+
+| File | SHA-256 |
+|---|---|
+| v2.csv | `89ec80cad1c050bd5a3a64338c3c1a3c146db9fb29551df1e5a5c52a75370e1a` |
+| v2.json | `a26c3f2c9754b64202cd168caf81f49cc70761b0e3f7aefc82abb135f55b6199` |
+| v3.csv | `65fbed2b3863459e97ba34d19666a60e3c29c1018bbc7f6e15a009800fe13915` |
+| v3.json | `6ba314ffb091a1599fd74232e240c95bc1fbfefddb77ff4abdbdb62c60e0cd29` |
+
+S/verify.py checked the seven analysis tables against v3.json, all
+177 CSV rows, linked file destinations and the four SHA-256 values.
+S/verify.log ended EXIT=0. The independent regrouping also checked
+that the positive-overlap union credits equal the logical union of
+the corresponding standalone credits on every pair. No label starts
+exactly at phase 0 or 5 in the archived extension.
+
+## Final review and retention
+
+The second independent Sol high review prompted clarification that
+19 of 936 starts refers only to the 468 blends lasting 15 s with
+seven-second fades. No scoring change. S/tests3.log passed all 108
+tests without skips. S/independent2.log repeated the separate count.
+S/final.log rechecked all 174 files and scored each version directly
+against P/pairs. Both JSON and CSV outputs matched byte for byte.
+All three logs ended EXIT=0.
+
+Removed the temporary build and generated fixtures, duplicate paired
+replay and duplicate score files. The first directory removal left
+empty fixture subdirectories, removed after inspection. Keep P intact
+and S/ACTIVE through integration. Rerun the two scorer commands with
+--pairs "$P/pairs" and fresh output paths to verify the retained
+results. To repeat S/independent.py, first recreate S/replay with
+the registered window_repeat.py command.

@@ -12,3 +12,8 @@ by [213](session-notes.md#session-213). Check v2 and v3 separately.
 No new media, searches, tuning, private inputs, changes to detection,
 baselines, decisions, articles or release. Leave a portable scorer,
 tests and aggregate tables for 217. See the [checks](session-214-checklist.md).
+
+[Result](experiments/1361-placement-results.md). Recount found 611
+more blends at both starts and 49 more at least once than Default.
+Use the [paired tables and limits](research/2026-12-27-placement-stability.md)
+when revising the draft.

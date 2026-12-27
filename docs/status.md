@@ -373,5 +373,12 @@ unchanged extension credits under all three principal rules.
 [Scope](brief-214.md) and [checks](session-214-checklist.md).
 [1360](experiments/1360-placement-stability.md) registers a retrospective
 comparison of the two extension starts after independent method review,
-public fixtures and 108 targeted tests. Replay the pinned evidence
-before comparing actual transitions with exact grid exchange.
+public fixtures and 108 targeted tests. The pinned evidence replayed
+byte for byte. [1361](experiments/1361-placement-results.md) found
+690 changes under Default, 71 with Search and 128 with Recount on
+2,808 blends. The [paired analysis](research/2026-12-27-placement-stability.md)
+separates completed pairs from newly reached blends. The earlier
+retention test remains unresolved.
+Both reviews, the independent counts and the byte-identical repeat
+passed. See the [handoff](session-notes.md#session-214) for the
+retained evidence and figure counts for the next draft.
