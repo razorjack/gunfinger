@@ -367,3 +367,21 @@ Check stability before updating the articles.
 Integrated `2a3ae2d3` locally. The paired files reproduced byte for
 byte. A separate count confirmed the one lost control recount and
 unchanged extension credits under all three principal rules.
+
+## 2026-12-27, session 214, moving the same blend five seconds
+
+[Scope](brief-214.md) and [checks](session-214-checklist.md).
+[1360](experiments/1360-placement-stability.md) registers a retrospective
+comparison of the two extension starts after independent method review,
+public fixtures and 108 targeted tests. The pinned evidence replayed
+byte for byte. [1361](experiments/1361-placement-results.md) found
+690 changes under Default, 71 with Search and 128 with Recount on
+2,808 blends. The [paired analysis](research/2026-12-27-placement-stability.md)
+separates completed pairs from newly reached blends. The earlier
+retention test remains unresolved.
+Both reviews, the independent counts and the byte-identical repeat
+passed. See the [handoff](session-notes.md#session-214) for the
+retained evidence and figure counts for the next draft.
+Integrated `c90c25df` locally. Replayed both versions and confirmed
+every transition independently. Of 660 extra recount credits, 611
+completed a pair and 49 reached a previously missed blend.

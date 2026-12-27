@@ -66,6 +66,7 @@ Numbers can be missing and merges can arrive out of order.
 - [211](#session-211), 2026-12-26, known errors in development regression, `s211-regression`.
 - [212](#session-212), 2026-12-26, first-pass window correction, `master`.
 - [213](#session-213), 2026-12-27, corrected window studies, `s213-window-reproduction`.
+- [214](#session-214), 2026-12-27, paired blend starts, `s214-placement-stability`.
 
 ## Session 161
 
@@ -570,3 +571,39 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   A separate check of 12,636 rows confirmed both overlap scores,
   omissions and strict counts. Session 214 can compare the two starts
   without a new search. The distribution still needs its own checks.
+
+## Session 214
+
+[Scope](brief-214.md), [checklist and commands](session-214-checklist.md),
+[analysis](research/2026-12-27-placement-stability.md) and
+[figure counts](research/2026-12-27-placement-stability.csv).
+
+- Registered [1360](experiments/1360-placement-stability.md) at
+  `94c3c3a9` after independent Sol high review, public checks and
+  108 targeted tests. Added exact exchange as a second reference,
+  required archive verification and paired both interval endpoints.
+- [1361](experiments/1361-placement-results.md) covers 2,808 pairs
+  of starts on 117 reused targets and 24 contexts. All principal
+  decisions agree individually between corrected and historical
+  matchers. Default, Search and Recount found 856, 1,511 and 1,467
+  blends twice. They found 1,546, 1,582 and 1,595 at least once.
+  No wrong or omitted names. Search found 44 more twice than Recount.
+  The latter's 13 more at least once can disappear on removing
+  12 targets. Keep the 1080 result unresolved.
+- Primary work/s214 holds REGISTERED, logs, verification scripts,
+  v2.json, v3.json and both CSVs. Keep these and the original 213
+  evidence for 217. No changes to detection, stores, baselines,
+  decisions, articles or site. No new searches or audio inputs.
+- For the draft, explain the mechanism and uncertainty with the counts.
+  The half-period shift exchanges nominal opportunities. Search
+  and Recount still disagree with exact exchange. This analysis
+  cannot establish robustness to other delays or safety on new music.
+- The final independent Sol high review clarified the 15 s denominator.
+  All 108 tests, independent counts and direct replays passed. The
+  [final checks](session-214-checklist.md#final-review-and-retention)
+  give the repeat instructions. Keep ACTIVE for integration.
+- Integrated `c90c25df` on December 27 after both reviews. Checked
+  174 hashes and reran the 108 targeted tests. Both versions reproduced
+  their JSON and CSV byte for byte. Regrouping by actual surrounding
+  passage and source confirmed all transitions on 2,808 pairs. Keep
+  the five-second scope and both-miss counts in the article.

@@ -247,8 +247,10 @@ statistics wait for D7.
   The [offline recipe](publication/unmixdb-window-test.md) covers the
   original and extended repeats (1062, sessions 186–187) and the
   [corrected matcher](research/2026-12-27-window-repeat.md).
-  Keep both references. Use the paired evidence to check stability
-  before revising the website drafts. Repeat the
+  Keep both references. On [2,808 paired blends](research/2026-12-27-placement-stability.md)
+  the answer changed on 690 blends under Default, 71 under Search
+  and 128 under Recount. Use both-start credit alongside disagreement
+  in the next draft. Repeat the
   [fixture checks](evaluation.md#a-first-check) and the study on the
   proposed distribution before release.
   Seek independent shared passages, real short plays timed by ear and
