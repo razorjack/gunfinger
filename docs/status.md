@@ -4,8 +4,9 @@
 
 **Priority.** About two thirds of the effort goes to sharing the research,
 one third to the product. [libgunfinger](roadmap.md#libgunfinger) comes
-first in product work. [ADR 0031](adr/0031-embedding-gunfinger.md)
-is accepted and awaits implementation. The interactive explanation
+first in product work. The CLI now uses the core through grouped plays
+([ADR 0031](adr/0031-embedding-gunfinger.md)).
+The [watcher study](roadmap.md#libgunfinger) comes next. The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
@@ -523,3 +524,23 @@ replay reproduced both runs. See the [handoff](session-notes.md#session-219).
 Integrated `845e9be8` locally. Both captures replayed and the checker
 rejected all three deliberate changes. The extracted operation and
 its comparison with the parent remain ahead.
+
+## 2026-12-27, session 220, shared identification
+
+[Scope](brief-220.md) and [checks](session-220-checklist.md).
+[1420](experiments/1420-shared-identification.md) registered the
+comparison after independent method review. The [parent pairs](experiments/1421-parent-cli.md)
+passed twice. The [sweeps](experiments/1422-parent-sweeps.md) and
+[scans](experiments/1423-parent-scans.md) reproduced the adopted
+correction before extraction. The CLI now uses the core through grouped
+plays. All [19 CLI pairs and 17 Rust comparisons](experiments/1424-shared-cli.md)
+matched. The full suite passed with five optional Python skips.
+The [candidate reports](experiments/1425-shared-regression.md) matched
+the fresh parent at both scales apart from scan wall time. Both builds
+still differ from December 15 on five small and six NAS reports.
+Both NAS sweeps failed on the same seven errors.
+Both reviews and the [post-cleanup replay](session-notes.md#session-220)
+are complete. Study the watcher before choosing how to reuse an index.
+Integrated `c1bd29e7` locally. Verified the tested Rust patch and
+replayed the CLI checks and regression comparisons. The public
+interface remains open.

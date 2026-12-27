@@ -11,11 +11,9 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use gunfinger_core::confidence::WindowRule;
 use gunfinger_core::decode::{Audio, Excerpt, decode};
-use gunfinger_core::gap_search::search_key_lock_over_gaps_with_progress;
+use gunfinger_core::identify::Method;
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{Matcher, Options, search_with_progress};
 use gunfinger_core::timecode::format_timecode;
 use miette::{IntoDiagnostic, WrapErr, miette};
 
@@ -33,7 +31,7 @@ pub struct Request<'a> {
     pub source: Source<'a>,
     pub excerpt: Excerpt,
     pub playback: PlaybackChoice,
-    pub matcher: Matcher,
+    pub method: Method,
     pub format: ReportFormat,
     /// Where to write each recording's JSON report, named after it.
     pub save_dir: Option<&'a Path>,
@@ -42,9 +40,6 @@ pub struct Request<'a> {
     /// Search under each confident track once its audio is taken out
     /// (`--under`, ADR 0025).
     pub under: bool,
-    /// Level the evidence by a rule of one search that relaxes its 3
-    /// windows (`--window-rule`, ADR 0028).
-    pub window_rule: Option<WindowRule>,
     pub style: Style,
     pub jobs: usize,
     pub console: &'a Console,
@@ -144,21 +139,11 @@ fn plan(
         .iter()
         .any(|audio| report_path(dir, audio).exists());
     let current = if any_saved && !request.again {
-        let settings = SearchSettings::current(request.matcher, &indexable.revision());
-        let settings = if under {
-            settings.with_under()
-        } else {
-            settings
-        };
-        let settings = match request.window_rule {
-            Some(rule) => settings.with_window_rule(rule),
-            None => settings,
-        };
-        Some(if request.playback == PlaybackChoice::Gaps {
-            settings.with_key_lock_over_gaps()
-        } else {
-            settings
-        })
+        Some(SearchSettings::current(
+            request.method.settings(request.playback.mode()),
+            &indexable.revision(),
+            under,
+        ))
     } else {
         None
     };
@@ -300,7 +285,7 @@ fn open_while_decoding(
     thread::scope(|scope| {
         let decoding =
             thread::Builder::new().spawn_scoped(scope, || decode_recording(request, audio));
-        let catalog = Catalog::open(indexable, request.matcher, request.console);
+        let catalog = Catalog::open(indexable, request.method, request.console);
         let decoded = match decoding {
             Ok(decoding) => decoding
                 .join()
@@ -350,41 +335,20 @@ fn identify(
         audio,
         took: decoding,
     } = decoded;
-    let ladder = request.playback.rungs();
     let progress = |done, parts| {
         request
             .console
             .progress(format_args!("searching: {}%", 100 * done / parts));
     };
-    let options = Options {
-        window_rule: request.window_rule,
-        ..catalog.matcher.options()
-    };
-    let mut key_lock_over = None;
-    let detections = if request.playback == PlaybackChoice::Gaps {
-        let over = search_key_lock_over_gaps_with_progress(
-            &catalog.index,
-            &audio.samples,
-            &profile,
-            request.jobs,
-            options,
-            progress,
-        );
-        key_lock_over = Some(over.stretches);
-        over.detections
-    } else {
-        search_with_progress(
-            &catalog.index,
-            &audio.samples,
-            &profile,
-            &ladder,
-            request.jobs,
-            options,
-            progress,
-        )
-    };
+    let found = catalog.prepared.identify(
+        &audio.samples,
+        request.playback.mode(),
+        request.jobs,
+        progress,
+    );
     request.console.progress_done();
-    if let Some(stretches) = &key_lock_over {
+    if request.playback == PlaybackChoice::Gaps {
+        let stretches = &found.stretches;
         let seconds = stretches
             .iter()
             .fold(0.0, |total, (start, end)| total + (end - start));
@@ -407,21 +371,10 @@ fn identify(
         request.excerpt,
         audio.duration(),
         request.playback,
-        &detections,
+        found,
+        under,
     );
     report.query.source = Some(source);
-    if request.playback == PlaybackChoice::Gaps {
-        report.search = report
-            .search
-            .take()
-            .map(SearchSettings::with_key_lock_over_gaps);
-    }
-    if let Some(rule) = request.window_rule {
-        report.search = report
-            .search
-            .take()
-            .map(|settings| settings.with_window_rule(rule));
-    }
     if under {
         report.under = Some(under::find(
             &report,
@@ -431,7 +384,6 @@ fn identify(
             request.jobs,
             request.console,
         ));
-        report.search = report.search.take().map(SearchSettings::with_under);
     }
     // Each gap's repeats come from the samples already decoded, so the
     // estimate needs no second decode (ADR 0024).
@@ -496,17 +448,20 @@ mod tests {
             },
             excerpt: Excerpt::default(),
             playback: PlaybackChoice::Both,
-            matcher: Matcher::default(),
+            method: Method::Fitted,
             format: ReportFormat::Json,
             save_dir: None,
             again: false,
             under: false,
-            window_rule: None,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,
             console: &console,
         };
-        let settings = SearchSettings::current(request.matcher, "library");
+        let settings = SearchSettings::current(
+            request.method.settings(request.playback.mode()),
+            "library",
+            false,
+        );
         let mut report = crate::table::tests::report();
         report.query.path = absolute(&audio);
         report.query.source = Some(QuerySource::read(&audio).unwrap());
@@ -550,18 +505,25 @@ mod tests {
             source: source(),
             excerpt: Excerpt::default(),
             playback,
-            matcher: Matcher::default(),
+            method: Method::Fitted,
             format: ReportFormat::Json,
             save_dir: None,
             again: false,
             under: false,
-            window_rule: None,
             style: Style::for_stdout(ColorChoice::Never),
             jobs: 1,
             console: &console,
         };
-        let both = SearchSettings::current(Matcher::default(), "library");
-        let gaps = both.clone().with_key_lock_over_gaps();
+        let both = SearchSettings::current(
+            Method::Fitted.settings(PlaybackChoice::Both.mode()),
+            "library",
+            false,
+        );
+        let gaps = SearchSettings::current(
+            Method::Fitted.settings(PlaybackChoice::Gaps.mode()),
+            "library",
+            false,
+        );
         let save = |playback, settings: &SearchSettings| {
             let mut report = crate::table::tests::report();
             report.query.path = absolute(&audio);

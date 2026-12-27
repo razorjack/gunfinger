@@ -6,13 +6,10 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, UNIX_EPOCH};
 
-use gunfinger_core::confidence::{Confidence, Overlapping, WindowRule};
+use gunfinger_core::confidence::{Confidence, Overlapping};
 use gunfinger_core::decode::Excerpt;
-use gunfinger_core::gap_search;
-use gunfinger_core::hash;
-use gunfinger_core::plays::{self, SameAudio};
-use gunfinger_core::profile::Profile;
-use gunfinger_core::search::{self, Detection, Matcher};
+use gunfinger_core::identify::{Identification, Settings};
+use gunfinger_core::plays::SameAudio;
 use gunfinger_core::speed;
 use gunfinger_core::tags::Tags;
 use miette::{IntoDiagnostic, WrapErr, miette};
@@ -135,43 +132,16 @@ pub struct SearchSettings {
 }
 
 impl SearchSettings {
-    pub fn current(matcher: Matcher, library_revision: &str) -> SearchSettings {
+    pub fn current(settings: Settings, library_revision: &str, under: bool) -> SearchSettings {
         SearchSettings {
-            profile: Profile::CURRENT.id(),
-            hashes: hash::design(),
-            matching: search::design(matcher),
-            confidence: format!("{}; play=max-segment", matcher.pass().rule()),
+            profile: settings.profile,
+            hashes: settings.hashes,
+            matching: settings.matching,
+            confidence: settings.confidence,
             library_revision: library_revision.to_owned(),
-            under: None,
+            under: under.then(under::design),
             second_grid: None,
-            key_lock_over_gaps: None,
-        }
-    }
-
-    /// The settings with the step of `identify --under` (ADR 0025).
-    pub fn with_under(self) -> SearchSettings {
-        SearchSettings {
-            under: Some(under::design()),
-            ..self
-        }
-    }
-
-    /// The settings with the rule of `identify --window-rule` (ADR 0028):
-    /// its own confidence, so that a report saved with another setting is
-    /// searched again.
-    pub fn with_window_rule(self, rule: WindowRule) -> SearchSettings {
-        SearchSettings {
-            confidence: format!("{}; play=max-segment", rule.text()),
-            ..self
-        }
-    }
-
-    /// The settings with key lock searched over the gaps of the turntable
-    /// search (`identify --playback gaps`, ADR 0029).
-    pub fn with_key_lock_over_gaps(self) -> SearchSettings {
-        SearchSettings {
-            key_lock_over_gaps: Some(gap_search::key_lock_over_gaps_design()),
-            ..self
+            key_lock_over_gaps: settings.key_lock_over_gaps,
         }
     }
 
@@ -402,10 +372,12 @@ impl Report {
         excerpt: Excerpt,
         duration: Duration,
         playback: PlaybackChoice,
-        detections: &[Detection],
+        found: Identification,
+        under: bool,
     ) -> Report {
         let offset = excerpt.start.unwrap_or_default().as_secs_f64();
-        let mut plays: Vec<FoundPlay> = plays::merge_same_audio(plays::group(detections))
+        let mut plays: Vec<FoundPlay> = found
+            .plays
             .iter()
             .map(|same| FoundPlay::new(catalog, same, offset))
             .collect();
@@ -422,7 +394,11 @@ impl Report {
                 source: None,
             },
             library: absolute(&catalog.root),
-            search: Some(SearchSettings::current(catalog.matcher, &catalog.revision)),
+            search: Some(SearchSettings::current(
+                found.settings,
+                &catalog.revision,
+                under,
+            )),
             plays,
             gap_repeats: None,
             under: None,
@@ -810,7 +786,7 @@ impl FoundPlay {
     }
 
     pub(crate) fn new(catalog: &Catalog, same: &SameAudio, offset: f64) -> FoundPlay {
-        let path = |asset| catalog.index.asset(asset).path.clone();
+        let path = |asset| catalog.prepared.index().asset(asset).path.clone();
         let play = &same.play;
         let total = play.total_evidence();
         let asset = path(play.asset);
@@ -880,6 +856,7 @@ fn compared_text(text: &str) -> Option<String> {
 mod tests {
     use super::*;
     use crate::table::tests::report;
+    use gunfinger_core::identify::{Method, Mode};
 
     fn marks(plays: &[FoundPlay]) -> Vec<Option<usize>> {
         plays
@@ -898,7 +875,7 @@ mod tests {
 
     #[test]
     fn a_report_saved_with_the_removed_second_search_is_searched_again() {
-        let plain = SearchSettings::current(Matcher::default(), "library");
+        let plain = SearchSettings::current(Method::Fitted.settings(Mode::Both), "library", false);
         let json = serde_json::to_string(&plain).unwrap();
         assert!(!json.contains("second_grid"), "{json}");
         let restored: SearchSettings = serde_json::from_str(&json).unwrap();
@@ -917,15 +894,20 @@ mod tests {
             Some("a second search with shifted windows (--shifted-windows, no longer offered)")
         );
         assert_eq!(
-            saved.difference(&plain.clone().with_window_rule(WindowRule::Shifted)),
+            saved.difference(&SearchSettings::current(
+                Method::FittedShifted.settings(Mode::Both),
+                "library",
+                false
+            )),
             Some("another confidence rule")
         );
     }
 
     #[test]
     fn the_shifted_windows_are_their_own_confidence_rule() {
-        let plain = SearchSettings::current(Matcher::default(), "library");
-        let shifted = plain.clone().with_window_rule(WindowRule::Shifted);
+        let plain = SearchSettings::current(Method::Fitted.settings(Mode::Both), "library", false);
+        let shifted =
+            SearchSettings::current(Method::FittedShifted.settings(Mode::Both), "library", false);
 
         assert_eq!(
             shifted.confidence,

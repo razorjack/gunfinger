@@ -4,8 +4,11 @@
 
 Accepted, 2026-12-27, under
 [decision 24](../decisions-queue.md#24-embedding-gunfinger).
-Implementation and regression checks are pending. The crate layout
-and earlier ADRs stand.
+The CLI uses the shared operation as of session 220. The
+[direct comparisons](../experiments/1424-shared-cli.md) and
+[development reports](../experiments/1425-shared-regression.md)
+matched the parent. Both NAS sweeps still failed on seven known errors.
+The public interface remains open. The crate layout and earlier ADRs stand.
 
 ## Context
 

@@ -9,14 +9,13 @@ use std::time::{Duration, Instant};
 
 use clap::ValueEnum;
 use gunfinger_core::hash;
-use gunfinger_core::index::Index;
+use gunfinger_core::identify::{Method, PreparedIndex};
 use gunfinger_core::index::saved::{self, Provenance, Unusable};
 use gunfinger_core::indexing::{
     BuiltIndex, IndexPlan, TrackLength, build_planned, library_revision, plan_index,
 };
 use gunfinger_core::library::{Asset, Library, ScanError};
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::Matcher;
 use gunfinger_core::store::{PeakStore, StoreError};
 use gunfinger_core::tags::Tags;
 use gunfinger_core::timecode::format_timecode;
@@ -206,8 +205,7 @@ pub struct Catalog {
     /// The library root, empty when not known (see `Indexable::root`).
     pub root: PathBuf,
     pub store: PeakStore,
-    pub index: Index,
-    pub matcher: Matcher,
+    pub prepared: PreparedIndex,
     /// The library revision of the indexed assets.
     pub revision: String,
     /// The indexed files by path.
@@ -222,7 +220,7 @@ impl Catalog {
     /// Files without a current record are reported on stderr and left out.
     pub fn open(
         indexable: Indexable,
-        matcher: Matcher,
+        method: Method,
         console: &Console,
     ) -> miette::Result<Catalog> {
         let started = Instant::now();
@@ -279,8 +277,7 @@ impl Catalog {
         Ok(Catalog {
             root,
             store,
-            index: matcher.index(index),
-            matcher,
+            prepared: PreparedIndex::new(index, method),
             revision,
             sources: sources
                 .into_iter()

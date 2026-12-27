@@ -32,7 +32,7 @@ use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
 use config::{Given, Settings};
 use console::{Console, Verbosity};
 use gunfinger_core::decode::Excerpt;
-use gunfinger_core::search::Matcher;
+use gunfinger_core::identify::Method;
 use gunfinger_core::timecode::parse_timecode;
 use miette::IntoDiagnostic;
 use output::ReportFormat;
@@ -396,12 +396,11 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             ),
             excerpt: Excerpt { start, duration },
             playback: playback.unwrap_or(settings.playback),
-            matcher: matcher(single_pass),
+            method: method(single_pass, window_rule),
             format,
             save_dir: save_dir.as_deref(),
             again,
             under,
-            window_rule: window_rule.map(WindowRuleChoice::rule),
             style: stdout_style,
             jobs,
             console,
@@ -432,8 +431,7 @@ fn run(command: Command, settings: &Settings, console: &Console) -> miette::Resu
             at,
             around,
             playback: playback.unwrap_or(settings.playback),
-            matcher: matcher(single_pass),
-            window_rule: window_rule.map(WindowRuleChoice::rule),
+            method: method(single_pass, window_rule),
             asset: asset.as_deref(),
             limit,
             windows,
@@ -539,11 +537,11 @@ fn source<'a>(
     }
 }
 
-fn matcher(single_pass: bool) -> Matcher {
-    if single_pass {
-        Matcher::SinglePass
-    } else {
-        Matcher::Fitted
+fn method(single_pass: bool, rule: Option<WindowRuleChoice>) -> Method {
+    match (single_pass, rule) {
+        (true, _) => Method::SinglePass,
+        (false, Some(WindowRuleChoice::Shifted)) => Method::FittedShifted,
+        (false, None) => Method::Fitted,
     }
 }
 
@@ -579,12 +577,4 @@ fn explain_playback() -> impl clap::builder::TypedValueParser<Value = PlaybackCh
 #[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
 enum WindowRuleChoice {
     Shifted,
-}
-
-impl WindowRuleChoice {
-    fn rule(self) -> gunfinger_core::confidence::WindowRule {
-        match self {
-            WindowRuleChoice::Shifted => gunfinger_core::confidence::WindowRule::Shifted,
-        }
-    }
 }

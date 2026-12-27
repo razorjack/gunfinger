@@ -73,6 +73,7 @@ Numbers can be missing and merges can arrive out of order.
 - [218](#session-218), 2026-12-27, embedding the matcher, `s218-library-design`.
 - [222](#session-222), 2026-12-27, checking paired starts from one run, `s222-paired-reproduction`.
 - [219](#session-219), 2026-12-27, direct CLI comparisons, `s219-cli-parity`.
+- [220](#session-220), 2026-12-27, shared identification, `s220-shared-identification`.
 
 ## Session 161
 
@@ -811,3 +812,53 @@ Integrated `845e9be8` locally. Rechecked the digests, 13 checker tests,
 both captures and all three rejections. Neither comparison used a
 candidate build. Keep the two-scale regression and candidate checks
 in the next session.
+
+## Session 220
+
+[Brief](brief-220.md), [checks](session-220-checklist.md) and
+[registration](experiments/1420-shared-identification.md) at `5a61b7ff`.
+Base `a1cb0b60`. Under [ADR 0031](adr/0031-embedding-gunfinger.md)
+the CLI prepares an index with its method after raw cache handling.
+The [core](../crates/gunfinger-core/src/identify.rs) searches canonical
+samples and returns grouped plays, copies, settings and gap ranges.
+Tags, offsets, saved reports, masking and gap estimates stay in the CLI.
+Keep this internal. Study the watcher before deciding how an app
+should retain indexes or control resources.
+
+Both [parent runs](experiments/1421-parent-cli.md) and the [direct
+comparison](experiments/1424-shared-cli.md) passed 19 CLI pairs.
+All 17 separate Rust cases matched. One supplementary damaged-input
+diagnostic differed in its FFmpeg address. Retained files confirmed
+equal saved reports. Full suite passed with five optional Python skips.
+
+Both [sweeps](experiments/1422-parent-sweeps.md) and [parent comparisons](experiments/1423-parent-scans.md)
+preceded production edits. Stores held 265 at `526a3b978eb3e411`
+and 40,666 at `0bd3f0c23fabc698`. Both NAS sweeps failed on the
+same seven errors. Both [candidate comparisons](experiments/1425-shared-regression.md)
+matched the parent strictly. Against December 15 both builds still
+differ on five small and six NAS reports. Keep that frozen reference.
+
+Primary work/s220 (S) holds REGISTERED, candidate.patch, bin, client-bin,
+scripts, hashes, captures, reports, receipts and S/log. Keep ACTIVE
+through integration. Under the session runner from this checkout use
+`bash "$S/job" audit220 bash "$S/replay"` with a fresh log name.
+It verifies the tested patch against the registration, all 96 evidence
+hashes, the three CLI captures, supplementary reports, sweep audits,
+strict verdicts, calibration and snapshot contents. Keep the staged
+inputs and original store locations for that check. No active jobs.
+
+Both independent reviews and the post-cleanup replay passed. Terminal
+progress bytes agreed. The clear and elapsed search time now include
+grouping. The pending implementation sentence in ADR 0031 predates
+these results. Use 1424 and 1425 for the checks. The public contract
+and resource limits remain undecided.
+A local inspection of the regression source printed development
+identifiers. The evidence in Git uses aggregates only.
+
+Integrated `c1bd29e7` locally on December 27. The staged Rust diff
+matched the tested patch byte for byte. The independent replay in
+`S/log/audit220` passed, including the four sweep audits and the
+expected failures against December 15. Use a new log name for any
+further replay. The CLI and the independent Rust client exercise
+the new operation directly. The harness tests the underlying searches.
+Next test the ID watcher before settling index lifetime and reuse.
