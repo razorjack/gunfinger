@@ -14,3 +14,9 @@ of selected 1080 plays. No natural mix, collection, validation, new
 rule, threshold search, product, decision, article or release changes.
 Leave portable methods, tests, aggregate figure data and a technical
 note for 217. [Checks and access](session-215-checklist.md).
+
+[Results](research/2026-12-27-window-diversity.md). First-window
+hit counts did not overlap. The two-frame diagnostic lost both
+starts on two blends and the only credit on three others. No evidence
+for a change. Use the [counts](research/2026-12-27-window-diversity.csv)
+with the historical version and the repeated-observation limits.

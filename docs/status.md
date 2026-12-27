@@ -405,3 +405,7 @@ The final review prompted [separate comparison rows and stronger
 observer checks](experiments/1374-diversity-verification.md).
 The regenerated probe matched all 46 files. Check the comparison
 table against the retained calls.
+Both reviews and the post-cleanup replay passed. All 16
+[comparison rows](research/2026-12-27-first-windows.csv) agreed
+with the retained calls. See the [handoff](session-notes.md#session-215)
+for the evidence to use in the drafts.

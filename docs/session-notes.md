@@ -67,6 +67,7 @@ Numbers can be missing and merges can arrive out of order.
 - [212](#session-212), 2026-12-26, first-pass window correction, `master`.
 - [213](#session-213), 2026-12-27, corrected window studies, `s213-window-reproduction`.
 - [214](#session-214), 2026-12-27, paired blend starts, `s214-placement-stability`.
+- [215](#session-215), 2026-12-27, decisive windows, `s215-evidence-diversity`.
 
 ## Session 161
 
@@ -607,3 +608,37 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   their JSON and CSV byte for byte. Regrouping by actual surrounding
   passage and source confirmed all transitions on 2,808 pairs. Keep
   the five-second scope and both-miss counts in the article.
+
+## Session 215
+
+[Scope](brief-215.md), [checks and replay](session-215-checklist.md),
+[technical note](research/2026-12-27-window-diversity.md) and
+[figure counts](research/2026-12-27-window-diversity.csv).
+
+- [1370](experiments/1370-window-diversity.md) at `cbe66b74` after
+  independent Sol high review. The [output repair](experiments/1371-diversity-count.md)
+  at `e5d7f424` preserves comparison counts. All scores and the CSV
+  reproduced. The public suite, six release tests and 107 targeted
+  tests passed. No change to detection, stores, articles or decisions.
+- [1372](experiments/1372-diversity-errors.md) checks 24 synthetic
+  families. The three surviving additions at +64 came from one family.
+  Two crossing hits plus one earlier hit met the two-frame minimum.
+  Correct first windows had at least 17 hits versus 3–4 on errors.
+  No matched estimate of added discrimination.
+- [1373](experiments/1373-diversity-music.md) checks 117 music targets.
+  Of 611 completed pairs two completions used one frame. Of 49 first
+  credits one did. Two blends lost both starts and three lost their
+  only credit. No distinguishable wrong music files. Keep 1080
+  unresolved. The v2 and v3 names and credits agree on the extension.
+  The support counts apply to v2 alone.
+- The second independent Sol high review prompted [1374](experiments/1374-diversity-verification.md)
+  at `46c61d41`. All 46 generated files matched. All 109 targeted tests
+  passed. Use the [first-window CSV](research/2026-12-27-first-windows.csv)
+  for the unique-first comparison. The broader CSV covers both sides.
+- For 217 retain S/REGISTERED, REPAIRED, REVIEWED, synthetic/calls.json,
+  captures, score, fixed, reviewed/first.csv, scripts and logs under primary
+  work/s215. S/fixed/result.json contains the grouped comparisons,
+  deletion ranges, ties and frequency counts. S/fixed/music.json
+  holds the per-call support for the paired audit. The figure table
+  is aggregate only. Preserve the earlier pinned evidence and ACTIVE
+  through integration.

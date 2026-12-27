@@ -155,3 +155,82 @@ S/study-job.log, S/synthetic.log, S/probe.log and S/score.log
 ended EXIT=0. S/independent.log ended EXIT=1 on the name collision
 in [1371](experiments/1371-diversity-count.md). Retain both outputs.
 Record the repair commit separately to check the exact files used.
+
+S/REPAIRED is `e5d7f424b3a9d72bfe052cca2665968319c94272`.
+S/tests3.log passed all 107 targeted tests. S/fixed.log,
+S/independent2.log, S/details.log, S/extra.log, S/other.log and
+S/paired.log ended EXIT=0. Maximum reported RSS across synthetic,
+probe and score was 537,036 KiB, not a simultaneous pool total.
+S/independent2.py verified 6,421 synthetic and 5,475 music file rows
+across commands, the matched frame results and family deletions,
+the 414 CSV rows and exact agreement after the count repair.
+The music file and CSV are unchanged byte for byte.
+
+## Reproduction and secondary counts
+
+[Errors](experiments/1372-diversity-errors.md), [music](experiments/1373-diversity-music.md)
+and [interpretation](research/2026-12-27-window-diversity.md).
+Keep the revision markers and run from the final checkout. The
+protocol in this file through Preparation must match registration.
+Use the wrapper and S/execute as above. No new audio replay is needed.
+The scoring command reads S/synthetic/calls.json and S/captures.
+Require a fresh destination every time. For the following commands
+the two score directories are S/score (original) and S/fixed (repair).
+
+```sh
+python3 -ESB scripts/diversity/analyze.py synthetic verify_signals
+cmp "$S/verify_signals/calls.json" "$S/synthetic/calls.json"
+python3 -ESB scripts/diversity/analyze.py score verify_music
+cmp "$S/verify_music/result.json" "$S/fixed/result.json"
+cmp "$S/verify_music/music.json" "$S/fixed/music.json"
+cmp "$S/verify_music/figure.csv" docs/research/2026-12-27-window-diversity.csv
+python3 -IB "$S/independent2.py"
+python3 -IB "$S/paired.py"
+```
+
+S/paired.py follows the original 1350 decisions in query order per
+target and batch, checking duration, join, start and Default status
+against S/fixed/music.json. Pair on 1360 fields, count how many of
+each pair's original shifted successes survived, then remove each
+of 117 targets in turn. S/details.py and S/extra.py count 3–4 hits
+among decisive windows and tabulate the overlap between crossing
+and two-frame losses. These are descriptive checks after scoring.
+Do not treat the two commands as independent trials.
+
+- [x] Replay and score. Audit grouped summaries independently.
+  S/repeat.log, S/repeat-synthetic.log and S/repeat-score.log ended
+  EXIT=0. The repeated calls, repaired results and CSV matched byte
+  for byte. The CSV SHA-256 is
+  `8cad99e7de080a6626d52b7feca2e24c12f37d56d4074935237e2528b9f576a2`.
+
+## Final review and retention
+
+S/REVIEWED is `46c61d41226a96a18d2ce04db1b2163ed451e8fd`.
+The second independent Sol high review prompted
+[1374](experiments/1374-diversity-verification.md). S/regenerate.log
+checked 46 identical files. S/tests4.log passed all 109 targeted tests.
+S/reviewed.log scored the original captures. S/first.log independently
+verified every field of the 16 first-window rows against synthetic
+calls. The earlier outputs matched byte for byte. Keep all three
+markers for the final checkout. The repair checkout uses only the
+first two. Add this comparison to the score replay above.
+
+```sh
+cmp "$S/verify_music/first.csv" docs/research/2026-12-27-first-windows.csv
+```
+
+Removed the scratch build, temporary fixtures, probe sources and
+verified duplicate replays. S/post.log stopped before scoring because
+the output name was also the script name. Keep the failed attempt.
+Use S/postcheck with a fresh destination and log to repeat after
+cleanup. No change to the scorer or evidence.
+
+- [x] Final review, tests and retention for 217.
+  S/postcheck.log ended EXIT=0. All four outputs reproduced after
+  cleanup and the independent checks passed. Removed the verified
+  duplicate. S/retained.sha256 covers the markers, six JSONL captures,
+  call data, both scores, first.csv and audit scripts. Its SHA-256 is
+  `02f4e244f4a2215c439256024771c83215b5f523107ec1a2f050ffb11ea41692`.
+  Check from S with `sha256sum --status -c retained.sha256`. For
+  S/first.py restore the three identical files from S/fixed alongside
+  S/reviewed/first.csv first. Keep ACTIVE for integration.
