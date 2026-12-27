@@ -396,3 +396,12 @@ before interpreting diversity.
 The synthetic replay and all 3,070 music captures matched. A
 [reporting collision](experiments/1371-diversity-count.md) hid the
 number of comparisons. Repeat the independent check after repair.
+The corrected count and independent replay agreed. The
+[synthetic first windows](experiments/1372-diversity-errors.md)
+had no controls at equal hit counts. Of the 660 extra historical
+[music credits](experiments/1373-diversity-music.md), three used
+a single frame in a decisive window. Keep the 1080 result unresolved.
+The final review prompted [separate comparison rows and stronger
+observer checks](experiments/1374-diversity-verification.md).
+The regenerated probe matched all 46 files. Check the comparison
+table against the retained calls.

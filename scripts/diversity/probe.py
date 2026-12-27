@@ -1,5 +1,5 @@
 """Extend only the 1300 scratch observer. Export IDs in raw hit order."""
-from archive import S
+from archive import S, observer_inputs
 import build
 from build_gain import once
 
@@ -30,6 +30,7 @@ def instrument(text):
 
 
 def generate():
+    observer_inputs()
     dest = S / 'source'
     build.generate(dest)
     path = dest / build.CORE / 'search/refine.rs'

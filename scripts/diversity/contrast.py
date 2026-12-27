@@ -101,8 +101,7 @@ def stable(result):
     return True
 
 
-def contrasts(calls):
-    result = {}
+def cohorts(calls):
     for rule in ('shifted', 'default'):
         for phase in (0, 64):
             rows = [r for r in calls if r['rule'] == rule and r['phase'] == phase
@@ -111,8 +110,14 @@ def contrasts(calls):
                 cases = [r for r in rows if r['file'] in 'bc' and r['added'] == added]
                 controls = [r for r in rows if r['file'] == 'a' and (added or not r['added'])]
                 key = f'{rule}/{phase}/' + ('new' if added else 'prior')
-                result[key] = {m: compare(cases, controls, m) for m in MATCHES}
-                result[key]['stable'] = stable(result[key])
+                yield key, cases, controls
+
+
+def contrasts(calls):
+    result = {}
+    for key, cases, controls in cohorts(calls):
+        result[key] = {m: compare(cases, controls, m) for m in MATCHES}
+        result[key]['stable'] = stable(result[key])
     return result
 
 

@@ -21,6 +21,19 @@ def figure(result, stream):
                                  *d['levels'], *[d['summary'][k][1] for k in contrast.METRICS]])
 
 
+def first_windows(calls, stream):
+    report = csv.writer(stream, lineterminator='\n')
+    metrics = ('n', 'frames', 'anchors', 'targets', 'levels')
+    report.writerow(['rule', 'phase', 'errors', 'role', 'assertions', 'families',
+                     *[f'{stat}_{k}' for k in metrics for stat in ('min', 'median', 'max')]])
+    for key, cases, controls in contrast.cohorts(calls):
+        for role, rows in [('error', cases), ('source', controls)]:
+            if rows:
+                d = contrast.distribution([contrast.focus(r) for r in rows])
+                report.writerow([*key.split('/'), role, len(rows), len({r['block'] for r in rows}),
+                                 *[v for k in metrics for v in d['summary'][k]]])
+
+
 def removed(rows, rule, phase, arm):
     return sum(r['removed'] for r in rows if r['side'] in ('before', 'after')
                and (r['rule'], r['phase'], r['arm']) == (rule, phase, arm))
@@ -51,8 +64,10 @@ def main(action, name):
     require(name.isidentifier() and not (S / name).exists(), 'new scratch output required')
     registration = archive.ce.data(S / 'REGISTERED').decode().strip()
     import build
-    revision = archive.ce.data(S / 'REPAIRED').decode().strip()
-    require(build.git('rev-parse', revision+'^').decode().strip() == registration, 'repair parent')
+    repair = archive.ce.data(S / 'REPAIRED').decode().strip()
+    revision = archive.ce.data(S / 'REVIEWED').decode().strip()
+    require(build.git('rev-parse', repair+'^').decode().strip() == registration, 'repair parent')
+    require(build.git('rev-parse', revision+'^').decode().strip() == repair, 'review parent')
     root = archive.HERE.parents[1]
     paths = {p.relative_to(root).as_posix() for p in archive.HERE.glob('*.py')}
     for module in list(sys.modules.values()):
@@ -89,6 +104,8 @@ def main(action, name):
     study.write(out / 'result.json', result)
     with (out / 'figure.csv').open('x') as stream:
         figure(result, stream)
+    with (out / 'first.csv').open('x') as stream:
+        first_windows(synthetic, stream)
 
 
 if __name__ == '__main__':

@@ -172,3 +172,26 @@ class Windows(unittest.TestCase):
             self.assertEqual(cell['comparisons'], count)
             if count:
                 self.assertEqual(cell['pairs']['concordance'], .5)
+
+    def test_exact_first_window_cohorts(self):
+        import csv
+        from io import StringIO
+        from analyze import first_windows
+        rows = [dict(call(1, 2, n=20, name='a'), rule='shifted', arm='present', added=False),
+                dict(call(1, 1), rule='shifted', arm='present', added=True)]
+        rows.extend([dict(rows[0], side='after'), dict(rows[0], added=True, block=2),
+                     dict(rows[1], arm='missing')])
+        stream = StringIO()
+        first_windows(rows, stream)
+        cells = {(r['errors'], r['role']): r for r in csv.DictReader(stream.getvalue().splitlines())}
+        self.assertEqual(cells['prior', 'source']['assertions'], '1')
+        self.assertEqual(cells['new', 'source']['assertions'], '2')
+        self.assertEqual(cells['new', 'error']['assertions'], '1')
+        self.assertEqual(cells['new', 'source']['median_n'], '20.0')
+
+    def test_changed_observer_input(self):
+        from unittest.mock import patch
+        from archive import observer_inputs
+        with patch('build.git', return_value=b'original'), patch('archive.ce.data', return_value=b'edit'):
+            with self.assertRaisesRegex(ValueError, 'historical generator changed'):
+                observer_inputs()

@@ -91,6 +91,17 @@ def music():
     return pins
 
 
+def observer_inputs():
+    import build
+    files = ['frame_support/build.py', 'frame_support/probe.rs',
+             'analysis/build_gain.py', 'analysis/build_spectral.py', 'analysis/space.py',
+             'analysis/compatible.rs', 'analysis/compatible_tests.rs',
+             'analysis/spectral_fit.rs', 'analysis/passage_gain.rs']
+    for name in files:
+        expected = build.git('show', PINS[208][0] + ':scripts/' + name)
+        require(ce.data(HERE.parent / name) == expected, 'historical generator changed')
+
+
 def verify():
     import build
     require(safe(S).name == 's215' and (S / 'ACTIVE').is_file(), 'scratch')
@@ -99,11 +110,7 @@ def verify():
     for version in (build.BASE, ce.run.BASE):
         source = build.git('show', version + ':' + build.CORE + 'search.rs')
         require(b'lines-chains-v2 ' in source, 'wrong matcher')
-    require(not build.git('diff', '--name-only', PINS[208][0], 'HEAD', '--',
-                          ':/scripts/frame_support/build.py', ':/scripts/frame_support/probe.rs',
-                          *[':/scripts/analysis/' + n for n in ('compatible.rs', 'spectral_fit.rs',
-                                                                'build_spectral.py', 'passage_gain.rs')]),
-            'historical generator changed')
+    observer_inputs()
     synthetic()
     music()
     print('Checked 23040 reports, both inventories, 96 music traces and paired archive.')
