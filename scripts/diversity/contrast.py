@@ -53,7 +53,7 @@ def compare(cases, controls, how):
     pairs = [(focus(a, weakest), focus(b, weakest), a['block'], b['block'], query(b), key)
              for key, group in groups.items() for a, b in group]
     blocks = {x for p in pairs for x in p[2:4]}
-    result = dict(eligible=len(cases), supported=len(groups), pairs=len(pairs),
+    result = dict(eligible=len(cases), supported=len(groups), comparisons=len(pairs),
                   controls=len({p[4] for p in pairs}), families=len({p[2] for p in pairs}),
                   control_families=len({p[3] for p in pairs}))
     if pairs:

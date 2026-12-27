@@ -165,3 +165,10 @@ class Windows(unittest.TestCase):
         result = {k: contrast.compare(cases, controls, k) for k in contrast.MATCHES}
         self.assertGreater(result['matched']['tie_bounds'][0], .5)
         self.assertFalse(contrast.stable(result))
+
+    def test_comparisons_and_query_pairs(self):
+        for count in (0, 1):
+            cell = contrast.compare([call(1, 1)], [call(2, 2)]*count, 'all')
+            self.assertEqual(cell['comparisons'], count)
+            if count:
+                self.assertEqual(cell['pairs']['concordance'], .5)

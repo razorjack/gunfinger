@@ -147,3 +147,11 @@ sources and protocol against registration. S/tests2.log passed all
 106 tests. Use the private tmux socket S/socket and session gf215-study
 for S/job study. S/study-job.log and the individual synthetic, probe
 and score logs end with exit status. Check each before recovery.
+
+## Replay and output repair
+
+S/REGISTERED is `cbe66b74037694814dde5023d9047ac30e20c542`.
+S/study-job.log, S/synthetic.log, S/probe.log and S/score.log
+ended EXIT=0. S/independent.log ended EXIT=1 on the name collision
+in [1371](experiments/1371-diversity-count.md). Retain both outputs.
+Record the repair commit separately to check the exact files used.

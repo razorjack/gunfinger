@@ -393,3 +393,6 @@ completed a pair and 49 reached a previously missed blend.
 v2 comparison after method review, public fixtures, six release tests
 and 106 targeted tests. Check the synthetic replay and music vectors
 before interpreting diversity.
+The synthetic replay and all 3,070 music captures matched. A
+[reporting collision](experiments/1371-diversity-count.md) hid the
+number of comparisons. Repeat the independent check after repair.

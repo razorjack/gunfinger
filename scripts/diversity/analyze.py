@@ -51,6 +51,8 @@ def main(action, name):
     require(name.isidentifier() and not (S / name).exists(), 'new scratch output required')
     registration = archive.ce.data(S / 'REGISTERED').decode().strip()
     import build
+    revision = archive.ce.data(S / 'REPAIRED').decode().strip()
+    require(build.git('rev-parse', revision+'^').decode().strip() == registration, 'repair parent')
     root = archive.HERE.parents[1]
     paths = {p.relative_to(root).as_posix() for p in archive.HERE.glob('*.py')}
     for module in list(sys.modules.values()):
@@ -58,14 +60,15 @@ def main(action, name):
             path = archive.Path(module.__file__).resolve()
             if path.is_relative_to(root / 'scripts'):
                 paths.add(path.relative_to(root).as_posix())
+    paths.add('docs/experiments/1371-diversity-count.md')
     paths.add('docs/experiments/1370-window-diversity.md')
-    require(all((root / p).read_bytes() == build.git('show', registration+':'+p) for p in paths),
+    require(all((root / p).read_bytes() == build.git('show', revision+':'+p) for p in paths),
             'method changed')
     require((root / 'docs/session-215-checklist.md').read_bytes().startswith(
         build.git('show', registration+':docs/session-215-checklist.md')), 'protocol changed')
     require(build.git('rev-parse', registration+'^').decode().strip() ==
             '58c4ed2ecea6bb6cef09de227394751ddd1903cb'
-            and not build.git('diff', '--name-only', registration, '--', ':/scripts/diversity'),
+            and not build.git('diff', '--name-only', revision, '--', ':/scripts/diversity'),
             'registration changed')
     archive.verify()
     out = S / name
