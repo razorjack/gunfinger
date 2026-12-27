@@ -412,3 +412,14 @@ for the evidence to use in the drafts.
 Integrated `c2ed30bd` locally. Both figure tables and both score
 files reproduced byte for byte. The two-frame check still loses
 correct music calls and leaves three new synthetic errors at +64.
+
+## 2026-12-27, session 216, interruptions and engine rankings
+
+[Scope](brief-216.md) and [checks](session-216-checklist.md).
+Check how the mix of conditions affects recall at the fixed 0803
+settings. Keep the original calibration and risk qualifications.
+The public copied-store fixture failed with a scratch path containing
+`..`. Repeat it with the canonical path. All 11 invented tests passed.
+The canonical path worked in isolation and across the public suite.
+[1380](experiments/1380-engine-weights.md) registers the mixtures
+after independent method review and 13 synthetic tests.
