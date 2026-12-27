@@ -5,7 +5,8 @@ compares two searches with a recount on the first search’s hits.
 Choose one route. The [original command](#run-it-with-one-command)
 uses local archives and runs 34 checks on 702 plays. The
 [extended command](#repeat-both-studies-offline) includes that run
-and 5,616 more plays of the same recordings. Keep the
+and 5,616 more plays of the same recordings. Keep the extended output
+to [check paired starts](#check-paired-starts-from-one-run). Keep the
 original command’s output directory for the [later check](#can-the-original-entries-suffice).
 The [kit](/material/#kit) runs a separate 40 checks on the original scores.
 
@@ -15,7 +16,7 @@ The original study tables and kit use `lines-chains-v2`. To repeat those results
 use the original sources at local revision `fdc117ce` and the same
 commands below. For the corrected first-pass window assignment use
 `35ba5311` or a checkout with the same `lines-chains-v3` recipe.
-Use one checkout throughout. The corrected runner writes `matching`
+Use one checkout throughout each run. The corrected runner writes `matching`
 and `revision` to `versions.json`. The historical runner recorded
 only the revision to identify the code. These are local revisions.
 Check the source distribution separately.
@@ -168,6 +169,56 @@ The v3 command checks the resulting `statistics.json` against SHA-256
 The complete distribution still needs verification. Neither command
 runs the later audits of paired starts or frame support, or the separate
 tests of borderline matches, the causes of blend failures or the two engines.
+
+## Check paired starts from one run
+
+Use the output of one **successful extended command** above. The
+702-play run alone lacks the paired starts. Keep the whole directory,
+including the per-query reports and hit records. From the checkout
+where you ran the extension, save the absolute path to its `--out`
+directory. For the example above, run
+
+```sh
+run="$PWD/work/repeat"
+```
+
+Now use the root of a **current checkout** containing
+`scripts/analysis/check_paired_starts.py` and its sibling modules.
+The two earlier revisions above predate this checker. In the same
+shell, for corrected v3 run
+
+```sh
+python3 -IB scripts/analysis/check_paired_starts.py --matcher v3 "$run"
+```
+
+For a historical v2 run, use
+
+```sh
+python3 -IB scripts/analysis/check_paired_starts.py --matcher v2 "$run"
+```
+
+The command checks the recorded matcher and fit counts against the
+selected version. It verifies the digests of the designs, scores and
+summaries. It replays the saved hits against the reports
+for each start, including the library with the target’s fold omitted.
+It pairs the 5,616 placements by target, duration, context slot and
+join, with the earlier start first. It reads no audio and prints
+only aggregate results. Keep the underlying files local.
+
+Compare the rows with [Table 3](/research/short-plays-and-window-placement/#table-3) <span class="draft-mark">Draft</span>.
+Each row divides 2,808 blends into both starts, earlier only, later
+only and neither. Changed is the sum of the two one-start counts.
+The checker compares every transition between methods. Of 660 extra
+Recount credits, 611 complete a pair and 49 reach a double miss once.
+No double miss gains both starts. A wrong file, a false event or a
+name on omission fails the check. On failure check the matcher and
+that every file comes from the same completed run.
+
+One run checks that version’s table. Equal totals from two runs
+cannot show that the same placements passed. Comparing individual
+decisions or changed fits between versions needs both runs and the
+separate paired analysis. Neither that comparison nor the resampling
+and deletion checks run here.
 
 ## Manual route
 

@@ -71,6 +71,7 @@ Numbers can be missing and merges can arrive out of order.
 - [216](#session-216), 2026-12-27, engine rankings by condition, `s216-engine-weighting`.
 - [217](#session-217), 2026-12-27, window studies and interactive comparisons, `s217-article-revision`.
 - [218](#session-218), 2026-12-27, embedding the matcher, `s218-library-design`.
+- [222](#session-222), 2026-12-27, checking paired starts from one run, `s222-paired-reproduction`.
 
 ## Session 161
 
@@ -747,3 +748,25 @@ extract `git archive 0a3ed749 docs/research/libgunfinger-probe` into
 a fresh directory under `$S/tmp`. Use that copy of `compare.py` with
 `PROBE_SCRATCH="$S"` and `check "$S/first"`, then `check "$S/repeat"`.
 Both passed from the archived scripts.
+
+## Session 222
+
+[Scope](brief-222.md), [checklist and replay](session-222-checklist.md)
+and [reader recipe](publication/unmixdb-window-test.md#check-paired-starts-from-one-run).
+
+- From `c767f6f8`, registered [1440](experiments/1440-paired-check.md)
+  at `e3778f15`. The method review separated retained byte checks
+  from reader verification. Argument errors now omit user input.
+- [1441](experiments/1441-paired-results.md) verifies all 48 transition
+  cells within each run. Both wrong matcher selections failed. The
+  checker uses saved per-query evidence and current sources. It does
+  not need the paired archive. Equal rows alone cannot establish
+  agreement by query between versions. Keep 1360 for that comparison.
+- Primary `work/s222` holds the replay scripts, logs and markers.
+  Recreate one input copy at a time from the 213 inventory. No
+  recordings, builds, searches, changed scoring or release. Check
+  the site and proposed distribution before publication.
+- The final review prompted a regression test for errors in deeply
+  nested JSON. All 66 focused tests, eight paper tests, number and
+  link checks passed. S/replay final reproduced the two independent
+  checks. The final inventory matched all 174 hashes.

@@ -3,6 +3,8 @@ from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -16,6 +18,19 @@ class Inputs(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+
+    def test_nested_json_fails_without_a_traceback(self):
+        control = self.root / 'control'
+        control.mkdir()
+        (control / 'versions.json').write_text('[' * 10000 + '0' + ']' * 10000)
+        result = subprocess.run([sys.executable, '-IB', check.__file__, '--matcher', 'v3', self.root],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, '')
+        # Some JSON decoders accept deep arrays. The metadata must still be an object.
+        self.assertRegex(result.stderr, r'^Failed while checking the matcher and pinned files '
+                         r'\((RecursionError|TypeError|JSONDecodeError)\)\. Check the matcher and '
+                         r'use one intact, successful extended run\.\n$')
 
     def test_bad_arguments_hide_private_paths(self):
         errors = StringIO()
@@ -39,7 +54,8 @@ class Inputs(unittest.TestCase):
                 check.inputs(self.root, check.VERSIONS[actual])
 
     def test_cli_failure_omits_paths_and_labels(self):
-        for error in (KeyError('private'), SystemExit('private'), OSError('private')):
+        for error in (KeyError('private'), SystemExit('private'), OSError('private'),
+                      RecursionError('private')):
             output = StringIO()
             with patch('sys.argv', ['check', 'private', '--matcher', 'v2']), \
                     patch.object(check, 'inputs', side_effect=error), redirect_stdout(output), \

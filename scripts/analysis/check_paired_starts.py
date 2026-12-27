@@ -127,7 +127,7 @@ def main():
         stage = 'comparing paired decisions with Table 3'
         result = summary(rows)
     except (OSError, ValueError, LookupError, TypeError, ArithmeticError, AttributeError,
-            SystemExit) as error:
+            RecursionError, SystemExit) as error:
         # Legacy readers can exit with a private query label in the message.
         sys.exit(f'Failed while {stage} ({type(error).__name__}). '
                  'Check the matcher and use one intact, successful extended run.')

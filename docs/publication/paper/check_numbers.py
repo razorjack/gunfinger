@@ -73,7 +73,7 @@ IMPLEMENTATION = {
     "grid-example": DOCS.parent / "website/tests/site.ts",
 }
 SOURCE = re.compile(
-    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|12(?:[02][01]|1[012]|[56][0-3]|7[0-4]|8[0-6]|9[0-4])|13(?:0[0-7]|5[0-4]|6[01]|7[0-4]|8[01])|adr-[0-9]{4}|lit|design|prior-work|methods|"
+    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|12(?:[02][01]|1[012]|[56][0-3]|7[0-4]|8[0-6]|9[0-4])|13(?:0[0-7]|5[0-4]|6[01]|7[0-4]|8[01])|1441|adr-[0-9]{4}|lit|design|prior-work|methods|"
     + "|".join(map(re.escape, [*NOTES, *RESEARCH, *IMPLEMENTATION]))
     + r")(?![\w-]|[.,][0-9])"
 )
@@ -687,6 +687,18 @@ def check_revision(paper, methods, timing, shared, engines, links, weights):
     reached = int(changes[0][3]) + int(changes[0][4])
     require(paper, f"**{complete + reached} extra credits** from Recount, **{complete}**",
             f"other **{reached}** reached")
+
+    search = pairs[1]
+    twice, neither = totals([search], "twice neither")
+    require(methods, f"With Search, {twice + neither:,} blends gave the same answer twice.",
+            f"Only {twice:,} were successes at both starts", f"{neither:,} double misses")
+    require(paper, f"the {complete + reached} extra credits split")
+    compare("Reader replay", table(source_path("1441").read_text(), "Method"), paired)
+    recipe = (HERE / "../unmixdb-window-test.md").read_text()
+    require(" ".join(recipe.split()), f"Of {complete + reached} extra Recount credits, {complete} complete a pair "
+            f"and {reached} reach a double miss once.", "No double miss gains both starts.")
+    for version in ("v2", "v3"):
+        require(recipe, f'python3 -IB scripts/analysis/check_paired_starts.py --matcher {version} "$run"')
 
     first = [r for r in rows("first-windows") if r["rule"] == "shifted"]
     for phase in ["0", "64"]:
