@@ -467,3 +467,12 @@ The release bundle still needs separate verification.
 [1400](experiments/1400-library-client.md) registers an independent
 Rust client comparison after method review, three tests and offline
 release builds. Check grouped plays against the CLI on generated noise.
+[1401](experiments/1401-library-results.md) found identical grouped
+plays in all ten pairs and the repeat. Single pass changed the evidence.
+Review [proposed ADR 0031](adr/0031-embedding-gunfinger.md).
+The [design](research/2026-12-27-libgunfinger.md) keeps app-facing
+resource controls separate from the first extraction. The gap cases
+cannot distinguish turntable alone. Portable checks passed.
+All three reviews and the [post-cleanup replay](session-notes.md#session-218)
+are complete. Check the confident-first gap join in the next fixtures.
+No product change.

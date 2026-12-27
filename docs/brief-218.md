@@ -16,3 +16,7 @@ Keep the workspace, product, decisions, prior records and site unchanged.
 No collection, evaluation inputs, labels, shared stores, external sources,
 downloads, publication or change to detection. Use private scratch,
 offline builds and invented fixtures only. Leave adoption to the author.
+
+[1401](experiments/1401-library-results.md) records the comparison
+and its limits. [ADR 0031](adr/0031-embedding-gunfinger.md) remains
+proposed. The first implementation would extract the grouped operation.

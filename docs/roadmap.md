@@ -14,12 +14,11 @@ Research publication still takes about two thirds of our time. For
 the product, the first priority is an embeddable Rust matcher
 ([decision 24](decisions-queue.md#24-embedding-gunfinger)).
 
-**Next, design and test the interface.** In session 218, try a small
-independent Rust client with synthetic samples. Compare its results
-with the CLI, including refinement, playback modes and file grouping.
-Find the smallest interface we can support over `gunfinger-core`.
-Document the input profile and what happens to file identifiers
-when the index changes. Propose an ADR before moving product code.
+**Next, review [proposed ADR 0031](adr/0031-embedding-gunfinger.md).**
+An [independent Rust client](experiments/1401-library-results.md)
+reproduced grouped plays in ten comparisons on generated noise.
+Start with the [shared search and grouping operation](research/2026-12-27-libgunfinger.md#order-of-work-and-rejection-tests)
+and the full regression procedure before adopting it.
 
 The later steps depend on that design and the evidence at each step.
 
