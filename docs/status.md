@@ -608,3 +608,13 @@ aggregate. Review the method before the comparison.
 After method review and seven invented tests,
 [1480](experiments/1480-engine-check.md) registers the historical
 checks. Repeat the published weighting calculations separately.
+The [first comparison](experiments/1481-engine-curves.md) stopped on
+a missing union column. After repair both engine CSVs reproduced byte
+for byte. Check the revised explanation and rendered table cells.
+[1482](experiments/1482-engine-results.md) confirms all four joint
+rows on the saved aggregate. The [reader check](publication/paper/check.md#17-checking-the-engine-comparison)
+distinguishes the first two tables’ arithmetic from that comparison.
+The offline build and static audit passed. Review the final draft.
+Both reviews and the [post-cleanup check](session-227-checklist.md#final-review-and-retention)
+are complete. See the [handoff](session-notes.md#session-227) before
+checking a proposed distribution.

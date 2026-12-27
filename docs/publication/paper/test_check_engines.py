@@ -50,6 +50,9 @@ class Arithmetic(unittest.TestCase):
         curves = dict(L=[sample(20, 1.2), sample(25, 1)])
         args = dict(other=1), dict(other=1), (F(10), F(10))
         self.assertEqual(check.calibration(curves, "L", 23, *args), 21)
+        self.assertEqual(check.calibration(curves, "L", 25, dict(other=1, wrong=2), *args[1:]), 21)
+        with self.assertRaises(ValueError):
+            check.calibration(curves, "L", 25, dict(other=0.9, wrong=2), *args[1:])
         for t in (20, 26):
             with self.assertRaises(ValueError):
                 check.calibration(curves, "L", t, *args)
@@ -78,9 +81,16 @@ class Article(unittest.TestCase):
             ("−9.5 [−12.7", "+9.5 [−12.7"), ("−0.2 [−2.8", "−0.2 [−3.8"),
             ("queries per hour", "files per hour"), ("including queries", "excluding queries"),
             ("97.90 hours", "97.89 hours"), ("30 s difference | 60 s", "60 s difference | 30 s"),
+            ("at 30 s, pairs found", "at 60 s, pairs found"),
+            ("per hour selected H = 58", "per hour selected H = 75"),
+            ("offset *k* to 80 and 72", "offset *k* to 80 and 93"),
+            ("only queries with the target present", "all queries"),
             ("The 30 s difference was", "The 60 s difference was"),
             ("1,000 draws", "10,000 draws"), ("Pairs alone found 326", "Pairs alone found 116"),
             ("At 0.05 and 0.2", "At 0.05 and 0.1"), ("+39.1 points", "+35.0 points"),
+            ("at the primary joint ceilings.", "at the strictest ceilings."),
+            ("enough for a lead by our five-point rule", "too little for a lead by our five-point rule"),
+            ("a lead of at least five points", "a lead of at least ten points"),
             ("238/536", "238/1664"), ("67/1835", "67/1836"),
             ("observed share −9.55", "observed share −9.54"), ("536 of 2,062", "536 of 2,200"),
             ("28 “other” query-file pairs", "25 “other” query-file pairs"),

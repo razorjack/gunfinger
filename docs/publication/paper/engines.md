@@ -8,7 +8,7 @@ When we let the pair search name as many related versions on that test, it found
 
 <!-- src: 0740, 0741 -->
 
-We tried two ways to make the comparison fair. First we matched that single count. Then we limited two kinds of mistakes separately, choosing thresholds on one group of recordings and comparing recall on another. We recorded both plans before rescoring saved searches. We had already seen the results at the engines’ usual settings, so both studies are retrospective.
+We tried two ways to make the comparison fair. First we matched that single count. Then we limited two kinds of mistakes separately, choosing thresholds on one group of recordings and comparing recall on another. We recorded both plans before rescoring saved searches. We had already seen the results at the engines’ usual settings, so both studies are retrospective. Here “usual” means the settings of those searches. We haven’t repeated this comparison with today’s code.
 
 ## Two ways to handle changing speed
 
@@ -62,7 +62,7 @@ We checked 8,540 queries from 860 omitted recordings. At H = 131 and *k* = 0, pa
 
 We applied the same settings to UnmixDB’s own generated mixes. The catalogue held 141 source excerpts. From 1,212 mixes we scored 3,542 audible whole plays of 117 recordings, setting aside 63 clipped and 31 silent plays. A passing detection of the correct file had to overlap the play. Each playlist appears in 12 variants.
 
-**Table 2.** Threshold transfer, with 95% intervals from 10,000 resamples of recordings. The draws keep repeated appearances together but don’t resample every combination of tracks in a mix.
+**Table 2.** Correct answers out of 3,542 audible plays at the transferred thresholds, with 95% intervals from 10,000 resamples of recordings. The draws keep repeated appearances together but don’t resample every combination of tracks in a mix.
 
 | Pair H | Triplet k | Pair | Triplet | Difference |
 |--:|--:|--:|--:|---|
@@ -76,19 +76,19 @@ No setting produced a wrong entry here. The catalogue has too few related versio
 
 ## Separate limits for two kinds of error
 
-We next used six private panels searched by both engines on the same renders. They include indexed targets, omitted recordings and targets left out with a relative indexed. Across 22,330 queries from 4,720 recording clusters we grouped recordings linked by same-title credits, listening judgements or measured shared passages into families. A hash assigned each family to development or test. We excluded 2,924 queries whose audible partner fell on the other side. That left 9,629 development queries from 2,328 families and 9,777 test queries from 2,379 families.
+We next used six private panels searched by both engines on the same renders. They include indexed targets, omitted recordings and targets left out with a relative indexed. Across 22,330 queries from 4,720 recording clusters we grouped recordings linked by same-title credits, listening judgements or measured shared passages into families. A hash assigned each family to development or test. We excluded 2,924 queries whose audible partner fell on the other side. That left 9,629 development queries from 2,328 families and 9,777 test queries from 2,379 families. The 30 s queries here form a different sample from Table 1.
 
 <!-- src: 0800, 0801, 0802 -->
 
 We credited the target cluster or an explicit same-title link. An audible partner or its credited equivalent was neutral. A **related error** meant a different version documented by ear, a measured link through shared audio or an inferred link by artist or title to the target or partner. An unresolved file without such a link counted as **other**. A correct answer and either error can occur together. The labels were frozen for scoring. Requiring the exact cluster changed no test query’s credit at the selected budgets. Names alone cannot settle identity.
 
-For each class we counted queries containing at least one error per hour of query audio, including queries with the target absent. For brief plays we used the expected render length, play duration plus 15 s. The test denominator was 97.90 hours. Changing how the audio is cut into queries could change these rates even if a listener hears the same music.
+For each class we counted queries containing at least one error per hour of query audio, including queries with the target absent. For brief plays we used the expected render length, play duration plus 15 s. The test denominator was 97.90 hours, rounded. For recall we counted only queries with the target present, separately at each length. Changing how the audio is cut into queries could change these rates even if a listener hears the same music.
 
 <!-- src: 0800, 0801, 0802, adr-0022 -->
 
 We chose the lowest development threshold meeting both ceilings for each engine. We tried integer pair thresholds from 20 to 1,500 and triplet totals for the second clause from 12 to 1,072. Saved reports reached below the tested thresholds. On test audio each constrained rate had to stay within 1.5 times its ceiling and the engines’ gap within half the ceiling before we could interpret recall by the five-point criteria.
 
-**Table 3.** Joint ceilings and observed test rates in queries per hour. Paired values list pairs first, then triplets. The primary row used the most lenient ceilings both engines met on development data. All four settings met the test tolerances.
+**Table 3.** Joint ceilings and observed test rates in queries per hour. Paired values list pairs first, then triplets. The primary row used the most lenient ceilings both engines met on development data. All four settings met the test tolerances. The last two columns give triplet minus pair recall in percentage points.
 
 | Ceilings, related / other | H / k | Related | Other | 30 s difference | 60 s difference |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ We chose the lowest development threshold meeting both ceilings for each engine.
 
 <!-- src: 0800, 0801, 0802 -->
 
-The 95% intervals repeat calibration in each of 1,000 draws, resampling development and test families separately. Every draw had feasible settings. At 30 s, pairs found 82.95% and triplets 73.41% of 2,200 queries from 307 recordings. Pairs alone found 326 and triplets alone 116. At 60 s the interval fell inside ±5 points. Those 482 queries came from only 60 recordings on one panel. The result applies to that comparison.
+The 95% intervals repeat calibration in each of 1,000 draws, resampling development and test families separately. Every draw had feasible settings. In the last row at 30 s, pairs found 82.95% and triplets 73.41% of 2,200 queries from 307 recordings. Pairs alone found 326 and triplets alone 116. That puts pairs ahead by 210 queries, enough for a lead by our five-point rule. At 60 s the interval fell inside ±5 points. Those 482 queries came from only 60 recordings on one panel. The result applies to that comparison.
 
 Meeting the tolerances still permits different rates. At the primary settings, 25 versus 48 test queries had an other error. Counting all unresolved cases as other raises those rates to 3.64 and 2.58 per hour, both beyond tolerance. Even at fixed labels the chosen thresholds vary. Across bootstrap draws the primary pair threshold had a 95% interval of 54 to 120.
 
@@ -111,7 +111,7 @@ Meeting the tolerances still permits different rates. At the primary settings, 2
 
 ## Which conditions matter?
 
-On 30 s excerpts with a change of playback speed, triplets led by **+39.1 points [+28.3, +52.8]** at the primary joint ceilings. With speed changing throughout, the lead was +35.0 [+23.2, +55.4]. Both engines found every intact control. Pairs did better on broadcast processing, high-pass filtering and interruptions. These are secondary comparisons.
+On 30 s excerpts with a change of playback speed, triplets led by **+39.1 points [+28.3, +52.8]** at the primary joint ceilings. With speed changing throughout, the lead was +35.0 [+23.2, +55.4]. Both engines found every intact control at that setting. Pairs did better on broadcast processing, high-pass filtering and interruptions. These are secondary comparisons.
 
 The pooled result depends on how often we generated each condition. Removing the six skip, cue and loop conditions after seeing the results removed 536 queries. On the remaining 1,664 the difference changed from −9.5 to +1.7 points, a descriptive estimate without an interval. We don’t know how to weight these conditions for a live set.
 
@@ -125,7 +125,7 @@ Give interruptions a fraction *x* of the weight. Keep the original proportions o
 
 ![The lead changes hands at about 3.65% interruptions with the original mix within each group.](figures/engine-weights.svg)
 
-**Figure 1.** Reweighting the 30 s queries in Table 3. With all recipes included, at zero interruption weight the gap is +1.68 points, at the observed share −9.55 and with interruptions alone −44.40. We calculate each difference before rounding. Positive values favour triplets. The original interval applies only to the original comparison.
+**Figure 1.** Reweighting the 30 s queries in Table 3. With the original proportions within groups, at zero interruption weight the gap is +1.68 points, at the observed share −9.55 and with interruptions alone −44.40. We calculate each difference before rounding. Positive values favour triplets. The original interval applies only to the original comparison.
 
 <!-- src: weights, 1381 -->
 
@@ -157,6 +157,8 @@ The strongest rows omit the remaining candidates, correct-answer flags and audib
 ## What can be checked?
 
 The comparison of single counts used `equal_cost.py` (plan `0740`, results `0741–0743`). The separate ceilings used `risk_curves.py` (`0800–0805`). Our local evidence check covered selected error counts and budget results. It did not repeat retrieval, verify the labels or reconstruct the first recall table. The private evidence is withheld.
+
+With the repository, run `python3 -B docs/publication/paper/check_engines.py` from its root. For Tables 1 and 2 you can check the subtraction and the samples against the published totals. For Table 3 the saved aggregate also lets you recover the error counts, check the tolerances and calculate the recall gaps from queries answered by just one engine. The sampled development curves leave gaps between thresholds, so they can’t always establish that we chose the lowest one. You can compare the printed intervals with the saved endpoints. Repeating the draws would need the underlying records.
 
 The [threshold transfer instructions](/material/unmixdb-window-test/#threshold-transfer-on-unmixdbs-own-mixes) describe rescoring the original UnmixDB reports (`0705`, `0853`). That requires separate reports, chains, labels and silence information. Both [short-play recipes](/material/unmixdb-window-test/) produce different queries and cannot reproduce Table 2. They test a change to the pair engine’s confidence decision. Neither compares that recount with triplets. The longer blends reuse the same development recordings and add no independent evidence for an engine ranking.
 

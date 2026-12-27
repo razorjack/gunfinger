@@ -157,13 +157,15 @@ def historical(article):
     require(pair - 187 == triplet - 163 and pair + 163 <= 1080, "single-count margins")
     contains(article, "419 queries from 22 recordings in nine families",
              "pairs gave 105 positives and triplets 181", "primary comparison was the second row",
+             "We required a lead of at least five points and an interval excluding zero, "
+             "or an interval entirely within ±5 to call the difference small.",
              "**Neither criterion held.** Pairs alone answered 187 queries and triplets alone 163",
              "981 answers for pairs and 919 for triplets out of 1,080, a difference of "
              + fixed(F(100 * (919 - 981), 1080), 1, True).replace("-", "−"),
              "six unresolved recording-file pairs and triplets three",
              "35 and 16 query-file pairs", "94 and 80 recording-file pairs")
     caption, rows = table(article, 2, "Pair H | Triplet k | Pair | Triplet | Difference")
-    contains(caption, "Threshold transfer", "10,000 resamples of recordings")
+    contains(caption, "3,542 audible plays at the transferred thresholds", "10,000 resamples of recordings")
     contains(article, "3,542 audible whole plays of 117 recordings", "63 clipped and 31 silent plays",
              "too few related versions to establish comparable error rates")
     # None, bass, compressor and distortion in 0853, in that order.
@@ -192,7 +194,9 @@ def calibration(curves, engine, threshold, rates, limits, hours):
         dev = row["development"]["all"]
         require(feasible(dev) == (t >= threshold), "sampled development curve")
         if t == threshold:
-            require(dev == rates, "development rates at selected rule")
+            # The sampled curves omit the union of both error classes.
+            require(dev == {k: v for k, v in rates.items() if k != "wrong"},
+                    "development rates at selected rule")
         if t < threshold:
             lower.append(t)
     return max(lower) + 1 if lower else (20 if engine == "L" else 12)
@@ -227,12 +231,26 @@ def comparison(data, entry, hours, bounds):
                         and count == sample["other_events"], "other query count")
         printed.append(" / ".join(rate_text(c, h, 2 if kind == "related" else 3) for c in (a, b)))
     require(passed == entry["tolerance"]["all_within"], "joint tolerance")
+    # Exact-cluster credit is a subset, so equal integer counts imply no lost query.
+    present = 0
+    for key in (*LENGTHS, "present 90", "present brief"):
+        cell = entry["recall"][key]
+        n, p, t, *_ = answers(cell)
+        present += n
+        for e, count in zip("LR", (p, t)):
+            require(unique(*(v * n / 100 for v in band(cell["exact_cluster_only"][e], 2))) == count,
+                    "credit change")
+    require(present == data["sides"]["test"]["by_arm"]["present"], "present denominator")
     results = []
     for key, n, clusters in zip(LENGTHS, (2200, 482), (307, 60)):
         cell = entry["recall"][key]
         require(cell["queries"] == n and cell["clusters"] == clusters, "recall population")
-        require(all(cell[e] == cell["exact_cluster_only"][e] for e in "LR"), "credit change")
         results.append(interval(cell, passed))
+    if passed:
+        for name in (SPEED, SPEED + "-throughout"):
+            cell = entry["recall"]["present 30 / " + name]
+            interval(cell, passed)
+            require(cell["claim"] == "R leads", "speed comparison")
     return passed, [f"{rule['L']} / {k:+}", *printed], results
 
 
@@ -266,8 +284,12 @@ def conditions(recall, figure, article):
     require(cells["control"][0] == cells["control"][1] == cells["control"][2]
             and all(gap(cells[key]) < 0 for key in fixed_breaks | drawn |
                     {"broadcast", "high-pass-1khz"}), "condition direction")
-    for key, pattern in [(SPEED, r"change of playback speed, triplets led by \*\*(.*?) points (\[.*?\])"),
-                         (SPEED + "-throughout", r"changing throughout, the lead was (.*?) (\[.*?\])")]:
+    speed_claims = (
+        (SPEED, r"On 30 s excerpts with a change of playback speed, triplets led by "
+                r"\*\*(.*?) points (\[.*?\])\*\* at the primary joint ceilings\."),
+        (SPEED + "-throughout", r"With speed changing throughout, the lead was (.*?) (\[.*?\])\."),
+    )
+    for key, pattern in speed_claims:
         result = interval(recall["present 30 / " + key], True)
         match = re.search(pattern, article)
         require(match, "missing speed claim")
@@ -282,7 +304,8 @@ def conditions(recall, figure, article):
              "Positive values favour triplets", "original interval applies only to the original comparison",
              "On 138 queries with a speed change, triplets alone found 54 and pairs alone found none",
              "pairs lead by 26 on 1,526", "536 of 2,062. Pairs now lead at every weight",
-             "keeps both thresholds fixed")
+             "keeps both thresholds fixed", "Both engines found every intact control at that setting",
+             "Pairs did better on broadcast processing, high-pass filtering and interruptions")
 
 
 def audit(data, article, figure):
@@ -292,15 +315,25 @@ def audit(data, article, figure):
     excluded = data["excluded_partner_other_side"]["queries"]
     require((dev["queries"], dev["families"], test["queries"], test["families"], excluded) ==
             (9629, 2328, 9777, 2379, 2924) and dev["queries"] + test["queries"] + excluded == 22330
-            and test["hours"] == 97.90, "split")
+            and dev["clusters"] + test["clusters"] == 4720 and test["hours"] == 97.90, "split")
     hours = {name: exposure(side, (v for item in [*data["budgets"], data["own_rules"]]
                                    for rates in item["achieved_" + name].values() for v in rates.values()))
              for name, side in sides.items()}
     caption, rows = table(article, 3, "Ceilings, related / other | H / k | Related | Other | 30 s difference | 60 s difference")
     contains(caption, "observed test rates in queries per hour", "pairs first, then triplets",
              "most lenient ceilings both engines met on development data",
-             "All four settings met the test tolerances")
-    contains(article, "9,629 development queries from 2,328 families and 9,777 test queries from 2,379 families",
+             "All four settings met the test tolerances",
+             "last two columns give triplet minus pair recall in percentage points")
+    contains(article, "“usual” means the settings of those searches",
+             "We add the same offset *k* to 80 and 72, leaving the ten-hit minimum alone",
+             "At *k* = +21 the totals become 101 and 93",
+             "triplet rule to match the pair search’s count, triplets kept a lead",
+             "integer pair thresholds from 20 to 1,500 and triplet totals for the second clause from 12 to 1,072",
+             "An unresolved file without such a link counted as **other**",
+             "A correct answer and either error can occur together",
+             "For recall we counted only queries with the target present, separately at each length",
+             "22,330 queries from 4,720 recording clusters", "excluded 2,924 queries",
+             "9,629 development queries from 2,328 families and 9,777 test queries from 2,379 families",
              "queries containing at least one error per hour of query audio, including queries with the target absent",
              "play duration plus 15 s", "test denominator was 97.90 hours",
              "1.5 times its ceiling and the engines’ gap within half the ceiling",
@@ -308,6 +341,17 @@ def audit(data, article, figure):
              "Every draw had feasible settings", "At 60 s the interval fell inside ±5 points",
              "482 queries came from only 60 recordings")
     require(len(data["budgets"]) == 8, "eight settings")
+    own = data["own_rules"]
+    for engine, threshold in zip("LR", (240, 72)):
+        point, = [r for r in data["curves"][engine] if r["threshold"] == threshold]
+        for length, n in zip(LENGTHS, (2200, 482)):
+            cell = own["recall_test"][length]
+            require(answers(cell)[0] == n and cell[engine] == point["recall_test"][length],
+                    "historical settings")
+        rate = point["test"]["all"]["other"]
+        require(rate == own["achieved_test"][engine]["other"]
+                and events(rate, hours["test"]) == own["per_opportunity_test"][engine]["other_events"],
+                "usual error counts")
     bounds = []
     for ceilings, row in zip(BUDGETS, rows, strict=True):
         for reading in ("strict", "user"):
@@ -335,8 +379,11 @@ def audit(data, article, figure):
                     primary = item
                 else:
                     require(fields[0] == "58 / -55", "secondary rule")
+    require(primary["rule"] == {"L": 75, "R": 17}, "B4 thresholds")
     require(answers(primary["recall"]["present 30"]) == (2200, 1825, 1615, 326, 116)
             and answers(primary["recall"]["present 60"])[3:] == (8, 7), "primary margins")
+    require(primary["recall"]["present 30"]["claim"] == "the ladder leads"
+            and primary["recall"]["present 60"]["claim"] == "no difference", "primary decision")
     require(primary["rule_interval"]["L"] == [54, 120], "reported threshold interval")
     for e, count, files, usual, upper in zip("LR", (25, 48), (28, 82), (1, 2), ("3.64", "2.58")):
         require(primary["per_opportunity_test"][e]["other_events"] == count and
@@ -345,8 +392,11 @@ def audit(data, article, figure):
                 "queries versus files")
         n = events(primary["achieved_test"][e]["unresolved"], hours["test"])
         require(rate_text(n, hours["test"], 2) == upper, "unresolved bound")
-    contains(article, "pairs found 82.95% and triplets 73.41% of 2,200 queries from 307 recordings",
-             "Pairs alone found 326 and triplets alone 116", "25 versus 48 test queries had an other error",
+    contains(article, "pairs had one test query with an “other” error and triplets had two",
+             "In the last row at 30 s, pairs found 82.95% and triplets 73.41% of 2,200 queries from 307 recordings",
+             "Pairs alone found 326 and triplets alone 116. That puts pairs ahead by 210 queries, "
+             "enough for a lead by our five-point rule.",
+             "25 versus 48 test queries had an other error",
              "3.64 and 2.58 per hour", "95% interval of 54 to 120", "0.5 per hour selected H = 58 and *k* = −55",
              "At 0.05 and 0.2 the test rates failed the tolerances",
              "B4 joint, H = 75 and *k* = −55", "28 “other” query-file pairs on 25 queries and triplets had 82 on 48")

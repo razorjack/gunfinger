@@ -190,6 +190,15 @@ Findings and questions use the same definitions.
 
 ### C. The two engines compared under error constraints
 
+The [engine check](check.md#17-checking-the-engine-comparison)
+separates the evidence for C1 and D1 (published counts and arithmetic)
+from C2 and C3 (recalculation on the saved aggregate, with reported
+intervals). At 60 s the primary interval lies within ±5 points.
+The estimate need not be zero. The listening work in 1160–62
+supersedes the pending listening task below. It does not update the
+frozen labels or establish how recalibration would change the ranking.
+The historical comparison still needs an independent test.
+
 | # | Claim | Kind | Experiments and data | Material | Interval | What would falsify it | What a referee will object | Status |
 |---|---|---|---|---|---|---|---|---|
 | C1 | The triplet engine's lead on 30 s excerpts at the engines' own thresholds disappears when the pair-hash engine is lowered to the triplet engine's related-version count (-2.2 [-5.8, +1.5]); at the other matched point the triplet engine keeps +5.1 [+1.9, +8.2]. | Seen (registered scoring of saved reports) | 0741 (+10.9 [+7.8, +14.1] to -2.2 [-5.8, +1.5], inconclusive), 0743; bundle: 0742 regenerated, 0741 not covered | 1,080 queries, 120 clusters (30 s) | over clusters | - | The match is one point on a 9-family panel; the pair-hash engine at 131 names 6 unresolved absent pairs against 3, one apparently unrelated by name (0742). | Ready for its stated operating points, as a retrospective reading |

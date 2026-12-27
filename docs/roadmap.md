@@ -279,6 +279,10 @@ statistics wait for D7.
   At fixed primary settings the [30 s ranking](research/2026-12-27-engine-weights.md)
   changes at 3.65% interruptions with the observed mix inside each
   group (1381). Removing one speed-change condition eliminates the reversal.
+  The [engine check](publication/paper/check.md#17-checking-the-engine-comparison)
+  recovers the joint rates and recall gaps. The first two tables
+  support arithmetic checks only. Verify the proposed distribution
+  separately before release.
   The [offline recipe](publication/unmixdb-window-test.md) covers the
   original and extended repeats (1062, sessions 186–187) and the
   [corrected matcher](research/2026-12-27-window-repeat.md).

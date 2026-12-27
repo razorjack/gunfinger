@@ -10,9 +10,9 @@
   margins, risk flags and scenarios. Neither reconstructs the joint
   table from 0803 or checks the scope of the surrounding prose.
 - [x] Review the method and invented tests. Register before comparison.
-- [ ] Compare the tables, key prose and figure. Retain discrepancies.
-- [ ] Verify source references, tests, offline draft, links and claims.
-- [ ] Review independently, retest, check retention and sign off.
+- [x] Compare the tables, key prose and figure. Retain discrepancies.
+- [x] Verify source references, tests, offline draft, links and claims.
+- [x] Review independently, retest, check retention and sign off.
 
 All paths below start in the assigned checkout. Use the absolute
 `work/day-2026-12-27/run-227` in the primary checkout as the prefix
@@ -55,3 +55,48 @@ Require identical CSV bytes, no unexpected skips or failures, all
 internal targets and anchors, draft controls, article tables, Figure 1
 caption and static rows including the observed share and tie. No
 browser, remote links, delivery package or deployment.
+
+## Recovery and evidence
+
+Registration `0f272989` is in S/REGISTERED. article1 failed on the
+[missing union](experiments/1481-engine-curves.md). article2 passed
+after the shared-column fix. article3 also checked every length’s
+exact-cluster credit. Run `bash "$S/checks" N` under the session
+prefix with a fresh suffix N to repeat the Python checks above.
+Batches 1–3 passed. Batch 3 checked 29 article changes in memory,
+44 tests across four suites and 1,512 number references. No skips.
+See [results](experiments/1482-engine-results.md) and the
+[reader check](publication/paper/check.md#17-checking-the-engine-comparison).
+
+The site wrapper uses a Linux namespace without external networking.
+It copies tracked website files to S/draft, uses the local read-only
+npm cache and mounts the approved site inputs read-only. ci1 installed
+offline with scripts disabled. sitecheck1 passed with five unit tests.
+build1 stopped because the tracked window figure input was not mounted.
+Added that single build input. build2 and static1 passed. Checked 14
+pages, 620 local links and assets, 257 sections, eight draft pages,
+47 direct links to other research drafts, 14 table rows including
+headings, six figure rows and ten article claims. No browser tests.
+
+The initial local history filter let private examples appear in tool
+output. Reported to the integrator. Switched to selected numeric fields
+and counts only for historical material. No prior output passed to
+reviewers. Keep the affected transcript private.
+
+## Final review and retention
+
+Sol 6.2 high found that the speed result could move to the strictest
+ceilings and the 210-query advantage could lose its interpretation.
+Added those two mutations and one changing the five-point criterion.
+All three escaped the earlier check (reviewcontrols, exit 1). After
+binding the setting and conclusion to the figures, batches 4 and 5
+rejected all 32 changes. Each passed all 44 tests and 1,512 source
+checks. sitecheck2, build3 and static2 repeated the site results above.
+
+Kept the commands, 69 logs with exits and resource files, two CSVs
+and the rendered article digest in S. Peak recorded resident size
+was 743,560 KiB. Removed the disposable site tree, temporary files
+and build cache. Batch 5 reproduced the checker output after cleanup.
+Recreate the site starting with ci. Use a fresh job name for each log.
+The three nonzero exits are article1, build1 and reviewcontrols above.
+No Rust, private evaluation, browser or distribution checks.
