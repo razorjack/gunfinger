@@ -599,3 +599,12 @@ Verify the source mapping and proposed distribution before release.
 Integrated `f6bc0735` locally. The independent replay confirmed one
 lost Recount credit in the control. The three methods kept the same
 extension credits play by play despite 201 changed first-search lists.
+
+## 2026-12-27, session 227, checking the engine comparison
+
+[Scope](brief-227.md) and [checks](session-227-checklist.md).
+Separate the published counts from calculations on the historical
+aggregate. Review the method before the comparison.
+After method review and seven invented tests,
+[1480](experiments/1480-engine-check.md) registers the historical
+checks. Repeat the published weighting calculations separately.

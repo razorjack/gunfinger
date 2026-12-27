@@ -123,7 +123,7 @@ At the historical primary setting (B4 joint, H = 75 and *k* = −55), pairs alon
 
 Give interruptions a fraction *x* of the weight. Keep the original proportions of recipes within each group. The triplet advantage in percentage points is `100 × [(1 − x) × 28/1664 − x × 238/536]`. It reaches zero at **67/1835**, about **3.65%**. The observed share was 536 of 2,200, or 24.36%.
 
-![Triplets lead only below 3.65% interruptions at the original mix within each group.](figures/engine-weights.svg)
+![The lead changes hands at about 3.65% interruptions with the original mix within each group.](figures/engine-weights.svg)
 
 **Figure 1.** Reweighting the 30 s queries in Table 3. With all recipes included, at zero interruption weight the gap is +1.68 points, at the observed share −9.55 and with interruptions alone −44.40. We calculate each difference before rounding. Positive values favour triplets. The original interval applies only to the original comparison.
 
