@@ -54,3 +54,17 @@ The scripts check the revision, source inventory and exits, then
 compare the two captures and audits. The negative control requires
 exit 1 for the altered capture alone. Run
 `$S/job recount python3 -B "$S/recount.py" "$S/first.out"` separately.
+
+Registration `bb18b6c87d072246c5ce36844480f77619e257b0` preceded
+the first capture. `$S/job sourcecheck python3 -B "$S/sourcecheck.py" "$S/src6"`
+confirmed that removing the appended adapter and three counter calls
+restored all 39 core sources byte for byte. The four earlier study
+sources also matched. `recount` verified 20 fields, including all
+stale counts and copied segments. `$S/job detail python3 -B "$S/detail.py" "$S/first.out"`
+checked changed fields and ranked lengths. The fault failed at
+`ordered search` as required (`first-reject.log`, exit 1).
+Keep both the altered capture and the diagnostic.
+Both capture and audit pairs matched with exit 0. Check
+`(cd "$S" && sha256sum -c first.sha256 repeat.sha256)`.
+See [parity](experiments/1491-index-parity.md) and
+[work](experiments/1492-index-work.md).

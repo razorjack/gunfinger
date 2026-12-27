@@ -658,3 +658,9 @@ passed. Review the method and implementation before registration.
 After independent review, [1490](experiments/1490-index-updates.md)
 registers the comparison including query-level checks of the long
 list. All 45 scoped tests passed. Run both captures and the fault.
+The first run matched the clean search at all 18 states. A one-step
+change to a weak source endpoint failed the ordered comparison.
+Check repeatability and account for the surviving postings.
+The [comparison](experiments/1491-index-parity.md) repeated exactly.
+Reusing postings still required [moving most of them](experiments/1492-index-work.md).
+Review the evidence and replay before integration.
