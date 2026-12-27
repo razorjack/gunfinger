@@ -1,4 +1,4 @@
-<!-- Sixth website draft. Supplement to the window study. -->
+<!-- Seventh website draft. Supplement to the window study. -->
 
 # How we tested window placement
 
@@ -13,6 +13,8 @@ Overlapping windows have a long history. Quirante Catalán [2009, §4.2] links p
 <!-- src: prior-work -->
 
 The source paths below refer to a compatible local checkout. We checked the original replay at `ddaed4f2`. The [offline recipe](/material/unmixdb-window-test/) identifies the later sources for the extension. The distribution still needs verification.
+
+Tables S1–S3 report the original matcher (`lines-chains-v2`). Keep three operations separate. Move the counting grid and the hits on each fit stay fixed. Move the search grid and the candidate lines, chains and fits can change. Move the music and even the samples under each analysis frame can change. The optional shifted command does the first of these.
 
 ## Building the candidate list
 
@@ -38,7 +40,11 @@ The source paths below refer to a compatible local checkout. We checked the orig
 - Lines (`crates/gunfinger-core/src/search/lines.rs`) and
   chains (`crates/gunfinger-core/src/search/chains.rs`).
   Set aside the fullest 1% of posting lists. At a trial speed a hit
-  predicts a reference offset. Keep up to three lines per file per
+  predicts a reference offset. Group pairs by their first peak (the
+  anchor). Interpolation can reverse the order of two anchors near a
+  boundary. Once v2 advanced to the next window, it could put the
+  earlier anchor there too. The adopted v3 assigns each pair directly
+  from its anchor time. Keep up to three lines per file per
   window at a trial, each with at least three hits within two frames.
   Join lines within 0.006 in speed if their predictions at the later
   centre differ by at most 4 frames plus 0.004 times the distance
@@ -142,7 +148,7 @@ Each of the 96 plays recovered by searching again had one measured first-search 
 
 - **A. Full list.** Select bands again from all reachable hits. **94 of 96** passed. All 94 had enough counted hits originally, in too few windows.
 - **B. Inside the play.** Restrict the list to anchors inside the label, endpoints included, and reselect. **94 of 96** still passed.
-- **C. Keep every entry.** Freeze just the IDs that won on the original full list *and* fell inside the label. Regroup those alone, requiring every ID to survive. **48 of 96** passed [39.6%, 60.2%].
+- **C. Keep every entry.** Require A and B to pass. Freeze just the IDs that won on the original full list *and* fell inside the label. Regroup those alone, requiring every ID to survive. **48 of 96** passed [39.6%, 60.2%].
 
 <!-- src: 1030, 1031, fixed-hits, 1071 -->
 
@@ -194,6 +200,16 @@ Pairing the two studies retrospectively, we drew the same target multiplicities 
 Of 691 Search gains, 682 had one measured first fit for the target. We kept the other nine in the denominator. The full recount passed on 631. Requiring in-label hits lost nine, and allowing only earlier in-label winners lost another three. With those winners alone 619 passed, including 253 with losses, again in the middle window. The unrestricted recount included every surviving hit on 242 of those 253 and chose exactly the survivors on 57. Among 366 strict successes, it chose exactly the frozen set on 272. On the combined seven-second fades, the corresponding full, in-label, frozen, strict and identical counts were 291, 286, 284, 162 and 111 out of 317 gains.
 
 <!-- src: 1080, 1081, 1100, 1101, paired -->
+
+### Pairing the starts after scoring
+
+We paired starts by target, duration, context slot and join. Each of the 117 targets contributes 24 blends. Moving five seconds of silence from tail to head delays the same music and exchanges the two grids relative to it. At 8 kHz the delay is 40,000 samples, or 312½ steps of 128 samples. On the 5,616 placements the second search alone differed from the original search at the opposite start on 141 placements in v3. The shifted count alone differed on 202. The saved decisions can’t isolate the cause.
+
+The [paired table](/research/short-plays-and-window-placement/#table-3) <span class="draft-mark">Draft</span> uses the unions. Original found 394 blends only early and 296 only late. Recount filled 343 later starts and 268 earlier ones. Of 1,262 double misses it found 15 early only and 34 late only. The best event at intersection over union of at least 0.30 gave the same decisions as positive overlap. All matched omissions stayed blank.
+
+Resampling whole targets gave central 95% ranges of 630–749 changed answers for Original, 53–90 for Search and 103–154 for Recount. That keeps the observed contexts. Dropping 12 targets can erase Recount’s advantage in blends found at least once. Its deficit in blends found twice persists.
+
+<!-- src: paired-starts, 1361, profile -->
 
 ### Why the shortest blends failed
 
@@ -391,15 +407,27 @@ Start with the [local-archive recipe](/material/unmixdb-window-test/). It needs 
 - **Retrospective checks.** `public_rescues.py` pairs the recoveries (`1010`). `fixed_hit_replay.py` tests A, B and strict C (`1030`). The separate `hit_sufficiency.py public` command allows losses from the frozen set and checks coverage and pooling (`1070`).
 - **Extension.** `mixing_score.py` checks both scores and the two registered populations (`1080`). After those results were known, `window_statistics.py` checked which hits won and how the resampling unit affects the intervals (`1100`).
 
-The original offline run at `1ac54319` passed 34 checks through strict C. We replayed each of the 1,390 measured fits on the grid that produced it. The replay matched the original hit counts, window counts and spans in every case. Only the first grid had an independent report comparison. The subsequent check used the saved run at a later revision. Using the same seed and decoder tests repeatability on these recordings. A complete public checkout still needs verification.
+The original v2 offline run at `1ac54319` passed 34 checks through strict C. We replayed each of the 1,390 measured fits on the grid that produced it. The replay matched the original hit counts, window counts and spans in every case. Only the first grid had an independent report comparison. The subsequent check used the saved run at a later revision. Using the same seed and decoder tests repeatability on these recordings. A complete public checkout still needs verification.
 
 <!-- src: 0850, 1010, 1020, 1021, 1030, 1062, 1070, 1071, 1072, 1080, 1100, reproduction, repeat -->
 
-The [separate kit](/material/#kit) passed 40 checks on locally exported evidence for the original public scores. The site gives the recipe, manifest and digests. The three data files remain withheld. The private audit reproduced selected calculations from saved results, including the signed comparison. It did not repeat calibration or authenticate the labels. Even anonymised hit times recur across renders and might identify a recording. We haven’t tested that inference. Without the private evidence readers cannot replay those decisions.
+### Repeating the studies after the correction
+
+In the v3 run the historical checks stopped at the paired control margins. Of 239 misses, both methods recovered 94, Search alone two, Recount alone five and neither 138. A separate diagnostic with those counts stopped again at strict retention. One rescue went from keeping 622 of 626 frozen hits to keeping all 724 on the new fit. Control C rose from 48 to 49 of 96 [40.5%, 61.3%]. Both intervals include half. With losses allowed 94 passed and A still matched the frozen set exactly on 33.
+
+In the extension one rescue went from 551 of 551 to 486 of 489. C fell from 366 to 365 of 691 [47.0%, 58.7%]. A matched the frozen set on 271 instead of 272. The second search alone gained a play already found on the first grid. The three principal credit lists stayed unchanged even though 201 first-search lists changed, counting weak detections too.
+
+<!-- src: window-repeat, 1351, 1352, 1353 -->
+
+Use the [version table](/material/unmixdb-window-test/#which-matcher-produced-the-numbers) to choose one checkout for the entire run. For both studies run `python3 -IB scripts/analysis/reproduce_mixing.py --archives-dir work/archives --out work/repeat --jobs 5` from its root with the three local archives and a new output directory. Check `control/versions.json` for the revision and, on v3, the matcher. The corrected offline run passed all 34 versioned control checks and the extension checks. Each version passed its own checks on saved results and failed the other’s. The two failures against the historical expectations stand.
+
+<!-- src: 1354 -->
+
+The [separate kit](/material/#kit) passed 40 checks on locally exported evidence for the original v2 public scores. The site gives the recipe, manifest and digests. The three data files remain withheld. The private audit reproduced selected calculations from saved results, including the signed comparison. It did not repeat calibration or authenticate the labels. Even anonymised hit times recur across renders and might identify a recording. We haven’t tested that inference. Without the private evidence readers cannot replay those decisions.
 
 <!-- src: 0931, 0933, 0934, 1021, 1042, scoring -->
 
-The [extended offline run](/material/unmixdb-window-test/#repeat-both-studies-offline) reproduced the control, all three extension designs and the extension score, then checked the hit sets and intervals. These are local repeats on the same recordings. The runner does not include the separate borderline or blend diagnostics, shared-passage experiments, recovery proposals or listening audit.
+The [extended offline run](/material/unmixdb-window-test/#repeat-both-studies-offline) reproduced the control, all three extension designs and the extension score, then checked the hit sets and intervals. These are local repeats on the same recordings. The runner does not include the paired-start and window-support audits, separate borderline or blend diagnostics, shared-passage experiments, recovery proposals or listening audit.
 
 <!-- src: 1100, 1101, repeat -->
 

@@ -8,6 +8,7 @@ import { mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Browser, Page } from "playwright";
 import { launch, open } from "./browser.ts";
+import { researchFigures } from "./research.ts";
 import { PAGE, figures, take, cue, cuePage } from "./states.ts";
 
 const out = resolve(process.argv[2] ?? "test-results/screens");
@@ -148,9 +149,11 @@ mkdirSync(join(out, "pages"), { recursive: true });
 mkdirSync(join(out, "figures"), { recursive: true });
 const browser = await launch();
 try {
-  if (process.env["FIGURES"] !== "0") await shootCues(browser);
+  const selected = process.env["FIGURES"];
+  if (selected !== "0" && selected !== "cues") await researchFigures(browser, join(out, "figures"));
+  if (selected !== "0" && selected !== "research") await shootCues(browser);
   if (process.env["PAGES"] !== "0") await shootPages(browser);
-  if (process.env["FIGURES"] !== "0" && process.env["FIGURES"] !== "cues")
+  if (selected !== "0" && selected !== "cues" && selected !== "research")
     await shootFigures(browser);
 } finally {
   await browser.close();

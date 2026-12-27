@@ -691,3 +691,56 @@ desktop and script-free captures. All 1,337 numerical references and
 seven checker tests passed again. The retained build matched the
 145-file inventory after cleanup. The 26 browser and static site
 checks cover the local draft. Distribution still needs a separate audit.
+
+## 13. Session 217, two comparisons
+
+Run from the root with the committed sources.
+
+```sh
+python3 -B docs/publication/paper/check_numbers.py --list
+python3 -B docs/publication/paper/test_check_numbers.py
+```
+
+The [claim map](claims.md) separates historical v2, corrected v3
+and the studies on previously scored material. This check compares
+written sources, arithmetic, published rows and selected aggregate
+cells. It does not open the evidence bundle, generate queries, rerun
+the detector or verify a distribution.
+
+- The [repeat](../../research/2026-12-27-window-repeat.md) gives
+  the two strict counts and equality checks beside A and B. Compare
+  the version table in the [recipe](../unmixdb-window-test.md).
+  The control loss is the third qualifying window, despite 68 + 419
+  exceeding 60 + 346 + 3. The old paired margins failed before the
+  strict check failed in a separate diagnostic.
+- Compare Table 3 to the three overall v3 rows of the
+  [placement table](../../research/2026-12-27-placement-stability.csv).
+  Read transitions from the [paired study](../../research/2026-12-27-placement-stability.md).
+  The 343 + 268 completions and 15 + 34 first credits are disjoint.
+  No double miss became a double success. The 690, 71 and 128 count
+  only one-sided answers. Count two successes twice to recover Table 1.
+- The [link figure](figures/search-links.json) uses the shifted rows
+  at zero in 1281–82. Keep 0.996 and 1.004. Restoring 1.000 at the
+  later centre reduces the speed discrepancy to 0.004 with the first
+  winner. The position discrepancy stays at 2.4 frames (see §12).
+  In the actual comparison 425 + 45 − 1 = 469. The seven additions
+  change 39 affected reports to 46 and 43 wrong assertions to 50.
+- Compare errors with the source in the [first-window rows](../../research/2026-12-27-first-windows.csv)
+  by command, phase and selection. Use the [broader counts](../../research/2026-12-27-window-diversity.csv)
+  separately for survival and weakest music windows. Under shifted,
+  30 − 10 = 20 failed grids and 20 − 13 = 7 lost files (1304).
+  At +64 the frame check removes six of nine added wrong assertions
+  on either catalogue. There were no equal-hit first-window controls.
+- Sum the [B4 joint condition counts](../../research/2026-12-27-engine-counts.csv)
+  before dividing. Compare the [figure totals](figures/engine-weights.json)
+  and the two [weight scenarios](../../research/2026-12-27-engine-weights.csv).
+  Endpoints are 28/1664 and −238/536. At 536/2200 the difference
+  is −210/2200. Round directly to −9.5 points in Table 3. With the
+  138-query condition removed, the first endpoint becomes −26/1526.
+  At unchanged weight the gap is −12.11 points. At 536/2062 it is
+  −12.80. No combination of these two negative endpoints can tie.
+
+The number check compares both SVGs with the [renderer](figures/comparisons.py).
+Use the [website procedure](../../website.md#research-comparisons)
+to check the browser calculations, keyboard controls and static alternatives.
+See the [session checklist](../../session-217-checklist.md) for the run record.

@@ -1,0 +1,9 @@
+---
+import EngineWeights from "../../figures/EngineWeights.svelte";
+
+interface Props {
+  caption: string;
+}
+---
+
+<EngineWeights client:visible caption={Astro.props.caption} />

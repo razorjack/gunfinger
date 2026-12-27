@@ -7,6 +7,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import type { Browser } from "playwright";
 import { launch, open } from "./browser.ts";
+import { researchFigures } from "./research.ts";
 import { PAGE, figures, take } from "./states.ts";
 import { cuePlacement, cueWithoutScript } from "./cue.ts";
 
@@ -231,11 +232,11 @@ await check("both papers link to each other and to the relevant material", () =>
   }
 });
 
-await check("the sixth draft includes the paired counts and the extended recipe", () => {
+await check("the seventh draft includes the paired counts and the extended recipe", () => {
   const paper = html("/research/short-plays-and-window-placement/");
   const methods = html("/research/window-study-methods/");
   const recipe = html("/material/unmixdb-window-test/");
-  assert.match(paper, /Sixth draft/);
+  assert.match(paper, /Seventh draft/);
   assert.match(paper, /id="figure-1"/);
   assert.match(methods, /id="figure-2"/);
   assert.match(
@@ -244,7 +245,7 @@ await check("the sixth draft includes the paired counts and the extended recipe"
   );
   assert.match(recipe, /python3 -I scripts\/analysis\/reproduce_public\.py/);
   for (const [page, count] of [
-    [paper, 2],
+    [paper, 3],
     [html("/research/comparing-fingerprints/"), 3],
     [methods, 7],
     [html("/research/shared-passages/"), 2],
@@ -294,9 +295,14 @@ const eachPage = async (browser: Browser): Promise<void> => {
           path === "/research/search-timing/"
         ) {
           const timing = path === "/research/search-timing/";
+          const paired = path === "/research/short-plays-and-window-placement/";
           const tables = page.locator(".md > .table");
-          assert.equal(await tables.count(), timing ? 1 : 2);
-          assert.equal(await tables.locator("thead th").count(), timing ? 3 : 6, where);
+          assert.equal(await tables.count(), timing ? 1 : paired ? 3 : 2);
+          assert.equal(
+            await tables.locator("thead th").count(),
+            timing ? 3 : paired ? 12 : 6,
+            where,
+          );
           assert.ok(
             await tables.evaluateAll((items) =>
               items.every((group, i) => {
@@ -317,17 +323,28 @@ const eachPage = async (browser: Browser): Promise<void> => {
           );
           assert.equal(
             await tables.locator("tbody tr").count(),
-            timing ? 2 : path === "/research/shared-passages/" ? 8 : 13,
+            timing ? 2 : path === "/research/shared-passages/" ? 8 : 16,
             where,
           );
           assert.ok(
-            await tables.evaluateAll((items) => items.every((t) => t.scrollWidth <= t.clientWidth)),
+            await tables.evaluateAll((items) =>
+              items.every(
+                (t) =>
+                  t.getAttribute("aria-labelledby") === "table-3" || t.scrollWidth <= t.clientWidth,
+              ),
+            ),
             where + ": paired counts fit without scrolling",
           );
         }
-        if (path === "/research/window-study-methods/" && width <= 390) {
+        if (
+          [
+            "/research/window-study-methods/",
+            "/research/short-plays-and-window-placement/",
+          ].includes(path) &&
+          width <= 390
+        ) {
           const wide = page.locator(".md > .table:has(th:nth-child(4))");
-          assert.equal(await wide.count(), 6);
+          assert.equal(await wide.count(), path === "/research/window-study-methods/" ? 6 : 1);
           assert.ok(
             await wide.evaluateAll((tables) =>
               tables.every((table) => {
@@ -660,6 +677,9 @@ try {
       assert.deepEqual([...errors, ...foreign], []);
       await page.context().close();
     },
+  );
+  await check("research figures, exact states and static alternatives", () =>
+    researchFigures(browser),
   );
   await check("window controls by touch with reduced motion", () => touchWindows(browser));
   await check("moving the windows turns two windows into three", () => windows(browser));

@@ -1,0 +1,9 @@
+---
+import SearchLinks from "../../figures/SearchLinks.svelte";
+
+interface Props {
+  caption: string;
+}
+---
+
+<SearchLinks client:visible caption={Astro.props.caption} />

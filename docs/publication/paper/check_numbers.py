@@ -22,10 +22,14 @@ Exits 1 if any number is not found in its sources.
 """
 
 import argparse
+import csv
 import json
 import re
 import sys
+from fractions import Fraction
 from pathlib import Path
+
+from figures import comparisons
 
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent.parent
@@ -38,6 +42,10 @@ NOTES = {
     "sufficiency": "hit-sufficiency",
 }
 RESEARCH = {
+    "window-repeat": "2026-12-27-window-repeat",
+    "paired-starts": "2026-12-27-placement-stability",
+    "diversity": "2026-12-27-window-diversity",
+    "weights": "2026-12-27-engine-weights",
     "short-timing": "2026-12-26-short-timing",
     "length-study": "2026-12-26-shared-length",
     "placement": "2026-12-26-cue-placement",
@@ -65,7 +73,7 @@ IMPLEMENTATION = {
     "grid-example": DOCS.parent / "website/tests/site.ts",
 }
 SOURCE = re.compile(
-    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|12(?:[02][01]|1[012]|[56][0-3]|7[0-4])|adr-[0-9]{4}|lit|design|prior-work|methods|"
+    r"(?<![\w.,-])(0[0-9]{3}|10(?:[12389][01]|[467][012])|11(?:[01458][01]|6[0-2]|7[0-3])|12(?:[02][01]|1[012]|[56][0-3]|7[0-4]|8[0-6]|9[0-4])|13(?:0[0-7]|5[0-4]|6[01]|7[0-4]|8[01])|adr-[0-9]{4}|lit|design|prior-work|methods|"
     + "|".join(map(re.escape, [*NOTES, *RESEARCH, *IMPLEMENTATION]))
     + r")(?![\w-]|[.,][0-9])"
 )
@@ -207,6 +215,7 @@ def check_tables(paper, engines, window):
     compare("Study columns", headers(paper), [
         "| Plays | First study | Extension |",
         "| Hits available or selected | First study | Extension |",
+        "| Method | Both starts | Earlier only | Later only | Neither | Changed |",
     ])
     compare("Methods columns", headers(window), [
         "| Play | Original | Search | Recount | Misses | Both | Search only | Recount only | Neither | Strict |",
@@ -636,6 +645,120 @@ def check_timing(note):
     return errors
 
 
+def check_revision(paper, methods, timing, shared, engines, links, weights):
+    """Check the selected cohorts, paired margins and both figure inputs."""
+    errors = []
+
+    def compare(label, actual, expected):
+        if actual != expected:
+            errors.append((label, f"got {actual}, expected {expected}"))
+
+    def require(article, *claims):
+        for claim in claims:
+            if claim not in article:
+                errors.append(("Revision", f"missing {claim!r}"))
+
+    def rows(name):
+        with (DOCS / f"research/2026-12-27-{name}.csv").open(newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def totals(group, fields):
+        return [sum(int(row[field]) for row in group) for field in fields.split()]
+
+    compare("Version changes",
+            [row[5:7] for row in table(source_path("window-repeat").read_text(), "Population")[:2]],
+            [["48 to 49", "33 to 33"], ["366 to 365", "272 to 271"]])
+    require(paper, "**563 to 562**", "**48 to 49 of 96**", "**366 to 365 of 691**",
+            "allowing losses still gave 94", "exactly the frozen set on 33")
+    require(methods, "49 of 96 [40.5%, 61.3%]", "365 of 691 [47.0%, 58.7%]",
+            "271 instead of 272", "Recount alone five and neither 138")
+
+    pairs = [r for r in rows("placement-stability") if r["cell"] == "all"]
+    compare("Paired policies", [r["policy"] for r in pairs], ["default", "search", "recount"])
+    paired = []
+    for label, row in zip(["Original", "Search", "Recount"], pairs):
+        counts = totals([row], "twice early_only late_only neither once")
+        compare(label, [sum(counts[:4]), sum(counts[1:3])], [2808, counts[-1]])
+        paired.append([label, *[f"{n:,}" for n in counts]])
+    compare("Both starts", table(paper, "Method"), paired)
+    changes = table(source_path("paired-starts").read_text(), "Change")[4:8]
+    compare("Double misses to both", changes[0][-1], "0")
+    complete = int(changes[1][-1]) + int(changes[2][-1])
+    reached = int(changes[0][3]) + int(changes[0][4])
+    require(paper, f"**{complete + reached} extra credits** from Recount, **{complete}**",
+            f"other **{reached}** reached")
+
+    first = [r for r in rows("first-windows") if r["rule"] == "shifted"]
+    for phase in ["0", "64"]:
+        for cohort in ["prior", "new"]:
+            cell = [r for r in first if r["phase"] == phase and r["errors"] == cohort]
+            compare("First-window roles", [r["role"] for r in cell], ["error", "source"])
+            compare("No equal counts", int(cell[0]["max_n"]) < int(cell[1]["min_n"]), True)
+    cases = [r for r in first if r["role"] == "error"]
+    controls = [r for r in first if r["role"] == "source"]
+    compare("First-window limits", [max(int(r["max_n"]) for r in cases),
+            max(int(r["max_frames"]) for r in cases), min(int(r["min_n"]) for r in controls),
+            min(int(r["min_frames"]) for r in controls)], [4, 2, 17, 11])
+    windows = {(r["cohort"], r["unit"]): r for r in rows("window-diversity")}
+    for cohort, count, single, hits, frames in [
+        ("complete", complete, 2, 28, 13), ("reach", reached, 1, 6, 5)
+    ]:
+        row = windows[f"music/shifted/{cohort}", "weak"]
+        compare(cohort, totals([row], "n one_frame median_n median_frames"), [count, single, hits, frames])
+    for arm in ["present", "missing"]:
+        row = windows[f"shifted/64/{arm}/error/new", "first"]
+        compare("New errors", totals([row], "n one_frame"), [9, 6])
+    compare("Dropped windows", int(windows["music/shifted/ordinary", "all_windows"]["one_frame"]), 30)
+    compare("Lost files", int(windows["music/shifted/lost", "first"]["n"]), 7)
+    require(shared, "No controls matched on hit count", "at least 17 hits in at least 11 frames",
+            "30 winning windows", "20 that failed", "13 times", "Seven correct answers disappeared",
+            "three of the nine survived", "28 hits from 13 frames", "six hits and five frames")
+
+    clean, wrong = [table(source_path(name).read_text(), "Rule")[0] for name in ("1281", "1282")]
+    compare("Report selections", (clean[:2], wrong[:2]), (["Shifted", "0"], ["Shifted", "0"]))
+    compare("Omission", wrong[5:7], wrong[7:9])
+    compare("Placements", links["placements"], 288 * 2)
+    for field, cell in [("clean", clean[4]), ("wrong", wrong[5]), ("affected", wrong[6])]:
+        compare(field, [links[key][field] for key in ("ordinary", "compatible")],
+                [int(n) for n in cell.split(" → ")])
+    require(timing, "45 answers became clean and one stopped being clean", "425 to 469",
+            "43 to 50, affecting 46 reports instead of 39", "same seven appeared")
+
+    counts = [r for r in rows("engine-counts") if r["setting"] == "B4-joint"]
+    compare("Thresholds", {(r["H"], r["k"], r["original_risk"]) for r in counts},
+            {("75", "-55", "within")})
+    rest = [r for r in counts if r["group"] == "rest"]
+    interruptions = [r for r in counts if r["group"] in ("fixed", "drawn")]
+    speed = [r for r in rest if r["condition"] == "pitch-ride-2pct"]
+    compare("Conditions", [len(rest), len(interruptions), len(speed)], [12, 6, 1])
+    for key, group, wins in [("interrupted", interruptions, [238, 0]),
+                             ("other", rest, [88, 116]), ("speed", speed, [0, 54])]:
+        compare(key, totals(group, "queries pair triplet pair_only triplet_only"),
+                [*(weights[key][field] for field in ("queries", "pair", "triplet")), *wins])
+    scenarios = {r["scenario"]: r for r in rows("engine-weights") if r["setting"] == "B4-joint"}
+
+    def gap(group):
+        total, pair, triplet = totals(group, "queries pair triplet")
+        return Fraction(triplet - pair, total)
+
+    for name, group in [("observed", rest), ("omit pitch-ride-2pct", [r for r in rest if r not in speed])]:
+        row = scenarios[name]
+        a, b = gap(group), gap(interruptions)
+        x = Fraction(536, 2200)
+        compare(name, [str(a), str(b), str((1-x)*a+x*b), str(a/(a-b)) if a > 0 else ""],
+                [row[key] for key in ("rest_gap", "interrupted_gap", "at_536_of_2200", "tie")])
+        if name != "observed":
+            compare("Remaining frequencies", str(gap(group + interruptions)), row["after_deletion"])
+    require(engines, "**238** of the 536", "pairs alone answered 88 and triplets alone 116",
+            "**67/1835**", "24.36%", "+1.68 points", "−9.55", "−44.40",
+            "pairs lead by 26 on 1,526", "536 of 2,062")
+    for name, render, data in [("search-links", comparisons.links, links),
+                               ("engine-weights", comparisons.weights, weights)]:
+        if (HERE / f"figures/{name}.svg").read_text() != render(data):
+            errors.append((name, "redraw the Markdown figure"))
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle-check")
@@ -687,6 +810,11 @@ def main():
     missing.extend(check_placement((HERE / "shared-passages.md").read_text(),
                                    json.loads((HERE / "figures/cue-placement.json").read_text())))
     missing.extend(check_timing((HERE / "search-timing.md").read_text()))
+    missing.extend(check_revision(
+        *[(HERE / name).read_text() for name in
+          ("draft.md", "methods.md", "search-timing.md", "shared-passages.md", "engines.md")],
+        *[json.loads((HERE / f"figures/{name}.json").read_text())
+          for name in ("search-links", "engine-weights")]))
     for where, what in missing:
         print(f"MISSING  {what}  [{where!r}]")
     if args.list:

@@ -169,8 +169,8 @@ statistics wait for D7.
   pairs it [left three new synthetic errors](experiments/1307-frame-errors.md).
   Stop both variants. The [v2 support audit](research/2026-12-27-window-diversity.md)
   found no comparable first windows at equal hit counts. Three of
-  660 extra music credits depended on one frame. Use these limits
-  when revising the shared passage and timing articles.
+  660 extra music credits depended on one frame. The [note](publication/paper/shared-passages.md)
+  distinguishes lost windows, failed grids and missing files.
   The first pass [misassigned pairs](experiments/1311-anchor-order.md)
   when peaks in one frame straddled a boundary. Direct assignment changed
   [music intervals](experiments/1316-anchor-intervals.md) but no confident
@@ -267,7 +267,7 @@ statistics wait for D7.
   the proposed times and two misses by ear (0871–0874). Before final tests
   resolve missing files, independent annotation, roles and registration
   (0820–0822). For ablation test block 3 and a large absent arm. The
-  set-aside and masking need separate material (0893). The [sixth draft](publication/paper/draft.md)
+  set-aside and masking need separate material (0893). The [seventh draft](publication/paper/draft.md)
   and [methods](publication/paper/methods.md) include the
   [paired audit](research/2026-12-26-window-statistics.md) and
   [blend diagnosis](research/2026-12-26-blend-diagnosis.md).
@@ -280,14 +280,14 @@ statistics wait for D7.
   curves pending complete candidate and partner evidence (1162).
   At fixed primary settings the [30 s ranking](research/2026-12-27-engine-weights.md)
   changes at 3.65% interruptions with the observed mix inside each
-  group (1381). Show the dependence on speed changes in the next draft.
+  group (1381). Removing one speed-change condition eliminates the reversal.
   The [offline recipe](publication/unmixdb-window-test.md) covers the
   original and extended repeats (1062, sessions 186–187) and the
   [corrected matcher](research/2026-12-27-window-repeat.md).
   Keep both references. On [2,808 paired blends](research/2026-12-27-placement-stability.md)
   the answer changed on 690 blends under Default, 71 under Search
-  and 128 under Recount. Use both-start credit alongside disagreement
-  in the next draft. Repeat the
+  and 128 under Recount. [Table 3](publication/paper/draft.md#what-if-the-dj-starts-the-same-blend-five-seconds-later)
+  gives both successes and double misses. Repeat the
   [fixture checks](evaluation.md#a-first-check) and the study on the
   proposed distribution before release.
   Seek independent shared passages, real short plays timed by ear and

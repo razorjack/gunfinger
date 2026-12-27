@@ -68,7 +68,7 @@ What the checks cover:
   in both colour modes for errors and sideways scroll. The home page must show
   the command and the full text of `fig4-mix/tracklist.txt` before
   the timeline, with long lines wrapping at phone widths. The test
-  checks that the two main paper tables, both shared-passage tables and the
+  checks that the first two paper tables, both shared-passage tables and the
   timing example fit without scrolling. For a numbered table keep its
   caption (for example `**Table 1.**`) immediately above the table and
   leave the text label column unaligned. The renderer links the caption
@@ -139,6 +139,23 @@ numbered Markdown table. Its row headers say which lines would link.
 `would-link` and `cannot-link` spans. Keep the labels and counts useful
 without CSS or scripts. The [audit](publication/paper/check.md#12-session-205-search-timing)
 gives the arithmetic and the test for the two different comparisons.
+
+## Research comparisons
+
+The timing article also uses [SearchLinks](../website/src/figures/SearchLinks.svelte)
+to compare the illustration with measured outcomes. [EngineWeights](../website/src/figures/EngineWeights.svelte)
+reweights historical counts. The [claim map](publication/paper/claims.md)
+identifies their sources. Keep only the attributed totals in the two
+[figure inputs](publication/paper/figures/). Regenerate the Markdown SVGs
+with `python3 -B docs/publication/paper/figures/comparisons.py` and run
+the [aggregate checks](publication/paper/check.md#13-session-217-two-comparisons).
+The site renders both figures from the totals even without scripts.
+
+After building, run `PAGES=0 FIGURES=research npm run screenshots -- /path/to/directory`
+from `website/`. The [figure tests](../website/tests/research.ts)
+check both interactive themes and the script-free fallback at 320,
+390 and 1280 px. At narrow widths Table 3 of the main paper scrolls
+horizontally inside its labelled region. The first column stays visible.
 
 ## Figures of "How it works"
 

@@ -92,6 +92,32 @@ On a separate 288 cues we could substitute either relative and reproduce every s
 
 <!-- src: 1151, passage-results -->
 
+## How many frames support a window?
+
+Several hits can start at the same peak, and several peaks can come from one frame. In the [search timing test](/research/search-timing/#what-if-we-keep-a-pair-that-links) <span class="draft-mark">Draft</span> we tried keeping a pair of lines that could link. With the source indexed, shifted added seven wrong files at the original starts and nine after another 64 samples. We checked two ways to remove weak evidence on the historical v2 fits.
+
+First we used the known boundary of the copy. Removing anchors whose analysis frames crossed that boundary and choosing the winning groups again removed all seven new errors at the original starts. None needed the exact four-hit pattern in the earlier example. Two older errors survived and two correct source calls fell below 240 hits. We wouldn’t know the boundary in a new mix.
+
+<!-- src: 1282, 1291, 1293, 1294, diversity -->
+
+Next we discarded every winning group supported by just one anchor frame, **without replacing it**. At the original starts all seven additions disappeared. At the later starts three of the nine survived. Each used three hits from three anchors in two frames. All three came from one family. They named an unplayed file alongside the source and substituted it when we omitted the source.
+
+To compare like windows, we took cues with the unique passage first and files with just one passing grid of three windows. We compared the first window on wrong calls with that on correct source calls at the same phase and selection. Under shifted the errors had 3–4 hits in one or two frames. Correct calls had at least 17 hits in at least 11 frames. **No controls matched on hit count.** We can’t tell whether counting frames adds information once we know the number of hits.
+
+<!-- src: 1307, 1372, diversity -->
+
+### What did the same check cost on music?
+
+On the 5,616 UnmixDB blends, 30 winning windows on passing shifted-rule grids used one frame. After we dropped those windows, ten grids still passed. Of the 20 that failed, another grid saved the file 13 times. **Seven correct answers disappeared** on five targets. Each lost the first of three windows, leaving 323–486 hits in the other two. The default alone lost ten correct answers. There were no wrong names here for the check to remove.
+
+Restoring compatible lines as well gained eight clean answers under shifted but still lost those seven. We required at least 12 gains and no losses. Neither change entered Gunfinger.
+
+<!-- src: 1300, 1303, 1304, 1373 -->
+
+We also looked back at the 660 extra credits from counting on both grids. The weakest window had a median of 28 hits from 13 frames on the 611 plays that completed a pair of starts. On the 49 that first reached a blend the medians were six hits and five frames. Just two completions and one first credit depended on a single frame. These counts describe v2. The corrected search kept all 660 credits but changed first-search lists on 25 of them. We haven’t measured frame support there or established a way to distinguish versions on real mixes.
+
+<!-- src: 1373, diversity, paired-starts -->
+
 ## What listening changed
 
 On music, two files can be copies of one recording. A different recording can still give the right title under our evaluation rules. A remix can be the wrong version, and two different tunes can share a sample. An artist or title in common is only a clue.

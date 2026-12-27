@@ -1,4 +1,4 @@
-<!-- Sixth website draft. Sources follow each group. See claims.md and check.md. -->
+<!-- Seventh website draft. Sources follow each group. See claims.md and check.md. -->
 
 # Can a five-second shift recover short plays without searching again?
 
@@ -9,7 +9,7 @@ A record plays from second 2 to second 17 of a DJ mix. Gunfinger might match hun
 
 We tested a change to the **confidence decision**. We kept the file, the estimated speed, the position in the file and the list of matching fingerprints from the first search. Then we moved the windows five seconds and decided again which matches counted. How often would that give us the same extra plays as running the whole search a second time?
 
-On 702 generated plays, the recount recovered **94 of the 96 gains** from searching again. It missed two and found six others. On 5,616 more plays of the same 117 recordings it recovered **631 of 691**, missing 60 and finding 29 others. In the extension, with long fades on a 15-second play, each method found just **19 of 936**.
+On 702 generated plays with the original matcher (v2), the recount recovered **94 of the 96 gains** from searching again. It missed two and found six others. On 5,616 more plays of the same 117 recordings it recovered **631 of 691**, missing 60 and finding 29 others. In the extension, with long fades on a 15-second play, each method found just **19 of 936**.
 
 <!-- src: 1011, 1081, 1101, 1111 -->
 
@@ -81,6 +81,34 @@ In the extension, 619 plays passed using only earlier winners, with no substitut
 
 <!-- src: 1031, 1071, 1081, 1101, paired -->
 
+## What changed when we corrected the search?
+
+The first search assigns each fingerprint pair to a window by the time of its first peak. Refining those times can put two peaks out of order. Once the old search advanced to the next window, it could put an earlier peak’s pair there too. Gunfinger now assigns each pair by its own time. This correction (matcher v3) can change a fit before either count begins.
+
+We repeated both studies. On one 15 s fade the shifted count went from **60, 346 and 3** hits in three windows to **68 and 419** in two. More hits, but one window too few. Recount fell from **563 to 562**. It still recovered 94 of Search’s 96 gains, with five other plays instead of six. In the extension, all three methods kept the same credits.
+
+Strict retention moved from **48 to 49 of 96** and from **366 to 365 of 691**. On the first study, allowing losses still gave 94 and the unrestricted recount still picked exactly the frozen set on 33. The extension’s retention test remains unresolved. Tables 1 and 2 and the placement plot describe the original runs.
+
+<!-- src: window-repeat, 1351, 1352, 1353 -->
+
+## What if the DJ starts the same blend five seconds later?
+
+Moving the music changes what the search hears in each frame. We paired the two starts of each extension blend after scoring. At each start we used the original search as our baseline. Search accepts a match from that search or a fresh one on the shifted grid. Recount checks both grids on the first fits. Either way, we start from scratch when the music moves.
+
+**Table 3.** Each row divides the same 2,808 blends by where we found the right file. “Changed” adds the two middle columns. Every change was between the right file alone and a blank. Both matcher versions agree.
+
+| Method | Both starts | Earlier only | Later only | Neither | Changed |
+|---|---:|---:|---:|---:|---:|
+| Original | 856 | 394 | 296 | 1,262 | 690 |
+| Search | 1,511 | 37 | 34 | 1,226 | 71 |
+| Recount | 1,467 | 66 | 62 | 1,213 | 128 |
+
+Of **660 extra credits** from Recount, **611** filled the missing start of a blend we already found once. The other **49** reached a blend we had missed twice. None of those blends gained both starts. Compared with Search, Recount reached 13 more blends at least once but 44 fewer twice.
+
+Agreement can also mean two misses. Take the 234 shortest blends with a long fade and louder surrounding music. Each method using both grids missed **232** at both starts. The 117 targets and 24 surrounding tracks recur throughout. These counts describe one delay on those recordings.
+
+<!-- src: paired-starts, 1361 -->
+
 ## When moving the windows does little
 
 With seven seconds fading in and seven fading out, a 15 s play has one second at full level. Across both levels of the surrounding track the original rule found 10 of 936 plays. Search and Recount found 19 each, **20 between them**. Only nine gains entered the retention calculation for this group.
@@ -97,7 +125,7 @@ The last two changes start from different signals. Many of the same plays passed
 
 ## Where the play starts
 
-On the original 702 plays we could also ask a question the detector can’t ask. Given the right file and interval, could we find *some* placement that works for each miss? On the first search’s hits inside the play, **165 of 239 misses** passed somewhere. That includes all 102 plays recovered by either fixed method and 63 neither recovered. Choosing a different shift for every known miss would overstate what a fixed shift can do.
+On the original 702 plays with v2 we could also ask a question the detector can’t ask. Given the right file and interval, could we find *some* placement that works for each miss? On the first search’s hits inside the play, **165 of 239 misses** passed somewhere. That includes all 102 plays recovered by either fixed method and 63 neither recovered. Choosing a different shift for every known miss would overstate what a fixed shift can do.
 
 In a separate private collection, we planned the paired test before searching. On 5,600 generated plays from 400 recordings, Recount kept 469 of 476 gains, lost seven and added ten. Here we credited the recording anywhere in the query. The figure compares both collections with cuts and three-second fades. Pooling, called “overlapping-window” in the figure, combines windows from both grids and counts each hit only once. The “shifted decision” is Recount.
 
@@ -143,7 +171,7 @@ Gunfinger offers the recount with `identify --window-rule shifted`. It keeps the
 
 ## How to check the results
 
-The [offline recipe](/material/unmixdb-window-test/) covers the original study and the extension. It excludes the shared-passage tests and listening audit. It needs the local archives and a compatible checkout. We repeated both on the same recordings. The private evidence remains withheld. See the [methods and additional results](/research/window-study-methods/) <span class="draft-mark">Draft</span> for scoring, uncertainty, related work and the limits of that repeat.
+The [offline recipe](/material/unmixdb-window-test/) covers the original study and the extension. Choose the [matcher version](/material/unmixdb-window-test/#which-matcher-produced-the-numbers) before running it. The recipe excludes the later analysis of paired starts, shared-passage tests and listening audit. It needs the local archives and a compatible checkout. We repeated both on the same recordings. The private evidence remains withheld. See the [methods and additional results](/research/window-study-methods/) <span class="draft-mark">Draft</span> for scoring, uncertainty, related work and the limits of that repeat.
 
 <!-- src: 1062, 1101 -->
 

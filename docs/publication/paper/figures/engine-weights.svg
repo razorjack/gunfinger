@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img">
+<title>B4 joint · triplet minus pair recall (percentage points)</title>
+<rect width="640" height="300" fill="#fffdf8"/>
+<g font-family="sans-serif" font-size="17" fill="#1a1b19">
+<text x="24" y="32" font-weight="bold">B4 joint · triplet minus pair recall (percentage points)</text>
+<g transform="translate(65 100)">
+<path d="M0 0 H225" stroke="#1a1b19"/><text x="-24" y="6">0</text>
+<path d="M0 -5.385 L225 142.090" stroke="#b53609" stroke-width="3"/>
+<path d="M54.818 -50 V147" stroke="#535650" stroke-dasharray="4 3"/>
+<text x="60.82" y="133">Observed 24.36%</text>
+<text y="165">0%</text><text x="225" y="165" text-anchor="end">100%</text>
+</g>
+<g transform="translate(370 100)">
+<path d="M0 0 H225" stroke="#1a1b19"/><text x="-24" y="6">0</text>
+<path d="M0 -43.750 L225 76.073" stroke="#b53609" stroke-width="3"/>
+<path d="M82.153 -50 V147" stroke="#535650" stroke-dasharray="4 3"/>
+<text x="88.15" y="133">Tie 3.65%</text>
+<text y="165">0%</text><text x="225" y="165" text-anchor="end">10%</text>
+</g>
+<text x="12" y="234">−40</text><text x="328" y="234">−5</text>
+<text x="320" y="291" text-anchor="middle">Interrupted share of 30 s queries · detail at right</text>
+</g>
+</svg>

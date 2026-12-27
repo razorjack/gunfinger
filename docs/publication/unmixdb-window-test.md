@@ -11,7 +11,7 @@ The [kit](/material/#kit) runs a separate 40 checks on the original scores.
 
 ## Which matcher produced the numbers?
 
-The draft and kit use `lines-chains-v2`. To repeat those results
+The original study tables and kit use `lines-chains-v2`. To repeat those results
 use the original sources at local revision `fdc117ce` and the same
 commands below. For the corrected first-pass window assignment use
 `35ba5311` or a checkout with the same `lines-chains-v3` recipe.
@@ -30,6 +30,8 @@ change a fitted alignment and which hits pass on recount.
 | Recount on 702 plays | 563 | 562 |
 | Both / search only / recount only / neither on 239 misses | 94 / 2 / 6 / 137 | 94 / 2 / 5 / 138 |
 | Strict retention on 96 rescues | 48 | 49 |
+| Frozen hits suffice with losses on those 96 | 94 | 94 |
+| Unrestricted selection equals the frozen set on those 96 | 33 | 33 |
 | Strict retention on 691 extension rescues | 366 | 365 |
 | Unrestricted selection equals the frozen set on those 691 | 272 | 271 |
 
@@ -164,8 +166,8 @@ with eight jobs on a fresh reduced checkout from `35ba5311`.
 The v3 command checks the resulting `statistics.json` against SHA-256
 `c7d034ff4b3f1597fcc085c9dda42233a2515ced1e248d6f6227da836dca28c4`.
 The complete distribution still needs verification. Neither command
-runs the separate tests of
-borderline matches, the causes of blend failures or the two engines.
+runs the later audits of paired starts or frame support, or the separate
+tests of borderline matches, the causes of blend failures or the two engines.
 
 ## Manual route
 

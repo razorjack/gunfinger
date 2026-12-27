@@ -21,7 +21,7 @@ interface ArticleEntry {
   contents: boolean;
   /** Required while the status is "draft": what the draft marks on the page say. */
   draft?: {
-    /** Which draft this is, for example "Sixth draft". */
+    /** Which draft this is, for example "Seventh draft". */
     version: string;
     /** What is still weak, one sentence each. */
     weak: string[];
@@ -33,13 +33,13 @@ const entries: ArticleEntry[] = [
     slug: "short-plays-and-window-placement",
     kind: "paper",
     status: "draft",
-    date: "2026-12-26",
+    date: "2026-12-27",
     summary:
-      "A five-second recount recovered 94 of 96 gains from searching again, then 631 of 691 on new mixes of the same recordings. We trace which hits counted and why short blends still failed.",
+      "A five-second recount recovered 94 of 96 gains from searching again, then 631 of 691 on new mixes of the same recordings. See how often both starts of the same blend passed.",
     source: "docs/publication/paper/draft.md",
     contents: true,
     draft: {
-      version: "Sixth draft",
+      version: "Seventh draft",
       weak: [
         "We measured the gain on generated plays. Its size in real mixes is unknown.",
         "The music in the shared-passage panels came from families already used for calibration.",
@@ -51,9 +51,9 @@ const entries: ArticleEntry[] = [
     slug: "comparing-fingerprints",
     kind: "paper",
     status: "draft",
-    date: "2026-12-26",
+    date: "2026-12-27",
     summary:
-      "On one set of 30-second excerpts, triplets found more music at the usual thresholds. We show how the comparison changes with the error limits and the mix of conditions.",
+      "On one set of 30-second excerpts, triplets found more music at the usual thresholds. Change the share of interruptions to see when the ranking reverses at the historical thresholds.",
     source: "docs/publication/paper/engines.md",
     contents: true,
     draft: {
@@ -68,13 +68,13 @@ const entries: ArticleEntry[] = [
     slug: "findings",
     kind: "notes",
     status: "draft",
-    date: "2026-12-26",
+    date: "2026-12-27",
     summary:
       "Why can a track with hundreds of matching hits be missing from the list? Move the windows, follow the count and try the test on public recordings.",
     source: "docs/publication/findings.md",
     contents: false,
     draft: {
-      version: "Written from the paper’s sixth draft",
+      version: "Written from the paper’s seventh draft",
       weak: [
         "We generated the short plays. Testing a DJ’s own cuts needs start and end times measured independently.",
         "We don’t know how often shared samples cause a wrong name in practice.",
@@ -85,7 +85,7 @@ const entries: ArticleEntry[] = [
     slug: "shared-passages",
     kind: "notes",
     status: "draft",
-    date: "2026-12-26",
+    date: "2026-12-27",
     summary:
       "Move two seconds of silence from after a cue to before it. See why the tracklist can gain or lose an unplayed file while keeping the right one.",
     source: "docs/publication/paper/shared-passages.md",
@@ -102,9 +102,9 @@ const entries: ArticleEntry[] = [
     slug: "search-timing",
     kind: "notes",
     status: "draft",
-    date: "2026-12-26",
+    date: "2026-12-27",
     summary:
-      "Start the same cue one window later and the record can disappear. See how two stronger matches can disagree on speed.",
+      "Start the same cue one window later and the record can disappear. Try keeping a weaker match and see how often an unplayed file gained a place on the list.",
     source: "docs/publication/paper/search-timing.md",
     contents: true,
     draft: {
@@ -118,13 +118,13 @@ const entries: ArticleEntry[] = [
     slug: "window-study-methods",
     kind: "notes",
     status: "draft",
-    date: "2026-12-26",
+    date: "2026-12-27",
     summary:
-      "Follow a match from peaks to a confidence decision. Check the paired counts, uncertainty, blend controls and errors on shared passages.",
+      "Follow a match from peaks to a confidence decision. Compare the original and corrected searches, paired starts and uncertainty.",
     source: "docs/publication/paper/methods.md",
     contents: true,
     draft: {
-      version: "Supplement to the sixth draft",
+      version: "Supplement to the seventh draft",
       weak: [
         "Both public studies use the same recordings. Each target appears in several queries.",
         "The public recipe needs a compatible checkout. The private evidence remains withheld.",

@@ -1,0 +1,6 @@
+{
+  "source": "1272 illustration, 1281 and 1282 shifted at phase zero with source present",
+  "placements": 576,
+  "ordinary": { "clean": 425, "affected": 39, "wrong": 43 },
+  "compatible": { "clean": 469, "affected": 46, "wrong": 50 }
+}
