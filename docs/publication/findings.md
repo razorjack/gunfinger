@@ -1,4 +1,4 @@
-<!-- Sixth draft. The source comments refer to the experiments and research notes mapped in paper/claims.md. -->
+<!-- Seventh draft. The source comments refer to the experiments and research notes mapped in paper/claims.md. -->
 
 # Why a short play can miss the tracklist
 
@@ -13,7 +13,7 @@ Try counting in tens. If the record comes in at second 2 and leaves at second 17
 
 We made [702 short plays from public recordings](/material/unmixdb-window-test/). We inserted a track between passages of another, sometimes cutting straight in and sometimes fading over three seconds. Each of 117 tracks played for 15, 20 and 25 seconds both ways, slowed by 3%. We knew the start and end of every play, even the ones the search missed.
 
-Gunfinger found 463 and missed 239. We moved every window by five seconds and searched again, letting Gunfinger estimate the speed and position of each record afresh. That recovered 96 misses.
+The original matcher (v2) found 463 and missed 239. We moved every window by five seconds and searched again, letting Gunfinger estimate the speed and position of each record afresh. That recovered 96 misses.
 
 Then we went back to the first search. We kept the possible matches and picked the best timing group again inside each new window. **That recovered 94 of the same 96 plays, plus six others.** Two 15-second plays with crossfades passed only with the second search. Counting the original successes, searching twice found 559 plays and the recount found 563.
 
@@ -31,7 +31,7 @@ A hit means a pair of peaks in the mix has the same fingerprint as a pair in a r
 
 We checked the public rescues again using only hits timed inside the play. Choosing the groups afresh still recovered 94 of 96. Then we kept just the entries that had counted inside the play originally. If every one had to survive, only 48 of 96 passed. We later allowed hits to drop out without letting any new ones in. Another 46 plays earned credit, bringing the total to 94 of 96. The unrestricted recount picked exactly the original in-play hits on just 33 of those 94 plays.
 
-The first test of placement was planned before the searches. We paired the rescues and traced individual hits afterwards. Repeating the recipe gave the same results on the same music. Trials with the target left out of the index returned no confident file. There were few chances here to mistake one version for another.
+The first test of placement was planned before the searches. We paired the rescues and traced individual hits afterwards. Repeating the v2 recipe gave the same results on the same music. Trials with the target left out of the index returned no confident file. There were few chances here to mistake one version for another.
 
 <!-- src: 0850, 0851, 1011, 1021, 1030, 1031, 1071, fixed-hits -->
 
@@ -44,6 +44,14 @@ Earlier winners inside the play could still supply enough hits on 619 of those 6
 Now give a 15-second play seven seconds to fade in and seven to fade out. That leaves only one second at full level. Each method found **19 of 936** plays. Between them they found **20**. On the 916 misses, removing the other music during the play let the two searches find 224. Starting with the faded track alone and removing the fades raised the count from 222 to 568. The two changes start from different sounds and can help the same play.
 
 <!-- src: 1080, 1081, 1101, 1111, blends -->
+
+## Did we find more music or the same music more often?
+
+The extension put each blend at two starts five seconds apart. Of 660 extra answers from the recount, 611 filled in a missing start. Only 49 reached a blend we missed at both starts. The [paired results](/research/short-plays-and-window-placement/#table-3) <span class="draft-mark">Draft</span> also count the 1,213 blends the recount missed twice.
+
+We’ve since corrected how the search assigns peak pairs near a window boundary. With that change (v3) the recount found 562 instead of 563 in the first study. All 94 shared gains still passed with losses allowed. Keeping every earlier winner worked on 49 instead of 48. The recount still selected exactly those earlier hits on 33. The extension kept the same answers even though strict retention fell from 366 to 365.
+
+<!-- src: paired-starts, window-repeat -->
 
 ## Would two windows do?
 
@@ -79,7 +87,7 @@ Imagine a DJ plays a tune and the list gives you both the original and a remix. 
 
 ## What you can check
 
-The [recipe](/material/unmixdb-window-test/) takes you from the public audio through the search, then shows how to pair the recoveries and check which hits suffice. The original command ran 34 checks. The [extended command](/material/unmixdb-window-test/#repeat-both-studies-offline) repeats both studies offline. Both need a compatible checkout, which we still have to verify for distribution. The separate [offline check](/material/#kit) repeats 40 comparisons on saved evidence. The three data files are withheld, so you need a checkout to rebuild them. The private counts depend on evidence we haven’t released. Even without names, the timing of hits could identify a recording.
+The [recipe](/material/unmixdb-window-test/) takes you from the public audio through the search, then shows how to pair the recoveries and check which hits suffice. The original command ran 34 checks. The [extended command](/material/unmixdb-window-test/#repeat-both-studies-offline) repeats both studies offline. Both need a compatible checkout, which we still have to verify for distribution. Choose the [matcher version](/material/unmixdb-window-test/#which-matcher-produced-the-numbers) first. The separate v2 [offline check](/material/#kit) repeats 40 comparisons on saved evidence. The three data files are withheld, so you need a checkout to rebuild them. The private counts depend on evidence we haven’t released. Even without names, the timing of hits could identify a recording.
 
 <!-- src: 0931, 0933, 0934, 1021, 1031, 1062, 1071 -->
 

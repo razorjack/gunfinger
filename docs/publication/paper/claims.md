@@ -1,5 +1,22 @@
 # Claims in the two website drafts
 
+## Seventh revision, 2026-12-27
+
+The sixth revision below still describes the original tables, plots
+and registered comparisons. Keep those results with the historical
+matcher. These additions use written results and aggregate tables only.
+
+| Article | Evidence and scope |
+|---|---|
+| [Window study](draft.md) and [methods](methods.md) | [1350–1354](../../research/2026-12-27-window-repeat.md) repeat the same designs after the adopted correction to anchor assignment. Preserve both failed checks and the separate versioned successes. Compare credits separately from fit evidence. Strict C requires A, B and every frozen winner. The independent loss-permitting replay and actual unrestricted selection answer different questions. The kit checks v2 only. |
+| Table 3 | [1360–1361](../../research/2026-12-27-placement-stability.md) pair the extension starts retrospectively. Each union accepts either complete grid decision. The three principal credit sets agree between versions. The individual shifted searches need not agree. Target resampling keeps contexts fixed. |
+| [Timing](search-timing.md), Figure 1 | [1272](../../experiments/1272-chain-winners.md) supplies the illustration. [1280](../../experiments/1280-compatible-speeds.md) restores missing endpoints only where no link survived. Use [1281](../../experiments/1281-compatible-results.md) for clean answers, [1282](../../experiments/1282-compatible-errors.md) for reports and wrong files and [1283](../../experiments/1283-compatible-chains.md) for the nested 28 misses. Source present, partial cues, shifted, phase zero. Retain the omission and second-phase qualifications. |
+| [Shared passages](shared-passages.md) | [1290](../../experiments/1290-splice-evidence.md) reselects runs without crossing anchors on fixed fits. [1300](../../experiments/1300-frame-support.md) deletes one-frame winning runs without replacement. [1370–1374](../../research/2026-12-27-window-diversity.md) compare first windows on one cue side and weakest windows on music. No matched first windows at equal counts. Never transfer v2 frame support to v3. |
+| [Engines](engines.md), Figure 1 | [1380–1381](../../research/2026-12-27-engine-weights.md) use the historical B4 joint setting and target-present 30 s test queries from 0803. Keep the 60-query continuous change when removing the 138-query speed change. The observed weights change on deletion. No new interval, calibration or estimate for live sets. |
+
+See the [checks and figure sources](check.md#13-session-217-two-comparisons).
+Release and distribution still require the checks in the sixth revision.
+
 ## Sixth revision, 2026-12-26
 
 This map supersedes the fifth revision for the [article](draft.md),

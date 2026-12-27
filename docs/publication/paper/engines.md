@@ -117,6 +117,25 @@ The pooled result depends on how often we generated each condition. Removing the
 
 <!-- src: 0802, 0803 -->
 
+### How much weight would change the result?
+
+At the historical primary setting (B4 joint, H = 75 and *k* = −55), pairs alone answered **238** of the 536 interrupted queries. Triplets alone answered **none**. On the other 1,664 queries, pairs alone answered 88 and triplets alone 116. That leaves triplets ahead by 28 outside the interruptions.
+
+Give interruptions a fraction *x* of the weight. Keep the original proportions of recipes within each group. The triplet advantage in percentage points is `100 × [(1 − x) × 28/1664 − x × 238/536]`. It reaches zero at **67/1835**, about **3.65%**. The observed share was 536 of 2,200, or 24.36%.
+
+![Triplets lead only below 3.65% interruptions at the original mix within each group.](figures/engine-weights.svg)
+
+**Figure 1.** Reweighting the 30 s queries in Table 3. With all recipes included, at zero interruption weight the gap is +1.68 points, at the observed share −9.55 and with interruptions alone −44.40. We calculate each difference before rounding. Positive values favour triplets. The original interval applies only to the original comparison.
+
+<!-- src: weights, 1381 -->
+
+One condition accounts for more than the entire lead outside interruptions. On 138 queries with a speed change, triplets alone found 54 and pairs alone found none. Drop those queries as well as interruptions and **pairs lead by 26 on 1,526**. Restore the interruptions alone and their observed share becomes 536 of 2,062. Pairs now lead at every weight. The separate condition with speed changing throughout stays in both calculations.
+
+This retrospective calculation keeps both thresholds fixed. It excludes the two comparisons that failed the other-error tolerances. The 307 recordings recur unevenly across conditions. Changing the weights also changes which recordings count most. The crossing estimates neither how often a record jumps nor which engine meets an error budget on another collection. That would need error counts and hours by condition across all lengths, including absent targets, and fresh calibration for a changed development mix.
+
+<!-- src: weights, 1381 -->
+<!-- derived: 2200-138 = 2062 -->
+
 ## What did the listener hear?
 
 For each engine and query we took the strongest candidate classed as wrong, even below the acceptance threshold. Across both engines we kept each unresolved file pair once, at its greatest strength relative to the engine’s usual threshold. We included development queries and queries excluded from the test. Of 4,284 pairs, 3,950 fell below a quarter of the threshold and had no chance of selection.

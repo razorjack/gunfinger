@@ -8,7 +8,7 @@ We found that Gunfinger could spot the right speed, then discard it in favour of
 
 ## What changed when we delayed the cue?
 
-We reused 24 families of pulsed tones from our [shared-passage test](/research/shared-passages/) <span class="draft-mark">Draft</span>. Each 15-second play, or *cue*, shared 12 seconds with two unplayed files. We kept the source in the library. We varied which end was shared and tried cuts, fades and blends starting at 2 or 6.992 seconds. That gave us **288 pairs**.
+We used the historical matcher (v2) throughout these tests. We reused 24 families of pulsed tones from our [shared-passage test](/research/shared-passages/) <span class="draft-mark">Draft</span>. Each 15-second play, or *cue*, shared 12 seconds with two unplayed files. We kept the source in the library. We varied which end was shared and tried cuts, fades and blends starting at 2 or 6.992 seconds. That gave us **288 pairs**.
 
 First we extended each 23-second recording to 33 seconds. Adding silence only at the end changed no reported segment. Then, within the 33-second recording, we moved ten seconds of silence from the end to the front. We searched both placements afresh with identical cue samples.
 
@@ -76,5 +76,26 @@ We repeated the 288 pairs with both starts eight milliseconds later, half a norm
 
 <!-- src: 1260, 1261, 1262, 1263, 1271 -->
 <!-- derived: 20+35 = 55 -->
+
+## What if we keep a pair that links?
+
+This time we left the lines at their own placements. For a file with no surviving link in a search block, we took the linkable pair with the most hits between them. We restored whichever ends were missing and kept the ordinary winners. Then we ran the rest of the search, including confidence and reporting.
+
+![The winners differ by 0.008. Restoring one normal line allows a link at 0.004.](figures/search-links.svg)
+
+**Figure 1.** The lines illustrate Table 1. Either winner can link to the normal line opposite it. The two alternatives tie at 21 hits. We show one. The counts below the lines come from the separate test on 576 synthetic placements with the source indexed, using shifted at the original starts.
+
+<!-- src: 1272, 1280, 1281, methods -->
+<!-- derived: 11+10 = 21 -->
+
+**Measured answers.** Count each of the 288 cues twice, once at each placement. A clean answer names the source alone. Of the 28 misses with a chain only at the opposite placement, all reached refinement, 27 gained the source and 22 became clean.
+
+Across all 576 placements, **45 answers became clean and one stopped being clean**. That took us from 425 to 469. But wrong names rose from 43 to 50, affecting 46 reports instead of 39. Six new wrong names appeared beside the source and one in its place. The same seven appeared when we left the source out. We required no new wrong names, so we rejected the change.
+
+<!-- src: 1280, 1281, 1282, 1283 -->
+
+Starting half a step later added nine wrong names under the same comparison. The [window evidence](/research/shared-passages/#how-many-frames-support-a-window) <span class="draft-mark">Draft</span> shows why requiring two frames still let three through. The [correction to window assignment](/research/window-study-methods/#repeating-the-studies-after-the-correction) <span class="draft-mark">Draft</span> changes where pairs count on the first pass. It doesn’t restore discarded lines.
+
+<!-- src: 1282, 1307, window-repeat -->
 
 These repeated synthetic cues tell us how a match can disappear. We don’t know how often that happens in DJ sets. The [offline recipe](/material/unmixdb-window-test/) covers the two UnmixDB window studies. It doesn’t run these timing tests.

@@ -69,6 +69,7 @@ Numbers can be missing and merges can arrive out of order.
 - [214](#session-214), 2026-12-27, paired blend starts, `s214-placement-stability`.
 - [215](#session-215), 2026-12-27, decisive windows, `s215-evidence-diversity`.
 - [216](#session-216), 2026-12-27, engine rankings by condition, `s216-engine-weighting`.
+- [217](#session-217), 2026-12-27, window studies and interactive comparisons, `s217-article-revision`.
 
 ## Session 161
 
@@ -682,3 +683,34 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
 - Integrated `90eb8052` locally after rerunning the 14 tests and the
   independent audit. Both tables matched byte for byte. For the article
   show which conditions stay in each group when moving the slider.
+
+## Session 217
+
+[Scope](brief-217.md), [checklist](session-217-checklist.md),
+[claims](publication/paper/claims.md) and [arithmetic](publication/paper/check.md#13-session-217-two-comparisons).
+
+- The [seventh draft](publication/paper/draft.md) keeps the original
+  endpoint, explains the v3 recount loss and pairs extension starts.
+  Agreement includes many double misses. Retention remains unresolved.
+- The [timing example](publication/paper/search-timing.md) restores
+  a link. The actual variant added clean answers and new wrong files.
+  The [frame audit](publication/paper/shared-passages.md) has no equal-hit
+  first-window controls. Correct music calls also needed sparse windows.
+- The [engine figure](publication/paper/engines.md) reweights 0803.
+  With the 138-query speed change removed there is no reversal.
+  The original calibration, labels and uncertainty still apply only
+  to the original comparisons.
+- No new searches, product changes or release. Check both versions
+  against any proposed source distribution. The original kit stays
+  withheld. See publication decisions 21–22. Decision 24 and the
+  priority of libgunfinger stand.
+- Primary `work/s217` retains S/job and S/site, logs, the local draft
+  build and figure screenshots. Use the checklist for replay. No new
+  registration, scored outputs or changes to the baselines.
+- Both independent reviews are complete. The research listing now
+  specifies fixed historical thresholds. Reweighting recall does not
+  repeat the original risk checks.
+- Integrated `7c435d9a` locally. Repeated the written-source checks
+  and eight checker tests. Verified the retained build and 42 captures
+  against the inventory and inspected both figures at phone widths.
+  The source checks do not rerun the studies.

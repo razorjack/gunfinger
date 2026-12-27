@@ -1,0 +1,6 @@
+{
+  "source": "0803 and 1381, historical B4 joint, present 30 s queries",
+  "interrupted": { "queries": 536, "pair": 357, "triplet": 119 },
+  "other": { "queries": 1664, "pair": 1468, "triplet": 1496 },
+  "speed": { "queries": 138, "pair": 84, "triplet": 138 }
+}

@@ -5,7 +5,7 @@
 **Priority.** About two thirds of the effort goes to sharing the research,
 one third to the product. [libgunfinger](roadmap.md#libgunfinger) comes
 first in product work. The interactive explanation comes first on the
-[website](website.md). The [sixth draft](publication/paper/draft.md) and
+[website](website.md). The [seventh draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The author approved the 702 UnmixDB results with exact timings.
@@ -441,3 +441,22 @@ The author approved [decision 24](decisions-queue.md#24-embedding-gunfinger).
 After the article revision, session 218 will test the proposed Rust
 interface with a small client. The first research application will ask
 whether new files identify previously missed passages in old mixes.
+
+## 2026-12-27, session 217, revising the research articles
+
+[Scope](brief-217.md) and [checks](session-217-checklist.md).
+The first review checked the plan against the aggregate results.
+Preserve the historical endpoints and distinguish the corrected repeat.
+The [seventh draft](publication/paper/draft.md) now reports both
+starts and double misses. The [timing](publication/paper/search-timing.md)
+and [engine](publication/paper/engines.md) figures separate the example
+from measured outcomes and show how the chosen weights affect recall.
+See the [audit](publication/paper/check.md#13-session-217-two-comparisons).
+Both reviews are complete. The research listing now distinguishes
+fixed thresholds from checking error rates. All 1,502 number checks
+and 27 site checks passed again. See the [handoff](session-notes.md#session-217)
+for the retained build and captures. Verify the proposed distribution
+separately before release.
+Integrated `7c435d9a` locally. Rechecked the paired totals, the
+crossover, both figures in the retained site and the draft markers.
+The release bundle still needs separate verification.

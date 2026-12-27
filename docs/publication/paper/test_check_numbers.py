@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from check_numbers import HERE, check_passages, check_placement, check_tables, check_timing, NOTES, SOURCE, source_path
+from check_numbers import HERE, check_revision, check_passages, check_placement, check_tables, check_timing, NOTES, SOURCE, source_path
 
 
 class Sources(unittest.TestCase):
@@ -106,6 +106,27 @@ class Tables(unittest.TestCase):
             with self.subTest(old=old):
                 self.assertIn(old, note)
                 self.assertTrue(check_timing(note.replace(old, new)))
+
+    def test_revision(self):
+        articles = [(HERE / name).read_text() for name in
+                    ("draft.md", "methods.md", "search-timing.md", "shared-passages.md", "engines.md")]
+        links, weights = [json.loads((HERE / f"figures/{name}.json").read_text())
+                          for name in ("search-links", "engine-weights")]
+        self.assertEqual(check_revision(*articles, links, weights), [])
+        for i, old, new in [(0, "394 | 296", "296 | 394"), (0, "48 to 49", "49 to 48"),
+                            (1, "271 instead of 272", "272 instead of 271"),
+                            (2, "43 to 50", "39 to 46"), (3, "20 that failed", "13 that failed"),
+                            (4, "−9.55", "+9.55")]:
+            changed = articles.copy()
+            changed[i] = changed[i].replace(old, new)
+            with self.subTest(old=old):
+                self.assertTrue(check_revision(*changed, links, weights))
+        for obj, key, field in [(links, "ordinary", "affected"), (links, "compatible", "clean"),
+                                (weights, "interrupted", "triplet"), (weights, "speed", "pair")]:
+            with self.subTest(key=key):
+                obj[key][field] += 1
+                self.assertTrue(check_revision(*articles, links, weights))
+                obj[key][field] -= 1
 
     def test_papers(self):
         self.assertEqual(check_tables(self.window, self.engines, self.methods), [])
