@@ -179,9 +179,11 @@ python3 -IB docs/publication/paper/check_results.py "--$matcher" "$run"
 
 With unpacked packages, skip both export commands and set `tool`
 to the trusted verifier. Keep build files outside the packages.
-For the fixture suite run `scripts/check-public.sh` from the current
-runner with the target directory set as above. The suite also needs
-Node 22.7 or later and the Rust components listed below.
+For the fixture suite use a separate verified copy of the current
+runner. The tests create files under `work/tests`, so allow writes
+there. Run `scripts/check-public.sh` from that copy with the target
+directory set as above. Use a fresh verified export for the study.
+The suite also needs Node 22.7 or later and the Rust components below.
 
 The runner records `sha256:` followed by its manifest digest in
 `control/versions.json` under `revision`. Compare it with the verifier's

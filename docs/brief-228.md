@@ -4,7 +4,8 @@ Branch `s228-release-rehearsal` starts at
 `ab21f06d623988c878e6eda185a9f25d304195b5`. Can readers select the
 right sources, repeat both window studies offline and check the paper
 and engine arithmetic without this repository? Keep 223's pins,
-allowlist and substitutions. Move the six paired-check files to the reader. Distinguish the three local revisions, content
+allowlist and substitutions. Move the six paired-check files to the reader.
+Distinguish the three local revisions, content
 digests, disposable Git fixtures and still unknown public references.
 
 Use only the three assigned development archives after digest checks,

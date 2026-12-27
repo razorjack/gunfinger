@@ -657,3 +657,6 @@ After independent review and 88 fixture tests,
 packages and comparisons. Check the original runner first.
 [1501](experiments/1501-reader-sources.md) removes internal article
 notes from the reader export. Repeat the checks with the new manifest.
+[1502](experiments/1502-package-map.md) records the verified source
+mapping. Both engine CSVs and the draft site checks passed. Verify
+the two window repeats against the historical pins.
