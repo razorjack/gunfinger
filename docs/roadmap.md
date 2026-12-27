@@ -247,6 +247,9 @@ statistics wait for D7.
   full-window delay can prevent a match before refinement (1262, 1271–73). The
   [engine comparison](publication/paper/engines.md) keeps the original
   curves pending complete candidate and partner evidence (1162).
+  At fixed primary settings the [30 s ranking](research/2026-12-27-engine-weights.md)
+  changes at 3.65% interruptions with the observed mix inside each
+  group (1381). Show the dependence on speed changes in the next draft.
   The [offline recipe](publication/unmixdb-window-test.md) covers the
   original and extended repeats (1062, sessions 186–187) and the
   [corrected matcher](research/2026-12-27-window-repeat.md).

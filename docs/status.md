@@ -412,3 +412,24 @@ for the evidence to use in the drafts.
 Integrated `c2ed30bd` locally. Both figure tables and both score
 files reproduced byte for byte. The two-frame check still loses
 correct music calls and leaves three new synthetic errors at +64.
+
+## 2026-12-27, session 216, interruptions and engine rankings
+
+[Scope](brief-216.md) and [checks](session-216-checklist.md).
+Check how the mix of conditions affects recall at the fixed 0803
+settings. Keep the original calibration and risk qualifications.
+The public copied-store fixture failed with a scratch path containing
+`..`. Repeat it with the canonical path. All 11 invented tests passed.
+The canonical path worked in isolation and across the public suite.
+[1380](experiments/1380-engine-weights.md) registers the mixtures
+after independent method review and 13 synthetic tests.
+[1381](experiments/1381-engine-results.md) reproduces the article's
+reversal. At B4 joint, the gap crosses zero at 3.65% interruptions
+with the original proportions inside each group. Check the figure
+data and the limits on interpreting this weight.
+Both independent reviews and the post-cleanup replay passed. The
+portable audit checks family coverage as well as both tables. See
+the [handoff](session-notes.md#session-216) for the next draft.
+Integrated `90eb8052` locally. Both figure tables reproduced byte for
+byte. The paired counts confirm the crossover at 67/1835 under
+the historical B4 joint settings.

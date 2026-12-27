@@ -68,6 +68,7 @@ Numbers can be missing and merges can arrive out of order.
 - [213](#session-213), 2026-12-27, corrected window studies, `s213-window-reproduction`.
 - [214](#session-214), 2026-12-27, paired blend starts, `s214-placement-stability`.
 - [215](#session-215), 2026-12-27, decisive windows, `s215-evidence-diversity`.
+- [216](#session-216), 2026-12-27, engine rankings by condition, `s216-engine-weighting`.
 
 ## Session 161
 
@@ -650,3 +651,34 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   The registration fixes the initial checklist text. The completed
   items appear below it. The scorer requires an active scratch directory.
   Use the retained aggregate tables for 217.
+
+## Session 216
+
+[Scope](brief-216.md), [checks and replay](session-216-checklist.md),
+[study and figure specification](research/2026-12-27-engine-weights.md),
+[counts](research/2026-12-27-engine-counts.csv) and
+[scenarios](research/2026-12-27-engine-weights.csv).
+
+- After independent Sol high method review, [1380](experiments/1380-engine-weights.md)
+  at `53ddca05` fixed the analysis and tests. The public suite passed
+  with canonical scratch paths after one copied-store fixture failed
+  with a parent component. All 13 invented tests passed.
+- [1381](experiments/1381-engine-results.md) reproduces the article's
+  post hoc reversal at B4 joint. Triplet minus pair is −9.5 points
+  overall but +1.7 without interruptions. The tie at 3.65% assumes
+  the observed recipe proportions within groups. Excluding the
+  138-query speed change too removes the reversal.
+- For 217 use the original risk qualifications. The usual tie is
+  4.15%, B3 joint 13.57% and B4 other has none. B1 and B3 other
+  failed the original tolerances. No reweighted intervals or risks,
+  current engine comparison or live-set frequency estimate.
+- Primary `work/s216` retains REGISTERED, study, arithmetic checks,
+  replay scripts and logs. No new searches or changes to stores,
+  labels, rules, defaults, articles, website or decisions.
+- The second independent Sol high review requested a portable family
+  coverage check. It now verifies the conservative +1.39 point bound
+  after dropping one target family outside interruptions. All 14 tests
+  and the post-cleanup replay passed. Both CSVs matched byte for byte.
+- Integrated `90eb8052` locally after rerunning the 14 tests and the
+  independent audit. Both tables matched byte for byte. For the article
+  show which conditions stay in each group when moving the slider.
