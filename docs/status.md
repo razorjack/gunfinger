@@ -544,3 +544,11 @@ are complete. Study the watcher before choosing how to reuse an index.
 Integrated `c1bd29e7` locally. Verified the tested Rust patch and
 replayed the CLI checks and regression comparisons. The public
 interface remains open.
+
+## 2026-12-27, session 223, local research packages
+
+[Scope](brief-223.md) and [checks](session-223-checklist.md).
+Check both historical recipes and the current paired-start command
+without access to the enclosing checkout. Keep the release decision open.
+The three exports passed their synthetic tests. After method review
+[1450](experiments/1450-window-packages.md) registers the versioned checks.
