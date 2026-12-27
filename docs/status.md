@@ -646,3 +646,31 @@ matched. No product changes.
 Integrated `f0913839` locally on December 28. The replay matched
 both scores. A separate count confirmed that using stale detections
 split all six old and new copy pairs. All six pairs of additions held.
+
+## 2026-12-28, session 229, differences inside a shared passage
+
+[Scope](brief-229.md) and [checks](session-229-checklist.md).
+Compare the seven known errors on one pair with one-record traces
+and controlled differences. Review the method before measurement.
+After independent review and seven release tests,
+[1510](experiments/1510-version-layers.md) registers the comparison.
+Check agreement and selective differences within the fitted span.
+[The one-record traces](experiments/1511-version-trace.md) pass at all
+seven speeds with at most one hit difference from the saved errors.
+[Selective excess](experiments/1512-version-differences.md) changes
+direction within the passage. [Controls](experiments/1513-version-controls.md)
+and [later audio](experiments/1514-version-context.md) limit attribution.
+Review the [study](research/2026-12-28-version-layers.md) and repeat.
+After final review [1515](experiments/1515-version-seconds.md) gives
+agreement beside anchored differences for each second. Correct the
+outside comparison for a failed projection before repeating the run.
+[1516](experiments/1516-version-projection.md) keeps outside blocks
+independent of query projection. Eight release fixtures passed.
+Compare the revised build against the registered results.
+Both reviews and the [final repeat](session-229-checklist.md#completion)
+passed after correcting the scratch link check. All measurements
+reproduced byte for byte. See the [handoff](session-notes.md#session-229).
+Keep the seven errors. Any independent test needs new authorisation.
+Integrated `5669806a` locally. A separate count confirmed that the
+direction of the difference reversed in the final ten seconds at all
+seven speeds. The largest later difference lay outside every query.

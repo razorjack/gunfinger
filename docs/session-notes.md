@@ -79,6 +79,7 @@ Numbers can be missing and merges can arrive out of order.
 - [224](#session-224), 2026-12-27, checking the window paper, `s224-article-evidence`.
 - [227](#session-227), 2026-12-27, checking the engine comparison, `s227-engine-claims`.
 - [225](#session-225), 2026-12-27, old evidence after additions, `s225-old-evidence`.
+- [229](#session-229), 2026-12-28, differences inside a shared passage, `s229-version-layers`.
 
 ## Session 161
 
@@ -1068,3 +1069,47 @@ The replay, Python tests and independent copy count passed
 The raw results agreed with both directions of the exchange.
 Reusing old evidence split all six pairs containing an old file.
 Keep the clean rebuild as the reference. No new baseline.
+
+## Session 229
+
+2026-12-28, `s229-version-layers`, base `ab21f06d`. [Brief](brief-229.md),
+[checks and replay](session-229-checklist.md) and
+[study](research/2026-12-28-version-layers.md).
+
+[1510](experiments/1510-version-layers.md) registered the post hoc
+comparison at `6639a775` after independent method review. Used the
+corrected NAS sweep from session 220 and only the linked pair.
+[1511](experiments/1511-version-trace.md) separates the seven saved
+errors from the single-record traces. All seven traces cleared 240
+hits in three windows. Only the traces supply spans. [1512](experiments/1512-version-differences.md) finds small
+selective differences inside the passage, changing direction in
+the last third. [1513](experiments/1513-version-controls.md) limits
+attribution. [1514](experiments/1514-version-context.md) finds
+larger differences outside all seven queries. No change to detection,
+scoring, listening, D5, D7 or the sweep failure.
+
+Primary work/s229 retains scripts, logs, digests and private evidence.
+Temporary audio and the copied peak record were removed. Keep ACTIVE
+for the integration audit. The study gives two listening ranges.
+An independent test would need separately authorised families with
+controlled additions, mastering differences and masking.
+
+Both independent reviews are complete. [1515](experiments/1515-version-seconds.md)
+clarifies agreement within each second. [1516](experiments/1516-version-projection.md)
+corrects a failure path unused by the seven queries. At `c80f5003`
+the eight release tests passed. After a link checker repair the final
+replay reproduced the original measurements byte for byte. Use the
+[replay command](session-229-checklist.md#replay) with the same access.
+
+Integrated `5669806a` on local master. Rechecked the retained digests,
+the original and final measurements, formatting, Clippy and eight
+offline release tests. The independent count in primary
+`work/s229/master-count.py` confirmed the ratios, the reversal and
+the later block. It uses saved measurements, without reading audio.
+
+The 0% fit also suggests a reason to check search coverage before
+interpreting the two speeds without errors. Projecting 1.044659 to
++5% and +8% gives about +9.69% and +12.82% relative to the candidate,
+beyond the ordinary ladder's +8% end. This is an extrapolation.
+The study did not trace those two queries. Neither outcome establishes
+that the matcher distinguished the versions.
