@@ -9,7 +9,7 @@ umask 077. Keep 30 GiB free. Check with
 - [x] Verify clean assigned branch, master, ACTIVE, affinity and space.
 - [x] Review the method and synthetic tests. Commit 1350 and write
   the full revision alone to S/REGISTERED before scoring.
-- [ ] Run the historical command on the corrected checkout. Diagnose
+- [x] Run the historical command on the corrected checkout. Diagnose
   any failure separately. Recheck all applicable commands end to end.
 - [ ] Compare both studies, both searches and both index conditions
   by play, independently check the differences and verify retention.
@@ -43,3 +43,32 @@ route if historical output assertions block later stages, both
 standalone recounts, explicit credit validation and comparison of
 fields only for unique same-file detections. Measure possible losses
 after event merging without assuming the two scores agree.
+
+Registration `506145c56058a023b9c620a54c152e61bc751142` matches
+S/REGISTERED. S/export.py initially miscounted the export and then
+omitted the new comparison modules. Fixed the list before scoring.
+S/export3.log and S/isolated2.log record the corrected 234 files and
+89 passing tests. The synthetic download test mocks the connection.
+S/locked.py checks local crate archives. S/isolate uses Bubblewrap
+with a read-only checkout, empty home and no external network.
+S/launch runs S/job on the private S/socket. The historical repeat
+started in gf213-historical at the registered revision. Check
+S/historical.log, S/historical.time and S/out/repeat/control/run.log.
+
+S/historical.log ended EXIT=1 on the paired margin in 1351.
+S/diagnostic.py copied only the allowlisted Python modules to
+S/out/diagnostic. S/out/diagnose stopped on strict retention
+(S/diagnostic.log EXIT=1). S/ctrl.log records all differences
+from S/control.py before the next run. S/out/diagnose2 uses
+the observed strict count and interval and reads a diagnostic
+summary outside the failed control. S/diagnostic2.log records
+the control rescore, three batches and result. Keep the failed
+control without a summary. All resource logs for Bubblewrap jobs
+measure the outer process only. They omit the inner peak RSS.
+
+S/diagnostic2.log ended EXIT=0. S/files.log compares the historical
+pins. S/analyse ran S/audit.py with the diagnostic version recorded
+separately, window_repeat.py on 187 and the diagnostic output, and
+S/independent.py on those results and 184. S/audit.log, S/pairs.log
+and S/independent.log ended EXIT=0. S/mechanism.log and S/mechanism2.log
+trace the changed decisions. S/tests4.log records 95 passing tests.

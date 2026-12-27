@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import public_rescues as pr
+import reproduce_public as recipe
 from public_rescues import require, sc, wr
 
 SCORES = ('any', 'event')
@@ -343,7 +344,8 @@ def summarize(results, score, design):
                 omitted=len(sensitivity), leave_one_out=ranges)
 
 
-def historical(rows, present, checks, saved, previous):
+def historical(rows, present, checks, saved, previous, version):
+    ref = recipe.REFERENCES[version]
     require(saved['plays_sha256'] == pr.DESIGN and saved['found'] == sc.found_table(rows)
             and saved['figure'] == sc.by_phase(rows)[1], 'recipe scores differ')
     checks['false_events'] = {k: sum(r['present'][k]['false_events'] for r in rows) for k in pr.RULES}
@@ -354,7 +356,7 @@ def historical(rows, present, checks, saved, previous):
     for s in SCORES:
         t = old[s]['total']
         require([t[k]['plays'] for k in (*pr.GROUPS, 'L+S', 'L2r')] ==
-                [463, 94, 2, 6, 137, 559, 563], 'paired margins differ')
+                [463, *ref.misses.values(), 559, ref.totals['L2r@240']], 'paired margins differ')
     return dict(checks=checks, paired=old['any']['total'], historical=old['any']['uncertainty'])
 
 
@@ -363,14 +365,19 @@ def main():
     parser.add_argument('root', type=Path, help='directory containing Q, R and score.json')
     parser.add_argument('rescues', type=Path, help='1010 aggregate output')
     parser.add_argument('--early', type=Path, help='new private file for four early cases')
+    parser.add_argument('--matching', choices=recipe.REFERENCES, help='matcher for manual runs')
     args = parser.parse_args()
+    version = args.matching or recipe.ORIGINAL
+    if (args.root / 'versions.json').exists():
+        version = recipe.matching(args.root)
+        require(not args.matching or args.matching == version, 'matcher differs from versions.json')
     q = args.root / 'Q'
     rows, present, checks = pr.read(q, args.root / 'R')
     report = args.root / 'R/present/reports/external-mixes-truth-present.json'
     check_native_spans(json.loads(report.read_text()), present)
     design = json.loads((q / 'plays.json').read_text())
     saved = json.loads((args.root / 'score.json').read_text())
-    result = historical(rows, present, checks, saved, json.loads(args.rescues.read_text()))
+    result = historical(rows, present, checks, saved, json.loads(args.rescues.read_text()), version)
     continuous = {r['name']: r['one'] for r in saved['continuous']['plays_each']}
     early = []
     results, result['diagnostics'] = audit(rows, present, continuous, early)

@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+import tempfile
 
 import window_repeat as repeat
 
@@ -49,3 +51,42 @@ class Comparisons(unittest.TestCase):
         self.assertTrue(row['L@240']['event'])
         self.assertFalse(row['L+S@240']['event'])
         self.assertIn('L@5@240', row)
+
+
+class References(unittest.TestCase):
+    def test_control_references_remain_distinct(self):
+        recipe = repeat.runner.recipe
+        old, new = [recipe.REFERENCES[v] for v in ('lines-chains-v2', 'lines-chains-v3')]
+        self.assertEqual((old.strict, new.strict), (48, 49))
+        self.assertNotEqual(old.score, new.score)
+        self.assertEqual(recipe.TOTALS['L2r@240'], 563)
+        self.assertEqual(recipe.CELLS['L2r@240'][1], 37)
+        for ref in (old, new):
+            self.assertEqual(sum(ref.cells['L2r@240']), ref.totals['L2r@240'])
+            self.assertEqual(sum(ref.misses.values()), 239)
+            self.assertEqual(463 + ref.misses['both'] + ref.misses['shifted_only'],
+                             ref.totals['L2r@240'])
+
+    def test_historical_and_unknown_versions(self):
+        recipe = repeat.runner.recipe
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            info = root / 'versions.json'
+            info.write_text('{"revision":"fixture"}')
+            self.assertEqual(recipe.matching(root), 'lines-chains-v2')
+            info.write_text('{"matching":"lines-chains-v3"}')
+            self.assertEqual(recipe.matching(root), 'lines-chains-v3')
+            info.write_text('{"matching":"future"}')
+            with self.assertRaisesRegex(ValueError, 'No window study reference'):
+                recipe.matching(root)
+
+    def test_pins_cannot_be_exchanged(self):
+        runner = repeat.runner
+        recipe = runner.recipe
+        old, new = 'lines-chains-v2', 'lines-chains-v3'
+        self.assertEqual(len(runner.PINS[new]), 3)
+        self.assertEqual(runner.PINS[old][:2], (runner.CONTROL, runner.RESULT))
+        for a, b in zip(runner.PINS[old], runner.PINS[new], strict=True):
+            self.assertNotEqual(a, b)
+            with self.assertRaisesRegex(ValueError, 'expected'):
+                recipe.check('digest', a, b)

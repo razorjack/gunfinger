@@ -349,3 +349,11 @@ Repeat the public control and extension after 1340. Separate exact
 file comparisons from changes in search evidence and credited plays.
 [1350](experiments/1350-window-repeat.md) registers the paired checks
 after method review and 89 synthetic tests.
+The [historical run](experiments/1351-window-control.md) stopped
+at paired margins. The recount lost one play net on the control.
+Continue the registered diagnostic route separately.
+The [diagnostic replay](experiments/1352-window-witness.md) also
+found one more strict success. The interval still includes half.
+The [diagnostic extension](experiments/1353-window-extension.md)
+kept all three main decisions. One strict success was lost. Test
+the versioned checks on both records and a fresh offline run.

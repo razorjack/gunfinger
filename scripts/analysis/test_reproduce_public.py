@@ -149,5 +149,15 @@ class Repeat(unittest.TestCase):
             rp.check('strict', 47, 48)
 
 
+class Matcher(unittest.TestCase):
+    def test_source_disagreement_stops_before_build(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(rp, 'ROOT', Path(tmp)):
+            search = Path(tmp) / 'crates/gunfinger-core/src/search.rs'
+            search.parent.mkdir(parents=True)
+            search.write_text('"lines-chains-v2 {}"')
+            with self.assertRaisesRegex(ValueError, 'lines-chains-v3'):
+                rp.versions()
+
+
 if __name__ == '__main__':
     unittest.main()

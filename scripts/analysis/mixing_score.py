@@ -318,6 +318,7 @@ def robustness(primary):
 
 
 def verify_control(design, root):
+    ref = mc.recipe.REFERENCES[mc.recipe.matching(root)]
     rows = design['queries']
     for q in rows:
         validate_audio(root / 'Q', q)
@@ -327,10 +328,11 @@ def verify_control(design, root):
         total = counts(pairs, m)
         require([total[k] for k in (*RULES, 'both', 'second', 'recount', 'neither',
                                     'A', 'B', 'C', 'frozen')] ==
-                [463, 559, 563, 94, 2, 6, 137, 94, 94, 48, 94], 'control mismatch')
+                [463, 559, ref.totals['L2r@240'], *ref.misses.values(), 94, 94, ref.strict, 94],
+                'control mismatch')
         for rule in RULES:
             require([sum(q[m][rule] for q in pairs if q['length'] == t and q['join'] == j)
-                     for t in mc.LENGTHS for j in ('cut', 'fade')] == mc.recipe.CELLS[rule + '@240'],
+                     for t in mc.LENGTHS for j in ('cut', 'fade')] == ref.cells[rule + '@240'],
                     'control cells differ')
     return dict(audit=audit, **{m: table(pairs, m, True) for m in fh.SCORES})
 

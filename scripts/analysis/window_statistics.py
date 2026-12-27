@@ -7,6 +7,7 @@ import random
 
 import hit_sufficiency as hs
 import mixing_score as ms
+import reproduce_public as recipe
 from fixed_hit_replay import credited, grid, inside, replay, select
 from public_rescues import require, sc, wr
 
@@ -274,6 +275,9 @@ def audit(out):
                 'loss B includes survivors': 45, 'loss B equals survivors': 21,
                 'A restores lost': 0, 'B restores lost': 0, 'lost': 46, 'loss ties': 13,
                 'loss middle': 46, 'loss bins mixed': 46, 'small bins': 0}
+    if recipe.matching(root) == recipe.CURRENT:
+        expected.update({'feasible_neither': 64, 'lost': 45, 'loss ties': 12,
+                         'loss middle': 45, 'loss bins mixed': 45})
     for key, n in expected.items():
         require(control['counts'][key] == n, f'control disagreement for {key}')
     ever = [{r['target'] for r in rows if r['counts'][k]} for k in ms.RULES]

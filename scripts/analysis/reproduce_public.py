@@ -2,6 +2,7 @@
 """Repeat the 702 generated UnmixDB plays and both paired replays."""
 
 import argparse
+from dataclasses import dataclass
 import hashlib
 import http.client
 import json
@@ -95,7 +96,10 @@ def versions():
     def first(*cmd):
         return subprocess.check_output(cmd, cwd=ROOT, text=True).splitlines()[0]
 
-    return dict(revision=first('git', 'rev-parse', 'HEAD'), python=platform.python_version(),
+    search = (ROOT / 'crates/gunfinger-core/src/search.rs').read_text()
+    if f'"{CURRENT} ' not in search:
+        raise ValueError(f'This recipe requires the {CURRENT} matcher in search.rs')
+    return dict(revision=first('git', 'rev-parse', 'HEAD'), matching=CURRENT, python=platform.python_version(),
                 host=first('rustc', '--print', 'host-tuple'), system=platform.system(), machine=platform.machine(),
                 cargo=first('cargo', '--version'), rustc=first('rustc', '--version'),
                 ffmpeg=first('ffmpeg', '-version'), ffprobe=first('ffprobe', '-version'))
@@ -173,11 +177,49 @@ TOTALS = {'L@240': 463, 'L+S@240': 559, 'L2r@240': 563, 'V3@200': 647, 'W2@187':
           'Z20@114': 672, 'L@187': 474, 'L2r@198': 575, 'A15@187': 444, 'S15@187': 551}
 
 
+@dataclass(frozen=True)
+class Reference:
+    cells: dict
+    totals: dict
+    misses: dict
+    targets: list
+    strict: int
+    strict_interval: list
+    score: str
+
+
+# Preserve the original table constants for the historical kit and study tables.
+ORIGINAL = 'lines-chains-v2'
+CURRENT = 'lines-chains-v3'
+REFERENCES = {
+    ORIGINAL: Reference(
+        CELLS, TOTALS, dict(both=94, second_only=2, shifted_only=6, neither=137),
+        [63, 2, 4, 78], 48, [39.6, 60.2],
+        '4ea469580ee6fa51c1bb62ea9c04dd59eac5f4e2fc74004cf90ba4fd74d52c56'),
+    CURRENT: Reference(
+        {**CELLS, 'L2r@240': [91, 36, 108, 104, 114, 109]},
+        {**TOTALS, 'L2r@240': 562, 'L2r@198': 574},
+        dict(both=94, second_only=2, shifted_only=5, neither=138),
+        [63, 2, 3, 79], 49, [40.5, 61.3],
+        'a3b3c93c2ae12ee91445d0be1556d8dd5b3f0010788b1ab83e0eb684bce9bce0'),
+}
+
+
+def matching(root):
+    # Runs before 1350 recorded the Git revision alone.
+    info = json.loads((root / 'versions.json').read_text())
+    version = info.get('matching', ORIGINAL)
+    if version not in REFERENCES:
+        raise ValueError(f'No window study reference for {version}')
+    return version
+
+
 def percent(values):
     return [round(100 * v, 1) for v in values]
 
 
-def compare(score, paired, fixed):
+def compare(score, paired, fixed, version):
+    expected_run = REFERENCES[version]
     checks = {}
 
     def record(label, observed, expected):
@@ -212,8 +254,9 @@ def compare(score, paired, fixed):
     record('25 s gain and 95% CI', [late[k] for k in ('points', 'low', 'high')], [1.28, 0, 2.99])
     record('overlap differences', fixed['overlap_differences'], 0)
     for method in ('any', 'event'):
-        record(method + ' found', {r: score['found'][r]['all'][method] for r in TOTALS}, TOTALS)
-        for rule, expected in CELLS.items():
+        record(method + ' found', {r: score['found'][r]['all'][method] for r in expected_run.totals},
+               expected_run.totals)
+        for rule, expected in expected_run.cells.items():
             cells = [score['found'][rule][f'{s} s {join}'] for s in (15, 20, 25)
                      for join in ('cut', 'fade')]
             check(rule + ' cell sizes', [c['plays'] for c in cells], [117] * 6)
@@ -229,8 +272,8 @@ def compare(score, paired, fixed):
         total = paired[method]['total']
         groups = ('both', 'second_only', 'shifted_only', 'neither')
         record(method + ' Table 1 plays', {k: total[k]['plays'] for k in groups},
-               dict(both=94, second_only=2, shifted_only=6, neither=137))
-        record(method + ' Table 1 targets', [total[k]['recordings'] for k in groups], [63, 2, 4, 78])
+               expected_run.misses)
+        record(method + ' Table 1 targets', [total[k]['recordings'] for k in groups], expected_run.targets)
         check('rescues', total['rescues'], dict(plays=96, recordings=63))
         u = paired[method]['uncertainty']
         check('paired bootstrap', [u['recordings_resampled'], u['draws'], u['empty']], [97, 10000, 0])
@@ -239,12 +282,12 @@ def compare(score, paired, fixed):
         replay = fixed[method]
         plays = replay['plays']
         record(method + ' rescues, full, in-label, strict',
-               [plays[k] for k in ('denominator', 'A', 'B', 'C')], [96, 94, 94, 48])
+               [plays[k] for k in ('denominator', 'A', 'B', 'C')], [96, 94, 94, expected_run.strict])
         boot = replay['bootstrap']
         check('fixed bootstrap', [boot['draws'], boot['empty']], [10000, 0])
         check('columns', replay['columns'], ['intersection', 'A', 'B', 'C'])
         record(method + ' intersection, full, in-label, strict % CI (117 targets)',
-               [percent(v) for v in boot['intervals']], [[94.7, 100]] * 3 + [[39.6, 60.2]])
+               [percent(v) for v in boot['intervals']], [[94.7, 100]] * 3 + [expected_run.strict_interval])
         check('surroundings', replay['omitted'], 24)
         record(method + ' in-label leave-one-out %', percent(replay['leave_one_out'][2]), [97.7, 98.9])
     return checks
@@ -279,7 +322,7 @@ def main():
     with (out / 'run.log').open('x') as log:
         run_recipe(out, sets, str(args.jobs), log, info['host'])
     data = [json.loads((out / f'{name}.json').read_text()) for name in ('score', 'rescues', 'aggregate')]
-    checks = compare(*data)
+    checks = compare(*data, CURRENT)
     result = dict(versions=info, jobs=args.jobs, design_sha256=DESIGN, audio_digests=843, checks=checks)
     tmp = out / 'summary.tmp'
     tmp.write_text(json.dumps(result, indent=2) + '\n')
