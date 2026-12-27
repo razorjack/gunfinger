@@ -591,3 +591,5 @@ Connect the original tables and corrected repeat to the saved runs.
 After method review, 19 paper tests and 93 analysis fixtures passed.
 [1460](experiments/1460-article-check.md) registers the two isolated
 checks and the separate comparison by play.
+The first replay stopped at [interval formatting](experiments/1461-interval-format.md).
+Reproduce the error in isolation and repeat after repair.

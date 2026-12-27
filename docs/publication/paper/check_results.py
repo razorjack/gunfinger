@@ -92,20 +92,25 @@ def headline(paper, c, x, short, targets):
            f"{short['L+S']} each, **{short['n'] - short['neither']} between them**.")
 
 
+def control_text(paper, gain, retained, difference):
+    low, high = retained['percentile95']
+    one = section(paper, 'Which plays came back?')
+    claims(one, 'Both studies use matcher v2.',
+           'In the first study we specified Search minus Original before searching. '
+           f"Search gained **{gain['points']:.2f} percentage points** "
+           f"[95% interval {gain['low']:.2f} to {gain['high']:.2f}].",
+           f"Recount minus Search came to {signed(difference)} points across all {gain['queries']} plays.",
+           f"of the {retained['recordings_resampled']} targets with misses",
+           f'The 95% interval runs from {low:.1%} to {high:.0%}')
+
+
 def original(paper, methods, run):
     c = run['first']['plays']
     x = run['primary']['all']['plays']
     gain, retained, (inside, strict) = run['intervals']
     headline(paper, c, x, run['short'], gain['units'])
     tables(paper, methods, run)
-    one = section(paper, 'Which plays came back?')
-    claims(one, 'Both studies use matcher v2.',
-           'In the first study we specified Search minus Original before searching. '
-           f"Search gained **{gain['points']:.2f} percentage points** "
-           f"[95% interval {gain['low']:.2f} to {gain['high']:.2f}].",
-           f"Recount minus Search came to {signed(run['first']['difference'])} points across all {c['n']} plays.",
-           f"of the {retained['recordings_resampled']} targets with misses",
-           'The 95% interval runs from %.1f%% to %.0f%%' % tuple(100 * y for y in retained['percentile95']))
+    control_text(paper, gain, retained, run['first']['difference'])
     claims(section(paper, 'Did the same hits suffice?'),
            f"Search gained {c['rescued']} plays in the first study and {x['rescued']} in the extension (v2).",
            'Nine extension gains had no measured first fit and count as failures throughout.',

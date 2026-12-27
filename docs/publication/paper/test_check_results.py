@@ -66,6 +66,15 @@ class Draft(unittest.TestCase):
     methods = (check.HERE / 'methods.md').read_text()
     recipe = (check.HERE / '../unmixdb-window-test.md').read_text()
 
+    def test_control_interval_in_percentage_points_and_retention_in_percent(self):
+        gain = dict(points=13.68, low=11.11, high=16.24, queries=702)
+        retained = dict(recordings_resampled=97, percentile95=[.947, 1])
+        check.control_text(self.paper, gain, retained, .57)
+        for old, new in [('94.7%', '91.3%'), ('97 targets', '117 targets'),
+                         ('13.68 percentage points', '13.68%')]:
+            with self.assertRaises(ValueError):
+                check.control_text(self.paper.replace(old, new), gain, retained, .57)
+
     def test_headline_direction_and_populations(self):
         def verify(text):
             check.headline(text, dict(n=702, both=94, rescued=96, second=2, recount=6),
