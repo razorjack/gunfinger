@@ -82,6 +82,17 @@ class Mixtures(unittest.TestCase):
                               ((1, 2), {1}), ((-2, -1), {-1})]:
             self.assertEqual(ew.possible_signs(*bounds), signs)
 
+    def test_deletion_bound(self):
+        cells = {"control": row(8, 8, 8) | {"families": 6},
+                 "change": row(4, 0, 4) | {"families": 4},
+                 "noise": row(5, 1, 3) | {"families": 5}}
+        self.assertEqual(audit.deletion_bound(6, cells), F(4, 14))
+        with self.assertRaises(ValueError):
+            audit.deletion_bound(7, cells)
+        cells["noise"]["families"] = 4
+        with self.assertRaises(ValueError):
+            audit.deletion_bound(6, cells)
+
     def test_article_check(self):
         row = {"setting": "B4-joint", "scenario": "observed",
                "at_536_of_2200": "-19/200", "rest_gap": "17/1000"}

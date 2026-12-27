@@ -20,3 +20,7 @@ Review the method, commit the [protocol](experiments/1380-engine-weights.md)
 and tests before calculation, then check the results independently.
 Supply a technical note, figure data and static alternative for 217.
 See the [checklist](session-216-checklist.md) for progress and replay.
+
+[1381](experiments/1381-engine-results.md) records the result.
+The [study](research/2026-12-27-engine-weights.md) gives the arithmetic,
+limits, figure specification and static alternative for the draft.

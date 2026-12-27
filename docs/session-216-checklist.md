@@ -13,10 +13,10 @@
   and 30 GiB free afterward. Repeat before jobs. S/job records commands,
   affinity, resource use and exits in S/*.log. No long jobs planned.
 - [x] Check public fixtures and synthetic cases. Review method and code.
-- [ ] Commit registration, save the full revision in S/REGISTERED.
-- [ ] Reconcile the counts, verify crossings and bounds and record limits.
-- [ ] Review the final results, repeat checks and verify retained evidence.
-- [ ] Inspect working and staged changes, including empty verdict and
+- [x] Commit registration, save the full revision in S/REGISTERED.
+- [x] Reconcile the counts, verify crossings and bounds and record limits.
+- [x] Review the final results, repeat checks and verify retained evidence.
+- [x] Inspect working and staged changes, including empty verdict and
   same-title diffs. Commit locally and leave ACTIVE and WORK-DONE
   for integration. Preserve evidence for 217.
 
@@ -42,3 +42,44 @@
   deletions at remaining frequencies, verification of the published
   reversal and tests for attainable signs including ties between
   envelopes. Added all three. S/reviewed-tests.log passed 13 tests.
+
+## Replay
+
+Registration `53ddca05caadf108d8a5ef9cceaf2ab1d69cfb3e` is in
+S/REGISTERED. From the repository root with Python 3.11 or later
+and a fresh output directory in OUT, run these commands under the
+session resource limits.
+
+```sh
+python3 -B scripts/analysis/engine_weights.py counts > "$OUT/counts.csv"
+python3 -B scripts/analysis/engine_weights.py scenarios > "$OUT/scenarios.csv"
+python3 -B scripts/analysis/check_engine_weights.py "$OUT/counts.csv" "$OUT/scenarios.csv"
+cmp "$OUT/counts.csv" docs/research/2026-12-27-engine-counts.csv
+cmp "$OUT/scenarios.csv" docs/research/2026-12-27-engine-weights.csv
+```
+
+S/study.log exited 0. S/study holds both tables. The scripts check
+the SHA-256 of the committed 0803 aggregate before reading any fields.
+The generator enumerates counts giving the original rounded percentages.
+A second calculation uses the rounding band (at most 0.11 of a count
+either way for 2,200 queries) and derives gaps from the paired margins.
+It checked all 162 condition rows and 182 scenarios including both
+subgroup deletions, 18 omissions per eligible setting and all corners.
+S/summaries.log records the supporting arithmetic and original intervals.
+S/bound.log checks the five singly represented cells contributing
+triplet-only answers and the control coverage for the conservative
+deletion bound. It also reproduces the static figure table. Both exited 0.
+
+## Completion
+
+The second independent Sol high review confirmed the counts, scenarios
+and static values. It recommended moving the family coverage check from
+scratch into the portable audit. Added that check and a fixture that
+rejects missing controls or multiple queries per family in a contributing
+cell. The registered generator is unchanged. S/pre-review.log passed
+before this addition. S/final-review.log passed afterward with 14 tests.
+
+Removed the session's build and temporary fixtures and redundant table
+copies. S/final.log repeats the 14 tests, full replay, byte comparisons,
+coverage and figure checks and local link checks after cleanup. Keep
+S/study, REGISTERED, the scripts and logs for integration and 217.

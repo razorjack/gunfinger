@@ -423,3 +423,10 @@ The public copied-store fixture failed with a scratch path containing
 The canonical path worked in isolation and across the public suite.
 [1380](experiments/1380-engine-weights.md) registers the mixtures
 after independent method review and 13 synthetic tests.
+[1381](experiments/1381-engine-results.md) reproduces the article's
+reversal. At B4 joint, the gap crosses zero at 3.65% interruptions
+with the original proportions inside each group. Check the figure
+data and the limits on interpreting this weight.
+Both independent reviews and the post-cleanup replay passed. The
+portable audit checks family coverage as well as both tables. See
+the [handoff](session-notes.md#session-216) for the next draft.

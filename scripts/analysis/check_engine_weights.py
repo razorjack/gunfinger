@@ -6,9 +6,8 @@ import json
 import sys
 from fractions import Fraction as F
 from itertools import product
-from pathlib import Path
 
-from engine_weights import SHA256, SOURCE
+from engine_weights import PREFIX, REST, SHA256, SOURCE, TOTAL
 
 
 def check(ok, message):
@@ -87,6 +86,29 @@ def article(scenarios):
     check(values == [F(-95, 10), F(17, 10)], "article reversal did not reproduce")
 
 
+def deletion_bound(families, cells):
+    control = cells["control"]
+    check(control["families"] == families and control["only_L"] == control["only_R"] == 0,
+          "each family must contribute a tied control")
+    support = [c for c in cells.values() if c["only_R"]]
+    check(all(c["queries"] == c["families"] for c in support),
+          "a family could contribute multiple triplet-only answers in one condition")
+    n = sum(c["queries"] for c in cells.values())
+    net = sum(c["only_R"] - c["only_L"] for c in cells.values())
+    check(net > len(support), "cannot guarantee a positive numerator")
+    # Removing i triplet-only queries removes at least i + 1 queries including the control.
+    return min(F(net - i, n - 1 - i) for i in range(len(support) + 1))
+
+
+def check_coverage(data):
+    primary, = [b for b in data["budgets"] if b["reading"] == "strict" and b["budget"] == [4, 0.5]]
+    recall = primary["recall"]
+    families = recall[TOTAL]["families"]
+    check(families == recall[TOTAL]["clusters"] == 307, "unexpected target coverage")
+    rest = {k: recall[PREFIX + k] for k in REST}
+    check(deletion_bound(families, rest) == F(23, 1658), "family deletion bound changed")
+
+
 def verify(data, counts, scenarios):
     settings = {"usual": (240, 0, "unmatched", data["own_rules"]["recall_test"])}
     for index, budget in enumerate(((0.5, 0.05), (1, 0.1), (2, 0.2), (4, 0.5)), 1):
@@ -132,6 +154,8 @@ if __name__ == "__main__":
     check(hashlib.sha256(raw).hexdigest() == SHA256, "0803 checksum mismatch")
     with open(sys.argv[1], newline="") as counts_file, open(sys.argv[2], newline="") as scenarios_file:
         scenarios = list(csv.DictReader(scenarios_file))
-        verify(json.loads(raw), list(csv.DictReader(counts_file)), scenarios)
+        data = json.loads(raw)
+        verify(data, list(csv.DictReader(counts_file)), scenarios)
+        check_coverage(data)
         article(scenarios)
-    print("Paired margins, condition counts, settings, omissions, bounds and crossings agree.")
+    print("Paired margins, condition counts, settings, omissions, bounds, family coverage and crossings agree.")
