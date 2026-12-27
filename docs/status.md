@@ -652,3 +652,9 @@ split all six old and new copy pairs. All six pairs of additions held.
 [Scope](brief-226.md) and [checks](session-226-checklist.md).
 Compare incremental updates with clean rebuilds on generated inputs.
 Check every posting and rerun the whole query after each edit.
+The [standalone client](research/index-updates/README.md) compacts
+and merges packed postings in a disposable copy. All 44 scoped tests
+passed. Review the method and implementation before registration.
+After independent review, [1490](experiments/1490-index-updates.md)
+registers the comparison including query-level checks of the long
+list. All 45 scoped tests passed. Run both captures and the fault.
