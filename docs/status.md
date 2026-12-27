@@ -4,8 +4,10 @@
 
 **Priority.** About two thirds of the effort goes to sharing the research,
 one third to the product. [libgunfinger](roadmap.md#libgunfinger) comes
-first in product work. The interactive explanation comes first on the
-[website](website.md). The [seventh draft](publication/paper/draft.md) and
+first in product work. [ADR 0031](adr/0031-embedding-gunfinger.md)
+is accepted and awaits implementation. The interactive explanation
+comes first on the [website](website.md). The
+[seventh draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The author approved the 702 UnmixDB results with exact timings.
@@ -479,3 +481,10 @@ No product change.
 Integrated `3f9f6cbf` locally. Rechecked both sets of saved reports
 and confirmed that the gap and turntable plays coincide on the positive.
 ADR 0031 remains proposed.
+
+## 2026-12-27, shared identification in the Rust core
+
+The author accepted [ADR 0031](adr/0031-embedding-gunfinger.md)
+under [decision 24](decisions-queue.md#24-embedding-gunfinger).
+Start with direct tests of the existing CLI. Keep the public interface
+open until the ID watcher study clarifies how an app will use the index.

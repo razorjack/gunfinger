@@ -14,25 +14,26 @@ Research publication still takes about two thirds of our time. For
 the product, the first priority is an embeddable Rust matcher
 ([decision 24](decisions-queue.md#24-embedding-gunfinger)).
 
-**Next, review [proposed ADR 0031](adr/0031-embedding-gunfinger.md).**
-An [independent Rust client](experiments/1401-library-results.md)
-reproduced grouped plays in ten comparisons on generated noise.
-Start with the [shared search and grouping operation](research/2026-12-27-libgunfinger.md#order-of-work-and-rejection-tests)
-and the full regression procedure before adopting it.
+**Next, test the CLI before extracting identification.**
+[ADR 0031](adr/0031-embedding-gunfinger.md) was accepted on 2026-12-27.
+The [independent Rust client](experiments/1401-library-results.md)
+matched the CLI on generated noise, but turntable search alone could
+pass both gap cases. Include a key-locked recovery in a gap and an
+overlap where confidence and hit count favour different detections.
 
-The later steps depend on that design and the evidence at each step.
-
-1. Give the CLI and an app one identification path. Test parity on
-   identical inputs. Add cancellation, progress and limits on memory
-   and workers across concurrent calls.
+1. Move [search and grouping](research/2026-12-27-libgunfinger.md#order-of-work-and-rejection-tests)
+   into the core with the CLI as the first client. Compare the CLI
+   directly with its parent and run the full regression procedure.
 2. **ID watcher.** When an app adds a file, can it find that record in
    an old mix? Compare searching saved gaps with searching whole mixes.
    Measure misses at gap boundaries and wrong answers when searching
    only a few new files. Keep the confidence rule fixed. Start from
    [0267](experiments/0267-recurring-passages-retrieval.md) and
    [0268](experiments/0268-recurring-passages-cost-and-speed-range.md).
-3. Check that incremental index updates agree with a clean rebuild
-   after additions, removals and replacements.
+3. Use the watcher results to design index reuse. Compare incremental
+   updates with a clean rebuild after additions, removals and replacements.
+   Test cancellation, progress and shared memory and worker limits
+   before supporting an app.
 4. Return evidence for copies and shared passages separately from
    confident identifications. Evaluate retrieval (0295–0296) before
    considering two-way time maps for recordings with drift or skips.

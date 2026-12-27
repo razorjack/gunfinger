@@ -282,7 +282,11 @@ On 2026-12-27 the author approved the following scope for
   Keep about two thirds of the overall effort on research publication.
 - **L7.** Keep the restrictions on SIMD, GPU and `unsafe`.
 
-This sets direction. Session 218 will propose the design. The CLI
+On 2026-12-27 the author accepted [ADR 0031](adr/0031-embedding-gunfinger.md)
+after the [independent client study](experiments/1401-library-results.md).
+Share identification through grouped plays in the core. Require direct
+CLI comparisons and full regression before adopting the implementation.
+The public API and resource controls remain undecided. The CLI
 still follows [ADR 0017](adr/0017-fire-and-forget.md), as amended
 by 0019 and 0030. Decisions 3, 4 and 7 remain open. The confidence
 rule, regression procedure and access to evaluation data are unchanged.

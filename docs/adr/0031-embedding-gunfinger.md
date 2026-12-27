@@ -2,9 +2,10 @@
 
 ## Status
 
-Proposed, 2026-12-27. Implements the direction of
-[decision 24](../decisions-queue.md#24-embedding-gunfinger) if accepted.
-No change to the product, crate layout or earlier ADRs.
+Accepted, 2026-12-27, under
+[decision 24](../decisions-queue.md#24-embedding-gunfinger).
+Implementation and regression checks are pending. The crate layout
+and earlier ADRs stand.
 
 ## Context
 
@@ -17,7 +18,7 @@ from the independent controls in the public functions.
 
 ## Decision
 
-Propose a small synchronous Rust module in `gunfinger-core`. Use the
+Add a small synchronous Rust module to `gunfinger-core` with the
 CLI as its first client. Share the operation from a prepared index and
 canonical samples through ordered plays with all matching files,
 segment evidence and searched key-lock intervals. Keep the ordered
@@ -67,4 +68,4 @@ on SIMD, GPU and unsafe code.
   also needs input validation, stable file keys, cancellation and tested
   resource limits. Start with a pinned revision and review compatibility
   separately before release.
-  Neither this proposal nor a successful fixture run grants data access.
+  Neither this decision nor a successful fixture run grants data access.
