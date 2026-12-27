@@ -664,3 +664,6 @@ Review the [study](research/2026-12-28-version-layers.md) and repeat.
 After final review [1515](experiments/1515-version-seconds.md) gives
 agreement beside anchored differences for each second. Correct the
 outside comparison for a failed projection before repeating the run.
+[1516](experiments/1516-version-projection.md) keeps outside blocks
+independent of query projection. Eight release fixtures passed.
+Compare the revised build against the registered results.

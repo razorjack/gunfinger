@@ -199,6 +199,9 @@ fn run(input: Input) -> Result<Value, String> {
             .map(|t| overlap(t, d.start_seconds, d.end_seconds))
             .collect();
         row["overlap_seconds"] = json!(coverage);
+        if case.percent == 0 {
+            row["outside"] = json!(outside(&source, &reference, input.start, intercept, speed)?);
+        }
         if let Some(y) = sample(&reference, intercept, speed, x.len()) {
             row["pair"] = compare(&x, &y, true)?;
             if case.percent == 0 {
@@ -206,8 +209,6 @@ fn run(input: Input) -> Result<Value, String> {
                 if let Some(native) = original {
                     row["native"] = compare(&native, &y, true)?;
                 }
-                row["outside"] =
-                    json!(outside(&source, &reference, input.start, intercept, speed)?);
             }
         } else {
             row["reference_projection_failed"] = json!(true);
@@ -250,6 +251,14 @@ mod tests {
             rows.iter().map(|r| r["start"].clone()).collect::<Vec<_>>(),
             [json!(0.), json!(50.)]
         );
+    }
+    #[test]
+    fn outside_blocks_can_fit_when_the_query_starts_before_the_reference() {
+        let x = vec![0.; 61 * RATE];
+        assert!(sample(&x, -1., 1., 30 * RATE).is_none());
+        let rows = outside(&x, &x, 10., -1., 1.).unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0]["start"], 50.);
     }
     #[test]
     fn reversed_layer_reverses_direction() {

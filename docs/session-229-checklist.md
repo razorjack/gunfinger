@@ -78,3 +78,8 @@ reports how much. The tables in 1511–1515 and 32 study links passed
 separate checks (table-review.log and links-review.log).
 The reviewer also found that failed projection of a whole query would
 skip otherwise valid outside blocks. No projection failed here.
+Moved the outside comparison before whole-query projection. Eight
+release fixtures passed with formatting, Clippy and the release build
+(tests-review.log). Record the revised SHA in S/REVISED and keep
+S/REGISTERED unchanged. The replay driver checks the revised code
+and allows only the executable digest to change in the input record.
