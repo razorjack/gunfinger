@@ -65,6 +65,7 @@ Numbers can be missing and merges can arrive out of order.
 - [210](#session-210), 2026-12-26, bounded first-pass correction, `s210-window-fix`.
 - [211](#session-211), 2026-12-26, known errors in development regression, `s211-regression`.
 - [212](#session-212), 2026-12-26, first-pass window correction, `master`.
+- [213](#session-213), 2026-12-27, corrected window studies, `s213-window-reproduction`.
 
 ## Session 161
 
@@ -518,3 +519,54 @@ rendered targets and 19 negative tests. See `work/s201/master-audit.log`.
   When changing detection, account for the differences from those
   reports and also compare with a fresh parent in scratch. The
   seven known errors still fail the NAS sweep.
+
+## Session 213
+
+[Scope](brief-213.md), [checklist](session-213-checklist.md) and
+[results](research/2026-12-27-window-repeat.md).
+
+- Registered [1350](experiments/1350-window-repeat.md) at `506145c5`.
+  The first independent Sol high review prompted separate diagnostic
+  checks, both standalone recounts, credit validation and explicit
+  handling of ambiguous fits. The original expectations failed at
+  paired margins, then strict retention in the diagnostic copy.
+- At `35ba5311` the [recipe](publication/unmixdb-window-test.md)
+  checks references by matcher version. The corrected control recount
+  found 562 instead of 563. The 5,616 extension totals and individual
+  L, L+S and L2r credits held. Strict retention moved to 49/96 and
+  365/691. No other names or confident omissions. No product,
+  decision, paper, baseline or publication change.
+- Primary work/s213 (S) holds REGISTERED, S/final.log (EXIT=0),
+  S/verification.log, test and resource logs and S/export. Keep
+  ACTIVE through integration. Keep the following files local for 214.
+- S/pairs/pairs.jsonl SHA-256
+  `ff0937164c00511cdb1650fbfc85c4e00563b396cb88bfa77d8a14e8c0492f41`.
+  Each of 12,636 rows has study, arm, design (the generated play,
+  including name, target, fold, surroundings, phase, length, join and
+  extension speed and slot), grid (first and second comparison) and
+  before and after (rule to file to merged spans under events, both
+  credits on present, witness counters by score on rescues).
+  Join by study, design.name and arm. Use the paired phase values
+  within extension target, length, slot and join. Empty witness
+  means no rescue. Unavailable fits count as failures.
+- S/pairs/summary.json SHA-256
+  `303ed9a9dcc6b6224054cd621780bc872ded097a4abf4edf3a96e9f07c6cf4e9`.
+  S/retained.sha256 SHA-256
+  `135395667a900914f44ca5e8cacea471fc8e2beada89aeb3f9617a4956b1a9d5`.
+  S/before and S/out/final hold both designs and scored evidence.
+  Control uses control/Q and control/R. Each study/0 through study/2
+  has plays.json and R. Under R each arm has reports and evidence.jsonl
+  keyed by label. Use first and second vectors only within their own
+  fit. No discarded lines, renders or additional music required.
+- The final independent Sol high review prompted input order checks
+  and clarification of standalone aggregate versus digest checks.
+  All 96 targeted tests passed. Reversed and repeated inputs failed.
+  The replay after cleanup matched byte for byte.
+- Export S and run S/replay for the retained comparison. Use this evidence to
+  check stability separately. Keep the 1101 record with the original
+  matcher and check any proposed distribution independently.
+- Integrated `2a3ae2d3` on December 27. Verified all 174 retained
+  hashes, replayed both paired outputs and reran the 96 tests.
+  A separate check of 12,636 rows confirmed both overlap scores,
+  omissions and strict counts. Session 214 can compare the two starts
+  without a new search. The distribution still needs its own checks.

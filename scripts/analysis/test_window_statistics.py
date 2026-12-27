@@ -125,7 +125,16 @@ class Offline(unittest.TestCase):
                 self.assertIn('--archives-dir', run.call_args.args[0])
                 self.assertEqual(run.call_args.kwargs['env']['CARGO_NET_OFFLINE'], 'true')
 
-    def test_bad_batch_prevents_scoring(self):
+    def test_wrong_version_stops_before_extension(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(runner, 'require_space'), \
+                patch.object(runner.recipe, 'matching', return_value=runner.recipe.ORIGINAL), \
+                patch.object(runner.subprocess, 'run') as run:
+            with self.assertRaisesRegex(ValueError, 'matcher'):
+                runner.repeat(Path(tmp), Path(tmp) / 'run', 2)
+            run.assert_called_once()
+
+    @patch.object(runner.recipe, 'matching', return_value=runner.recipe.CURRENT)
+    def test_bad_batch_prevents_scoring(self, matching):
         with tempfile.TemporaryDirectory() as tmp, patch.object(runner, 'require_space'):
             with patch.object(runner.subprocess, 'run') as run, patch.object(runner, 'verify') as verify:
                 verify.side_effect = [None, None, ValueError('bad design')]
@@ -133,3 +142,13 @@ class Offline(unittest.TestCase):
                     runner.repeat(Path(tmp), Path(tmp) / 'run', 2)
                 self.assertEqual(run.call_count, 3)
                 self.assertEqual(run.call_args.args[0][2].name, 'mixing_conditions.py')
+
+    def test_bad_statistics_prevent_success(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(runner, 'require_space'), \
+                patch.object(runner.recipe, 'matching', return_value=runner.recipe.CURRENT), \
+                patch.object(runner.subprocess, 'run'), patch.object(ws, 'audit', return_value={}), \
+                patch.object(runner, 'verify', side_effect=[None] * 6 + [ValueError('bad statistics')]) as verify:
+            root = Path(tmp) / 'run'
+            with self.assertRaisesRegex(ValueError, 'bad statistics'):
+                runner.repeat(Path(tmp), root, 2)
+            verify.assert_called_with(root / 'statistics.json', runner.PINS[runner.recipe.CURRENT][2])

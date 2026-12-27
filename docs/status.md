@@ -341,3 +341,29 @@ and [checks](session-212-checklist.md).
 The checker recognises the corrected parent at each scale. Strict
 differences from the original reports and the seven NAS errors
 remain visible. No baseline, index or confidence changes.
+
+## 2026-12-27, session 213, repeating the window studies
+
+[Scope](brief-213.md) and [checks](session-213-checklist.md).
+Repeat the public control and extension after 1340. Separate exact
+file comparisons from changes in search evidence and credited plays.
+[1350](experiments/1350-window-repeat.md) registers the paired checks
+after method review and 89 synthetic tests.
+The [historical run](experiments/1351-window-control.md) stopped
+at paired margins. The recount lost one play net on the control.
+Continue the registered diagnostic route separately.
+The [diagnostic replay](experiments/1352-window-witness.md) also
+found one more strict success. The interval still includes half.
+The [diagnostic extension](experiments/1353-window-extension.md)
+kept all three main decisions. One strict success was lost. Test
+the versioned checks on both records and a fresh offline run.
+The [fresh offline command](experiments/1354-window-verification.md)
+and public fixtures passed. Both historical and corrected checks
+reproduced from saved evidence. The [comparison](research/2026-12-27-window-repeat.md)
+records the changed hit selections and intervals.
+Both reviews, 96 targeted tests and the post-cleanup replay passed.
+See the [handoff](session-notes.md#session-213) for paired evidence.
+Check stability before updating the articles.
+Integrated `2a3ae2d3` locally. The paired files reproduced byte for
+byte. A separate count confirmed the one lost control recount and
+unchanged extension credits under all three principal rules.

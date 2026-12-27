@@ -11,7 +11,7 @@ import fixed_hit_replay as fh
 import reproduce_public as runner
 from fixed_hit_replay import pr, require, sc, wr
 
-SCORE = '4ea469580ee6fa51c1bb62ea9c04dd59eac5f4e2fc74004cf90ba4fd74d52c56'
+SCORE = runner.REFERENCES[runner.ORIGINAL].score
 PAIRS = (('W240', 'V240'), ('W187', 'V200'))
 PUBLIC = dict(W240='W2@240', V240='V3@240', W187='W2@187', V200='V3@200', D='L2r@240')
 
@@ -65,13 +65,15 @@ def inclusion(record, counts):
 
 
 def verify_public(root):
+    version = runner.matching(root)
     q, runs = root / 'Q', root / 'R'
     require(sc.sha256_file(q / 'digests.txt') == runner.DIGESTS
-            and sc.sha256_file(root / 'score.json') == SCORE, '0854 or 1021 mismatch')
+            and sc.sha256_file(root / 'score.json') == runner.REFERENCES[version].score,
+            'audio or score digest differs for ' + version)
     design, score, previous, fixed, summary, versions = [
         json.loads((root / (name + '.json')).read_text())
         for name in ('Q/plays', 'score', 'rescues', 'aggregate', 'summary', 'versions')]
-    checks = runner.compare(score, previous, fixed)
+    checks = runner.compare(score, previous, fixed, version)
     require(summary['checks'] == checks and summary['versions'] == versions
             and summary['audio_digests'] == 843 and summary['design_sha256'] == pr.DESIGN,
             '1062 summary mismatch')
@@ -81,7 +83,7 @@ def verify_public(root):
             fh.validate(record)
     report = runs / 'present/reports/external-mixes-truth-present.json'
     fh.check_native_spans(json.loads(report.read_text()), present)
-    old = fh.historical(rows, present, native, score, previous)
+    old = fh.historical(rows, present, native, score, previous, version)
     continuous = {r['name']: r['one'] for r in score['continuous']['plays_each']}
     early = []
     results, old['diagnostics'] = fh.audit(rows, present, continuous, early)
