@@ -744,3 +744,29 @@ The number check compares both SVGs with the [renderer](figures/comparisons.py).
 Use the [website procedure](../../website.md#research-comparisons)
 to check the browser calculations, keyboard controls and static alternatives.
 See the [session checklist](../../session-217-checklist.md) for the run record.
+
+## 14. Session 222, one version at a time
+
+Follow the [reader recipe](../unmixdb-window-test.md#check-paired-starts-from-one-run)
+with one completed extension. [1440](../../experiments/1440-paired-check.md)
+registered the checks. [1441](../../experiments/1441-paired-results.md)
+reports both isolated replays. The [command](../../../scripts/analysis/check_paired_starts.py)
+checks the designs, versioned scores and fitted detection counts.
+It reuses the saved-record validation, native grid replay and file and
+interval scoring from 1350 and the schedule and pairing from 1360.
+The transition matrices linked in §13 give the expected counts. Only the replayed
+events contribute to the output.
+
+Read Original to Recount by starting state. Of 394 early-only and
+296 late-only blends, 343 and 268 became two successes. Of 1,262
+double misses, 15 became early only, 34 late only and none became
+two successes. Each of the latter would have added two credits.
+No credit was lost. For Search, agreement adds 1,511 two-success
+pairs and 1,226 double misses. Check their sum separately from recall.
+
+Run the two source checks in §13. They check the printed table against
+the aggregate CSV, the arithmetic and the recipe commands. They do
+not read saved runs. Equal tables across versions do not check
+individual agreement. Keep the two-run audit and its archive checks.
+The [session checklist](../../session-222-checklist.md) records
+the remaining site and distribution checks.

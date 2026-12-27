@@ -207,9 +207,12 @@ We paired starts by target, duration, context slot and join. Each of the 117 tar
 
 The [paired table](/research/short-plays-and-window-placement/#table-3) <span class="draft-mark">Draft</span> uses the unions. Original found 394 blends only early and 296 only late. Recount filled 343 later starts and 268 earlier ones. Of 1,262 double misses it found 15 early only and 34 late only. The best event at intersection over union of at least 0.30 gave the same decisions as positive overlap. All matched omissions stayed blank.
 
-Resampling whole targets gave central 95% ranges of 630–749 changed answers for Original, 53–90 for Search and 103–154 for Recount. That keeps the observed contexts. Dropping 12 targets can erase Recount’s advantage in blends found at least once. Its deficit in blends found twice persists.
+With Search, 2,737 blends gave the same answer twice. Only 1,511 were successes at both starts. Counting agreement as success would also credit 1,226 double misses.
+
+Resampling whole targets gave central 95% ranges of 630–749 changed answers for Original, 53–90 for Search and 103–154 for Recount. Each draw keeps the observed contexts with their targets. Dropping 12 targets can erase Recount’s advantage over Search in blends found at least once. Its deficit in blends found twice persists under every such deletion and when we drop all targets sharing any one context. These checks measure sensitivity to the recordings we used. They cannot predict the result at another delay.
 
 <!-- src: paired-starts, 1361, profile -->
+<!-- derived: 1511+1226 = 2737 -->
 
 ### Why the shortest blends failed
 
@@ -427,7 +430,7 @@ The [separate kit](/material/#kit) passed 40 checks on locally exported evidence
 
 <!-- src: 0931, 0933, 0934, 1021, 1042, scoring -->
 
-The [extended offline run](/material/unmixdb-window-test/#repeat-both-studies-offline) reproduced the control, all three extension designs and the extension score, then checked the hit sets and intervals. These are local repeats on the same recordings. The runner does not include the paired-start and window-support audits, separate borderline or blend diagnostics, shared-passage experiments, recovery proposals or listening audit.
+The [extended offline run](/material/unmixdb-window-test/#repeat-both-studies-offline) reproduced the control, all three extension designs and the extension score, then checked the hit sets and intervals. These are local repeats on the same recordings. The [paired-start checker](/material/unmixdb-window-test/#check-paired-starts-from-one-run) uses current sources to reconstruct the table and transitions from either run. It excludes the cross-version comparison and sensitivity checks. The runner also omits the window-support audit, separate borderline or blend diagnostics, shared-passage experiments, recovery proposals and listening audit.
 
 <!-- src: 1100, 1101, repeat -->
 

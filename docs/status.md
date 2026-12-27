@@ -488,3 +488,21 @@ The author accepted [ADR 0031](adr/0031-embedding-gunfinger.md)
 under [decision 24](decisions-queue.md#24-embedding-gunfinger).
 Start with direct tests of the existing CLI. Keep the public interface
 open until the ID watcher study clarifies how an app will use the index.
+
+## 2026-12-27, session 222, checking paired starts from one run
+
+[Scope](brief-222.md) and [checks](session-222-checklist.md).
+Check Table 3 and the extra Recount credits from each extended run
+separately. The retained inventory and 63 focused tests passed.
+After method review and 65 tests, [1440](experiments/1440-paired-check.md)
+registers the reader command and the separate retained-file checks.
+[1441](experiments/1441-paired-results.md) reproduced every transition
+on each saved run. Both wrong matcher selections failed as expected.
+The [recipe](publication/unmixdb-window-test.md#check-paired-starts-from-one-run)
+now separates the reader check from the two-run comparison.
+All 1,506 number references and eight paper tests passed.
+Both reviews, 66 focused tests and the final replay passed. See the
+[handoff](session-notes.md#session-222) for the retained checks.
+Verify the rendered site and proposed distribution before release.
+Integrated `60325f1a` locally. Replayed both versions separately.
+Each reproduced the table and rejected the other matcher selection.

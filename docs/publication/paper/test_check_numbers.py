@@ -9,13 +9,13 @@ class Sources(unittest.TestCase):
     def test_records(self):
         names = "0794 0851 1010 1011 1020 1021 1030 1031 1040 1041 1042 1060 1061 1062 1070 1071 1072 1080 1081 1090 1091 1100 1101 1110 1111 1140 1141 1150 1151 1160 1161 1162 1170 1171 1172 1173 1180 1181 1200 1201 1210 1211 1212 1220 1221 1250 1251 1252 1253 1260 1261 1262 1263 1270 1271 1272 1273 1274 short-timing length-study placement boundary-study methods adr-0028 lit design prior-work".split()
         self.assertEqual(SOURCE.findall(", ".join(names) + "."), names)
-        for name in names + list(NOTES):
+        for name in names + ["1441"] + list(NOTES):
             with self.subTest(name=name):
                 self.assertEqual(SOURCE.findall(name), [name])
                 self.assertTrue(source_path(name).is_file())
 
     def test_lookalikes(self):
-        for text in ("1024 2003 2026 1043 1063 1073 1082 1092 1102 1112", "0.1042 1,010 1,0110 1011.5 1042,000",
+        for text in ("1442 1024 2003 2026 1043 1063 1073 1082 1092 1102 1112", "0.1042 1,010 1,0110 1011.5 1042,000",
                      "x0794 1031s 01011 10110 adr-10110", "literal redesign re-scoring"):
             with self.subTest(text=text):
                 self.assertEqual(SOURCE.findall(text), [])
@@ -114,6 +114,9 @@ class Tables(unittest.TestCase):
                           for name in ("search-links", "engine-weights")]
         self.assertEqual(check_revision(*articles, links, weights), [])
         for i, old, new in [(0, "394 | 296", "296 | 394"), (0, "48 to 49", "49 to 48"),
+                            (0, "the 660 extra credits split", "the 611 extra credits split"),
+                            (1, "2,737 blends", "2,808 blends"), (1, "Only 1,511", "Only 1,226"),
+                            (1, "1,226 double misses", "1,511 double misses"),
                             (1, "271 instead of 272", "272 instead of 271"),
                             (2, "43 to 50", "39 to 46"), (3, "20 that failed", "13 that failed"),
                             (4, "−9.55", "+9.55")]:

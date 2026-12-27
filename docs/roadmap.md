@@ -287,9 +287,10 @@ statistics wait for D7.
   Keep both references. On [2,808 paired blends](research/2026-12-27-placement-stability.md)
   the answer changed on 690 blends under Default, 71 under Search
   and 128 under Recount. [Table 3](publication/paper/draft.md#what-if-the-dj-starts-the-same-blend-five-seconds-later)
-  gives both successes and double misses. Repeat the
-  [fixture checks](evaluation.md#a-first-check) and the study on the
-  proposed distribution before release.
+  gives both successes and double misses. The [paired-start checker](publication/unmixdb-window-test.md#check-paired-starts-from-one-run)
+  reproduced the table [from each version separately](experiments/1441-paired-results.md).
+  Repeat the [fixture checks](evaluation.md#a-first-check) and the
+  study on the proposed distribution before release.
   Seek independent shared passages, real short plays timed by ear and
   prospective comparisons (D1, D6, 0941,
   [questions](publication/paper/open-questions.md), [internal follow-ups](brief-160.md)).

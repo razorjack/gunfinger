@@ -171,9 +171,9 @@ Gunfinger offers the recount with `identify --window-rule shifted`. It keeps the
 
 ## How to check the results
 
-The [offline recipe](/material/unmixdb-window-test/) covers the original study and the extension. Choose the [matcher version](/material/unmixdb-window-test/#which-matcher-produced-the-numbers) before running it. The recipe excludes the later analysis of paired starts, shared-passage tests and listening audit. It needs the local archives and a compatible checkout. We repeated both on the same recordings. The private evidence remains withheld. See the [methods and additional results](/research/window-study-methods/) <span class="draft-mark">Draft</span> for scoring, uncertainty, related work and the limits of that repeat.
+Choose the [matcher version](/material/unmixdb-window-test/#which-matcher-produced-the-numbers) and use the [extended offline recipe](/material/unmixdb-window-test/#repeat-both-studies-offline) to repeat both studies with local archives. A [separate command](/material/unmixdb-window-test/#check-paired-starts-from-one-run) checks Table 3 from one run’s saved results, including how the 660 extra credits split between completing pairs and reaching new blends. Comparing individual decisions across versions requires both runs. These repeats use the same recordings and exclude the shared-passage tests and listening audit. The private evidence remains withheld. See the [methods and additional results](/research/window-study-methods/) <span class="draft-mark">Draft</span> for scoring, uncertainty, related work and the limits of that repeat.
 
-<!-- src: 1062, 1101 -->
+<!-- src: 1062, 1101, 1361, 1441 -->
 
 Read the [short account](/research/findings/) <span class="draft-mark">Draft</span> or see [how the choice of error measure affects two fingerprinting engines](/research/comparing-fingerprints/) <span class="draft-mark">Draft</span>.
 
