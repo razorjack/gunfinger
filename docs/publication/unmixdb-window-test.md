@@ -6,7 +6,8 @@ Choose one route. The [original command](#run-it-with-one-command)
 uses local archives and runs 34 checks on 702 plays. The
 [extended command](#repeat-both-studies-offline) includes that run
 and 5,616 more plays of the same recordings. Keep the extended output
-to [check paired starts](#check-paired-starts-from-one-run). Keep the
+to [check the paper](#check-the-paper-against-the-results) and
+[check paired starts](#check-paired-starts-from-one-run). Keep the
 original command’s output directory for the [later check](#can-the-original-entries-suffice).
 The [kit](/material/#kit) runs a separate 40 checks on the original scores.
 
@@ -32,7 +33,8 @@ change a fitted alignment and which hits pass on recount.
 | Recount on 702 plays | 563 | 562 |
 | Both / search only / recount only / neither on 239 misses | 94 / 2 / 6 / 137 | 94 / 2 / 5 / 138 |
 | Strict retention on 96 rescues | 48 | 49 |
-| Frozen hits suffice with losses on those 96 | 94 | 94 |
+| Earlier winners alone suffice, allowing losses on those 96 | 94 | 94 |
+| Of those 94 successes, plays that lost earlier winners | 46 | 45 |
 | Unrestricted selection equals the frozen set on those 96 | 33 | 33 |
 | Strict retention on 691 extension rescues | 366 | 365 |
 | Unrestricted selection equals the frozen set on those 691 | 272 | 271 |
@@ -269,6 +271,56 @@ study code and locked dependencies. Their CLI and core differ outside
 the operations used here. The complete distribution still needs
 verification. Neither command runs the later audits of paired starts or frame support, or the separate
 tests of borderline matches, the causes of blend failures or the two engines.
+
+## Check the paper against the results
+
+Use a **successful extended run**. Keep the saved reports and hit
+records, including the control and omissions. Set `run` to the
+absolute path of its output directory as for [paired starts](#check-paired-starts-from-one-run).
+Switch to the root of a full checkout containing
+`docs/publication/paper/check_results.py`, its companion
+`window_results.py`, the articles, this recipe and `scripts/analysis`.
+None of the three reduced packages contains this paper check.
+Use Python 3.11 or later. No audio, build or Git metadata is needed.
+
+For the original v2 tables and headline run
+
+```sh
+python3 -IB docs/publication/paper/check_results.py --v2 "$run"
+```
+
+For the corrected figures use the v3 output instead and run
+
+```sh
+python3 -IB docs/publication/paper/check_results.py --v3 "$run"
+```
+
+Both commands check the matcher, design and result digests, including
+the statistics digest. They replay the saved decisions and hit
+selections, check the control plays against the score file and repeat
+the extension test on all plays and on both long fades together.
+Compare the signed differences in percentage points with the
+[paper](/research/short-plays-and-window-placement/) <span class="draft-mark">Draft</span>.
+Both retention intervals include 90%. Expect an unresolved test.
+Only v2 checks the original tables. Each command checks its own
+column above and the corresponding correction figures.
+
+Equal totals can hide a lost play and a new one. With both runs,
+set `v2` and `v3` to their respective absolute output directories.
+To check the changed windows, strict recoveries and agreement on
+individual extension plays, run
+
+```sh
+python3 -IB docs/publication/paper/check_results.py --v2 "$v2" --v3 "$v3"
+```
+
+The digests cover the designs and summaries. They do not authenticate
+every report or hit. The comparison pairs the supplied records by
+query. It cannot verify the original search or tell which fingerprint
+first changed an alignment. Keep detailed records local. On failure
+check the selected version, the complete run and the article revision
+before interpreting any difference. Use the [paired-start check](#check-paired-starts-from-one-run)
+separately for Table 3.
 
 ## Check paired starts from one run
 

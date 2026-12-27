@@ -1,5 +1,18 @@
 # Claims in the two website drafts
 
+## Checking the seventh draft against the runs
+
+The [results check](../unmixdb-window-test.md#check-the-paper-against-the-results)
+reads saved development records. The [mapping](check.md#16-session-224-from-plays-to-claims)
+distinguishes replayed decisions, arithmetic and source checks.
+
+| Claim | What the check uses |
+|---|---|
+| Opening, Tables 1 and S1–S2 | Original v2. Count the two unions on each play. Subtract the baseline before counting gains. For 15 s with long fades, count both levels together. Equal totals need not mean equal recoveries. |
+| Table 2 | Original v2. The denominator is all Search gains. Regroup original in-label winners alone, permitting losses. Strict C also needs A and B and every frozen ID. Compare the unrestricted selection with the frozen set separately. Missing measurements cannot supply evidence for any row. |
+| Extension endpoint | Both runs. Apply 1080 to all plays and separately to both long fades. Distinguish the share of gains retained from the difference in recall over all plays. This test concerns credited plays, independently of whether every winning hit survived. |
+| Correction | Each version checks its own figures. Use both records to locate the changed control decision, check the example bands and strict changes and establish that the three principal extension credit lists agree. First-search lists include weak detections. No claim of identical event boundaries. |
+
 ## Seventh revision, 2026-12-27
 
 The sixth revision below still describes the original tables, plots

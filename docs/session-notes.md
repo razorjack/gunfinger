@@ -76,6 +76,7 @@ Numbers can be missing and merges can arrive out of order.
 - [220](#session-220), 2026-12-27, shared identification, `s220-shared-identification`.
 - [223](#session-223), 2026-12-27, local research packages, `s223-paper-distribution`.
 - [221](#session-221), 2026-12-27, checking old mixes after additions, `s221-id-watcher`.
+- [224](#session-224), 2026-12-27, checking the window paper, `s224-article-evidence`.
 
 ## Session 161
 
@@ -951,3 +952,43 @@ The independent recount verified the 40 new-file detections and
 Use a fresh output name in place of the retained `S/audit.json`.
 Before reusing old results, isolate what changes their evidence
 and test the effect on exact copies. Accuracy on music remains open.
+
+## Session 224
+
+[Brief](brief-224.md), [checklist and replay](session-224-checklist.md),
+[reader instructions](publication/unmixdb-window-test.md#check-the-paper-against-the-results)
+and [claim checks](publication/paper/check.md#16-session-224-from-plays-to-claims).
+From `492a58ea`, registered [1460](experiments/1460-article-check.md)
+at `ed9998d7` after independent method review.
+
+- Use a full checkout with the paper checker alongside any of the
+  pinned packages. The packages and scoring code remain unchanged.
+  Check v2 for Tables 1–2 and S1–S2, each version for its own figures
+  and both together for changes to individual credits and fits.
+  Keep the separate Table 3 check.
+- [1461](experiments/1461-interval-format.md) and
+  [1462](experiments/1462-missing-bands.md) record two checker
+  failures, isolated reproductions and repairs. No change to endpoints.
+- Primary `work/s224` holds the logs, scripts and draft build. Keep
+  the two non-audio runs in 223 for integration and leave ACTIVE in
+  place. No new searches, calibration, product changes or decisions.
+  The user decides whether and when to publish. Verify the proposed
+  distribution and its source mapping separately.
+- [1463](experiments/1463-article-results.md) reproduced the tables
+  and the control loss. All three principal extension credit lists
+  agreed by query. Both retention intervals still cross 90%.
+- Both independent reviews are complete. The final replay checked
+  the revised captions and separated permitted losses from observed
+  losses. All 22 paper, 93 analysis and five site tests passed.
+  The source check located 1,509 references. See the checklist for
+  the retained build and inventory. No browser or bundle check.
+
+Integrated `f6bc0735` on December 27. The master replay checked v2
+and v3 separately and together. Both swapped matcher options failed
+before counts. Both paired-start tables matched. The comparison found
+one lost control Recount credit and unchanged principal credits on all
+5,616 extension plays. The retention test remains unresolved.
+All 22 paper and 93 analysis tests passed again, as did the source,
+rendered page and Markdown checks. See `work/s224/audit-run1.log`
+and the `audit1` logs. Use a new suffix on replay. Keep the two 223
+runs and the 224 inventory. No new search or release.

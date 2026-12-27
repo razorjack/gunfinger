@@ -794,3 +794,60 @@ from the repository root. They check the package table, command order
 and digest order as well as the invented fixtures. The [checklist](../../session-223-checklist.md)
 records the separate rendered link and draft checks. Rehearsing these
 commands locally does not verify a public checkout.
+
+## 16. Session 224, from plays to claims
+
+Use the [recipe](../unmixdb-window-test.md#check-the-paper-against-the-results)
+on the output of the extended command. The source checks in §13 still
+apply. They locate numbers in cited texts and check selected rows,
+expressions, signs, figures and instructions. The optional bundle
+comparison looks for matching values within cited experiments. The
+new [paper check](check_results.py) instead takes its inputs from
+the [replay](window_results.py). It checks named passages and complete
+table rows in Markdown. The [tests](test_check_results.py) include
+mutations that keep the same numbers under different labels.
+
+**Pins and joins.** Use the §14 input checks on each run. These pin
+the four designs, control score, control check, combined result and
+statistics. The matcher comes from the control metadata, implicitly
+v2 when absent. Check the revision separately as in §15. Reconstruct
+the expected labels in design order. Join evidence by query, check
+first-search reports and replay native counts and spans on both grids.
+There is no second independent report for the shifted search. Check
+both arms’ fit totals. The control score’s `figure[].found` also
+pins individual decisions. For the extension we check against aggregate
+results. A successful replay alone cannot authenticate its input files.
+
+**From decisions to rows.** Use `mixing_score.paired` at 240 hits in
+three qualifying windows. Require agreement between positive overlap
+and best IoU at least 0.30. Check for other files, false events and
+names on omission. Match `result.json` under `control` and at the top
+level, both `any` and `event`, for `all` and the extension’s `both_long`.
+Check the corresponding counts in `statistics.json` under `control`,
+`extension` and `both_long`.
+
+| Printed value | Replayed quantity |
+|---|---|
+| Table 1 totals | `plays.n`, `L`, `L+S`, `L2r` in order. Both unions preserve L. |
+| Original misses | `miss = n − L`. The four rows are `both`, `second`, `recount`, `neither`. The Search gain count is `rescued = both + second`. |
+| Headline and methods | Partition the control by duration and join and the extension by join. For the short example restrict `both_long` to 15 s. The union of Search and Recount found `n − neither`. |
+| Table 2 | On Search gains use `window_statistics.witness` on the same fit for both scores. Read `A`, `B`, `frozen`, `C`, `identical`. The `frozen` count allows losses. It equals the sum of `lost` (observed losses) and C here. Check `rescued − measured` before interpreting failures. |
+| First study | Recalculate registered Search minus Original with `unmixdb_window_score.paired` and compare with `score.json` → `registered.a`. Use `public_rescues.uncertainty` on targets with misses for retrospective retention and `fixed_hit_replay.limits` on all targets for B and C. |
+| Extension | Use `mixing_score.bootstrap` and `robustness` with the registered whole-target draws. For each population, retention is `both / rescued`. The difference in percentage points is `100 × (L2r − (L+S)) / n`, equivalently `100 × (recount − second) / n`. Compare unrounded limits before checking printed precision. |
+
+**Two versions.** Pair by design and query. Compare credit directly,
+compute the changed example’s shifted band sizes and count surviving
+entries within each fit. Compare the complete first lists by digest
+of sorted-key JSON in memory. Those digests compare supplied lists,
+without establishing the authenticity of either list. Keep the §14
+check for Table 3. See [1460](../../experiments/1460-article-check.md)
+and the [checklist](../../session-224-checklist.md) for reproduction.
+
+The test plans and historical failures remain documentary evidence.
+The commands here do not repeat decoding, searching, continuous-phase
+or context sensitivity calculations, the altered-signal controls,
+the withheld bundle or private analyses. None estimates performance
+on unseen recordings or verifies a public distribution.
+
+See the [replay results](../../experiments/1463-article-results.md) for
+the two matcher versions and the separate comparison by query.

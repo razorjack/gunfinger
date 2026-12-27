@@ -9,7 +9,9 @@ A record plays from second 2 to second 17 of a DJ mix. Gunfinger might match hun
 
 We tested a change to the **confidence decision**. We kept the file, the estimated speed, the position in the file and the list of matching fingerprints from the first search. Then we moved the windows five seconds and decided again which matches counted. How often would that give us the same extra plays as running the whole search a second time?
 
-On 702 generated plays with the original matcher (v2), the recount recovered **94 of the 96 gains** from searching again. It missed two and found six others. On 5,616 more plays of the same 117 recordings it recovered **631 of 691**, missing 60 and finding 29 others. In the extension, with long fades on a 15-second play, each method found just **19 of 936**.
+On 702 generated plays with the original matcher (v2), the recount recovered **94 of the 96 gains** from searching again. Search alone recovered 2 plays and Recount alone recovered 6. On 5,616 more plays of the same 117 recordings it recovered **631 of 691**, missing 60 and finding 29 others. On 15-second plays with seven-second fades, each method found just **19 of 936**.
+
+Those recoveries tell us how often the first search had already kept a usable alignment. They leave open a second question. Could the hits that counted the first time carry the decision on their own?
 
 <!-- src: 1011, 1081, 1101, 1111 -->
 
@@ -31,7 +33,7 @@ In the first study each target played for 15, 20 and 25 s, with hard cuts or thr
 
 <!-- src: 0850, 1080, prior-work -->
 
-**Table 1.** Search adds a second search. Recount adds a second decision on the first search’s fits. The last four rows divide the original misses. A play counts if the right file overlaps the labelled interval. A stricter event score gave the same decisions.
+**Table 1.** Both studies use matcher v2. Search adds a second search. Recount adds a second decision on the first search’s fits. The last four rows divide the original misses. A play counts if the right file overlaps the labelled interval. A stricter event score gave the same decisions.
 
 | Plays | First study | Extension |
 |---|--:|--:|
@@ -46,13 +48,13 @@ In the first study each target played for 15, 20 and 25 s, with hard cuts or thr
 
 <!-- src: paired, 1101 -->
 
-Before searching we specified how to compare Search with the original. Search gained **13.68 percentage points** [95% interval 11.11 to 16.24]. We paired the individual recoveries afterwards. Both losses were on 15 s fades, where Recount kept 14 of 16 gains. It kept all 80 elsewhere. Recount minus Search came to +0.57 points across all 702 plays. All three approaches found the same 114 of 117 recordings at least once.
+In the first study we specified Search minus Original before searching. Search gained **13.68 percentage points** [95% interval 11.11 to 16.24]. We paired the individual recoveries afterwards. Both losses were on 15 s fades, where Recount kept 14 of 16 gains. It kept all 80 elsewhere. Recount minus Search came to +0.57 points across all 702 plays. All three approaches found the same 114 of 117 recordings at least once.
 
 The two losses involved just two targets. About 13% of bootstrap samples of the 97 targets with misses leave both out. Those samples show perfect retention. The 95% interval runs from 94.7% to 100%, but two losses tell us little about how close to perfect the recount will come on new music.
 
 <!-- src: 0850, 0851, 1011, paired -->
 
-In the extension we set a test in advance. Would Recount retain more than 90% of Search’s gains, with overall recall within two percentage points of Search? We required the 95% intervals to clear both criteria across the extension and separately on the 2,808 plays with seven-second fades. We subtract Search from Recount for each recall difference.
+In the extension we set a test in advance. Would Recount retain more than 90% of Search’s gains and keep recall within two percentage points of Search? Retention counts only the plays that Search recovered. The recall difference includes every play in the population, so gains elsewhere can offset losses. We required the 95% intervals to clear both criteria across the extension and separately on the 2,808 plays with seven-second fades. We subtract Search from Recount for each recall difference.
 
 - **All plays.** Recount kept 631 of 691 gains, or 91.3% [88.3%, 93.9%]. The recall difference was −0.55 points [−0.96, −0.16].
 - **Seven-second fades.** Recount kept 291 of 317 gains, or 91.8% [88.3%, 95.0%]. The recall difference was −0.21 points [−0.71, +0.28].
@@ -67,7 +69,7 @@ A new window can bring together two groups that each won before. Their timing er
 
 In a retrospective audit we went back to the first search for every gain from Search. We marked hits by the time of their first peak. Then we froze the **earlier winners** – hits that counted on the original grid and fell inside the labelled play. We tested the same fit after the shift. The search itself never saw the labels. A first peak inside the play can still belong to a pair that extends beyond it. We applied the time restriction only after the search had fitted the alignment.
 
-**Table 2.** Each row counts recoveries out of 96 and 691. The last row compares what the unrestricted recount actually chose with the frozen set. Nine extension gains had no measured first fit and count as failures throughout.
+**Table 2.** Search gained 96 plays in the first study and 691 in the extension (v2). The first row tests the full list. The second requires the same fit to pass again with only in-play hits. Nine extension gains had no measured first fit and count as failures throughout.
 
 | Hits available or selected | First study | Extension |
 |---|--:|--:|
@@ -77,7 +79,9 @@ In a retrospective audit we went back to the first search for every gain from Se
 | All earlier winners survive | 48 | 366 |
 | Recount chose exactly those winners | 33 | 272 |
 
-In the extension, 619 plays passed using only earlier winners, with no substitutes. On 253 of those plays some winners dropped out. All survived on the other 366. Even then the unrestricted recount could choose additional hits. It picked the exact frozen set on just 272 plays. **The hits that could support a decision and the hits that actually did can differ.**
+On 94 of the first study’s 96 gains, the earlier winners alone could carry the decision. **Some could drop out.** We needed no replacements, but only 48 gains passed the stricter test of keeping every winner after both earlier checks. The unrestricted recount chose exactly the frozen set on 33.
+
+In the extension, restricting the recount to earlier winners left 619 successes, including 253 with losses. The last row asks what the unrestricted recount actually selected. Even where all the earlier winners could survive, the recount could choose extra hits or a different band.
 
 <!-- src: 1031, 1071, 1081, 1101, paired -->
 
@@ -85,9 +89,9 @@ In the extension, 619 plays passed using only earlier winners, with no substitut
 
 The first search assigns each fingerprint pair to a window by the time of its first peak. Refining those times can put two peaks out of order. Once the old search advanced to the next window, it could put an earlier peak’s pair there too. Gunfinger now assigns each pair by its own time. This correction (matcher v3) can change a fit before either count begins.
 
-We repeated both studies. On one 15 s fade the shifted count went from **60, 346 and 3** hits in three windows to **68 and 419** in two. More hits, but one window too few. Recount fell from **563 to 562**. It still recovered 94 of Search’s 96 gains, with five other plays instead of six. In the extension, all three methods kept the same credits.
+We compared the same plays under v2 and v3. On one 15 s fade the shifted count went from **60, 346 and 3** hits in three windows to **68 and 419** in two. More hits, but one window too few. In the first study Recount fell from **563 to 562**. Under v3 it still recovered 94 of Search’s 96 gains and added 5 others. In the extension, all three methods kept the same credits.
 
-Strict retention moved from **48 to 49 of 96** and from **366 to 365 of 691**. On the first study, allowing losses still gave 94 and the unrestricted recount still picked exactly the frozen set on 33. The extension’s retention test remains unresolved. Tables 1 and 2 and the placement plot describe the original runs.
+Strict retention of earlier winners moved from **48 to 49 of 96** in the first study and from **366 to 365 of 691** in the extension. On the first study, allowing losses still gave 94 and the unrestricted recount still picked exactly the frozen set on 33. The extension’s test of retaining Search gains remains unresolved. Tables 1 and 2 and the placement plot describe the original runs.
 
 <!-- src: window-repeat, 1351, 1352, 1353 -->
 
@@ -171,7 +175,7 @@ Gunfinger offers the recount with `identify --window-rule shifted`. It keeps the
 
 ## How to check the results
 
-Choose the [matcher version](/material/unmixdb-window-test/#which-matcher-produced-the-numbers) and use the [extended offline recipe](/material/unmixdb-window-test/#repeat-both-studies-offline) to repeat both studies with local archives. A [separate command](/material/unmixdb-window-test/#check-paired-starts-from-one-run) checks Table 3 from one run’s saved results, including how the 660 extra credits split between completing pairs and reaching new blends. Comparing individual decisions across versions requires both runs. These repeats use the same recordings and exclude the shared-passage tests and listening audit. The private evidence remains withheld. See the [methods and additional results](/research/window-study-methods/) <span class="draft-mark">Draft</span> for scoring, uncertainty, related work and the limits of that repeat.
+Choose the [matcher version](/material/unmixdb-window-test/#which-matcher-produced-the-numbers) and use the [extended offline recipe](/material/unmixdb-window-test/#repeat-both-studies-offline) to repeat both studies with local archives. The [results check](/material/unmixdb-window-test/#check-the-paper-against-the-results) replays the decisions behind Tables 1 and 2 and the extension test. A [separate command](/material/unmixdb-window-test/#check-paired-starts-from-one-run) checks Table 3 from one run’s saved results, including how the 660 extra credits split between completing pairs and reaching new blends. Comparing individual decisions across versions requires both runs. These repeats use the same recordings and exclude the shared-passage tests and listening audit. The private evidence remains withheld. See the [methods and additional results](/research/window-study-methods/) <span class="draft-mark">Draft</span> for scoring, uncertainty, related work and the limits of that repeat.
 
 <!-- src: 1062, 1101, 1361, 1441 -->
 
