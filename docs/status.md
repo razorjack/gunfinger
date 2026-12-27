@@ -599,3 +599,11 @@ Verify the source mapping and proposed distribution before release.
 Integrated `f6bc0735` locally. The independent replay confirmed one
 lost Recount credit in the control. The three methods kept the same
 extension credits play by play despite 201 changed first-search lists.
+
+## 2026-12-27, session 225, old evidence after additions
+
+[Scope](brief-225.md) and [checks](session-225-checklist.md).
+Exchange first-pass scan decisions in both directions on the
+synthetic watcher updates. Check old files and copies separately.
+[1470](experiments/1470-old-evidence.md) registers the paired study
+after independent method review and 32 scoped tests.
