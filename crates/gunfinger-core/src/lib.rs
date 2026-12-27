@@ -6,6 +6,7 @@ pub mod engine;
 pub mod gap_search;
 pub mod gaps;
 pub mod hash;
+pub mod identify;
 pub mod index;
 pub mod indexing;
 pub mod invariant;

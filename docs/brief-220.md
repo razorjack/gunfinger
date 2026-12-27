@@ -22,3 +22,8 @@ Use only the frozen development protocol, standard fixture suite and
 generated inputs. No new draws, evaluation roles, labels, library writes
 or network access. The watcher study, index lifetime, stable interface,
 concurrency and resource controls remain open. See [checks](session-220-checklist.md).
+
+[CLI results](experiments/1424-shared-cli.md) and
+[regression](experiments/1425-shared-regression.md) support sharing
+the operation on the checked inputs. Timing now includes grouping.
+The NAS accuracy failure and the frozen report differences remain.

@@ -5,7 +5,7 @@
 //! again the search time of one ladder (experiment 0016).
 
 use clap::ValueEnum;
-use gunfinger_core::speed::{Rung, key_lock_ladder, ladder};
+use gunfinger_core::identify::Mode;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum, Serialize, Deserialize)]
@@ -32,17 +32,12 @@ impl PlaybackChoice {
         }
     }
 
-    /// Every rung a search with this choice may search. `gaps` searches
-    /// the key-locked half only over some stretches, which `identify`
-    /// decides (`gunfinger_core::gap_search`); a search that takes the
-    /// rungs alone, as `explain` does, searches both ladders.
-    pub fn rungs(self) -> Vec<Rung> {
+    pub fn mode(self) -> Mode {
         match self {
-            PlaybackChoice::Turntable => ladder(),
-            PlaybackChoice::KeyLock => key_lock_ladder(),
-            PlaybackChoice::Both | PlaybackChoice::Gaps => {
-                ladder().into_iter().chain(key_lock_ladder()).collect()
-            }
+            Self::Turntable => Mode::Turntable,
+            Self::KeyLock => Mode::KeyLock,
+            Self::Both => Mode::Both,
+            Self::Gaps => Mode::Gaps,
         }
     }
 }

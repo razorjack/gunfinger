@@ -1,8 +1,8 @@
 //! `gunfinger stats`: size and shape of the peak store and the index.
 
+use gunfinger_core::identify::Method;
 use gunfinger_core::index::{Index, Posting};
 use gunfinger_core::profile::Profile;
-use gunfinger_core::search::Matcher;
 use miette::IntoDiagnostic;
 use serde::Serialize;
 
@@ -76,11 +76,7 @@ struct Projection {
 }
 
 pub fn run(source: &Source, format: Format, console: &Console) -> miette::Result<()> {
-    let catalog = Catalog::open(
-        Indexable::find(source, console)?,
-        Matcher::default(),
-        console,
-    )?;
+    let catalog = Catalog::open(Indexable::find(source, console)?, Method::Fitted, console)?;
     let stats = measure(&catalog)?;
     match format {
         Format::Human => print_human(&stats),
@@ -94,15 +90,16 @@ pub fn run(source: &Source, format: Format, console: &Console) -> miette::Result
 
 fn measure(catalog: &Catalog) -> miette::Result<Stats> {
     let profile = Profile::CURRENT;
-    let assets = catalog.index.assets();
+    let index = catalog.prepared.index();
+    let assets = index.assets();
     let audio_seconds: f64 = assets.iter().map(|asset| asset.duration_seconds).sum();
     let mut store_bytes = 0;
     for asset in assets {
         store_bytes += catalog.store.record_bytes(&asset.path).into_diagnostic()?;
     }
     let census = peak_census(catalog, &profile);
-    let postings = catalog.index.posting_count();
-    let index_bytes = catalog.index.size_bytes();
+    let postings = index.posting_count();
+    let index_bytes = index.size_bytes();
     let mean_track_seconds = audio_seconds / assets.len() as f64;
     let projected_seconds = PROJECTED_TRACKS * mean_track_seconds;
     let postings_per_second = postings as f64 / audio_seconds;
@@ -133,11 +130,10 @@ fn measure(catalog: &Catalog) -> miette::Result<Stats> {
             postings_per_second,
             bytes: index_bytes,
             bytes_per_posting: index_bytes as f64 / postings as f64,
-            delta_varint_bytes_per_posting: (offsets_bytes
-                + delta_varint_bytes(&catalog.index) as f64)
+            delta_varint_bytes_per_posting: (offsets_bytes + delta_varint_bytes(index) as f64)
                 / postings as f64,
         },
-        buckets: buckets(&catalog.index),
+        buckets: buckets(index),
         projection: Projection {
             tracks: PROJECTED_TRACKS,
             audio_seconds: projected_seconds,

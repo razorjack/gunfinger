@@ -127,6 +127,8 @@ impl GapJoin {
 pub struct OverGaps {
     pub detections: Vec<Detection>,
     pub stretches: Vec<(f64, f64)>,
+    /// Actual slices passed to the recovery search, in stretch order.
+    pub sample_ranges: Vec<Range<usize>>,
 }
 
 /// `first`, the detections of a search of a query of `length` samples at
@@ -141,38 +143,24 @@ pub fn over_gaps(
     rate: u32,
     join: GapJoin,
     options: Options,
-    search: impl FnMut(Range<usize>) -> Vec<Detection>,
+    mut search: impl FnMut(Range<usize>) -> Vec<Detection>,
 ) -> OverGaps {
-    let stretches = stretches(&first, length as f64 / f64::from(rate));
+    let rate = f64::from(rate);
+    let stretches = stretches(&first, length as f64 / rate);
     let mut detections = first;
-    detections.extend(
-        in_stretches(&stretches, length, rate, search)
-            .into_iter()
-            .flatten(),
-    );
+    let mut sample_ranges = Vec::with_capacity(stretches.len());
+    for &(start, end) in &stretches {
+        let from = (start * rate).round() as usize;
+        let to = ((end * rate).round() as usize).min(length);
+        let range = from..to;
+        detections.extend(moved(search(range.clone()), from as f64 / rate));
+        sample_ranges.push(range);
+    }
     OverGaps {
         detections: join.join(detections, options),
         stretches,
+        sample_ranges,
     }
-}
-
-/// What `search` finds in each of `stretches` (seconds) of a query of
-/// `length` samples at `rate`, in the query's time, stretch by stretch.
-fn in_stretches(
-    stretches: &[(f64, f64)],
-    length: usize,
-    rate: u32,
-    mut search: impl FnMut(Range<usize>) -> Vec<Detection>,
-) -> Vec<Vec<Detection>> {
-    let rate = f64::from(rate);
-    let mut found = Vec::new();
-    for &(start, end) in stretches {
-        let from = (start * rate).round() as usize;
-        let to = ((end * rate).round() as usize).min(length);
-        let offset = from as f64 / rate;
-        found.push(moved(search(from..to), offset));
-    }
-    found
 }
 
 /// Detections timed from a stretch's start, moved to the query's time.
@@ -202,13 +190,29 @@ pub fn search_key_lock_over_gaps_with_progress(
 ) -> OverGaps {
     let key_locked = key_lock_ladder();
     let first = search_with_progress(index, samples, profile, &ladder(), jobs, options, progress);
-    over_gaps(
+    recover_key_lock(
         first,
         samples.len(),
         profile.sample_rate,
-        GapJoin::ConfidentFirst,
         options,
         |range| search_with(index, &samples[range], profile, &key_locked, jobs, options),
+    )
+}
+
+fn recover_key_lock(
+    first: Vec<Detection>,
+    length: usize,
+    rate: u32,
+    options: Options,
+    search: impl FnMut(Range<usize>) -> Vec<Detection>,
+) -> OverGaps {
+    over_gaps(
+        first,
+        length,
+        rate,
+        GapJoin::ConfidentFirst,
+        options,
+        search,
     )
 }
 
@@ -227,11 +231,10 @@ pub fn search_key_lock_over_gaps(
     let mut first = search_with(index, samples, profile, &ladder(), jobs, options);
     first.retain(|detection| keep(detection));
     let key_locked = key_lock_ladder();
-    over_gaps(
+    recover_key_lock(
         first,
         samples.len(),
         profile.sample_rate,
-        GapJoin::ConfidentFirst,
         options,
         |range| search_with(index, &samples[range], profile, &key_locked, jobs, options),
     )
@@ -331,6 +334,65 @@ mod tests {
         assert!(confident.evidence.is_confident());
         assert!(!stronger.evidence.is_confident());
         (confident, stronger)
+    }
+
+    #[test]
+    fn recovery_prefers_confidence_then_restores_hit_order_and_ties() {
+        let (strong, mut possible) = confident_and_stronger_possible();
+        let mut tie = detection(1, 100.0, 118.0, 317);
+        tie.evidence.windows = 2;
+        let mut high = detection(2, 100.0, 118.0, 510);
+        high.evidence.windows = 2;
+        possible.start_seconds = 0.0;
+        possible.end_seconds = 18.0;
+        let first = vec![tie.clone(), strong.clone(), high.clone()];
+        let options = crate::search::Matcher::Fitted.options();
+        let search = |range: Range<usize>| {
+            if range.start == 0 {
+                Vec::new()
+            } else {
+                vec![possible.clone()]
+            }
+        };
+        let recovered = recover_key_lock(first.clone(), 1500, 10, options, search);
+        assert_eq!(recovered.sample_ranges, [0..1100, 1200..1500]);
+        assert_eq!(recovered.detections, [high.clone(), tie.clone(), strong]);
+
+        let by_hits = over_gaps(first, 1500, 10, GapJoin::Hits, options, search);
+        possible.start_seconds = 120.0;
+        possible.end_seconds = 138.0;
+        assert_eq!(by_hits.detections, [high, possible, tie]);
+    }
+
+    #[test]
+    fn recovery_uses_the_matchers_overlap_rule_and_the_rounded_sample_clock() {
+        let first = detection(1, 0.0, 40.076, 317);
+        let mut other = detection(1, 1.0, 20.0, 100);
+        other.speed = SpeedRatio(1.05);
+        other.playback = Playback::KeyLocked;
+        let recover = |matcher: crate::search::Matcher| {
+            recover_key_lock(vec![first.clone()], 601, 10, matcher.options(), |range| {
+                assert_eq!(range, 301..601);
+                vec![other.clone()]
+            })
+        };
+        let fitted = recover(crate::search::Matcher::Fitted);
+        let single = recover(crate::search::Matcher::SinglePass);
+        assert_eq!(fitted.stretches, [(40.076 - 10.0, 60.1)]);
+        assert_eq!(single.detections, std::slice::from_ref(&first));
+        other.start_seconds += 30.1;
+        other.end_seconds += 30.1;
+        assert_eq!(fitted.detections, [first, other]);
+    }
+
+    #[test]
+    fn possible_segments_of_a_confident_play_can_prevent_recovery() {
+        let first = vec![detection(1, 0.0, 30.0, 317), detection(1, 32.0, 50.0, 100)];
+        let options = crate::search::Matcher::Fitted.options();
+        let result = recover_key_lock(first.clone(), 500, 10, options, |_| panic!("covered"));
+        assert!(result.stretches.is_empty());
+        assert!(result.sample_ranges.is_empty());
+        assert_eq!(result.detections, first);
     }
 
     #[test]

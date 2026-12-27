@@ -179,9 +179,12 @@ fn under_entry(
 ) -> Result<Vec<FoundPlay>, String> {
     let profile = Profile::CURRENT;
     let offset = left.offset;
-    let ladder = playback.rungs();
+    let ladder = playback.mode().rungs();
+    let index = catalog.prepared.index();
+    // Masked audio always uses the unshifted rule, even after shifted grading.
+    let options = catalog.prepared.method().matcher().options();
     let dropped = |detection: &Detection| {
-        let path = &catalog.index.asset(detection.asset).path;
+        let path = &index.asset(detection.asset).path;
         let start = offset + detection.start_seconds;
         let end = offset + detection.end_seconds;
         Dropped::of(path, start, end, taken_out, &report.plays).is_some()
@@ -190,22 +193,12 @@ fn under_entry(
         // What would be dropped covers no time, so that key lock is still
         // searched where only the taken-out track's remains, or a track
         // named there already, are confident.
-        PlaybackChoice::Gaps => search_key_lock_over_gaps(
-            &catalog.index,
-            &left.samples,
-            &profile,
-            jobs,
-            catalog.matcher.options(),
-            |detection| !dropped(detection),
-        ),
-        _ => search_with(
-            &catalog.index,
-            &left.samples,
-            &profile,
-            &ladder,
-            jobs,
-            catalog.matcher.options(),
-        ),
+        PlaybackChoice::Gaps => {
+            search_key_lock_over_gaps(index, &left.samples, &profile, jobs, options, |detection| {
+                !dropped(detection)
+            })
+        }
+        _ => search_with(index, &left.samples, &profile, &ladder, jobs, options),
     };
     let candidates: Vec<Detection> = detections
         .into_iter()
@@ -220,7 +213,7 @@ fn under_entry(
     let kept: Vec<Detection> = candidates
         .into_iter()
         .filter(|detection| {
-            let path = &catalog.index.asset(detection.asset).path;
+            let path = &index.asset(detection.asset).path;
             !*verdicts
                 .entry(detection.asset)
                 .or_insert_with(|| shared.with(catalog, path))

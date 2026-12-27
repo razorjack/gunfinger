@@ -14,27 +14,24 @@ Research publication still takes about two thirds of our time. For
 the product, the first priority is an embeddable Rust matcher
 ([decision 24](decisions-queue.md#24-embedding-gunfinger)).
 
-**Next, extract identification under [ADR 0031](adr/0031-embedding-gunfinger.md).**
-The [parent checks](experiments/1411-cli-results.md) distinguish
-key-lock recovery from turntable alone and unrestricted playback.
-Use the [direct comparison](research/cli-parity/README.md) again.
-Test exact ranges and confident-first suppression in the new operation
-before grouping. CLI totals and final plays cannot establish either.
+The CLI now uses the [core operation](../crates/gunfinger-core/src/identify.rs)
+through grouped plays under [ADR 0031](adr/0031-embedding-gunfinger.md).
+The [direct checks](experiments/1424-shared-cli.md) and
+[development comparison](experiments/1425-shared-regression.md) found
+no changed answer. The internal interface assumes a raw index for the
+current profile and canonical samples. Keep the public API open.
 
-1. Move [search and grouping](research/2026-12-27-libgunfinger.md#order-of-work-and-rejection-tests)
-   into the core with the CLI as the first client. Compare the CLI
-   directly with its parent and run the full regression procedure.
-2. **ID watcher.** When an app adds a file, can it find that record in
+1. **Next, ID watcher.** When an app adds a file, can it find that record in
    an old mix? Compare searching saved gaps with searching whole mixes.
    Measure misses at gap boundaries and wrong answers when searching
    only a few new files. Keep the confidence rule fixed. Start from
    [0267](experiments/0267-recurring-passages-retrieval.md) and
    [0268](experiments/0268-recurring-passages-cost-and-speed-range.md).
-3. Use the watcher results to design index reuse. Compare incremental
+2. Use the watcher results to design index reuse. Compare incremental
    updates with a clean rebuild after additions, removals and replacements.
    Test cancellation, progress and shared memory and worker limits
    before supporting an app.
-4. Return evidence for copies and shared passages separately from
+3. Return evidence for copies and shared passages separately from
    confident identifications. Evaluate retrieval (0295–0296) before
    considering two-way time maps for recordings with drift or skips.
 

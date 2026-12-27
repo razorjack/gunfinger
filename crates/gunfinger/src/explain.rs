@@ -6,10 +6,11 @@ use std::time::Duration;
 
 use gunfinger_core::confidence::{Confidence, Evidence, Pass, Rule, WindowRule};
 use gunfinger_core::decode::{Excerpt, decode};
+use gunfinger_core::identify::Method;
 use gunfinger_core::index::{AssetId, Index};
 use gunfinger_core::profile::Profile;
 use gunfinger_core::search::{
-    Detection, MIN_HITS_TO_REFINE, Matcher, Options, Trace, WINDOW_SECONDS, WindowLine, trace_with,
+    Detection, MIN_HITS_TO_REFINE, Matcher, Trace, WINDOW_SECONDS, WindowLine, trace_with,
 };
 use gunfinger_core::speed::Playback;
 use gunfinger_core::timecode::{format_seconds, format_timecode};
@@ -28,8 +29,7 @@ pub struct Request<'a> {
     pub at: Duration,
     pub around: Duration,
     pub playback: PlaybackChoice,
-    pub matcher: Matcher,
-    pub window_rule: Option<WindowRule>,
+    pub method: Method,
     /// Only assets whose path contains this, ignoring case.
     pub asset: Option<&'a str>,
     pub limit: usize,
@@ -46,7 +46,7 @@ pub fn run(request: &Request) -> miette::Result<()> {
         .wrap_err_with(|| format!("cannot read {}", request.audio.display()))?;
     let catalog = Catalog::open(
         Indexable::find(&request.source, request.console)?,
-        request.matcher,
+        request.method,
         request.console,
     )?;
     let start = on_window_grid(request.at.saturating_sub(request.around));
@@ -60,17 +60,15 @@ pub fn run(request: &Request) -> miette::Result<()> {
     };
     let profile = Profile::CURRENT;
     let audio = decode(request.audio, profile.sample_rate, excerpt).into_diagnostic()?;
-    let ladder = request.playback.rungs();
+    let ladder = request.playback.mode().rungs();
+    let index = catalog.prepared.index();
     let trace = trace_with(
-        &catalog.index,
+        index,
         &audio.samples,
         &profile,
         &ladder,
         request.jobs,
-        Options {
-            window_rule: request.window_rule,
-            ..catalog.matcher.options()
-        },
+        catalog.prepared.method().options(),
         |done, parts| {
             request
                 .console
@@ -81,20 +79,14 @@ pub fn run(request: &Request) -> miette::Result<()> {
 
     let end = start.saturating_add(audio.duration());
     print_scope(request, start, end);
-    let candidates = candidates(&trace.detections, &catalog.index, request.asset);
+    let candidates = candidates(&trace.detections, index, request.asset);
     if candidates.is_empty() {
-        println!("{}", nothing_found(&catalog.index, request.asset));
+        println!("{}", nothing_found(index, request.asset));
     } else {
-        print_candidates(
-            request,
-            &catalog.index,
-            &trace,
-            &candidates,
-            start.as_secs_f64(),
-        );
+        print_candidates(request, index, &trace, &candidates, start.as_secs_f64());
     }
     if request.windows {
-        print_windows(request, &catalog.index, &trace, &candidates, start, end);
+        print_windows(request, index, &trace, &candidates, start, end);
     }
     Ok(())
 }
@@ -128,8 +120,8 @@ fn print_scope(request: &Request, start: Duration, end: Duration) {
         println!("The requested time falls outside the decoded excerpt.");
     }
     println!("Candidates before grouping. A whole recording can give different matches.");
-    let rule = request.matcher.pass().rule();
-    if request.window_rule.is_some() {
+    let rule = request.method.matcher().pass().rule();
+    if request.method.window_rule().is_some() {
         println!(
             "Each fit uses two grids of {WINDOW_SECONDS} s windows offset by {} s. Counts stay separate.",
             WINDOW_SECONDS / 2.0
@@ -183,7 +175,11 @@ fn print_candidates(
         );
         println!(
             "{}",
-            counts(detection.evidence, request.matcher, request.window_rule)
+            counts(
+                detection.evidence,
+                request.method.matcher(),
+                request.method.window_rule()
+            )
         );
     }
     if candidates.len() > request.limit {
