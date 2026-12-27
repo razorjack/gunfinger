@@ -488,3 +488,11 @@ The author accepted [ADR 0031](adr/0031-embedding-gunfinger.md)
 under [decision 24](decisions-queue.md#24-embedding-gunfinger).
 Start with direct tests of the existing CLI. Keep the public interface
 open until the ID watcher study clarifies how an app will use the index.
+
+## 2026-12-27, session 219, testing the CLI before extraction
+
+[Scope](brief-219.md) and [checks](session-219-checklist.md).
+Compare the unchanged release CLI on synthetic inputs. Check searched
+intervals and suppression separately in the core.
+[1410](experiments/1410-cli-parity.md) registers the comparison
+after independent method review, release builds and 11 checker tests.
