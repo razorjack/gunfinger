@@ -523,3 +523,11 @@ replay reproduced both runs. See the [handoff](session-notes.md#session-219).
 Integrated `845e9be8` locally. Both captures replayed and the checker
 rejected all three deliberate changes. The extracted operation and
 its comparison with the parent remain ahead.
+
+## 2026-12-27, session 220, shared identification
+
+[Scope](brief-220.md) and [checks](session-220-checklist.md).
+Check the proposed extraction against the unchanged CLI and establish
+both development scales before changing production.
+[1420](experiments/1420-shared-identification.md) registers the comparison
+after independent method review. Start with the generated CLI pairs.
