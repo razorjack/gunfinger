@@ -35,7 +35,7 @@ def play(q, record, item, omitted):
         if s['measured']:
             fit = ms.fh.replay(candidates[0], label)
             row['survival'] = len(fit['C'].ids), len(fit['frozen'])
-    if s['recount']:
+    if s['miss'] and not s['rescued']:
         row['bands'] = [[len(ids) for _, ids in c.at(5)] for c in candidates]
     row['second_credit'] = any(d['confident'] and d['asset'] == q['target']
                                and d['start_seconds'] < label[1] and d['end_seconds'] > label[0]

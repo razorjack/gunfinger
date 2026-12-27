@@ -14,6 +14,19 @@ from test_unmixdb_window import candidate, record
 
 
 class Plays(unittest.TestCase):
+    def test_control_loss_keeps_the_failed_bands_for_comparison(self):
+        q = dict(name='example', target='t', surroundings='s', start_seconds=1, end_seconds=16,
+                 phase_seconds=1, join='fade', length_seconds=15)
+        item = dict(score=dict(plays=[dict(level='miss')]))
+        def call(start):
+            d = candidate('t', [(start, 16)], 25)
+            return results.play(q, record('example', [d]), item, record('example', []))
+        a, b = call(1), call(5)
+        self.assertTrue(a['any']['recount'])
+        self.assertTrue(b['any']['neither'])
+        self.assertEqual(a['bands'], [[100, 250, 25]])
+        self.assertEqual(b['bands'], [[250, 25]])
+
     def test_missing_first_fit_still_counts_as_a_gain(self):
         q = dict(name='example', target='t', surroundings='s', start_seconds=1, end_seconds=16,
                  phase_seconds=1, join='cut', length_seconds=15)

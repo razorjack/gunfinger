@@ -28,3 +28,14 @@ and the intervals. Paired examples and a replacement at equal margins
 test the comparison. The first 16 paper tests and then 19 passed,
 plus 93 analysis tests (regression). No skips. Manifest planning read
 only the two pinned inventories. No evidence scored before registration.
+
+## Replay and recovery
+
+At `ed9998d7` the first v2 run (first-v2) failed in the printed
+interval after replay. See [1461](experiments/1461-interval-format.md)
+and diagnostic. At `a2b450c2` both isolated checks (second-v2,
+second-v3), both expected rejections and the paired starts passed.
+The comparison (second-both) stopped at a missing key. The invented
+loss reproduced the failure (miss-before), then passed (miss-after).
+See [1462](experiments/1462-missing-bands.md) and bands for the
+independent count. Neither repair changed a pin or scoring operation.
