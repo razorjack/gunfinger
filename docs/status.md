@@ -646,3 +646,9 @@ matched. No product changes.
 Integrated `f0913839` locally on December 28. The replay matched
 both scores. A separate count confirmed that using stale detections
 split all six old and new copy pairs. All six pairs of additions held.
+
+## 2026-12-28, session 226, updating an index
+
+[Scope](brief-226.md) and [checks](session-226-checklist.md).
+Compare incremental updates with clean rebuilds on generated inputs.
+Check every posting and rerun the whole query after each edit.
