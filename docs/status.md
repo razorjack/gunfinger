@@ -652,3 +652,6 @@ split all six old and new copy pairs. All six pairs of additions held.
 [Scope](brief-228.md) and [checks](session-228-checklist.md).
 Test source selection and both reader routes in local exports without Git.
 Keep the public revision mapping open.
+After independent review and 88 fixture tests,
+[1500](experiments/1500-research-packages.md) registers the local
+packages and comparisons. Check the original runner first.

@@ -20,7 +20,8 @@ commands below. For the corrected first-pass window assignment use
 Use one checkout throughout each run. The corrected runner writes `matching`
 and `revision` to `versions.json`. The historical runner recorded
 only the revision to identify the code. These are local revisions.
-For a reduced checkout follow the [local package procedure](#run-from-a-local-source-package).
+For a reduced checkout follow the [local package procedure](#run-from-a-local-source-package)
+or [run without Git](#run-without-git).
 Check any eventual public distribution separately.
 
 The input digests, confidence rule and scoring definitions stay the same.
@@ -126,6 +127,88 @@ cd "$scratch/current"
 
 The checker needs no Git metadata or audio. These packages omit the
 kit, the site and the separate threshold transfer test.
+
+## Run without Git
+
+This separate local rehearsal uses `research_package.py`. No public
+revision or download is available. The **v2** runner reproduces the
+original paper. **v3** selects the first corrected reference.
+**current** selects a later corrected snapshot, fixed when the
+packages were prepared. The older [Git fixture procedure](#run-from-a-local-source-package)
+has its own pin for `current`. Use the **reader** from the same
+rehearsal for either matcher. It contains the paper checks and the
+version table. Article links refer to the site.
+
+Keep a trusted copy of `scripts/analysis/research_package.py` and
+`window_package.py` together outside the exports. Export requires
+the local source history. Verification needs only those two tools
+and Python. A future release needs an authenticated mapping from
+each role to the public source and the SHA-256 of `contents.json`.
+If history changes, use that mapping and verify the actual contents.
+Stop if either is missing or differs. A branch name, old local commit
+or disposable fixture revision cannot identify a public package.
+
+Start at the checkout root with the [cached tools](#run-it-with-one-command),
+[space and local archives](#repeat-both-studies-offline) described below.
+Set `scratch` and `archives` to separate absolute directories outside
+the checkout. Use a fresh scratch directory per run. Stop on failure.
+For either corrected runner set `matcher=v3`.
+
+```sh
+umask 077
+tool="$PWD/scripts/analysis/research_package.py"
+runner=v2
+matcher=v2
+src="$scratch/$runner"
+reader="$scratch/reader"
+run="$scratch/repeat"
+python3 -IB "$tool" export "$runner" "$src"
+python3 -IB "$tool" export reader "$reader"
+python3 -IB "$tool" verify "$runner" "$src"
+python3 -IB "$tool" verify reader "$reader"
+cd "$src"
+export CARGO_NET_OFFLINE=true
+export CARGO_TARGET_DIR="$scratch/target"
+python3 -IB scripts/analysis/reproduce_mixing.py --archives-dir "$archives" --out "$run" --jobs 8
+python3 -IB scripts/analysis/hit_sufficiency.py public "$run/control" > "$scratch/sufficiency.json"
+python3 -IB "$tool" verify "$runner" "$src"
+cd "$reader"
+python3 -IB scripts/analysis/check_paired_starts.py --matcher "$matcher" "$run"
+python3 -IB docs/publication/paper/check_results.py "--$matcher" "$run"
+```
+
+With unpacked packages, skip both export commands and set `tool`
+to the trusted verifier. Keep build files outside the packages.
+For the fixture suite run `scripts/check-public.sh` from the current
+runner with the target directory set as above. The suite also needs
+Node 22.7 or later and the Rust components listed below.
+
+The runner records `sha256:` followed by its manifest digest in
+`control/versions.json` under `revision`. Compare it with the verifier's
+output. Check the [result and statistics digests](#repeat-both-studies-offline)
+even if the command succeeds. From the reader use the [two-run
+comparison](#check-the-paper-against-the-results) to check agreement
+by play. Keep both runs local.
+
+The reader also contains the [engine comparison](/research/comparing-fingerprints/) <span class="draft-mark">Draft</span>
+and its arithmetic checks. They require a separate historical aggregate,
+absent from the packages. Only with authorised local access, supply
+that file at `docs/experiments/data/0803-risk-curves.json` in a separate
+reader copy. From that copy run
+
+```sh
+python3 -IB "$tool" verify reader "$PWD" --with-aggregate
+python3 -B docs/publication/paper/check_engines.py
+python3 -B scripts/analysis/engine_weights.py counts > "$scratch/counts.csv"
+python3 -B scripts/analysis/engine_weights.py scenarios > "$scratch/weights.csv"
+cmp "$scratch/counts.csv" docs/research/2026-12-27-engine-counts.csv
+cmp "$scratch/weights.csv" docs/research/2026-12-27-engine-weights.csv
+python3 -B scripts/analysis/check_engine_weights.py "$scratch/counts.csv" "$scratch/weights.csv"
+```
+
+This checks the reported arithmetic and the weighting example. It
+does not repeat retrieval, establish the underlying judgments or
+estimate the accuracy of the current matcher.
 
 ## What the test asks
 
@@ -277,10 +360,11 @@ tests of borderline matches, the causes of blend failures or the two engines.
 Use a **successful extended run**. Keep the saved reports and hit
 records, including the control and omissions. Set `run` to the
 absolute path of its output directory as for [paired starts](#check-paired-starts-from-one-run).
-Switch to the root of a full checkout containing
+For outputs from the [Git-free rehearsal](#run-without-git), use its
+reader. For earlier packages switch to a full checkout containing
 `docs/publication/paper/check_results.py`, its companion
 `window_results.py`, the articles, this recipe and `scripts/analysis`.
-None of the three reduced packages contains this paper check.
+The three earlier Git fixture packages omit this paper check.
 Use Python 3.11 or later. No audio, build or Git metadata is needed.
 
 For the original v2 tables and headline run
@@ -334,7 +418,8 @@ directory. For the full checkout example, run
 run="$PWD/work/repeat"
 ```
 
-Now use the root of the **current package or checkout** containing
+For the [Git-free rehearsal](#run-without-git), use its reader.
+For the earlier route use the **current package or checkout** containing
 `scripts/analysis/check_paired_starts.py` and its sibling modules.
 The two earlier revisions above predate this checker. In the same
 shell, for corrected v3 run
