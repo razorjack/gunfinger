@@ -488,3 +488,11 @@ The author accepted [ADR 0031](adr/0031-embedding-gunfinger.md)
 under [decision 24](decisions-queue.md#24-embedding-gunfinger).
 Start with direct tests of the existing CLI. Keep the public interface
 open until the ID watcher study clarifies how an app will use the index.
+
+## 2026-12-27, session 222, checking paired starts from one run
+
+[Scope](brief-222.md) and [checks](session-222-checklist.md).
+Check Table 3 and the extra Recount credits from each extended run
+separately. The retained inventory and 63 focused tests passed.
+After method review and 65 tests, [1440](experiments/1440-paired-check.md)
+registers the reader command and the separate retained-file checks.
