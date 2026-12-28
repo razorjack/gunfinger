@@ -663,3 +663,6 @@ the two window repeats against the historical pins.
 The [original runner](experiments/1503-original-package.md) and
 reader checks passed on fresh outputs. The extension test remains
 unresolved. Check individual credits against the corrected run.
+The first corrected repeat [stopped during control scoring](experiments/1504-interrupted-control.md).
+Keep the incomplete attempt separate. Check the entire fresh command
+against the same pins.

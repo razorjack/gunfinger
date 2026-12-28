@@ -116,3 +116,13 @@ The two wrong-matcher logs exited 1 before any counts. S/v2.sha256
 covers 104 retained files, including run and search logs. Its SHA-256
 is `e6a55a2dd7dc765d84ebc6f653b3b10cc3de9bc04e17ee0e52d6cbcfc0edbd76`.
 Scratch fell from 48 GiB to under 4 GiB before the current repeat.
+
+## Interruption
+
+[1504](experiments/1504-interrupted-control.md) records the first
+current attempt. The earlier S/serial.log and incomplete current
+logs are under S/interrupted. Resume from S/retry-current in
+gf228-corrected-retry, S/retry.log and S/current-study.log. Require
+the successful resource record, S/current-pins.log and statistics
+before reducing the output. Check for VERIFIED in S/retry.log and
+the final paired comparison before accepting completion.
