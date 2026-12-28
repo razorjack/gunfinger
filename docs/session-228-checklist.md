@@ -106,3 +106,13 @@ Two fixture test threads can each launch a command with its own default
 worker count. After noticing this, limited the running suite to two
 CPUs and kept that limit in S/box for fixture repeats. S/recipe-site.log
 rechecked the build and links after clarifying the writable directory.
+
+## Original package
+
+S/public2.log passed 1,159 Rust tests, 14 Node tests and 46 Python
+tests without skips. S/historical.log passed the locked v3 release
+build. S/v2-launch.log, S/reduce-v2.log and S/read-v2.log exited 0.
+The two wrong-matcher logs exited 1 before any counts. S/v2.sha256
+covers 104 retained files, including run and search logs. Its SHA-256
+is `e6a55a2dd7dc765d84ebc6f653b3b10cc3de9bc04e17ee0e52d6cbcfc0edbd76`.
+Scratch fell from 48 GiB to under 4 GiB before the current repeat.
