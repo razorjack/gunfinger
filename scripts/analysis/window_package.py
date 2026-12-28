@@ -144,12 +144,11 @@ def manifest(version, files):
     return (json.dumps(data, sort_keys=True, indent=2) + '\n').encode()
 
 
-def export(version, root):
+def write_sources(revision, names, root, transform=substitute):
     repo = Path(__file__).resolve().parents[2]
     root.mkdir()
     files = {}
-    revision = REVISIONS[version]
-    paths = sorted(sources(version))
+    paths = sorted(names)
     entries = git(repo, 'ls-tree', '-z', revision, '--', *paths).split(b'\0')
     if len(entries) != len(paths) + 1:
         raise ValueError('incomplete source tree')
@@ -158,13 +157,18 @@ def export(version, root):
         mode, kind, oid = metadata.split()
         if path != name.encode() or mode not in (b'100644', b'100755') or kind != b'blob':
             raise ValueError(f'expected regular Git source {name}')
-        content = substitute(name, git(repo, 'cat-file', 'blob', oid))
+        content = transform(name, git(repo, 'cat-file', 'blob', oid))
         dest = root / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
         if mode == b'100755':
             dest.chmod(0o700)
         files[name] = [mode.decode(), sha256(content).hexdigest()]
+    return files
+
+
+def export(version, root):
+    files = write_sources(REVISIONS[version], sources(version), root)
     (root / MANIFEST).write_bytes(manifest(version, files))
     verify(version, root)
 
@@ -192,6 +196,8 @@ def inventory(root, fixture=False):
         for name in names:
             path = base / name
             info = regular_file(path)
+            if info.st_mode & 0o011 and not info.st_mode & stat.S_IXUSR:
+                raise ValueError('missing owner execute permission')
             result[path.relative_to(root).as_posix()] = '100755' if info.st_mode & 0o111 else '100644'
     return result
 

@@ -15,7 +15,9 @@ comes first on the [website](website.md). The
 [engine comparison](publication/paper/engines.md) are for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The author approved the 702 UnmixDB results with exact timings.
-Review the reduced tables before release. Keep the original kit withheld.
+The [offline rehearsal](experiments/1502-package-map.md) verified both
+window studies without Git. Map public revisions and check the actual
+packages and reduced tables before release. Keep the original kit withheld.
 The credited 20.88 s analysis input is approved. Keep the mix audio,
 private evidence and keys local.
 See [decisions 21 and 22](decisions-queue.md#publication).
@@ -702,3 +704,34 @@ Integrated `20113347` locally. Of 171 checks on retained files, 34
 had detections after the edit. The independent count confirmed that
 23 of those 34 changed evidence. No grade changed. Keep the prototype
 in research.
+
+## 2026-12-28, session 228, rehearsing the research distribution
+
+[Scope](brief-228.md) and [checks](session-228-checklist.md).
+Test source selection and both reader routes in local exports without Git.
+Keep the public revision mapping open.
+After independent review and 88 fixture tests,
+[1500](experiments/1500-research-packages.md) registers the local
+packages and comparisons. Check the original runner first.
+[1501](experiments/1501-reader-sources.md) removes internal article
+notes from the reader export. Repeat the checks with the new manifest.
+[1502](experiments/1502-package-map.md) records the verified source
+mapping. Both engine CSVs and the draft site checks passed. Verify
+the two window repeats against the historical pins.
+The [original runner](experiments/1503-original-package.md) and
+reader checks passed on fresh outputs. The extension test remains
+unresolved. Check individual credits against the corrected run.
+The first corrected repeat [stopped during control scoring](experiments/1504-interrupted-control.md).
+Keep the incomplete attempt separate. Check the entire fresh command
+against the same pins.
+The [corrected repeat](experiments/1505-corrected-package.md) and
+paired comparison passed. Recount lost one control credit. All three
+principal methods kept the same extension credits by play. Review
+the packages and repeat the independent checks.
+Both reviews and the [post-cleanup replay](session-228-checklist.md#final-review)
+are complete. See the [handoff](session-notes.md#session-228).
+Map public revisions and verify the actual distribution before release.
+Integrated `f454313e` locally. The integration replay verified both
+104-file inventories, the paper checks, the engine tables and all
+four wrong-matcher rejections. An independent count confirmed one
+lost control credit and unchanged extension totals. No release.

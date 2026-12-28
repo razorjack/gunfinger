@@ -282,8 +282,9 @@ statistics wait for D7.
   group (1381). Removing one speed-change condition eliminates the reversal.
   The [engine check](publication/paper/check.md#17-checking-the-engine-comparison)
   recovers the joint rates and recall gaps. The first two tables
-  support arithmetic checks only. Verify the proposed distribution
-  separately before release.
+  support arithmetic checks only. The [reader](publication/unmixdb-window-test.md#run-without-git)
+  reproduces both weighting CSVs with a separate local aggregate.
+  Keep that input out of the packages.
   The [offline recipe](publication/unmixdb-window-test.md) covers the
   original and extended repeats (1062, sessions 186–187) and the
   [corrected matcher](research/2026-12-27-window-repeat.md).
@@ -296,10 +297,12 @@ statistics wait for D7.
   reproduced the [corrected](experiments/1451-package-current.md)
   and [historical](experiments/1452-package-history.md) results.
   The [paper check](publication/unmixdb-window-test.md#check-the-paper-against-the-results)
-  uses a full checkout to replay the first two tables and compare the
-  two versions by play. The [extension test](experiments/1463-article-results.md)
-  remains unresolved. Map the source revisions before repeating the [fixture checks](evaluation.md#a-first-check)
-  and both studies on the proposed public distribution.
+  now runs outside Git with the reader and local results. The
+  [extension test](experiments/1463-article-results.md) remains unresolved.
+  [Local commits and package digests](experiments/1502-package-map.md)
+  identify the two matchers and their sources. Public references remain
+  unassigned. Map them after any history changes and verify the actual
+  distribution, including both studies and [fixtures](evaluation.md#a-first-check).
   Seek independent shared passages, real short plays timed by ear and
   prospective comparisons (D1, D6, 0941,
   [questions](publication/paper/open-questions.md), [internal follow-ups](brief-160.md)).
