@@ -1097,3 +1097,7 @@ manifests. Public revisions remain unassigned.
   and what detailed evidence could reveal. Keep the original kit,
   recordings, renders and detailed records out of these packages.
   The author decides when to publish.
+- The independent final Sol high review found no issues. The
+  [post-cleanup replay](session-228-checklist.md#final-review)
+  matched the single and paired outputs and the negative controls.
+  Keep S/REGISTERED, S/READER and S/WORK-DONE with the evidence.

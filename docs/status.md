@@ -670,3 +670,6 @@ The [corrected repeat](experiments/1505-corrected-package.md) and
 paired comparison passed. Recount lost one control credit. All three
 principal methods kept the same extension credits by play. Review
 the packages and repeat the independent checks.
+Both reviews and the [post-cleanup replay](session-228-checklist.md#final-review)
+are complete. See the [handoff](session-notes.md#session-228).
+Map public revisions and verify the actual distribution before release.

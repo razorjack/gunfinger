@@ -11,7 +11,7 @@
   v3 separately. Compare the two fresh runs individually and together.
 - [x] Check engine arithmetic and both CSVs. Build and audit the draft
   offline. Document the mapping, unresolved checks and reader steps.
-- [ ] Obtain independent final review, repair, retest, replay and
+- [x] Obtain independent final review, repair, retest, replay and
   inspect both verdict diffs before handoff. Leave ACTIVE for integration.
 
 S is primary `work/s228`. Initial `python3 -B scripts/analysis/space.py
@@ -152,3 +152,33 @@ S/interrupted/control-files, keeping output private.
 S/route-help checked all four manifests and command options without
 a Git root in the namespace. Each extended command rejected an omitted
 `--archives-dir` before creating output.
+
+## Final review
+
+A second independent read-only Sol high review found no issues. It
+checked the earlier findings, code, instructions and recorded limits,
+without access to the data or scratch. S/reviewed-site.log records
+the repeat of five site tests, the build and static audit. The link
+counts matched. S/retire-builds.py checked both sets of retained files
+and removed disposable builds, temporary exports and caches. Keep
+S/site/website/dist and the inputs listed by S/site-reviewed.json.
+
+S/reviewed.log ended EXIT=0. All four fresh exports matched the recorded
+manifests. The 19 package, 70 reader and eight engine tests passed.
+Both 104-file inventories matched. Both single-run checks, sufficiency,
+four expected failures, the paired comparison and the historical v3
+statistics replay matched the first outputs. S/reviewed-resources.log
+checked the exit and timing records. Scratch retained about 528 MiB.
+
+From the branch root set S to primary `work/s228`. To replay after
+cleanup use a new tag for both the log and output directories, e.g.
+
+```sh
+umask 077
+"$S/job" audit "$S/replay" audit
+```
+
+This checks the exports, retained evidence, engine tables and existing
+draft build. It requires the cached system tools, Bubblewrap and
+Beautiful Soup. No archive reads, new searches or site rebuild.
+Keep both verdict paths unchanged and leave ACTIVE for integration.
