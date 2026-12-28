@@ -666,3 +666,7 @@ unresolved. Check individual credits against the corrected run.
 The first corrected repeat [stopped during control scoring](experiments/1504-interrupted-control.md).
 Keep the incomplete attempt separate. Check the entire fresh command
 against the same pins.
+The [corrected repeat](experiments/1505-corrected-package.md) and
+paired comparison passed. Recount lost one control credit. All three
+principal methods kept the same extension credits by play. Review
+the packages and repeat the independent checks.

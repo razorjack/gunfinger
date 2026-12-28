@@ -79,6 +79,7 @@ Numbers can be missing and merges can arrive out of order.
 - [224](#session-224), 2026-12-27, checking the window paper, `s224-article-evidence`.
 - [227](#session-227), 2026-12-27, checking the engine comparison, `s227-engine-claims`.
 - [225](#session-225), 2026-12-27, old evidence after additions, `s225-old-evidence`.
+- [228](#session-228), 2026-12-28, local release rehearsal, `s228-release-rehearsal`.
 
 ## Session 161
 
@@ -1068,3 +1069,31 @@ The replay, Python tests and independent copy count passed
 The raw results agreed with both directions of the exchange.
 Reusing old evidence split all six pairs containing an old file.
 Keep the clean rebuild as the reference. No new baseline.
+
+## Session 228
+
+[Brief](brief-228.md), [checks](session-228-checklist.md) and
+[recipe](publication/unmixdb-window-test.md#run-without-git).
+Branch `s228-release-rehearsal` from `ab21f06d`. The first Sol high
+review preceded [1500](experiments/1500-research-packages.md) at
+`9e4dd936`. Keep that registration and the [reader repair](experiments/1501-reader-sources.md)
+at `078a7a3e` separate. [1502](experiments/1502-package-map.md)
+maps the original v2, historical v3 and current sources to the local
+manifests. Public revisions remain unassigned.
+
+- The [v2 run](experiments/1503-original-package.md) and the
+  [current repeat](experiments/1505-corrected-package.md) after an
+  [interruption](experiments/1504-interrupted-control.md) passed.
+  The historical v3 release build and statistics replay passed.
+  The reader checks the papers without Git. The window checks need
+  locally generated evidence. The engine check needs a separate
+  pinned aggregate. Both weighting CSVs matched. No new retrieval
+  for the engine paper, labels, product changes or baseline changes.
+- Primary `work/s228` holds the isolated exports, scripts, checksums,
+  retained outputs, logs and draft build. No browser, network or old
+  study evidence. Leave ACTIVE for integration.
+- Before release map the public revisions and recheck the actual
+  distribution. Check rights, credits, dependencies, source literals
+  and what detailed evidence could reveal. Keep the original kit,
+  recordings, renders and detailed records out of these packages.
+  The author decides when to publish.

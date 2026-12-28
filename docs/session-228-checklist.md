@@ -6,7 +6,7 @@
 - [x] Check the allowlists, provenance substitutions and invented
   failures. Obtain independent read-only method and code review.
   Commit 1500 and record the full revision in S/REGISTERED.
-- [ ] Verify packages, tests, wrong versions and missing dependencies.
+- [x] Verify packages, tests, wrong versions and missing dependencies.
   Repeat the original and corrected studies serially. Check historical
   v3 separately. Compare the two fresh runs individually and together.
 - [x] Check engine arithmetic and both CSVs. Build and audit the draft
@@ -69,15 +69,16 @@ S/REGISTERED is `9e4dd936`. S/READER is the subsequent export repair
 `078a7a3e`. From this checkout use `S=/absolute/path/to/work/s228`
 in the primary repository. S/job takes a fresh log name and a command.
 S/box uses Bubblewrap with a new network namespace and read-only
-sources. S/validate.py sources compares 223, S/final-packages exported
-repeats all four exports. S/post-reader.log and S/controls2.log passed.
+sources. Run `python3 -IB "$S/validate.py" sources` to compare with
+223. `"$S/final-packages" exported` repeated all four exports. S/post-reader.log and S/controls2.log passed.
 S/engine3.log repeated the comparisons on the repaired reader. The
 CSV SHA-256 values were
 
 - counts `5f792cf8110f67db4a934e64f99a69093b830cce8e0ac9036556f6ef3b643e02`
 - weights `90017adbacd00f4418ad55a58a3648c235b67b0e26f61936dcec0a07017bdec5`.
 
-S/site-src.py linked selected the tracked site and required dependencies.
+The command `python3 -IB "$S/site-src.py" linked` selected the tracked
+site and required dependencies.
 S/site-box ran `npm ci --offline --ignore-scripts`, `npm run build` and
 `npm run check`. Five tests passed without skips. S/check-site.py checked
 14 pages, 630 local links including 266 anchors, eight drafts, 29 direct
@@ -88,7 +89,7 @@ links to other checkout paths can differ. No remote or browser checks.
 
 ## Running and recovery
 
-S/binaries runs the current public fixtures and v3 locked release build
+S/binaries scheduled the current public fixtures and v3 release build
 with two workers in gf228-offline-fixtures. Check S/public.log,
 S/historical.log and S/binaries.log. S/serial in gf228-serial-checks
 waits for the v2 job. It checks exits, retains the verified nonaudio
@@ -126,3 +127,28 @@ gf228-corrected-retry, S/retry.log and S/current-study.log. Require
 the successful resource record, S/current-pins.log and statistics
 before reducing the output. Check for VERIFIED in S/retry.log and
 the final paired comparison before accepting completion.
+
+## Corrected package
+
+S/retry.log ended VERIFIED and EXIT=0. S/current-study.time has exit
+status 0. S/current-pins.log and S/reduce-current.log passed. S/current.sha256
+covers 104 retained files and has SHA-256
+`1d80c07992a5e7cb7ef0aee3524f8ad2193dc775d28c6e98796053eb306c3912`.
+S/read-current.log, S/v3-stats.log and S/paired.log passed. Both
+wrong-matcher commands exited 1 with empty standard output as required.
+The historical v3 command replays `window_statistics.audit` on current
+in a separate namespace and checks both its digest and the saved bytes.
+
+## Retained checks
+
+S/links228.py checks local links added since the base, source and tree
+IDs, all four manifests, Python syntax in the packages and both retained
+evidence digests. S/check-records.py checks resource records against
+exits including the negative controls. S/retained.log verifies both
+complete runs before reducing the interrupted control. The earlier
+attempt retains 22 nonaudio files with S/interrupted/retained.sha256.
+Verify them with `sha256sum -c ../retained.sha256` inside
+S/interrupted/control-files, keeping output private.
+S/route-help checked all four manifests and command options without
+a Git root in the namespace. Each extended command rejected an omitted
+`--archives-dir` before creating output.
