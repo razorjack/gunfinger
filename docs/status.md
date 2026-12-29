@@ -71,7 +71,9 @@ T3-36 without break pooling, opt-in. Use the original event stores
 Refined pooled points are a separate candidate (decision 17).
 Before a fresh draw account for [session 153](history/session-notes-70-161.md#session-153)
 including its own draws and ledger extension. Whether detection alone
-counts as exposure remains open.
+counts as exposure remains open. The [version study](research/2026-12-29-version-opportunities.md)
+stopped before testing a paired score. The documented leads cannot
+fill the calibration panel.
 
 ## Index
 
@@ -765,3 +767,31 @@ authorized change to the internal worker loop.
 Integrated `050a3c65` locally. A fifth capture matched all four earlier
 runs, including the weak detection check. All 18 cancellation checks
 passed again. The memory limit applies to reservations.
+
+## 2026-12-29, session 230, opportunities to compare versions
+
+[Scope](brief-230.md) and [checks](session-230-checklist.md).
+Check the supply of independent families and measure ordinary second-file
+nomination separately on the exposed development panel.
+After independent review, two release builds, the generated omission
+check and 15 tests passed. [1520](experiments/1520-version-opportunities.md)
+registers both questions. Check the historical ceilings and replay the
+development searches before interpreting coverage.
+[1521](experiments/1521-transfer-capacity.md) leaves ten documented
+leads and at most three with linked files that might supply transfers.
+Stop the prospective route. Check the retrospective comparison separately.
+The [capture](experiments/1522-nomination-replay.md) preserved all
+462 ordered results. Of 18 version directions, [nine](experiments/1523-directed-nominations.md)
+supplied both nominations with the pair and two with all files.
+[Omissions](experiments/1524-omissions-and-blends.md) still returned
+other nominees. Review the [study](research/2026-12-29-version-opportunities.md)
+and replay the checks.
+The final review found a [one-sample boundary case](experiments/1525-sample-intercept.md).
+With the observer reporting offsets in samples, 17 tests passed.
+Repeat the trace and check each displacement against the intended file.
+Both independent reviews and the [post-cleanup replay](session-230-checklist.md#final-review)
+are complete. No crop changed. All six displacements matched the
+independent count. See the [handoff](session-notes.md#session-230).
+Do not proceed to 231. The seven errors and validation restrictions stand.
+Integrated `d6d217f2` locally. The integration replay verified the
+inventory, both nomination counts and all six losses on hits.
