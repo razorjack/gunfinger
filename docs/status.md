@@ -795,3 +795,10 @@ independent count. See the [handoff](session-notes.md#session-230).
 Do not proceed to 231. The seven errors and validation restrictions stand.
 Integrated `d6d217f2` locally. The integration replay verified the
 inventory, both nomination counts and all six losses on hits.
+
+## 2026-12-29, session 233, stopping prepared identification
+
+[Scope](brief-233.md) and [checks](session-233-checklist.md).
+After independent method review, [1550](experiments/1550-prepared-cancellation.md)
+registers direct checks and both regression stages. Establish the
+unchanged parent and freeze its client results before editing the core.
