@@ -211,6 +211,9 @@ await check("both papers link to each other and to the relevant material", () =>
   const shared = "/research/shared-passages/";
   const timing = "/research/search-timing/";
   for (const [from, to] of [
+    ["/research/", "/research/which-record-played/"],
+    [shared, "/research/which-record-played/"],
+    ["/research/which-record-played/", shared],
     ["/research/", timing],
     [shared, timing],
     [methods, timing],
@@ -223,7 +226,7 @@ await check("both papers link to each other and to the relevant material", () =>
     ["/research/findings/", shared],
     [windows, engines],
     [engines, windows],
-    [windows, recipe],
+    [windows, recipe + "#repeat-both-studies-offline"],
     [windows, methods],
     [methods, windows],
     [methods, recipe],
@@ -250,6 +253,7 @@ await check("the seventh draft includes the paired counts and the extended recip
     [methods, 7],
     [html("/research/shared-passages/"), 2],
     [html("/research/search-timing/"), 1],
+    [html("/research/which-record-played/"), 3],
   ] as const) {
     assert.equal(
       (
@@ -280,6 +284,13 @@ await check("links to sections lead to an id on the destination page", () => {
   }
 });
 
+const compactTables = new Map([
+  ["/research/short-plays-and-window-placement/", { tables: 3, headings: 12, rows: 16 }],
+  ["/research/shared-passages/", { tables: 2, headings: 6, rows: 8 }],
+  ["/research/search-timing/", { tables: 1, headings: 3, rows: 2 }],
+  ["/research/which-record-played/", { tables: 3, headings: 9, rows: 13 }],
+]);
+
 const eachPage = async (browser: Browser): Promise<void> => {
   for (const path of pages)
     for (const dark of [false, true])
@@ -289,20 +300,11 @@ const eachPage = async (browser: Browser): Promise<void> => {
         const where = `${path} at ${width} px, ${dark ? "dark" : "light"}`;
         assert.deepEqual(errors, [], where);
         assert.deepEqual(foreign, [], where);
-        if (
-          path === "/research/short-plays-and-window-placement/" ||
-          path === "/research/shared-passages/" ||
-          path === "/research/search-timing/"
-        ) {
-          const timing = path === "/research/search-timing/";
-          const paired = path === "/research/short-plays-and-window-placement/";
+        const dimensions = compactTables.get(path);
+        if (dimensions) {
           const tables = page.locator(".md > .table");
-          assert.equal(await tables.count(), timing ? 1 : paired ? 3 : 2);
-          assert.equal(
-            await tables.locator("thead th").count(),
-            timing ? 3 : paired ? 12 : 6,
-            where,
-          );
+          assert.equal(await tables.count(), dimensions.tables, where);
+          assert.equal(await tables.locator("thead th").count(), dimensions.headings, where);
           assert.ok(
             await tables.evaluateAll((items) =>
               items.every((group, i) => {
@@ -321,19 +323,17 @@ const eachPage = async (browser: Browser): Promise<void> => {
             ),
             where + ": tables and scroll regions have captions and rows have headers",
           );
-          assert.equal(
-            await tables.locator("tbody tr").count(),
-            timing ? 2 : path === "/research/shared-passages/" ? 8 : 16,
-            where,
-          );
+          assert.equal(await tables.locator("tbody tr").count(), dimensions.rows, where);
           assert.ok(
             await tables.evaluateAll((items) =>
               items.every(
                 (t) =>
-                  t.getAttribute("aria-labelledby") === "table-3" || t.scrollWidth <= t.clientWidth,
+                  (location.pathname === "/research/short-plays-and-window-placement/" &&
+                    t.getAttribute("aria-labelledby") === "table-3") ||
+                  t.scrollWidth <= t.clientWidth,
               ),
             ),
-            where + ": paired counts fit without scrolling",
+            where + ": compact tables fit without scrolling",
           );
         }
         if (

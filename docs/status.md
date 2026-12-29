@@ -13,8 +13,10 @@ kept the old index usable after cancellation. Next test explicit
 cancellation and worker failures inside the core under the regression
 procedure. The public interface remains open. The interactive explanation
 comes first on the [website](website.md). The
-[seventh draft](publication/paper/draft.md) and
-[engine comparison](publication/paper/engines.md) are for the site alone.
+[seventh draft](publication/paper/draft.md),
+[engine comparison](publication/paper/engines.md) and
+[note on identifying a recording](publication/paper/which-record-played.md)
+are drafts for the site alone.
 The author still has to revise the personal draft and decide when to
 publish. The author approved the 702 UnmixDB results with exact timings.
 The [offline rehearsal](experiments/1502-package-map.md) verified both
@@ -795,3 +797,20 @@ independent count. See the [handoff](session-notes.md#session-230).
 Do not proceed to 231. The seven errors and validation restrictions stand.
 Integrated `d6d217f2` locally. The integration replay verified the
 inventory, both nomination counts and all six losses on hits.
+
+## 2026-12-29, session 234, identifying a version
+
+[Scope](brief-234.md) and [checks](session-234-checklist.md).
+After method review, [1560](experiments/1560-version-article.md)
+registers the article checks. Distinguish evidence for a passage from
+identifying the recording. Check both playbacks on the same pair.
+The [draft](publication/paper/which-record-played.md) shows identical
+samples from two different plays. The initial arithmetic and static site
+checks passed after correcting a stale recipe link assertion.
+Review the counts and repeat the offline checks.
+Both independent reviews and the [clean replay](experiments/1561-version-article-checks.md)
+are complete. The builds matched byte for byte. See the
+[handoff](session-notes.md#session-234) for remaining layout checks.
+Publication still awaits the author.
+Integrated `74ce735d` locally. The independent offline build reproduced
+all 148 files. Both links to the article mark it as a draft.
