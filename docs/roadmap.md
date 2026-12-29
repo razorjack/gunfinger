@@ -30,10 +30,14 @@ current profile and canonical samples. Keep the public API open.
 2. **Index updates tested on synthetic inputs.** The [scan exchange](research/2026-12-27-old-evidence.md)
    reproduced all 30 changes to old detections. The [packed update](research/2026-12-28-index-updates.md)
    matched clean searches on all 15 edits. It retained pairs but still
-   moved most postings. Rerun the whole query and regroup. Next test
-   cancellation, progress and shared memory and worker limits, including
-   whether a cancelled edit leaves the previous index usable.
-3. Return evidence for copies and shared passages separately from
+   moved most postings. Rerun the whole query and regroup.
+3. **Resource controls tested in isolation.** The [client](research/2026-12-29-library-resources.md)
+   kept the previous snapshot usable through interrupted edits.
+   [1541](experiments/1541-resource-parity.md) matched clean answers at
+   both worker budgets. Reservations limit admission. RSS remains unbounded.
+   Next test explicit cancellation and fallible scoped workers in the
+   internal fitted path under the full regression procedure.
+4. Return evidence for copies and shared passages separately from
    confident identifications. Evaluate retrieval (0295–0296) before
    considering two-way time maps for recordings with drift or skips.
 

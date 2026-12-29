@@ -8,8 +8,10 @@ first in product work. The CLI now uses the core through grouped plays
 ([ADR 0031](adr/0031-embedding-gunfinger.md)).
 The [index prototype](research/2026-12-28-index-updates.md) matched
 clean rebuilds on three synthetic queries. Rerun search and grouping
-after edits. Next test cancellation, progress and resource limits
-before choosing an interface. The interactive explanation
+after edits. The [resource study](research/2026-12-29-library-resources.md)
+kept the old index usable after cancellation. Next test explicit
+cancellation and worker failures inside the core under the regression
+procedure. The public interface remains open. The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md) and
 [engine comparison](publication/paper/engines.md) are for the site alone.
@@ -735,3 +737,31 @@ Integrated `f454313e` locally. The integration replay verified both
 104-file inventories, the paper checks, the engine tables and all
 four wrong-matcher rejections. An independent count confirmed one
 lost control credit and unchanged extension totals. No release.
+
+## 2026-12-29, session 232, shared resources for identification
+
+[Scope](brief-232.md) and [checks](session-232-checklist.md).
+Study progress, cancellation and shared allowances in an isolated
+Rust client. Compare with clean builds and the unchanged search on
+generated signals. Review the method before registration.
+After independent review and seven scoped tests, [1540](experiments/1540-library-resources.md)
+registers eight states with both worker budgets and interruptions
+through publication. Run both captures and check the weak clock fault.
+The first capture matched all eight clean states at one and three
+workers. The altered weak source end failed comparison as required.
+Check the repeat and recount the work in flight.
+The [repeat](experiments/1541-resource-parity.md) reproduced every
+answer. [1542](experiments/1542-resource-drain.md) verified cancellation
+at 18 points and three computing roles under contention. Review the
+[limits](research/2026-12-29-library-resources.md) before final replay.
+The final review found gaps in slot lifetime and peak accounting.
+[1543](experiments/1543-resource-lifetime.md) tests admission,
+coordinator resumption and cancelled result disposal. Repeat the
+registered checks with the revised client.
+Both independent reviews and the [clean replay](experiments/1543-resource-lifetime.md)
+are complete. All ten tests passed and the captures reproduced.
+See the [handoff](session-notes.md#session-232) before a separately
+authorized change to the internal worker loop.
+Integrated `050a3c65` locally. A fifth capture matched all four earlier
+runs, including the weak detection check. All 18 cancellation checks
+passed again. The memory limit applies to reservations.
