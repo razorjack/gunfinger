@@ -735,3 +735,13 @@ Integrated `f454313e` locally. The integration replay verified both
 104-file inventories, the paper checks, the engine tables and all
 four wrong-matcher rejections. An independent count confirmed one
 lost control credit and unchanged extension totals. No release.
+
+## 2026-12-29, session 230, opportunities to compare versions
+
+[Scope](brief-230.md) and [checks](session-230-checklist.md).
+Check the supply of independent families and measure ordinary second-file
+nomination separately on the exposed development panel.
+After independent review, two release builds, the generated omission
+check and 15 tests passed. [1520](experiments/1520-version-opportunities.md)
+registers both questions. Check the historical ceilings and replay the
+development searches before interpreting coverage.
