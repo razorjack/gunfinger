@@ -9,7 +9,7 @@
 - [x] Verify development provenance, scope and release fixtures.
 - [x] Review, register both comparisons and write S/REGISTERED.
 - [x] Measure inventory and retrieval separately. Audit denominators.
-- [ ] Final review, retest, replay, remove disposable audio and hand off.
+- [x] Final review, retest, replay, remove disposable audio and hand off.
 
 ## Preparation
 
@@ -91,3 +91,50 @@ S/boundary.log preserves the invented failure (exit 1).
 [1525](experiments/1525-sample-intercept.md) records the correction
 and repeat criteria. Clarified the full denominator and added direct
 loss reasons. Build, tests and fixture with suffix 3 all exited 0.
+
+Use the following for the final evidence. The earlier S/replay requires
+the seconds-based reader from the registration. The revised trace at
+`ed6a74a3` retains S/first/clean.txt as the ordinary output. S/retrace.py
+checks all pinned source and render bytes before and after the trace
+and seals the new observations in S/corrected. It requires the renders
+and is a historical command after cleanup.
+
+```sh
+"$S/job" retrace env PYTHONPATH="$PWD/$R:$PWD/scripts/analysis" python3 "$S/retrace.py"
+"$S/job" corrected-check "$S/final-check" corrected-check
+```
+
+S/check-repeat.py checks all fitted windows and anchors by query,
+including suppressed fits. It compares all existing counts and every
+crop, then verifies the loss counters. The corrected summary, detail
+and family scripts read the new capture. Retain the old reader's
+outputs and both private traces for comparison.
+
+The repeat used 3 min 28 s on the shared host. S/retrace.log and
+S/corrected-check.log exited 0. [1525](experiments/1525-sample-intercept.md)
+records the comparison. S/retention recorded S/final.sha, including
+the original S/evidence.sha. After verifying both captures, S/clear-audio.py
+removed the 32 scratch links, 156 renders, 188 PCM streams and nine
+invented files. Originals stayed read-only. S/retention.log and
+S/cleanup.log exited 0.
+
+For an integration replay use a fresh suffix in both positions below.
+Run from the branch root with the primary work directory and its
+absolute session wrapper. No audio or build target is needed. The script
+reads the permitted metadata pins and archived development results.
+It checks both receipts, the inventory, retained detection and anchor
+records, blind nominations, joint counts, family tables, links,
+formatting and all 17 invented tests.
+
+```sh
+# Set M to the absolute primary checkout.
+export D="$M/work/day-2026-12-29" S="$M/work/s230" Q="$M/work/s168"
+export R=docs/research/version-opportunities
+"$D/run" 230 "$S/job" final "$S/final-check" final
+```
+
+S/final.log exited 0 after audio cleanup. The replay matched all
+1,541 fits, 720 crops, earlier counts and new displacement checks.
+Removed only the three disposable Cargo targets after checking their
+cache signatures (S/targets.log, exit 0). Keep the release clients,
+private evidence and ACTIVE for integration. No restricted suite.

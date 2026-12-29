@@ -1,7 +1,9 @@
 # When does search supply both versions?
 
 **Do not proceed to 231.** The documented material cannot fill even the
-calibration panel. Ordinary retrieval on previously exposed recordings
+calibration panel. At most three of ten leads have linked files that
+could supply transfers. Calibration requires six verified transfers
+among twelve fresh families. Ordinary retrieval on previously exposed recordings
 answers a separate question about which comparisons search makes possible.
 Neither study measures a version discrepancy or changes an identification.
 
@@ -63,8 +65,9 @@ version would miss most of the losses after confidence. With all 32
 files indexed, the candidate was confident on both playbacks in **eight
 of 18 ordered comparisons**. In all eight, it nominated the actual
 source when the candidate was unplayed. On the reverse playback, only
-**two of those same eight** nominated that file again. A paired experiment needs the second result
-to compare a false candidate with a true one.
+**two of those same eight** nominated that file again. A paired
+experiment needs the second result to compare a false candidate with
+a true one.
 
 The comparison uses the [ordinary search](../experiments/1522-nomination-replay.md)
 and a file-level nomination rule. Let A and C be two designated files.
@@ -137,9 +140,9 @@ pair, including controls. [1524](../experiments/1524-omissions-and-blends.md)
 counts all confident recording names. The table here counts the highest-hit
 confident line of each designated file with all 32 files present. Each
 entry shows confident lines → lines nominating the other exact file.
-Each column starts with all 26 directions. On dual both files play.
+Each nomination column starts with all 26 directions. On dual both files play.
 
-| Render | Relative → first file | First file → relative | Direct wrong recording names |
+| Render | Relative → first file | First file → relative | Direct errors across searches |
 |---|---:|---:|---:|
 | Plan cue | 10 → 10 | 23 → 6 | 15 |
 | Extended | 12 → 12 | 26 → 5 | 16 |

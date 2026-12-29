@@ -82,6 +82,7 @@ Numbers can be missing and merges can arrive out of order.
 - [229](#session-229), 2026-12-28, differences inside a shared passage, `s229-version-layers`.
 - [226](#session-226), 2026-12-28, updating an index, `s226-index-updates`.
 - [228](#session-228), 2026-12-28, local release rehearsal, `s228-release-rehearsal`.
+- [230](#session-230), 2026-12-29, opportunities to compare versions, `s230-version-opportunities`.
 
 ## Session 161
 
@@ -1188,3 +1189,42 @@ manifests. Public revisions remain unassigned.
 - Integrated `f454313e` locally. The integration replay and independent
   aggregate count passed. Keep the interrupted control separate.
   The registered extension test remains unresolved.
+
+## Session 230
+
+**Do not proceed to 231.** [Brief](brief-230.md),
+[checklist](session-230-checklist.md) and
+[study](research/2026-12-29-version-opportunities.md).
+Local branch `s230-version-opportunities` from `85d468e4`.
+[1520](experiments/1520-version-opportunities.md) registered both
+questions at `6fc0bb17` after the first independent review.
+
+[1521](experiments/1521-transfer-capacity.md), `577e9403`, reproduced
+the pinned inventory. Of ten connected leads only three have linked
+files that might supply a transfer. None has verified independence
+or blinded timing. The 12 and 24 family panels remain unfilled, as
+do their six and twelve transfer quotas. We cannot evaluate the
+four-family joint requirement. The supply outside this frame is unknown.
+
+[1522](experiments/1522-nomination-replay.md) through
+[1524](experiments/1524-omissions-and-blends.md), `14c2ecb2`, cover
+462 development searches. The 384 repeated searches reproduce the
+earlier confident file multiplicities. On the 18 ordered version
+comparisons, nine supplied the same alternate on both plays when
+only the pair remained from its family. With all 32 files, eight were
+confident on both plays. All eight chose the intended alternate on
+the false side and only two on the true side. On six, another file
+won on hits at the same run length. Count availability on both plays
+before investigating any discrepancy. These cues cannot qualify as an
+independent sample.
+
+The final independent review prompted the [sample correction](experiments/1525-sample-intercept.md)
+and direct displacement counts at `ed6a74a3`. Both release clients and
+17 scoped tests passed. No changes to the product, stores, baselines
+or decisions. All seven NAS errors remain. Keep validation closed.
+
+The [repeat](experiments/1525-sample-intercept.md) changed no crop.
+S/first holds the registered capture and S/corrected the verified repeat.
+Use the [final procedure](session-230-checklist.md#final-review) with a
+fresh suffix to replay without the removed audio. Retain both receipts
+and leave ACTIVE for integration. No next search or enrollment.

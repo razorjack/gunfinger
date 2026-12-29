@@ -757,3 +757,7 @@ and replay the checks.
 The final review found a [one-sample boundary case](experiments/1525-sample-intercept.md).
 With the observer reporting offsets in samples, 17 tests passed.
 Repeat the trace and check each displacement against the intended file.
+Both independent reviews and the [post-cleanup replay](session-230-checklist.md#final-review)
+are complete. No crop changed. All six displacements matched the
+independent count. See the [handoff](session-notes.md#session-230).
+Do not proceed to 231. The seven errors and validation restrictions stand.

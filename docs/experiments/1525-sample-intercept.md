@@ -21,3 +21,11 @@ fitted anchors and window IDs. Count changes to crop boundaries and
 require identical nominations, coverage and existing aggregates.
 Compare the new displacement counters to the earlier recount.
 Keep the registration, inputs, selection and thresholds unchanged.
+
+At `ed6a74a3`, all 32 input and 156 render digests matched before
+and after the repeat. The 462 ordered results matched the ordinary
+client. All 1,541 fit and anchor records agreed after accounting for
+the intercept unit. None of the 720 nominations changed its first
+sample or step count. The evaluator reproduced all six losses on hits
+and the 3/1/2 split by winner type in 1523. The inventory, counts and
+tables matched. See the [final checks](../session-230-checklist.md#final-review).
