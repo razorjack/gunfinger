@@ -802,3 +802,7 @@ inventory, both nomination counts and all six losses on hits.
 After method review, [1560](experiments/1560-version-article.md)
 registers the article checks. Distinguish evidence for a passage from
 identifying the recording. Check both playbacks on the same pair.
+The [draft](publication/paper/which-record-played.md) shows identical
+samples from two different plays. The initial arithmetic and static site
+checks passed after correcting a stale recipe link assertion.
+Review the counts and repeat the offline checks.

@@ -30,6 +30,23 @@ interface ArticleEntry {
 
 const entries: ArticleEntry[] = [
   {
+    slug: "which-record-played",
+    kind: "notes",
+    status: "draft",
+    date: "2026-12-29",
+    summary:
+      "Play an edit or mix its parts on separate decks. The samples can be identical. See why one wrong recording passed at seven speeds and what happens when more versions enter the search.",
+    source: "docs/publication/paper/which-record-played.md",
+    contents: true,
+    draft: {
+      version: "Research note",
+      weak: [
+        "We constructed the plays from previously studied recordings.",
+        "We couldn’t verify which layers differed or test a paired score on independent families.",
+      ],
+    },
+  },
+  {
     slug: "short-plays-and-window-placement",
     kind: "paper",
     status: "draft",

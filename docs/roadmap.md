@@ -277,6 +277,8 @@ statistics wait for D7.
   The [shared-passage note](publication/paper/shared-passages.md)
   distinguishes source credit from clean answers (1151, 1181) and shows
   how cue placement changes extra names (1201, 1212, 1221).
+  [The version article](publication/paper/which-record-played.md) separates
+  matching a passage from identifying a recording (1510–16, 1520–25).
   [Search timing](publication/paper/search-timing.md) shows why even a
   full-window delay can prevent a match before refinement (1262, 1271–73). The
   [engine comparison](publication/paper/engines.md) keeps the original

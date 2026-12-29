@@ -144,6 +144,8 @@ With the source indexed, the default named a version on six plays under the orig
 
 <!-- src: 0940, 0941, 1162, listening -->
 
+What could distinguish an edit from a DJ playing its parts together? [The right break, the wrong record](/research/which-record-played/) <span class="draft-mark">Draft</span> works through an example and checks when search finds both files for comparison.
+
 ## Can we recover more faded plays safely?
 
 We tried two changes on development recordings from UnmixDB. Both had to recover plays without adding wrong names. Both failed that test and remain outside the CLI.
