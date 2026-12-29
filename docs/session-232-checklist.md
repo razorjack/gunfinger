@@ -33,3 +33,17 @@ Both builds, rustfmt, client Clippy with warnings denied and seven
 release tests passed. Earlier build1 failed test-module ordering.
 Builds 5 and 6 stopped on nonunique patch anchors before compiling.
 Fixed both and retained the logs. No scores before [1540](experiments/1540-library-resources.md).
+
+## Registered runs
+
+Recorded `e443860daf3cced0ca82d06180c07601174d91b0` alone in
+S/REGISTERED before measurement. With the same prefix as build7,
+use `$S/job first sh docs/research/library-resources/replay.sh $S/reviewed3 capture first`
+and substitute repeat for both occurrences of first. See S/first.log,
+S/repeat.log, S/reviewed3/{sources,binaries}.sha and the two capture
+directories under S/reviewed3. A failed weak clock control must exit 1
+with the ordered capture error. Keep it alongside the passing run.
+Both jobs exited 0 with negative exit 1. With the same prefix,
+`$S/job recount python3 $S/recount.py $S/reviewed3/first $S/reviewed3/repeat`
+checked complete bytes and recounted [1541](experiments/1541-resource-parity.md)
+and [1542](experiments/1542-resource-drain.md). See S/recount.log.

@@ -745,3 +745,10 @@ generated signals. Review the method before registration.
 After independent review and seven scoped tests, [1540](experiments/1540-library-resources.md)
 registers eight states with both worker budgets and interruptions
 through publication. Run both captures and check the weak clock fault.
+The first capture matched all eight clean states at one and three
+workers. The altered weak source end failed comparison as required.
+Check the repeat and recount the work in flight.
+The [repeat](experiments/1541-resource-parity.md) reproduced every
+answer. [1542](experiments/1542-resource-drain.md) verified cancellation
+at 18 points and three computing roles under contention. Review the
+[limits](research/2026-12-29-library-resources.md) before final replay.
