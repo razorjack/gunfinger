@@ -799,6 +799,17 @@ inventory, both nomination counts and all six losses on hits.
 ## 2026-12-29, session 233, stopping prepared identification
 
 [Scope](brief-233.md) and [checks](session-233-checklist.md).
-After independent method review, [1550](experiments/1550-prepared-cancellation.md)
-registers direct checks and both regression stages. Establish the
-unchanged parent and freeze its client results before editing the core.
+After method review, [1550](experiments/1550-prepared-cancellation.md)
+registered the [parent client](experiments/1551-parent-client.md) and
+[both parent stages](experiments/1552-parent-comparison.md).
+[Prepared identification](research/2026-12-29-prepared-cancellation.md)
+now returns cancellation or a worker-start error after joining.
+[Shutdown tests](experiments/1553-prepared-stop.md) passed.
+[Direct checks](experiments/1554-prepared-parity.md) and all twelve
+[development reports](experiments/1555-prepared-regression.md)
+matched the parent. Both builds still differ from December 15 on
+five small and six NAS reports. Both NAS sweeps failed on the same
+seven errors. The full suite passed with five optional Python skips.
+Both independent reviews and the [post-cleanup replay](session-233-checklist.md#final-review)
+are complete. See the [handoff](session-notes.md#session-233).
+Check temporary capacity before promising a memory bound.

@@ -9,6 +9,7 @@
 
 use crate::confidence::{Confidence, Evidence};
 use crate::index::AssetId;
+use crate::parallel::{SearchControl, UNINTERRUPTED};
 use crate::search::Detection;
 use crate::speed::{Playback, SpeedRatio};
 
@@ -120,10 +121,18 @@ impl Play {
 /// query time. Weak detections are left out: at chance level they would
 /// stretch plays over unrelated audio.
 pub fn group(detections: &[Detection]) -> Vec<Play> {
+    group_with(&UNINTERRUPTED, detections)
+}
+
+pub(crate) fn group_with(control: &SearchControl, detections: &[Detection]) -> Vec<Play> {
     let mut segments: Vec<&Detection> = detections
         .iter()
+        .take_while(|_| !control.stopped())
         .filter(|detection| detection.evidence.confidence() >= Confidence::Possible)
         .collect();
+    if control.stopped() {
+        return Vec::new();
+    }
     segments.sort_by(|a, b| {
         a.asset
             .cmp(&b.asset)
@@ -132,6 +141,9 @@ pub fn group(detections: &[Detection]) -> Vec<Play> {
 
     let mut plays: Vec<Play> = Vec::new();
     for segment in segments {
+        if control.stopped() {
+            return Vec::new();
+        }
         match plays.last_mut() {
             Some(play) if continues(play, segment) => play.segments.push(segment.clone()),
             _ => plays.push(Play {
@@ -161,11 +173,21 @@ pub struct SameAudio {
 /// asset id for plays from `group`) is kept. Plays with merely similar
 /// evidence (another rip or master of the recording) stay separate.
 pub fn merge_same_audio(plays: Vec<Play>) -> Vec<SameAudio> {
+    merge_with(&UNINTERRUPTED, plays)
+}
+
+pub(crate) fn merge_with(control: &SearchControl, plays: Vec<Play>) -> Vec<SameAudio> {
     let mut merged: Vec<SameAudio> = Vec::new();
     for play in plays {
+        #[cfg(test)]
+        control.visit("merge");
+        if control.stopped() {
+            return Vec::new();
+        }
         match merged
             .iter_mut()
-            .find(|kept| same_segments(&kept.play, &play))
+            .take_while(|_| !control.stopped())
+            .find(|kept| same_segments(control, &kept.play, &play))
         {
             Some(kept) => kept.also.push(play.asset),
             None => merged.push(SameAudio {
@@ -177,9 +199,12 @@ pub fn merge_same_audio(plays: Vec<Play>) -> Vec<SameAudio> {
     merged
 }
 
-fn same_segments(a: &Play, b: &Play) -> bool {
+fn same_segments(control: &SearchControl, a: &Play, b: &Play) -> bool {
     a.segments.len() == b.segments.len()
         && a.segments.iter().zip(&b.segments).all(|(a, b)| {
+            if control.stopped() {
+                return false;
+            }
             Detection {
                 asset: b.asset,
                 ..a.clone()

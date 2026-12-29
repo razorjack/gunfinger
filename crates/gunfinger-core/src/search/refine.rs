@@ -24,9 +24,9 @@ use super::chains::{chain_speed, speed_estimate, without_weak_ends};
 use super::lines::{LINE_SPAN_FRAMES, Line, MIN_LINE_HITS, WINDOW_SECONDS};
 use super::{Chained, Detection, Options, Search, SecondPassFit};
 use crate::confidence::{Evidence, Overlapping, Pass, WindowRule};
-use crate::hash::for_each_pair;
+use crate::hash;
 use crate::index::Index;
-use crate::parallel::map_in_order;
+use crate::parallel::SearchControl;
 use crate::profile::Profile;
 use crate::spectrogram::Signal;
 use crate::speed::{self, Playback, Rung, SpeedRatio};
@@ -68,21 +68,27 @@ pub(super) fn refine(
     lines: &[Line],
     chained: Vec<Chained>,
 ) -> Vec<Chained> {
-    let refined = map_in_order(&chained, search.jobs, |chained| {
-        let detection = &chained.detection;
-        if detection.evidence.hits < MIN_HITS_TO_REFINE {
-            return Some(detection.clone());
-        }
-        let chain: Vec<&Line> = chained.lines.iter().map(|&line| &lines[line]).collect();
-        at_fitted_speed(
-            search.index,
-            samples,
-            search.profile,
-            detection,
-            &chain,
-            search.options,
-        )
-    });
+    let refined = search.control.map(
+        &chained,
+        search.jobs,
+        || (),
+        |(), chained| {
+            let detection = &chained.detection;
+            if detection.evidence.hits < MIN_HITS_TO_REFINE {
+                return Some(detection.clone());
+            }
+            let chain: Vec<&Line> = chained.lines.iter().map(|&line| &lines[line]).collect();
+            at_fitted_speed(
+                search.control,
+                search.index,
+                samples,
+                search.profile,
+                detection,
+                &chain,
+                search.options,
+            )
+        },
+    );
     chained
         .into_iter()
         .zip(refined)
@@ -146,6 +152,7 @@ impl Alignment {
 }
 
 fn at_fitted_speed(
+    control: &SearchControl,
     index: &Index,
     samples: Signal,
     profile: &Profile,
@@ -182,6 +189,7 @@ fn at_fitted_speed(
         return None;
     }
     let candidate = Candidate {
+        control,
         index,
         samples,
         profile,
@@ -190,6 +198,9 @@ fn at_fitted_speed(
         shift: options.grid.shift_frames(profile),
     };
     let mut hits = candidate.hits_near(fitted, candidate.span.clone(), .., SEARCH_FRAMES);
+    if control.stopped() {
+        return None;
+    }
     let overlapping = options
         .window_rule
         .filter(|_| {
@@ -239,6 +250,7 @@ fn at_fitted_speed(
 /// at query frame `f` counts in window `(f + shift) / W`, as in the first
 /// pass.
 struct Candidate<'a> {
+    control: &'a SearchControl<'a>,
     index: &'a Index,
     samples: Signal<'a>,
     profile: &'a Profile,
@@ -267,36 +279,50 @@ impl Candidate<'_> {
             ..
         } = *self;
         let rate = f64::from(profile.sample_rate);
-        let points = alignment
-            .rung()
-            .signal_points(samples.slice(span.clone()), profile);
+        #[cfg(test)]
+        self.control.visit("fit");
+        let points = alignment.rung().points_until(
+            self.control,
+            samples.slice(span.clone()),
+            profile,
+            0..usize::MAX,
+        );
         let start_frame = profile.frames(span.start as f64 / rate);
         let window_frames = profile.frames(WINDOW_SECONDS);
         let mut hits = Vec::new();
-        for_each_pair(&points, |hash, anchor_point| {
+        for anchor_point in 0..points.len() {
+            if self.control.stopped() {
+                return Vec::new();
+            }
             let query_frame = start_frame + points[anchor_point].frame / alignment.speed;
             let window = ((query_frame + shift) / window_frames) as u32;
             if !windows.contains(&window) {
-                return;
+                continue;
             }
             let expected = alignment.at(query_frame);
-            let all = index.postings(hash);
-            let postings = if all.len() <= 64 {
-                all
-            } else {
-                index.postings_for_asset(hash, detection.asset)
-            };
-            for posting in postings {
-                let deviation = f64::from(posting.frame()) - expected;
-                if posting.asset() == detection.asset && deviation.abs() <= reach {
-                    hits.push(Hit {
-                        window,
-                        deviation,
-                        query_frame,
-                    });
+            for target in hash::targets(&points, anchor_point).take(hash::FAN_OUT) {
+                let hash = hash::pair_hash(points[anchor_point], points[target]);
+                let all = index.postings(hash);
+                let postings = if all.len() <= 64 {
+                    all
+                } else {
+                    index.postings_for_asset(hash, detection.asset)
+                };
+                for posting in postings {
+                    if self.control.stopped() {
+                        return Vec::new();
+                    }
+                    let deviation = f64::from(posting.frame()) - expected;
+                    if posting.asset() == detection.asset && deviation.abs() <= reach {
+                        hits.push(Hit {
+                            window,
+                            deviation,
+                            query_frame,
+                        });
+                    }
                 }
             }
-        });
+        }
         hits
     }
 }

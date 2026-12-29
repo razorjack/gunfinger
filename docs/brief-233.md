@@ -26,3 +26,8 @@ development comparison at both scales. No validation, listening, new
 draws, other recordings, shared writes or publication. Leave resource
 budgets, file interruption, API commitments, defaults, scoring and
 detector choices open or unchanged.
+
+[Outcome](experiments/1555-prepared-regression.md). The [internal
+operation](research/2026-12-29-prepared-cancellation.md) can stop
+without replacing the index. Both scales matched the verified parent.
+Keep the seven known NAS errors and the frozen reports unchanged.

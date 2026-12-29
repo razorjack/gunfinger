@@ -85,7 +85,7 @@ pub fn run(request: &Request) -> miette::Result<()> {
         let decoded = first
             .take()
             .unwrap_or_else(|| decode_recording(request, audio));
-        match decoded.map(|decoded| identify(request, &catalog, audio, decoded, under)) {
+        match decoded.and_then(|decoded| identify(request, &catalog, audio, decoded, under)) {
             Ok(report) => {
                 if let Some(saved) = saved {
                     let json = render(&report, ReportFormat::Json, request.style)?;
@@ -327,7 +327,7 @@ fn identify(
     audio_path: &Path,
     decoded: Decoded,
     under: bool,
-) -> Report {
+) -> miette::Result<Report> {
     let profile = Profile::CURRENT;
     let started = Instant::now();
     let Decoded {
@@ -347,6 +347,7 @@ fn identify(
         progress,
     );
     request.console.progress_done();
+    let found = found.into_diagnostic()?;
     if request.playback == PlaybackChoice::Gaps {
         let stretches = &found.stretches;
         let seconds = stretches
@@ -394,7 +395,7 @@ fn identify(
         matching.elapsed().as_secs_f64()
     ));
     report.gap_repeats = Some(repeats);
-    report
+    Ok(report)
 }
 
 #[cfg(test)]

@@ -4,12 +4,14 @@
 use std::ops::Range;
 
 use crate::confidence::WindowRule;
-use crate::gap_search::{key_lock_over_gaps_design, search_key_lock_over_gaps_with_progress};
+use crate::gap_search::{key_lock_over_gaps_design, recover_key_lock};
 use crate::hash;
 use crate::index::Index;
+use crate::parallel::SearchControl;
+pub use crate::parallel::{Cancellation, SearchError};
 use crate::plays::{self, SameAudio};
 use crate::profile::Profile;
-use crate::search::{self, Matcher, Options, search_with_progress};
+use crate::search::{self, Matcher, Options, Search};
 use crate::speed::{Rung, key_lock_ladder, ladder};
 
 /// Which motion to search for, distinct from the motion found in a segment.
@@ -132,36 +134,251 @@ impl PreparedIndex {
         mode: Mode,
         jobs: usize,
         progress: impl Fn(usize, usize) + Sync,
-    ) -> Identification {
-        let options = self.method.options();
+    ) -> Result<Identification, SearchError> {
+        self.identify_with_cancel(samples, mode, jobs, &Cancellation::default(), progress)
+    }
+
+    /// Like identify, checking a caller-owned flag through both passes
+    /// and gap recovery. Already admitted callbacks can finish. The final
+    /// check after grouping decides success. Retry with a fresh flag.
+    pub fn identify_with_cancel(
+        &self,
+        samples: &[f32],
+        mode: Mode,
+        jobs: usize,
+        cancel: &Cancellation,
+        progress: impl Fn(usize, usize) + Sync,
+    ) -> Result<Identification, SearchError> {
+        self.run(samples, mode, jobs, SearchControl::new(cancel), progress)
+    }
+
+    fn run(
+        &self,
+        samples: &[f32],
+        mode: Mode,
+        jobs: usize,
+        control: SearchControl,
+        progress: impl Fn(usize, usize) + Sync,
+    ) -> Result<Identification, SearchError> {
+        if control.stopped() {
+            return Err(SearchError::Cancelled);
+        }
         let profile = Profile::CURRENT;
-        let (detections, stretches, sample_ranges) = if mode == Mode::Gaps {
-            let over = search_key_lock_over_gaps_with_progress(
-                &self.index,
-                samples,
-                &profile,
-                jobs,
+        let options = self.method.options();
+        let rungs = if mode == Mode::Gaps {
+            ladder()
+        } else {
+            mode.rungs()
+        };
+        let search = Search {
+            index: &self.index,
+            profile: &profile,
+            ladder: &rungs,
+            jobs,
+            options,
+            control: &control,
+        };
+        let first = search.mono(samples, progress);
+        let (detections, stretches, sample_ranges) = if mode == Mode::Gaps && !control.stopped() {
+            let key_locked = key_lock_ladder();
+            let recovery = Search {
+                ladder: &key_locked,
+                ..search
+            };
+            let over = recover_key_lock(
+                &control,
+                first,
+                samples.len(),
+                profile.sample_rate,
                 options,
-                progress,
+                |range| {
+                    #[cfg(test)]
+                    control.visit("recovery");
+                    recovery.mono(&samples[range], |_, _| {})
+                },
             );
             (over.detections, over.stretches, over.sample_ranges)
         } else {
-            let detections = search_with_progress(
-                &self.index,
-                samples,
-                &profile,
-                &mode.rungs(),
-                jobs,
-                options,
-                progress,
-            );
-            (detections, Vec::new(), Vec::new())
+            (first, Vec::new(), Vec::new())
         };
-        Identification {
-            plays: plays::merge_same_audio(plays::group(&detections)),
+        let plays = plays::group_with(&control, &detections);
+        let plays = plays::merge_with(&control, plays);
+        control.finish(Identification {
+            plays,
             stretches,
             sample_ranges,
             settings: self.method.settings(mode),
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::io;
+    use std::sync::Barrier;
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::SeqCst};
+    use std::thread;
+
+    use super::*;
+    use crate::search::test_audio::{record, track};
+
+    fn fixture() -> (PreparedIndex, Vec<f32>) {
+        let samples = track(24., 8000);
+        let raw = Index::build(&[record("a", &samples), record("b", &samples)]).unwrap();
+        (PreparedIndex::new(raw, Method::Fitted), samples)
+    }
+
+    #[test]
+    fn cancellation_before_dispatch_and_during_progress_returns_no_answer() {
+        let (index, samples) = fixture();
+        let cancel = Cancellation::default();
+        cancel.cancel();
+        let result = index.identify_with_cancel(&samples, Mode::Both, 2, &cancel, |_, _| panic!());
+        assert!(matches!(result, Err(SearchError::Cancelled)));
+
+        let cancel = Cancellation::default();
+        let entered = Barrier::new(2);
+        let resume = Barrier::new(2);
+        thread::scope(|scope| {
+            let call = scope.spawn(|| {
+                index.identify_with_cancel(&samples, Mode::Both, 2, &cancel, |done, _| {
+                    if done == 1 {
+                        entered.wait();
+                        resume.wait();
+                    }
+                })
+            });
+            entered.wait();
+            cancel.cancel();
+            resume.wait();
+            assert!(matches!(call.join().unwrap(), Err(SearchError::Cancelled)));
+        });
+    }
+
+    #[test]
+    fn cancellation_reaches_both_workers_grouping_and_publication() {
+        let (index, samples) = fixture();
+        let expected = index
+            .identify(&samples, Mode::Turntable, 1, |_, _| {})
+            .unwrap();
+        assert_eq!(expected.plays[0].also.len(), 1);
+        for target in ["frame", "fit", "merge", "return"] {
+            let cancel = Cancellation::default();
+            let hook = |point: &str| {
+                if point == target {
+                    cancel.cancel();
+                }
+                Ok(())
+            };
+            let mut control = SearchControl::new(&cancel);
+            control.hook = Some(&hook);
+            let parts = AtomicUsize::new(0);
+            let result = index.run(&samples, Mode::Turntable, 1, control, |_, _| {
+                parts.fetch_add(1, SeqCst);
+            });
+            assert!(matches!(result, Err(SearchError::Cancelled)), "{target}");
+            assert_eq!(
+                parts.into_inner(),
+                if target == "frame" { 0 } else { ladder().len() }
+            );
+        }
+        let retry = index
+            .identify_with_cancel(
+                &samples,
+                Mode::Turntable,
+                2,
+                &Cancellation::default(),
+                |_, _| {},
+            )
+            .unwrap();
+        assert_eq!(retry.plays, expected.plays);
+        assert_eq!(retry.settings, expected.settings);
+    }
+
+    #[test]
+    fn silent_recovery_can_stop_after_the_last_progress_update() {
+        let (index, _) = fixture();
+        let samples = vec![0.; 8000 * 11];
+        for fail in [false, true] {
+            let cancel = Cancellation::default();
+            let recovering = AtomicBool::new(false);
+            let hook = |point: &str| {
+                if point == "recovery" {
+                    recovering.store(true, SeqCst);
+                }
+                if recovering.load(SeqCst) {
+                    if fail && point == "start" {
+                        return Err(io::Error::other("recovery"));
+                    }
+                    if point == "frame" {
+                        cancel.cancel();
+                    }
+                }
+                Ok(())
+            };
+            let mut control = SearchControl::new(&cancel);
+            control.hook = Some(&hook);
+            let parts = AtomicUsize::new(0);
+            let result = index.run(&samples, Mode::Gaps, 1, control, |_, _| {
+                parts.fetch_add(1, SeqCst);
+            });
+            assert_eq!(parts.into_inner(), ladder().len());
+            match result {
+                Err(SearchError::Start(e)) if fail => assert_eq!(e.to_string(), "recovery"),
+                Err(SearchError::Cancelled) if !fail => (),
+                _ => panic!("recovery must abort the whole request"),
+            }
+        }
+        let retry = index.identify(&samples, Mode::Gaps, 1, |_, _| {}).unwrap();
+        assert!(retry.plays.is_empty());
+        assert_eq!(retry.sample_ranges.len(), 1);
+        assert_eq!(retry.sample_ranges[0], 0..samples.len());
+    }
+
+    #[test]
+    fn failed_second_start_joins_the_busy_worker_and_keeps_the_error() {
+        let (index, samples) = fixture();
+        for race in [false, true] {
+            let cancel = Cancellation::default();
+            let started = AtomicUsize::new(0);
+            let retired = AtomicBool::new(false);
+            let frame = Barrier::new(2);
+            let release = Barrier::new(2);
+            let hook = |point: &str| {
+                match point {
+                    "start" if started.fetch_add(1, SeqCst) == 1 => {
+                        frame.wait();
+                        return Err(io::Error::other("second worker"));
+                    }
+                    "frame" => {
+                        frame.wait();
+                        release.wait();
+                    }
+                    "failed" => {
+                        if race {
+                            cancel.cancel();
+                        }
+                        release.wait();
+                    }
+                    "retired" => retired.store(true, SeqCst),
+                    _ => (),
+                }
+                Ok(())
+            };
+            let mut control = SearchControl::new(&cancel);
+            control.hook = Some(&hook);
+            let result = index.run(&samples, Mode::Both, 3, control, |_, _| {
+                panic!("unfinished rung")
+            });
+            assert!(retired.into_inner());
+            assert_eq!(started.into_inner(), 2);
+            assert!(matches!(result, Err(SearchError::Start(e)) if e.to_string()=="second worker"));
+            if !race {
+                let retry = index
+                    .identify_with_cancel(&samples, Mode::Turntable, 1, &cancel, |_, _| {})
+                    .unwrap();
+                assert_eq!(retry.plays[0].also.len(), 1);
+            }
         }
     }
 }

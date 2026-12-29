@@ -21,6 +21,7 @@ use std::ops::Range;
 use crate::confidence::{Confidence, Evidence, Pass, WindowRule};
 use crate::hash::Point;
 use crate::index::{AssetId, Index};
+use crate::parallel::{SearchControl, UNINTERRUPTED};
 use crate::peaks::Peak;
 use crate::profile::Profile;
 use crate::spectrogram::Signal;
@@ -307,13 +308,14 @@ pub fn search_with_progress(
     progress: impl Fn(usize, usize) + Sync,
 ) -> Vec<Detection> {
     let search = Search {
+        control: &UNINTERRUPTED,
         index,
         profile,
         ladder,
         jobs,
         options,
     };
-    search.samples(Signal::Mono(samples), progress).detections()
+    search.mono(samples, progress)
 }
 
 /// Like `search`, with a matcher's options or opt-in changes.
@@ -339,6 +341,7 @@ pub fn search_signal_with(
     options: Options,
 ) -> Vec<Detection> {
     let search = Search {
+        control: &UNINTERRUPTED,
         index,
         profile,
         ladder,
@@ -360,6 +363,7 @@ pub fn search_peaks(
     jobs: usize,
 ) -> Vec<Detection> {
     let search = Search {
+        control: &UNINTERRUPTED,
         index,
         profile,
         ladder,
@@ -397,6 +401,7 @@ impl Query<'_> {
         profile: &Profile,
         query_frames: Range<f64>,
         cached: &mut KeyLockPeaks,
+        control: &SearchControl,
     ) -> Vec<Point> {
         match self {
             Query::Samples(samples) => {
@@ -410,7 +415,8 @@ impl Query<'_> {
                     {
                         cached.hop = hop;
                         cached.frames = frames.clone();
-                        cached.peaks = crate::peaks::extract_signal_peaks_in(
+                        cached.peaks = crate::peaks::extract_until(
+                            control,
                             samples,
                             &Profile { hop, ..*profile },
                             frames.clone(),
@@ -427,7 +433,7 @@ impl Query<'_> {
                         })
                         .collect();
                 }
-                rung.points_in(samples, profile, frames)
+                rung.points_until(control, samples, profile, frames)
             }
             Query::Peaks(peaks) => {
                 let frames = stft_frames(query_frames, 1.0);
@@ -482,6 +488,7 @@ pub fn trace_with(
     progress: impl Fn(usize, usize) + Sync,
 ) -> Trace {
     let search = Search {
+        control: &UNINTERRUPTED,
         index,
         profile,
         ladder,
@@ -513,12 +520,13 @@ pub fn trace_with(
 }
 
 /// One search of `index` on each rung of `ladder`, on `jobs` threads.
-struct Search<'a> {
-    index: &'a Index,
-    profile: &'a Profile,
-    ladder: &'a [Rung],
-    jobs: usize,
-    options: Options,
+pub(crate) struct Search<'a> {
+    pub(crate) index: &'a Index,
+    pub(crate) profile: &'a Profile,
+    pub(crate) ladder: &'a [Rung],
+    pub(crate) jobs: usize,
+    pub(crate) options: Options,
+    pub(crate) control: &'a SearchControl<'a>,
 }
 
 /// A detection with the indexes, in the first pass's lines, of the lines
@@ -545,16 +553,24 @@ impl Searched {
 }
 
 impl Search<'_> {
+    pub(crate) fn mono(
+        &self,
+        samples: &[f32],
+        progress: impl Fn(usize, usize) + Sync,
+    ) -> Vec<Detection> {
+        self.samples(Signal::Mono(samples), progress).detections()
+    }
+
     /// The first pass over audio and, with the second pass, each detection
     /// measured again at its fitted speed, keeping its first-pass chain.
     fn samples(&self, samples: Signal, progress: impl Fn(usize, usize) + Sync) -> Searched {
         let first = self.first_pass(Query::Samples(samples), progress);
-        if !self.options.second_pass {
+        if self.control.stopped() || !self.options.second_pass {
             return first;
         }
         let mut refined = refine::refine(self, samples, &first.lines, first.chained);
         refined.sort_by_key(|chained| Reverse(chained.detection.evidence.hits));
-        let chained = suppressed(refined, self.options.second_overlap);
+        let chained = suppressed(self.control, refined, self.options.second_overlap);
         Searched {
             lines: first.lines,
             chained,
@@ -562,16 +578,9 @@ impl Search<'_> {
     }
 
     fn first_pass(&self, query: Query, progress: impl Fn(usize, usize) + Sync) -> Searched {
-        let lines = lines::on_ladder(
-            self.index,
-            query,
-            self.profile,
-            self.ladder,
-            self.jobs,
-            self.options.grid.shift_frames(self.profile),
-            progress,
-        );
+        let lines = lines::on_ladder(self, query, progress);
         let mut chained = chains::detections(
+            self.control,
             &lines,
             self.profile,
             self.options.links,
@@ -580,7 +589,7 @@ impl Search<'_> {
         chained.sort_by_key(|chained| Reverse(chained.detection.evidence.hits));
         Searched {
             lines,
-            chained: strongest_per_moment(chained, None),
+            chained: strongest_per_moment(self.control, chained, None),
         }
     }
 }
@@ -618,7 +627,13 @@ pub(crate) fn traced_detections_of(
     lines: &[Line],
     pass: Pass,
 ) -> Vec<(Detection, Vec<ChainWindow>)> {
-    let mut chained = chains::detections(lines, &Profile::CURRENT, Links::default(), false);
+    let mut chained = chains::detections(
+        &UNINTERRUPTED,
+        lines,
+        &Profile::CURRENT,
+        Links::default(),
+        false,
+    );
     for chained in &mut chained {
         chained.detection.evidence.pass = pass;
     }
@@ -684,6 +699,14 @@ pub fn joined(mut detections: Vec<Detection>, options: Options) -> Vec<Detection
 /// suppression decides (`gap_search::GapJoin::ConfidentFirst` orders
 /// confident detections first).
 pub fn suppressed_in_order(detections: Vec<Detection>, options: Options) -> Vec<Detection> {
+    suppress_with(&UNINTERRUPTED, detections, options)
+}
+
+pub(crate) fn suppress_with(
+    control: &SearchControl,
+    detections: Vec<Detection>,
+    options: Options,
+) -> Vec<Detection> {
     let chained = detections
         .into_iter()
         .map(|detection| Chained {
@@ -696,7 +719,7 @@ pub fn suppressed_in_order(detections: Vec<Detection>, options: Options) -> Vec<
     } else {
         SecondOverlap::Spans
     };
-    suppressed(chained, overlap)
+    suppressed(control, chained, overlap)
         .into_iter()
         .map(|chained| chained.detection)
         .collect()
@@ -766,11 +789,17 @@ pub fn merged_grids(first: Vec<Detection>, second: Vec<Detection>) -> Vec<Detect
 }
 
 /// `detections`, strongest first, less those `overlap` drops.
-fn suppressed(detections: Vec<Chained>, overlap: SecondOverlap) -> Vec<Chained> {
+fn suppressed(
+    control: &SearchControl,
+    detections: Vec<Chained>,
+    overlap: SecondOverlap,
+) -> Vec<Chained> {
     match overlap {
-        SecondOverlap::Spans => strongest_per_moment(detections, None),
+        SecondOverlap::Spans => strongest_per_moment(control, detections, None),
         SecondOverlap::Chains => detections,
-        SecondOverlap::SpansAtSpeed(share) => strongest_per_moment(detections, Some(share)),
+        SecondOverlap::SpansAtSpeed(share) => {
+            strongest_per_moment(control, detections, Some(share))
+        }
     }
 }
 
@@ -779,11 +808,21 @@ fn suppressed(detections: Vec<Chained>, overlap: SecondOverlap) -> Vec<Chained> 
 /// overlaps a stronger one of the same asset. With `speed_share`, only one
 /// whose speed differs from the stronger one's by at most that share of
 /// it. `detections` are sorted strongest first.
-fn strongest_per_moment(detections: Vec<Chained>, speed_share: Option<f64>) -> Vec<Chained> {
+fn strongest_per_moment(
+    control: &SearchControl,
+    detections: Vec<Chained>,
+    speed_share: Option<f64>,
+) -> Vec<Chained> {
     let mut kept: Vec<Chained> = Vec::new();
     for chained in detections {
         let detection = &chained.detection;
+        if control.stopped() {
+            break;
+        }
         let overlaps_stronger = kept.iter().any(|stronger| {
+            if control.stopped() {
+                return true;
+            }
             let stronger = &stronger.detection;
             stronger.asset == detection.asset
                 && stronger.start_seconds < detection.end_seconds
@@ -975,7 +1014,11 @@ mod tests {
             detection(1, 600.0, 700.0, 200), // played again later: kept
         ];
 
-        let kept = strongest_per_moment(strongest_first.into_iter().map(unchained).collect(), None);
+        let kept = strongest_per_moment(
+            &UNINTERRUPTED,
+            strongest_first.into_iter().map(unchained).collect(),
+            None,
+        );
 
         let spans: Vec<(u32, f64)> = kept
             .iter()
@@ -998,6 +1041,7 @@ mod tests {
         ];
 
         let over_all = strongest_per_moment(
+            &UNINTERRUPTED,
             strongest_first.iter().cloned().map(unchained).collect(),
             None,
         );
@@ -1031,6 +1075,7 @@ mod tests {
         ];
 
         let kept = strongest_per_moment(
+            &UNINTERRUPTED,
             strongest_first.into_iter().map(unchained).collect(),
             Some(0.006),
         );
@@ -1059,7 +1104,7 @@ mod tests {
                 unchained(at_speed(900, 1.05)),
                 unchained(at_speed(300, 1.05 * (1.0 + share_apart))),
             ];
-            strongest_per_moment(strongest_first, Some(SAME_SPEED_SHARE)).len() == 2
+            strongest_per_moment(&UNINTERRUPTED, strongest_first, Some(SAME_SPEED_SHARE)).len() == 2
         };
 
         for within in [0.0, 0.005_999, -0.005_999] {
@@ -1082,7 +1127,7 @@ mod tests {
             unchained(at_speed(300, 1.0 + 1.0 / 128.0)),
         ];
 
-        let kept = strongest_per_moment(strongest_first, Some(1.0 / 128.0));
+        let kept = strongest_per_moment(&UNINTERRUPTED, strongest_first, Some(1.0 / 128.0));
 
         assert_eq!(kept.len(), 1);
     }

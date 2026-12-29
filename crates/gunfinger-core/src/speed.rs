@@ -15,7 +15,8 @@
 use std::ops::Range;
 
 use crate::hash::Point;
-use crate::peaks::extract_signal_peaks_in;
+use crate::parallel::{SearchControl, UNINTERRUPTED};
+use crate::peaks::extract_until;
 use crate::profile::Profile;
 use crate::spectrogram::Signal;
 
@@ -76,9 +77,19 @@ impl Rung {
     /// Like `points`, for the peaks in the STFT frames `frames` of this
     /// rung's analysis only.
     pub fn points_in(self, signal: Signal, profile: &Profile, frames: Range<usize>) -> Vec<Point> {
+        self.points_until(&UNINTERRUPTED, signal, profile, frames)
+    }
+
+    pub(crate) fn points_until(
+        self,
+        control: &SearchControl,
+        signal: Signal,
+        profile: &Profile,
+        frames: Range<usize>,
+    ) -> Vec<Point> {
         match self {
-            Rung::Turntable(speed) => points_at_speed_in(signal, profile, speed, frames),
-            Rung::KeyLocked(tempo) => points_at_tempo_in(signal, profile, tempo, frames),
+            Rung::Turntable(speed) => points_at_speed_in(control, signal, profile, speed, frames),
+            Rung::KeyLocked(tempo) => points_at_tempo_in(control, signal, profile, tempo, frames),
         }
     }
 
@@ -131,10 +142,17 @@ fn speeds(extra: u32) -> impl Iterator<Item = SpeedRatio> {
 /// reference's. Transforming the coordinates of peaks picked on the query's
 /// own grid instead loses about half the surviving hashes (experiment 0001).
 pub fn points_at_speed(samples: &[f32], profile: &Profile, speed: SpeedRatio) -> Vec<Point> {
-    points_at_speed_in(Signal::Mono(samples), profile, speed, 0..usize::MAX)
+    points_at_speed_in(
+        &UNINTERRUPTED,
+        Signal::Mono(samples),
+        profile,
+        speed,
+        0..usize::MAX,
+    )
 }
 
 fn points_at_speed_in(
+    control: &SearchControl,
     signal: Signal,
     profile: &Profile,
     speed: SpeedRatio,
@@ -152,7 +170,7 @@ fn points_at_speed_in(
     // Rounding the window and hop to whole samples is corrected here.
     let bin_scale = profile.fft_size as f64 / (fft_size as f64 * speed.0);
     let frame_scale = hop as f64 * speed.0 / profile.hop as f64;
-    extract_signal_peaks_in(signal, &scaled, frames)
+    extract_until(control, signal, &scaled, frames)
         .iter()
         .map(|peak| Point {
             frame: peak.frame * frame_scale,
@@ -165,10 +183,17 @@ fn points_at_speed_in(
 /// playback at `tempo`: only the hop shrinks, so frames follow the music
 /// while the window and the bins keep their native frequencies.
 pub fn points_at_tempo(samples: &[f32], profile: &Profile, tempo: SpeedRatio) -> Vec<Point> {
-    points_at_tempo_in(Signal::Mono(samples), profile, tempo, 0..usize::MAX)
+    points_at_tempo_in(
+        &UNINTERRUPTED,
+        Signal::Mono(samples),
+        profile,
+        tempo,
+        0..usize::MAX,
+    )
 }
 
 fn points_at_tempo_in(
+    control: &SearchControl,
     signal: Signal,
     profile: &Profile,
     tempo: SpeedRatio,
@@ -177,7 +202,7 @@ fn points_at_tempo_in(
     let hop = Rung::KeyLocked(tempo).hop(profile);
     let scaled = Profile { hop, ..*profile };
     let frame_scale = hop as f64 * tempo.0 / profile.hop as f64;
-    extract_signal_peaks_in(signal, &scaled, frames)
+    extract_until(control, signal, &scaled, frames)
         .iter()
         .map(|peak| Point {
             frame: peak.frame * frame_scale,

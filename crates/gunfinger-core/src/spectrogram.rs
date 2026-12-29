@@ -6,6 +6,7 @@ use std::ops::Range;
 use realfft::RealFftPlanner;
 use realfft::num_complex::Complex;
 
+use crate::parallel::{SearchControl, UNINTERRUPTED};
 use crate::profile::Profile;
 
 /// Calls `visit` with the log power spectrum (in dB) of each STFT frame, in
@@ -65,7 +66,16 @@ impl<'a> Signal<'a> {
 
 /// Like `for_each_frame`, with each bin's power before it is turned into
 /// decibels: `decibels` of each value is what `for_each_frame` gives.
-pub fn for_each_power_frame(signal: Signal, profile: &Profile, mut visit: impl FnMut(&[f32])) {
+pub fn for_each_power_frame(signal: Signal, profile: &Profile, visit: impl FnMut(&[f32])) {
+    power_frames_until(&UNINTERRUPTED, signal, profile, visit);
+}
+
+pub(crate) fn power_frames_until(
+    control: &SearchControl,
+    signal: Signal,
+    profile: &Profile,
+    mut visit: impl FnMut(&[f32]),
+) {
     let size = profile.fft_size;
     let window = hann(size);
     let fft = RealFftPlanner::<f32>::new().plan_fft_forward(size);
@@ -83,6 +93,11 @@ pub fn for_each_power_frame(signal: Signal, profile: &Profile, mut visit: impl F
 
     let mut start = 0;
     while start + size <= signal.len() {
+        #[cfg(test)]
+        control.visit("frame");
+        if control.stopped() {
+            break;
+        }
         let frames = start..start + size;
         match signal {
             Signal::Mono(samples) => {
