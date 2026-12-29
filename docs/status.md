@@ -806,3 +806,7 @@ The [draft](publication/paper/which-record-played.md) shows identical
 samples from two different plays. The initial arithmetic and static site
 checks passed after correcting a stale recipe link assertion.
 Review the counts and repeat the offline checks.
+Both independent reviews and the [clean replay](experiments/1561-version-article-checks.md)
+are complete. The builds matched byte for byte. See the
+[handoff](session-notes.md#session-234) for remaining layout checks.
+Publication still awaits the author.

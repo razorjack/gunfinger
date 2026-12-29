@@ -84,6 +84,7 @@ Numbers can be missing and merges can arrive out of order.
 - [228](#session-228), 2026-12-28, local release rehearsal, `s228-release-rehearsal`.
 - [232](#session-232), 2026-12-29, shared library resources, `s232-library-resources`.
 - [230](#session-230), 2026-12-29, opportunities to compare versions, `s230-version-opportunities`.
+- [234](#session-234), 2026-12-29, identifying a version, `s234-version-article`.
 
 ## Session 161
 
@@ -1264,3 +1265,30 @@ Integrated `d6d217f2` locally. The replay in `work/s230/integration.log`
 passed. Session 231 stops under [1520](experiments/1520-version-opportunities.md).
 Reconsider only with independently cleared material, transfer provenance
 and blinded timing. The exposed cues cannot fill the missing places.
+
+## Session 234
+
+2026-12-29, `s234-version-article` from `e042c5c6`.
+[Brief](brief-234.md), [checks](session-234-checklist.md) and
+[registration](experiments/1560-version-article.md) at `ca6f9438`.
+The [draft](publication/paper/which-record-played.md) at `339854d2`
+shows how two playback histories can yield identical samples. It
+distinguishes aligned audio from identification and compares the
+availability of both files on both plays. See 1510–16 and 1520–25.
+All seven wrong answers stand. No detector, scoring, tracklist,
+baseline, data access or publication changes.
+
+The method review requested both playback counts and the family
+denominator, controls and explicit static checks. The final review
+found no issues. [1561](experiments/1561-version-article-checks.md)
+records the repeat. Twenty scoped Python tests passed and the check
+rejected all 79 mutations. Five site unit tests and 13 static checks
+passed. The pre-existing recipe assertion now requires the section
+linked from the paper. Draft marks and metadata, local targets,
+anchors, table contents and row headers passed in the rendered pages.
+
+Use the [replay commands](session-234-checklist.md#replay) and
+`work/s234/dist7` in the primary checkout. Keep the local session
+private. Before release check mobile layout, both themes and keyboard
+operation in a browser under a separate assignment. The author still
+decides publication. Keep the evidence withheld.

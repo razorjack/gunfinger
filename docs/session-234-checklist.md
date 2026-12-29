@@ -7,7 +7,7 @@
   site checks requested in review.
 - [x] Register before implementation. Check the worked example and
   study counts. Build and audit the draft offline.
-- [ ] Review independently, resolve findings, replay, check protected
+- [x] Review independently, resolve findings, replay, check protected
   diffs and hand off locally.
 
 From this checkout use the primary checkout's `work/s234` as S and
@@ -60,3 +60,20 @@ tests, type checks, formatting, build and 13 static site checks.
 S/render6.log counts 15 pages, 682 internal targets including 279
 fragment links, nine draft pages, two marked links to the new article
 and 13 rows in three tables. S/dist6.sha records the build.
+
+## Final review
+
+The second independent review at `339854d2` found no issues. Both
+reviews were read-only. See S/reviews.md. The fresh offline install
+and [run 7](experiments/1561-version-article-checks.md) repeated run 6
+after review. All six jobs exited 0 on CPUs 10–11 with no test skips.
+Peak reported RSS was 729,372 KiB for check7. Both digest lists and
+the two builds compared byte for byte (S/compare.log). S/dist7 holds
+the retained build. Check it with
+`"$D/run" 234 bash -c 'cd "$S/dist7" && sha256sum --quiet -c "$S/dist7.sha"'`.
+Removed the duplicate build, install and temporary directories.
+No browser run. Visual fit and keyboard interaction remain unchecked.
+
+An early local history filter printed private timing and a recording
+name in tool output. Keep the session private. The draft, commits and
+review requests contain none of those details.
