@@ -10,7 +10,9 @@ The [index prototype](research/2026-12-28-index-updates.md) matched
 clean rebuilds on three synthetic queries. Rerun search and grouping
 after edits. [Prepared searches](research/2026-12-29-prepared-cancellation.md)
 now support cancellation and report worker start failures. The index
-remains usable. Check temporary memory use on dense inputs next.
+remains usable. [Dense synthetic queries](research/2026-12-29-dense-memory.md)
+exceeded 16 MiB per worker. Only the research prototype limits growth
+of five buffer families across a request.
 The public interface remains open. The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md),
@@ -834,3 +836,24 @@ are complete. See the [handoff](session-notes.md#session-233).
 Check temporary capacity before promising a memory bound.
 Integrated `9f697cd5` locally. The replay confirmed all twelve reports
 against the corrected parent and all four sweep audits. No baseline changed.
+
+## 2026-12-29, session 235, temporary memory in prepared identification
+
+[Scope](brief-235.md) and [checks](session-235-checklist.md).
+Test the worker estimate on dense generated inputs and check refusal
+before growth in a disposable copy. Review the method before registration.
+After method review, both isolated release builds and five focused
+tests passed. [1570](experiments/1570-dense-memory.md) registers
+the comparison and limits. Check native growth before clean replay.
+All six first captures matched. Each dense case exceeded the worker
+estimate. Both negative controls failed as required. Repeat with
+fresh processes and rebuilt indexes.
+The [repeat](experiments/1571-dense-parity.md) matched every answer.
+[Discovery and fitting](experiments/1572-dense-capacity.md) separately
+exceeded 16 MiB. The [prototype](experiments/1573-growth-refusal.md)
+refused growth and allowed an exact retry. Review the [study](research/2026-12-29-dense-memory.md)
+and replay the checks.
+Both independent reviews are complete. The [handoff](session-notes.md#session-235)
+records the limits. Seek approval before testing production changes.
+Integrated `65809328` locally. Rechecked both runs and repeated the
+three-worker refusal, cancellation and retry against the clean answers.

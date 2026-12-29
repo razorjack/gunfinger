@@ -35,8 +35,10 @@ current profile and canonical samples. Keep the public API open.
    joins workers before returning cancellation or a start error.
    [Direct checks](experiments/1554-prepared-parity.md) and [both scales](experiments/1555-prepared-regression.md)
    matched the parent. The [separate resource study](research/2026-12-29-library-resources.md)
-   limited reservations only. Next test temporary capacity checks on
-   dense generated inputs before promising a memory bound.
+   limited reservations only. The [dense study](research/2026-12-29-dense-memory.md)
+   exceeded 16 MiB in discovery and fitting. Seek approval to test
+   a shared request allowance for five buffers under full regression.
+   A whole-operation memory limit remains open.
 4. Return evidence for copies and shared passages separately from
    confident identifications. Evaluate retrieval (0295–0296) before
    considering two-way time maps for recordings with drift or skips.
