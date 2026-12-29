@@ -857,3 +857,9 @@ Both independent reviews are complete. The [handoff](session-notes.md#session-23
 records the limits. Seek approval before testing production changes.
 Integrated `65809328` locally. Rechecked both runs and repeated the
 three-worker refusal, cancellation and retry against the clean answers.
+
+## 2026-12-29, session 236, limiting search buffers
+
+[Scope](brief-236.md) and [checks](session-236-checklist.md).
+After independent review, [1580](experiments/1580-search-buffer-budget.md)
+registers the comparison. Freeze parent results before production edits.
