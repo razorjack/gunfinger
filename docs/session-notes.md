@@ -86,6 +86,7 @@ Numbers can be missing and merges can arrive out of order.
 - [230](#session-230), 2026-12-29, opportunities to compare versions, `s230-version-opportunities`.
 - [234](#session-234), 2026-12-29, identifying a version, `s234-version-article`.
 - [233](#session-233), 2026-12-29, stopping prepared identification, `s233-core-cancellation`.
+- [235](#session-235), 2026-12-29, temporary search memory, `s235-dense-memory`.
 
 ## Session 161
 
@@ -1338,3 +1339,27 @@ verified 167 evidence hashes, three client runs, the worker fallback,
 all four sweep audits and both sets of strict comparisons. The merged
 crates match the tested patch. Use the original revisions for historical
 clients that expect an infallible return from `identify`.
+
+## Session 235
+
+[Brief](brief-235.md), [checks](session-235-checklist.md) and
+[registration](experiments/1570-dense-memory.md) at `e977cdcd`.
+Branch `s235-dense-memory` from `c535665f`. The [standalone study](research/dense-memory/README.md)
+uses generated noise and constructed postings only. All changes to
+the core are in disposable copies. No workspace, policy, scoring,
+detection, baseline, stored data or API changes.
+
+[All twelve captures](experiments/1571-dense-parity.md) agreed on the
+ordered answers and progress. One dense miss held over 33 million
+bytes in the five window vectors. One successful search needed 24 MiB
+for a single fitted hit vector. See [measurements](experiments/1572-dense-capacity.md)
+and [what is missing](research/2026-12-29-dense-memory.md).
+The [prototype](experiments/1573-growth-refusal.md) caps reservations
+for five families across one request. A refusal or cancellation
+returned no answer and retry matched the clean pin.
+
+Keep primary work/s235 (S) and ACTIVE until integration. See the
+[replay](session-235-checklist.md#replay) for digests, logs, receipts,
+binaries and fresh runs. Seek fresh approval before any production
+work. Require staged regression at both scales and direct prepared
+and CLI checks. No process memory guarantee.

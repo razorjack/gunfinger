@@ -43,3 +43,13 @@ after fixes. Added the input fingerprint and separate clean target.
 S/build3.log passed both locked release builds, format, Clippy and
 five tests (366 unrelated tests filtered). S/study/sources.sha covers
 103 files. Verify S/study/{method,binaries}.sha before capture.
+
+## Registered runs
+
+S/REGISTERED contains `e977cdcd` in full. S/first.log exited 0 on all
+six captures and rejected both deliberate faults. Preserve S/study/first
+and first.sha. Repeat in S/study/repeat and compare complete bytes.
+S/repeat.log, verify1.log and recount1.log exited 0. For the independent
+recount replace the replay command with
+`python3 -B "$S/recount.py" "$S/study"`. It checks all answer hashes
+and reconstructs simultaneous category totals on both runs.

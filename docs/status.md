@@ -843,3 +843,11 @@ before growth in a disposable copy. Review the method before registration.
 After method review, both isolated release builds and five focused
 tests passed. [1570](experiments/1570-dense-memory.md) registers
 the comparison and limits. Check native growth before clean replay.
+All six first captures matched. Each dense case exceeded the worker
+estimate. Both negative controls failed as required. Repeat with
+fresh processes and rebuilt indexes.
+The [repeat](experiments/1571-dense-parity.md) matched every answer.
+[Discovery and fitting](experiments/1572-dense-capacity.md) separately
+exceeded 16 MiB. The [prototype](experiments/1573-growth-refusal.md)
+refused growth and allowed an exact retry. Review the [study](research/2026-12-29-dense-memory.md)
+and replay the checks.
