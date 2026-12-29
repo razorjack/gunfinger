@@ -10,9 +10,9 @@ The [index prototype](research/2026-12-28-index-updates.md) matched
 clean rebuilds on three synthetic queries. Rerun search and grouping
 after edits. [Prepared searches](research/2026-12-29-prepared-cancellation.md)
 now support cancellation and report worker start failures. The index
-remains usable. [Dense synthetic queries](research/2026-12-29-dense-memory.md)
-exceeded 16 MiB per worker. Only the research prototype limits growth
-of five buffer families across a request.
+remains usable. Rust callers can [limit five search buffer families](research/2026-12-29-search-buffer-budget.md)
+across all workers in one request. Other allocations remain outside
+the budget. The CLI and existing Rust calls keep their defaults.
 The public interface remains open. The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md),
@@ -857,3 +857,23 @@ Both independent reviews are complete. The [handoff](session-notes.md#session-23
 records the limits. Seek approval before testing production changes.
 Integrated `65809328` locally. Rechecked both runs and repeated the
 three-worker refusal, cancellation and retry against the clean answers.
+
+## 2026-12-29, session 236, limiting search buffers
+
+[Scope](brief-236.md) and [checks](session-236-checklist.md).
+After method review, [1580](experiments/1580-search-buffer-budget.md)
+registered the [parent fixtures](experiments/1581-budget-parent.md)
+and [regression](experiments/1582-budget-regression-base.md).
+[Prepared identification](research/2026-12-29-search-buffer-budget.md)
+can now limit five buffer families across workers and recovery.
+[Refusal and retry](experiments/1583-buffer-refusal.md) passed.
+[Direct comparisons](experiments/1584-buffer-parity.md) and all twelve
+[development reports](experiments/1585-buffer-regression.md) matched
+the parent. Each build differs from December 15 on five small and
+six NAS reports. All three NAS sweeps failed with the same seven errors.
+After final review we [repeated the checks](experiments/1586-cluster-stop.md)
+with an earlier stop on candidate-range refusal. The full suite passed
+with five optional Python skips. Both reviews and the [retained checks](session-236-checklist.md#retained-checks)
+are complete. See the [handoff](session-notes.md#session-236).
+Integrated `830ae77a` locally. The replay verified the enabled callers,
+refusals and retries, all four sweep audits and the strict comparisons.

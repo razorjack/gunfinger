@@ -4,6 +4,7 @@
 //! speed, on the same span and pivot.
 
 use super::{Alignment, Candidate, Hit, Measured, SEARCH_FRAMES, drift, measure};
+use crate::buffer::Buffer;
 use crate::search::SecondPassFit;
 use crate::search::chains::SpeedEstimate;
 
@@ -69,14 +70,14 @@ impl Windows {
 
 /// One speed of the grid: its alignment on the chain's pivot and the hits
 /// collected within `COLLECT_FRAMES` of it.
-struct GridSpeed {
+struct GridSpeed<'a> {
     alignment: Alignment,
-    hits: Vec<Hit>,
+    hits: Buffer<'a, Hit>,
 }
 
 /// The grid's speeds, the chain's first, then outwards, the slower before
 /// the faster: the order in which ties are settled.
-fn grid(candidate: &Candidate, chain: Alignment) -> impl Iterator<Item = GridSpeed> {
+fn grid<'a>(candidate: &'a Candidate, chain: Alignment) -> impl Iterator<Item = GridSpeed<'a>> {
     let steps = std::iter::once(0).chain((1..=GRID_STEPS).flat_map(|step| [-step, step]));
     steps.map(move |step| {
         let alignment = Alignment {
@@ -90,7 +91,7 @@ fn grid(candidate: &Candidate, chain: Alignment) -> impl Iterator<Item = GridSpe
     })
 }
 
-impl GridSpeed {
+impl GridSpeed<'_> {
     /// The alignment moved by the hit-weighted mean deviation of the
     /// densest runs of `windows`, and its hits on `windows`.
     fn fitted(&self, windows: Windows) -> (Alignment, Vec<Measured>) {

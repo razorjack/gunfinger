@@ -1,5 +1,6 @@
 //! Audio fingerprinting for finding library tracks inside DJ mixes.
 
+mod buffer;
 pub mod confidence;
 pub mod decode;
 pub mod engine;

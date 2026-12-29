@@ -10,6 +10,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use super::Search;
 use super::{KeyLockPeaks, Query};
+use crate::buffer::Buffer;
 use crate::hash::{self, MAX_DELTA_FRAMES, PairHash, Point};
 use crate::index::{AssetId, Index, MAX_FRAMES, Posting};
 use crate::parallel::SearchControl;
@@ -148,9 +149,9 @@ struct WindowHits<'i> {
     /// are taken off its front.
     lists: Vec<(&'i [Posting], u32)>,
     assets: usize,
-    part: Vec<Hit>,
-    grouped: Vec<Hit>,
-    aligned: Vec<AlignedHit>,
+    part: Buffer<'i, Hit>,
+    grouped: Buffer<'i, Hit>,
+    aligned: Buffer<'i, AlignedHit>,
     /// A counter for each asset of a part and one more, all zero between
     /// parts (see `group_part`).
     ends: Vec<u32>,
@@ -165,9 +166,9 @@ impl<'i> WindowHits<'i> {
             control,
             lists: Vec::new(),
             assets,
-            part: Vec::new(),
-            grouped: Vec::new(),
-            aligned: Vec::new(),
+            part: Buffer::new(control.budget.as_ref(), "collected hits"),
+            grouped: Buffer::new(control.budget.as_ref(), "grouped hits"),
+            aligned: Buffer::new(control.budget.as_ref(), "aligned hits"),
             ends: vec![0; ASSETS_PER_PART + 1],
             phases: Phases::default(),
             slots: OffsetSlots::new(),
@@ -221,16 +222,22 @@ impl<'i> WindowHits<'i> {
                     continue;
                 }
                 self.aligned.clear();
-                self.aligned.extend(same_asset.iter().map(|&hit| {
+                if !self.aligned.extend_mapped(same_asset, |&hit| {
                     let anchor = points[hit.anchor as usize].frame;
                     AlignedHit {
                         offset: f64::from(hit.frame(&self.phases.of_points)) - anchor,
                         query_frame: anchor / speed.0,
                     }
-                }));
+                }) {
+                    return Vec::new();
+                }
                 self.aligned
                     .sort_unstable_by(|a, b| a.offset.total_cmp(&b.offset));
-                for cluster in densest_clusters(&self.aligned) {
+                let clusters = densest_clusters(self.control, &self.aligned);
+                if self.control.stopped() {
+                    return Vec::new();
+                }
+                for cluster in clusters {
                     lines.push(line_of(
                         AssetId(asset as u32),
                         &self.aligned[cluster],
@@ -265,11 +272,12 @@ impl<'i> WindowHits<'i> {
                 if self.control.stopped() {
                     return;
                 }
-                self.part.extend(
-                    chunk
-                        .iter()
-                        .map(|&posting| Hit::taken(posting, *anchor, phase)),
-                );
+                if !self
+                    .part
+                    .extend_mapped(chunk, |&posting| Hit::taken(posting, *anchor, phase))
+                {
+                    return;
+                }
             }
             *postings = rest;
         }
@@ -290,8 +298,10 @@ impl<'i> WindowHits<'i> {
         for asset in 1..ends.len() {
             ends[asset] += ends[asset - 1];
         }
-        if self.grouped.len() < self.part.len() {
-            self.grouped.resize(self.part.len(), self.part[0]);
+        if self.grouped.len() < self.part.len()
+            && !self.grouped.resize(self.part.len(), self.part[0])
+        {
+            return;
         }
         for (i, &hit) in self.part.iter().enumerate() {
             if i % 1024 == 0 && self.control.stopped() {
@@ -713,21 +723,33 @@ impl OffsetSlots {
 /// Index ranges of the densest non-overlapping offset clusters in hits
 /// sorted by offset: for each hit, the hits within `LINE_SPAN_FRAMES` after
 /// it form a candidate; the largest candidates win.
-fn densest_clusters(hits: &[AlignedHit]) -> Vec<Range<usize>> {
-    let mut candidates = Vec::new();
+fn densest_clusters(control: &SearchControl, hits: &[AlignedHit]) -> Vec<Range<usize>> {
+    let mut candidates = Buffer::new(control.budget.as_ref(), "candidate ranges");
     let mut end = 0;
     for start in 0..hits.len() {
+        if start % 1024 == 0 && control.stopped() {
+            return Vec::new();
+        }
         end = end.max(start);
         while end < hits.len() && hits[end].offset - hits[start].offset <= LINE_SPAN_FRAMES {
             end += 1;
+            if end % 1024 == 0 && control.stopped() {
+                return Vec::new();
+            }
         }
-        if end - start >= MIN_LINE_HITS {
-            candidates.push(start..end);
+        if end - start >= MIN_LINE_HITS && !candidates.push(start..end) {
+            return Vec::new();
         }
+    }
+    if control.stopped() {
+        return Vec::new();
     }
     candidates.sort_by(|a, b| b.len().cmp(&a.len()).then(a.start.cmp(&b.start)));
     let mut chosen: Vec<Range<usize>> = Vec::new();
-    for candidate in candidates {
+    for (i, candidate) in candidates.iter().enumerate() {
+        if i % 1024 == 0 && control.stopped() {
+            return Vec::new();
+        }
         if chosen.len() == MAX_LINES_PER_ASSET {
             break;
         }
@@ -735,7 +757,7 @@ fn densest_clusters(hits: &[AlignedHit]) -> Vec<Range<usize>> {
             .iter()
             .all(|taken| candidate.end <= taken.start || taken.end <= candidate.start)
         {
-            chosen.push(candidate);
+            chosen.push(candidate.clone());
         }
     }
     chosen
@@ -840,7 +862,7 @@ pub(super) mod tests {
                     query_frame,
                 })
                 .collect();
-            for cluster in densest_clusters(&aligned) {
+            for cluster in densest_clusters(&UNINTERRUPTED, &aligned) {
                 lines.push(line_of(same_asset[0].0, &aligned[cluster], window, rung));
             }
         }
@@ -909,7 +931,6 @@ pub(super) mod tests {
     #[test]
     fn grouping_by_asset_finds_the_lines_of_a_comparison_sort() {
         let rung = Rung::KeyLocked(SpeedRatio(1.012));
-        let mut window_hits = WindowHits::new(9000, &UNINTERRUPTED);
         // A large window over three parts, the last one shorter, then a
         // smaller one in the same buffers, one with no hit in the middle
         // part, and one with every hit on the index's last asset.
@@ -942,6 +963,7 @@ pub(super) mod tests {
             .collect();
         // A hash whose posting list is empty.
         windows[1].0.insert(3, (Vec::new(), 17));
+        let mut window_hits = WindowHits::new(9000, &UNINTERRUPTED);
         for (window, (lists, points)) in (7..).zip(&windows) {
             let found: Vec<Found> = lists
                 .iter()
@@ -966,6 +988,69 @@ pub(super) mod tests {
             assert!(window_hits.lists.is_empty());
             assert!(window_hits.ends.iter().all(|&end| end == 0));
         }
+    }
+
+    #[test]
+    fn each_discovery_buffer_can_refuse_the_same_window() {
+        use crate::identify::{Cancellation, SearchError};
+
+        let postings = postings_of(&[0; 4]);
+        let points = [Point {
+            frame: 0.0,
+            bin: 20.0,
+        }];
+        let rung = Rung::Turntable(SpeedRatio(1.0));
+        let part = 4 * size_of::<Hit>();
+        let aligned = 4 * size_of::<AlignedHit>();
+        let ranges = 4 * size_of::<Range<usize>>();
+        let total = 2 * part + aligned + ranges;
+        for (limit, expected) in [
+            (part - 1, Some("collected hits")),
+            (2 * part - 1, Some("grouped hits")),
+            (2 * part + aligned - 1, Some("aligned hits")),
+            (total - 1, Some("candidate ranges")),
+            (total, None),
+        ] {
+            let cancel = Cancellation::default();
+            let control = SearchControl::new(&cancel).with_budget(limit);
+            let mut hits = WindowHits::new(1, &control);
+            hits.find(&postings, 0);
+            hits.phases.find(&points);
+            let lines = hits.lines(0, rung, &points);
+            drop(hits);
+            match control.finish(lines) {
+                Err(SearchError::Buffer(name)) => assert_eq!(Some(name), expected),
+                Ok(lines) => {
+                    assert!(expected.is_none());
+                    assert_eq!(lines.len(), 1);
+                    assert_eq!(lines[0].hits, 4);
+                }
+                Err(error) => panic!("{error}"),
+            }
+        }
+    }
+
+    #[test]
+    fn refusing_ranges_stops_before_aligning_the_next_asset() {
+        let postings = postings_of(&[0, 0, 0, 0, 1, 1, 1]);
+        let points = [Point {
+            frame: 0.0,
+            bin: 20.0,
+        }];
+        let cancel = crate::identify::Cancellation::default();
+        let bytes = 2 * postings.len() * size_of::<Hit>() + 4 * size_of::<AlignedHit>();
+        let control = SearchControl::new(&cancel).with_budget(bytes);
+        let mut hits = WindowHits::new(2, &control);
+        hits.find(&postings, 0);
+        hits.phases.find(&points);
+        let lines = hits.lines(0, Rung::Turntable(SpeedRatio(1.0)), &points);
+        assert!(lines.is_empty());
+        assert_eq!(hits.aligned.len(), 4);
+        drop(hits);
+        assert!(matches!(
+            control.finish(lines),
+            Err(crate::identify::SearchError::Buffer("candidate ranges"))
+        ));
     }
 
     fn postings_of(assets: &[u32]) -> Vec<Posting> {
@@ -1035,14 +1120,14 @@ pub(super) mod tests {
             hit(30.0),
         ];
 
-        assert_eq!(densest_clusters(&hits), vec![1..5]);
+        assert_eq!(densest_clusters(&UNINTERRUPTED, &hits), vec![1..5]);
     }
 
     #[test]
     fn scattered_hits_form_no_line() {
         let hits = [hit(0.0), hit(5.0), hit(10.0), hit(15.0)];
 
-        assert!(densest_clusters(&hits).is_empty());
+        assert!(densest_clusters(&UNINTERRUPTED, &hits).is_empty());
     }
 
     /// Hits at the given reference frames and anchor frames, one anchor
@@ -1264,7 +1349,7 @@ pub(super) mod tests {
         let mut slots = OffsetSlots::new();
         let (hits, points, phases) = hits_with_offsets(&[15.0, 0.0, 10.0, 5.0, -7.0]);
 
-        assert!(densest_clusters(&aligned(&hits, &points)).is_empty());
+        assert!(densest_clusters(&UNINTERRUPTED, &aligned(&hits, &points)).is_empty());
         assert!(!may_form_line(&mut slots, &hits, &phases));
         assert!(slots.pairs.iter().all(|&count| count == 0));
     }
@@ -1288,7 +1373,7 @@ pub(super) mod tests {
             ]);
 
             assert_eq!(
-                densest_clusters(&aligned(&hits, &points)).len(),
+                densest_clusters(&UNINTERRUPTED, &aligned(&hits, &points)).len(),
                 1,
                 "{first}"
             );
@@ -1305,7 +1390,7 @@ pub(super) mod tests {
         let aligned = aligned(&hits, &points);
 
         assert_eq!(aligned[0].offset, 2.0 - f64::EPSILON);
-        assert_eq!(densest_clusters(&aligned), vec![0..3]);
+        assert_eq!(densest_clusters(&UNINTERRUPTED, &aligned), vec![0..3]);
         assert!(may_form_line(&mut OffsetSlots::new(), &hits, &phases));
     }
 
@@ -1344,7 +1429,7 @@ pub(super) mod tests {
             if may == may_form_line_in_floats(aligned.iter().map(|hit| hit.offset)) {
                 as_in_floats += 1;
             }
-            if !densest_clusters(&aligned).is_empty() {
+            if !densest_clusters(&UNINTERRUPTED, &aligned).is_empty() {
                 assert!(may, "{frames:?}");
                 with_lines += 1;
             } else if !may {

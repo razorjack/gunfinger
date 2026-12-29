@@ -23,6 +23,7 @@ pub use fit::MIN_HITS_TO_FIT;
 use super::chains::{chain_speed, speed_estimate, without_weak_ends};
 use super::lines::{LINE_SPAN_FRAMES, Line, MIN_LINE_HITS, WINDOW_SECONDS};
 use super::{Chained, Detection, Options, Search, SecondPassFit};
+use crate::buffer::Buffer;
 use crate::confidence::{Evidence, Overlapping, Pass, WindowRule};
 use crate::hash;
 use crate::index::Index;
@@ -269,7 +270,7 @@ impl Candidate<'_> {
         span: Range<usize>,
         windows: impl RangeBounds<u32>,
         reach: f64,
-    ) -> Vec<Hit> {
+    ) -> Buffer<'_, Hit> {
         let Candidate {
             index,
             samples,
@@ -289,10 +290,11 @@ impl Candidate<'_> {
         );
         let start_frame = profile.frames(span.start as f64 / rate);
         let window_frames = profile.frames(WINDOW_SECONDS);
-        let mut hits = Vec::new();
+        let mut hits = Buffer::new(self.control.budget.as_ref(), "fitted hits");
         for anchor_point in 0..points.len() {
             if self.control.stopped() {
-                return Vec::new();
+                hits.clear();
+                return hits;
             }
             let query_frame = start_frame + points[anchor_point].frame / alignment.speed;
             let window = ((query_frame + shift) / window_frames) as u32;
@@ -310,15 +312,21 @@ impl Candidate<'_> {
                 };
                 for posting in postings {
                     if self.control.stopped() {
-                        return Vec::new();
+                        hits.clear();
+                        return hits;
                     }
                     let deviation = f64::from(posting.frame()) - expected;
-                    if posting.asset() == detection.asset && deviation.abs() <= reach {
-                        hits.push(Hit {
-                            window,
-                            deviation,
-                            query_frame,
-                        });
+                    let near = posting.asset() == detection.asset && deviation.abs() <= reach;
+                    if !near {
+                        continue;
+                    }
+                    if !hits.push(Hit {
+                        window,
+                        deviation,
+                        query_frame,
+                    }) {
+                        hits.clear();
+                        return hits;
                     }
                 }
             }

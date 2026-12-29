@@ -36,9 +36,11 @@ current profile and canonical samples. Keep the public API open.
    [Direct checks](experiments/1554-prepared-parity.md) and [both scales](experiments/1555-prepared-regression.md)
    matched the parent. The [separate resource study](research/2026-12-29-library-resources.md)
    limited reservations only. The [dense study](research/2026-12-29-dense-memory.md)
-   exceeded 16 MiB in discovery and fitting. Seek approval to test
-   a shared request allowance for five buffers under full regression.
-   A whole-operation memory limit remains open.
+   exceeded 16 MiB in discovery and fitting. A caller can now
+   [limit five buffers](research/2026-12-29-search-buffer-budget.md)
+   across workers and recovery. [Refusal](experiments/1583-buffer-refusal.md)
+   leaves the index reusable. The CLI remains unlimited. Before offering
+   a whole-operation limit, account for uncapped allocations and results.
 4. Return evidence for copies and shared passages separately from
    confident identifications. Evaluate retrieval (0295–0296) before
    considering two-way time maps for recordings with drift or skips.

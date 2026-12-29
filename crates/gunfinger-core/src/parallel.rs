@@ -1,5 +1,6 @@
 //! One worker per item, on scoped threads.
 
+use crate::buffer::Budget;
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::thread;
@@ -19,6 +20,10 @@ impl Cancellation {
 pub enum SearchError {
     #[error("identification cancelled")]
     Cancelled,
+    #[error(
+        "could not reserve search buffer space for {0}. Increase the byte allowance, reduce jobs or free memory"
+    )]
+    Buffer(&'static str),
     #[error("could not start a search worker: {0}. Retry with fewer jobs or free system resources")]
     Start(#[source] io::Error),
 }
@@ -26,12 +31,13 @@ pub enum SearchError {
 #[cfg(test)]
 type Hook<'a> = dyn Fn(&str) -> io::Result<()> + Sync + 'a;
 
-// The first failed launch stops this call alone, even if several calls
-// share the caller's cancellation flag. Only the coordinator writes it.
+// Start failures and buffer refusals stop only this call, even when
+// several requests share the same cancellation flag.
 #[derive(Default)]
 pub(crate) struct SearchControl<'a> {
     cancel: Option<&'a Cancellation>,
     failure: OnceLock<io::Error>,
+    pub(crate) budget: Option<Budget>,
     #[cfg(test)]
     pub(crate) hook: Option<&'a Hook<'a>>,
 }
@@ -39,6 +45,7 @@ pub(crate) struct SearchControl<'a> {
 pub(crate) static UNINTERRUPTED: SearchControl<'static> = SearchControl {
     cancel: None,
     failure: OnceLock::new(),
+    budget: None,
     #[cfg(test)]
     hook: None,
 };
@@ -51,9 +58,17 @@ impl<'a> SearchControl<'a> {
         }
     }
 
+    pub(crate) fn with_budget(mut self, bytes: usize) -> Self {
+        self.budget = Some(Budget::new(bytes));
+        self
+    }
+
     pub(crate) fn stopped(&self) -> bool {
-        self.cancel
-            .is_some_and(|flag| flag.0.load(Ordering::Acquire) || self.failure.get().is_some())
+        self.cancel.is_some_and(|flag| {
+            flag.0.load(Ordering::Acquire)
+                || self.failure.get().is_some()
+                || self.budget.as_ref().and_then(Budget::refusal).is_some()
+        })
     }
 
     // Stopped loops can leave private buffers incomplete. Only this
@@ -68,6 +83,8 @@ impl<'a> SearchControl<'a> {
             .is_some_and(|flag| flag.0.load(Ordering::Acquire))
         {
             Err(SearchError::Cancelled)
+        } else if let Some(name) = self.budget.as_ref().and_then(Budget::refusal) {
+            Err(SearchError::Buffer(name))
         } else {
             Ok(answer)
         }
@@ -261,5 +278,63 @@ mod tests {
         let items: [u8; 0] = [];
 
         assert!(map_in_order(&items, 4, |item| *item).is_empty());
+    }
+
+    #[test]
+    fn two_workers_share_one_allowance_and_discard_the_answer() {
+        use crate::buffer::Buffer;
+        let cancel = Cancellation::default();
+        let control = SearchControl::new(&cancel).with_budget(16);
+        let full = std::sync::Barrier::new(2);
+        let refused = std::sync::Barrier::new(2);
+        let results = control.map(
+            &[0, 1],
+            2,
+            || (),
+            |(), item| {
+                let mut hits = Buffer::new(control.budget.as_ref(), "hits");
+                if *item == 0 {
+                    assert!(hits.push(1_u32));
+                    full.wait();
+                    refused.wait();
+                } else {
+                    full.wait();
+                    let accepted = hits.push(1_u32);
+                    refused.wait();
+                    assert!(!accepted);
+                }
+                *item
+            },
+        );
+        assert!(results.is_empty());
+        assert!(matches!(
+            control.finish(results),
+            Err(SearchError::Buffer("hits"))
+        ));
+    }
+
+    #[test]
+    fn a_start_error_wins_over_cancellation_and_refusal() {
+        use crate::buffer::Buffer;
+        for fail in [false, true] {
+            let cancel = Cancellation::default();
+            let control = SearchControl::new(&cancel).with_budget(0);
+            let mut hits = Buffer::new(control.budget.as_ref(), "hits");
+            assert!(!hits.push(1_u32));
+            drop(hits);
+            assert!(control.stopped());
+            cancel.cancel();
+            if fail {
+                control.failure.set(io::Error::other("start")).unwrap();
+            }
+            let answer = std::sync::Arc::new(());
+            let result = control.finish(answer.clone());
+            assert_eq!(std::sync::Arc::strong_count(&answer), 1);
+            if fail {
+                assert!(matches!(result, Err(SearchError::Start(_))));
+            } else {
+                assert!(matches!(result, Err(SearchError::Cancelled)));
+            }
+        }
     }
 }
