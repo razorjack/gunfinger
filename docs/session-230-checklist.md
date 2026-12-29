@@ -8,7 +8,7 @@
   the 125 GiB space check including peer and free space.
 - [x] Verify development provenance, scope and release fixtures.
 - [x] Review, register both comparisons and write S/REGISTERED.
-- [ ] Measure inventory and retrieval separately. Audit denominators.
+- [x] Measure inventory and retrieval separately. Audit denominators.
 - [ ] Final review, retest, replay, remove disposable audio and hand off.
 
 ## Preparation
@@ -57,4 +57,30 @@ S/inventory.log exited 0. S/intake.json includes the replay and capacities.
 python3 "$R/intake.py" "$M/work" > "$S/intake.json"
 python3 "$R/capture.py" "$S/first" "$S/build2"
 python3 "$R/evaluate.py" "$S/first" > "$S/result.json"
+```
+
+## Capture and replay
+
+S/capture.log and S/evaluate.log exited 0. Both clients read the same
+renders. The combined render, two searches per cell and capture took
+7 min 38 s on a shared host. FFmpeg printed seven pairs of BOM and
+GEOB frame warnings. All renders passed the 1000 duration check and all
+source decode hashes matched. The peak process RSS in the capture log
+was 90,792 KiB. No performance inference. The detached job ended.
+
+Run `"$S/job" audit "$S/audit"` to check the closed observations and
+the archived confident multiplicities. Keep S/aggregate, S/detail and
+S/family-counts private. The latter two use S/detail.py with R and
+scripts/analysis on PYTHONPATH and S/families.py respectively.
+S/evidence.sha records inputs, builds, scripts and outputs. The script
+S/replay additionally checks tests, formatting and the inventory, parses
+the retained fit traces again, compares the full ordinary outputs and
+recomputes nominations, per-direction counts, paired sets and tables.
+Run once per new suffix. The first replay and audit exited 0.
+The grouped family comparison independently joins the two membership
+conditions in S/first/cells.json.
+
+```sh
+"$S/job" replay "$S/replay" replay
+python3 "$S/families.py" > "$S/family-counts"
 ```

@@ -748,3 +748,9 @@ development searches before interpreting coverage.
 [1521](experiments/1521-transfer-capacity.md) leaves ten documented
 leads and at most three with linked files that might supply transfers.
 Stop the prospective route. Check the retrospective comparison separately.
+The [capture](experiments/1522-nomination-replay.md) preserved all
+462 ordered results. Of 18 version directions, [nine](experiments/1523-directed-nominations.md)
+supplied both nominations with the pair and two with all files.
+[Omissions](experiments/1524-omissions-and-blends.md) still returned
+other nominees. Review the [study](research/2026-12-29-version-opportunities.md)
+and replay the checks.
