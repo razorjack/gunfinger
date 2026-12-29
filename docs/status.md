@@ -795,3 +795,10 @@ independent count. See the [handoff](session-notes.md#session-230).
 Do not proceed to 231. The seven errors and validation restrictions stand.
 Integrated `d6d217f2` locally. The integration replay verified the
 inventory, both nomination counts and all six losses on hits.
+
+## 2026-12-29, session 234, identifying a version
+
+[Scope](brief-234.md) and [checks](session-234-checklist.md).
+After method review, [1560](experiments/1560-version-article.md)
+registers the article checks. Distinguish evidence for a passage from
+identifying the recording. Check both playbacks on the same pair.
