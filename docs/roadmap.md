@@ -31,12 +31,12 @@ current profile and canonical samples. Keep the public API open.
    reproduced all 30 changes to old detections. The [packed update](research/2026-12-28-index-updates.md)
    matched clean searches on all 15 edits. It retained pairs but still
    moved most postings. Rerun the whole query and regroup.
-3. **Resource controls tested in isolation.** The [client](research/2026-12-29-library-resources.md)
-   kept the previous snapshot usable through interrupted edits.
-   [1541](experiments/1541-resource-parity.md) matched clean answers at
-   both worker budgets. Reservations limit admission. RSS remains unbounded.
-   Next test explicit cancellation and fallible scoped workers in the
-   internal fitted path under the full regression procedure.
+3. **Prepared searches can stop.** The [internal operation](research/2026-12-29-prepared-cancellation.md)
+   joins workers before returning cancellation or a start error.
+   [Direct checks](experiments/1554-prepared-parity.md) and [both scales](experiments/1555-prepared-regression.md)
+   matched the parent. The [separate resource study](research/2026-12-29-library-resources.md)
+   limited reservations only. Next test temporary capacity checks on
+   dense generated inputs before promising a memory bound.
 4. Return evidence for copies and shared passages separately from
    confident identifications. Evaluate retrieval (0295–0296) before
    considering two-way time maps for recordings with drift or skips.

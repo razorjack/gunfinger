@@ -8,8 +8,9 @@
 use std::cmp::Ordering;
 use std::ops::Range;
 
+use crate::parallel::{SearchControl, UNINTERRUPTED};
 use crate::profile::Profile;
-use crate::spectrogram::{Signal, decibels, for_each_power_frame};
+use crate::spectrogram::{Signal, decibels, power_frames_until};
 
 /// Positions are refined between frames and bins and kept to 1/64: finer
 /// than the interpolation is accurate, coarse enough for small fixed-point
@@ -57,6 +58,15 @@ pub fn extract_signal_peaks_in(
     profile: &Profile,
     frames: Range<usize>,
 ) -> Vec<Peak> {
+    extract_until(&UNINTERRUPTED, signal, profile, frames)
+}
+
+pub(crate) fn extract_until(
+    control: &SearchControl,
+    signal: Signal,
+    profile: &Profile,
+    frames: Range<usize>,
+) -> Vec<Peak> {
     let first = frames.start.saturating_sub(profile.neighbourhood_frames);
     let start = first.saturating_mul(profile.hop);
     if start >= signal.len() {
@@ -71,9 +81,12 @@ pub fn extract_signal_peaks_in(
         .saturating_add(profile.fft_size)
         .min(signal.len());
     let mut picker = PeakPicker::new(profile, first, frames);
-    for_each_power_frame(signal.slice(start..end), profile, |frame| {
+    power_frames_until(control, signal.slice(start..end), profile, |frame| {
         picker.push(frame);
     });
+    if control.stopped() {
+        return Vec::new();
+    }
     picker.finish()
 }
 

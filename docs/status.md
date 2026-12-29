@@ -8,10 +8,10 @@ first in product work. The CLI now uses the core through grouped plays
 ([ADR 0031](adr/0031-embedding-gunfinger.md)).
 The [index prototype](research/2026-12-28-index-updates.md) matched
 clean rebuilds on three synthetic queries. Rerun search and grouping
-after edits. The [resource study](research/2026-12-29-library-resources.md)
-kept the old index usable after cancellation. Next test explicit
-cancellation and worker failures inside the core under the regression
-procedure. The public interface remains open. The interactive explanation
+after edits. [Prepared searches](research/2026-12-29-prepared-cancellation.md)
+now support cancellation and report worker start failures. The index
+remains usable. Check temporary memory use on dense inputs next.
+The public interface remains open. The interactive explanation
 comes first on the [website](website.md). The
 [seventh draft](publication/paper/draft.md),
 [engine comparison](publication/paper/engines.md) and
@@ -814,3 +814,23 @@ are complete. The builds matched byte for byte. See the
 Publication still awaits the author.
 Integrated `74ce735d` locally. The independent offline build reproduced
 all 148 files. Both links to the article mark it as a draft.
+
+## 2026-12-29, session 233, stopping prepared identification
+
+[Scope](brief-233.md) and [checks](session-233-checklist.md).
+After method review, [1550](experiments/1550-prepared-cancellation.md)
+registered the [parent client](experiments/1551-parent-client.md) and
+[both parent stages](experiments/1552-parent-comparison.md).
+[Prepared identification](research/2026-12-29-prepared-cancellation.md)
+now returns cancellation or a worker-start error after joining.
+[Shutdown tests](experiments/1553-prepared-stop.md) passed.
+[Direct checks](experiments/1554-prepared-parity.md) and all twelve
+[development reports](experiments/1555-prepared-regression.md)
+matched the parent. Both builds still differ from December 15 on
+five small and six NAS reports. Both NAS sweeps failed on the same
+seven errors. The full suite passed with five optional Python skips.
+Both independent reviews and the [post-cleanup replay](session-233-checklist.md#final-review)
+are complete. See the [handoff](session-notes.md#session-233).
+Check temporary capacity before promising a memory bound.
+Integrated `9f697cd5` locally. The replay confirmed all twelve reports
+against the corrected parent and all four sweep audits. No baseline changed.

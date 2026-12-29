@@ -17,11 +17,11 @@ use std::ops::Range;
 use crate::confidence::Confidence;
 use crate::gaps::uncovered;
 use crate::index::Index;
+use crate::parallel::{SearchControl, UNINTERRUPTED};
 use crate::plays;
 use crate::profile::Profile;
 use crate::search::{
-    Detection, Options, WINDOW_SECONDS, joined, search_with, search_with_progress,
-    suppressed_in_order,
+    Detection, Options, WINDOW_SECONDS, joined, search_with, search_with_progress, suppress_with,
 };
 use crate::speed::{key_lock_ladder, ladder};
 
@@ -40,8 +40,17 @@ pub const PADDING_SECONDS: f64 = WINDOW_SECONDS;
 /// A confident play covers the time of all its segments, possible ones
 /// included (`plays::group`).
 pub fn stretches(detections: &[Detection], seconds: f64) -> Vec<(f64, f64)> {
-    let covered: Vec<(f64, f64)> = plays::group(detections)
+    stretches_with(&UNINTERRUPTED, detections, seconds)
+}
+
+fn stretches_with(
+    control: &SearchControl,
+    detections: &[Detection],
+    seconds: f64,
+) -> Vec<(f64, f64)> {
+    let covered: Vec<(f64, f64)> = plays::group_with(control, detections)
         .iter()
+        .take_while(|_| !control.stopped())
         .filter(|play| play.confidence() == Confidence::Confident)
         .flat_map(|play| {
             play.segments()
@@ -82,6 +91,18 @@ impl GapJoin {
     /// `detections` of several searches of one query with `options`, as
     /// one search's, strongest first; of equal hits, in the order given.
     pub fn join(self, detections: Vec<Detection>, options: Options) -> Vec<Detection> {
+        self.join_with(&UNINTERRUPTED, detections, options)
+    }
+
+    fn join_with(
+        self,
+        control: &SearchControl,
+        detections: Vec<Detection>,
+        options: Options,
+    ) -> Vec<Detection> {
+        if control.stopped() {
+            return Vec::new();
+        }
         match self {
             GapJoin::Hits => joined(detections, options),
             GapJoin::ConfidentFirst => {
@@ -92,7 +113,7 @@ impl GapJoin {
                 });
                 let ordered: Vec<Detection> =
                     order.iter().map(|&at| detections[at].clone()).collect();
-                let kept = suppressed_in_order(ordered.clone(), options);
+                let kept = suppress_with(control, ordered.clone(), options);
                 // The kept detections are a subsequence of `ordered`: find
                 // each one's place in it, so that ties of hits can keep the
                 // order the detections came in, as `joined` keeps it.
@@ -143,13 +164,28 @@ pub fn over_gaps(
     rate: u32,
     join: GapJoin,
     options: Options,
+    search: impl FnMut(Range<usize>) -> Vec<Detection>,
+) -> OverGaps {
+    over_gaps_with(&UNINTERRUPTED, first, length, rate, join, options, search)
+}
+
+fn over_gaps_with(
+    control: &SearchControl,
+    first: Vec<Detection>,
+    length: usize,
+    rate: u32,
+    join: GapJoin,
+    options: Options,
     mut search: impl FnMut(Range<usize>) -> Vec<Detection>,
 ) -> OverGaps {
     let rate = f64::from(rate);
-    let stretches = stretches(&first, length as f64 / rate);
+    let stretches = stretches_with(control, &first, length as f64 / rate);
     let mut detections = first;
     let mut sample_ranges = Vec::with_capacity(stretches.len());
     for &(start, end) in &stretches {
+        if control.stopped() {
+            break;
+        }
         let from = (start * rate).round() as usize;
         let to = ((end * rate).round() as usize).min(length);
         let range = from..to;
@@ -157,7 +193,7 @@ pub fn over_gaps(
         sample_ranges.push(range);
     }
     OverGaps {
-        detections: join.join(detections, options),
+        detections: join.join_with(control, detections, options),
         stretches,
         sample_ranges,
     }
@@ -191,6 +227,7 @@ pub fn search_key_lock_over_gaps_with_progress(
     let key_locked = key_lock_ladder();
     let first = search_with_progress(index, samples, profile, &ladder(), jobs, options, progress);
     recover_key_lock(
+        &UNINTERRUPTED,
         first,
         samples.len(),
         profile.sample_rate,
@@ -199,14 +236,16 @@ pub fn search_key_lock_over_gaps_with_progress(
     )
 }
 
-fn recover_key_lock(
+pub(crate) fn recover_key_lock(
+    control: &SearchControl,
     first: Vec<Detection>,
     length: usize,
     rate: u32,
     options: Options,
     search: impl FnMut(Range<usize>) -> Vec<Detection>,
 ) -> OverGaps {
-    over_gaps(
+    over_gaps_with(
+        control,
         first,
         length,
         rate,
@@ -232,6 +271,7 @@ pub fn search_key_lock_over_gaps(
     first.retain(|detection| keep(detection));
     let key_locked = key_lock_ladder();
     recover_key_lock(
+        &UNINTERRUPTED,
         first,
         samples.len(),
         profile.sample_rate,
@@ -354,7 +394,9 @@ mod tests {
                 vec![possible.clone()]
             }
         };
-        let recovered = recover_key_lock(first.clone(), 1500, 10, options, search);
+        let cancel = crate::identify::Cancellation::default();
+        let control = SearchControl::new(&cancel);
+        let recovered = recover_key_lock(&control, first.clone(), 1500, 10, options, search);
         assert_eq!(recovered.sample_ranges, [0..1100, 1200..1500]);
         assert_eq!(recovered.detections, [high.clone(), tie.clone(), strong]);
 
@@ -371,10 +413,17 @@ mod tests {
         other.speed = SpeedRatio(1.05);
         other.playback = Playback::KeyLocked;
         let recover = |matcher: crate::search::Matcher| {
-            recover_key_lock(vec![first.clone()], 601, 10, matcher.options(), |range| {
-                assert_eq!(range, 301..601);
-                vec![other.clone()]
-            })
+            recover_key_lock(
+                &UNINTERRUPTED,
+                vec![first.clone()],
+                601,
+                10,
+                matcher.options(),
+                |range| {
+                    assert_eq!(range, 301..601);
+                    vec![other.clone()]
+                },
+            )
         };
         let fitted = recover(crate::search::Matcher::Fitted);
         let single = recover(crate::search::Matcher::SinglePass);
@@ -389,7 +438,9 @@ mod tests {
     fn possible_segments_of_a_confident_play_can_prevent_recovery() {
         let first = vec![detection(1, 0.0, 30.0, 317), detection(1, 32.0, 50.0, 100)];
         let options = crate::search::Matcher::Fitted.options();
-        let result = recover_key_lock(first.clone(), 500, 10, options, |_| panic!("covered"));
+        let result = recover_key_lock(&UNINTERRUPTED, first.clone(), 500, 10, options, |_| {
+            panic!("covered")
+        });
         assert!(result.stretches.is_empty());
         assert!(result.sample_ranges.is_empty());
         assert_eq!(result.detections, first);

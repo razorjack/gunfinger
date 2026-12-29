@@ -8,10 +8,11 @@ use std::ops::Range;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
+use super::Search;
 use super::{KeyLockPeaks, Query};
 use crate::hash::{self, MAX_DELTA_FRAMES, PairHash, Point};
 use crate::index::{AssetId, Index, MAX_FRAMES, Posting};
-use crate::parallel::map_in_order_with;
+use crate::parallel::SearchControl;
 use crate::profile::Profile;
 use crate::speed::{Playback, Rung};
 
@@ -140,6 +141,7 @@ struct AlignedHit {
 /// minutes of query on 10 threads, when a window's hits were held whole
 /// (200 MB at 26,000 assets, experiment 0029).
 struct WindowHits<'i> {
+    control: &'i SearchControl<'i>,
     /// The postings each query hash of the window hit, with the hash's
     /// anchor, in the order they were looked up. Each list is ordered by
     /// asset, as the index holds it; the hits of the parts already grouped
@@ -158,8 +160,9 @@ struct WindowHits<'i> {
 }
 
 impl<'i> WindowHits<'i> {
-    fn new(assets: usize) -> WindowHits<'i> {
+    fn new(assets: usize, control: &'i SearchControl<'i>) -> WindowHits<'i> {
         WindowHits {
+            control,
             lists: Vec::new(),
             assets,
             part: Vec::new(),
@@ -194,10 +197,22 @@ impl<'i> WindowHits<'i> {
         let mut lines = Vec::new();
         for first in (0..self.assets).step_by(ASSETS_PER_PART) {
             let end = (first + ASSETS_PER_PART).min(self.assets);
+            if self.control.stopped() {
+                return Vec::new();
+            }
             self.take_part(end);
+            if self.control.stopped() {
+                return Vec::new();
+            }
             self.group_part(first);
+            if self.control.stopped() {
+                return Vec::new();
+            }
             let mut start = 0;
             for asset in first..end {
+                if asset % 64 == 0 && self.control.stopped() {
+                    return Vec::new();
+                }
                 let same_asset = &self.grouped[start..self.ends[asset - first] as usize];
                 start = self.ends[asset - first] as usize;
                 if same_asset.len() < MIN_LINE_HITS
@@ -240,13 +255,22 @@ impl<'i> WindowHits<'i> {
     fn take_part(&mut self, end: usize) {
         self.part.clear();
         for (postings, anchor) in &mut self.lists {
+            if self.control.stopped() {
+                return;
+            }
             let taken = front_partition(postings, end);
             let (part, rest) = postings.split_at(taken);
             let phase = self.phases.of_points[*anchor as usize];
-            self.part.extend(
-                part.iter()
-                    .map(|&posting| Hit::taken(posting, *anchor, phase)),
-            );
+            for chunk in part.chunks(256) {
+                if self.control.stopped() {
+                    return;
+                }
+                self.part.extend(
+                    chunk
+                        .iter()
+                        .map(|&posting| Hit::taken(posting, *anchor, phase)),
+                );
+            }
             *postings = rest;
         }
     }
@@ -257,7 +281,10 @@ impl<'i> WindowHits<'i> {
     /// `grouped[ends[i - 1]..ends[i]]`, in the order they were taken.
     fn group_part(&mut self, first: usize) {
         let ends = &mut self.ends;
-        for hit in &self.part {
+        for (i, hit) in self.part.iter().enumerate() {
+            if i % 1024 == 0 && self.control.stopped() {
+                return;
+            }
             ends[hit.asset().0 as usize - first + 1] += 1;
         }
         for asset in 1..ends.len() {
@@ -266,7 +293,10 @@ impl<'i> WindowHits<'i> {
         if self.grouped.len() < self.part.len() {
             self.grouped.resize(self.part.len(), self.part[0]);
         }
-        for &hit in &self.part {
+        for (i, &hit) in self.part.iter().enumerate() {
+            if i % 1024 == 0 && self.control.stopped() {
+                return;
+            }
             let slot = &mut ends[hit.asset().0 as usize - first];
             self.grouped[*slot as usize] = hit;
             *slot += 1;
@@ -319,28 +349,26 @@ const BLOCK_WINDOWS: u32 = 12;
 /// frames each (`Grid::shift_frames`): with a shift of 0 the first
 /// window starts at the query's start.
 pub(super) fn on_ladder(
-    index: &Index,
+    search: &Search,
     query: Query,
-    profile: &Profile,
-    ladder: &[Rung],
-    jobs: usize,
-    shift: f64,
     progress: impl Fn(usize, usize) + Sync,
 ) -> Vec<Line> {
     in_blocks(
-        index,
+        search.control,
+        search.index,
         query,
-        profile,
-        ladder,
-        jobs,
+        search.profile,
+        search.ladder,
+        search.jobs,
         BLOCK_WINDOWS,
-        shift,
+        search.options.grid.shift_frames(search.profile),
         progress,
     )
 }
 
 #[allow(clippy::too_many_arguments)]
 fn in_blocks(
+    control: &SearchControl,
     index: &Index,
     query: Query,
     profile: &Profile,
@@ -367,10 +395,10 @@ fn in_blocks(
     let merged = Mutex::new(Vec::new());
     let finished = AtomicUsize::new(0);
     let assets = index.assets().len();
-    map_in_order_with(
+    control.map(
         &work,
         jobs,
-        || WindowHits::new(assets),
+        || WindowHits::new(assets, control),
         |hits, (block, rungs)| {
             let first = block * block_windows;
             let mut cached = KeyLockPeaks::default();
@@ -381,6 +409,9 @@ fn in_blocks(
                 first + block_windows
             };
             for rung in rungs.clone() {
+                if control.stopped() {
+                    return;
+                }
                 let lines = in_windows(
                     index,
                     query,
@@ -391,6 +422,9 @@ fn in_blocks(
                     hits,
                     &mut cached,
                 );
+                if control.stopped() {
+                    return;
+                }
                 let complete = {
                     let mut block = lock(&unmerged[*block as usize]);
                     block.rungs[rung] = Some(lines);
@@ -402,8 +436,11 @@ fn in_blocks(
                     for rung in rungs.into_iter().flatten() {
                         lines.extend(rung);
                     }
-                    let kept = distinct(lines);
+                    let kept = distinct(control, lines);
                     lock(&merged).extend(kept);
+                }
+                if control.stopped() {
+                    return;
                 }
                 progress(
                     finished.fetch_add(1, Ordering::Relaxed) + 1,
@@ -412,6 +449,9 @@ fn in_blocks(
             }
         },
     );
+    if control.stopped() {
+        return Vec::new();
+    }
     let mut lines = merged.into_inner().unwrap_or_else(PoisonError::into_inner);
     // Blocks finish in any order. Their windows differ, so a stable sort
     // gives the order merging all lines at once gives.
@@ -446,7 +486,7 @@ struct Unmerged {
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
-    // A panicking worker is re-raised by `map_in_order_with`.
+    // A panicking worker is re-raised by `SearchControl::map`.
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
@@ -476,11 +516,16 @@ fn in_windows<'i>(
         f64::from(windows.start) * window_frames - shift
             ..f64::from(windows.end) * window_frames - shift + reach,
         cached,
+        hits.control,
     );
+    if hits.control.stopped() {
+        return Vec::new();
+    }
     hits.phases.find(&points);
     let mut lines = Vec::new();
     let mut window = windows.start;
     window_pairs(
+        hits.control,
         &points,
         speed.0,
         shift,
@@ -494,7 +539,7 @@ fn in_windows<'i>(
             hits.find(index.scanned_postings(hash), anchor as u32);
         },
     );
-    if !hits.lists.is_empty() {
+    if !hits.control.stopped() && !hits.lists.is_empty() {
         lines.extend(hits.lines(window, rung, &points));
     }
     lines
@@ -504,6 +549,7 @@ fn in_windows<'i>(
 /// window's anchors in point order, leaving the full target slice intact.
 /// Rechecking window numbers within a block needs no second hit buffer.
 fn window_pairs(
+    control: &SearchControl,
     points: &[Point],
     speed: f64,
     shift: f64,
@@ -520,6 +566,9 @@ fn window_pairs(
         let mut next = windows.end;
         let mut resume = points.len();
         for anchor in first..points.len() {
+            if control.stopped() {
+                return;
+            }
             let bucket = ((points[anchor].frame / speed + shift) / window_frames) as u32;
             if bucket == window {
                 for target in hash::targets(points, anchor).take(hash::FAN_OUT) {
@@ -694,7 +743,7 @@ fn densest_clusters(hits: &[AlignedHit]) -> Vec<Range<usize>> {
 
 /// Neighbouring rungs see the same alignment; keeps the strongest view of
 /// each. Returns the lines sorted by asset and window.
-fn distinct(mut lines: Vec<Line>) -> Vec<Line> {
+fn distinct(control: &SearchControl, mut lines: Vec<Line>) -> Vec<Line> {
     lines.sort_by(|a, b| {
         (a.asset, a.window)
             .cmp(&(b.asset, b.window))
@@ -703,6 +752,9 @@ fn distinct(mut lines: Vec<Line>) -> Vec<Line> {
     let mut kept: Vec<Line> = Vec::new();
     let mut group_start = 0;
     for line in lines {
+        if control.stopped() {
+            return Vec::new();
+        }
         if kept
             .last()
             .is_none_or(|last| (last.asset, last.window) != (line.asset, line.window))
@@ -724,6 +776,7 @@ fn distinct(mut lines: Vec<Line>) -> Vec<Line> {
 #[cfg(test)]
 pub(super) mod tests {
     use super::*;
+    use crate::parallel::UNINTERRUPTED;
     use crate::peaks::Peak;
     use crate::search::test_audio;
     use crate::spectrogram::Signal;
@@ -856,7 +909,7 @@ pub(super) mod tests {
     #[test]
     fn grouping_by_asset_finds_the_lines_of_a_comparison_sort() {
         let rung = Rung::KeyLocked(SpeedRatio(1.012));
-        let mut window_hits = WindowHits::new(9000);
+        let mut window_hits = WindowHits::new(9000, &UNINTERRUPTED);
         // A large window over three parts, the last one shorter, then a
         // smaller one in the same buffers, one with no hit in the middle
         // part, and one with every hit on the index's last asset.
@@ -1311,7 +1364,7 @@ pub(super) mod tests {
         points[1999].frame = MAX_PHASE_FRAMES + 0.5;
         let expected = lines_by_comparison_sort(&hits, &points, 3, rung);
         let lists = as_lists(hits, 2033);
-        let mut window_hits = WindowHits::new(300);
+        let mut window_hits = WindowHits::new(300, &UNINTERRUPTED);
         for (postings, anchor) in &lists {
             window_hits.find(postings, *anchor);
         }
@@ -1328,7 +1381,10 @@ pub(super) mod tests {
         let neighbour = line(4, 1.004, 1000.0 - 0.004 * 2700.0, 12);
         let elsewhere = line(4, 1.0, 3000.0, 10);
 
-        let kept = distinct(vec![neighbour, strong.clone(), elsewhere.clone()]);
+        let kept = distinct(
+            &UNINTERRUPTED,
+            vec![neighbour, strong.clone(), elsewhere.clone()],
+        );
 
         assert_eq!(kept, [strong, elsewhere]);
     }
@@ -1369,7 +1425,7 @@ pub(super) mod tests {
             Rung::Turntable(SpeedRatio(1.)),
             0..2,
             0.,
-            &mut WindowHits::new(1),
+            &mut WindowHits::new(1, &UNINTERRUPTED),
             &mut KeyLockPeaks::default(),
         );
         assert_eq!(lines.len(), 1);
@@ -1398,6 +1454,7 @@ pub(super) mod tests {
 
         let mut actual = Vec::new();
         window_pairs(
+            &UNINTERRUPTED,
             points,
             speed,
             shift,
@@ -1525,10 +1582,11 @@ pub(super) mod tests {
                     &profile,
                     0.0..f64::INFINITY,
                     &mut KeyLockPeaks::default(),
+                    &UNINTERRUPTED,
                 );
                 let expected = direct_lines(&index, &points, rung, shift);
                 assert!(!expected.is_empty(), "{rung:?}, shift {shift}");
-                let mut hits = WindowHits::new(1);
+                let mut hits = WindowHits::new(1, &UNINTERRUPTED);
                 let mut joined = Vec::new();
                 for range in [0..11, 11..12, 12..13, 13..u32::MAX] {
                     joined.extend(in_windows(
@@ -1545,10 +1603,20 @@ pub(super) mod tests {
                 assert_eq!(joined, expected);
                 whole.extend(expected);
             }
-            let expected = distinct(whole);
+            let expected = distinct(&UNINTERRUPTED, whole);
             for jobs in [1, 3] {
                 assert_eq!(
-                    on_ladder(&index, query, &profile, &ladder, jobs, shift, |_, _| {}),
+                    in_blocks(
+                        &UNINTERRUPTED,
+                        &index,
+                        query,
+                        &profile,
+                        &ladder,
+                        jobs,
+                        BLOCK_WINDOWS,
+                        shift,
+                        |_, _| {}
+                    ),
                     expected
                 );
             }
@@ -1601,7 +1669,7 @@ pub(super) mod tests {
                 })
                 .collect();
             let index = index_of(&reference);
-            let mut hits = WindowHits::new(1);
+            let mut hits = WindowHits::new(1, &UNINTERRUPTED);
             let expected = direct_lines(&index, &points, rung, 0.);
             assert!(!expected.is_empty(), "{rung:?}");
             if rung == ladder[0] {
@@ -1653,6 +1721,7 @@ pub(super) mod tests {
         for shift in [0.0, half_window] {
             for query in [Query::Samples(Signal::Mono(&played)), Query::Peaks(&peaks)] {
                 let whole = distinct(
+                    &UNINTERRUPTED,
                     ladder
                         .iter()
                         .flat_map(|&rung| {
@@ -1663,7 +1732,7 @@ pub(super) mod tests {
                                 rung,
                                 0..u32::MAX,
                                 shift,
-                                &mut WindowHits::new(index.assets().len()),
+                                &mut WindowHits::new(index.assets().len(), &UNINTERRUPTED),
                                 &mut KeyLockPeaks::default(),
                             )
                         })
@@ -1672,6 +1741,7 @@ pub(super) mod tests {
                 assert!(whole.len() >= 4, "{}", whole.len());
                 for block_windows in [1, 2, 4] {
                     let blocks = in_blocks(
+                        &UNINTERRUPTED,
                         &index,
                         query,
                         &profile,

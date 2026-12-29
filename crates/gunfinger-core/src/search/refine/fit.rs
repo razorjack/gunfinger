@@ -282,6 +282,7 @@ mod tests {
             estimate: SpeedEstimate,
         ) -> (Alignment, Vec<Measured>) {
             let candidate = Candidate {
+                control: &crate::parallel::UNINTERRUPTED,
                 index: &self.index,
                 samples: Signal::Mono(&self.query),
                 profile: &Profile::CURRENT,
@@ -376,6 +377,7 @@ mod tests {
     fn a_candidate_below_the_floor_keeps_its_measurement_at_the_chains_speed() {
         let off = play(1.003);
         let candidate = Candidate {
+            control: &crate::parallel::UNINTERRUPTED,
             index: &off.index,
             samples: Signal::Mono(&off.query),
             profile: &Profile::CURRENT,

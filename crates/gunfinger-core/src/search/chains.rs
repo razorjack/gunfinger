@@ -6,6 +6,7 @@ use std::ops::Range;
 use super::lines::Line;
 use super::{Chained, Detection};
 use crate::confidence::Evidence;
+use crate::parallel::SearchControl;
 use crate::profile::Profile;
 use crate::speed::{Playback, STEP, SpeedRatio};
 
@@ -60,6 +61,7 @@ pub(super) fn design() -> String {
 /// reuse a line already taken. A single window of hits is never evidence of
 /// a played record, so one-line chains are dropped.
 pub(super) fn detections(
+    control: &SearchControl,
     lines: &[Line],
     profile: &Profile,
     rules: Links,
@@ -68,14 +70,26 @@ pub(super) fn detections(
     let mut detections = Vec::new();
     let mut first_of_asset = 0;
     for same_asset in lines.chunk_by(|a, b| a.asset == b.asset) {
-        let (score, previous) = best_chains(same_asset, rules);
+        if control.stopped() {
+            break;
+        }
+        let (score, previous) = best_chains(control, same_asset, rules);
+        if control.stopped() {
+            break;
+        }
         let mut ends: Vec<usize> = (0..same_asset.len()).collect();
         ends.sort_by(|&a, &b| score[b].cmp(&score[a]));
         let mut taken = vec![false; same_asset.len()];
         for end in ends {
+            if control.stopped() {
+                return Vec::new();
+            }
             let mut chain = Vec::new();
             let mut next = Some(end);
             while let Some(line) = next.filter(|&line| !taken[line]) {
+                if control.stopped() {
+                    return Vec::new();
+                }
                 taken[line] = true;
                 chain.push(line);
                 next = previous[line];
@@ -97,10 +111,17 @@ pub(super) fn detections(
 
 /// For each line (sorted by window), the hits of the best chain ending at it
 /// and the line before it on that chain.
-fn best_chains(lines: &[Line], rules: Links) -> (Vec<u64>, Vec<Option<usize>>) {
+fn best_chains(
+    control: &SearchControl,
+    lines: &[Line],
+    rules: Links,
+) -> (Vec<u64>, Vec<Option<usize>>) {
     let mut score = vec![0_u64; lines.len()];
     let mut previous = vec![None; lines.len()];
     for current in 0..lines.len() {
+        if control.stopped() {
+            break;
+        }
         let hits = u64::from(lines[current].hits);
         score[current] = hits;
         for earlier in (0..current).rev() {
@@ -259,7 +280,8 @@ mod tests {
             line(9, 1.02, 5000.0, 30), // too long a gap
         ];
 
-        let (score, previous) = best_chains(&lines, Links::default());
+        let (score, previous) =
+            best_chains(&crate::parallel::UNINTERRUPTED, &lines, Links::default());
 
         assert_eq!(score, [20, 45, 4, 75, 30]);
         assert_eq!(previous, [None, Some(0), None, Some(1), None]);
@@ -281,7 +303,13 @@ mod tests {
             },
         ];
 
-        let found = detections(&lines, &Profile::CURRENT, Links::default(), false);
+        let found = detections(
+            &crate::parallel::UNINTERRUPTED,
+            &lines,
+            &Profile::CURRENT,
+            Links::default(),
+            false,
+        );
 
         let chains: Vec<&Vec<usize>> = found.iter().map(|chained| &chained.lines).collect();
         assert_eq!(chains, [&vec![0, 1], &vec![3, 4]]);
@@ -328,7 +356,16 @@ mod tests {
     fn single_windows_are_not_detections() {
         let lines = [line(0, 1.0, 0.0, 50), line(5, 1.0, 0.0, 50)];
 
-        assert!(detections(&lines, &Profile::CURRENT, Links::default(), false).is_empty());
+        assert!(
+            detections(
+                &crate::parallel::UNINTERRUPTED,
+                &lines,
+                &Profile::CURRENT,
+                Links::default(),
+                false
+            )
+            .is_empty()
+        );
     }
 
     #[test]
@@ -346,7 +383,7 @@ mod tests {
             on_alignment(4, 1.0, 4),    // a weak line across two empty windows
             on_alignment(5, 1.0, 40),
         ];
-        let previous = |rules| best_chains(&lines, rules).1;
+        let previous = |rules| best_chains(&crate::parallel::UNINTERRUPTED, &lines, rules).1;
 
         // Extrapolated at 1.04, the chance line misses the line after it.
         assert_eq!(

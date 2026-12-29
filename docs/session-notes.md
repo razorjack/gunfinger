@@ -85,6 +85,7 @@ Numbers can be missing and merges can arrive out of order.
 - [232](#session-232), 2026-12-29, shared library resources, `s232-library-resources`.
 - [230](#session-230), 2026-12-29, opportunities to compare versions, `s230-version-opportunities`.
 - [234](#session-234), 2026-12-29, identifying a version, `s234-version-article`.
+- [233](#session-233), 2026-12-29, stopping prepared identification, `s233-core-cancellation`.
 
 ## Session 161
 
@@ -1296,3 +1297,44 @@ decides publication. Keep the evidence withheld.
 Integrated `74ce735d` locally. Run 8 reproduced the retained build
 byte for byte and rejected all 79 altered claims. The 13 static checks
 passed. Browser checks remain open.
+
+## Session 233
+
+[Brief](brief-233.md), [checks](session-233-checklist.md) and
+[registration](experiments/1550-prepared-cancellation.md) at `7d97fc3f`.
+Branch `s233-core-cancellation` from `e042c5c6`. The [prepared
+operation](research/2026-12-29-prepared-cancellation.md) accepts
+a one-way stop request. Both entry points now return a result so
+a failed worker start reaches the CLI before report construction.
+Discovery, fitted measurement and silent recovery share one control.
+Join before returning. A recorded start failure wins over a racing
+stop. The last check after grouping decides success. Retry with
+a new flag and the same index.
+
+The [parent capture](experiments/1551-parent-client.md) and
+[both parent comparisons](experiments/1552-parent-comparison.md)
+preceded production edits. Stores held 265 at `526a3b978eb3e411`
+and 40,666 at `0bd3f0c23fabc698`. Both [candidate comparisons](experiments/1555-prepared-regression.md)
+matched the fresh parent strictly. Keep the December 15 references.
+Both builds differ on five small and six NAS reports. The seven known
+NAS errors still fail accuracy. No threshold, design or scoring change.
+
+[Shutdown tests](experiments/1553-prepared-stop.md), all 19 [CLI
+pairs](experiments/1554-prepared-parity.md) and 17 Rust cases on each
+entry point passed. The full suite passed with five optional skips.
+Two independent Sol high reviews covered the method before registration
+and the tested diff and results before commit. The extra low-level
+fallback control passed on the same worker source.
+
+Keep primary work/s233 (S), ACTIVE through integration, REGISTERED,
+WORK-DONE, candidate.patch, bin, scripts, hashes, captures, reports,
+receipts and logs. See the [replay](session-233-checklist.md#final-review).
+Cancellation remains cooperative. No file interruption, hard resource
+limit or public interface promise. Next check temporary capacity on
+dense generated inputs before considering a memory guarantee.
+
+Integrated `9f697cd5` locally. The integration replay in S/log/audit233
+verified 167 evidence hashes, three client runs, the worker fallback,
+all four sweep audits and both sets of strict comparisons. The merged
+crates match the tested patch. Use the original revisions for historical
+clients that expect an infallible return from `identify`.
