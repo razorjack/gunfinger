@@ -752,3 +752,7 @@ The [repeat](experiments/1541-resource-parity.md) reproduced every
 answer. [1542](experiments/1542-resource-drain.md) verified cancellation
 at 18 points and three computing roles under contention. Review the
 [limits](research/2026-12-29-library-resources.md) before final replay.
+The final review found gaps in slot lifetime and peak accounting.
+[1543](experiments/1543-resource-lifetime.md) tests admission,
+coordinator resumption and cancelled result disposal. Repeat the
+registered checks with the revised client.

@@ -37,8 +37,9 @@ thread can poll a consistent snapshot or cancel. There is no user
 callback on a worker. Cancellation before admission ends the request.
 During execution it changes running to stopping under the same lock
 that admits counted units. In-flight loops see a separate stop flag.
-The final decision under that lock discards the private return value
-on cancellation or worker failure. A cancellation accepted before
+The final decision under that lock determines whether to return the
+private value. On cancellation or worker failure the caller discards
+it outside the lock before releasing the slot and scratch charge. A cancellation accepted before
 this decision wins. Later requests to cancel return false. A failed
 or cancelled search never returns an empty success.
 
@@ -72,8 +73,9 @@ and reap its child and retain the independent stall policy of ADR 0018.
 
 ## What the allowance covers
 
-The [pool](library-resources/src/pool.rs) admits the requested workers
-and bytes together or returns an error immediately. It never waits
+After [final review](../experiments/1543-resource-lifetime.md) the
+[pool](library-resources/src/pool.rs) admits the requested workers
+and bytes together under the request lock or returns an error immediately. It never waits
 for a second resource while holding the first. There is no fairness
 or queue policy. A build or edit occupies one slot. During parallel
 search the coordinator hands its slot to the scoped group and resumes

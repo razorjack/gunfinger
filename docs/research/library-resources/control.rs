@@ -69,10 +69,14 @@ impl Meter {
         Suspended(self)
     }
 
-    pub fn working(&self) -> Active<'_> {
+    fn start(&self) {
         let mut counts = lock(&self.counts);
         counts.0 += 1;
         counts.1 = counts.1.max(counts.0);
+    }
+
+    pub fn working(&self) -> Active<'_> {
+        self.start();
         Active(self)
     }
 }
@@ -81,7 +85,7 @@ pub struct Suspended<'a>(&'a Meter);
 
 impl Drop for Suspended<'_> {
     fn drop(&mut self) {
-        lock(&self.0.counts).0 += 1;
+        self.0.start();
     }
 }
 
@@ -123,13 +127,26 @@ impl Request {
         lock(&self.status).progress
     }
 
-    pub fn begin(&self) -> bool {
+    pub fn admit<T, E>(
+        &self,
+        reserve: impl FnOnce() -> Result<T, E>,
+        cancelled: E,
+        invalid: E,
+    ) -> Result<T, E> {
         let mut s = lock(&self.status);
-        if s.progress.state == State::Ready {
-            s.progress.state = State::Running;
-            return true;
+        match s.progress.state {
+            State::Ready => {}
+            State::Cancelled => return Err(cancelled),
+            _ => return Err(invalid),
         }
-        false
+        let result = reserve();
+        s.progress.state = if result.is_ok() {
+            State::Running
+        } else {
+            State::Failed
+        };
+        self.changed.notify_all();
+        result
     }
 
     pub fn cancel(&self) -> bool {
@@ -174,22 +191,36 @@ impl Request {
         }
     }
 
-    // The only publication point. Release temporary leases before the terminal state.
-    pub fn finish<T, E>(&self, result: Result<T, E>, cancelled: E, unavailable: E) -> Result<T, E> {
+    // Decide under the request lock. Dispose of the rejected value outside
+    // that lock while its worker and scratch are still charged.
+    pub fn finish<T, E>(
+        &self,
+        result: Result<T, E>,
+        cancelled: E,
+        unavailable: E,
+        release: impl FnOnce(),
+    ) -> Result<T, E> {
         let mut s = lock(&self.status);
-        let p = &mut s.progress;
-        let (state, result) = if p.state == State::Stopping {
+        let discard = if s.progress.state == State::Stopping {
+            Some((State::Cancelled, cancelled))
+        } else if s.progress.unavailable {
+            Some((State::Failed, unavailable))
+        } else {
+            None
+        };
+        let (state, result) = if let Some((state, error)) = discard {
+            s.progress.state = State::Stopping;
+            drop(s);
             drop(result);
-            (State::Cancelled, Err(cancelled))
-        } else if p.unavailable {
-            drop(result);
-            (State::Failed, Err(unavailable))
+            s = lock(&self.status);
+            (state, Err(error))
         } else if result.is_err() {
             (State::Failed, result)
         } else {
             (State::Complete, result)
         };
-        p.state = state;
+        release();
+        s.progress.state = state;
         self.changed.notify_all();
         result
     }

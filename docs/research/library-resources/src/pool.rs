@@ -1,6 +1,6 @@
 use super::{Answer, search_all, update};
 use gunfinger_core::{
-    control::{self, Meter, Request, State, Unit},
+    control::{self, Meter, Request, Unit},
     identify::Method,
     index::Index,
     profile::Profile,
@@ -139,28 +139,24 @@ impl Pool {
         if !Arc::ptr_eq(&self.meter, &req.meter) {
             return Err(Error::Invalid);
         }
-        if !req.begin() {
-            return Err(if req.read().state == State::Cancelled {
-                Error::Cancelled
-            } else {
-                Error::Invalid
-            });
-        }
-        let result = scratch
-            .ok_or(Error::Budget)
-            .and_then(|bytes| self.reserve(jobs, resident, bytes))
-            .and_then(|(_work, lease)| {
-                control::scoped(Some(req.clone()), || {
-                    if control::stopped() {
-                        return Err(Error::Cancelled);
-                    }
-                    let _active = self.meter.working();
-                    let value = operation()?;
-                    let _publish = control::enter(Unit::Publish).ok_or(Error::Cancelled)?;
-                    Ok(Held { value, lease })
-                })
-            });
-        req.finish(result, Error::Cancelled, Error::Spawn)
+        let (work, lease) = req.admit(
+            || self.reserve(jobs, resident, scratch.ok_or(Error::Budget)?),
+            Error::Cancelled,
+            Error::Invalid,
+        )?;
+        let active = self.meter.working();
+        let result = control::scoped(Some(req.clone()), || {
+            if control::stopped() {
+                return Err(Error::Cancelled);
+            }
+            let value = operation()?;
+            let _publish = control::enter(Unit::Publish).ok_or(Error::Cancelled)?;
+            Ok(Held { value, lease })
+        });
+        req.finish(result, Error::Cancelled, Error::Spawn, || {
+            drop(active);
+            drop(work);
+        })
     }
 
     pub fn build(&self, req: &Arc<Request>, records: &[PeakRecord]) -> Result<Snapshot<'_>, Error> {
@@ -279,4 +275,65 @@ fn check(index: Index) -> Result<Index, Error> {
         return Err(Error::Budget);
     }
     Ok(index)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gunfinger_core::control::State;
+
+    #[test]
+    fn cancelled_before_admission_never_reserves() {
+        let pool = Pool::new(1, INDEX + BUILD);
+        let r = pool.request();
+        assert!(r.cancel());
+        assert!(matches!(pool.build(&r, &[]), Err(Error::Cancelled)));
+        assert_eq!(pool.usage(), Usage::default());
+        assert_eq!(pool.meter.counts(), (0, 0));
+    }
+
+    #[test]
+    fn resume_can_set_the_peak_after_the_last_worker_leaves() {
+        let meter = Meter::default();
+        let coordinator = meter.working();
+        let suspended = meter.hand_off();
+        drop(meter.working());
+        let peer = meter.working();
+        assert_eq!(meter.counts(), (1, 1));
+        drop(suspended);
+        assert_eq!(meter.counts(), (2, 2));
+        drop((peer, coordinator));
+        assert_eq!(meter.counts(), (0, 2));
+    }
+
+    #[test]
+    fn publication_cancel_holds_the_slot_through_disposal() {
+        struct Probe<'a>(&'a Pool, &'a Request);
+        impl Drop for Probe<'_> {
+            fn drop(&mut self) {
+                let u = self.0.usage();
+                assert_eq!((u.slots, u.temporary, u.resident), (1, BUILD, INDEX));
+                assert_eq!(self.0.meter.counts(), (1, 1));
+                assert_eq!(self.1.read().state, State::Stopping);
+                assert!(matches!(
+                    self.0.build(&self.0.request(), &[]),
+                    Err(Error::Busy)
+                ));
+            }
+        }
+
+        let pool = Pool::new(1, 2 * (INDEX + BUILD));
+        let req = pool.request();
+        req.pause(Unit::Publish, 1);
+        std::thread::scope(|s| {
+            let call = s.spawn(|| pool.run(&req, 1, INDEX, Some(BUILD), || Ok(Probe(&pool, &req))));
+            assert!(req.wait());
+            assert!(req.cancel());
+            assert!(matches!(call.join().unwrap(), Err(Error::Cancelled)));
+        });
+        assert_eq!(req.read().state, State::Cancelled);
+        let u = pool.usage();
+        assert_eq!((u.slots, u.temporary, u.resident), (0, 0, 0));
+        assert_eq!(pool.meter.counts(), (0, 1));
+    }
 }

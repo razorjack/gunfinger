@@ -47,3 +47,12 @@ Both jobs exited 0 with negative exit 1. With the same prefix,
 `$S/job recount python3 $S/recount.py $S/reviewed3/first $S/reviewed3/repeat`
 checked complete bytes and recounted [1541](experiments/1541-resource-parity.md)
 and [1542](experiments/1542-resource-drain.md). See S/recount.log.
+
+## Final review
+
+A second independent read-only review found three untested schedules.
+[1543](experiments/1543-resource-lifetime.md) records the fixes and
+extra tests. With the build7 prefix use
+`$S/job build8 env CARGO_TARGET_DIR=$S/target-final sh docs/research/library-resources/replay.sh $S/final check`.
+This uses a fresh target and regenerated sources. Keep the original
+registration and runs intact.
