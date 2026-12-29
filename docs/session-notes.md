@@ -87,6 +87,7 @@ Numbers can be missing and merges can arrive out of order.
 - [234](#session-234), 2026-12-29, identifying a version, `s234-version-article`.
 - [233](#session-233), 2026-12-29, stopping prepared identification, `s233-core-cancellation`.
 - [235](#session-235), 2026-12-29, temporary search memory, `s235-dense-memory`.
+- [236](#session-236), 2026-12-29, temporary search buffer budget, `s236-search-buffer-budget`.
 
 ## Session 161
 
@@ -1375,3 +1376,37 @@ and their controls. S/audit-retry.log records a fresh three-worker
 budget run. At the 1 MiB limit, reservations peaked at 1,021,952 bytes
 while the sampled request reached 1,251,507 bytes. Both retries matched
 the clean capture. The production core remains unchanged.
+
+## Session 236
+
+[Brief](brief-236.md), [checks](session-236-checklist.md) and
+[registration](experiments/1580-search-buffer-budget.md) at `c248008d`.
+Branch `s236-search-buffer-budget` from `f10c4831`.
+
+The [internal operation](research/2026-12-29-search-buffer-budget.md)
+accepts a per-call byte allowance shared across workers, fitting and
+gap recovery. It limits reservations for five vector families.
+Refusal stops the search and returns an error after joining workers.
+Start errors and cancellation retain precedence. The two existing calls
+and CLI remain unlimited. No process memory guarantee. Worker schedules
+can change whether a limit suffices.
+
+[Parent controls](experiments/1581-budget-parent.md),
+[refusal and retry](experiments/1583-buffer-refusal.md) and
+[direct comparisons](experiments/1584-buffer-parity.md) passed.
+The release clients exercised the enabled allowance. The ordinary
+development regression uses unlimited searches. At 265 files
+(`526a3b978eb3e411`) and 40,666 (`0bd3f0c23fabc698`) all twelve
+[reports after review](experiments/1586-cluster-stop.md) matched the
+[verified parent](experiments/1582-budget-regression-base.md) except
+scan wall time. Both December 15 comparisons still fail on five small
+and six NAS reports per build. All three NAS sweeps failed with the same
+seven errors. No baseline changes.
+
+Two independent Sol high reviews covered the method and final changes.
+The full suite passed with five optional Python skips. Keep primary
+work/s236 (S), including ACTIVE through audit, REGISTERED, WORK-DONE,
+candidate.patch, bin, scripts, checksums, receipts, reports and logs.
+See the [retained checks](session-236-checklist.md#retained-checks) before integration.
+The public interface remains open. Study allocations outside these
+five families before promising a whole-operation memory limit.

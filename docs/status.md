@@ -861,5 +861,17 @@ three-worker refusal, cancellation and retry against the clean answers.
 ## 2026-12-29, session 236, limiting search buffers
 
 [Scope](brief-236.md) and [checks](session-236-checklist.md).
-After independent review, [1580](experiments/1580-search-buffer-budget.md)
-registers the comparison. Freeze parent results before production edits.
+After method review, [1580](experiments/1580-search-buffer-budget.md)
+registered the [parent fixtures](experiments/1581-budget-parent.md)
+and [regression](experiments/1582-budget-regression-base.md).
+[Prepared identification](research/2026-12-29-search-buffer-budget.md)
+can now limit five buffer families across workers and recovery.
+[Refusal and retry](experiments/1583-buffer-refusal.md) passed.
+[Direct comparisons](experiments/1584-buffer-parity.md) and all twelve
+[development reports](experiments/1585-buffer-regression.md) matched
+the parent. Each build differs from December 15 on five small and
+six NAS reports. All three NAS sweeps failed with the same seven errors.
+After final review we [repeated the checks](experiments/1586-cluster-stop.md)
+with an earlier stop on candidate-range refusal. The full suite passed
+with five optional Python skips. Both reviews and the [retained checks](session-236-checklist.md#retained-checks)
+are complete. See the [handoff](session-notes.md#session-236).

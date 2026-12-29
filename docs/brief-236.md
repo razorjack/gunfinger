@@ -18,3 +18,9 @@ start errors first and caller cancellation ahead of refusal.
 
 Can enabled limits preserve every answer while failing cleanly under
 contention and during silent recovery? See [checks](session-236-checklist.md).
+
+[Release parity](experiments/1584-buffer-parity.md) and
+[refusal tests](experiments/1583-buffer-refusal.md) passed.
+The [repeat after review](experiments/1586-cluster-stop.md) preserved
+both results and all twelve reports. Only the five reservations are
+limited. A whole-operation limit remains open.

@@ -152,6 +152,33 @@ impl PreparedIndex {
         self.run(samples, mode, jobs, SearchControl::new(cancel), progress)
     }
 
+    /// Like identify_with_cancel, limiting bytes reserved for collected,
+    /// grouped, aligned and fitted hits and candidate ranges. All workers
+    /// and gap searches share the allowance. Growth charges both allocations.
+    /// Worker scheduling can affect whether a call fits. Other allocations,
+    /// including sorting, FFTs and results, are outside this limit.
+    ///
+    /// On refusal, join all workers and return SearchError::Buffer unless
+    /// a start error or cancellation takes precedence. An unset cancellation
+    /// flag and the prepared index can be reused for a larger retry.
+    pub fn identify_with_budget(
+        &self,
+        samples: &[f32],
+        mode: Mode,
+        jobs: usize,
+        cancel: &Cancellation,
+        bytes: usize,
+        progress: impl Fn(usize, usize) + Sync,
+    ) -> Result<Identification, SearchError> {
+        self.run(
+            samples,
+            mode,
+            jobs,
+            SearchControl::new(cancel).with_budget(bytes),
+            progress,
+        )
+    }
+
     fn run(
         &self,
         samples: &[f32],
@@ -380,5 +407,108 @@ mod tests {
                 assert_eq!(retry.plays[0].also.len(), 1);
             }
         }
+    }
+
+    #[test]
+    fn zero_bytes_can_finish_without_hits_and_a_refusal_is_local() {
+        let (index, samples) = fixture();
+        let cancel = Cancellation::default();
+        let empty = index
+            .identify_with_budget(&[], Mode::Both, 1, &cancel, 0, |_, _| {})
+            .unwrap();
+        assert!(empty.plays.is_empty());
+        let expected = index.identify(&samples, Mode::Both, 1, |_, _| {}).unwrap();
+        let ample = || {
+            index
+                .identify_with_budget(&samples, Mode::Both, 2, &cancel, usize::MAX, |_, _| {})
+                .unwrap()
+        };
+        let entered = Barrier::new(2);
+        let resume = Barrier::new(2);
+        thread::scope(|inner| {
+            let call = inner.spawn(|| {
+                index.identify_with_budget(
+                    &samples,
+                    Mode::Both,
+                    1,
+                    &cancel,
+                    usize::MAX,
+                    |done, _| {
+                        if done == 1 {
+                            entered.wait();
+                            resume.wait();
+                        }
+                    },
+                )
+            });
+            entered.wait();
+            let failure =
+                index.identify_with_budget(&samples, Mode::Both, 2, &cancel, 0, |_, _| {});
+            resume.wait();
+            assert!(matches!(
+                failure,
+                Err(SearchError::Buffer("collected hits"))
+            ));
+            assert_eq!(call.join().unwrap().unwrap().plays, expected.plays);
+        });
+        assert_eq!(ample().plays, expected.plays);
+        let result =
+            index.identify_with_budget(&samples, Mode::Both, 1, &cancel, usize::MAX, |_, _| {
+                cancel.cancel();
+            });
+        assert!(matches!(result, Err(SearchError::Cancelled)));
+    }
+
+    #[test]
+    fn a_hash_unique_to_key_lock_refuses_only_in_silent_recovery() {
+        use crate::hash::{for_each_pair, pair_hash, targets};
+        use crate::peaks::Peak;
+        use std::collections::HashSet;
+
+        let samples = track(12., 8000);
+        let mut first = HashSet::new();
+        for rung in ladder() {
+            let points = rung.points(&samples, &Profile::CURRENT);
+            for_each_pair(&points, |hash, _| {
+                first.insert(hash);
+            });
+        }
+        let points = key_lock_ladder()[0].points(&samples, &Profile::CURRENT);
+        let pair = (0..points.len())
+            .find_map(|i| {
+                targets(&points, i).take(hash::FAN_OUT).find_map(|j| {
+                    let key = pair_hash(points[i], points[j]);
+                    (!first.contains(&key)).then_some([points[i], points[j]])
+                })
+            })
+            .unwrap();
+        let mut only = record("key lock", &samples);
+        only.peaks = pair
+            .map(|p| Peak {
+                frame: p.frame,
+                bin: p.bin,
+                magnitude: 0.,
+            })
+            .to_vec();
+        let index = PreparedIndex::new(Index::build(&[only]).unwrap(), Method::Fitted);
+        let cancel = Cancellation::default();
+        let parts = AtomicUsize::new(0);
+        let denied =
+            index.identify_with_budget(&samples, Mode::Gaps, 1, &cancel, 0, |done, total| {
+                assert_eq!(done, parts.fetch_add(1, SeqCst) + 1);
+                assert_eq!(total, ladder().len());
+            });
+        assert_eq!(parts.into_inner(), ladder().len());
+        assert!(matches!(denied, Err(SearchError::Buffer("collected hits"))));
+        let expected = index.identify(&samples, Mode::Gaps, 1, |_, _| {}).unwrap();
+        let retry = index
+            .identify_with_budget(&samples, Mode::Gaps, 1, &cancel, 4096, |_, _| {})
+            .unwrap();
+        assert_eq!(retry.plays, expected.plays);
+        assert_eq!(retry.settings, expected.settings);
+        assert_eq!(retry.stretches, expected.stretches);
+        assert_eq!(retry.sample_ranges, expected.sample_ranges);
+        assert_eq!(retry.sample_ranges.len(), 1);
+        assert_eq!(retry.sample_ranges[0], 0..samples.len());
     }
 }
