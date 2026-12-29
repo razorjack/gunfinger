@@ -59,10 +59,11 @@ halves remain closed, including for filling shortages.
 ## The alternate depends on which file played
 
 On these exposed cues, checking only searches that named an unplayed
-version would miss most of the comparison failures. With all 32 files
-indexed, **eight of eight** designated false candidates nominated the
-actual source. On the reverse playback, only **two of those same eight**
-nominated that file again. A paired experiment needs the second result
+version would miss most of the losses after confidence. With all 32
+files indexed, the candidate was confident on both playbacks in **eight
+of 18 ordered comparisons**. In all eight, it nominated the actual
+source when the candidate was unplayed. On the reverse playback, only
+**two of those same eight** nominated that file again. A paired experiment needs the second result
 to compare a false candidate with a true one.
 
 The comparison uses the [ordinary search](../experiments/1522-nomination-replay.md)

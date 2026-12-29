@@ -13,7 +13,7 @@ class Line:
     windows: frozenset
     coupled: bool
     speed: float
-    offset: float
+    offset: float | None  # Reference samples at query sample zero, absent for unrefined chains.
     duration: int
 
 
@@ -41,9 +41,9 @@ def rank(c, lines):
 
 
 def crop(c, a, query, length, start):
-    lo = max([80000 * start, 0] + [-d.offset * 8000 / d.speed for d in (c, a)])
+    lo = max([80000 * start, 0] + [-d.offset / d.speed for d in (c, a)])
     hi = min([80000 * (start + length), query] +
-             [(d.duration - d.offset * 8000) / d.speed for d in (c, a)])
+             [(d.duration - d.offset) / d.speed for d in (c, a)])
     # Inward rounding on the decoded query clock, before counting 256-sample steps.
     first = math.ceil(lo)
     steps = max(0, min(960, (math.floor(hi) - first) // 256))

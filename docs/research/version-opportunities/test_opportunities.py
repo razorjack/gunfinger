@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from audit import recount
-from capture import detection
+from capture import detection, searches
 from evaluate import evaluate, stages
 from intake import capacity, inv
 from nominate import Line, crop, nominate, primary, run
@@ -65,7 +65,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(crop(line(0), line(1), 122880, 2, 0), (0, 480))
         self.assertEqual(crop(line(0), line(1), 122879, 2, 0), (0, 479))
         self.assertEqual(crop(line(0), line(1), 400000, 5, 0), (0, 960))
-        self.assertEqual(crop(line(0, offset=-2), line(1, speed=2, duration=256000), 160000, 2, 0),
+        self.assertEqual(crop(line(0, offset=-16000), line(1, speed=2, duration=256000), 160000, 2, 0),
                          (16000, 437))
 
     def test_primary_before_nomination(self):
@@ -89,8 +89,30 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             detection(row, {'Detection x': (0, [(0, [0] * 59)])}, 0, [1])
 
+    def test_displacement_requires_comparison_with_the_intended_file(self):
+        recs = dict(a='a', b='b', c='c', d='d')
+        obs = observed([line(0), line(1, (0, 1), hits=500), line(2), line(3, hits=400)])
+        counts = stages(obs, 'a', 'b', recs)
+        self.assertEqual((counts['tie0'], counts['lost_on_run'], counts['lost_on_hits']), (1, 1, 0))
+        self.assertEqual(stages(obs, 'a', 'c', recs)['lost_on_hits'], 1)
+
+    def test_trace_intercept_preserves_exact_step_boundary(self):
+        # A round trip through seconds shifts sample 2007 one sample to the right.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            windows = [(i, [i * 625] * 80) for i in range(3)]
+            trace = ['S 82 lines-chains-v3 rate=8000 hop=128', 'K Some(2)', 'I 4',
+                     'A x 800000', 'A y 800000', 'Q cue 124887']
+            for i, offset in enumerate((-2007, 0)):
+                trace.append(f'F_samples Detection {i} | {offset} | {windows}')
+                trace.append(f'D {i} Turntable Fitted Confident 3 240 [1.0,0,1,0,1] Detection {i}')
+            (root / 'trace.txt').write_text('\n'.join(trace + ['E']))
+            (_, _, _, _, samples, lines), = searches(root)
+            pick = observed(lines, samples)['nominations']['0']
+            self.assertEqual((pick['first'], pick['steps']), (2007, 480))
+
     def test_integer_boundary(self):
-        lines = [line(0, offset=-5123 / 8000), line(1)]
+        lines = [line(0, offset=-5123), line(1)]
         pick = observed(lines, 128003)['nominations']['0']
         self.assertEqual(pick['steps'], 480)
 

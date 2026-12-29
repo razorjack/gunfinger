@@ -18,7 +18,7 @@ def observe(src):
 
 /// A candidate being measured''', '''    };
     let windows: Vec<_> = measured.iter().map(|w| (w.window, &w.anchors)).collect();
-    println!("F {:?} | {:?} | {:?}", result, profile.seconds(fitted.at(0.0)), windows);
+    println!("F_samples {:?} | {:?} | {:?}", result, fitted.at(0.0) * profile.hop as f64, windows);
     Some(result)
 }
 

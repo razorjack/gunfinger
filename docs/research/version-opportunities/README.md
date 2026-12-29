@@ -92,3 +92,17 @@ Keep decoded support in samples throughout clipping. Recount each
 direction's index, retrieval, grade, eligibility, nomination and support
 stages independently. Compare the sets of successful ordered file pairs
 in each arm, without using adjacent positions for the independent join.
+
+## Rechecking a tied run
+
+The [review correction](../../experiments/1525-sample-intercept.md) logs
+the intercept in reference samples in `F_samples` rows. Do not mix the
+earlier seconds-based traces with this reader. The query windows and
+contributing anchors still use their original window and frame units.
+
+In the evaluator's `present paired version` totals, `lost_on_hits`
+requires a usable exact pick on the unplayed side and an eligible but
+displaced intended file on the true side. Compare the winner with that
+file's best line in order of run length, hits, start and file ordinal.
+The first difference determines the loss. Two other files can tie
+without the intended file being part of that tie.

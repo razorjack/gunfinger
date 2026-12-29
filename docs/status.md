@@ -754,3 +754,6 @@ supplied both nominations with the pair and two with all files.
 [Omissions](experiments/1524-omissions-and-blends.md) still returned
 other nominees. Review the [study](research/2026-12-29-version-opportunities.md)
 and replay the checks.
+The final review found a [one-sample boundary case](experiments/1525-sample-intercept.md).
+With the observer reporting offsets in samples, 17 tests passed.
+Repeat the trace and check each displacement against the intended file.

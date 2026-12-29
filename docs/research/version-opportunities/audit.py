@@ -36,8 +36,8 @@ def recount(lines, samples):
         a = lines[-idx]
         left, right = -neg * 80000, min((n - neg) * 80000, samples)
         for d in (a, c):
-            left = max(left, math.ceil(-d['offset'] * 8000 / d['speed']))
-            right = min(right, math.floor((d['duration'] - d['offset'] * 8000) / d['speed']))
+            left = max(left, math.ceil(-d['offset'] / d['speed']))
+            right = min(right, math.floor((d['duration'] - d['offset']) / d['speed']))
         result[str(i)] = dict(order=-idx, first=left, steps=len(range(left + 256,
                                 min(left + 960 * 256, right) + 1, 256)),
                               start=-neg, length=n, ties=ties,

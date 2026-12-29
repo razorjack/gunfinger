@@ -65,7 +65,7 @@ def plan(root):
 
 def compare(root):
     with (root / 'clean.txt').open() as clean, (root / 'trace.txt').open() as trace:
-        ordinary = (row for row in trace if not row.startswith(('K ', 'F ')))
+        ordinary = (row for row in trace if not row.startswith(('K ', 'F_samples ')))
         for a, b in zip(clean, ordinary, strict=True):
             check(a == b, 'observer changed output')
 
@@ -110,7 +110,7 @@ def searches(root):
             elif tag == 'Q':
                 name, samples = value.split()
                 lines, traces = [], {}
-            elif tag == 'F':
+            elif tag == 'F_samples':
                 key, offset, windows = value.split(' | ')
                 observation = float(offset), literal_eval(windows)
                 check(traces.setdefault(key, observation) == observation, 'ambiguous fit')
@@ -128,6 +128,10 @@ def capture(root, build):
     for variant in ('clean', 'trace'):
         with (root / 'jobs').open() as jobs, (root / f'{variant}.txt').open('x') as out:
             subprocess.run([build / variant, root], stdin=jobs, stdout=out, check=True)
+    seal(root)
+
+
+def seal(root):
     compare(root)
     with (root / 'blind.jsonl').open('x') as out:
         for query, members, postings, cutoff, samples, lines in searches(root):

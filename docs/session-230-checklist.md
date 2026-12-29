@@ -84,3 +84,10 @@ conditions in S/first/cells.json.
 "$S/job" replay "$S/replay" replay
 python3 "$S/families.py" > "$S/family-counts"
 ```
+
+## Final review
+
+S/boundary.log preserves the invented failure (exit 1).
+[1525](experiments/1525-sample-intercept.md) records the correction
+and repeat criteria. Clarified the full denominator and added direct
+loss reasons. Build, tests and fixture with suffix 3 all exited 0.

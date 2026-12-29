@@ -48,7 +48,9 @@ def stages(obs, c, a, recs):
     counts['alternate_indexed'] += a in members
     counts['alternate_returned'] += any(members[d.file] == a for d in lines)
     counts['alternate_grade'] += any(members[d.file] == a and d.grade != 'Weak' for d in lines)
-    eligible = any(members[r[3]] == a for r in rank(top, lines))
+    choices = rank(top, lines)
+    intended = next((r for r in choices if members[r[3]] == a), None)
+    eligible = intended is not None
     counts['eligible'] += eligible
     pick = obs['nominations'][str(top.order)]
     if not pick:
@@ -61,7 +63,12 @@ def stages(obs, c, a, recs):
     for k, tie in enumerate(pick['ties']):
         counts[f'tie{k}'] += tie
     if kind != 'exact':
-        counts[f'displaced_{kind}'] += eligible
+        if eligible:
+            counts[f'displaced_{kind}'] += 1
+            fields = ('run', 'hits', 'start', 'file')
+            reason = next(field for field, best, target in zip(fields, choices[0], intended)
+                          if best != target)
+            counts[f'lost_on_{reason}'] += 1
         return counts
     counts['online'] += 1  # Both reference durations came from complete decodes.
     if not pick['coupled']:
@@ -150,6 +157,9 @@ def evaluate(root):
                 counts[field + '_wrong'] = wrong[field]
                 counts[field + '_true'] = true[field]
                 counts[field] = wrong[field] * true[field]
+            if wrong['adequate'] and true['eligible'] and not true['exact']:
+                counts.update({k: n for k, n in true.items()
+                               if k.startswith(('lost_on_', 'displaced_'))})
             if counts['adequate']:
                 paired.add((arm, directions[i][2], directions[i][1]))
             for group in ('all', family, stratum(i), stratum(i) + '-' + str(i % 2)):
