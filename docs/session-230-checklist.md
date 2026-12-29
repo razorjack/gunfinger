@@ -7,7 +7,7 @@
   S/resources records CPUs 0–5, 16 GiB RAM limit, 45 GiB scratch and
   the 125 GiB space check including peer and free space.
 - [x] Verify development provenance, scope and release fixtures.
-- [ ] Review, register both comparisons and write S/REGISTERED.
+- [x] Review, register both comparisons and write S/REGISTERED.
 - [ ] Measure inventory and retrieval separately. Audit denominators.
 - [ ] Final review, retest, replay, remove disposable audio and hand off.
 
@@ -44,3 +44,17 @@ by arm and ordered pair. Specify later exposure review, transfer side
 and the joint stop. Repeat the three preparation commands with suffix
 2 on log names and build and fixture directories. The two release builds,
 omission fixture and 15 tests including saved-log evaluation passed.
+
+## Registered run
+
+S/REGISTERED contains `6fc0bb179054ece74b7d45d52ea29cbbf862686a`.
+The private S/measure script checks the revision, then runs the commands
+below in order under S/job. The detached job uses the private tmux socket
+opp230 and session opp230primary with the same wrapper inside and out.
+S/inventory.log exited 0. S/intake.json includes the replay and capacities.
+
+```sh
+python3 "$R/intake.py" "$M/work" > "$S/intake.json"
+python3 "$R/capture.py" "$S/first" "$S/build2"
+python3 "$R/evaluate.py" "$S/first" > "$S/result.json"
+```

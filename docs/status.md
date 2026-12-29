@@ -745,3 +745,6 @@ After independent review, two release builds, the generated omission
 check and 15 tests passed. [1520](experiments/1520-version-opportunities.md)
 registers both questions. Check the historical ceilings and replay the
 development searches before interpreting coverage.
+[1521](experiments/1521-transfer-capacity.md) leaves ten documented
+leads and at most three with linked files that might supply transfers.
+Stop the prospective route. Check the retrospective comparison separately.
