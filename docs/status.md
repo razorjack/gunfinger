@@ -756,3 +756,7 @@ The final review found gaps in slot lifetime and peak accounting.
 [1543](experiments/1543-resource-lifetime.md) tests admission,
 coordinator resumption and cancelled result disposal. Repeat the
 registered checks with the revised client.
+Both independent reviews and the [clean replay](experiments/1543-resource-lifetime.md)
+are complete. All ten tests passed and the captures reproduced.
+See the [handoff](session-notes.md#session-232) before a separately
+authorized change to the internal worker loop.

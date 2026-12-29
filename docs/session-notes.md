@@ -82,6 +82,7 @@ Numbers can be missing and merges can arrive out of order.
 - [229](#session-229), 2026-12-28, differences inside a shared passage, `s229-version-layers`.
 - [226](#session-226), 2026-12-28, updating an index, `s226-index-updates`.
 - [228](#session-228), 2026-12-28, local release rehearsal, `s228-release-rehearsal`.
+- [232](#session-232), 2026-12-29, shared library resources, `s232-library-resources`.
 
 ## Session 161
 
@@ -1188,3 +1189,30 @@ manifests. Public revisions remain unassigned.
 - Integrated `f454313e` locally. The integration replay and independent
   aggregate count passed. Keep the interrupted control separate.
   The registered extension test remains unresolved.
+
+## Session 232
+
+[Scope](brief-232.md), [checks](session-232-checklist.md) and
+[study](research/2026-12-29-library-resources.md). Branch
+`s232-library-resources` from local `85d468e4`. Registered at
+`e443860d`, results at `e53a6a26`, final review fixes at `fad25f49`.
+The [standalone client](research/library-resources/README.md)
+uses disposable pinned sources. No change to shipping code, data,
+stores, defaults, decisions or baselines.
+
+[1541](experiments/1541-resource-parity.md) matched the clean core
+at one and three workers for eight dependent generated states. The
+weak clock fault failed comparison as required. [1542](experiments/1542-resource-drain.md)
+checked 18 interruptions and two queries sharing a pool with one
+edit. Publication returns a private snapshot. Admission limits
+reservations. Temporary capacities and cancellation times are samples.
+
+Two independent read-only reviews covered method and implementation
+before registration, then the results. [1543](experiments/1543-resource-lifetime.md)
+covers the final three races and the revised checks. Keep registration,
+binaries, digests and evidence under primary `work/s232`. See the
+[final review](session-232-checklist.md#final-review) for replay.
+
+Keep the interface open. Start a separately authorized internal
+worker change with the staged two-scale comparison and direct CLI
+checks. Retain the checked sweep restrictions and all failures.

@@ -21,3 +21,13 @@ after these changes. Require the three new tests and all seven old
 ones, the same registered checks on two fresh captures, both controls,
 agreement with the original complete bytes and the same peak charges.
 Keep the revised measurements separate from the registered runs.
+
+At `fad25f49` all ten tests passed. Both fresh captures and summaries
+matched both originals byte for byte. Both weak clock faults failed
+comparison as required. The peak reservations and measured buffer
+maxima matched [1542](1542-resource-drain.md). All 18 stops passed on
+each run. At most three units of any kind retired after cancellation.
+The largest nested totals were nine and ten. Times through join were
+27–1,312 µs and 23–1,174 µs. Full commands took 66.34 and 66.90 s
+with 56,392 and 56,664 KiB maximum RSS on a shared host. Indicative
+only. See the [checks](../session-232-checklist.md#final-review).

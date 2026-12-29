@@ -56,3 +56,26 @@ extra tests. With the build7 prefix use
 `$S/job build8 env CARGO_TARGET_DIR=$S/target-final sh docs/research/library-resources/replay.sh $S/final check`.
 This uses a fresh target and regenerated sources. Keep the original
 registration and runs intact.
+The fresh build, client Clippy, rustfmt and all ten scoped release
+tests passed. Revised code at `fad25f49`. To replay in this session
+set S to primary `work/s232` and R to the absolute path of the primary
+`work/day-2026-12-29/run`. Use fresh names for jobs and directories.
+The commands below name the retained runs. Recount alone suffices to
+verify the saved outputs. Run each command from this checkout.
+
+```sh
+L=docs/research/library-resources
+"$R" 232 "$S/job" final-first sh "$L/replay.sh" "$S/final" capture first
+"$R" 232 "$S/job" final-repeat sh "$L/replay.sh" "$S/final" capture repeat
+"$R" 232 "$S/job" final-recount python3 "$S/recount.py" \
+    "$S/reviewed3/first" "$S/reviewed3/repeat" "$S/final/first" "$S/final/repeat"
+```
+
+S/job refuses to overwrite a log. The fresh sources, executable digests,
+binaries and both captures are in S/final. Keep S/REGISTERED pinned
+to 1540. Leave ACTIVE and the checkout for the integration audit.
+Both revised runs and the four-way recount exited 0. Both negative
+comparisons exited 1 as required. The complete captures and summaries
+matched the registered bytes. Verified the final source and binary
+inventories again, all new links, the changed paths and empty verdict
+diffs. Scratch occupied 499 MiB. No further jobs or reviews pending.

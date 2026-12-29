@@ -13,3 +13,8 @@ weak evidence and fits. Test interrupted publication, retry and actual
 overlap. Which work can continue after cancellation? Which allocations
 can we account for? Register after independent review and before
 measurement. Repeat after final review. See the [checks](session-232-checklist.md).
+
+Both reviews and the [replay](experiments/1543-resource-lifetime.md)
+are complete. The [study](research/2026-12-29-library-resources.md)
+distinguishes measured drain counts and reserved bytes from time and
+process memory limits. The interface remains open.
