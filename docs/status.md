@@ -834,3 +834,12 @@ are complete. See the [handoff](session-notes.md#session-233).
 Check temporary capacity before promising a memory bound.
 Integrated `9f697cd5` locally. The replay confirmed all twelve reports
 against the corrected parent and all four sweep audits. No baseline changed.
+
+## 2026-12-29, session 235, temporary memory in prepared identification
+
+[Scope](brief-235.md) and [checks](session-235-checklist.md).
+Test the worker estimate on dense generated inputs and check refusal
+before growth in a disposable copy. Review the method before registration.
+After method review, both isolated release builds and five focused
+tests passed. [1570](experiments/1570-dense-memory.md) registers
+the comparison and limits. Check native growth before clean replay.
