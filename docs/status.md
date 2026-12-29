@@ -851,3 +851,5 @@ The [repeat](experiments/1571-dense-parity.md) matched every answer.
 exceeded 16 MiB. The [prototype](experiments/1573-growth-refusal.md)
 refused growth and allowed an exact retry. Review the [study](research/2026-12-29-dense-memory.md)
 and replay the checks.
+Both independent reviews are complete. The [handoff](session-notes.md#session-235)
+records the limits. Seek approval before testing production changes.

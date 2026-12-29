@@ -16,8 +16,9 @@ to inspect all detections immediately before grouping.
 
 The packed layout is unchanged. Four bytes per posting plus 8,388,612
 bytes of offsets give 8.37 to 6,163.04 logical bytes per posting.
-All three builds at one and three workers matched byte for byte in the
-first run. Every capture included five confident detections, one possible
+Three run modes across two builds matched byte for byte at one and
+three workers in the first run. The same measured executable handled
+native and budget growth. Every capture included five confident detections, one possible
 and one weak before grouping. Gap recovery searched samples 0..240000.
 The negative controls rejected a one-bit weak source end change and
 a missing part growth event. See [capacity](1572-dense-capacity.md).

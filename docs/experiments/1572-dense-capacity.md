@@ -5,7 +5,8 @@ See the [request table and limitations](../research/2026-12-29-dense-memory.md).
 With native growth, the 1542 sample reached 33,399,300 bytes at one
 worker on wide. Even one of the three reached 41,725,956. Both exceed
 16 MiB. On skew the sample reached only 12,992,516 and 13,713,412,
-yet a fitting worker reached 25,183,560 bytes. A worker estimate based
+yet the one-job discovery worker reached 17,260,993 and the later
+fitting worker reached 25,183,560 bytes. A worker estimate based
 on the completed window alone misses both fitting and cluster selection.
 
 On wide one part gathered 1,914,624 hits after filtering. One asset

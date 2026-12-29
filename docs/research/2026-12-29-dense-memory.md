@@ -27,7 +27,9 @@ Splitting work by file count cannot bound hits per file.
 The [skew case](dense-memory/README.md#fixtures-and-checks) repeats peak
 coordinates. Duplicate targets can occupy both pair slots. The resulting
 index is deliberately artificial. The largest completed window sample
-stayed under 16 MiB with one worker. Fitting then accepted 559,616 hits
+stayed under 16 MiB with one worker. It measured 12,992,516 bytes.
+Including the other live buffers, discovery alone reached 17,260,993
+bytes on that worker. Fitting then accepted 559,616 hits
 for one candidate. A fit hit takes 24 bytes and the vector had room for
 1,048,576, making 24 MiB. The discovery buffers had already been freed.
 Fitting consults raw postings, including lists omitted from discovery.

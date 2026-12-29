@@ -1363,3 +1363,9 @@ Keep primary work/s235 (S) and ACTIVE until integration. See the
 binaries and fresh runs. Seek fresh approval before any production
 work. Require staged regression at both scales and direct prepared
 and CLI checks. No process memory guarantee.
+
+Results at `f2c3197a`. Two independent read-only reviews covered the
+method before registration and the implementation and evidence before
+sign-off. The [final checks](session-235-checklist.md#final-review)
+distinguish the two builds from the three modes and confirm that skew
+exceeded the estimate in discovery as well as fitting.
