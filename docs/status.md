@@ -735,3 +735,10 @@ Integrated `f454313e` locally. The integration replay verified both
 104-file inventories, the paper checks, the engine tables and all
 four wrong-matcher rejections. An independent count confirmed one
 lost control credit and unchanged extension totals. No release.
+
+## 2026-12-29, session 232, shared resources for identification
+
+[Scope](brief-232.md) and [checks](session-232-checklist.md).
+Study progress, cancellation and shared allowances in an isolated
+Rust client. Compare with clean builds and the unchanged search on
+generated signals. Review the method before registration.
