@@ -742,3 +742,6 @@ lost control credit and unchanged extension totals. No release.
 Study progress, cancellation and shared allowances in an isolated
 Rust client. Compare with clean builds and the unchanged search on
 generated signals. Review the method before registration.
+After independent review and seven scoped tests, [1540](experiments/1540-library-resources.md)
+registers eight states with both worker budgets and interruptions
+through publication. Run both captures and check the weak clock fault.

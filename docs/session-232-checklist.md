@@ -15,3 +15,21 @@
   REGISTERED. Run the comparisons, preserve controls and review results.
   Retest, replay, check scope and verdict diffs, record WORK-DONE.
   Leave ACTIVE for integration. See the brief for open questions.
+
+## Method review and registration
+
+The first independent read-only review requested coordinator and inner
+loop stops, separate drain counts, broader meter and allocation coverage,
+validation of every peak, removal and replacement and binary checks.
+Added all six. Count caller computation outside the scoped worker group.
+Check rounded frames, including a bad pair followed by a low frame.
+Run a denser copy case and observe points, peaks, refinement hits and
+merged lines separately. Publication is a return to one caller.
+
+S/job records affinity, command, space check, time and exit line.
+Use the absolute day wrapper with 232 from this checkout, then
+`$S/job build7 sh docs/research/library-resources/replay.sh $S/reviewed3 check`.
+Both builds, rustfmt, client Clippy with warnings denied and seven
+release tests passed. Earlier build1 failed test-module ordering.
+Builds 5 and 6 stopped on nonunique patch anchors before compiling.
+Fixed both and retained the logs. No scores before [1540](experiments/1540-library-resources.md).
